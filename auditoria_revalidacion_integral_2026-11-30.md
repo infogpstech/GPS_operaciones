@@ -337,8 +337,8 @@ Se reemplazaron los enunciados activos que todavía decían que Drive GOS estaba
 
 ## 16. Estado actualizado de Gate 0
 
-- Hallazgos de revalidación registrados: H-01 a H-73 en el expediente acumulado y auditorías vinculadas.
-- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-052; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
+- Hallazgos de revalidación registrados: H-01 a H-74 en el expediente acumulado y auditorías vinculadas.
+- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-053; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
 - Gate 0: EN CURSO, no cerrado.
 - F-33: no implementado; es el primer gate técnico.
 - Cambios de código funcional: ninguno.
@@ -466,3 +466,7 @@ El handler de cambio de contraseña permite omitir currentPassword; se añadió 
 ### H-74 — La pestaña Configuración informa éxito sin persistir cambios
 **Severidad crítica.** El submit de `admin-config-form` modifica únicamente `AppState.config` en memoria y muestra "Configuraciones ... guardadas correctamente"; no llama a ningún handler Apps Script ni escribe en `Configuracion`. Al recargar se pierden los cambios. El formulario también permite editar `RootFolderId` en el estado local del desarrollador, aunque ese dato es estructural y no debe ser editable como parámetro operativo. Crear contrato de lectura/escritura persistente para parámetros operativos por división; separar IDs estructurales del panel y no mostrar éxito hasta confirmar persistencia.
 
+
+
+### Configuración persistente — H-74
+Se confirmó que el formulario de configuración solo cambia AppState y no persiste; se añadió GOS-RV-053.
