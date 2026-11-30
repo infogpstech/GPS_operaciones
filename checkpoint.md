@@ -703,3 +703,30 @@ Cerrar la trazabilidad de cada subrequisito restante y revisar el resto de los h
 
 ### Siguiente actividad
 Completar trazabilidad de los requisitos pendientes de los módulos de administración, clientes, técnicos, reportes, portal, consultas CATALOG y recepción; cerrar Gate 0 y luego iniciar F-33. El diseño/implementación de F-33 deberá usar los IDs oficiales ya definidos en código, sin depender de Script Properties desconocidas ni de conexión directa de ChatGPT a Google.
+
+
+## Continuidad — séptima pasada Gate 0: integridad de clientes (2026-11-30)
+
+### Estado Git previo a este checkpoint
+- HEAD de \`v1_work\`: \`cd5031bd6b049bbbf2a16e772644afaf48cbb1ae\`.
+- HEAD de \`main\`: \`be1d051e85f2eb296171e88a5b08a6b9144b5dec\`.
+- Comparación antes de este checkpoint: 267 commits adelante, 0 detrás.
+- No se modificó \`main\`.
+
+### Hallazgo H-76
+- \`handleCreateClient()\` no exige datos mínimos ni detecta duplicados; acepta una fila vacía o reintentos repetidos.
+- Se añadió GOS-RV-055 para validación, claves de coincidencia, idempotencia e ID estable.
+
+### Estado acumulado
+- Hallazgos registrados: H-01 a H-76.
+- Tareas correctivas: GOS-RV-001 a GOS-RV-055.
+- Gate 0: **EN CURSO — NO CERRADO**.
+- F-33: **NO IMPLEMENTADO**.
+- Código funcional modificado: ninguno.
+- Pruebas mock/runtime: no ejecutadas; no hay harness GOS identificado.
+- No se requiere acceso directo de ChatGPT a Google para desarrollo Apps Script ni mocks.
+- Drive oficial GOS permite documentos/evidencias/respaldos; CATALOG read-only.
+- \`main\` permanece intacta.
+
+### Próximo paso
+Continuar inspección de handlers restantes y completar trazabilidad de cada requisito histórico. Priorizar contratos de clientes/técnicos, permisos por rol, portal/QR, consulta CATALOG, evidencias y respaldo. Al cerrar Gate 0, comenzar F-33 con IDs oficiales de código, SchemaRegistry, relaciones, FindOrCreate y pruebas mock.
