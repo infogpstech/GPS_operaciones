@@ -172,3 +172,10 @@ Actualizar checkpoint.md en cada commit posterior de v1_work.
 - Creado arquitectura_estructura_GOS.md como documento vivo de inventario de carpetas, hojas, columnas y configuración. Su inventario aún requiere auditoría real; no se afirma que el esquema esté verificado.
 - Se exige una hoja de configuración centralizada para parámetros operativos (duraciones, horarios, rutas, sectores, reglas, alertas, checklist y similares), con validación, defaults y control de acceso.
 - Registrada F-32 en tareas pendientes. Se requiere cotejar esquema real y migrar gradualmente valores dispersos; no implementado aún.
+
+
+## Requisito de base de datos inicial vacía — 2026-11-30
+- GOS comienza sin hojas, columnas ni encabezados definidos; el sistema debe crear su propia estructura.
+- FindOrCreate inicializa pestañas, encabezados, normalización, relaciones, filtros y ordenamientos desde esquema declarativo; debe ser idempotente y no destructivo.
+- CONFIGURACIÓN también se inicializa con FindOrCreate y centraliza reglas operativas y defaults.
+- F-33 registrada como pendiente; arquitectura_estructura_GOS.md documenta esquema objetivo, no estructuras preexistentes.
