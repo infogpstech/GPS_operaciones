@@ -1054,3 +1054,10 @@ Continuar la revisión de todos los consumidores de Historial_Estados y Log_Rend
 - H-94/GOS-RV-072: handleCreateOT incrementa contador y registra OT; no se observó lock/idempotencia en el bloque inspeccionado. Verificar cardinalidad, concurrencia y reintentos.
 - Conteo de hallazgos/tareas se incrementa a H-94 y GOS-RV-072. Gate 0 abierto; sin cambios funcionales ni pruebas runtime.
 - Próximo paso: inventario de consumidores restantes y reconciliación de requisitos históricos, no implementación.
+
+
+## Continuidad — geocerca y evidencia de entrega (2026-11-30)
+- H-95/GOS-RV-073: la función checkArrivalStatus cambia a Instalación completada al detectar salida de área durante estado de pruebas; investigar como evento inferido, sin evidencia estructurada de pruebas aprobadas.
+- H-96/GOS-RV-074: UI de cierre envía firmaDigital/fechaInstalacion al handler OI; en el handler inspeccionado persiste en Ordenes, no se evidenció escritura en campos de firma/fecha de entrega OT, complementando H-89.
+- Hallazgos H-96 y tareas GOS-RV-074 acumulados; Gate 0 abierto, sin cambios funcionales ni pruebas runtime.
+- Próxima actividad: auditar dashboard/agenda, filtros de estados, consumidores de reportes y excepciones de flujo, documentar discrepancias.
