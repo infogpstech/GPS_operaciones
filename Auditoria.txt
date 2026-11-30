@@ -827,7 +827,7 @@ H-63 ALTO — Asesor puede ver agenda/órdenes de otras divisiones.
 Agenda muestra pestañas de todas las divisiones a cualquier rol no técnico; Órdenes no filtra por sector a asesores. Contradice alcance de Asesor: división propia y cupos propios salvo autorización de Jefatura. GOS-RV-042.
 
 
-H-64 MEDIO-ALTO — Jefe de División no puede crear cupos en cualquier división.
+H-64 MEDIO-ALTO — Desarrollador y Jefe de División no pueden seleccionar otra división al crear cupos.
 El formulario oculta order-sector y fija la división del usuario; RBAC.canEditCupo rechaza toda edición fuera de su sector, sin distinguir cupos de asesores externos de otros casos autorizados. GOS-RV-043.
 
 
