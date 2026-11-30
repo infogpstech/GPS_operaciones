@@ -158,3 +158,10 @@ Actualizar checkpoint.md en cada commit posterior de v1_work.
 - Prohibido consignar enlaces directos o identificadores de recursos Google Drive/Sheets en documentación, reglas, auditorías, tareas, checkpoints, planes, changelogs, README, ejemplos o documentos de cualquier clase.
 - Los valores deberán mantenerse exclusivamente en código/configuración/servicios que los requieran. Saneamiento documental no implica alterar configuración o código operativo.
 - Revisar y limpiar registros documentales existentes antes de finalizar.
+
+## Investigación de referencias FSM y OSS — 2026-11-30
+- Documento: investigacion_referencias_FSM_2026-11-30.md.
+- Plataformas de referencia: Salesforce Field Service, Dynamics 365 Field Service, ServiceTitan, Jobber, Odoo FSM y ERPNext.
+- Requisitos candidatos F-01 a F-14 (despacho, timeline, asignación, capacidad, checklists, evidencia, offline, ETA, alertas, OCR, materiales, historial, métricas y roles).
+- OSS/API candidatos: Tesseract.js, Tesseract, PaddleOCR, OSRM, Valhalla, GraphHopper, Leaflet, OSM/Nominatim, ZXing e IndexedDB.
+- Investigación preliminar, no implementada; validar licencias, cuotas, políticas y pruebas. Almacenamiento de evidencias sigue pendiente conforme a la prohibición de Drive.
