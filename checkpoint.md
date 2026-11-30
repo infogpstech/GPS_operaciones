@@ -1325,3 +1325,12 @@ Las versiones previas íntegras se conservan como blobs Git en el HEAD padre c63
 - auditoria_revalidacion_integral_2026-11-30.md: 24644db2cd8c37a71b87299d9bfb19e0f8020f75
 - Registro de commit anterior: e25432ca86e80e0a579a1b1fd664428ca574acc9 (GOS-RV-080/H-102).
 - Siguiente paso: continuar Gate 0, completar matriz de roles/acciones y verificar todas las llamadas que leen/escriben usuarios; después F-33 y harness de autenticación.
+
+
+### Registro de commit — resolución de política RBAC y revalidación de usuarios
+- Commit: e223e9e0fe5caa4a0cd2286848051f6d20a912f3.
+- Mensaje: docs(gos): resolve RBAC policy and audit user migration.
+- Rama: v1_work.
+- Archivos: arquitectura_servicios_GOS.md, Auditoria.txt, tareas_pendientes.txt, plan_de_trabajo_gos.md, checkpoint.md, ChangesLogs.txt, matriz_trazabilidad_revalidacion_GOS_2026-11-30.md, auditoria_revalidacion_integral_2026-11-30.md y investigacion_RBAC_usuarios_GOS_2026-11-30.md.
+- Code review documental: diff limitado a resolver la interpretación de autenticación en puntos de entrada, ampliar evidencia H-61/H-66 y registrar el plan de migración. No se modificó código funcional.
+- Verificación posterior: v1_work HEAD e223e9e0fe5caa4a0cd2286848051f6d20a912f3; main permanece en be1d051e85f2eb296171e88a5b08a6b9144b5dec; comparación 380 adelante / 0 detrás.
