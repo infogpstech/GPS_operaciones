@@ -245,3 +245,8 @@ El requisito CATORCEAVO sí aparece en `Instrucciones.txt` dentro del bloque `TA
 ### H-46 — El rol Técnico exterior no aplica restricciones de sector en Agenda y Órdenes
 **Severidad alta.** `RBAC.isTech()` reconoce `tecnico_exterior`, pero `renderAgendaModule()` y `renderOrdersModule()` usan listas independientes que solo reconocen `tecnico`, `técnico` e `instalador`. Un usuario con rol `tecnico_exterior` no recibe el filtro de sector en Órdenes y puede ver las pestañas/cambios de sector en Agenda. Centralizar la clasificación de roles y usarla en todos los módulos; no mantener listas divergentes.
 
+
+
+### H-47 — Actualización de OT sin lista blanca y numeración/VIN incompletos
+**Severidad alta.** `handleSaveOTDetails()` itera todas las propiedades recibidas y escribe cualquier clave que coincida con un encabezado de `Ordenes_Trabajo`; no existe una lista blanca de campos editables por etapa. `handleCreateOT()` compara el VIN ingresado con el de la OI, pero no valida longitud de 17 caracteres ni unicidad del VIN en el registro completo. El ID manual de OT no se valida por formato ni unicidad global. La numeración automática incrementa el contador configurado sin comprobar colisión. Definir campos editables por etapa, validar VIN y garantizar unicidad de OI/OT antes de escribir.
+
