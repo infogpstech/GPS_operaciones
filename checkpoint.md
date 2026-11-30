@@ -1061,3 +1061,8 @@ Continuar la revisión de todos los consumidores de Historial_Estados y Log_Rend
 - H-96/GOS-RV-074: UI de cierre envía firmaDigital/fechaInstalacion al handler OI; en el handler inspeccionado persiste en Ordenes, no se evidenció escritura en campos de firma/fecha de entrega OT, complementando H-89.
 - Hallazgos H-96 y tareas GOS-RV-074 acumulados; Gate 0 abierto, sin cambios funcionales ni pruebas runtime.
 - Próxima actividad: auditar dashboard/agenda, filtros de estados, consumidores de reportes y excepciones de flujo, documentar discrepancias.
+
+
+## Continuidad — métrica de cierre versus hito técnico (2026-11-30)
+- H-97/GOS-RV-075: renderDashboardModule agrupa Instalación completada y Finalizada bajo el conteo "Completadas"; no distingue pendiente de entrega/cierre administrativo.
+- Tarea pendiente: reconciliar métricas en dashboard, agenda, reportes y backend con los hitos acordados. Gate 0 permanece abierto; sin implementación funcional.
