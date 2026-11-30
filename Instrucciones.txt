@@ -5382,3 +5382,10 @@ Alcance de continuidad: iniciar Fase 0 / F-33 en la rama v1_work, verificar el e
 
 REQUISITO DE F-33 — ESTRUCTURA COMPLETA Y UNIFORME DE CADA HOJA (2026-11-30)
 Cada hoja/pestaña creada por GOS debe tener encabezados completos, normalizados, sin vacíos ni duplicados y con estilo visual uniforme; filtros configurados; y una columna ID propia con formato centralizado, único y estable, independiente del número de fila. Las relaciones entre tablas deben estar declaradas en un registro central con campos origen/destino, cardinalidad, obligatoriedad y reglas de integridad, usando IDs estables. Las tablas independientes deben justificarlo. FindOrCreate debe crear/aplicar estas características de forma idempotente desde el Spreadsheet vacío. El formato exacto de ID y la matriz relacional deben definirse antes de programar; no improvisar.
+
+
+
+SOLICITUD ORIGINAL DEL USUARIO — 2026-11-30
+"Okay también registran las reglas el orden de inspección de cada uno de los documentos de documentación para que en cada sesión se lean esos documentos antes de comenzar los trabajos de implementación"
+
+Interpretación y requisito: establecer un protocolo obligatorio de lectura documental al inicio de cada sesión, antes de cualquier implementación o edición documental. Debe especificar el orden exacto de lectura de los documentos base del proyecto, exigir lectura completa y verificación del estado real en GitHub, y añadir la lectura de investigaciones y documentos técnicos específicos de la tarea. La sesión debe dejar constancia en checkpoint de qué documentos se leyeron y de los que no pudieron consultarse. La lista base no limita la inspección de documentos adicionales relevantes.
