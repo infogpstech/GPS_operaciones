@@ -337,8 +337,8 @@ Se reemplazaron los enunciados activos que todavía decían que Drive GOS estaba
 
 ## 16. Estado actualizado de Gate 0
 
-- Hallazgos de revalidación registrados: H-01 a H-70 en el expediente acumulado y auditorías vinculadas.
-- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-049; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
+- Hallazgos de revalidación registrados: H-01 a H-71 en el expediente acumulado y auditorías vinculadas.
+- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-050; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
 - Gate 0: EN CURSO, no cerrado.
 - F-33: no implementado; es el primer gate técnico.
 - Cambios de código funcional: ninguno.
@@ -439,3 +439,7 @@ La revisión de Administración confirma que tarjetas y gráficos no cumplen el 
 ### H-71 — Parámetros operativos siguen dispersos en constantes de UI y backend
 **Severidad alta.** Reglas que el requisito VEINTITRESAVO exige centralizar siguen codificadas directamente: duraciones por tipo de trabajo en `calculateEstimatedDuration()`, horarios y bloques extraordinarios en `isExtraordinarySlot()`, ciudades/rutas en `classifyTravel()`, radio de geocerca y umbrales de alertas, capacidad predeterminada, sectores en HTML/JS y reglas de notificación (40/35 minutos). `Configuracion` contiene solo parte de los valores y no constituye una fuente única validada. Centralizar parámetros operativos con tipo, unidad, rango, default, ámbito de división, versión y auditoría de cambios; no centralizar secretos ni IDs estructurales en una hoja editable.
 
+
+
+### Configuración centralizada — H-71
+Se verificaron constantes operativas dispersas en horarios, duraciones, geocerca, rutas, alertas y capacidad; se añadió GOS-RV-050.
