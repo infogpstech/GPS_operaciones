@@ -561,3 +561,8 @@ Se contrastó el resultado esperado de F-34 con Dashboard y Agenda: no existe un
 
 ### Investigación comparativa FSM — H-84
 El informe compara funciones y repositorios, pero no contiene muestra de reseñas comerciales actuales ni verificación de precios/planes. Se corrigió también la política de almacenamiento del plan de investigación y se añadió GOS-RV-062.
+
+
+### H-85 — La sesión y el rol se confían a localStorage editable por el usuario
+**Severidad crítica / ligada a H-61.** `AppState.setUser()` serializa el objeto completo del usuario en `localStorage`; `init()` lo lee y asigna directamente a `AppState.user` sin firma, caducidad ni comprobación de integridad. `RBAC` utiliza ese objeto para decidir permisos. Un usuario puede modificar localmente `role`, `sector` o identificador y elevar privilegios en la UI; el logout manual es la única limpieza identificada. El control visual no puede tratar el rol almacenado como autoridad confiable. Resolver junto con GOS-RV-040: aceptar riesgo frontend-only documentado o autorizar una sesión verificable con una única comprobación central, sin revalidaciones repetitivas por handler.
+
