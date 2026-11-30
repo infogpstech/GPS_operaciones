@@ -672,7 +672,7 @@ P1 — AGENDA Y OPERACIÓN
 GOS-RV-007 — Unificar elegibilidad y asignación de técnicos.
 Hallazgos: H-26 y H-39.
 Alcance: sector, turno, disponibilidad, ausencias completas/parciales, skills, carga, tipo de trabajo, traslado, rotación y score explicable.
-Aceptación: no asignar a técnico no elegible; conjunto vacío produce resultado explícito sin fallback a técnico indisponible; empate y score reproducibles; no mantener dos motores contradictorios.
+Aceptación: no asignar/reasignar a técnico no elegible; asignación automática y manual validan sector, skills, disponibilidad, carga y traslado; cada reasignación genera evento histórico único; conjunto vacío produce resultado explícito sin fallback a técnico indisponible; empate y score reproducibles; no mantener motores contradictorios.
 
 GOS-RV-008 — Corregir reserva, bloqueo y liberación de cupos.
 Hallazgos: H-26 y H-40.
