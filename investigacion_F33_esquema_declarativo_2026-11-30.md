@@ -215,3 +215,27 @@ Criterios medibles: 100% de definiciones validadas antes de escritura; cero elim
 - Terminar el mapa de consumidores posicionales y acordar compatibilidad de las tablas Usuarios/Configuracion.
 
 **Estado:** BLOQUEADA PARA MIGRACIÓN/INICIALIZACIÓN EN PRODUCCIÓN. Investigación estática inicial documentada; puede continuar el diseño y la implementación aislada con mocks, pero no ejecutar cambios sobre datos reales ni declarar F-33 terminada.
+
+
+## 9. Aclaración del estado inicial confirmada por el usuario (2026-11-30)
+
+El usuario confirmó expresamente que el Spreadsheet de GOS está vacío y la carpeta de Drive de GOS también está vacía. Esta información reemplaza la hipótesis anterior de que podían existir pestañas o datos históricos que debían descubrirse antes de definir el arranque. El conector de Drive/Sheets puede continuar deshabilitado en el entorno, por lo que la confirmación se atribuye al usuario y no a una inspección técnica directa.
+
+### Consecuencias para el diseño
+
+1. F-33 debe diseñarse como inicialización real desde cero, no solo como reparación de una estructura preexistente.
+2. El SchemaInitializer debe crear todas las pestañas y encabezados declarados, formatos, filtros, validaciones y relaciones aplicables.
+3. Se requiere un inicializador de carpetas de Drive (por ejemplo, DriveFolderInitializer / FindOrCreateFolder) separado del inicializador de Sheets. Debe recorrer la jerarquía declarada, buscar cada carpeta dentro de su padre, crear únicamente las faltantes y devolver/reutilizar la referencia existente cuando ya esté creada.
+4. Ambos procesos deben ser idempotentes, repetibles y seguros ante ejecuciones concurrentes; deben registrar progreso y errores y permitir reintentos sin duplicar recursos.
+5. La investigación y las pruebas deben incluir el caso inicial de Spreadsheet vacío + carpeta raíz vacía, así como una segunda y tercera ejecución sin duplicados.
+6. La creación de carpetas no cambia por sí sola la política de almacenamiento: sigue prohibido guardar documentos, evidencias, archivos o respaldos en Drive GOS, y BackupManager no debe utilizarse como mecanismo de respaldo. Las carpetas podrán existir como estructura organizativa hasta que se apruebe expresamente otro uso.
+7. La estructura exacta y los nombres de carpetas deben quedar declarados en el esquema/configuración del proyecto; no deben inventarse durante la ejecución ni crearse de forma dispersa desde handlers.
+
+### Ajuste del estado de F-33
+
+- Confirmación del estado inicial vacío: CONFIRMADO POR EL USUARIO.
+- Diseño del inicializador Sheets desde cero: PENDIENTE.
+- Diseño del inicializador de carpetas Drive desde cero: PENDIENTE.
+- Pruebas aisladas con mocks para ambos recursos: PENDIENTE.
+- Prueba runtime de permisos y creación real: PENDIENTE DE ENTORNO/AUTORIZACIÓN.
+- No existe una migración de datos históricos que ejecutar según la confirmación recibida; se mantiene la obligación de no alterar recursos ajenos y de verificar el destino configurado antes de escribir.
