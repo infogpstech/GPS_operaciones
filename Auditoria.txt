@@ -850,3 +850,7 @@ No se encontró trigger de tiempo; la hoja Reporte_Horas_Extras se inserta solo 
 
 H-70 ALTO — Métricas administrativas mezclan años y no filtran mes/tipo de trabajo.
 Tarjetas cuentan histórico completo; gráfico mensual agrupa por mes sin filtrar año; desempeño no compara por mes ni permite filtrar tipo de trabajo; tarjetas no son configurables. GOS-RV-049.
+
+
+H-71 ALTO — Parámetros operativos dispersos.
+Duraciones, horarios, zonas, radios, alertas, cupos y sectores siguen hardcodeados; Configuracion no es fuente única tipada. GOS-RV-050.
