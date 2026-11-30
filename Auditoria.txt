@@ -733,3 +733,29 @@ Estado inicial: REVALIDACIÓN INTEGRAL PENDIENTE. Ninguna tarea histórica se de
 
 Alcance de este registro: apertura de la etapa y definición de auditoría. No equivale a ejecución de pruebas ni a certificación de funciones.
 ================================================================================
+
+
+===============================================================================
+SEGUNDA PASADA DE REVALIDACIÓN ESTÁTICA — H-34 A H-45 (2026-11-30)
+===============================================================================
+Se amplió la inspección de main.js, gos-core.js, api-config.js, helpers.js, motores de negocio, Service Worker, manifest, index.html y CSS. Los hallazgos detallados y su evidencia están en auditoria_revalidacion_integral_2026-11-30.md.
+
+H-34 CRÍTICO — Geolocalización: watchPosition se inicia antes del login, no conserva watchId ni se detiene; actualiza ubicación continuamente mientras hay sesión, incluso sin orden activa. calculateDistance retorna metros y el umbral se compara en unidades incompatibles.
+H-35 ALTO — Service Worker borra todas las cachés del origen ajenas al nombre exacto de GOS; puede afectar otras aplicaciones.
+H-36 MEDIO — Manifest declara PNG 192/512 no presentes en Recursos.
+H-37 ALTO — CSS no contiene breakpoints móviles; navegación no tiene menú móvil y existen rejillas con ancho mínimo fijo.
+H-38 ALTO — Seis motores (agenda, autenticación, búsqueda, planificación, reportes y sincronización) son stubs; ConsultasEngine presume capacidades sin verificar campos reales del vehículo.
+H-39 ALTO — Motor de asignación calcula score sin compararlo; devuelve último elegible o incluso el primer técnico cuando todos están indisponibles. El backend usa lógica de rotación separada.
+H-40 ALTO — handleUnlockSlot no verifica propietario; handleLockSlot consulta Usuarios no declarada en inicializador y aplica sector por defecto; expiración autónoma no demostrada.
+H-41 ALTO — Cambio de estado acepta cualquier transición; historial no tiene ID propio/inmutabilidad y su fallo no impide responder éxito.
+H-42 ALTO — Recepción y actualización OI/OT son escrituras secuenciales; fallos de actualización OT se absorben y pueden dejar estados divergentes.
+H-43 ALTO — RootFolderId se devuelve al frontend y puede ser sustituido por un valor de Configuracion para crear carpetas; separar configuración estructural de la operativa.
+H-44 MEDIO-ALTO — Dependencias externas para mapas, QR, thumbnails y placeholders; URL QR con token se envía a proveedor tercero.
+H-45 ALTO — IndexedDB solo mantiene caché; no existe Outbox, idempotencia, backoff ni reconciliación offline.
+
+Aclaración de autenticación: VEINTEAVO continúa vigente. No se propone revalidar sesión repetidamente ni crear autenticación compleja entre servicios. Se mantienen como defectos actuales el login heredado, hash sin salt/fallback de texto plano, logs con contraseñas y falta de bloqueo temporal. Los controles RBAC solo en frontend no impiden invocaciones directas al endpoint; este riesgo residual debe documentarse sin cambiar unilateralmente el requisito del usuario.
+
+Aclaración de disponibilidad: no se necesita conexión directa de ChatGPT a Google Drive/Workspace para desarrollar Apps Script, configurar el código con los IDs ya proporcionados ni ejecutar pruebas mock. La limitación aplica únicamente a declarar realizadas pruebas runtime reales en la cuenta Google.
+
+Estado: Gate 0 continúa EN CURSO. No se modificó código funcional ni main.
+===============================================================================
