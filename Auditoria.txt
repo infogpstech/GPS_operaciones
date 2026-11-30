@@ -787,3 +787,9 @@ La recepción marca "Encuadre OK" de forma fija. La comprobación calcula brillo
 
 H-51 ALTO — Capacidad de agenda fija cuatro cupos cuando no hay técnicos.
 handleGetDivisionTechniciansCount retorna 4 cuando Tecnicos está vacía o no hay técnicos del sector; el frontend también parte de 4 y no filtra personal activo. Puede permitir reservas sin técnicos. Registrar GOS-RV-030 para derivar capacidad del roster activo y disponibilidad real.
+
+
+H-52 ALTO — Marcas de tiempo OI/OT incompletas y métricas con duración ficticia.
+Solo se encontró escritura de FechaHora_Recepcion; no se encontraron escrituras de inicio, pruebas, fin, abandono o entrega. handleLogPerformance usa 90 minutos por defecto cuando no encuentra inicio. Se mezcla UTC con hora local. GOS-RV-031.
+H-53 ALTO — Reorganización de almuerzo puede generar conflictos.
+handleLunchAndRescheduling reasigna al primer técnico libre por coincidencia exacta de slot, usa índices físicos de Tecnicos y mueve horarios sin recalcular todo el día. GOS-RV-032.
