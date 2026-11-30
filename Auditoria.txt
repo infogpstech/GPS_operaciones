@@ -555,3 +555,19 @@ Riesgos: no depender de SaaS/APIs pagas, no OCR autoritativo, no tracking perman
 Requisitos F-34..F-44 registrados y planificados. Sin cambios funcionales ni pruebas runtime.
 No se verificaron reseñas comerciales actuales de G2/Capterra/App stores en esta sesión; no se citan puntuaciones.
 ================================================================================
+
+
+================================================================================
+NUEVA AUDITORÍA DOCUMENTAL — INVESTIGACIÓN FSM Y DIARIO DEL TÉCNICO (2026-11-30)
+================================================================================
+- HEAD verificado en v1_work: d6d31bb66f39ffb38c5c1fd8de31db8bbb977674; main permanece como base protegida y no se modifica.
+- La investigación previa identificó referencias FSM (Salesforce Field Service, Dynamics 365 Field Service, ServiceTitan, Jobber, Odoo Field Service y ERPNext/Frappe) y requisitos F-34..F-44, pero faltaba convertir cada hallazgo en comportamiento, requisitos comprobables, pruebas y fases de implementación adaptadas al despacho de técnicos GPS.
+- Se registran problemas reportados públicamente como casos individuales: ERPNext #17034 (offline); Tesseract.js #611/#148/#101 (latencia/configuración); ZXing #42/#514/#474 (fluidez, reinicio de cámara y códigos pequeños). No son estadísticas de prevalencia.
+- No existe en esta revisión una muestra comparable verificada de reseñas comerciales actuales; queda pendiente recopilar reseñas fechadas con método y fuentes, sin inventar puntuaciones.
+- Se identifican elementos de GOS que deben reutilizarse y auditarse: OI/OT, agenda, turnos, sectores, rotación, ausencias, recepción, historial de estados, dashboard, métricas, PWA/IndexedDB y portal QR. README.MD y auditoría histórica describen tanto funciones existentes como defectos y estados parciales; no se consideran certificación actual.
+- Se crea plan_investigacion_funciones_FSM_GOS_2026-11-30.md con fichas F-34..F-44, hallazgos, requisitos, pruebas, métricas y plan por fases.
+- Se establece como norma que GOS ayude al técnico sin hostigarlo: no seguimiento permanente, alertas excesivas, cronómetros punitivos, rankings simplistas ni formularios innecesarios. Se mantienen calidad, seguridad, trazabilidad y responsabilidad razonables.
+- Se crea diario_tecnico_instalador.md. Cada experiencia personal de campo que el usuario narre en esta conversación deberá registrarse en forma resumida y organizada, preservando detalles relevantes, sin transcripción literal ni datos inventados; privacidad y anonimización por defecto.
+- F-33 continúa como prerrequisito para cualquier cambio de esquema. F-34 es prioridad funcional aprobada, pero su implementación depende de integridad y contratos de datos.
+- Alcance: documentación y planificación; no se modifica código funcional ni se ejecutan pruebas runtime.
+================================================================================

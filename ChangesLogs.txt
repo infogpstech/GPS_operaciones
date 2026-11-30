@@ -446,3 +446,12 @@
 - Reordenado plan por dependencias.
 - Actualizados investigación, tareas, auditoría, checkpoint e instrucciones complementarias.
 - Solo documentación; sin cambios funcionales ni pruebas runtime. main intacta.
+
+
+## [2026-11-30] Investigación aplicada FSM y diario del técnico
+- Documentada investigación por función F-34..F-44 con comportamiento, requisitos, problemas reportados, pruebas, métricas y fases adaptadas a instalaciones GPS.
+- Adaptada secuencia para reutilizar OI/OT, agenda, turnos, sectores, rotación, ausencias, recepción, historial, dashboard y PWA.
+- Registrada norma de diseño: GOS debe ayudar y coordinar al técnico sin hostigamiento, manteniendo calidad y responsabilidad razonables.
+- Creado diario_tecnico_instalador.md para registrar futuras experiencias de campo narradas por el usuario, resumidas, organizadas y anonimizadas por defecto.
+- Casos públicos documentados como ejemplos individuales, no estadísticas; reseñas comerciales comparables quedan pendientes.
+- Documentación únicamente; F-33 continúa como gate técnico. Sin cambios de código funcional ni pruebas runtime.

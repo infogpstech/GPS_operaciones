@@ -199,3 +199,14 @@ Actualizar checkpoint.md en cada commit posterior de v1_work.
 - Commit documental anterior: 483b15abd0f3cabc6de13f51094bcb4d5ada5b28.
 - Esta actualización no modifica código funcional; se conserva main sin cambios.
 - Próximo paso técnico sin variación: auditoría completa de F-33.
+
+
+## Nueva directriz: investigación aplicada y diario de campo (2026-11-30)
+- Rama verificada: v1_work en d6d31bb66f39ffb38c5c1fd8de31db8bbb977674; main no se modifica.
+- Se prepara documento rector plan_investigacion_funciones_FSM_GOS_2026-11-30.md: comportamiento esperado, requisitos técnicos, problemas reportados, escenarios de prueba, métricas y fases para F-34..F-44.
+- Se crea diario_tecnico_instalador.md, vacío de experiencias hasta recibir la primera narración. En adelante, cada experiencia personal de trabajo GPS compartida en esta conversación se registrará resumida, organizada y anonimizada; no será transcripción literal.
+- Norma UX: GOS apoya al técnico, no lo hostiga. Sin rastreo permanente, alertas excesivas, cronómetros punitivos, rankings simplistas ni formularios innecesarios; sí controles razonables de calidad, seguridad y responsabilidad.
+- F-34 tablero de despacho en vivo conserva prioridad funcional aprobada; F-33 y la integridad de datos son gates previos.
+- La implementación debe reutilizar OI/OT, agenda, turnos, sectores, rotación, ausencias, recepción, historial, dashboard, métricas y PWA; no duplicar fuentes de verdad.
+- La evidencia pública registrada son issues individuales ERPNext #17034, Tesseract.js #611/#148/#101 y ZXing #42/#514/#474; no representan estadísticas. Reseñas comerciales comparables siguen pendientes.
+- Alcance de esta actualización: documentación/planificación, sin código funcional ni pruebas runtime. Próximo paso técnico: auditoría de F-33 y mapa de esquema/consumidores; luego fases descritas en el documento rector.

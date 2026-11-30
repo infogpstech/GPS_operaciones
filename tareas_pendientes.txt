@@ -491,3 +491,19 @@ F-44 Portal QR: token no predecible, acceso limitado a orden/campos autorizados,
 Evidencia pública: ERPNext #17034 offline; Tesseract.js #611/#148 rendimiento; ZXing #42 UI, #514 reinicio cámara Firefox, #474 QR/código pequeño. Son casos individuales, no estadísticas.
 Estado F-34..F-44: REGISTRADOS — PENDIENTES DE AUDITORÍA E IMPLEMENTACIÓN.
 ================================================================================
+
+
+================================================================================
+VEINTICUATROAVO — INVESTIGACIÓN APLICADA, IMPLEMENTACIÓN Y DIARIO DE CAMPO (2026-11-30)
+================================================================================
+[REGISTRADO — DOCUMENTACIÓN COMPLETADA; IMPLEMENTACIÓN PENDIENTE]
+- Investigar y documentar cada F-34..F-44: inventario real GOS, comportamiento, requisitos funcionales/técnicos, feedback/incidencias con fuentes, pruebas, métricas y decisión de adopción.
+- Registrar hallazgos y convertirlos en tareas implementables; adaptar el plan por dependencias sin duplicar OI/OT, agenda, técnicos, estados ni fuentes de verdad.
+- Prioridad funcional: F-34 tablero de despacho en vivo aprobado, después de F-33 y correcciones de integridad que bloqueen su operación.
+- Reutilizar y auditar agenda, sectores, turnos, rotación, ausencias, recepción, historial, dashboard, métricas, PWA/IndexedDB y portal existentes.
+- Crear y mantener diario_tecnico_instalador.md. Cada experiencia personal de trabajo como técnico GPS que el usuario narre en esta conversación debe registrarse resumida y organizada, preservando evento, contexto, dificultad, solución, impacto y aprendizaje; no transcribir literalmente ni inventar datos.
+- Usar el diario para derivar oportunidades de mejora, sin convertir un caso aislado en regla universal. Anonimizar información de clientes/vehículos por defecto.
+- Norma de producto: GOS apoya y coordina al técnico; no hostiga con tracking permanente, alertas excesivas, cronómetros punitivos, rankings simplistas ni formularios innecesarios. Mantener calidad, seguridad, trazabilidad y responsabilidad razonables.
+- F-33 es gate para cambios de esquema. No implementar nuevas hojas antes de su auditoría y aprobación.
+- Referencias de problemas públicos: ERPNext #17034; Tesseract.js #611/#148/#101; ZXing #42/#514/#474. Son casos individuales, no estadísticas.
+================================================================================

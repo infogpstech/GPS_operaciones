@@ -314,3 +314,19 @@ Dependencia: contratos de persistencia, límites de almacenamiento y permisos.
 
 Prioridad: integridad/esquema/permisos/estados primero; después timeline/checklist/historial; luego capacidad/agenda/despacho; después offline/cámara/ubicación; OCR, mapas avanzados, alertas externas e inventario formal condicionados a pruebas/decisiones.
 Siguiente paso: retomar auditoría técnica de F-33; F-34..F-44 están registrados, no implementados.
+
+
+## Investigación aplicada, experiencia del técnico y secuencia de implementación (2026-11-30)
+Documento rector: `plan_investigacion_funciones_FSM_GOS_2026-11-30.md`.
+
+La investigación no termina en recomendaciones: cada hallazgo se registra como requisito, tarea, prueba de aceptación y fase de implementación. Se debe auditar primero qué existe en GOS y ampliar OI/OT, agenda, turnos, sectores, rotación, ausencias, recepción, historial, dashboard, métricas y PWA; no crear módulos o fuentes de verdad paralelos.
+
+Secuencia: (0) F-33 y defectos de integridad; (1) F-36 timeline, F-38 historial GPS/vehículo y F-37 checklists; (2) F-35 elegibilidad/asignación explicable y F-34 consola visual de despacho en vivo; (3) Outbox, móvil, F-43 cámara/QR/OCR y F-40 ubicación contextual; (4) F-39 tiempos, F-41 alertas y F-42 materiales/equipos; (5) F-44 portal QR; (6) piloto por sector y expansión según métricas.
+
+F-34 es prioridad funcional aprobada, pero depende de F-33 y de la corrección de integridad de órdenes/asignación. El detalle por módulo, problemas de usuarios, pruebas y criterios de salida se mantiene en el documento rector.
+
+### Norma de experiencia del técnico
+GOS debe ayudar y coordinar, no hostigar: evitar tracking permanente, alertas excesivas, cronómetros punitivos, rankings simplistas y formularios que interrumpan. Mantener controles razonables de calidad, seguridad y responsabilidad. Las métricas se interpretan con contexto y sirven para mejorar procesos/capacidad, no para sancionar automáticamente.
+
+### Diario de experiencia de campo
+`diario_tecnico_instalador.md` será un diario vivo. Cada experiencia personal de campo que el usuario narre en esta conversación se añadirá como entrada resumida, organizada por fecha y tema, preservando detalles importantes, resolución, impacto y aprendizaje. No transcribir literalmente ni inventar información; anonimizar datos personales/clientes por defecto. Las entradas se convertirán en requisitos o mejoras candidatos y se validarán antes de generalizar.
