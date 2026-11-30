@@ -334,3 +334,20 @@ GOS debe ayudar y coordinar, no hostigar: evitar tracking permanente, alertas ex
 
 ## Gate obligatorio antes de cada implementación — investigación aplicada
 Ninguna fase ni tarea pasa directamente de solicitud a código. Para cada implementación se debe abrir un expediente de investigación propio: auditar estado y consumidores GOS; definir problema y comportamiento esperado; especificar requisitos funcionales/técnicos; investigar la herramienta o tecnología concreta (documentación, versión, licencia, mantenimiento, compatibilidad, privacidad, seguridad, rendimiento, móvil/offline, costos, cuotas y alternativas); comparar cómo las plataformas de referencia resuelven ese problema; identificar retos, riesgos y mitigaciones; proponer integración y arquitectura; y establecer pruebas/criterios medibles. Registrar fuentes y fechas, distinguir evidencia de hipótesis y justificar adoptar/adaptar/desarrollar/descartar. Usar plantilla_investigacion_implementacion.md. Solo con investigación suficiente y dependencias resueltas la tarea queda LISTA PARA IMPLEMENTAR; de lo contrario queda BLOQUEADA. La investigación previa no sustituye la específica de la tarea.
+
+
+
+
+## Inicio de ejecución — Fase 0 / F-33 (2026-11-30)
+Se verificó v1_work en 08a237da9b99e8378ea663ed9cfef0296fb2367d y comparación con main: 48 commits adelante, 0 detrás. main conserva su HEAD anterior y no se modificó.
+
+Se abrió expediente específico `investigacion_F33_esquema_declarativo_2026-11-30.md`. La auditoría estática confirma que FindOrCreate actual solo inicializa hojas nuevas, el inicializador general declara 17 tablas, hay 28 nombres de pestañas referenciadas por backend, falta versionado/migraciones y existen accesos posicionales. No se modificó código funcional.
+
+**Siguiente secuencia de F-33:**
+1. Completar matriz de columnas y consumidores, identificando accesos por índice fijo y relaciones.
+2. Definir el SchemaRegistry completo y el contrato compatible de Configuracion.
+3. Diseñar migraciones aditivas/reintentables, control de versión, errores y recuperación.
+4. Implementar y probar en aislamiento con mocks (hoja vacía, repetición, faltantes, encabezados alterados, datos existentes, concurrencia y fallo parcial).
+5. Validar el Spreadsheet real y el mecanismo de respaldo aprobado antes de cualquier migración de producción.
+
+**Bloqueo actual:** Google Drive/Sheets no está disponible para inspección en esta sesión porque el conector aparece deshabilitado por administración. No afirmar que la hoja real está vacía ni tocar datos reales. La restricción de no guardar archivos/respaldos en Drive GOS sigue vigente. No avanzar a F-34 ni crear tablas nuevas hasta superar el gate F-33.
