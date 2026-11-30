@@ -537,3 +537,10 @@ HALLAZGO DE INVESTIGACIÓN (2026-11-30) — REFERENCIAS FSM, APIs Y OSS
 - Se creó arquitectura_estructura_GOS.md como inventario vivo. La jerarquía, esquema de hoja y columnas no se han auditado en esta actualización y quedan pendientes de verificación.
 - Se requiere hoja CONFIGURACIÓN centralizada para valores operativos modificables, incluyendo duración de instalaciones, rutas, horarios, reglas, alertas, sectores y checklists, sin constantes dispersas.
 - F-32 registrada; esta actualización documental no verifica ni implementa el esquema o funciones en código.
+
+
+## Requisito registrado — Inicialización FindOrCreate desde Sheets vacías (2026-11-30)
+- La base de datos de GOS comienza vacía, sin pestañas ni columnas definidas. No se presupone esquema existente.
+- El sistema deberá construirlo mediante FindOrCreate: crear hojas y encabezados, normalizar estructura, validar, establecer relaciones y filtros/ordenamientos seguros.
+- CONFIGURACIÓN será inicializada automáticamente y centralizará parámetros operativos.
+- F-33 registrada. La estructura objetivo aún no está implementada ni auditada en código.
