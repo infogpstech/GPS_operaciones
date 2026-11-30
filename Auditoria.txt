@@ -956,3 +956,19 @@ Evidencia: la inspección del handler handleUpdateOrderStatus modifica el Estado
 Riesgo: estados de OI y OT se confunden, los consumidores se desincronizan, se permiten saltos, se ejecutan efectos repetidos y se generan dashboards/reportes inconsistentes. La matriz propuesta documenta separación conceptual pero no está certificada como completa ni aprobada.
 Tarea: GOS-RV-069.
 Aceptación: inventario de estados, comandos, consumidores y tipos de trabajo; matriz de transición aprobada con actor, precondición, evidencia, efectos, reversión/compensación e idempotencia; cobertura de portal, agenda, geocerca, recepción, pruebas, entrega, cancelación, reportes, notificaciones y horas extra; pruebas de estados inválidos, roles, doble envío, concurrencia, fallos parciales y migración de estados heredados. No implementar antes del cierre Gate 0.
+
+
+H-92 ALTO — El enlace del portal cliente/QR se genera con URL de raíz y no con la ruta real del portal alojado en subcarpeta.
+Evidencia estática: en main.js, la generación de comprobante usa window.location.origin + "/portal.html"; el archivo raíz portal.html es un stub de 563 caracteres y el portal operativo reside en Interfaces/HTML/portal.html. El portal operativo importa api-config.js con ruta relativa ../../Utilidades/api-config.js, indicando su ubicación en subcarpeta. El URL raíz puede llevar a una ruta equivocada en despliegues por subdirectorio y/o no iniciar el portal operativo.
+Riesgo: QR/enlace de cliente apunta a destino no operativo o incompatible con el despliegue.
+Tarea: GOS-RV-070. Aceptación: identificar rutas de despliegue y stub/portal, generar URL relativa absoluta correcta compatible con GitHub Pages y Apps Script/hosting, verificar QR y token en escenarios raíz y subdirectorio; no revelar token en otros consumidores.
+
+H-93 ALTO — El handler de actualización de estado de OI permite escribir un estado recibido sin validar transición, rol ni precondiciones en el backend.
+Evidencia estática: handleUpdateOrderStatus(payload) en services/gos/gos-core.js toma status del payload y lo escribe directamente en la columna Estado, registra historial y aplica efectos secundarios según el valor; no se aprecia guard FSM/actor/permiso en el handler inspeccionado. Se complementa H-89/H-91, no los sustituye.
+Riesgo: estados arbitrarios, saltos de ciclo y efectos secundarios inducidos por valores enviados desde el cliente.
+Tarea: GOS-RV-071. Aceptación: transición canónica por tipo/rol/estado, rechazo backend de estados inválidos, firma/precondiciones, eventos idempotentes y pruebas de bypass/duplicidad.
+
+H-94 ALTO — La creación de OT y asignación de numeración no evidencian protección contra concurrencia o idempotencia en la ruta inspeccionada.
+Evidencia estática: handleCreateOT lee la configuración de numeración, calcula baseNum+1 y actualiza/crea el registro, luego registra OT. No se observa lock o clave de idempotencia en el bloque inspeccionado; tampoco una comprobación integral de OT ya creada para la misma OI antes de generar número.
+Riesgo: números duplicados, múltiples OT por OI, incrementos inconsistentes o registros parcialmente creados con solicitudes simultáneas/reintentos.
+Tarea: GOS-RV-072. Aceptación: lock backend, regla de cardinalidad OI↔OT (incluyendo excepciones aprobadas), idempotencia/reintentos, transacción/reconciliación multihoja y pruebas concurrentes.
