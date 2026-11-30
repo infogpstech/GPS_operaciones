@@ -428,3 +428,20 @@ La integración CATALOG es exclusivamente de consulta y solo lectura. No debe ut
 Antes de habilitar respaldos o inicializadores se debe verificar que el destino efectivo de configuración corresponda a la carpeta oficial GOS. No basta con el nombre de una constante o un valor fallback. Si el destino efectivo no puede verificarse, el proceso debe fallar de forma segura y no guardar archivos en una ubicación alternativa. La función BackupManager está permitida cuando cumple esta separación y apunta al destino oficial GOS.
 
 Esta aclaración reemplaza cualquier interpretación documental anterior que prohibiera de forma absoluta guardar respaldos en todo Google Drive GOS. No autoriza almacenar respaldos en Drive de GPSpedia/CATALOG.
+
+
+## Regla de revalidación obligatoria de tareas antes del inicio de implementación (2026-11-30)
+
+Al iniciar la implementación del proyecto GOS, ninguna tarea, requisito, módulo o criterio podrá considerarse cumplido únicamente porque figure como COMPLETADO, IMPLEMENTADO, CERRADO o equivalente en una matriz, auditoría, checkpoint, changelog o documento histórico.
+
+Antes de comenzar la implementación funcional se deberá:
+1. Inventariar todas las solicitudes y tareas históricas, desde las primeras hasta las más recientes, incluidas las marcadas como completadas.
+2. Contrastar cada una con el código y los archivos reales de la rama de trabajo vigente, siguiendo los flujos completos y sus dependencias.
+3. Ejecutar las pruebas pertinentes y revisar evidencias reproducibles. La presencia de código o de un registro histórico no demuestra por sí sola que la función opere correctamente.
+4. Clasificar cada requisito como VERIFICADO Y CONFORME, PARCIAL, NO IMPLEMENTADO, DEFECTUOSO, REGRESIÓN, BLOQUEADO POR DEPENDENCIA o NO APLICA JUSTIFICADO. Los estados históricos se conservan como antecedente, pero no sustituyen el resultado de la nueva verificación.
+5. Registrar hallazgos, tareas correctivas, riesgos, dependencias y criterios de aceptación en Auditoria.txt y tareas_pendientes.txt antes de modificar código.
+6. Establecer una línea base de implementación en checkpoint.md, identificando el commit real de v1_work, el estado de main y las pruebas efectivamente ejecutadas.
+
+La auditoría de revalidación es la primera tarea de la etapa de implementación y se aplica a todo el proyecto, no solamente a F-33. No se permite saltar directamente a nuevas funciones por existir tareas históricas marcadas como completadas. Después de esta revalidación, la implementación seguirá el orden de dependencias aprobado: F-33 como cimiento de datos y, posteriormente, las fases funcionales. Las tareas que superen la verificación podrán conservarse como conformes sin rehacerse; las que no la superen deberán convertirse en tareas correctivas.
+
+No declarar pruebas ejecutadas si no se ejecutaron, ni conformidad runtime a partir de inspección estática. La falta de acceso directo a Google Drive/Workspace no impide desarrollar código Apps Script, pruebas mock ni validaciones estáticas cuando los IDs y servicios están disponibles en el proyecto; únicamente limita las afirmaciones sobre resultados ejecutados en el entorno real.
