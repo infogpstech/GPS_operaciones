@@ -337,8 +337,8 @@ Se reemplazaron los enunciados activos que todavía decían que Drive GOS estaba
 
 ## 16. Estado actualizado de Gate 0
 
-- Hallazgos de revalidación registrados: H-01 a H-62 en el expediente acumulado y auditorías vinculadas.
-- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-041; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
+- Hallazgos de revalidación registrados: H-01 a H-63 en el expediente acumulado y auditorías vinculadas.
+- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-042; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
 - Gate 0: EN CURSO, no cerrado.
 - F-33: no implementado; es el primer gate técnico.
 - Cambios de código funcional: ninguno.
@@ -373,3 +373,7 @@ Se comparó la matriz de roles original con Agenda, Órdenes y Dashboard: solo e
 ### H-63 — Asesor de ventas puede consultar Agenda y Órdenes de otras divisiones
 **Severidad alta.** `renderAgendaModule()` solo limita pestañas para roles que reconoce como técnicos; cualquier usuario no técnico, incluido Asesor, recibe botones para todas las divisiones. `renderOrdersModule()` filtra por sector únicamente a técnicos y deja a asesores la lista global. El requisito limita al Asesor a crear/gestionar sus órdenes y cupos de su propia división, salvo autorización de jefatura. Centralizar matriz de alcance por rol: Jefe/Desarrollador con vista ampliada autorizada; Asesor restringido a su división y a sus propios cupos; Técnico a sus asignaciones.
 
+
+
+### Cobertura de Asesor — H-63
+La lectura del requisito de rol confirma que Asesor solo puede gestionar cupos/órdenes de su propia división y sus propios registros. Agenda y Órdenes muestran datos de otras divisiones a asesores. Se añadió GOS-RV-042.
