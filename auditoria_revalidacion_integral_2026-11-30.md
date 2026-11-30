@@ -434,3 +434,8 @@ La lectura de VEINTEAVO exige generación mensual automática. El backend solo g
 
 ### Métricas administrativas — H-70
 La revisión de Administración confirma que tarjetas y gráficos no cumplen el filtrado mensual/anual/tipo de trabajo; se añadió GOS-RV-049.
+
+
+### H-71 — Parámetros operativos siguen dispersos en constantes de UI y backend
+**Severidad alta.** Reglas que el requisito VEINTITRESAVO exige centralizar siguen codificadas directamente: duraciones por tipo de trabajo en `calculateEstimatedDuration()`, horarios y bloques extraordinarios en `isExtraordinarySlot()`, ciudades/rutas en `classifyTravel()`, radio de geocerca y umbrales de alertas, capacidad predeterminada, sectores en HTML/JS y reglas de notificación (40/35 minutos). `Configuracion` contiene solo parte de los valores y no constituye una fuente única validada. Centralizar parámetros operativos con tipo, unidad, rango, default, ámbito de división, versión y auditoría de cambios; no centralizar secretos ni IDs estructurales en una hoja editable.
+
