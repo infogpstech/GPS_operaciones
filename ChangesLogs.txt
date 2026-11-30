@@ -740,3 +740,12 @@
 - H-94/GOS-RV-072: creación OT y contador no evidencian lock/idempotencia en el bloque inspeccionado.
 - Se registraron tareas y trazabilidad documental. No se modificó código funcional ni se ejecutaron pruebas runtime.
 ===============================================================================
+
+
+===============================================================================
+2026-11-30 — GEOCERCA Y FIRMA DE ENTREGA: H-95/H-96
+===============================================================================
+- H-95/GOS-RV-073: automatismo geográfico cambia estado a Instalación completada al salir del área en fase de pruebas; requiere revisión del hito/evidencia.
+- H-96/GOS-RV-074: firma/fecha de cierre se envía al handler OI y no se evidencia persistencia en campos específicos de firma/fecha de entrega OT.
+- Adenda documental a auditoría, tareas, checkpoint, matriz y plan. No se modificó código funcional ni se ejecutaron pruebas runtime.
+===============================================================================
