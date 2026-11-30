@@ -913,3 +913,8 @@ Aceptación: historial muestra todas las órdenes vinculadas al VIN, OI/OT, trab
 GOS-RV-048 — Automatizar y versionar el cierre mensual de horas extra.
 Hallazgo: H-69.
 Aceptación: reporte se genera el primer día del mes sin que un usuario tenga que abrir Administración; proceso idempotente; corrige/recalcula hasta el cierre definido; reportes existentes se actualizan con control de versión/auditoría; solo jefe de división consulta su ámbito y desarrollador el global; pruebas de cruce de mes/año y eventos corregidos.
+
+
+GOS-RV-049 — Completar métricas administrativas con periodos, filtros y configuración.
+Hallazgo: H-70.
+Aceptación: tarjetas muestran el periodo seleccionado; gráfico mensual filtra por año real; distribución de asesores/técnicos permite mes y tipo de trabajo; comparaciones mensuales; tarjetas configurables desde parámetros autorizados; métricas derivadas de eventos reales y no de duraciones ficticias.
