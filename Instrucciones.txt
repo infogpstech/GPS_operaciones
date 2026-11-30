@@ -5378,3 +5378,7 @@ Solicitud original del usuario:
 "Entonces comencemos con los trabajos empecemos ya con la primera etapa del plan de desarrollo y continuamos con el proyecto"
 
 Alcance de continuidad: iniciar Fase 0 / F-33 en la rama v1_work, verificar el estado real de GitHub, leer la normativa y documentos de continuidad, auditar esquema y consumidores, investigar la tecnología y plataformas de referencia antes de implementar. La rama main no debe modificarse.
+
+
+REQUISITO DE F-33 — ESTRUCTURA COMPLETA Y UNIFORME DE CADA HOJA (2026-11-30)
+Cada hoja/pestaña creada por GOS debe tener encabezados completos, normalizados, sin vacíos ni duplicados y con estilo visual uniforme; filtros configurados; y una columna ID propia con formato centralizado, único y estable, independiente del número de fila. Las relaciones entre tablas deben estar declaradas en un registro central con campos origen/destino, cardinalidad, obligatoriedad y reglas de integridad, usando IDs estables. Las tablas independientes deben justificarlo. FindOrCreate debe crear/aplicar estas características de forma idempotente desde el Spreadsheet vacío. El formato exacto de ID y la matriz relacional deben definirse antes de programar; no improvisar.
