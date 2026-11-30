@@ -870,3 +870,37 @@ Completar la revalidación de requisitos restantes y verificar consistencia de t
 
 ### Próximo paso
 Completar evidencia y trazabilidad por subrequisito de PRIMERO–VEINTICINCOAVO y A-01–A-30, cotejando cada afirmación histórica con el consumidor real y una prueba de aceptación reproducible. Después cerrar Gate 0 y comenzar F-33 con SchemaRegistry, IDs, relaciones, FindOrCreate, migraciones e harness mock.
+
+
+## Continuidad — décima pasada Gate 0: investigación FSM (2026-11-30)
+
+### Estado Git previo a este checkpoint
+- HEAD de \`v1_work\`: \`cb074b5ec0cea88d0e718b9bb5c465158bbc2598\`.
+- HEAD de \`main\`: \`be1d051e85f2eb296171e88a5b08a6b9144b5dec\`.
+- Comparación antes de este checkpoint: 334 commits adelante, 0 detrás.
+- No se modificó \`main\`.
+
+### Hallazgo H-84
+- El benchmark funcional de Salesforce Field Service, Dynamics 365, ServiceTitan, Jobber, Odoo y ERPNext está documentado.
+- Faltan muestra comparable de reseñas comerciales actuales y verificación de precios/planes/ediciones. F-31 sigue PARCIAL.
+- Se creó GOS-RV-062.
+
+### Documentación corregida
+- \`plan_investigacion_funciones_FSM_GOS_2026-11-30.md\`: política actual de Drive oficial GOS permitido y CATALOG read-only.
+- \`Auditoria.txt\`: las afirmaciones históricas de prohibición general de Drive GOS quedaron marcadas como supersedidas.
+- \`matriz_trazabilidad_revalidacion_GOS_2026-11-30.md\`: F-31 actualizado con GOS-RV-062.
+- \`ChangesLogs.txt\`: décima pasada registrada.
+
+### Estado
+- Gate 0: **EN CURSO — NO CERRADO**.
+- Hallazgos: H-01 a H-84.
+- Tareas correctivas: GOS-RV-001 a GOS-RV-062.
+- F-33: **NO IMPLEMENTADO**.
+- Código funcional: sin cambios; solo documentación/auditoría.
+- Pruebas mock/runtime: no ejecutadas.
+- No se requiere acceso directo ChatGPT-Google para desarrollo Apps Script ni mocks.
+- Drive oficial GOS permite evidencias/respaldos; GPSpedia/CATALOG read-only.
+- \`main\` intacta.
+
+### Próxima actividad
+Completar verificación de subrequisitos restantes y comprobar consistencia entre matriz, auditoría y tareas. Luego cerrar Gate 0 y empezar F-33 con SchemaRegistry, IDs, relaciones, migraciones, FindOrCreate y harness mock.
