@@ -1180,3 +1180,10 @@ Continuar la revisión de todos los consumidores de Historial_Estados y Log_Rend
 - Nueva decisión/hallazgo H-101 y tarea GOS-RV-079.
 - No se modificó código funcional ni deployments. Gate 0 continúa abierto; F-33 sigue siendo dependencia.
 - Siguiente paso: revisar topología/contratos de los ocho deployments, resolver GOS-RV-040 con esquema de autorización de baja latencia y continuar Gate 0; no saltar F-33.
+
+
+### Registro de commit — regla ServiceRouter
+- Commit que incorporó esta regla y su checkpoint: 078a29211fd00c9bbce5a13238daac4236972998.
+- Rama: v1_work.
+- Verificación posterior: HEAD 078a29211fd00c9bbce5a13238daac4236972998; main permanece en su rama protegida sin modificaciones; comparación 375 adelante / 0 detrás.
+- Alcance: documentación arquitectónica, auditoría, tareas, plan, instrucciones y continuidad. Sin código funcional ni deployments.
