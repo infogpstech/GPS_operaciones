@@ -869,3 +869,7 @@ H-75 MEDIO-ALTO — CONFIG prioriza Script Properties sobre IDs oficiales de có
 
 
 H-76 MEDIO-ALTO — handleCreateClient acepta payload vacío y no detecta duplicados. La UI puede validar, pero el handler permite filas vacías/reintentos duplicados. GOS-RV-055.
+
+
+H-78 ALTO — No hay ciclo de vida de materiales/dispositivos por OT.
+La OT conserva campos puntuales de IMEI/SIM/dispositivo, pero no existe registro de estados ni movimientos solicitado/reservado/entregado/instalado/defectuoso/sustituido/devuelto/faltante; no previene doble instalación lógica. GOS-RV-056. No crear inventario global sin fuente/custodio oficial.
