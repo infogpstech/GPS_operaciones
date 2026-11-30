@@ -963,3 +963,8 @@ Aceptación: cámara solo abre por acción del usuario; tracks se liberan al sal
 GOS-RV-058 — Separar datos públicos del portal de observaciones internas.
 Hallazgo: H-80.
 Aceptación: endpoint del portal devuelve solo lista blanca de datos públicos; observación pública se almacena separada de notas internas y queda vacía por defecto; IMEI/SIM, datos internos, ubicación personal y otras órdenes nunca se exponen; pruebas de contrato con campos internos y payload malicioso.
+
+
+GOS-RV-059 — Implementar ciclo de vida de token del portal.
+Hallazgo: H-81.
+Aceptación: token aleatorio único ligado a orden; acción autorizada de revocar/regenerar con auditoría; token revocado deja de funcionar inmediatamente; expiración configurable si se aprueba; el portal sigue siendo read-only; no exponer tokens en listados generales ni enviarlos a terceros.
