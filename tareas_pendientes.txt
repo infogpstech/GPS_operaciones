@@ -958,3 +958,8 @@ Aceptación: cada dispositivo/material vinculado a OT tiene ID propio, serial/IM
 GOS-RV-057 — Implementar captura de cámara, lector QR y OCR asistido.
 Hallazgo: H-79.
 Aceptación: cámara solo abre por acción del usuario; tracks se liberan al salir/cambiar cámara; QR tiene encuadre, linterna si soportada y fallback manual; OCR es asíncrono, cancelable, editable y requiere confirmación; no enviar fotos a terceros; medir latencia/fluidez en móviles reales; pruebas de permisos, poca luz, reflejos, desenfoque, VIN/serial y QR pequeño.
+
+
+GOS-RV-058 — Separar datos públicos del portal de observaciones internas.
+Hallazgo: H-80.
+Aceptación: endpoint del portal devuelve solo lista blanca de datos públicos; observación pública se almacena separada de notas internas y queda vacía por defecto; IMEI/SIM, datos internos, ubicación personal y otras órdenes nunca se exponen; pruebas de contrato con campos internos y payload malicioso.
