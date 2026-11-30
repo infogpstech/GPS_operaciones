@@ -337,8 +337,8 @@ Se reemplazaron los enunciados activos que todavía decían que Drive GOS estaba
 
 ## 16. Estado actualizado de Gate 0
 
-- Hallazgos de revalidación registrados: H-01 a H-78 en el expediente acumulado y auditorías vinculadas.
-- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-056; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
+- Hallazgos de revalidación registrados: H-01 a H-79 en el expediente acumulado y auditorías vinculadas.
+- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-057; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
 - Gate 0: EN CURSO, no cerrado.
 - F-33: no implementado; es el primer gate técnico.
 - Cambios de código funcional: ninguno.
@@ -502,3 +502,7 @@ Se revisó el alcance F-42: la OT contiene datos puntuales de dispositivo, pero 
 ### H-79 — F-43 Cámara, lector QR y OCR asistido no están implementados
 **Severidad alta.** En `main.js` no se encontró `getUserMedia`, `BarcodeDetector`, ZXing, Tesseract ni ciclo de vida de `MediaStreamTrack`. La recepción utiliza un selector de archivos/fotos y compresión canvas; no hay captura de cámara bajo acción explícita, lector QR con fallback manual ni OCR editable/cancelable. F-43 permanece NO IMPLEMENTADO; no presentar el selector de archivos como lector/cámara/OCR.
 
+
+
+### Cámara, QR y OCR — H-79
+La inspección de main.js confirma que solo hay selector de archivos y compresión canvas; no hay APIs de cámara, lector QR ni OCR. Se añadió GOS-RV-057.
