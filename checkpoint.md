@@ -504,3 +504,42 @@ No se reportan documentos base inaccesibles en esta pasada. No se identificó un
 - Pruebas unitarias/mock/runtime: **NO EJECUTADAS**; no existe harness GOS identificado en el repositorio.
 - Cambios funcionales: **NINGUNO**.
 - Próximo paso: continuar la trazabilidad requisito por requisito, revisar flujos secundarios/handlers restantes y cerrar la matriz Gate 0 antes de abrir cambios funcionales.
+
+
+## Continuidad — ampliación de Gate 0 y trazabilidad de requisitos (2026-11-30)
+
+### Estado Git antes de este registro
+- HEAD de `v1_work`: `ad540b199127e890433d5e88968084417cdb862a`.
+- HEAD de `main`: `be1d051e85f2eb296171e88a5b08a6b9144b5dec`.
+- Comparación: `v1_work` 140 commits adelante, 0 detrás.
+- No se modificó `main`.
+
+### Ampliación de la auditoría
+- Se corrigió la trazabilidad de CATORCEAVO: el requisito está presente dentro de "TAREAS PENDIENTES DE REVISIÓN POR EL MP" en `Instrucciones.txt`, aunque no tiene encabezado numerado independiente.
+- Se inspeccionó el formulario único en `main.js`: campos mínimos para borrador, campos de confirmación, inventario condicional, placa dinámica, servicios, autocompletado de cliente y vehículos, selector de tipo de trabajo.
+- Se confirmó que la expiración de borradores solo se ejecuta desde ciertas peticiones; no se encontró trigger temporal en `gos-core.js`. Se confirmó ausencia de validación de VIN de 17 caracteres en `handleCreateOT`.
+- Se confirmó H-46: `RBAC.isTech()` reconoce `tecnico_exterior`, pero Agenda y Órdenes usan listas de roles distintas que lo excluyen.
+- Se confirmó H-47: `handleSaveOTDetails` escribe cualquier propiedad recibida que coincida con encabezado; `handleCreateOT` no valida VIN de 17 caracteres, unicidad de VIN ni unicidad/formato de ID manual o automático.
+- Se confirmó H-48: `main.js` utiliza "Carlos Ruiz" como fallback para operaciones/representación y hay asignación silenciosa a San Pedro Sula cuando falta sector.
+
+### Registros actualizados
+- `auditoria_revalidacion_integral_2026-11-30.md`: añadidos H-46, H-47 y H-48; precisión sobre CATORCEAVO.
+- `Auditoria.txt`: registrados H-46 a H-48 y corrección de trazabilidad.
+- `tareas_pendientes.txt`: añadidas GOS-RV-024 a GOS-RV-027.
+- `ChangesLogs.txt`: registrado este bloque de trabajo.
+- `README.MD`: retirados enlaces/IDs históricos de recursos y añadido addendum de arquitectura vigente.
+- `arquitectura_estructura_GOS.md`, expediente F-33 y auditoría de preparación: añadidas aclaraciones que sustituyen políticas obsoletas sobre Drive y dependencia del conector Google.
+- `plan_de_trabajo_gos.md`: replanificación Gate 0 basada en hallazgos.
+- No se modificó código funcional.
+
+### Estado actualizado
+- Gate 0: **EN CURSO — NO CERRADO**.
+- Tareas correctivas derivadas de auditoría: GOS-RV-001 a GOS-RV-027, todas pendientes.
+- CATORCEAVO: PARCIAL/DEFECTUOSO; requiere completar validaciones, expiración y criterios dinámicos.
+- F-33: NO IMPLEMENTADO; sigue siendo el primer gate técnico.
+- Pruebas automatizadas/mock/runtime: no ejecutadas; no hay harness GOS identificado.
+- La falta de acceso directo de ChatGPT a Google no bloquea desarrollo ni pruebas mock; no se afirma ejecución runtime real.
+- Drive oficial GOS permite respaldos/evidencias; CATALOG permanece read-only.
+
+### Próximo paso
+Continuar la trazabilidad requisito por requisito de las solicitudes originales y subrequisitos, revisar handlers/consumidores que aún no están cubiertos, y cerrar Gate 0 antes de implementar cambios funcionales. La siguiente pasada debe cubrir especialmente los flujos de recepción/fotografía, dashboard por rol, firmas, tiempos/horas extra, alertas, mapa/ubicaciones, y contratos de servicios externos.
