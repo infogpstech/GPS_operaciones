@@ -105,7 +105,7 @@ En `Instrucciones.txt` no se localizó un bloque dedicado SÉPTIMO. ONCEAVO apar
 **Severidad alta.** El asignador normal usa técnicos de la lista global, no la lista del sector; no verifica skills ni indisponibilidad. `getOptimalTechnicianForJob` no compara score. `isExtraordinarySlot` omite el bloque de 12:00–14:00 entre semana. `handleUnlockSlot` no comprueba propiedad del bloqueo. `handleLockSlot` consulta una hoja Usuarios local no inicializada y puede asignar sector por defecto.
 
 ### H-27 — Seguimiento permanente y geocerca incorrecta
-**Severidad crítica.** `setupGeolocation` inicia `watchPosition` durante `init`, antes de login, sin conservar el watchId ni detenerlo al cerrar sesión. Para cualquier usuario con sesión se envía ubicación de forma continua, incluso sin orden activa. `calculateDistance` devuelve metros, pero `checkArrivalStatus` compara con umbrales 0.2/0.3 (kilómetros), lo que rompe llegada/salida. Contradice F-40 y el diario del técnico: ubicación contextual, con permiso visible y sin seguimiento permanente.
+**Severidad crítica.** `setupGeolocation` inicia `watchPosition` durante `init`, antes de login, sin conservar el watchId ni detenerlo al cerrar sesión. Para cualquier usuario con sesión se envía ubicación de forma continua, incluso sin orden activa. `calculateDistance` devuelve metros, pero `checkArrivalStatus` compara con umbrales 0.2/0.3 y/o `RadioLlegada / 1000`; mezcla metros y kilómetros, por lo que el umbral efectivo no representa los 200/300 metros comentados. Contradice F-40 y el diario del técnico: ubicación contextual, con permiso visible y sin seguimiento permanente.
 
 ### H-28 — Fotos y firmas almacenadas en celdas
 **Severidad alta.** `handleSaveVehicleReception` serializa fotos Base64, daños y calidad en RecepcionVehiculos y Ordenes_Trabajo. No guarda archivos reales en Drive GOS. Esto puede superar límites de celdas/cuotas y dificulta conservar evidencias. Sheets debe almacenar IDs/metadatos/URLs; los binarios deben ir a subcarpetas del Drive oficial GOS.
@@ -123,7 +123,7 @@ En `Instrucciones.txt` no se localizó un bloque dedicado SÉPTIMO. ONCEAVO apar
 **Severidad alta.** No se encontró suite de tests, configuración de build, `package.json` ni manifiesto `appsscript.json` para GOS. `migracion.html` simula progreso visual y rollback; no ejecuta migraciones reales. Las afirmaciones de pruebas en documentos anteriores deben distinguir mock, estática y runtime.
 
 ### H-33 — Documentación contradictoria
-**Severidad media.** README contiene un ID antiguo de Spreadsheet y URLs heredadas AUTH/WRITE/USERS/FEEDBACK. `arquitectura_estructura_GOS.md`, plan F-33 y otros expedientes aún conservan frases que prohíben todo almacenamiento en Drive GOS, contradiciendo la aclaración posterior: respaldos y evidencias sí pueden ir a la carpeta oficial GOS, nunca a CATALOG.
+**Severidad media — CORREGIDO EN DOCUMENTACIÓN ACTIVA, pendiente de barrido final.** En esta sesión se retiraron de README los IDs/URLs históricos y se corrigieron las políticas activas de `arquitectura_estructura_GOS.md`, `plan_de_trabajo_gos.md`, investigación F-33, auditoría de preparación y tareas. Las frases originales permanecen solo como historial cuando documentan solicitudes anteriores, acompañadas por addenda de precedencia: Drive oficial GOS permite respaldos/evidencias; CATALOG es read-only. Falta el barrido final de todos los documentos históricos.
 
 ## 6. Estado F-31 a F-44
 
