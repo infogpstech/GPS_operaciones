@@ -988,3 +988,8 @@ Aceptación: comparar Salesforce Field Service, Dynamics 365, ServiceTitan, Jobb
 GOS-RV-063 — Resolver integridad de sesión y rol almacenados en localStorage.
 Hallazgo: H-85 (relacionado con H-61/GOS-RV-040).
 Aceptación: el rol/sector no puede elevarse modificando localStorage sin detección; definir expiración/renovación y logout; si se mantiene frontend-only, documentar explícitamente el riesgo residual y limitar datos/acciones expuestas; si se autoriza verificación central, hacerla una sola vez en gateway y no en cada handler; pruebas de manipulación de role/sector/id, sesión expirada y logout.
+
+
+GOS-RV-064 — Unificar estado terminal de geocerca y liberar recursos.
+Hallazgo: H-86.
+Aceptación: llegada y salida producen transiciones oficiales del catálogo; finalización automática cierra la orden, registra métricas/historial una sola vez, limpia activeOrder y libera Wake Lock; no dejar estado "Instalación completada" aislado si el terminal oficial es Finalizada; pruebas de llegada, salida, recarga y repetición.
