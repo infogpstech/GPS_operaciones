@@ -923,3 +923,8 @@ Aceptación: tarjetas muestran el periodo seleccionado; gráfico mensual filtra 
 GOS-RV-050 — Centralizar parámetros operativos y eliminar constantes dispersas.
 Hallazgo: H-71.
 Aceptación: duraciones, horarios, cupos, rutas/zonas, tolerancias, geocerca, alertas, estados y checklist se leen de configuración tipada; cada parámetro tiene unidad, rango, default y ámbito; cambios se validan y registran; IDs, secretos y parámetros estructurales no se exponen en hoja editable; pruebas con valores inválidos y configuración por división.
+
+
+GOS-RV-051 — Reducir contención de LockService en doPost.
+Hallazgo: H-72.
+Aceptación: lecturas puras no esperan un lock global; escrituras críticas e inicialización sí usan exclusión mutua en el menor ámbito posible; no hay locks anidados; pruebas de concurrencia mock y estrés verifican ausencia de duplicados y latencia controlada; mantener protección de mutaciones y expiraciones.
