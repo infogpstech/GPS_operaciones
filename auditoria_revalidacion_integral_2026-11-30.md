@@ -404,3 +404,11 @@ La comparación de privilegios utiliza cadenas distintas sin normalizar tildes/a
 
 ### Propiedad de usuarios y aislamiento GPSpedia — H-66
 La inspección de handlers de administración y autenticación confirma que GOS_CORE utiliza la hoja Users de GPSpedia para CRUD y validación de usuarios, mientras que el login UI usa AUTH heredado. Se añadió GOS-RV-045: migrar usuarios a la hoja GOS propia y eliminar escrituras/lecturas de autenticación externas; CATALOG queda exclusivamente read-only para consulta técnica.
+
+
+### H-67 — Portal obtiene la firma desde la OI aunque el flujo la guarda en la OT
+**Severidad media-alta.** `handleGetClientPortalData()` toma `Firma Digital` de la fila de `Ordenes`, pero el formulario de recepción guarda la firma del cliente/técnico mediante `saveOTDetails` en `Ordenes_Trabajo`. No se encontró sincronización de la firma de recepción hacia la columna `Firma Digital` de la OI. El portal puede devolver firma vacía aunque exista en la OT. Definir fuente canónica de cada firma y leerla desde la relación OI↔OT correcta.
+
+### H-68 — Historial por VIN no consulta datos de la Orden de Trabajo ni el equipo instalado
+**Severidad alta.** `handleGetVehicleHistory()` busca coincidencias de VIN en `Ordenes` y relaciona únicamente fotos de `RecepcionVehiculos`. Devuelve datos básicos de OI y tres imágenes; no consulta `Ordenes_Trabajo` para funcionalidades, modelo/serie de dispositivo, IMEI/SIM, firmas, checklist ni cambios de equipo. El historial de vehículo/equipo solicitado queda incompleto y no permite trazabilidad de dispositivos.
+
