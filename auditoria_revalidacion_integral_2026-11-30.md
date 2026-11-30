@@ -265,3 +265,8 @@ El requisito CATORCEAVO sí aparece en `Instrucciones.txt` dentro del bloque `TA
 ### H-50 — Control fotográfico muestra encuadre aprobado sin medirlo y confunde contraste con nitidez
 **Severidad media-alta.** La recepción incluye 11 categorías y comprueba brillo medio y desviación absoluta media de intensidad. El valor de contraste se presenta como "Nitidez", aunque no mide enfoque/resolución; el indicador "Encuadre" aparece como `OK` fijo y no se calcula. La imagen se reduce a un máximo de 400 px y se convierte a JPEG Base64 para guardarse en Sheets. No se demuestra detección de encuadre, enfoque, reflejos, VIN legible ni calidad mínima específica por categoría. Debe tratarse como prevalidación asistida, no como control de calidad real, hasta definir y probar métricas adecuadas.
 
+
+
+### H-51 — Capacidad de agenda devuelve cuatro técnicos aunque no haya ninguno
+**Severidad alta.** `handleGetDivisionTechniciansCount()` devuelve `count: 4` cuando la hoja `Tecnicos` está vacía y también usa `totalTechs.length || 4` si no encuentra técnicos para el sector. Cuenta filas por sector sin una condición verificable de técnico activo. El frontend, además, inicializa `maxTechCount = 4`. En un Spreadsheet vacío la agenda puede permitir hasta cuatro reservas aunque no exista personal registrado, y puede contar técnicos inactivos. La capacidad debe derivarse del roster activo y disponibilidad real; cero técnicos debe producir cero cupos o error explícito, nunca un valor ficticio.
+
