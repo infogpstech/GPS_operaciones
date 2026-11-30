@@ -983,3 +983,9 @@ H-96 ALTO — El cierre "Finalizada" desde UI no está integrado con los campos 
 Evidencia: main.js llama updateOrderStatus con status "Finalizada", firmaDigital y fechaInstalacion; handleUpdateOrderStatus escribe firmaDigital en la columna "Firma Digital" de Ordenes y fechaInstalacion en "Fecha Instalacion". La hoja OT tiene columnas declaradas Firma_Cliente_Entrega y FechaHora_Entrega (evidencia previa H-89), pero el handler de actualización de OI inspeccionado no las persiste en esos campos. La firma recepción tiene otro flujo.
 Riesgo: orden marcada cerrada sin evidencia de entrega sincronizada en registro OT, desalineación de firmas/fechas y trazabilidad administrativa.
 Tarea GOS-RV-074. Aceptación: separar firma recepción/entrega/instalador, registro OT como fuente reconciliada, transacción/idempotencia, precondiciones y comprobación de firma antes de estado Finalizada.
+
+
+H-97 MEDIO/ALTO — El dashboard agrupa "Instalación completada" como estado completado junto a "Finalizada", sin diferenciar el hito técnico del cierre administrativo.
+Evidencia: renderDashboardModule en main.js muestra el conteo "Completadas" filtrando estado OI por "finalizada" o "instalacion completada". Esto contradice el requisito conceptual acordado de que Instalación completada aún debe permanecer pendiente de entrega y que Finalizada corresponde al cierre administrativo. No se observó en este fragmento una métrica separada para pendiente de entrega.
+Riesgo: métricas, carga operativa y seguimiento gerencial pueden reportar como cerradas órdenes que aún esperan entrega y firma del cliente.
+Tarea GOS-RV-075. Aceptación: métricas separadas para ejecución técnica completada, pendiente de entrega y administrativamente finalizada; definición uniforme para dashboard, agenda, reportes y métricas backend; verificación de históricos.
