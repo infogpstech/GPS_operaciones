@@ -44,6 +44,7 @@ Los estados históricos no se aceptan como evidencia. Se clasifican con el estad
 | DÉCIMO — roles y administración | PARCIAL / RIESGO ALTO | Hay RBAC en la interfaz, pero la sesión se restaura desde `localStorage`. Las acciones GOS_CORE son llamadas públicas y varias autorizaciones se basan en `requestorUsername` enviado por el cliente, por lo que puede suplantarse. Este riesgo debe documentarse a la luz de VEINTEAVO, que solicita no repetir validación de sesión en cada servicio; no se debe introducir autenticación compleja sin aprobación. |
 | DOCEAVO — navegación, pantalla inicial y agenda | PARCIAL | Hay navegación y dashboard. `style.css` no tiene breakpoints móviles; solo reglas de impresión. |
 | TRECEAVO — agenda y reservas | PARCIAL / DEFECTUOSO | `isExtraordinarySlot` no considera extraordinario el bloque de 12:00–14:00 de lunes a viernes. La configuración de horarios/cupos sigue dispersa y hay fallbacks hardcodeados. |
+| CATORCEAVO — formulario unificado, borradores y validaciones dinámicas | PARCIAL / DEFECTUOSO | Existe flujo de borrador y expiración al recibir peticiones, pero debe verificarse la obligatoriedad dinámica (inventario/placa/servicio), autocompletado por cliente/VIN y expiración autónoma. No se ha acreditado formulario unificado completo. |
 | QUINCEAVO — separación OI/OT | PARCIAL / DEFECTUOSO | Se crea OT y se valida coincidencia de VIN, pero no longitud de 17 caracteres ni unicidad global de ID manual. La interfaz principal lista OI; la OT no tiene vista completa separada. La creación de OT cambia OI a “Vehículo recibido” antes de completar la recepción. |
 | DIECISEISAVO — independencia, modularidad, offline y UI | PARCIAL / DEFECTUOSO | GOS tiene su Spreadsheet/carpeta propios en configuración, pero el login AUTH y el CRUD de usuarios siguen vinculados a Users de GPSpedia. Seis motores son stubs; no hay Outbox; no hay responsive real; `main.js` sigue siendo monolítico. |
 | DIECISIETEAVO — auditoría y pendientes | PARCIAL | Los archivos existen, pero conservan estados históricos y políticas contradictorias que requieren reconciliación. |
@@ -56,7 +57,7 @@ Los estados históricos no se aceptan como evidencia. Se clasifican con el estad
 | VEINTICUATROAVO — diario del técnico | VERIFICADO COMO DOCUMENTACIÓN | Existe `diario_tecnico_instalador.md` con reglas correctas de privacidad y no hostigamiento. No hay entradas porque aún no se ha compartido una experiencia de campo para registrar. |
 | VEINTICINCOAVO — inicio de implementación | VERIFICADO COMO REGISTRO; GATE 0 EN CURSO | El primer checkpoint fue creado. La auditoría de revalidación integral es ahora la primera actividad; todavía no está cerrada. |
 
-En `Instrucciones.txt` no aparecen bloques numerados SÉPTIMO, ONCEAVO ni CATORCEAVO. No se inventan requisitos para llenar esos huecos; se mantienen las solicitudes reales localizadas en los demás documentos.
+En `Instrucciones.txt` no se localizó un bloque dedicado SÉPTIMO. ONCEAVO aparece con la grafía `ONCEAVI`. CATORCEAVO sí aparece dentro de `TAREAS PENDIENTES DE REVISIÓN POR EL MP` como requisito de formulario OI/OT y debe incluirse en la matriz; no tiene un encabezado numerado independiente. Se revalida su contenido original sin inventar un bloque faltante.
 
 ## 4. Revalidación de tareas técnicas 1–6
 
