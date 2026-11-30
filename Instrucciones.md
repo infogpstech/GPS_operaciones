@@ -322,3 +322,22 @@ Los enlaces e identificadores deberán residir exclusivamente en los archivos de
 > **Si no se verifica, no se considera terminado.**
 
 El incumplimiento de cualquiera de estas etapas invalida el proceso de desarrollo.
+
+
+# Requisitos funcionales adicionales — Benchmark FSM (2026-11-30)
+
+Los requisitos F-34 a F-44 del documento investigacion_referencias_FSM_2026-11-30.md forman parte del alcance técnico aprobado para GOS y deberán incorporarse al plan de desarrollo. Son requisitos pendientes, no implementaciones existentes.
+
+- F-34: consola visual de despacho por estados, calendario, filtros, acciones autorizadas, actualización incremental y aislamiento sectorial.
+- F-35: capacidad, turnos, descansos, ausencias, habilidades y asignación explicable; nunca asignar personal no elegible.
+- F-36: timeline inmutable de órdenes con actor, fecha del servidor y eventos compensatorios.
+- F-37: checklists versionados por servicio/etapa, evidencia y bloqueo de cierre ante requisitos obligatorios faltantes.
+- F-38: historial de vehículo, cliente, orden, dispositivo/serial, técnico e incidencias con relaciones estables.
+- F-39: medición separada de traslado, espera, ejecución y pausas; recomendaciones no modifican configuración sin aprobación.
+- F-40: ubicación contextual, permiso visible, precisión/antigüedad y distancia en metros; geocerca auxiliar, sin seguimiento permanente ni bloqueo por GPS no disponible.
+- F-41: alertas internas con prioridad, deduplicación, agrupación y caducidad; canales externos opcionales.
+- F-42: trazabilidad de materiales y dispositivos por orden; inventario formal requiere fuente y responsable definidos.
+- F-43: ciclo de vida seguro de cámara/QR y OCR asistido, asíncrono, medido y siempre sujeto a confirmación humana.
+- F-44: portal QR con acceso no predecible y limitado a una orden, protección contra enumeración/manipulación y privacidad por campos autorizados.
+
+Las incidencias públicas usadas como evidencia son casos individuales y deberán convertirse en escenarios de prueba, no extrapolarse como fallos generales. No se admitirán dependencias críticas de servicios pagos/cuotas gratuitas, seguimiento permanente ni OCR autoritativo. Cada tarea deberá cumplir el procedimiento de auditoría, registro, respaldo, comparación, pruebas, integridad y Code Review establecido en este documento.

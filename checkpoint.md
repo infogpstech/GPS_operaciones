@@ -192,3 +192,10 @@ Actualizar checkpoint.md en cada commit posterior de v1_work.
 - Solo documentación; no se modificó código ni se ejecutaron pruebas runtime.
 - F-33 sigue como cimiento técnico pendiente; F-34..F-44 registrados, no implementados.
 - Próximo paso: completar auditoría técnica F-33 y esquema/consumidores.
+
+
+## Formalización normativa de requisitos FSM (2026-11-30)
+- Se incorporaron F-34 a F-44 también en Instrucciones.md, que es la fuente normativa vigente.
+- Commit documental anterior: 483b15abd0f3cabc6de13f51094bcb4d5ada5b28.
+- Esta actualización no modifica código funcional; se conserva main sin cambios.
+- Próximo paso técnico sin variación: auditoría completa de F-33.
