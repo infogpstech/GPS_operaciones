@@ -120,6 +120,6 @@
 | A-26 Organización por dominios | Parcial: carpetas existen, pero la lógica principal sigue monolítica y hay duplicados | árbol del repo | GOS-RV-019, 021 |
 | A-27 Servicio Apps Script GOS | Parcial: servicio GOS existe, pero usuarios/auth siguen externos | `services/gos/gos-core.js`, `api-config.js` | GOS-RV-045 |
 | A-28 CATALOG read-only | No cumplido completamente: CRUD de usuarios escribe en GPSpedia; consulta técnica simulada/dataset amplio | `getGpsPediaUsersSheet`, `getCatalogData` | GOS-RV-016, 045 |
-| A-29 Prohibición general de Drive | **SUPERSedida por aclaración posterior del usuario.** Drive oficial GOS sí permite evidencias/archivos/respaldos; CATALOG no. El defecto actual es BackupManager parcial, no el uso de Drive GOS | `BackupManager`, `BackupStorageDestination` | GOS-RV-015, 022 |
+| A-29 Prohibición general de Drive | **SUPEDITADA por aclaración posterior del usuario.** Drive oficial GOS sí permite evidencias/archivos/respaldos; CATALOG no. El defecto actual es BackupManager parcial, no el uso de Drive GOS | `BackupManager`, `BackupStorageDestination` | GOS-RV-015, 022 |
 | A-30 Sanitización documental de IDs/URLs | Parcial: README ya sanitizado; revisar resto de documentos históricos y no añadir recursos directos | README, docs del repo | GOS-RV-022 |
 
