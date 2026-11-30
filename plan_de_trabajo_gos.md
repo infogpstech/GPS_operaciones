@@ -501,3 +501,9 @@ Se generó `matriz_estados_GOS_Gate0_2026-11-30.md` como propuesta de separació
 - H-93/GOS-RV-071: backend debe aplicar FSM/rol/precondición a updateOrderStatus; rechazo de transiciones inválidas y efectos idempotentes.
 - H-94/GOS-RV-072: proteger contador/creación OT ante concurrencia y reintentos, definir cardinalidad OI↔OT y reconciliación multihoja.
 - Estas tareas se incorporan al inventario previo de consumidores; no se implementa funcionalidad antes de Gate 0.
+
+
+## Adenda — geocerca y evidencia de entrega (Gate 0)
+- H-95/GOS-RV-073: evaluar automatismo de salida de geocerca que marca Instalación completada durante pruebas, definir evidencia y transición autorizada.
+- H-96/GOS-RV-074: reconciliar firma/fecha de entrega con campos OT, separando recepción, técnico y entrega.
+- Validar contra matriz FSM, requisitos históricos, roles, reintentos y fallos parciales. Sin implementación hasta Gate 0.
