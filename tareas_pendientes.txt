@@ -596,3 +596,11 @@ GATE DE PREPARACIÓN F-33 — AUDITORÍA 2026-11-30
 Criterio de salida: no iniciar escrituras reales ni declarar F-33 LISTA hasta cerrar todos los bloqueos críticos y contar con pruebas aisladas satisfactorias.
 Informe: auditoria_preparacion_implementacion_F33_2026-11-30.md.
 ================================================================================
+
+
+ACLARACIÓN / CORRECCIÓN DE HALLAZGO — DESTINO DE RESPALDOS (2026-11-30)
+- La restricción no prohíbe guardar respaldos en todo Drive GOS. La carpeta oficial propia del proyecto GOS SÍ puede almacenar respaldos.
+- Está prohibido usar carpetas o recursos de GPSpedia/CATALOG (servicio de consulta técnica) para respaldos, evidencias o archivos operativos de GOS.
+- Auditar BackupStorageDestination/BackupManager: el código revisado usa CONFIG.ROOT_FOLDER_ID y crea/usa la subcarpeta Backups. El patrón es correcto si ROOT_FOLDER_ID efectivo es la carpeta oficial GOS; verificar Script Properties y destino real antes de habilitarlo.
+- No deshabilitar ni eliminar BackupManager por la interpretación anterior. Mantenerlo bloqueado frente a destino no verificado y evitar fallback a CATALOG.
+- La discrepancia README.MD vs fallback SPREADSHEET_ID y la falta de acceso runtime continúan pendientes independientes.
