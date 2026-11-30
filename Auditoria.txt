@@ -895,3 +895,6 @@ H-83 MEDIO-ALTO — F-34 no es una consola única de despacho; dashboard muestra
 
 
 H-84 MEDIO — Benchmark FSM compara funciones, pero no tiene muestra comparable de reseñas comerciales actuales ni precios/planes verificados. El propio documento reconoce esta ausencia. F-31 sigue parcial. GOS-RV-062.
+
+
+H-85 CRÍTICO — AppState guarda el usuario/rol/sector en localStorage y init lo confía sin firma ni caducidad; modificar localStorage permite elevar rol en la UI. Relacionado con conflicto H-61; GOS-RV-063.
