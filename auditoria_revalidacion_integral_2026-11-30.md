@@ -337,8 +337,8 @@ Se reemplazaron los enunciados activos que todavía decían que Drive GOS estaba
 
 ## 16. Estado actualizado de Gate 0
 
-- Hallazgos de revalidación registrados: H-01 a H-79 en el expediente acumulado y auditorías vinculadas.
-- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-057; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
+- Hallazgos de revalidación registrados: H-01 a H-80 en el expediente acumulado y auditorías vinculadas.
+- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-058; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
 - Gate 0: EN CURSO, no cerrado.
 - F-33: no implementado; es el primer gate técnico.
 - Cambios de código funcional: ninguno.
@@ -511,3 +511,7 @@ La inspección de main.js confirma que solo hay selector de archivos y compresi�
 ### H-80 — El portal expone Observaciones internas de la OI como si estuvieran autorizadas
 **Severidad alta.** `handleGetClientPortalData()` entrega el campo `Observaciones` de `Ordenes` como `serv.observaciones`; `portal.html` lo presenta automáticamente con la etiqueta "Observaciones Autorizadas". No existe un campo separado de observación aprobada para el cliente ni un consentimiento/whitelist por dato. Las notas internas pueden incluir información operativa que no debe exponerse al cliente. El portal debe devolver una lista blanca explícita de campos públicos y una observación pública independiente, vacía por defecto.
 
+
+
+### Privacidad del portal — H-80
+La revisión de portal.html confirma que Observaciones internas de OI se muestran al cliente como "Observaciones Autorizadas" sin campo público separado. Se añadió GOS-RV-058.
