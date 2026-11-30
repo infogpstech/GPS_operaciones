@@ -972,3 +972,14 @@ H-94 ALTO — La creación de OT y asignación de numeración no evidencian prot
 Evidencia estática: handleCreateOT lee la configuración de numeración, calcula baseNum+1 y actualiza/crea el registro, luego registra OT. No se observa lock o clave de idempotencia en el bloque inspeccionado; tampoco una comprobación integral de OT ya creada para la misma OI antes de generar número.
 Riesgo: números duplicados, múltiples OT por OI, incrementos inconsistentes o registros parcialmente creados con solicitudes simultáneas/reintentos.
 Tarea: GOS-RV-072. Aceptación: lock backend, regla de cardinalidad OI↔OT (incluyendo excepciones aprobadas), idempotencia/reintentos, transacción/reconciliación multihoja y pruebas concurrentes.
+
+
+H-95 ALTO — La detección geográfica de salida durante pruebas cambia automáticamente el estado de la OI a "Instalación completada" sin evidencia de validación de pruebas o confirmación del técnico.
+Evidencia: en main.js, checkArrivalStatus evalúa activeOrder en estado "Haciendo pruebas"/variantes y, al superar el umbral configurado desde coordenadas, llama markStatus(..., "Instalación completada", observación automática). El flujo de cliente/entrega mostrado en lista depende de ese estado y el estado "Finalizada" se puede disparar desde acciones en lista/formulario, incluyendo envío de firmaDigital y fechaInstalacion a updateOrderStatus.
+Riesgo: salida de geocerca puede completar etapa técnica por inferencia de ubicación; GPS, tolerancias o coordenadas pueden falsear el hito, y no se ve evidencia estructurada de prueba aprobada ni transición validada. Contrastar con el requisito de no finalizar administrativamente la orden por geocerca.
+Tarea GOS-RV-073. Aceptación: geocerca solo registra evento/alerta contextual o flujo aprobado; confirmar manual/estructurado el hito técnico, no inferir éxito de pruebas ni entrega; proteger FSM backend y auditar excepciones/ubicación.
+
+H-96 ALTO — El cierre "Finalizada" desde UI no está integrado con los campos específicos de firma de entrega de OT.
+Evidencia: main.js llama updateOrderStatus con status "Finalizada", firmaDigital y fechaInstalacion; handleUpdateOrderStatus escribe firmaDigital en la columna "Firma Digital" de Ordenes y fechaInstalacion en "Fecha Instalacion". La hoja OT tiene columnas declaradas Firma_Cliente_Entrega y FechaHora_Entrega (evidencia previa H-89), pero el handler de actualización de OI inspeccionado no las persiste en esos campos. La firma recepción tiene otro flujo.
+Riesgo: orden marcada cerrada sin evidencia de entrega sincronizada en registro OT, desalineación de firmas/fechas y trazabilidad administrativa.
+Tarea GOS-RV-074. Aceptación: separar firma recepción/entrega/instalador, registro OT como fuente reconciliada, transacción/idempotencia, precondiciones y comprobación de firma antes de estado Finalizada.
