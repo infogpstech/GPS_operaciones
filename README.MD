@@ -46,9 +46,7 @@ La única integración será mediante los microservicios existentes de GPSpedia 
 
 # Spreadsheet principal
 
-Utilizar exclusivamente el siguiente Spreadsheet.
-
-https://docs.google.com/spreadsheets/d/1IiXxydi02QnVUVwWsEnC5lpB730mASI-6rTsmuI4XhE/edit?usp=drivesdk
+GOS utiliza exclusivamente el Spreadsheet oficial definido en la configuración del servicio Apps Script GOS. El identificador y los parámetros de conexión se mantienen únicamente en el código/configuración que los necesita; no se publican en esta documentación.
 
 ---
 
@@ -56,46 +54,19 @@ https://docs.google.com/spreadsheets/d/1IiXxydi02QnVUVwWsEnC5lpB730mASI-6rTsmuI4
 
 Si alguna hoja requerida no existe:
 
-- Buscar primero mediante una función equivalente a FindOrCreateSheet.
+- Buscar primero mediante una función equivalente a FindOrCreate.
 - Crear únicamente cuando no exista.
-- Nombrar todas las hojas en español.
+- Nombrar las hojas según el esquema canónico documentado.
 - Nunca crear hojas duplicadas.
 - Nunca crear una hoja por registro.
 
 ---
 
-*Microservicios, html, js, y css existentes*
+*Servicios y módulos heredados*
 
-Los siguientes archivos ya existen.
-index.html, add_corte.html, users.html, etc y sus hoja de estilos y de javascript deben de migrar a legacy y crear uno nuevo
+Los archivos heredados se conservan como referencia histórica y de compatibilidad; no deben asumirse como servicios operativos de GOS ni modificarse sin tarea específica.
 
-los microservicios se encuentran en:
-
-services/
-
-estos archivos legacy No deben modificarse.
-
-Únicamente deben utilizarse como referencia para consumir la información necesaria.
-
-AUTH
-
-https://script.google.com/macros/s/AKfycbwATstMSSnuYZMeGEjI7Q5cznO6kA8rqLo7zNZLmu_f29qwcyt4Fucn5VIBdB9tMoRg/exec
-
-CATALOG
-
-https://script.google.com/macros/s/AKfycbxenVjZe9C8-0RiYKLxpGfQtobRzydBke44IM4NdNNjh5VRdlB91Ce9dWvQ2xnDFXk0/exec
-
-WRITE
-
-https://script.google.com/macros/s/AKfycbwgpSXDpF9jW20mqvK8jP9clxs1Gacz-o6caOEBm1hBweAxkBe1lAW9hJTh1fMFcOvP/exec
-
-USERS
-
-https://script.google.com/macros/s/AKfycbxAqyEcAHetH6yN4qccGILL-L3IzMSPVuVJ1kpuO86GqfDXTKP8cHrrB7UkKN1r_0g5/exec
-
-FEEDBACK
-
-https://script.google.com/macros/s/AKfycbwHTr8MSFuNio8rky8tflcErlRlAb1YSH2jmszZp77SM5e_-SVMO2pBU1UmeGOH1Aig/exec
+El servicio propio de GOS se mantiene en `services/gos/`. La configuración de endpoints vive en `Utilidades/api-config.js` y no debe copiarse a documentación. GOS consulta GPSpedia/CATALOG únicamente mediante el contrato read-only vigente; AUTH, WRITE, USERS y FEEDBACK heredados no deben convertirse en dependencias de escritura de GOS.
 
 ---
 
@@ -1138,3 +1109,16 @@ Próxima Versión (v0.5.0)
 - Integración completa con Google Maps.
 - Optimización del sistema de aprendizaje utilizando estadísticas históricas acumuladas.
 - Desacoplamiento definitivo entre GOS y GPSpedia, utilizando GPSpedia exclusivamente como servicio de consulta técnica.
+
+
+---
+
+## Addendum de vigencia — GOS independiente (2026-11-30)
+
+Esta documentación conserva referencias históricas de una etapa inicial. Prevalecen las reglas actuales de `Instrucciones.md`:
+
+- GOS utiliza su propio Spreadsheet, su propia carpeta de Drive y su propio servicio Apps Script.
+- Los IDs y URLs de recursos se mantienen en código/configuración y no se publican en README, auditorías, checkpoints, planes ni ejemplos.
+- GPSpedia/CATALOG es exclusivamente de consulta técnica; GOS no utiliza sus hojas ni servicios de escritura, usuarios o autenticación como fuente operativa.
+- La carpeta oficial GOS sí puede almacenar evidencias, documentos y respaldos. Nunca utilizar CATALOG como destino.
+- La falta de conexión directa de ChatGPT a Google no impide desarrollar Apps Script ni pruebas mock.
