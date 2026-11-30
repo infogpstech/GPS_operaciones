@@ -389,3 +389,19 @@ El usuario confirmó que Spreadsheet y carpeta raíz están vacíos, pero esto n
 Los respaldos de GOS están permitidos en la carpeta oficial de proyecto GOS, dentro de su ubicación dedicada (por ejemplo, `Backups`). La prohibición aplica a las carpetas/recursos de consulta técnica de GPSpedia/CATALOG: no se deben guardar allí respaldos, evidencias ni archivos operativos GOS. CATALOG permanece read-only.
 
 El código actual de `BackupStorageDestination.save()` usa `CONFIG.ROOT_FOLDER_ID` y crea/usa `Backups` bajo esa raíz. No se requiere deshabilitar BackupManager por política; debe verificarse que el valor efectivo de `ROOT_FOLDER_ID` corresponda a la carpeta oficial GOS. Si no se puede verificar, el guardado debe fallar de forma segura y no recurrir a recursos CATALOG. Esta corrección no resuelve la discrepancia independiente del Spreadsheet ni el bloqueo de acceso runtime.
+
+
+## Apertura formal de implementación — 2026-11-30
+
+La etapa de implementación queda formalmente abierta con un Gate 0 obligatorio: revalidación integral de todas las tareas y solicitudes históricas, desde las primeras hasta las más recientes. Ninguna tarea se considerará cumplida solo porque aparezca marcada como completada en documentos anteriores.
+
+**Secuencia de arranque:**
+1. Reauditar todas las solicitudes y tareas históricas, incluidas las completadas.
+2. Contrastar cada requisito con código real, arquitectura, dependencias, consumidores y flujo completo.
+3. Ejecutar pruebas pertinentes y registrar evidencia actual; distinguir pruebas estáticas/mock de ejecución real en Apps Script.
+4. Reclasificar cada requisito y registrar correcciones, regresiones y bloqueos en Auditoria.txt y tareas_pendientes.txt.
+5. Actualizar la secuencia de implementación conforme a los resultados.
+6. Iniciar F-33 como primer gate técnico: esquema declarativo, FindOrCreate, encabezados, estilos, filtros, IDs, relaciones, migraciones e integridad.
+7. No avanzar a funciones posteriores hasta superar las dependencias de F-33 que afecten sus datos y operaciones.
+
+La disponibilidad de los IDs de recursos propios de GOS y del código/servicios Apps Script permite desarrollar sin conexión directa a Google Drive o Google Workspace. Se podrán construir y ejecutar pruebas aisladas/mock y validaciones estáticas. La ejecución real en el entorno de Google se registrará únicamente cuando efectivamente se realice.
