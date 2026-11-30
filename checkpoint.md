@@ -210,3 +210,13 @@ Actualizar checkpoint.md en cada commit posterior de v1_work.
 - La implementación debe reutilizar OI/OT, agenda, turnos, sectores, rotación, ausencias, recepción, historial, dashboard, métricas y PWA; no duplicar fuentes de verdad.
 - La evidencia pública registrada son issues individuales ERPNext #17034, Tesseract.js #611/#148/#101 y ZXing #42/#514/#474; no representan estadísticas. Reseñas comerciales comparables siguen pendientes.
 - Alcance de esta actualización: documentación/planificación, sin código funcional ni pruebas runtime. Próximo paso técnico: auditoría de F-33 y mapa de esquema/consumidores; luego fases descritas en el documento rector.
+
+
+## Directriz transversal añadida — investigación por cada implementación (2026-11-30)
+- Nueva regla: cada tarea de implementación requiere investigación técnica específica antes de modificar código; un benchmark general o una investigación anterior no la sustituye.
+- Debe documentar necesidad y estado real GOS, comportamiento esperado, requisitos funcionales/técnicos, herramienta concreta y su licencia/mantenimiento/compatibilidad/seguridad/privacidad/rendimiento móvil-offline/costos/cuotas, alternativas, retos y mitigaciones.
+- Comparar plataformas de referencia sobre el mismo problema, con fuentes y fechas; diferenciar hechos, pruebas, opiniones y casos individuales.
+- Justificar adoptar, adaptar, desarrollar internamente, usar como referencia o descartar; convertir hallazgos en tareas, arquitectura y pruebas/criterios de aceptación antes de implementar.
+- Si faltan evidencias o decisiones críticas, marcar BLOQUEADA. Investigación previa reutilizable solo tras validar vigencia y aplicabilidad.
+- Plantilla creada: plantilla_investigacion_implementacion.md.
+- Esta actualización es normativa/documental; no modifica código funcional ni declara pruebas runtime.
