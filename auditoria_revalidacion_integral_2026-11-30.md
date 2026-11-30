@@ -170,7 +170,7 @@ En `Instrucciones.txt` no se localizó un bloque dedicado SÉPTIMO. ONCEAVO apar
 - Pruebas automatizadas, mock y runtime: **no ejecutadas**.
 - Código funcional modificado: **ninguno**.
 - `main`: **sin modificaciones**.
-- H-21 a H-81 están registrados en Auditoria.txt y este expediente; GOS-RV-001 a GOS-RV-061 están creadas en tareas_pendientes.txt. Las políticas documentales activas fueron reconciliadas; queda un barrido final y cerrar la matriz requisito→handler→consumidor→prueba.
+- H-21 a H-81 están registrados en Auditoria.txt y este expediente; GOS-RV-001 a GOS-RV-062 están creadas en tareas_pendientes.txt. Las políticas documentales activas fueron reconciliadas; queda un barrido final y cerrar la matriz requisito→handler→consumidor→prueba.
 
 
 ## 10. Segunda pasada estática — comprobaciones de implementación y flujo
@@ -336,7 +336,7 @@ Se reemplazaron los enunciados activos que todavía decían que Drive GOS estaba
 
 ## 16. Estado actualizado de Gate 0
 
-- Hallazgos de revalidación registrados: H-01 a H-83 en el expediente acumulado y auditorías vinculadas.
+- Hallazgos de revalidación registrados: H-01 a H-84 en el expediente acumulado y auditorías vinculadas.
 - Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-059; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
 - Gate 0: EN CURSO, no cerrado.
 - F-33: no implementado; es el primer gate técnico.
@@ -557,3 +557,7 @@ Se contrastó el resultado esperado de F-34 con Dashboard y Agenda: no existe un
 ### H-84 — Benchmark FSM tiene comparación funcional, pero falta muestra de reseñas y verificación comercial actual
 **Severidad media.** `investigacion_referencias_FSM_2026-11-30.md` compara Salesforce Field Service, Dynamics 365, ServiceTitan, Jobber, Odoo y ERPNext, y aporta issues públicos de ERPNext/Tesseract/ZXing. Sin embargo, el propio documento reconoce que no reunió una muestra comparable de reseñas recientes de G2/Capterra/App Stores ni verificó precios/planes/ediciones vigentes. F-31 se mantiene PARCIAL: no inventar puntuaciones ni conclusiones de prevalencia; completar con fecha, versión/plan, muestra, tema y fuente verificable.
 
+
+
+### Investigación comparativa FSM — H-84
+El informe compara funciones y repositorios, pero no contiene muestra de reseñas comerciales actuales ni verificación de precios/planes. Se corrigió también la política de almacenamiento del plan de investigación y se añadió GOS-RV-062.
