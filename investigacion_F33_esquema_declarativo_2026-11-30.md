@@ -239,3 +239,27 @@ El usuario confirmó expresamente que el Spreadsheet de GOS está vacío y la ca
 - Pruebas aisladas con mocks para ambos recursos: PENDIENTE.
 - Prueba runtime de permisos y creación real: PENDIENTE DE ENTORNO/AUTORIZACIÓN.
 - No existe una migración de datos históricos que ejecutar según la confirmación recibida; se mantiene la obligación de no alterar recursos ajenos y de verificar el destino configurado antes de escribir.
+
+
+## 10. Estándar obligatorio por hoja: encabezados, estilos, filtros, ID y relaciones
+
+Por instrucción expresa del usuario, el esquema declarativo de F-33 debe incluir estos elementos para cada hoja, no solo su lista de columnas:
+
+1. **Encabezados normalizados:** nombres canónicos y consistentes, sin encabezados vacíos ni duplicados. Definir reglas de normalización y detección de colisiones.
+2. **Estilo de encabezados:** aplicar automáticamente un diseño uniforme y legible a todas las hojas (tipografía, color, contraste, alineación y énfasis). FindOrCreate debe poder aplicar/reparar el formato sin borrar datos.
+3. **Filtros:** configurar filtros en el rango de encabezados/datos correspondiente, de forma idempotente; contemplar límites de Apps Script y no crear filtros duplicados.
+4. **Columna ID obligatoria:** cada hoja tendrá su propia columna ID, con nombre y formato estandarizados. Los IDs deben ser únicos, estables y ajenos a la posición física de la fila. El estándar exacto de generación (prefijo, UUID o secuencia controlada) debe investigarse y aprobarse centralmente antes de implementarlo; no asumir que el número de fila es un ID.
+5. **Relaciones explícitas:** cada esquema documentará las relaciones con otras tablas cuando correspondan: campo origen/destino, cardinalidad, obligatoriedad, integridad y tratamiento de referencias inválidas. Las referencias usarán IDs estables. Una tabla sin relaciones deberá justificar su independencia; no crear vínculos artificiales.
+
+### Cambios necesarios en el diseño
+- Ampliar cada definición del SchemaRegistry con metadatos de estilo, filtro, clave primaria/ID, restricciones únicas, claves foráneas y reglas de validación.
+- Elaborar una matriz relacional de todas las tablas: origen, campo, destino, campo, cardinalidad, nulabilidad y política de borrado/archivo (sin borrados destructivos por defecto).
+- Revisar todos los consumidores para que consulten columnas por encabezado/contrato y usen IDs estables; registrar excepciones heredadas de índices físicos antes de migrarlas.
+- Garantizar que inicialización repetida no duplique filtros, columnas ID, reglas ni relaciones, y que el formato pueda repararse sin modificar registros.
+
+### Pruebas/criterios de aceptación añadidos
+- Todas las hojas declaradas tienen encabezados completos, normalizados y con estilo consistente.
+- Cada hoja tiene un filtro configurado en el rango correcto.
+- Cada hoja contiene exactamente una columna ID canónica con valores únicos/estables cuando haya registros.
+- Las relaciones previstas están registradas y las referencias se validan; los tests detectan IDs duplicados y referencias huérfanas.
+- Dos o más ejecuciones del inicializador no duplican estilos, filtros, columnas, IDs ni relaciones.
