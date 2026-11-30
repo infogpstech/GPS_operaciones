@@ -270,3 +270,11 @@ El requisito CATORCEAVO sí aparece en `Instrucciones.txt` dentro del bloque `TA
 ### H-51 — Capacidad de agenda devuelve cuatro técnicos aunque no haya ninguno
 **Severidad alta.** `handleGetDivisionTechniciansCount()` devuelve `count: 4` cuando la hoja `Tecnicos` está vacía y también usa `totalTechs.length || 4` si no encuentra técnicos para el sector. Cuenta filas por sector sin una condición verificable de técnico activo. El frontend, además, inicializa `maxTechCount = 4`. En un Spreadsheet vacío la agenda puede permitir hasta cuatro reservas aunque no exista personal registrado, y puede contar técnicos inactivos. La capacidad debe derivarse del roster activo y disponibilidad real; cero técnicos debe producir cero cupos o error explícito, nunca un valor ficticio.
 
+
+
+### H-52 — Marcas de tiempo OI/OT incompletas y métricas de rendimiento con duración ficticia
+**Severidad alta.** El esquema de `Ordenes_Trabajo` declara marcas de recepción, inicio, pruebas, fin, abandono y entrega. En `main.js` solo se escribe `FechaHora_Recepcion`; no se localizaron escrituras de `FechaHora_Inicio`, `FechaHora_Pruebas`, `FechaHora_Fin`, `FechaHora_Abandono` ni `FechaHora_Entrega`. `handleLogPerformance()` lee `FechaHora_Inicio`, pero si está vacío asigna una duración predeterminada de 90 minutos y la utiliza para determinar retraso. Por tanto, el rendimiento y promedios pueden ser ficticios. Además, hay mezcla de `toISOString()` (UTC) con `toTimeString()`/fechas locales en historial, parsing y reportes, sin contrato único de zona horaria.
+
+### H-53 — Reorganización por almuerzo puede reasignar o mover órdenes sin validar conflictos reales
+**Severidad alta.** `handleLunchAndRescheduling()` selecciona el primer técnico alternativo de la división, verifica conflicto por coincidencia exacta de fecha/hora, no por solapamiento de duración/traslado y consulta columnas de `Tecnicos` mediante índices físicos `[1]` y `[5]`. Si no encuentra alterno, modifica la hora de la orden sin recalcular todas las siguientes ni comprobar el nuevo encadenamiento completo. La reasignación y el cambio horario se registran como eventos con estado anterior y nuevo idénticos, sin ID propio. Se requiere motor de planificación con intervalos, duración, traslados, descansos y disponibilidad.
+
