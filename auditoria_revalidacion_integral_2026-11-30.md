@@ -570,3 +570,8 @@ El informe compara funciones y repositorios, pero no contiene muestra de reseña
 
 ### Integridad de sesión — H-85
 La sesión se persiste en localStorage y la UI confía en role/sector sin integridad ni expiración. Se añadió GOS-RV-063 y se vinculó a la decisión H-61/GOS-RV-040; no se debe afirmar que RBAC frontend impide manipulación local.
+
+
+### H-86 — Finalización automática por geocerca usa un estado que no libera la orden ni cierra métricas
+**Severidad crítica.** `checkArrivalStatus()` cambia el estado a `Instalación completada` al salir de la geocerca después de pruebas. Sin embargo, `markStatus()` solo limpia `AppState.activeOrder` y libera Wake Lock para `Finalizada` o `Cancelada`; `handleUpdateOrderStatus()` registra rendimiento/estadísticas únicamente cuando el estado es exactamente `Finalizada`. La finalización automática puede dejar la orden activa en el cliente, mantener Wake Lock y no registrar métricas. Unificar catálogo y transición terminal, o mapear la acción automática al estado terminal oficial con auditoría.
+
