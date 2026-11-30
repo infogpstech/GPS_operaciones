@@ -933,3 +933,8 @@ Aceptación: lecturas puras no esperan un lock global; escrituras críticas e in
 GOS-RV-052 — Exigir contraseña actual en cambio propio y separar restablecimiento administrativo.
 Hallazgo: H-73.
 Aceptación: changePassword rechaza ausencia de contraseña actual; el usuario solo puede cambiar su propia contraseña con confirmación; el restablecimiento administrativo es acción separada, restringida a roles autorizados y registrada; no se implementa revalidación de sesión en cada servicio; pruebas de omisión, contraseña incorrecta, usuario ajeno y restablecimiento autorizado.
+
+
+GOS-RV-053 — Persistir configuración operativa y separar parámetros estructurales.
+Hallazgo: H-74.
+Aceptación: cambios de preferencias locales se guardan en Configuracion con ámbito de división y se recuperan tras recargar; UI muestra éxito solo tras respuesta confirmada; valores tipados y validados; RootFolderId y otros IDs estructurales no aparecen como campos editables ni pueden cambiarse desde la hoja operativa; pruebas de persistencia y permisos por rol/división.
