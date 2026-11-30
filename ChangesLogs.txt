@@ -455,3 +455,11 @@
 - Creado diario_tecnico_instalador.md para registrar futuras experiencias de campo narradas por el usuario, resumidas, organizadas y anonimizadas por defecto.
 - Casos públicos documentados como ejemplos individuales, no estadísticas; reseñas comerciales comparables quedan pendientes.
 - Documentación únicamente; F-33 continúa como gate técnico. Sin cambios de código funcional ni pruebas runtime.
+
+
+## [2026-11-30] Investigación técnica obligatoria para cada implementación
+- Incorporada regla transversal para investigar cada tarea de implementación de forma específica antes de modificar código.
+- Se exige documentar comportamiento esperado, requisitos funcionales/técnicos, estado y dependencias GOS, herramienta/tecnología, licencia, mantenimiento, compatibilidad, seguridad, privacidad, rendimiento móvil/offline, costos/cuotas y alternativas.
+- Se exige comparar soluciones de plataformas de referencia, documentar retos/mitigaciones y definir pruebas/criterios de aceptación.
+- Creada plantilla_investigacion_implementacion.md.
+- Investigación insuficiente bloquea la implementación; sin cambios funcionales ni pruebas runtime en esta actualización.
