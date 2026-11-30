@@ -1240,3 +1240,12 @@ Las versiones anteriores se conservan íntegramente como blobs Git en el HEAD pa
 2. Resolver GOS-RV-040/045 y la autorización de baja latencia antes de habilitar operaciones sensibles.
 3. Cerrar Gate 0 y después avanzar a F-33 con SchemaRegistry, IDs, relaciones, migraciones y pruebas mock.
 4. Mantener GOS-RV-079 como arquitectura aprobada pero pendiente de implementación; diseñar contratos y ServiceRouter sin cambiar endpoints hasta cumplir sus dependencias.
+
+
+### Registro de commit — reconciliación de topología ServiceRouter
+- Commit de actualización documental: `10a9e98c63c3341e72880ecc4374474ab64023b1`.
+- Mensaje: docs(gos): reconcile independent service topology.
+- Rama: v1_work; HEAD previo: `505eef3cd91d098ea5d9ece07d3d485fbb392323`.
+- Archivos: arquitectura_servicios_GOS.md, plan_de_trabajo_gos.md, tareas_pendientes.txt, Auditoria.txt, arquitectura_estructura_GOS.md, ChangesLogs.txt y checkpoint.md.
+- Code review documental: se revisó el diff; cambios limitados a alinear la topología aprobada, propiedad de datos y evidencia del ServiceRouter actual. No se modificó código funcional.
+- Verificación posterior al commit 10a9: main continúa en `be1d051e85f2eb296171e88a5b08a6b9144b5dec`; comparación reportó 377 commits adelante y 0 detrás.
