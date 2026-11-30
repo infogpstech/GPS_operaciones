@@ -775,3 +775,9 @@ Alcance:
 - Verificar autocompletado por cliente: un vehículo completa los datos; varios vehículos dejan la selección del vehículo sin asumir uno.
 - Eliminar fallbacks de identidad/nombre de usuario de demostración.
 Aceptación: pruebas de borrador mínimo, confirmación completa/incompleta, vencimiento exacto, liberación de cupo, cliente con 0/1/múltiples vehículos, cliente con/sin inventario, Tracklink/Controlcar y VIN de 16/17/18 caracteres.
+
+
+GOS-RV-025 — Unificar roles y restricciones de sector para Técnico/Técnico exterior.
+Hallazgo: H-46.
+Alcance: RBAC, Agenda, Órdenes y cualquier vista con filtrado por rol/sector. Sustituir listas de roles repetidas por una clasificación central; asegurar que tecnico_exterior reciba el mismo alcance operativo de técnico cuando corresponda.
+Aceptación: pruebas por rol (tecnico, técnico, instalador, tecnico_exterior, jefe, asesor, desarrollador) verifican visibilidad de sectores, órdenes y acciones; Técnico exterior no puede cambiar a otros sectores ni consultar órdenes fuera del alcance autorizado.
