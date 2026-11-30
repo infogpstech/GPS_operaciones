@@ -983,3 +983,8 @@ Aceptación: una vista unificada de OI/OT por estados; filtros por fecha/estado/
 GOS-RV-062 — Completar benchmark comparativo FSM y muestra de reseñas.
 Hallazgo: H-84.
 Aceptación: comparar Salesforce Field Service, Dynamics 365, ServiceTitan, Jobber, Odoo y ERPNext por funciones relevantes a GOS; verificar planes/precios/licencias con fecha y edición; recopilar una muestra documentada de reseñas actuales de fuentes accesibles (G2/Capterra/App Stores cuando sea posible), etiquetar tema y limitación; separar experiencia anecdótica de patrón; no inventar calificaciones ni promedios; traducir hallazgos a decisiones adoptar/adaptar/aplazar/descartar.
+
+
+GOS-RV-063 — Resolver integridad de sesión y rol almacenados en localStorage.
+Hallazgo: H-85 (relacionado con H-61/GOS-RV-040).
+Aceptación: el rol/sector no puede elevarse modificando localStorage sin detección; definir expiración/renovación y logout; si se mantiene frontend-only, documentar explícitamente el riesgo residual y limitar datos/acciones expuestas; si se autoriza verificación central, hacerla una sola vez en gateway y no en cada handler; pruebas de manipulación de role/sector/id, sesión expirada y logout.
