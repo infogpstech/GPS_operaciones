@@ -12,7 +12,7 @@
 | PRIMERO | Arquitectura independiente, modularización y separación de servicios | Parcial/defectuoso | \`main.js\`, \`services/gos/gos-core.js\`, \`Motores de negocio/*\`, \`Utilidades/api-config.js\` | Monolito, motores stub, AUTH/USERS heredados y escritura externa a GPSpedia | GOS-RV-019, 021, 045 |
 | SEGUNDO | Formulario OI/OT y registro de clientes/vehículos | Parcial/defectuoso | \`main.js\` formulario y submit; \`handleCreateOrder\`, \`handleCreateClient\`, \`handleCreateOT\` | Validaciones condicionales incompletas, VIN/IDs, alta de clientes sin validación ni deduplicación | GOS-RV-024, 026, 055 |
 | TERCERO | Agenda, cupos, disponibilidad, turnos y asignación | Defectuoso | \`renderAgendaModule\`, \`renderOrdersModule\`, \`handleLockSlot\`, \`handleUnlockSlot\`, \`handleGetDivisionTechniciansCount\`, \`handleAutoAssignTechnical\`, despachador | Capacidad ficticia, filtros/roles, propiedad de cupos, asignación no elegible y planificación incompleta | GOS-RV-007, 008, 030, 032, 036, 041, 042, 043 |
-| CUARTO | Roles y permisos por perfil/división | Defectuoso/riesgo alto | \`RBAC\`, \`showMainView\`, \`loadSection\`, Agenda, Órdenes, Administración y handlers de usuarios | Menú visible por rol incompleto, técnico ve órdenes de compañeros, asesor ve otras divisiones, alias inconsistentes, GOS usa Users de GPSpedia | GOS-RV-039, 040, 041, 042, 043, 044, 045 |
+| CUARTO | Roles y permisos por perfil/división | Defectuoso/riesgo alto | \`RBAC\`, \`showMainView\`, \`loadSection\`, Agenda, Órdenes, Administración y handlers de usuarios | Menú visible por rol incompleto, técnico ve órdenes de compañeros, asesor ve otras divisiones, alias inconsistentes, GOS usa Users de GPSpedia | GOS-RV-039, 040, 041, 042, 043, 044, 045, 063 |
 | QUINTO | Dashboard, métricas y reportes por rol | Parcial/defectuoso | \`renderDashboardModule\`, \`renderMetricasTab\`, \`renderDesempenoTab\`, \`handleGetTechnicianMetrics\` | Métricas sin filtro de periodo/año/tipo; duraciones ficticias; roles/sectores incompletos | GOS-RV-031, 049, 050 |
 | SEXTO | Geolocalización contextual, llegada y salida | Defectuoso | \`setupGeolocation\`, \`checkArrivalStatus\`, \`calculateDistance\`, \`handleUpdateTechnicianLocation\` | Seguimiento sin ciclo de vida/orden activa y unidades mezcladas | GOS-RV-009, 034 |
 | SÉPTIMO | No se localizó bloque numerado dedicado | No se inventa | \`Instrucciones.txt\` completo | Mantener el hueco de numeración sin fabricar requisitos | N/A |
@@ -113,7 +113,7 @@
 | A-19 FindOrCreate, headers, filtros y estilo | No cumplido: solo crea/estiliza hojas nuevas; no repara ni normaliza existentes | `findOrCreateSheet`, `getHeaderMap` | GOS-RV-005 |
 | A-20 Relaciones referenciales | No implementado: relaciones por nombres/texto, sin catálogo formal de FK/cardinalidad | tablas OI/OT/Usuarios_Sectores/Clientes | GOS-RV-005 |
 | A-21 IDs prefijados/compactos | Parcial: contador existe, pero varias tablas sin ID y sin unicidad histórica | `getNextId`, encabezados de tablas | GOS-RV-037 |
-| A-22 Rol Desarrollador | Parcial/defectuoso: admin no tiene guard al entrar y permisos globales no están centralizados | `RBAC`, `loadSection`, `renderAdminModule` | GOS-RV-028, 039, 043, 044 |
+| A-22 Rol Desarrollador | Parcial/defectuoso: admin no tiene guard al entrar y permisos globales no están centralizados | `RBAC`, `loadSection`, `renderAdminModule` | GOS-RV-028, 039, 043, 044, 063 |
 | A-23 UI compacta/iconografía | Parcial: estilos inline dispersos y navegación sin adaptación por rol/dispositivo | `main.js`, `index.html`, CSS | GOS-RV-018, 019, 039 |
 | A-24 CSS centralizado | No cumplido: muchos estilos inline; style.css no define breakpoints | `main.js`, `style.css` | GOS-RV-018, 019 |
 | A-25 Funciones JS únicas/modularización | No cumplido: responsabilidades UI/estado/API mezcladas; motores stub | `main.js`, motores | GOS-RV-019 |
@@ -162,3 +162,7 @@ Esta sección identifica el consumidor real y separa lo que existe de lo que fal
 ### Decisión de auditoría
 
 F-34–F-44 quedan trazados a sus consumidores y tareas, pero siguen pendientes de corrección y pruebas. Esta matriz no cierra Gate 0. El siguiente trabajo es completar la evidencia por subrequisito de PRIMERO–VEINTICINCOAVO y A-01–A-30, revisar dependencias y demostrar cobertura antes de aprobar F-33.
+
+
+### Adenda — H-85 / GOS-RV-063
+La sesión frontend se almacena en localStorage editable y el rol se confía sin integridad/expiración. El requisito debe resolverse junto con GOS-RV-040; no atribuir seguridad de solicitudes directas a un guard visual.
