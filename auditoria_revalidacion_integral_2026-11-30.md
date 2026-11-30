@@ -368,3 +368,8 @@ H-60 confirma que todos los enlaces de módulos salvo Administración están vis
 
 ### Corrección de cobertura del rol Técnico — H-62
 Se comparó la matriz de roles original con Agenda, Órdenes y Dashboard: solo el Dashboard filtra por técnico asignado; Agenda y Órdenes filtran por sector. Se creó GOS-RV-041 para limitar vistas de técnico a sus asignaciones y su agenda, sin quitar las vistas ampliadas autorizadas a jefatura.
+
+
+### H-63 — Asesor de ventas puede consultar Agenda y Órdenes de otras divisiones
+**Severidad alta.** `renderAgendaModule()` solo limita pestañas para roles que reconoce como técnicos; cualquier usuario no técnico, incluido Asesor, recibe botones para todas las divisiones. `renderOrdersModule()` filtra por sector únicamente a técnicos y deja a asesores la lista global. El requisito limita al Asesor a crear/gestionar sus órdenes y cupos de su propia división, salvo autorización de jefatura. Centralizar matriz de alcance por rol: Jefe/Desarrollador con vista ampliada autorizada; Asesor restringido a su división y a sus propios cupos; Técnico a sus asignaciones.
+
