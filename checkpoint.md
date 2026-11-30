@@ -730,3 +730,42 @@ Completar trazabilidad de los requisitos pendientes de los módulos de administr
 
 ### Próximo paso
 Continuar inspección de handlers restantes y completar trazabilidad de cada requisito histórico. Priorizar contratos de clientes/técnicos, permisos por rol, portal/QR, consulta CATALOG, evidencias y respaldo. Al cerrar Gate 0, comenzar F-33 con IDs oficiales de código, SchemaRegistry, relaciones, FindOrCreate y pruebas mock.
+
+
+## Continuidad — octava pasada Gate 0: F-42, F-43 y portal (2026-11-30)
+
+### Estado Git previo a este checkpoint
+- HEAD de \`v1_work\`: \`967134a09d7605506b2a8ce28099be8f72e24fe7\`.
+- HEAD de \`main\`: \`be1d051e85f2eb296171e88a5b08a6b9144b5dec\`.
+- Comparación antes de este checkpoint: 299 commits adelante, 0 detrás.
+- No se modificó \`main\`.
+
+### Nuevos hallazgos H-78 a H-81
+- H-78: no hay ciclo de vida de materiales/dispositivos por OT; existen campos puntuales de IMEI/SIM, pero no movimientos/estados ni prevención de doble instalación.
+- H-79: F-43 no está implementado; no hay getUserMedia, lector QR ni OCR; solo selector de archivos y compresión canvas.
+- H-80: el portal expone Observaciones internas de OI como "Observaciones Autorizadas", sin campo público separado.
+- H-81: el token del portal no tiene revocación/regeneración/expiración.
+
+### Tareas y ajustes
+- Se añadieron GOS-RV-056 a GOS-RV-059.
+- \`Auditoria.txt\` y \`tareas_pendientes.txt\` actualizados.
+- \`plan_de_trabajo_gos.md\` sincronizado hasta GOS-RV-059.
+- \`auditoria_revalidacion_integral_2026-11-30.md\` actualizada hasta H-81 y 59 tareas.
+- Se amplió GOS-RV-017 con noindex/nofollow en la página final del portal.
+- Se refinó GOS-RV-032 para considerar retraso, almuerzo y traslados; GOS-RV-006 para idempotencia de estados; GOS-RV-007 para asignación manual y automática.
+- \`ChangesLogs.txt\` registra la octava pasada.
+- No se modificó código funcional.
+
+### Estado de Gate 0
+- Gate 0: **EN CURSO — NO CERRADO**.
+- Hallazgos acumulados: H-01 a H-81.
+- Tareas correctivas: GOS-RV-001 a GOS-RV-059.
+- F-33: **NO IMPLEMENTADO**.
+- Código funcional modificado: ninguno.
+- Pruebas mock/runtime: no ejecutadas; no se encontró harness GOS.
+- No se requiere acceso directo ChatGPT-Google para desarrollar Apps Script ni mocks.
+- Drive oficial GOS permite evidencias y respaldos; GPSpedia/CATALOG read-only.
+- \`main\` permanece intacta.
+
+### Próxima actividad
+Completar trazabilidad de F-34 a F-44 y requisitos históricos pendientes, consolidar el mapa requisito → archivo/handler → consumidor → prueba, y cerrar Gate 0. Luego iniciar F-33 con IDs oficiales, esquema declarativo, relaciones, migraciones y harness mock.
