@@ -488,3 +488,8 @@ Se confirmó que CONFIG prioriza Script Properties sobre los IDs oficiales de fa
 
 ### Integridad de clientes — H-76
 Se verificó que el handler de alta de clientes no exige datos mínimos ni detecta duplicados; se añadió GOS-RV-055.
+
+
+### H-78 — No existe trazabilidad de ciclo de vida de dispositivos/materiales por OT
+**Severidad alta.** `Ordenes_Trabajo` contiene campos puntuales para dispositivo, IMEI/SIM y datos de instalación, pero no hay un registro de movimientos por OT ni estados solicitado/reservado/entregado/instalado/defectuoso/sustituido/devuelto/faltante. No se impide que un mismo serial/IMEI figure instalado en dos vehículos y no existe evento de retiro/reemplazo/devolución. Esto no exige crear un inventario global duplicado: primero se requiere trazabilidad de cada equipo/material asociado a OT; el stock formal queda pendiente de fuente oficial y custodio definidos.
+
