@@ -337,8 +337,8 @@ Se reemplazaron los enunciados activos que todavía decían que Drive GOS estaba
 
 ## 16. Estado actualizado de Gate 0
 
-- Hallazgos de revalidación registrados: H-01 a H-64 en el expediente acumulado y auditorías vinculadas.
-- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-043; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
+- Hallazgos de revalidación registrados: H-01 a H-65 en el expediente acumulado y auditorías vinculadas.
+- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-044; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
 - Gate 0: EN CURSO, no cerrado.
 - F-33: no implementado; es el primer gate técnico.
 - Cambios de código funcional: ninguno.
@@ -391,3 +391,7 @@ Se contrastó la regla de privilegios con el formulario de órdenes y RBAC. El f
 ### H-65 — Alias de roles no normalizados: Jefe de División puede perder privilegios y Supervisor hereda permisos de Asesor
 **Severidad alta.** Las comparaciones de rol se hacen con `toLowerCase()` pero sin normalizar acentos ni alias. `RBAC.isJefe()` reconoce `jefe de division` sin tilde, pero no `jefe de división`; `showMainView()` y `renderAgendaModule()` usan listas distintas que ni siquiera incluyen el alias completo. A la vez, `RBAC.isAsesor()` incluye `supervisor`, rol que no está definido en la matriz original, y le concede permisos de Asesor. Centralizar catálogo de roles, normalización de acentos/espacios/guiones y matriz explícita; los roles no definidos no deben heredar privilegios por aproximación.
 
+
+
+### Normalización de roles — H-65
+La comparación de privilegios utiliza cadenas distintas sin normalizar tildes/alias; se registró GOS-RV-044 para catálogo y matriz central.
