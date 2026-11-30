@@ -92,3 +92,23 @@ Actualizar checkpoint.md en cada commit posterior de v1_work.
 - Riesgo conocido: serialización de consultas que pueden inicializar hojas; revisar rendimiento y no excluir getters con efectos secundarios.
 - Pendiente ejecutar node --check y pruebas automatizadas de éxito, excepción y timeout; la prueba real de concurrencia requiere Apps Script.
 - Próximo paso exacto: validar este cambio; luego continuar con autenticación por tokens y hash seguro, sin saltar la migración de sesiones.
+
+
+## Validación del commit 34f12b669192c4f7d1e472d9723b5de463c76753
+- Prueba Node del wrapper doPost: PASS.
+  - waitLock recibió exactamente 10000 ms.
+  - releaseLock se ejecutó tras éxito.
+  - releaseLock se ejecutó tras excepción del handler.
+  - getTechnicalConsultation no adquirió lock por ser transformación pura.
+  - timeout impidió ejecutar handler y devolvió error.
+- La sintaxis del bloque doPost se verificó con node --check.
+- Prueba real con LockService/SpreadsheetApp en Apps Script: pendiente; no se afirma concurrencia real certificada.
+
+## Nuevo hallazgo de seguridad y aislamiento
+- Login frontend usa endpoint AUTH externo.
+- gos_session almacena el objeto de usuario en localStorage y se restaura sin token validado por servidor.
+- getGpsPediaUsersSheet() abre Users en GPSPEDIA_SPREADSHEET_ID; CRUD y verificación de contraseñas operan sobre ese Spreadsheet.
+- handleGetTechnicalConsultation es una respuesta simulada por reglas del payload, no consulta CATALOG.
+- No migrar automáticamente a una hoja Usuarios vacía: primero debe definirse una importación autorizada a GOS sin consultar AUTH/USERS ni hojas de GPSpedia.
+- Tareas 2.2/2.3 quedan pendientes hasta disponer de cuentas en el Spreadsheet propio de GOS.
+- Próximo paso: auditar estructura/encabezados de la hoja Usuarios esperada en GOS y definir una migración de credenciales sin exponer contraseñas; mantener intacta la autenticación actual hasta tener plan reversible.

@@ -438,3 +438,28 @@ Pruebas requeridas:
 - exclusión de getTechnicalConsultation
 - prueba real concurrente en Apps Script pendiente
 ================================================================================
+
+
+================================================================================
+HALLAZGO CRÍTICO ADICIONAL — AUTENTICACIÓN Y DEPENDENCIA DE USUARIOS GPSpedia
+================================================================================
+Fecha: 2026-11-29
+Evidencia:
+1. main.js ejecuta routeAction('AUTH', 'login', { username, password }); el endpoint AUTH no pertenece al GOS_CORE.
+2. AppState.setUser guarda el objeto completo del usuario en localStorage bajo gos_session.
+3. init() restaura el usuario directamente desde localStorage y muestra la aplicación sin validar una sesión vigente en el servidor.
+4. services/gos/gos-core.js define getGpsPediaUsersSheet() como SpreadsheetApp.openById(GPSPEDIA_SPREADSHEET_ID).getSheetByName("Users").
+5. handleGetUsersList, getUserRole, handleCreateUser, handleUpdateUser, handleDeleteUser, handleVerifyPassword y handleChangePassword consultan o modifican esa hoja.
+6. Por tanto, GOS no mantiene actualmente su propio repositorio de usuarios; algunas operaciones administrativas escriben directamente en el Spreadsheet de GPSpedia, contrariando la independencia solicitada.
+7. handleGetTechnicalConsultation no consulta CATALOG: calcula respuestas predeterminadas Sí/No a partir del payload recibido. Debe tratarse como lógica heredada/simulada y no como fuente técnica autorizada.
+Impacto:
+- Suplantación de identidad posible al enviar requestorUsername arbitrario.
+- Sesión de cliente persistida sin expiración ni validación del servidor.
+- Dependencia y escritura de datos de usuarios en el Spreadsheet de GPSpedia.
+- La capa de consulta técnica backend contiene un handler que no obtiene información del catálogo.
+Decisión de seguridad:
+- No sustituir todavía getGpsPediaUsersSheet() por una hoja vacía de GOS: bloquearía a usuarios existentes y podría perder acceso administrativo.
+- No implementar login tokenizado hasta definir una migración controlada de las cuentas a la hoja Usuarios del Spreadsheet propio de GOS.
+- La migración no debe consultar AUTH/USERS ni leer/escribir hojas de GPSpedia; se requiere una fuente de importación autorizada hacia GOS.
+- Mantener CATALOG como única integración técnica permitida y retirar el handler simulado cuando el flujo real esté validado.
+================================================================================

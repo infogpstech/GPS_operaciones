@@ -381,3 +381,10 @@
 - Añadido LockService central en doPost con waitLock(10000) y liberación en finally.
 - Se protegen también handlers de lectura con efectos de inicialización/escritura indirecta.
 - Pendientes pruebas automatizadas y prueba real concurrente en Apps Script.
+
+
+### Auditoría de autenticación e independencia
+- Confirmado que el login usa AUTH y la sesión cliente se conserva en localStorage sin validación de token.
+- Confirmado que el CRUD de usuarios y la verificación de contraseñas utilizan la hoja Users del Spreadsheet de GPSpedia.
+- Confirmado que handleGetTechnicalConsultation no consulta CATALOG y genera respuestas por reglas locales.
+- Se documentó la dependencia de migración antes de modificar el acceso de usuarios para evitar bloquear cuentas existentes.

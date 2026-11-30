@@ -278,3 +278,25 @@ ACTUALIZACIÓN DE ESTADO — TAREA 2.1 LOCKSERVICE 2026-11-29
 - Pruebas unitarias de lock y prueba real de concurrencia en Apps Script pendientes.
 Estado: IMPLEMENTACIÓN INICIADA; no marcar como certificada hasta completar pruebas.
 ================================================================================
+
+
+================================================================================
+ACTUALIZACIÓN DE AUDITORÍA — AUTENTICACIÓN E INDEPENDENCIA 2026-11-29
+================================================================================
+Nuevos hallazgos verificados:
+- main.js autentica mediante el endpoint externo AUTH.
+- La sesión se conserva como objeto de usuario en localStorage y se restaura sin validación de token en servidor.
+- getGpsPediaUsersSheet() abre la hoja Users del Spreadsheet de GPSpedia.
+- CRUD de usuarios, verificación de contraseña y cambio de contraseña utilizan esa hoja externa.
+- handleGetTechnicalConsultation devuelve capacidades por reglas predeterminadas del payload y no consulta CATALOG.
+
+Impacto: la independencia de GOS no está cumplida para usuarios/autenticación y existe spoofing por requestorUsername.
+
+Restricción de migración: no cambiar directamente la fuente de usuarios a una hoja GOS vacía. Primero debe existir una migración autorizada de cuentas hacia el Spreadsheet propio, sin usar AUTH/USERS ni leer o escribir datos de GPSpedia. No habilitar nuevos tokens hasta disponer de datos y pruebas de login.
+
+Estado de tareas:
+- 2.1 LockService: implementación en doPost; pruebas automatizadas de control de lock aprobadas; prueba concurrente real de Apps Script pendiente.
+- 2.2 Tokens: pendiente y bloqueada por migración segura de usuarios.
+- 2.3 Salt/HMAC: pendiente; coordinar con la migración de credenciales y evitar bloqueo de usuarios.
+- 6.1 CATALOG: parcial; el flujo frontend consume CATALOG, pero endpoints legacy siguen declarados y existe handler backend simulado que no debe considerarse fuente válida.
+================================================================================
