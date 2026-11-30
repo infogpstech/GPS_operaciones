@@ -475,3 +475,6 @@
 - Actualizados checkpoint, plan, tareas, auditoría y arquitectura.
 - Conector Google Drive/Sheets no disponible por política administrativa; hoja real no inspeccionada.
 - Sin cambios de código funcional ni pruebas runtime. F-33 bloqueada para migración real hasta verificar datos y definir respaldo autorizado fuera de Drive GOS.
+
+
+[2026-11-30] F-33: se registra confirmación del usuario de que Spreadsheet y carpeta Drive GOS están vacíos. Se amplía FindOrCreate para crear desde código la estructura declarativa de hojas/encabezados y la jerarquía de carpetas Drive, con inicializadores separados, idempotencia, reintentos y pruebas desde cero. La creación de carpetas no cambia la restricción de almacenamiento de documentos/evidencias/respaldos. Solo documentación; sin cambios de código ni pruebas runtime.
