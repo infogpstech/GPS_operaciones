@@ -388,3 +388,11 @@
 - Confirmado que el CRUD de usuarios y la verificación de contraseñas utilizan la hoja Users del Spreadsheet de GPSpedia.
 - Confirmado que handleGetTechnicalConsultation no consulta CATALOG y genera respuestas por reglas locales.
 - Se documentó la dependencia de migración antes de modificar el acceso de usuarios para evitar bloquear cuentas existentes.
+
+
+### Requisito de alcance — autenticación básica y consultas GPSpedia read-only
+- Registrado requisito expreso: sin revalidación repetida de sesión en cada servicio; conservar privilegios tras login.
+- Seguridad limitada a login básico, hash+salt y bloqueo temporal por intentos fallidos.
+- GPSpedia se consulta solo mediante nueve estructuras/URLs read-only; GOS no escribe allí.
+- Delimitadas las funciones GOS a despacho y operaciones de técnicos/órdenes/agenda.
+- Cancelada la propuesta de tokens complejos y autenticación servicio-a-servicio.

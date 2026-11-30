@@ -300,3 +300,14 @@ Estado de tareas:
 - 2.3 Salt/HMAC: pendiente; coordinar con la migración de credenciales y evitar bloqueo de usuarios.
 - 6.1 CATALOG: parcial; el flujo frontend consume CATALOG, pero endpoints legacy siguen declarados y existe handler backend simulado que no debe considerarse fuente válida.
 ================================================================================
+
+
+================================================================================
+REQUISITO NUEVO Y REPRIORIZACIÓN — 2026-11-29
+================================================================================
+Autenticación: reducir a login básico. No agregar revalidación de sesión en cada servicio, tokens complejos ni llamadas de validación entre servicios. Mantener rol/privilegios de la sesión iniciada en frontend. Hash de contraseña con salt por usuario y bloqueo temporal tras varios intentos fallidos. Conservar validaciones de datos e integridad.
+GPSpedia: exclusivamente nueve estructuras/URLs de consulta read-only, para determinar bloqueo, apertura y botón de pánico por vehículo/cliente. No usar endpoints de autenticación/escritura ni escribir en GPSpedia. Las rutas/contratos aún deben ser confirmados; no inventarlos. El handler de consulta actual es simulado y debe sustituirse por consulta real.
+GOS: órdenes de instalación/trabajo, técnicos, agenda, horarios, asignación/despacho, turnos y optimización de tiempos.
+La tarea previa de tokens/refresh/revocación complejos queda cancelada por decisión expresa del usuario. Migración de usuarios sigue pendiente antes de retirar la hoja Users externa, para preservar acceso existente.
+Próximo trabajo: continuar el análisis de los nueve contratos read-only y su integración cuando estén disponibles; mientras tanto, corregir el flujo básico de usuarios/hash/bloqueo con migración reversible y sin revalidación por servicio.
+================================================================================

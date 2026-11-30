@@ -463,3 +463,22 @@ Decisión de seguridad:
 - La migración no debe consultar AUTH/USERS ni leer/escribir hojas de GPSpedia; se requiere una fuente de importación autorizada hacia GOS.
 - Mantener CATALOG como única integración técnica permitida y retirar el handler simulado cuando el flujo real esté validado.
 ================================================================================
+
+
+================================================================================
+ACLARACIÓN DE ALCANCE — AUTENTICACIÓN BÁSICA Y GPSpedia READ-ONLY
+================================================================================
+Fecha: 2026-11-29
+El usuario establece que GOS es un despachador operativo y consulta técnica, no una plataforma de información altamente sensible. No se debe diseñar autenticación compleja ni revalidar sesión en cada servicio.
+- No agregar tokens complejos, refresh, revocación distribuida ni llamadas de validación encadenadas.
+- Conservar sesión/rol/privilegios de la interfaz después del login básico; no repetir autenticación en servicios internos.
+- Contraseña con hash unidireccional y salt por usuario; bloqueo temporal tras varios intentos fallidos.
+- Mantener validación de datos, integridad y controles de operaciones para evitar errores; no confundirlos con revalidación de identidad.
+- GPSpedia se utilizará exclusivamente por las nuevas nueve estructuras/URLs de consulta de solo lectura para consultar bloqueo, apertura y botón de pánico según vehículo/cliente.
+- GOS mantiene su operación local: órdenes, agenda, horarios, despacho, asignación y optimización de tiempos de técnicos.
+- No se deben escribir datos en GPSpedia ni usar AUTH/USERS/WRITE/FEEDBACK de esa plataforma.
+- El handler getTechnicalConsultation actual genera respuestas locales simuladas y no consulta catálogo: no cumple el requisito de consulta real.
+- Las nueve estructuras/endpoints y sus URLs aún deben ser suministradas/confirmadas; no inventar rutas ni contratos.
+- La fuente actual de usuarios todavía apunta a la hoja Users del Spreadsheet de GPSpedia. No se desconectará hasta preparar una migración funcional y reversible que evite bloquear cuentas existentes.
+Este alcance sustituye el plan anterior de tokens complejos. La tarea de autenticación se redefine como login básico + hash con salt + bloqueo temporal; sin revalidaciones repetidas.
+================================================================================

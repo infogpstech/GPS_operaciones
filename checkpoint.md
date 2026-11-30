@@ -112,3 +112,18 @@ Actualizar checkpoint.md en cada commit posterior de v1_work.
 - No migrar automáticamente a una hoja Usuarios vacía: primero debe definirse una importación autorizada a GOS sin consultar AUTH/USERS ni hojas de GPSpedia.
 - Tareas 2.2/2.3 quedan pendientes hasta disponer de cuentas en el Spreadsheet propio de GOS.
 - Próximo paso: auditar estructura/encabezados de la hoja Usuarios esperada en GOS y definir una migración de credenciales sin exponer contraseñas; mantener intacta la autenticación actual hasta tener plan reversible.
+
+
+## Requisito nuevo del usuario — alcance de seguridad y negocio (2026-11-29)
+- GOS es un despachador operativo de flotas y técnicos; no requiere seguridad de nivel extremo.
+- No implementar revalidación de usuario/sesión por cada servicio ni llamadas repetidas de autenticación entre servicios.
+- Login básico; conservar en frontend el rol/privilegios de la sesión iniciada.
+- Contraseña con hash unidireccional y salt por usuario; bloqueo temporal después de varios intentos fallidos.
+- No implementar tokens complejos, refresh, revocación distribuida ni autenticación servicio-a-servicio.
+- Mantener validaciones de datos/integridad y controles para evitar operaciones accidentales; no aceptar parámetros manipulables como autorización para operaciones destructivas.
+- GPSpedia exclusivamente como fuente read-only mediante nueve estructuras/URLs de consulta por vehículo/cliente para bloqueo, apertura y botón de pánico. No escribir en GPSpedia ni usar AUTH/USERS/WRITE/FEEDBACK.
+- Las nueve URLs/estructuras todavía no se han proporcionado/confirmado; no inventarlas.
+- GOS se enfoca en órdenes, agenda, horarios, despacho, asignación, turnos y optimización de tiempos de técnicos.
+- La propuesta previa de tokens complejos queda cancelada. Migración de Users externa sigue pendiente hasta tener una transición funcional y reversible.
+- El handler getTechnicalConsultation actual es simulado y no satisface la consulta real read-only.
+- Siguiente paso: revisar contrato/ubicación de las nueve consultas y preparar integración read-only; en paralelo, login básico con hash+salt y bloqueo temporal sin revalidación repetida.

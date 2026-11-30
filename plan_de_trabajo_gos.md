@@ -69,3 +69,26 @@ Dependencias: contratos de motores y APIs.
 3. LockService en escrituras.
 4. Tokens y credenciales.
 5. Drive/CATALOG, motores, OI/OT, responsive y Outbox.
+
+
+## Repriorización por requisito del usuario — 2026-11-29
+
+### Seguridad básica (sin autenticación redundante)
+1. Mapear el login existente y su origen de usuarios.
+2. Planificar migración reversible de cuentas desde Users externo a almacenamiento propio GOS, sin bloquear usuarios.
+3. Aplicar hash unidireccional con salt por usuario y bloqueo temporal tras varios intentos fallidos.
+4. Mantener rol/privilegios cargados al iniciar sesión; retirar solo revalidaciones repetitivas en servicios cuando se identifiquen. Conservar validación de datos e integridad.
+5. No construir tokens complejos, refresh, revocación distribuida ni llamadas de autenticación entre servicios.
+
+### GPSpedia read-only
+1. Obtener del proyecto GPSpedia las nueve URLs/estructuras de consulta autorizadas.
+2. Documentar método, parámetros, respuesta y límites de cada estructura.
+3. Implementar cliente read-only; solo consultar capacidades de bloqueo, apertura y botón de pánico por vehículo/cliente.
+4. Sustituir handler simulado por datos reales y manejar errores/sin respuesta sin inventar capacidades.
+5. Comprobar que no existan escrituras en GPSpedia ni llamadas a AUTH/USERS/WRITE/FEEDBACK.
+
+### Operación GOS
+Prioridad funcional: órdenes de instalación/trabajo, técnicos, agenda, horarios, turnos, asignación/despacho y optimización de duración.
+
+### Próxima dependencia
+No inventar las nueve URLs ni contratos. Localizar en GPSpedia el contrato vigente o solicitarlo cuando no esté disponible. No cambiar todavía la fuente de usuarios hasta contar con migración probada.

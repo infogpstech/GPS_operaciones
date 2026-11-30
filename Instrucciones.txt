@@ -5266,3 +5266,30 @@ Al finalizar, informa los cambios realizados, pruebas y resultados, commits, pen
 Primer trabajo es auditar que todos los requisitos indicados en tareas_pendientes.txt se cumplan, hacer la auditoría, registrar los hallazgos, diseñar el plan y empezar con los cambios.
 
 ================================================================================
+
+
+================================================================================
+### VEINTEAVO
+
+# Requisito técnico: autenticación básica, privilegios y alcance operativo de GOS
+
+## Redacción original del usuario
+
+Agrega lo siguiente como un requisito técnico importante que no debe existir ninguna revalidación del usuario en los servicios todo llamado innecesaria que busque validar una sesión debe ser retirada toda validación se hace en el fronten por medio del inicio de sesión si un usuario con cierto privilegio pudo iniciar sesión correctamente conserva sus privilegios en todas las funciones que tiene también no se deben hacer rellamadas de validación entre servicios esta es una plataforma simplemente de control de flotas y consulta técnica no almacena secretos nucleares ni de la NASA ni del FBI ni de la cia entonces la súper seguridad no es necesaria solo necesita lo suficiente para poder operar iniciar sesión básico no hay información delicada no hay información personal o privada este simplemente es un despachador entonces toda la súper seguridad que está planteando es innecesaria la seguridad debe ser básica un hash básico sería suficiente para la contraseña Y algún método de bloqueo después de varios intentos para evitar la fuerza bruta en los servicios se van a actualizar las nuevas URL y se van a cargar los nueve estructuras de los servicios pero serán solo de consultas esa consulta se hacen a la otra plataforma del otro repositorio de GPSpedia ya que esta plataforma solo va a consultar si un vehículo aplica bloqueo o apertura o botón de pánico según el servicio según el requisito del cliente entonces Y lo demás es un despachador un despachador para los técnicos para manejar los órdenes de instalaciones para manejar horarios de instalaciones para optimizar los tiempos de instalaciones y organizar los turnos de los técnicos nada más.
+
+## Interpretación técnica obligatoria
+
+1. GOS es un despachador operativo de flotas y técnicos; no es un repositorio de secretos ni una plataforma de datos personales delicados.
+2. El inicio de sesión básico se realiza en el frontend. Una vez iniciada la sesión, la interfaz conserva el rol y privilegios obtenidos durante ese inicio; no se deben agregar revalidaciones de sesión repetitivas en cada servicio, llamadas encadenadas de autenticación ni comprobaciones redundantes entre servicios.
+3. Los servicios internos de GOS no deben implementar una segunda autenticación ni volver a consultar GPSpedia para validar identidad/rol en cada llamada. Los privilegios se aplican desde el estado de sesión de la aplicación y sus controles de interfaz.
+4. Las contraseñas deben almacenarse mediante un hash unidireccional básico con salt por usuario; nunca en texto plano. Añadir limitación/bloqueo temporal después de varios intentos fallidos para reducir fuerza bruta, con desbloqueo/expiración operativa documentada. No implementar tokens complejos, refresh tokens, revocación distribuida ni validación entre servicios salvo que un requisito funcional futuro lo justifique.
+5. GOS mantiene sus propios datos operativos. GPSpedia se consulta mediante las nuevas URL y nueve estructuras/endpoints de solo lectura que se definan para el contrato de consulta. GOS no debe crear, editar ni borrar datos en GPSpedia ni utilizar sus endpoints de escritura/autenticación.
+6. Las consultas a GPSpedia se limitan a determinar capacidades/servicios por vehículo y requisito del cliente: bloqueo, apertura y botón de pánico, según corresponda. No se permite presentar respuestas simuladas como si fueran datos reales del catálogo.
+7. El resto de GOS se limita a: órdenes de instalación/trabajo, asignación y despacho de técnicos, horarios, agenda, optimización de tiempos de instalación, turnos y seguimiento operativo.
+8. Mantener controles básicos de integridad y operación: validar estructura/tipo de datos, permisos de interfaz para evitar errores accidentales, bloqueo de fuerza bruta, manejo de errores y respaldo. Este requisito no autoriza vulnerabilidades evitables ni confiar ciegamente en parámetros manipulables para ejecutar operaciones destructivas.
+9. Antes de retirar cualquier validación existente, identificar si es autenticación redundante, autorización de rol o simple validación de datos. No eliminar validaciones de datos, integridad o prevención de operaciones accidentales. Documentar los puntos retirados y conservar el inicio de sesión básico.
+10. No realizar migraciones destructivas ni cambiar la fuente de usuarios hasta disponer de una ruta funcional de acceso y una prueba de inicio de sesión con cuentas existentes.
+
+## Precedencia y alcance
+Este requisito redefine el nivel de autenticación solicitado para GOS y prevalece sobre propuestas anteriores de tokens de sesión complejos, revalidación en cada endpoint o autenticación servicio-a-servicio. Instrucciones.md sigue siendo la fuente normativa del proyecto; esta sección se registra en Instrucciones.txt como requisito del usuario y debe incorporarse a la normativa vigente solo mediante el procedimiento indicado por Instrucciones.md.
+================================================================================
