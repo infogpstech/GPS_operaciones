@@ -826,3 +826,9 @@ GOS-RV-032 — Corregir compensación de almuerzo y replanificación de órdenes
 Hallazgo: H-53.
 Alcance: intervalos de trabajo, duración estimada/real, traslado, disponibilidad parcial, solapamientos, reasignación y bitácora.
 Aceptación: ningún técnico recibe órdenes solapadas; cambios horarios recalculan el resto del día; no usar índices físicos de columnas; solo reasignar a técnicos elegibles; registrar evento único y verificable por cada cambio.
+
+
+GOS-RV-033 — Completar centro de notificaciones persistentes.
+Hallazgo: H-54.
+Alcance: handleSendNotification, Notificaciones, centro UI, destinatarios, prioridad, lectura, caducidad y deduplicación.
+Aceptación: notificaciones del backend aparecen al destinatario correcto, sobreviven a recargas, se marcan leídas/archivadas, expiran según regla, no se duplican en cada actualización y se filtran por rol/sector.
