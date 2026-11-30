@@ -162,3 +162,8 @@ Cada hoja declarada en el esquema de GOS deberá especificar:
 - Relaciones con otras tablas, cuando correspondan, declaradas con campos origen/destino, cardinalidad, obligatoriedad y reglas de integridad. Las tablas sin relación deben justificar su independencia.
 
 Estos metadatos deben residir en SchemaRegistry y ser aplicados por FindOrCreate. La inicialización repetida no debe duplicar filtros ni columnas y debe validar unicidad y referencias. El diseño de estilos debe ser legible y consistente en todas las hojas.
+
+## 11. Política de almacenamiento y respaldos — aclaración (2026-11-30)
+GOS dispone de su propia carpeta oficial de proyecto en Drive y puede guardar respaldos dentro de ella, preferentemente en una subcarpeta dedicada `Backups`. La prohibición de almacenamiento aplica a las carpetas y recursos de consulta de GPSpedia/CATALOG, que son exclusivamente read-only y no deben recibir respaldos, evidencias ni archivos operativos de GOS.
+
+El destino debe resolverse desde la configuración efectiva de GOS y validarse antes de escribir. No se debe utilizar el Drive de CATALOG como fallback. La existencia de `ROOT_FOLDER_ID` en código no sustituye la verificación de su valor efectivo.
