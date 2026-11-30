@@ -351,3 +351,22 @@ Mantener `diario_tecnico_instalador.md` en la raíz del repositorio. Cada vez qu
 
 ### Investigación y ejecución de mejoras
 Los hallazgos de F-34..F-44 y del diario deben convertirse en requisitos, tareas, pruebas de aceptación y fases del plan de implementación. Se debe auditar qué existe y reutilizar OI/OT, agenda, sectores, turnos, rotación, ausencias, recepción, historial, dashboard y PWA. No crear sistemas paralelos ni duplicar fuentes de verdad. F-33 sigue siendo prerrequisito para cambios de esquema; F-34 es prioridad funcional aprobada una vez resueltos los cimientos.
+
+
+## Investigación técnica obligatoria por cada implementación
+
+Antes de implementar cada tarea que agregue, sustituya o modifique una función, herramienta, librería, API, servicio, integración o componente relevante, se deberá realizar y documentar una investigación específica para esa tarea. La investigación general o el benchmark de otra tarea no la sustituye; podrá reutilizarse únicamente la evidencia que siga siendo aplicable, verificándola y fechándola.
+
+La investigación deberá cubrir, según corresponda:
+- Necesidad, problema, usuarios, alcance, restricciones y estado actual de GOS.
+- Auditoría de módulos, funciones, datos, consumidores y dependencias existentes; identificar qué se reutiliza y qué no debe duplicarse.
+- Comportamiento esperado y flujo completo: entradas, salidas, estados, permisos, excepciones, errores, reintentos y recuperación.
+- Requisitos funcionales y técnicos verificables: arquitectura, contratos, modelo de datos, integridad, concurrencia, idempotencia, seguridad, privacidad, rendimiento, accesibilidad, responsive, compatibilidad móvil, conectividad limitada/offline, observabilidad, configuración y migraciones cuando apliquen.
+- Investigación de la herramienta/tecnología concreta: documentación oficial, versión, licencia, mantenimiento, compatibilidad, seguridad, privacidad, costos, cuotas, límites, dependencias externas, rendimiento móvil, despliegue, continuidad y alternativas. Justificar si se adopta, adapta, usa solo como referencia, desarrolla internamente o descarta.
+- Comparación con plataformas de referencia: cómo resuelven el mismo problema, qué patrón puede adaptarse, limitaciones y qué no conviene copiar. Citar fuentes y fechas; diferenciar documentación del proveedor, pruebas propias, opiniones y casos individuales. No inventar capacidades ni convertir reportes aislados en estadísticas.
+- Retos técnicos, casos límite, riesgos, mitigaciones, diseño propuesto para GOS y justificación de decisiones.
+- Plan de pruebas y criterios de aceptación medibles, incluyendo regresiones de los flujos relacionados y evidencia reproducible.
+
+Cada investigación se registrará en un documento propio de la tarea o en una sección inequívocamente identificada dentro del expediente técnico correspondiente. Se utilizará plantilla_investigacion_implementacion.md como guía. Los hallazgos deberán convertirse en requisitos y tareas antes de modificar código. La implementación deberá seguir el diseño aprobado por la evidencia y registrar cualquier desviación.
+
+La investigación es una puerta de entrada obligatoria, no un trámite: si faltan datos críticos, compatibilidad, evaluación de seguridad/licencia, decisión arquitectónica o criterios de aceptación, la tarea queda BLOQUEADA o la decisión se justifica como pendiente; no se inventarán respuestas para avanzar. Esta regla se suma al flujo de auditoría, respaldo, implementación, comparación, pruebas, integridad y Code Review ya establecido.
