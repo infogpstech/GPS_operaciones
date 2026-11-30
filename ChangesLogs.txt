@@ -491,3 +491,13 @@
 [2026-11-30] Corrección de política de respaldos: se aclara que GOS puede guardar respaldos en su carpeta oficial de proyecto, pero nunca en las carpetas/recursos de consulta GPSpedia/CATALOG. La revisión estática de BackupStorageDestination muestra ROOT_FOLDER_ID/Backups; falta verificar el valor efectivo de ROOT_FOLDER_ID. Se corrige el hallazgo anterior que proponía excluir BackupManager por una prohibición general. Solo documentación; sin cambios funcionales ni escrituras en Drive.
 
 [2026-11-30] Aclaración del usuario sobre almacenamiento: los respaldos pueden guardarse en la carpeta oficial del proyecto GOS; no deben guardarse en carpetas/recursos de consulta GPSpedia/CATALOG. Se revisó BackupStorageDestination: usa CONFIG.ROOT_FOLDER_ID y la subcarpeta Backups. La verificación del valor efectivo de ROOT_FOLDER_ID sigue pendiente por falta de acceso runtime. Se corrigieron Instrucciones.md, Instrucciones.txt, tareas_pendientes.txt, Auditoria.txt, plan_de_trabajo_gos.md, arquitectura_estructura_GOS.md, la investigación F-33 y la auditoría de preparación. No se modificó código funcional ni se realizaron escrituras en Drive.
+
+
+## [2026-11-30] Primer checkpoint — apertura formal de implementación GOS
+- Se abre formalmente la etapa de implementación del proyecto.
+- Se establece Gate 0: revalidación integral de todas las solicitudes y tareas históricas, incluso las marcadas como completadas.
+- Los estados históricos se conservan como antecedentes; cada requisito debe contrastarse con código, dependencias, flujo completo y pruebas actuales.
+- Se definen estados de verificación y obligación de registrar hallazgos/correcciones en Auditoria.txt y tareas_pendientes.txt.
+- F-33 permanece como primer gate técnico después de la revalidación integral.
+- Se aclara que no se necesita conexión directa a Google Drive/Workspace para desarrollar Apps Script cuando IDs y servicios están disponibles en el código/configuración; no se afirmarán pruebas runtime no realizadas.
+- Solo documentación y apertura de checkpoint; no se modificó código funcional ni se certificaron tareas históricas.
