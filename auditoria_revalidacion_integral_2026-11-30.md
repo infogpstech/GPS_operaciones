@@ -304,3 +304,44 @@ El requisito CATORCEAVO sí aparece en `Instrucciones.txt` dentro del bloque `TA
 ### H-59 — Firma guardada del técnico se descarga antes de confirmar contraseña
 **Severidad alta.** En el formulario de recepción, una llamada inmediata a `getTechnicianSignature` obtiene la firma guardada para el nombre de usuario antes de que el técnico pulse "Usar Mi Firma Guardada" e introduzca su contraseña. La contraseña se verifica después, únicamente antes de copiar el Base64 al campo oculto; por tanto, la confirmación no protege la lectura del dato, solo su aplicación visual. Los handlers de guardar/leer/eliminar firma tampoco comprueban que el técnico solicitado sea el usuario actual. Reordenar el flujo para solicitar y verificar contraseña antes de descargar la firma, limitar la UI al usuario actual y documentar el riesgo residual de endpoints públicos sin introducir una autenticación compleja por servicio.
 
+
+
+## 14. Tercera pasada — recepción, agenda, coordinación y trazabilidad de datos
+
+Se inspeccionaron con mayor detalle `initializeSystem()`, `handleGetDivisionTechniciansCount()`, `handleSaveUnavailability()`, `handleGetOvertimeReport()`, `handleLunchAndRescheduling()`, `handleLogPerformance()`, el centro de notificaciones, el flujo de firmas guardadas y los módulos de ubicación.
+
+Hallazgos añadidos H-49 a H-59:
+- H-49: entrada a Administración no comprueba rol en `loadSection`/render.
+- H-50: el control fotográfico marca encuadre OK fijo y usa contraste como aproximación de nitidez.
+- H-51: capacidad por defecto cuatro y mínimo uno aunque todos los técnicos estén indisponibles.
+- H-52: faltan timestamps de etapas OT; las métricas sustituyen inicio ausente por 90 minutos y mezclan UTC/local.
+- H-53: compensación de almuerzo reasigna/mueve órdenes sin comprobar solapamiento real ni replanificar el día.
+- H-54: centro de notificaciones no lee/gestiona tabla persistente.
+- H-55: enlaces cortos de Maps no se resuelven y la ubicación existente no actualiza coordenadas.
+- H-56: indisponibilidad no valida rango de fechas ni solapamientos.
+- H-57: clasificación de viaje ignora la división y depende de una lista estática de ciudades.
+- H-58: múltiples tablas no tienen ID único por fila; Log_Rendimiento reutiliza el ID de la orden.
+- H-59: firma guardada se descarga antes de solicitar/verificar contraseña.
+
+Se crearon tareas GOS-RV-028 a GOS-RV-038 y se sincronizaron `Auditoria.txt`, `tareas_pendientes.txt`, `plan_de_trabajo_gos.md` y `ChangesLogs.txt`.
+
+## 15. Reconciliación de políticas y documentación obsoleta
+
+Se reemplazaron los enunciados activos que todavía decían que Drive GOS estaba prohibido o que la falta del conector Google bloqueaba el desarrollo:
+- `plan_de_trabajo_gos.md`: retirados bloqueos de conector y prohibición de Drive GOS.
+- `arquitectura_estructura_GOS.md`: política actual permite archivos/evidencias/respaldo en carpeta oficial GOS.
+- `investigacion_F33_esquema_declarativo_2026-11-30.md`: BackupManager debe corregirse, no eliminarse por política general.
+- `auditoria_preparacion_implementacion_F33_2026-11-30.md`: limitación de runtime separada de desarrollo/mock; backup parcial como defecto real.
+- `tareas_pendientes.txt`: retirados pendientes de acceso Google y deshabilitación de BackupManager.
+- `README.MD`: retirados IDs y URLs de recursos históricos; configuración permanece en código.
+
+## 16. Estado actualizado de Gate 0
+
+- Hallazgos de revalidación registrados: H-01 a H-59 en el expediente acumulado y auditorías vinculadas.
+- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-038; todas siguen PENDIENTE, no se ha implementado ninguna de ellas en esta sesión.
+- Gate 0: EN CURSO, no cerrado.
+- F-33: no implementado; es el primer gate técnico.
+- Cambios de código funcional: ninguno.
+- Pruebas unitarias/mock/runtime: no ejecutadas; el repositorio no contiene un harness GOS identificado.
+- La falta de conexión ChatGPT-Google no bloquea implementación Apps Script ni pruebas mock.
+- No se modificó `main`; la rama `v1_work` conserva 0 commits detrás de `main`.
