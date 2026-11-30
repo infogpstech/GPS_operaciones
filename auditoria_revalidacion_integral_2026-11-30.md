@@ -294,3 +294,8 @@ El requisito CATORCEAVO sí aparece en `Instrucciones.txt` dentro del bloque `TA
 ### H-57 — Clasificación de viajes se basa en listas de ciudades y no usa la división recibida
 **Severidad media.** `classifyTravel(direccion, division)` no utiliza el parámetro `division`; clasifica por coincidencia de subcadenas con listas estáticas de ciudades. No calcula distancia, tiempo de ruta ni contexto de sector. La misma ciudad/dirección puede clasificarse igual desde cualquier división, y un texto que contenga una ciudad como parte de otro nombre puede dar un falso positivo. Definir reglas por origen/destino y validar con rutas reales del país.
 
+
+
+### H-58 — El esquema actual incumple la regla de ID estable en varias tablas
+**Severidad alta.** La inicialización de 17 pestañas declara encabezados sin columna ID para `Auditoria`, `Logs`, `Usuarios_Sectores` y `Firmas_Tecnicos`. Otros handlers crean tablas también sin ID: `Configuracion`, `Historial_Estados`, `Estadisticas`, `Notificaciones`, `Clientes` y `Reporte_Horas_Extras`. `Log_Rendimiento` usa el ID de la orden como ID de cada registro de rendimiento, por lo que no puede distinguir múltiples eventos de una misma orden. La regla nueva exige un identificador estable y único por fila en todas las hojas, más relaciones explícitas; F-33 debe migrar estas tablas sin perder referencias ni romper consumidores.
+
