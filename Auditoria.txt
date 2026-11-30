@@ -657,3 +657,17 @@ Requisitos auditables:
 
 Estado: requisito registrado, diseño del contrato ID y matriz relacional pendientes; no se declara implementado ni probado. La aceptación de F-33 debe incluir todos estos puntos.
 ================================================================================
+
+
+================================================================================
+NUEVO REQUISITO TRANSVERSAL — ORDEN OBLIGATORIO DE LECTURA DOCUMENTAL POR SESIÓN (2026-11-30)
+================================================================================
+Solicitud del usuario: registrar el orden de inspección de los documentos de documentación para que en cada sesión se lean antes de comenzar los trabajos de implementación.
+
+Interpretación auditada: la lectura debe repetirse en cada sesión nueva, no heredarse de sesiones anteriores. El protocolo se incorpora a Instrucciones.md, única fuente normativa, y define este orden:
+1) Instrucciones.md; 2) README.MD; 3) checkpoint.md; 4) plan_de_trabajo_gos.md; 5) tareas_pendientes.txt; 6) Auditoria.txt; 7) Instrucciones.txt; 8) arquitectura_estructura_GOS.md; 9) ChangesLogs.txt (al menos desde el último checkpoint y los cambios vinculados); 10) expediente de investigación y documentos de la tarea activa; 11) plantilla_investigacion_implementacion.md cuando aplique; 12) cualquier otro documento técnico relacionado con el alcance.
+
+Se exige lectura completa de los documentos base, verificación de rama/HEAD/diferencias en GitHub, registro de documentos realmente leídos en checkpoint y declaración explícita de documentos ausentes/inaccesibles/contradictorios. El orden no sustituye la auditoría ni la investigación técnica. La lista base no es exhaustiva: deben buscarse documentos adicionales del módulo afectado.
+
+Estado: requisito registrado en normativa y documentación de continuidad. No implica cambios funcionales de la aplicación.
+================================================================================
