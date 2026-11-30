@@ -371,3 +371,9 @@ La inicialización desde cero debe construir cada hoja completamente, no crear s
 El ID debe ser único y estable, independiente del número de fila y del ordenamiento. El formato y la generación se definirán en un contrato central, después de evaluar UUID/prefijo/secuencia y sus consecuencias; no se aceptan IDs basados únicamente en la fila. Las relaciones se documentarán en una matriz central con campos origen/destino, cardinalidad, obligatoriedad y reglas de integridad; se usarán IDs estables y se justificarán las tablas sin relaciones.
 
 El SchemaRegistry debe ser la fuente única de estos metadatos. FindOrCreate deberá aplicarlos de forma idempotente, reparar estilos/filtros cuando sea seguro y validar integridad sin borrar datos ni reordenar columnas destructivamente. La aceptación F-33 exige pruebas de encabezados duplicados, IDs duplicados, referencias huérfanas y ejecuciones repetidas.
+
+
+## Control obligatorio de inicio de sesión — lectura documental
+Antes de cada sesión de trabajo se debe cumplir el protocolo de lectura definido en Instrucciones.md, respetando el orden: Instrucciones.md → README.MD → checkpoint.md → plan_de_trabajo_gos.md → tareas_pendientes.txt → Auditoria.txt → Instrucciones.txt → arquitectura_estructura_GOS.md → ChangesLogs.txt → investigación y documentos de tarea activa → plantilla de investigación cuando aplique → demás documentos técnicos del alcance.
+
+La lectura se repite en cada sesión y debe ser completa para los documentos base. Contrastar checkpoint y rama con GitHub. Registrar en el checkpoint los documentos realmente leídos y los que no pudieron consultarse. Esta verificación es previa a implementar y no sustituye auditoría ni investigación específica.
