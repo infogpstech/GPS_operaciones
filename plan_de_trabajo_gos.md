@@ -494,3 +494,10 @@ GitHub informa que main tiene protected=false y protection.enabled=false. La ins
 ## Matriz FSM OI/OT — H-91/GOS-RV-069 (2026-11-30)
 
 Se generó `matriz_estados_GOS_Gate0_2026-11-30.md` como propuesta de separación OI despacho y OT ejecución/recepción/entrega. Es borrador de investigación y no autoriza código. Reconciliar tipos de trabajo, excepciones, consumidores, migración, permisos, evento idempotente y evidencia; convertir brechas en tareas y pruebas. Gate 0 permanece abierto.
+
+
+## Reconciliación OI/OT y portal — adenda 2026-11-30 (Gate 0)
+- H-92/GOS-RV-070: corregir URL QR/portal y validar raíz/subdirectorio; identificar stub y portal operativo.
+- H-93/GOS-RV-071: backend debe aplicar FSM/rol/precondición a updateOrderStatus; rechazo de transiciones inválidas y efectos idempotentes.
+- H-94/GOS-RV-072: proteger contador/creación OT ante concurrencia y reintentos, definir cardinalidad OI↔OT y reconciliación multihoja.
+- Estas tareas se incorporan al inventario previo de consumidores; no se implementa funcionalidad antes de Gate 0.
