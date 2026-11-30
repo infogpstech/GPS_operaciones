@@ -528,3 +528,23 @@
 - Se ampliaron auditoria_revalidacion_integral_2026-11-30.md, Auditoria.txt y tareas_pendientes.txt.
 - No se modificó código funcional ni main. Pruebas runtime no ejecutadas.
 ===============================================================================
+
+
+===============================================================================
+2026-11-30 — TERCERA PASADA DE REVALIDACIÓN GATE 0
+===============================================================================
+- H-49: loadSection/renderAdminModule no aplican rol al punto de entrada; se creó GOS-RV-028.
+- H-50: calidad fotográfica presenta encuadre OK fijo y confunde contraste con nitidez; se creó GOS-RV-029.
+- H-51: capacidad de agenda devuelve cuatro técnicos por defecto y al menos uno aunque todos estén indisponibles; se creó GOS-RV-030.
+- H-52: no se escriben timestamps de inicio/pruebas/fin/abandono/entrega; métricas usan 90 minutos por defecto y mezclan UTC/local; GOS-RV-031.
+- H-53: compensación de almuerzo puede reasignar/mover sin validar solapamientos y usa índices físicos; GOS-RV-032.
+- H-54: el centro UI no lee la tabla Notificaciones; GOS-RV-033.
+- H-55: parser de Maps no resuelve links cortos y ubicaciones guardadas no actualizan coordenadas existentes; GOS-RV-034.
+- H-56: indisponibilidad acepta rangos inconsistentes/duplicados; GOS-RV-035.
+- H-57: clasificación de viaje ignora división y usa ciudades estáticas; GOS-RV-036.
+- H-58: múltiples tablas carecen de ID estable propio; GOS-RV-037.
+- H-59: la firma guardada se descarga antes de verificar contraseña; GOS-RV-038.
+- Se corrigieron contradicciones antiguas en plan, arquitectura, investigación F-33, auditoría de preparación y tareas: Drive oficial GOS permite respaldos/evidencias; CATALOG read-only; la falta del conector Google no bloquea código ni mocks; BackupManager se debe completar, no eliminar.
+- README fue sanitizado para retirar IDs y URLs de recursos y describir servicios GOS/CATALOG con la política actual.
+- No se modificó código funcional ni main. No se ejecutaron pruebas runtime.
+===============================================================================
