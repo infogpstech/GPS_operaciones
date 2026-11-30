@@ -1334,3 +1334,27 @@ Las versiones previas íntegras se conservan como blobs Git en el HEAD padre c63
 - Archivos: arquitectura_servicios_GOS.md, Auditoria.txt, tareas_pendientes.txt, plan_de_trabajo_gos.md, checkpoint.md, ChangesLogs.txt, matriz_trazabilidad_revalidacion_GOS_2026-11-30.md, auditoria_revalidacion_integral_2026-11-30.md y investigacion_RBAC_usuarios_GOS_2026-11-30.md.
 - Code review documental: diff limitado a resolver la interpretación de autenticación en puntos de entrada, ampliar evidencia H-61/H-66 y registrar el plan de migración. No se modificó código funcional.
 - Verificación posterior: v1_work HEAD e223e9e0fe5caa4a0cd2286848051f6d20a912f3; main permanece en be1d051e85f2eb296171e88a5b08a6b9144b5dec; comparación 380 adelante / 0 detrás.
+
+
+
+## Continuidad — trazabilidad de fuentes CATALOG (2026-11-30)
+- HEAD padre: 2f84099b372456d8fa26c115f9d791b264a5250f; rama v1_work.
+- Árbol Git completo: 99 entradas, sin truncamiento.
+- Inspección de fuentes: services/GPSpedia/catalog.js v2.4.1 (2,355 líneas) y Legacy/catalog/catalog.js v2.4.0 (620 líneas), con configuraciones de Spreadsheet diferentes.
+- La URL CATALOG declarada en GOS coincide con la del frontend Legacy; no hay evidencia de cuál fuente corresponde al deployment activo.
+- No existe .clasp.json, .github/workflows ni appsscript.json en services/GPSpedia. El manifiesto de Legacy/imagen no acredita CATALOG.
+- No se halló importación explícita de services/GPSpedia/catalog.js en los módulos ejecutables inspeccionados.
+- GOS consume getCatalogData; la fuente 2.4.1 entrega una estructura amplia con colecciones de cortes y otras áreas. Adaptador debe proyectar lista blanca read-only.
+- H-99/GOS-RV-077 y H-100/GOS-RV-078 siguen abiertos; no se modifica ni retira la fuente externa. No hay acceso runtime a Apps Script ni respuesta real.
+- Creado auditoria_fuentes_CATALOG_2026-11-30.md; actualizados Auditoria.txt, tareas_pendientes.txt, plan, matriz, revalidación y checkpoint.
+- Sin cambios funcionales ni deployments.
+- Respaldos en el padre 2f84099b372456d8fa26c115f9d791b264a5250f:
+- Auditoria.txt: 61c08582b582d3b8033045661de7adbc36bdcf2e
+- tareas_pendientes.txt: ee01ae455ea43276f60bbec00b659ba38f9826cf
+- plan_de_trabajo_gos.md: ca56f2297cf2dc915c0a47209004fc56c4241803
+- checkpoint.md: abddd55ce80b8e3aff618ca8724d10a8e5898063
+- ChangesLogs.txt: 4ee906ad64da7fcfcd144264e50b716042184497
+- matriz_trazabilidad_revalidacion_GOS_2026-11-30.md: 0795b564233b29c1ea2a65453182a39e9c4be0fa
+- auditoria_revalidacion_integral_2026-11-30.md: acf01e34461a310d68b5659e1a2232a12e3fdaac
+- Registro de commit anterior: 2f84099b372456d8fa26c115f9d791b264a5250f (checkpoint RBAC).
+- Siguiente paso: continuar Gate 0 con conciliación de firmas, estados OI/OT y automatismos; obtener evidencia externa de deployment CATALOG antes de cerrar GOS-RV-077/078.

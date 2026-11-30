@@ -628,3 +628,15 @@ Alcance: inspección estática de fuentes y contratos locales. Sin pruebas runti
 - H-61/GOS-RV-040: la arquitectura posterior ya define autenticación/autorización en el punto de entrada, sin round-trips repetidos entre servicios. Se documenta política: sesión frontend para UX; contexto firmado verificado localmente una vez por deployment en cada request público; no confiar en identidad/rol/sector del navegador. Mecanismo criptográfico pendiente de prueba Apps Script.
 - H-66/GOS-RV-045: main.js usa AUTH/login; Legacy/auth compara contraseña en texto plano y registra fromSheet/fromClient en logs; GOS_CORE CRUD depende de hoja Users de GPSpedia; SHA-256 no salado y fallback plaintext; doPost no tiene puerta de autorización central. La inicialización local no declara Usuarios propia.
 - Dictamen: GOS-RV-040 política resuelta, implementación pendiente; GOS-RV-045 crítico pendiente de esquema F-33 y migración controlada. Sin cambios funcionales ni pruebas runtime.
+
+
+
+
+
+## Adenda CATALOG — trazabilidad de fuentes y deployment (2026-11-30)
+- Árbol Git de v1_work: 99 entradas. No se encontró .clasp.json, .github/workflows ni appsscript.json en services/GPSpedia. El único manifiesto está en Legacy/imagen y es ajeno al deployment CATALOG.
+- services/GPSpedia/catalog.js: versión 2.4.1, 2,355 líneas, Spreadsheet configurado distinto a Legacy/catalog/catalog.js.
+- Legacy/catalog/catalog.js: versión 2.4.0, 620 líneas, configuración distinta.
+- GOS y frontend Legacy declaran la misma URL CATALOG; no hay vínculo demostrable entre esa URL y una de las fuentes del repositorio.
+- GOS consume getCatalogData; fuente 2.4.1 incluye payload amplio y acciones feed adicionales. Adaptador GOS debe ser read-only y proyectar lista blanca.
+- Sin acceso a Apps Script ni respuesta real, no se certifica deployment activo ni semántica bloqueo/apertura. H-99/GOS-RV-077 y H-100/GOS-RV-078 siguen abiertos.

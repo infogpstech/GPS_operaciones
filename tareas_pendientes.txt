@@ -1251,3 +1251,11 @@ Estado: POLÍTICA RESUELTA; MECANISMO TÉCNICO Y PRUEBAS PENDIENTES. La implemen
 ### Adenda de evidencia — GOS-RV-045 / H-66
 Se confirma que main.js usa AUTH/login heredado; Legacy/auth/auth.js compara contraseña en texto plano y registra ambos valores en logs. GOS_CORE CRUD lee/escribe/elimina Users de GPSpedia; hashPassword aplica SHA-256 sin salt y verifyPassword conserva fallback de texto plano. initializeSystem no declara hoja Usuarios propia en el bloque de esquema inspeccionado. La tarea sigue CRÍTICA/PENDIENTE.
 Plan de migración: definir esquema Usuarios en F-33; GOS-Auth será único propietario de credenciales y GOS-Admin de perfiles/roles/sectores; export/import controlado sin logs ni artefactos de contraseñas en claro; probar cuentas de prueba, recuperación de acceso y transición antes de desactivar AUTH heredado. No migrar ni eliminar cuentas todavía.
+
+
+
+
+
+### Adenda de revalidación H-99/H-100 — fuentes y deployment CATALOG (2026-11-30)
+GOS-RV-077: el árbol contiene dos fuentes GPSpedia-CATALOG distintas: services/GPSpedia/catalog.js v2.4.1 (2,355 líneas) y Legacy/catalog/catalog.js v2.4.0 (620 líneas), con configuraciones de Spreadsheet diferentes. La URL CATALOG de GOS coincide con la declarada en el frontend Legacy, pero no existe manifiesto/automatización que vincule esa URL con alguna de las dos fuentes. No se encontró importación explícita del archivo services/GPSpedia/catalog.js en los módulos ejecutables inspeccionados. No eliminar, copiar ni desplegar hasta verificar proyecto y deployment activos en Apps Script.
+GOS-RV-078: main.js consume únicamente CATALOG/getCatalogData en las llamadas inspeccionadas. La fuente 2.4.1 devuelve una estructura amplia (cortes, cortesPhysical, logos, tutoriales y otras colecciones) y contiene acciones de feed adicionales; el adaptador GOS debe permitir solo lecturas aprobadas y entregar un DTO de lista blanca. No se dispone de respuesta runtime real ni confirmación de la semántica de bloqueo/apertura. Estado: PENDIENTE DE CONTRATO Y PRUEBAS.

@@ -834,3 +834,17 @@ Se verificó el HEAD remoto y diferencia con main (369 commits adelante, 0 atrá
 - Creado investigacion_RBAC_usuarios_GOS_2026-11-30.md y actualizados arquitectura_servicios_GOS.md, Auditoria.txt, tareas_pendientes.txt, plan, matriz y checkpoint.
 - Sin cambios funcionales, sin migración, sin despliegues ni pruebas runtime. Gate 0 y F-33 siguen abiertos.
 ===============================================================================
+
+
+
+===============================================================================
+2026-11-30 — TRAZABILIDAD DE FUENTES Y DEPLOYMENT CATALOG
+===============================================================================
+- Se inspeccionó el árbol completo (99 entradas) y los módulos ejecutables relevantes.
+- Se encontraron dos fuentes GPSpedia-CATALOG (v2.4.1 en services/GPSpedia y v2.4.0 en Legacy/catalog), con configuraciones distintas.
+- La URL CATALOG de GOS coincide con la del frontend Legacy; no se puede demostrar qué fuente está desplegada.
+- No existe .clasp.json, workflow GitHub ni manifiesto de Apps Script en services/GPSpedia. El manifiesto de Legacy/imagen es ajeno a CATALOG.
+- GOS consume getCatalogData; el payload fuente es amplio y requiere adaptador/DTO de lista blanca read-only.
+- Se actualiza evidencia H-99/H-100 y GOS-RV-077/078. No se copia, modifica, despliega ni elimina la fuente.
+- Sin acceso a Apps Script ni pruebas runtime. Gate 0 sigue abierto.
+===============================================================================

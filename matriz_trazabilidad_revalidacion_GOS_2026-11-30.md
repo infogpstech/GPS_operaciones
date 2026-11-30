@@ -260,3 +260,18 @@ La imagenVehiculo es el único campo permitido para la fotografía del vehículo
 | Usuarios y credenciales propios GOS, sin AUTH/Users GPSpedia | No conforme / crítico | main.js AUTH/login; Legacy/auth/auth.js texto plano y logs de credenciales; GOS_CORE getGpsPediaUsersSheet CRUD externo; SHA-256 sin salt | GOS-RV-045 |
 
 GOS-Auth emite el contexto firmado; cada servicio lo verifica localmente en su punto de entrada, sin consultas de introspección ni autenticación entre saltos. GOS-Admin administra perfiles y permisos. No se inicia migración ni corte antes de probar cuentas piloto y esquema F-33.
+
+
+
+
+
+## Revalidación de fuentes CATALOG — H-99/H-100
+| Elemento | Evidencia local | Dictamen |
+|---|---|---|
+| services/GPSpedia/catalog.js | GPSpedia-CATALOG v2.4.1, 2,355 líneas, configuración propia; sin manifiesto/automatización en su carpeta | Procedencia y deployment no demostrados; no retirar |
+| Legacy/catalog/catalog.js | GPSpedia-CATALOG v2.4.0, 620 líneas, configuración diferente | Fuente histórica/alternativa; no asumir activa |
+| URL consumida por GOS | Coincide con la declarada por Legacy/gpspedia/api-config.js | No identifica por sí sola el código desplegado |
+| Consumidor GOS | main.js usa CATALOG/getCatalogData | Mantener read-only y proyectar lista blanca |
+| Semántica capacidades | No hay respuesta runtime verificada | Bloqueo/apertura no certificados |
+
+No existe .clasp.json, workflow GitHub de deployment ni appsscript.json en services/GPSpedia. El manifiesto encontrado en Legacy/imagen no acredita CATALOG. La verificación de deployment activo requiere inspección externa de Apps Script; no se declara inexistente.

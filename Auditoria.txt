@@ -1202,3 +1202,35 @@ La decisión de ocho deployments y el texto vigente de arquitectura_servicios_GO
 ### Dictamen
 H-61 queda RESUELTO A NIVEL DE POLÍTICA, pero el mecanismo de verificación local debe probarse antes de implementarse. H-66/GOS-RV-045 continúa CRÍTICO y PENDIENTE: retirar dependencia de usuarios GPSpedia, establecer GOS-Auth/GOS-Admin y esquema F-33, hash con salt, bloqueo por intentos y migración controlada. No se declara migración ni corte completado.
 ================================================================================
+
+
+
+
+================================================================================
+REVALIDACIÓN H-99 / H-100 — TRAZABILIDAD DE FUENTES Y DEPLOYMENT CATALOG (2026-11-30)
+================================================================================
+### Alcance inspeccionado
+- Árbol Git completo de v1_work: 99 entradas, sin truncamiento.
+- Búsqueda de referencias en los puntos de entrada y módulos ejecutables inspeccionados: main.js, index.html, portal.html operativo/raíz, service-worker.js, api-config GOS/Legacy, módulos Legacy, motores de negocio y servicios.
+- Inspección de ambas fuentes de catálogo presentes en el repositorio y de la configuración CATALOG en GOS/Legacy.
+- Inspección del árbol de configuración/despliegue: no existe .clasp.json ni carpeta .github/workflows; no existe appsscript.json bajo services/GPSpedia. El único manifiesto appsscript.json está bajo Legacy/imagen y no acredita el deployment CATALOG.
+
+### Evidencia H-99 / GOS-RV-077
+- services/GPSpedia/catalog.js contiene 2,355 líneas, se identifica como GPSpedia-CATALOG versión 2.4.1 y tiene configuración de Spreadsheet propia.
+- Legacy/catalog/catalog.js contiene 620 líneas, se identifica como GPSpedia-CATALOG versión 2.4.0 y tiene una configuración de Spreadsheet diferente.
+- No se encontró importación explícita de services/GPSpedia/catalog.js desde los puntos de entrada GOS/Legacy inspeccionados ni metadatos que vinculen ese archivo con un proyecto/deployment de Apps Script.
+- La configuración CATALOG de Utilidades/api-config.js (GOS) coincide con la URL CATALOG declarada en Legacy/gpspedia/api-config.js. Esto demuestra coincidencia de configuración entre los dos frontends, no qué archivo fuente está publicado detrás de esa URL.
+- La fuente 2.4.1 contiene doGet/doPost y acciones de feed como publishCatalogReset/publishCatalogChange, además de getCatalogData, getVehicleProjection y candidatos. La fuente 2.4.0 tiene un router más antiguo con getCatalogData/getDropdownData/getSuggestion/getNavigationData. No se debe asumir que una u otra sea la versión activa.
+- No hay evidencia en GitHub para decidir si services/GPSpedia/catalog.js es copia de trabajo, fuente desplegada o artefacto obsoleto. No copiar, modificar, desplegar ni eliminar.
+
+### Evidencia H-100 / GOS-RV-078
+- main.js consume CATALOG/getCatalogData; no se encontraron llamadas GOS inspeccionadas a acciones de escritura de CATALOG.
+- En la fuente 2.4.1, handleGetCatalogData construye un objeto amplio que incluye cortes, cortesPhysical, conteos/categorías, logos, tutoriales y otras colecciones; no equivale a un DTO mínimo para GOS.
+- La acción getCatalogData puede entregar registros crudos de cortes y campos de imagen/datos técnicos; GOS debe encapsular la respuesta en un adaptador read-only y proyectar solo campos permitidos antes de la UI.
+- La semántica real de bloqueo/apertura no se puede certificar leyendo solo el código fuente: falta respuesta real del deployment y confirmación de los campos/casos reales. GOS-RV-078 permanece pendiente.
+- No se pudo inspeccionar Apps Script deployments, versiones publicadas, Script Properties, permisos ni Spreadsheet real desde este entorno. La ausencia de metadatos Git no prueba que no exista deployment externo.
+
+### Dictamen
+H-99/GOS-RV-077 continúa abierto: propiedad, procedencia y deployment de la fuente 2.4.1 no están demostrados; no retirar archivo. H-100/GOS-RV-078 continúa abierto: solo se confirma la configuración y estructura local; no hay contrato runtime ni semántica certificada. GOS-RV-080 depende de este cierre.
+No se realizaron llamadas mutadoras ni escrituras en GPSpedia. No hubo pruebas runtime.
+================================================================================

@@ -581,3 +581,10 @@ Se resuelve la contradicción VEINTEAVO vs. servicios independientes: no se har�
 
 ### GOS-RV-045 — usuarios GOS
 GOS-Auth administra credenciales y bloqueo por intentos; GOS-Admin administra usuarios/roles/permisos/sectores sin tocar contraseñas. F-33 debe declarar hoja Usuarios con IDs y relaciones estables. Se elimina de forma gradual toda dependencia de GPSpedia AUTH/Users; CATALOG sigue siendo la única integración externa y read-only. Migración controlada, no destructiva, con prueba de login de cuentas piloto antes del corte. Prohibido registrar contraseñas, hashes, salts o credenciales.
+
+
+
+
+
+## Adenda GOS-RV-077/GOS-RV-078 — trazabilidad de CATALOG (2026-11-30)
+La inspección del árbol encuentra dos fuentes GPSpedia-CATALOG: services/GPSpedia/catalog.js v2.4.1 y Legacy/catalog/catalog.js v2.4.0, con configuraciones de datos distintas. La URL CATALOG declarada por GOS coincide con la del frontend Legacy, pero no existe .clasp.json, manifiesto de CATALOG ni workflow de despliegue que demuestre qué fuente está publicada. No asumir correspondencia ni retirar la fuente 2.4.1. GOS solo consume getCatalogData en el código inspeccionado; el handler entrega una estructura amplia que debe reducirse mediante adaptador/DTO read-only. Sin acceso al deployment y sin respuesta real no se certifica el contrato ni la semántica bloqueo/apertura. GOS-RV-077/078 continúan abiertos y bloquean GOS-RV-080.
