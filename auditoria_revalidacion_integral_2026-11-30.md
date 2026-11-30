@@ -506,3 +506,8 @@ Se revisó el alcance F-42: la OT contiene datos puntuales de dispositivo, pero 
 
 ### Cámara, QR y OCR — H-79
 La inspección de main.js confirma que solo hay selector de archivos y compresión canvas; no hay APIs de cámara, lector QR ni OCR. Se añadió GOS-RV-057.
+
+
+### H-80 — El portal expone Observaciones internas de la OI como si estuvieran autorizadas
+**Severidad alta.** `handleGetClientPortalData()` entrega el campo `Observaciones` de `Ordenes` como `serv.observaciones`; `portal.html` lo presenta automáticamente con la etiqueta "Observaciones Autorizadas". No existe un campo separado de observación aprobada para el cliente ni un consentimiento/whitelist por dato. Las notas internas pueden incluir información operativa que no debe exponerse al cliente. El portal debe devolver una lista blanca explícita de campos públicos y una observación pública independiente, vacía por defecto.
+
