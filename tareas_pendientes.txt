@@ -791,3 +791,9 @@ Aceptación:
 - ID manual y automático de OT cumplen formato central y unicidad global; contador no puede generar colisiones.
 - Lista blanca de campos actualizables por etapa/rol; rechazar claves desconocidas, campos de identidad y campos que no correspondan a la etapa.
 - Pruebas para VIN 16/17/18, duplicado, ID manual duplicado, contador desfasado y payload con campo prohibido.
+
+
+GOS-RV-027 — Eliminar identidad ficticia y defaults silenciosos de sector.
+Hallazgo: H-48.
+Alcance: creación/bloqueo de cupos, creación de órdenes, tickets, reportes, selección de sector y handlers de backend.
+Aceptación: ninguna operación guarda "Carlos Ruiz" como usuario/vendedor por ausencia de sesión; ausencia de identidad/sector genera error claro cuando son obligatorios; no se reasigna automáticamente a San Pedro Sula sin una regla explícita y probada; registros históricos no se reescriben de forma destructiva.
