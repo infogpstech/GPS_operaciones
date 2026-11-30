@@ -64,7 +64,7 @@
 | F-31 Investigación FSM | Parcial | Benchmark comparable/fuentes vivas pendientes — GOS-RV-020 |
 | F-32 Autonomía/configuración | Parcial | Parámetros dispersos y configuración UI no persistente — GOS-RV-050, 053 |
 | F-33 Esquema declarativo | No implementado | 17 vs 28 hojas, headers/IDs/relaciones/migraciones y harness — GOS-RV-005, 037, 054 |
-| F-34 Consola despacho | Parcial | Dashboard no equivale a tablero de despacho completo — GOS-RV-010, 039 |
+| F-34 Consola despacho | Parcial | Dashboard/Agenda separados; falta vista única por estados, filtros y acciones — GOS-RV-010, 039, 061 |
 | F-35 Elegibilidad/skills | Defectuoso | Asignación no filtra sector/disponibilidad/skills ni usa score válido — GOS-RV-007 |
 | F-36 Timeline | Parcial | Historial sin ID propio ni inmutabilidad/idempotencia — GOS-RV-006, 037 |
 | F-37 Checklists versionados | No implementado | Solo checklist fotográfico; sin checklist técnico versionado por OT — GOS-RV-060 |
