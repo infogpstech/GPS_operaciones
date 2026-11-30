@@ -268,7 +268,7 @@ El requisito CATORCEAVO sí aparece en `Instrucciones.txt` dentro del bloque `TA
 
 
 ### H-51 — Capacidad de agenda devuelve cuatro técnicos aunque no haya ninguno
-**Severidad alta.** `handleGetDivisionTechniciansCount()` devuelve `count: 4` cuando la hoja `Tecnicos` está vacía y también usa `totalTechs.length || 4` si no encuentra técnicos para el sector. Cuenta filas por sector sin una condición verificable de técnico activo. El frontend, además, inicializa `maxTechCount = 4`. En un Spreadsheet vacío la agenda puede permitir hasta cuatro reservas aunque no exista personal registrado, y puede contar técnicos inactivos. La capacidad debe derivarse del roster activo y disponibilidad real; cero técnicos debe producir cero cupos o error explícito, nunca un valor ficticio.
+**Severidad alta.** `handleGetDivisionTechniciansCount()` devuelve `count: 4` cuando la hoja `Tecnicos` está vacía y también usa `totalTechs.length || 4` si no encuentra técnicos para el sector. Cuenta filas por sector sin una condición verificable de técnico activo. El frontend, además, inicializa `maxTechCount = 4`; y tras descontar indisponibles el backend devuelve `activeTechs.length || 1`, por lo que incluso si todos están ausentes devuelve un cupo. En un Spreadsheet vacío la agenda puede permitir reservas aunque no exista personal registrado, y puede contar técnicos inactivos. La capacidad debe derivarse del roster activo y disponibilidad real; cero técnicos debe producir cero cupos o error explícito, nunca un valor ficticio.
 
 
 
