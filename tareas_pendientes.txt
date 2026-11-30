@@ -851,3 +851,8 @@ GOS-RV-037 — Añadir ID estable y único a todas las tablas, incluidas bitáco
 Hallazgo: H-58.
 Alcance: SchemaRegistry completo y migración de Auditoria, Logs, Usuarios_Sectores, Firmas_Tecnicos, Configuracion, Historial_Estados, Estadisticas, Notificaciones, Clientes, Reporte_Horas_Extras y Log_Rendimiento; revisar también todas las tablas restantes.
 Aceptación: cada fila tiene ID propio, estable, único y no basado en número de fila; IDs de eventos no reutilizan el ID de la orden; las relaciones usan IDs declarados; migración idempotente preserva datos y referencias; pruebas de duplicados y orfandad.
+
+
+GOS-RV-038 — Proteger lectura y aplicación de firma guardada del técnico.
+Hallazgo: H-59.
+Aceptación: la UI no descarga el Base64 antes de confirmar la contraseña; primero solicita y verifica contraseña, después obtiene y aplica la firma del usuario actual; no permite seleccionar otro técnico desde el flujo de recepción; pruebas confirman que cancelar o fallar contraseña no descarga/aplica la firma. Mantener el modelo simple y no agregar autenticación repetitiva entre servicios.
