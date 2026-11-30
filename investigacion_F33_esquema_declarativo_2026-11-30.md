@@ -263,3 +263,6 @@ Por instrucción expresa del usuario, el esquema declarativo de F-33 debe inclui
 - Cada hoja contiene exactamente una columna ID canónica con valores únicos/estables cuando haya registros.
 - Las relaciones previstas están registradas y las referencias se validan; los tests detectan IDs duplicados y referencias huérfanas.
 - Dos o más ejecuciones del inicializador no duplican estilos, filtros, columnas, IDs ni relaciones.
+
+## Aclaración de almacenamiento de respaldos (2026-11-30)
+La restricción de almacenamiento no es una prohibición general sobre Drive GOS. Los respaldos sí pueden guardarse en la carpeta oficial del proyecto GOS, bajo una subcarpeta dedicada; nunca en las carpetas/recursos de consulta de GPSpedia/CATALOG. El código auditado delega en `BackupStorageDestination.save()`, que usa `CONFIG.ROOT_FOLDER_ID` y la subcarpeta `Backups`. La arquitectura existente parece alineada si la propiedad efectiva apunta a la carpeta oficial GOS. La verificación runtime de esa propiedad y permisos sigue pendiente. No deshabilitar BackupManager por la interpretación anterior y no usar CATALOG como destino alternativo.
