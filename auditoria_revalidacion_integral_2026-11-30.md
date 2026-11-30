@@ -337,8 +337,8 @@ Se reemplazaron los enunciados activos que todavía decían que Drive GOS estaba
 
 ## 16. Estado actualizado de Gate 0
 
-- Hallazgos de revalidación registrados: H-01 a H-66 en el expediente acumulado y auditorías vinculadas.
-- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-045; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
+- Hallazgos de revalidación registrados: H-01 a H-68 en el expediente acumulado y auditorías vinculadas.
+- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-047; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
 - Gate 0: EN CURSO, no cerrado.
 - F-33: no implementado; es el primer gate técnico.
 - Cambios de código funcional: ninguno.
@@ -412,3 +412,7 @@ La inspección de handlers de administración y autenticación confirma que GOS_
 ### H-68 — Historial por VIN no consulta datos de la Orden de Trabajo ni el equipo instalado
 **Severidad alta.** `handleGetVehicleHistory()` busca coincidencias de VIN en `Ordenes` y relaciona únicamente fotos de `RecepcionVehiculos`. Devuelve datos básicos de OI y tres imágenes; no consulta `Ordenes_Trabajo` para funcionalidades, modelo/serie de dispositivo, IMEI/SIM, firmas, checklist ni cambios de equipo. El historial de vehículo/equipo solicitado queda incompleto y no permite trazabilidad de dispositivos.
 
+
+
+### Portal y trazabilidad de vehículo — H-67/H-68
+Se verificó que la firma se guarda en OT pero el portal la busca en OI, y que el historial por VIN no consulta datos de Ordenes_Trabajo ni dispositivos instalados. Se añadieron GOS-RV-046 y GOS-RV-047.
