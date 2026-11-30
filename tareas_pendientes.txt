@@ -825,7 +825,7 @@ Aceptación: cada transición guarda su timestamp de servidor una sola vez; dura
 GOS-RV-032 — Corregir compensación de almuerzo y replanificación de órdenes.
 Hallazgo: H-53.
 Alcance: intervalos de trabajo, duración estimada/real, traslado, disponibilidad parcial, solapamientos, reasignación y bitácora.
-Aceptación: ningún técnico recibe órdenes solapadas; cambios horarios recalculan el resto del día; no usar índices físicos de columnas; solo reasignar a técnicos elegibles; registrar evento único y verificable por cada cambio.
+Aceptación: ningún técnico recibe órdenes solapadas; cambios horarios recalculan el resto del día; aplicar delayMinutes y almuerzo en el intervalo correcto; incluir traslados; no usar índices físicos de columnas; solo reasignar a técnicos elegibles; registrar evento único y verificable por cada cambio.
 
 
 GOS-RV-033 — Completar centro de notificaciones persistentes.
