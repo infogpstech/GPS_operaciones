@@ -518,3 +518,15 @@ Se documentan tareas, no se declara implementado el dashboard ni FindOrCreate in
 - Prohibido consignar enlaces directos o identificadores de recursos Google Drive/Sheets en documentación, reglas, auditorías, tareas, checkpoints, planes, changelogs, README, ejemplos o documentos de cualquier clase.
 - Los valores deberán mantenerse exclusivamente en código/configuración/servicios que los requieran. Saneamiento documental no implica alterar configuración o código operativo.
 - Revisar y limpiar registros documentales existentes antes de finalizar.
+
+================================================================================
+HALLAZGO DE INVESTIGACIÓN (2026-11-30) — REFERENCIAS FSM, APIs Y OSS
+================================================================================
+- Solicitud: Solicitud: investigar plataformas de gestión de personal y servicios de campo, adaptando funciones a GOS como gestor de instalaciones GPS; buscar APIs públicas o gratuitas que no dependan de planes de pago para mejorar, repositorios OCR y otras funciones open source reutilizables; recopilar información y registrar hallazgos como requisitos técnicos.
+- Documento de investigación preliminar: investigacion_referencias_FSM_2026-11-30.md.
+- Requisitos candidatos F-01 a F-14: tablero de despacho, timeline, asignación explicable, capacidad, checklists, evidencias (almacenamiento pendiente), offline, ETA/rutas, comunicación, OCR asistido, materiales, historial, métricas y roles.
+- Referencias FSM: Salesforce Field Service, Dynamics 365 Field Service, ServiceTitan, Jobber, Odoo Field Service y ERPNext/Frappe.
+- OSS/API candidatos: Leaflet, OSM, OSRM, Valhalla, GraphHopper, Nominatim, Tesseract.js, Tesseract, PaddleOCR, ZXing, IndexedDB y APIs web.
+- Dictamen: preliminar; validar licencias, políticas, límites, mantenimiento, privacidad, pruebas móviles y despliegue. No se declara que servicios públicos tengan uso ilimitado ni se aprueba integración aún.
+- Dependencias/riesgos: almacenamiento de evidencia conforme a prohibición de Drive; GPS/permisos; cuotas; sincronización offline y actualización del tablero. No se implementó código.
+- Requisito de continuidad: buscar opciones gratuitas/autoalojables y alternativas que eviten depender de planes de pago para funciones críticas.
