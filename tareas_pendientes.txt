@@ -436,3 +436,10 @@ VEINTEAVO sustituye tokens complejos y validación por servicio. La seguridad so
 
 
 VEINTIDOSAVO — A-17 tablero en vivo; A-18 verificar Spreadsheet ID y Script Properties; A-19 FindOrCreate hojas/columnas, encabezados, filtros, negrita/+2px y tablas; A-20 relaciones referenciales; A-21 IDs prefijados compactos y seguros; A-22 rol Desarrollador; A-23 UI compacta/iconografía expansible/sombras grises; A-24 CSS central ui, un bloque por selector; A-25 funciones JS únicas y modularización; A-26 organización tipo Android Studio, vistas por dominio y rutas; A-27 carpeta servicios Apps Script; A-28 CATALOG solo consulta Cortes, read-only; A-29 prohibir Drive uploads/archivos, auditar backups.
+
+
+A-30 — Saneamiento documental de enlaces e identificadores de Google Drive/Sheets
+- Objetivo: retirar enlaces e IDs de recursos Google de todos los documentos y evitar futuras exposiciones.
+- Restricción: los valores solo podrán existir en archivos de código, configuración o servicios que los requieran. Prohibido incluso en reglas, auditorías y registros de tareas.
+- Alcance: documentos del repositorio y validación de futuras ediciones; no alterar los valores operativos en código.
+- Resultado esperado: documentación libre de URLs/IDs de recursos, con la regla general registrada sin incluir valores concretos.
