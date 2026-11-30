@@ -845,3 +845,9 @@ Aceptación: fecha final no puede ser anterior a inicial; técnico debe pertenec
 GOS-RV-036 — Clasificar viajes con origen, destino y reglas geográficas.
 Hallazgo: H-57.
 Aceptación: el resultado depende de división/origen y destino; no depende de subcadenas ambiguas; se documentan umbrales de distancia/tiempo, zonas de moto/viaje largo y excepciones; pruebas con direcciones reales por sector.
+
+
+GOS-RV-037 — Añadir ID estable y único a todas las tablas, incluidas bitácoras y catálogos operativos.
+Hallazgo: H-58.
+Alcance: SchemaRegistry completo y migración de Auditoria, Logs, Usuarios_Sectores, Firmas_Tecnicos, Configuracion, Historial_Estados, Estadisticas, Notificaciones, Clientes, Reporte_Horas_Extras y Log_Rendimiento; revisar también todas las tablas restantes.
+Aceptación: cada fila tiene ID propio, estable, único y no basado en número de fila; IDs de eventos no reutilizan el ID de la orden; las relaciones usan IDs declarados; migración idempotente preserva datos y referencias; pruebas de duplicados y orfandad.
