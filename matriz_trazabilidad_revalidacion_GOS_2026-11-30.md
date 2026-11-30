@@ -207,3 +207,13 @@ La regla local de no modificar main se mantiene, pero no está respaldada por pr
 | FSM completa por tipo de trabajo, ciclo OI separado del OT y transiciones/precondiciones | No reconciliada | handleUpdateOrderStatus; creación OT en Recepción; consumidores de geocerca/entrega y reportes | GOS-RV-069 |
 
 La matriz propuesta `matriz_estados_GOS_Gate0_2026-11-30.md` es un borrador de análisis; no es una especificación aprobada. Debe contrastarse con requisitos históricos y consumidores antes de implementarse.
+
+
+### Adenda — H-92 a H-94: portal/QR, FSM backend y creación OT
+| Hallazgo | Estado | Evidencia | Tarea |
+|---|---|---|---|
+| H-92 Portal/QR destino y ruta operativa | Defectuoso/riesgo | main.js genera origin + /portal.html; portal operativo en Interfaces/HTML/portal.html; portal raíz stub | GOS-RV-070 |
+| H-93 validación FSM de actualización OI en backend | Defectuoso/riesgo | handleUpdateOrderStatus asigna status del payload directamente sin guard de transición/rol visible en el handler | GOS-RV-071 |
+| H-94 concurrencia/idempotencia de creación OT | Riesgo no resuelto | handleCreateOT actualiza contador y crea OT; no se observó lock/idempotencia en bloque inspeccionado | GOS-RV-072 |
+
+Inspección estática; no se ejecutaron pruebas runtime ni de concurrencia. Estos hallazgos complementan H-89/H-91 y permanecen pendientes de Gate 0.
