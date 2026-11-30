@@ -443,3 +443,11 @@ A-30 — Saneamiento documental de enlaces e identificadores de Google Drive/She
 - Restricción: los valores solo podrán existir en archivos de código, configuración o servicios que los requieran. Prohibido incluso en reglas, auditorías y registros de tareas.
 - Alcance: documentos del repositorio y validación de futuras ediciones; no alterar los valores operativos en código.
 - Resultado esperado: documentación libre de URLs/IDs de recursos, con la regla general registrada sin incluir valores concretos.
+
+
+F-31 — Validar y priorizar investigación de plataformas FSM y capacidades OSS/API
+- Comparar patrones FSM y adaptarlos al flujo de instalaciones GPS.
+- Inspeccionar repositorios, licencias, dependencias, rendimiento móvil y mantenimiento; prototipar OCR, rutas/mapas, QR y offline.
+- Comparar APIs gratuitas y autoalojables, validar cuotas/políticas/continuidad, descartar dependencias críticas sin alternativa de continuidad.
+- Definir requisitos finales, dependencias y fases antes de implementación.
+- Dependencias: almacenamiento de evidencia aprobado, evaluación de GPS y arquitectura de sincronización.
