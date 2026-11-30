@@ -136,3 +136,18 @@ El inicializador actual `initializeSystem()` declara 17 pestañas; varias de las
 - Algunos consumidores usan índices físicos fijos, por lo que no se debe reordenar columnas automáticamente.
 - `Configuracion` es el nombre usado en código; se conserva provisionalmente por compatibilidad.
 - El Spreadsheet real y sus encabezados siguen pendientes de inspección autorizada.
+
+
+## 9. Inicialización declarativa de la carpeta Drive GOS
+
+Premisa confirmada por el usuario (2026-11-30): la carpeta de Drive GOS está vacía, igual que el Spreadsheet. La jerarquía de carpetas requerida debe ser creada por el propio código mediante un inicializador FindOrCreate; no se presupone que existan subcarpetas previas.
+
+### Requisitos de diseño
+- Mantener un registro declarativo de la jerarquía: nombre lógico, nombre visible, carpeta padre, propósito y estado requerido.
+- Implementar FindOrCreateFolder (o equivalente) separado de SchemaInitializer para Sheets.
+- Buscar cada carpeta dentro de su padre esperado; reutilizarla si existe y crearla solo si falta. No buscar únicamente por nombre global, porque pueden existir carpetas homónimas en ramas distintas.
+- Crear los padres faltantes antes que los hijos; repetir el proceso sin crear duplicados.
+- Coordinar inicialización y reintentos, registrar errores y no marcar bootstrap como completo si falta una carpeta crítica.
+- No exponer IDs ni enlaces de recursos Drive/Sheets en esta documentación; conservarlos únicamente en código/configuración autorizada.
+
+La creación de carpetas no autoriza guardar documentos, evidencias, archivos o respaldos en Drive GOS. La política de almacenamiento vigente se mantiene y BackupManager no se considera una solución de respaldo aprobada.
