@@ -775,3 +775,7 @@ handleSaveOTDetails escribe cualquier campo recibido que exista en encabezados, 
 
 H-48 MEDIO-ALTO — Identidad ficticia y sector por defecto.
 main.js usa "Carlos Ruiz" como fallback para usuario de bloqueo, vendedor y presentación de órdenes sin vendedor. Backend/vistas asignan San Pedro Sula cuando falta asociación de sector. Puede contaminar órdenes e informes con identidad ficticia o sector incorrecto. Crear GOS-RV-027 para eliminar fallbacks de demostración y exigir identidad/sector válido donde corresponda.
+
+
+H-49 ALTO — Entrada administrativa no valida el rol en la interfaz.
+showMainView solo oculta nav-admin, loadSection permite abrir cualquier sección y window.loadSection está expuesto globalmente; renderAdminModule solo comprueba usuario existente. Un usuario autenticado puede abrir admin manualmente. GOS-RV-028 debe centralizar permisos frontend en los puntos de entrada, sin introducir revalidación repetitiva por servicio.
