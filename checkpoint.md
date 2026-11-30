@@ -796,3 +796,35 @@ Completar trazabilidad de F-34 a F-44 y requisitos históricos pendientes, conso
 
 ### Próxima actividad
 Continuar cerrando subrequisitos no cubiertos por la matriz, revisar que cada tarea histórica tenga evidencia verificable y completar el mapa requisito→handler→consumidor→prueba. Después cerrar Gate 0 y comenzar F-33.
+
+
+## Continuidad — novena pasada Gate 0: checklist y despacho (2026-11-30)
+
+### Estado Git previo a este checkpoint
+- HEAD de \`v1_work\`: \`24c911c4cee8922481d81646a24b26fcc244debb\`.
+- HEAD de \`main\`: \`be1d051e85f2eb296171e88a5b08a6b9144b5dec\`.
+- Comparación antes de este checkpoint: 322 commits adelante, 0 detrás.
+- No se modificó \`main\`.
+
+### Hallazgos H-82 y H-83
+- H-82: no hay checklist técnico versionado por OT; solo checklist fotográfico/calidad. GOS-RV-060.
+- H-83: Dashboard y Agenda no forman una consola unificada por estados, filtros y acciones contextuales. GOS-RV-061.
+
+### Trazabilidad
+- Matriz \`matriz_trazabilidad_revalidacion_GOS_2026-11-30.md\` ampliada con A-01..A-30 y F-31..F-44.
+- F-37 corregido para señalar GOS-RV-060; F-34 vinculado a GOS-RV-061.
+- \`ChangesLogs.txt\` registra la novena pasada.
+- Tareas correctivas acumuladas: GOS-RV-001 a GOS-RV-061.
+- Hallazgos acumulados: H-01 a H-83.
+
+### Estado
+- Gate 0: **EN CURSO — NO CERRADO**.
+- F-33: **NO IMPLEMENTADO**.
+- Código funcional modificado: ninguno.
+- Pruebas mock/runtime: no ejecutadas.
+- No se requiere acceso directo ChatGPT-Google para desarrollar Apps Script ni mocks.
+- Drive oficial GOS permite documentos/evidencias/respaldos; CATALOG read-only.
+- \`main\` intacta; \`v1_work\` 322 commits adelante y 0 detrás antes de este checkpoint.
+
+### Próxima actividad
+Completar la revalidación de requisitos restantes y verificar consistencia de toda la matriz; luego cerrar Gate 0 y comenzar F-33 con investigación/diseño/pruebas mock.
