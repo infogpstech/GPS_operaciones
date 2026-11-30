@@ -892,3 +892,6 @@ H-82 ALTO — No existe checklist técnico de instalación versionado por OT. So
 
 
 H-83 MEDIO-ALTO — F-34 no es una consola única de despacho; dashboard muestra resúmenes y Agenda otra vista, sin tablero unificado por estados/filtros/acciones contextuales. Polling 30 s no equivale a actualización incremental. GOS-RV-061.
+
+
+H-84 MEDIO — Benchmark FSM compara funciones, pero no tiene muestra comparable de reseñas comerciales actuales ni precios/planes verificados. El propio documento reconoce esta ausencia. F-31 sigue parcial. GOS-RV-062.
