@@ -350,7 +350,7 @@ Se abrió expediente específico `investigacion_F33_esquema_declarativo_2026-11-
 4. Implementar y probar en aislamiento con mocks (hoja vacía, repetición, faltantes, encabezados alterados, datos existentes, concurrencia y fallo parcial).
 5. Validar el Spreadsheet real y el mecanismo de respaldo aprobado antes de cualquier migración de producción.
 
-**Bloqueo actual:** Google Drive/Sheets no está disponible para inspección en esta sesión porque el conector aparece deshabilitado por administración. No afirmar que la hoja real está vacía ni tocar datos reales. La restricción de no guardar archivos/respaldos en Drive GOS sigue vigente. No avanzar a F-34 ni crear tablas nuevas hasta superar el gate F-33.
+**Disponibilidad:** no se requiere conexión directa de ChatGPT a Google Drive/Sheets para desarrollar Apps Script, usar los IDs configurados ni ejecutar pruebas mock. No afirmar ejecución runtime real sin realizarla. Drive oficial GOS está autorizado para documentos, archivos, evidencias y respaldos; CATALOG es read-only. F-33 sigue siendo el gate técnico previo a F-34 por integridad y diseño, no por falta del conector.
 
 
 ## Ajuste Fase 0 / F-33 — inicialización de Spreadsheet y Drive desde cero (2026-11-30)
@@ -362,7 +362,7 @@ F-33 incorpora dos inicializadores separados, coordinados por un proceso de boot
 3. Bootstrap coordinador: ejecutar de forma segura, registrar versión/estado, diagnosticar errores parciales y permitir reintentos sin duplicados. No declarar inicialización completa si falla un recurso crítico.
 4. Pruebas: Spreadsheet vacío y carpeta vacía; ejecuciones repetidas; carpetas parciales; padres ausentes; nombres repetidos bajo padres distintos; fallos parciales; concurrencia y permisos insuficientes.
 
-La creación de la jerarquía Drive no modifica la prohibición vigente de almacenar documentos, evidencias, archivos o respaldos en Drive GOS. No utilizar BackupManager para respaldos. La confirmación de vacío procede del usuario; la prueba runtime de permisos y creación real queda pendiente hasta disponer de un entorno autorizado. La estructura exacta de carpetas debe quedar declarada y no dispersa en handlers.
+La jerarquía de Drive se crea idempotentemente dentro de la carpeta oficial GOS. Se permiten documentos, evidencias, archivos y respaldos en esa carpeta; nunca se escribe en CATALOG. BackupManager debe completarse y probarse, no deshabilitarse por una prohibición general. La prueba runtime de permisos/creación real queda pendiente hasta ejecutarse desde un entorno autorizado, pero no bloquea diseño, código ni mocks.
 
 
 ## Estándar de construcción de hojas — obligatorio en F-33
@@ -380,9 +380,9 @@ La lectura se repite en cada sesión y debe ser completa para los documentos bas
 
 
 ## Gate de preparación previo a F-33 — auditoría 2026-11-30
-La verificación de preparación concluyó que F-33 NO está lista para implementación completa ni para escrituras sobre recursos reales. Antes de abrir cambios funcionales se deben resolver: (1) discrepancia entre Spreadsheet indicado en README.MD y fallback SPREADSHEET_ID en gos-core.js, verificando Script Properties efectivas; (2) acceso/permisos runtime Google Drive/Sheets; (3) configuración reproducible del proyecto Apps Script GOS; (4) inventario completo de tablas, columnas y consumidores, incluidas Usuarios y Ordenes_Archivo; (5) contrato global de IDs y matriz relacional; (6) SchemaRegistry, MigrationRegistry, inicializador Drive y bootstrap; (7) harness y batería de pruebas aisladas; (8) conflicto de BackupManager que sigue escribiendo respaldos en Drive; (9) diseño de concurrencia que no anide el ScriptLock global existente.
+La auditoría de preparación concluyó que F-33 requiere completar diseño y pruebas antes de habilitar funciones dependientes. Los trabajos pendientes son: (1) configuración reproducible de Apps Script GOS y uso de IDs ya definidos en código; (2) inventario completo de tablas, columnas y consumidores, incluidas Usuarios y Ordenes_Archivo; (3) contrato global de IDs y matriz relacional; (4) SchemaRegistry, MigrationRegistry, FindOrCreate y bootstrap Drive oficial GOS; (5) harness y batería de pruebas mock; (6) BackupManager completo, seguro y restaurable dentro de GOS; (7) diseño de concurrencia que no anide el ScriptLock global existente. La falta de conexión directa de ChatGPT a Google no es un bloqueo de desarrollo.
 
-El usuario confirmó que Spreadsheet y carpeta raíz están vacíos, pero esto no demuestra que la configuración efectiva apunte a esos recursos. Google Drive está DISABLED_BY_ADMIN en el entorno, así que las pruebas reales no están disponibles. Se puede continuar la preparación documental y, tras completar el diseño, construir pruebas simuladas; no ejecutar inicializadores ni declarar F-33 lista. Informe: auditoria_preparacion_implementacion_F33_2026-11-30.md.
+El usuario confirmó que Spreadsheet y carpeta raíz están vacíos y proporcionó sus IDs para la configuración. No se necesita conector Google para desarrollar el código ni pruebas mock. La verificación runtime de permisos/creación real se declara pendiente hasta ejecutarse en Apps Script autorizado; no es bloqueo para implementación. Informe de referencia: auditoria_preparacion_implementacion_F33_2026-11-30.md.
 
 
 ## Corrección de política de respaldos y separación GOS/CATALOG (2026-11-30)
