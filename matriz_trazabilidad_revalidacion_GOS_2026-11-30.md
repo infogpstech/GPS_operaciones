@@ -67,7 +67,7 @@
 | F-34 Consola despacho | Parcial | Dashboard no equivale a tablero de despacho completo — GOS-RV-010, 039 |
 | F-35 Elegibilidad/skills | Defectuoso | Asignación no filtra sector/disponibilidad/skills ni usa score válido — GOS-RV-007 |
 | F-36 Timeline | Parcial | Historial sin ID propio ni inmutabilidad/idempotencia — GOS-RV-006, 037 |
-| F-37 Checklists versionados | No implementado | Sin plantillas versionadas/bloqueo de ítems — GOS-RV-019 |
+| F-37 Checklists versionados | No implementado | Solo checklist fotográfico; sin checklist técnico versionado por OT — GOS-RV-060 |
 | F-38 Historial vehículo/equipo | Parcial | VIN consulta OI/fotos, no OT/dispositivos — GOS-RV-047 |
 | F-39 Tiempos | Parcial | Faltan timestamps y separación traslado/espera/ejecución — GOS-RV-031, 048 |
 | F-40 Ubicación contextual | Defectuoso | Seguimiento permanente, unidades mixtas y parser/ubicaciones incompletos — GOS-RV-009, 034 |
@@ -102,7 +102,7 @@
 | A-08 Responsive | No cumplido: sin breakpoints móviles ni menú compacto | `Interfaces/vistas/style.css`, `index.html` | GOS-RV-018 |
 | A-09 Modularización | No cumplido: main.js monolítico y motores stub; despachador duplicado | `main.js`, `Motores de negocio/*`, `services/gos/despachador.js` | GOS-RV-019, 021 |
 | A-10 Integración CATALOG | Parcial/dependencia: handler simulado y endpoints nuevos aún pendientes de entrega | `handleGetTechnicalConsultation`, `getCatalogData`, `api-config.js` | GOS-RV-016 |
-| A-11 Reglas de agenda | Defectuoso: bloque 12–14, expiración por petición, capacidad y zona horaria | `isExtraordinarySlot`, `checkAndExpireDrafts`, cupos | GOS-RV-008, 024, 030, 032, 036, 048 |
+| A-11 Reglas de agenda | Defectuoso: bloque 12–14, expiración por petición, capacidad y zona horaria | `isExtraordinarySlot`, `checkAndExpireDrafts`, cupos | GOS-RV-008, 024, 030, 032, 036 |
 | A-12 Integridad | Defectuoso: whitelist OT, máquina de estados, IDs, rangos y cambio de contraseña | `handleSaveOTDetails`, `handleUpdateOrderStatus`, `handleChangePassword` | GOS-RV-006, 026, 037, 052, 055 |
 | A-13 Portal QR | Parcial/riesgo alto: token UUID sin revocación, URL base incorrecta, token expuesto y portal con XSS | `main.js` QR, `portal.html`, `getClientPortalData` | GOS-RV-017, 058, 059 |
 | A-14 Seguimiento GPS | Defectuoso: watch sin ciclo de vida, sin orden activa y sin liberar al cerrar sesión | `setupGeolocation`, `updateTechnicianLocation` | GOS-RV-009 |
@@ -123,3 +123,7 @@
 | A-29 Prohibición general de Drive | **SUPEDITADA por aclaración posterior del usuario.** Drive oficial GOS sí permite evidencias/archivos/respaldos; CATALOG no. El defecto actual es BackupManager parcial, no el uso de Drive GOS | `BackupManager`, `BackupStorageDestination` | GOS-RV-015, 022 |
 | A-30 Sanitización documental de IDs/URLs | Parcial: README ya sanitizado; revisar resto de documentos históricos y no añadir recursos directos | README, docs del repo | GOS-RV-022 |
 
+
+
+### Adenda — F-37
+La búsqueda de `checklist` en `gos-core.js`, `main.js` y motores de negocio solo encontró la lista fotográfica/calidad. No existe checklist técnico versionado por OT; GOS-RV-060 es la tarea correctiva.
