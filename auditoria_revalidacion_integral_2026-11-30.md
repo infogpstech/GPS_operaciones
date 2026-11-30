@@ -515,3 +515,8 @@ La inspección de main.js confirma que solo hay selector de archivos y compresi�
 
 ### Privacidad del portal — H-80
 La revisión de portal.html confirma que Observaciones internas de OI se muestran al cliente como "Observaciones Autorizadas" sin campo público separado. Se añadió GOS-RV-058.
+
+
+### H-81 — El token del portal no tiene revocación ni regeneración
+**Severidad alta.** `handleCreateOrder()` genera un UUID como token al crear la OI y `handleGetClientPortalData()` valida que coincida, pero no se encontró acción para revocar, regenerar o expirar un token ya emitido. Si el enlace/QR se comparte por error, permanece válido mientras exista la orden y el token no cambie manualmente. Implementar revocación/regeneración con auditoría y expiración según política; mantener el portal read-only.
+
