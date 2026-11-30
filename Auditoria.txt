@@ -846,3 +846,7 @@ Tareas: GOS-RV-046 y GOS-RV-047.
 
 H-69 ALTO — Reporte mensual de horas extra solo se calcula bajo demanda y no se actualiza si ya existe el mes.
 No se encontró trigger de tiempo; la hoja Reporte_Horas_Extras se inserta solo si no existe fila del mes. Contradice generación automática el día primero y puede dejar valores obsoletos. GOS-RV-048.
+
+
+H-70 ALTO — Métricas administrativas mezclan años y no filtran mes/tipo de trabajo.
+Tarjetas cuentan histórico completo; gráfico mensual agrupa por mes sin filtrar año; desempeño no compara por mes ni permite filtrar tipo de trabajo; tarjetas no son configurables. GOS-RV-049.
