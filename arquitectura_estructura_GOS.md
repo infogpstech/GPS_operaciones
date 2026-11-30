@@ -95,3 +95,19 @@ Los repositorios externos son referencia o componentes opcionales sujetos a eval
 - Parámetros actualmente incrustados en el código que deben migrarse a configuración.
 - Validación, permisos y trazabilidad para editar la configuración.
 - Política viable de almacenamiento de evidencias sin Google Drive.
+
+
+## 7. Premisa de inicialización de GOS
+La hoja de cálculo de GOS se considera inicialmente vacía: no se presupone que existan pestañas, encabezados o columnas. El esquema objetivo deberá diseñarse y documentarse y el propio GOS lo construirá mediante FindOrCreate. Inicialización y normalización son requisitos, no se confirman implementados.
+
+### Requisitos FindOrCreate
+- Inicializar cada pestaña declarada, creándola si falta.
+- Crear encabezados/columnas en orden establecido y normalizarlos, preservando datos.
+- Verificar y reparar faltantes de manera idempotente y segura.
+- Definir claves, IDs, relaciones, validaciones e integridad.
+- Crear filtros y ordenamientos sin reordenar destructivamente ni romper registros.
+- Inicializar CONFIGURACIÓN con parámetros operativos, defaults, validación y permisos.
+- Registrar versión de esquema, diagnóstico, fallos y resultados; manejar concurrencia y migración incremental.
+- Si falla una estructura crítica, reportar error y evitar operar con una base parcialmente inicializada.
+
+El inventario refleja esquema objetivo y estado de verificación, no un supuesto esquema preexistente.
