@@ -395,3 +395,15 @@ Limitaciones:
 - Los blobs originales de los archivos editados se conservan en el commit padre y sus SHA se registran en checkpoint.md.
 Siguiente paso: validar diff/sintaxis del Service Worker; después saneamiento controlado y capa crítica de LockService/autenticación.
 ================================================================================
+
+
+================================================================================
+ACTUALIZACIÓN DE AUDITORÍA — CONSOLIDACIÓN DEL PORTAL PÚBLICO
+================================================================================
+Fecha: 2026-11-29
+Hallazgo: portal.html raíz e Interfaces/HTML/portal.html contienen la misma aplicación, pero difieren en rutas relativas de CSS y api-config.js.
+Referencias comprobadas: main.js genera enlaces QR y de consulta con la ruta pública /portal.html?ot=...&token=...
+Decisión técnica: mantener la ruta pública raíz para no invalidar QR existentes y convertir portal.html en un redirector mínimo hacia Interfaces/HTML/portal.html. El redirect conserva query string y hash mediante window.location.search/hash. La implementación funcional única permanece en Interfaces/HTML/portal.html, cuyas rutas relativas apuntan correctamente a ../vistas/style.css y ../../Utilidades/api-config.js.
+Pruebas pendientes: abrir enlaces QR reales en hosting, verificar query params, token y carga de CSS/API. No se elimina la ruta pública raíz.
+Estado del duplicado de despachador: pendiente. Ambos archivos comparten blob SHA 70033b3f818457f8f6ea37e982b95868638f1774, pero falta identificar consumidores de Apps Script antes de retirar uno.
+================================================================================

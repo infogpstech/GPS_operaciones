@@ -368,3 +368,9 @@
 - Incrementada la caché de gos-pwa-cache-v2 a gos-pwa-cache-v3.
 - Añadidos checkpoint.md y plan_de_trabajo_gos.md para continuidad.
 - Pruebas funcionales de navegador y Apps Script pendientes.
+
+
+### Saneamiento controlado del portal público
+- Centralizada la implementación del portal en Interfaces/HTML/portal.html.
+- Conservada portal.html en la raíz como redirector compatible con enlaces QR preexistentes, preservando parámetros de consulta.
+- Se mantiene pendiente la eliminación del duplicado de despachador hasta confirmar consumidores.

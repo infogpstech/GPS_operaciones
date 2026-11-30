@@ -254,3 +254,14 @@ Documentación no localizada:
 
 Restricción: main no se modifica; toda implementación se limita a v1_work.
 ================================================================================
+
+
+================================================================================
+ACTUALIZACIÓN DE ESTADO — SANEAMIENTO DEL PORTAL 2026-11-29
+================================================================================
+- portal.html raíz: convertido en redirección compatible hacia Interfaces/HTML/portal.html.
+- Se preservan ot, token y hash de URL; la ruta pública /portal.html sigue disponible para QR existentes.
+- El portal funcional queda centralizado en Interfaces/HTML/portal.html.
+- .gitignore agregado en commit previo; python_server.log eliminado.
+- Duplicado de despachador y respaldos .bkp permanecen pendientes de análisis de consumidores y limpieza.
+================================================================================

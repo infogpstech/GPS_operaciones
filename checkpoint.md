@@ -74,3 +74,11 @@ Los blobs originales están en el commit padre be1d051e85f2eb296171e88a5b08a6b91
 5. Continuar almacenamiento independiente, motores, OI/OT, responsive y Outbox según plan_de_trabajo_gos.md.
 
 Actualizar checkpoint.md en cada commit posterior de v1_work.
+
+## Continuidad después del commit 56287183843767ab5d545d7db462450b2cd1b401
+- Verificación de sintaxis: node --check sobre service-worker.js = OK.
+- Comparación main...v1_work: v1_work está 1 commit adelante; main permanece en el commit base.
+- Se confirmó que main.js genera enlaces públicos /portal.html?ot=...&token=...
+- Se convirtió portal.html raíz en redirector hacia Interfaces/HTML/portal.html, preservando query y hash; la ruta QR raíz no se elimina.
+- Pendiente probar el redirect en el hosting real y comprobar el portal con un token válido.
+- Próximo paso: inventariar todas las escrituras en gos-core.js antes de aplicar LockService; continuar verificando consumidores del despachador duplicado.
