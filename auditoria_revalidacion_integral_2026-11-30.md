@@ -337,8 +337,8 @@ Se reemplazaron los enunciados activos que todavía decían que Drive GOS estaba
 
 ## 16. Estado actualizado de Gate 0
 
-- Hallazgos de revalidación registrados: H-01 a H-80 en el expediente acumulado y auditorías vinculadas.
-- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-058; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
+- Hallazgos de revalidación registrados: H-01 a H-81 en el expediente acumulado y auditorías vinculadas.
+- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-059; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
 - Gate 0: EN CURSO, no cerrado.
 - F-33: no implementado; es el primer gate técnico.
 - Cambios de código funcional: ninguno.
@@ -520,3 +520,7 @@ La revisión de portal.html confirma que Observaciones internas de OI se muestra
 ### H-81 — El token del portal no tiene revocación ni regeneración
 **Severidad alta.** `handleCreateOrder()` genera un UUID como token al crear la OI y `handleGetClientPortalData()` valida que coincida, pero no se encontró acción para revocar, regenerar o expirar un token ya emitido. Si el enlace/QR se comparte por error, permanece válido mientras exista la orden y el token no cambie manualmente. Implementar revocación/regeneración con auditoría y expiración según política; mantener el portal read-only.
 
+
+
+### Ciclo de vida de token del portal — H-81
+Se verificó que el token UUID se genera al crear OI, pero no hay revocación/regeneración/expiración. Se añadió GOS-RV-059.
