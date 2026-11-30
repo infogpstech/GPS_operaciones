@@ -571,3 +571,15 @@ NUEVA AUDITORÍA DOCUMENTAL — INVESTIGACIÓN FSM Y DIARIO DEL TÉCNICO (2026-1
 - F-33 continúa como prerrequisito para cualquier cambio de esquema. F-34 es prioridad funcional aprobada, pero su implementación depende de integridad y contratos de datos.
 - Alcance: documentación y planificación; no se modifica código funcional ni se ejecutan pruebas runtime.
 ================================================================================
+
+
+================================================================================
+NUEVA DIRECTRIZ TRANSVERSAL — INVESTIGACIÓN PREVIA POR IMPLEMENTACIÓN (2026-11-30)
+================================================================================
+Solicitud: exigir que cada tarea de implementación incluya investigación propia sobre la función y la herramienta/tecnología que se agregará.
+Interpretación: antes de tocar código se debe investigar necesidad, comportamiento esperado, estado/dependencias reales de GOS, requisitos funcionales y técnicos, documentación/versión/licencia/mantenimiento/compatibilidad de la herramienta, seguridad/privacidad/rendimiento móvil/offline/costos/cuotas, alternativas, retos y mitigaciones. Comparar soluciones de plataformas de referencia para el mismo problema, citando fuentes y fechas. Justificar adoptar, adaptar, desarrollar internamente, usar como referencia o descartar.
+Hallazgo: las investigaciones generales F-34..F-44 constituyen base de referencia, pero no reemplazan el análisis específico de cada tarea ni la auditoría de código y consumidores.
+Acción: crear plantilla_investigacion_implementacion.md y establecer un gate obligatorio de investigación; convertir resultados en requisitos, tareas, arquitectura propuesta, pruebas y criterios de aceptación antes de implementar.
+Criterio de salida: LISTA PARA IMPLEMENTAR solo cuando evidencia, decisiones críticas, dependencias y criterios de aceptación estén documentados. Si falta información crítica, BLOQUEADA; no asumir ni inventar. Registrar desviaciones entre investigación e implementación.
+Alcance de esta actualización: documentación normativa/proceso; no se declara modificación funcional ni pruebas runtime.
+================================================================================
