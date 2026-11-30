@@ -410,7 +410,7 @@ La disponibilidad de los IDs de recursos propios de GOS y del código/servicios 
 ===============================================================================
 REPLANIFICACIÓN POR REVALIDACIÓN GATE 0 — 2026-11-30
 ===============================================================================
-Fuente: auditoria_revalidacion_integral_2026-11-30.md y tareas_pendientes.txt (GOS-RV-001 a GOS-RV-023).
+Fuente: auditoria_revalidacion_integral_2026-11-30.md y tareas_pendientes.txt (GOS-RV-001 a GOS-RV-037).
 
 La primera pasada amplia confirma que el proyecto requiere correcciones transversales antes de ampliar funciones. Esta replanificación prevalece sobre cualquier bloque anterior que presente como bloqueo la ausencia de conexión directa de ChatGPT a Google o que prohíba el uso de Drive oficial GOS.
 
@@ -435,3 +435,16 @@ La primera pasada amplia confirma que el proyecto requiere correcciones transver
 
 Estado: Gate 0 sigue abierto; F-33 es el primer gate técnico. Las tareas GOS-RV-001..023 son hallazgos revalidados, no cambios ya implementados.
 ===============================================================================
+
+
+## Extensión de hallazgos de segunda/tercera pasada
+Las tareas GOS-RV-024..037 amplían el orden anterior y quedan integradas en los mismos gates:
+- CATORCEAVO: formulario unificado, borrador, expiración autónoma, validación de VIN y datos condicionales.
+- Roles: centralizar alias Técnico/Técnico exterior y aplicar permiso al entrar a Administración.
+- OT: lista blanca de campos, ID y VIN únicos.
+- Datos maestros: eliminar identidad ficticia/sector por defecto y asegurar ID estable en cada hoja/evento.
+- Agenda: capacidad solo desde técnicos activos y elegibles; no inventar cupos cuando no hay personal.
+- Calidad y operación: fotos, timestamps reales, métricas y replanificación sin solapamientos.
+- Coordinación: notificaciones persistentes; validación de indisponibilidad; ubicaciones guardadas y parser de mapas; clasificación de viajes por contexto geográfico.
+
+Estas correcciones no cambian el orden de dependencias: Gate 0 → F-33 → integridad OI/OT → agenda/despacho → PWA/offline/ubicación → evidencias/respaldos → consulta/portal → calidad y piloto.
