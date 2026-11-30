@@ -415,3 +415,16 @@ Antes de comenzar cualquier trabajo de implementación, corrección, mantenimien
 - La documentación específica del proyecto puede crecer; por eso el paso 12 obliga a buscar documentos adicionales relacionados con la tarea. No se permite asumir que la lista fija agota toda la documentación existente.
 
 Este protocolo es una puerta de entrada obligatoria de cada sesión. No autoriza saltar la auditoría, la investigación específica, el respaldo aplicable, las pruebas ni las verificaciones posteriores.
+
+
+## Aclaración normativa — almacenamiento de respaldos GOS y separación de CATALOG (2026-11-30)
+
+La prohibición de almacenamiento en Drive se refiere exclusivamente a los recursos de consulta de GPSpedia/CATALOG y a cualquier carpeta ajena al almacenamiento oficial propio de GOS. No constituye una prohibición general de utilizar Google Drive para GOS.
+
+GOS puede crear y conservar respaldos en su carpeta oficial de proyecto de Google Drive. Los respaldos deberán guardarse exclusivamente dentro de esa ubicación oficial (por ejemplo, en su subcarpeta dedicada `Backups`), nunca en carpetas, hojas o recursos del servicio GPSpedia/CATALOG ni en carpetas destinadas a consultas técnicas.
+
+La integración CATALOG es exclusivamente de consulta y solo lectura. No debe utilizarse su carpeta ni sus recursos de almacenamiento para respaldos, evidencias o archivos operativos de GOS. GOS mantiene su propio Spreadsheet, carpeta raíz, servicios y configuración.
+
+Antes de habilitar respaldos o inicializadores se debe verificar que el destino efectivo de configuración corresponda a la carpeta oficial GOS. No basta con el nombre de una constante o un valor fallback. Si el destino efectivo no puede verificarse, el proceso debe fallar de forma segura y no guardar archivos en una ubicación alternativa. La función BackupManager está permitida cuando cumple esta separación y apunta al destino oficial GOS.
+
+Esta aclaración reemplaza cualquier interpretación documental anterior que prohibiera de forma absoluta guardar respaldos en todo Google Drive GOS. No autoriza almacenar respaldos en Drive de GPSpedia/CATALOG.
