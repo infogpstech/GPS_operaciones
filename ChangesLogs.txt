@@ -432,3 +432,9 @@
 - Añadidas directrices normativas para motores propios, evaluación de OSS, evitar dependencias de pago críticas y configuración centralizada.
 - Creado arquitectura_estructura_GOS.md para documentar jerarquía de carpetas y estructura de hojas/columnas/configuración. Inventario pendiente de cotejo real.
 - Registrada F-32 y fase de trabajo; no se declara implementación funcional.
+
+
+## [2026-11-30] FindOrCreate para base de datos inicialmente vacía
+- Registrada premisa de inicio sin pestañas/columnas y requisito de construcción automática del esquema mediante FindOrCreate.
+- Documentada inicialización idempotente, normalización, relaciones, filtros/ordenamientos seguros, configuración central, validación, versionado y recuperación.
+- F-33 registrada; sin implementación de código en esta actualización.
