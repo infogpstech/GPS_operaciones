@@ -470,3 +470,8 @@ El handler de cambio de contraseña permite omitir currentPassword; se añadió 
 
 ### Configuración persistente — H-74
 Se confirmó que el formulario de configuración solo cambia AppState y no persiste; se añadió GOS-RV-053.
+
+
+### H-75 — Script Properties pueden sustituir los IDs oficiales declarados en código
+**Severidad media-alta.** Los getters de `CONFIG.SPREADSHEET_ID` y `CONFIG.ROOT_FOLDER_ID` priorizan valores de `PropertiesService.getScriptProperties()` sobre los IDs oficiales de fallback. El código puede contener los IDs correctos y aun así utilizar otro valor configurado externamente, cuya presencia no es necesaria para desarrollar ni debe bloquear esta etapa. Establecer una fuente de verdad explícita: los IDs oficiales aprobados en la configuración de código, sin overrides silenciosos; si se conserva configuración externa opcional, debe ser declarada, validada y no permitir destinos fuera de GOS. No se requiere acceso de ChatGPT a Google para realizar esta corrección.
+
