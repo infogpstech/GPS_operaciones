@@ -723,7 +723,7 @@ Aceptación: casos reales del catálogo y casos sin coincidencia; GOS no escribe
 
 GOS-RV-017 — Corregir URL base y privacidad QR/portal.
 Hallazgos: H-31 y H-44.
-Aceptación: URLs respetan subdirectorio GitHub Pages; QR no envía token a proveedor externo; token no se incluye en listados generales; portal escapa datos y solo expone campos autorizados.
+Aceptación: URLs respetan subdirectorio GitHub Pages; QR no envía token a proveedor externo; token no se incluye en listados generales; página final del portal declara noindex/nofollow y evita exposición en referer; portal escapa datos y solo expone campos autorizados.
 
 GOS-RV-018 — Responsive móvil y navegación táctil.
 Hallazgos: H-37.
