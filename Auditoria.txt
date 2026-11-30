@@ -626,3 +626,18 @@ LIMITACIONES/BLOQUEOS
 
 ESTADO: AUDITORÍA ESTÁTICA E INVESTIGACIÓN INICIAL DOCUMENTADAS. F-33 BLOQUEADA PARA MIGRACIÓN/INICIALIZACIÓN EN PRODUCCIÓN. No se modificó código funcional ni se ejecutaron pruebas runtime en esta tarea documental.
 ================================================================================
+
+
+================================================================================
+ACLARACIÓN DE AUDITORÍA F-33 — RECURSOS INICIALES VACÍOS CONFIRMADOS (2026-11-30)
+================================================================================
+El usuario confirmó que tanto el Spreadsheet GOS como la carpeta de Drive GOS están vacíos. Esta confirmación sustituye la incertidumbre previa acerca de datos/estructuras existentes; debe identificarse como confirmación del usuario, no como inspección directa del conector (que puede seguir deshabilitado en este entorno).
+
+Hallazgo/decisión: la función FindOrCreate no solo debe reparar estructuras incompletas. F-33 debe crear desde código la estructura completa inicial de ambos recursos:
+- Spreadsheet: pestañas, encabezados, formatos, filtros, validaciones y relaciones según un esquema declarativo.
+- Drive: jerarquía de carpetas declarada, creada por niveles y con búsqueda dentro de cada carpeta padre para reutilizar existentes y crear únicamente las faltantes.
+
+Requisito de calidad: inicializadores separados para Sheets y Drive, coordinados por bootstrap; idempotencia, concurrencia controlada, diagnóstico, reintentos seguros y pruebas desde ambos recursos vacíos. La creación de carpetas no autoriza guardar documentos, evidencias, archivos o respaldos en Drive GOS. BackupManager continúa excluido como mecanismo de respaldo.
+
+Estado: requisito registrado; diseño y pruebas aisladas pendientes; validación runtime de permisos/creación pendiente de entorno autorizado. No se modificó código funcional en esta actualización documental.
+================================================================================
