@@ -149,6 +149,12 @@ Actualizar checkpoint.md en cada commit posterior de v1_work.
 
 ## VEINTIDOSAVO — 2026-11-30
 - Dashboard en vivo aprobado.
-- Fallback SPREADSHEET_ID actualizado a 1nAN8KD1RHn5B7iRdWkASAwAnoiPI954HKJn7DWYDRJc; ROOT_FOLDER_ID a 1zqsxw6MMbVjFqzQT0xZokUxubY1JHVeu. Script Properties podrían prevalecer y deben revisarse.
+- Fallback SPREADSHEET_ID actualizado a [identificador omitido]; ROOT_FOLDER_ID a [identificador omitido]. Script Properties podrían prevalecer y deben revisarse.
 - FindOrCreate completo, relaciones, IDs compactos, rol developer, UI/CSS/JS y estructura APK-style pendientes.
 - GPSpedia CATALOG solo consulta read-only Cortes. Prohibición de guardar archivos en Drive GOS; revisar BackupManager.
+
+
+## Requisito adicional (2026-11-30): no exponer enlaces ni IDs de recursos
+- Prohibido consignar enlaces directos o identificadores de recursos Google Drive/Sheets en documentación, reglas, auditorías, tareas, checkpoints, planes, changelogs, README, ejemplos o documentos de cualquier clase.
+- Los valores deberán mantenerse exclusivamente en código/configuración/servicios que los requieran. Saneamiento documental no implica alterar configuración o código operativo.
+- Revisar y limpiar registros documentales existentes antes de finalizar.
