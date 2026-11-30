@@ -459,7 +459,7 @@ F-32 — Autonomía tecnológica, configuración central y documentación de est
 - Crear y mantener arquitectura_estructura_GOS.md: jerarquía real de carpetas, hojas de cálculo, nombres exactos de pestañas, número de columnas, nombres y significado de columnas, formatos, reglas, dependencias y estado de verificación.
 - Auditar la hoja real de GOS y definir una pestaña dedicada a CONFIGURACIÓN para centralizar parámetros operativos (duraciones, horarios, rutas, sectores, reglas, tolerancias, alertas, checklists, etc.) evitando constantes operativas dispersas en código.
 - Validar configuración, defaults, permisos y trazabilidad. No almacenar secretos en la hoja.
-- Documentar y validar almacenamiento de evidencias sin Drive.
+- Documentar y validar almacenamiento de evidencias y respaldos dentro de la carpeta oficial GOS; CATALOG queda read-only.
 - No declarar esquemas, estructura o componentes como implementados hasta verificarlos.
 
 
@@ -525,11 +525,11 @@ ACTUALIZACIÓN DE ESTADO — INICIO FASE 0 / F-33 (2026-11-30)
 - HEAD auditado: 08a237da9b99e8378ea663ed9cfef0296fb2367d.
 - Investigación específica creada: investigacion_F33_esquema_declarativo_2026-11-30.md.
 - Hallazgos estáticos: FindOrCreate no repara hojas existentes; initializeSystem solo declara 17 tablas; no existe versionado/migraciones; getHeaderMap no detecta duplicados; hay accesos posicionales y seeds de ejemplo.
-- Inventario de 28 nombres de pestañas referenciadas; pendiente cotejo con Spreadsheet real.
+- Inventario estático de 28 nombres de pestañas referenciadas. El usuario confirmó que el Spreadsheet GOS está vacío; F-33 debe inicializar desde cero sin requerir inspección directa de Google.
 - Decisión tecnológica preliminar: Apps Script nativo; sin ORM ni librería externa.
 - Nota de alcance: la falta del conector Google no bloquea desarrollo Apps Script ni pruebas mock. El código debe usar los IDs GOS definidos/configurados y validar sus parámetros durante bootstrap. La prueba runtime real queda pendiente hasta ejecutarse desde Apps Script autorizado.
 - BLOQUEO adicional: definir respaldo/exportación autorizado fuera de Drive GOS antes de tocar datos reales.
-- Próximas subtareas: completar mapa de columnas/consumidores posicionales; diseñar SchemaRegistry completo; construir pruebas aisladas con mocks; validar política de seeds y migraciones; inspeccionar el Spreadsheet real cuando exista acceso autorizado.
+- Próximas subtareas: completar mapa de columnas/consumidores posicionales; diseñar SchemaRegistry completo; construir pruebas aisladas con mocks; validar política de seeds y migraciones. No condicionar desarrollo a inspección directa del Spreadsheet; ejecutar pruebas runtime reales cuando proceda.
 Estado F-33: INVESTIGACIÓN ESTÁTICA INICIAL COMPLETADA / DISEÑO Y PRUEBAS PENDIENTES / MIGRACIÓN REAL BLOQUEADA.
 
 
@@ -601,7 +601,7 @@ Informe: auditoria_preparacion_implementacion_F33_2026-11-30.md.
 ACLARACIÓN / CORRECCIÓN DE HALLAZGO — DESTINO DE RESPALDOS (2026-11-30)
 - La restricción no prohíbe guardar respaldos en todo Drive GOS. La carpeta oficial propia del proyecto GOS SÍ puede almacenar respaldos.
 - Está prohibido usar carpetas o recursos de GPSpedia/CATALOG (servicio de consulta técnica) para respaldos, evidencias o archivos operativos de GOS.
-- Auditar BackupStorageDestination/BackupManager: el código revisado usa CONFIG.ROOT_FOLDER_ID y crea/usa la subcarpeta Backups. El patrón es correcto si ROOT_FOLDER_ID efectivo es la carpeta oficial GOS; verificar Script Properties y destino real antes de habilitarlo.
+- Auditar BackupStorageDestination/BackupManager: el código usa CONFIG.ROOT_FOLDER_ID y crea/usa Backups. La carpeta oficial GOS está autorizada. F-33 debe fijar el ID oficial en la configuración de código y evitar overrides desconocidos que puedan desviar el destino; no se requiere acceso directo de ChatGPT a Google para desarrollar la lógica ni pruebas mock.
 - No deshabilitar ni eliminar BackupManager por la interpretación anterior. Mantenerlo bloqueado frente a destino no verificado y evitar fallback a CATALOG.
 - La discrepancia README.MD vs fallback SPREADSHEET_ID y la falta de acceso runtime continúan pendientes independientes.
 
