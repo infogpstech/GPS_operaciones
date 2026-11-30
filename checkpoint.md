@@ -587,3 +587,42 @@ Continuar la trazabilidad requisito por requisito de las solicitudes originales 
 
 ### Siguiente actividad
 Continuar con los requisitos secundarios que aún requieren trazabilidad explícita: experiencia de recepción y firmas, dashboard y reportes por rol, horas extras, notificaciones, mapa y geolocalización, gestión de evidencias, portal de cliente y contrato read-only de CATALOG. Después cerrar la matriz de Gate 0 y comenzar F-33.
+
+
+## Continuidad — cuarta pasada Gate 0: roles y propiedad de datos (2026-11-30)
+
+### Estado Git previo a este checkpoint
+- HEAD de \`v1_work\`: \`ae065bc438cfcea96e202365f8ed8e8c4a09acd0\`.
+- HEAD de \`main\`: \`be1d051e85f2eb296171e88a5b08a6b9144b5dec\`.
+- Comparación antes de este checkpoint: 211 commits adelante, 0 detrás.
+- No se modificó \`main\`.
+
+### Nuevos hallazgos H-60 a H-66
+- H-60: la navegación muestra Agenda, Planificación, Reportes, Órdenes, Consulta Técnica, Clientes y Técnicos a todos los roles; solo oculta Administración y \`loadSection\` no verifica permiso.
+- H-61: existe tensión entre el requisito original de impedir solicitudes directas y VEINTEAVO, que prohíbe revalidaciones por servicio y privilegia sesión/UI. Se documentó decisión pendiente; no inventar una solución incompatible.
+- H-62: Agenda y Órdenes filtran por sector, no por técnico asignado; el técnico ve órdenes de compañeros. El Dashboard sí filtra por técnico.
+- H-63: Asesor ve agenda y órdenes de todas las divisiones porque el filtro solo distingue técnico/no técnico.
+- H-64: el formulario fija la división al sector del usuario; Jefe no puede crear cupos en cualquier división. RBAC bloquea toda edición fuera de su sector sin distinguir cupos creados por asesores de otras divisiones.
+- H-65: alias de rol no normalizados; "Jefe de División" con tilde puede no recibir privilegios; "Supervisor" hereda permisos de Asesor aunque no figura en la matriz original.
+- H-66: CRUD de usuarios, getUserRole, verifyPassword y changePassword de GOS_CORE usan \`getGpsPediaUsersSheet()\`, que abre la hoja Users de GPSpedia; login UI llama AUTH heredado. Esto implica escritura de usuarios desde GOS a GPSpedia y contradice CATALOG read-only y la propiedad de datos propia.
+
+### Registros sincronizados
+- Se añadieron GOS-RV-039 a GOS-RV-045 en \`tareas_pendientes.txt\`.
+- \`Auditoria.txt\` registra H-60 a H-66.
+- \`auditoria_revalidacion_integral_2026-11-30.md\` amplía la matriz y el estado hasta H-66.
+- \`plan_de_trabajo_gos.md\` sincronizado hasta GOS-RV-045.
+- \`ChangesLogs.txt\` registra la cuarta pasada.
+- No se modificó código funcional.
+
+### Estado de Gates
+- Gate 0: **EN CURSO — NO CERRADO**.
+- Hallazgos registrados: H-01 a H-66.
+- Tareas correctivas: GOS-RV-001 a GOS-RV-045, todas pendientes; GOS-RV-040 requiere decisión de arquitectura.
+- F-33: **NO IMPLEMENTADO**.
+- No se han ejecutado pruebas automatizadas/mock/runtime; no se encontró harness GOS.
+- No se requiere acceso directo de ChatGPT a Google para desarrollar Apps Script ni mocks.
+- Drive oficial GOS permite documentos, evidencias y respaldos; GPSpedia/CATALOG es read-only.
+- \`main\` permanece intacta.
+
+### Próxima actividad
+Completar la trazabilidad detallada de los subrequisitos restantes, especialmente el flujo de portal/QR, reporte de horas extra, métricas, historial por VIN, recepción/firmas y servicios CATALOG. Después consolidar la matriz Gate 0, revisar todas las tareas derivadas y comenzar F-33 con investigación/plan/pruebas mock, sin esperar acceso Google.
