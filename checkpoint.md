@@ -984,9 +984,9 @@ Continuar la auditoría histórica por subrequisito y revisar H-41/GOS-RV-006/03
 ### Estado Git verificado
 - Repositorio: infogpstech/GPS_operaciones.
 - Rama de trabajo: v1_work.
-- HEAD confirmado: e1734d965cd20d37657fcd86edc6ae9b0ca786c4.
+- HEAD verificado al iniciar esta pasada: e1734d965cd20d37657fcd86edc6ae9b0ca786c4.
 - main: be1d051e85f2eb296171e88a5b08a6b9144b5dec.
-- Comparación main...v1_work: 347 commits adelante, 0 detrás.
+- Comparación main...v1_work después del commit documental de auditoría 0c043ba7261998c991c6e1bdb32e7b47d005e30f: 348 commits adelante, 0 detrás.
 - main no fue modificada. La API de GitHub informa que la protección de rama está deshabilitada tanto para v1_work como para main (protected=false); se respeta la instrucción de no modificar main y no se alteró configuración de ramas.
 
 ### Documentación consultada y contraste
@@ -1025,3 +1025,10 @@ Se conservaron los blobs originales de GitHub (commit padre e1734d965cd20d37657f
 
 ### Siguiente paso exacto
 Continuar la revisión de todos los consumidores de Historial_Estados y Log_Rendimiento, definir la matriz canónica de estados/transiciones por tipo de trabajo y terminar la trazabilidad de las firmas OI/OT y el portal. Después revisar la consistencia de H-41/H-67/H-87/H-88/H-89 con las tareas 006/037/046/065/066/067. No modificar código funcional hasta completar Gate 0.
+
+
+### Precisión del checkpoint y verificación de rama
+- El SHA e1734d965cd20d37657fcd86edc6ae9b0ca786c4 corresponde al HEAD de partida de esta pasada, no al commit generado durante ella.
+- Commit de auditoría generado: 0c043ba7261998c991c6e1bdb32e7b47d005e30f.
+- La comparación posterior a ese commit confirmó 348 commits adelante y 0 detrás respecto de main.
+- GitHub informa protected=false y protección deshabilitada para main y v1_work. La instrucción operativa de no modificar main se mantiene; no se alteró la configuración de ramas.
