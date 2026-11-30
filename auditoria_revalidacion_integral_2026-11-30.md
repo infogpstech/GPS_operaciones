@@ -337,8 +337,8 @@ Se reemplazaron los enunciados activos que todavía decían que Drive GOS estaba
 
 ## 16. Estado actualizado de Gate 0
 
-- Hallazgos de revalidación registrados: H-01 a H-76 en el expediente acumulado y auditorías vinculadas.
-- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-055; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
+- Hallazgos de revalidación registrados: H-01 a H-78 en el expediente acumulado y auditorías vinculadas.
+- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-056; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
 - Gate 0: EN CURSO, no cerrado.
 - F-33: no implementado; es el primer gate técnico.
 - Cambios de código funcional: ninguno.
@@ -493,3 +493,7 @@ Se verificó que el handler de alta de clientes no exige datos mínimos ni detec
 ### H-78 — No existe trazabilidad de ciclo de vida de dispositivos/materiales por OT
 **Severidad alta.** `Ordenes_Trabajo` contiene campos puntuales para dispositivo, IMEI/SIM y datos de instalación, pero no hay un registro de movimientos por OT ni estados solicitado/reservado/entregado/instalado/defectuoso/sustituido/devuelto/faltante. No se impide que un mismo serial/IMEI figure instalado en dos vehículos y no existe evento de retiro/reemplazo/devolución. Esto no exige crear un inventario global duplicado: primero se requiere trazabilidad de cada equipo/material asociado a OT; el stock formal queda pendiente de fuente oficial y custodio definidos.
 
+
+
+### Materiales y dispositivos — H-78
+Se revisó el alcance F-42: la OT contiene datos puntuales de dispositivo, pero no un historial de movimientos/estados ni prevención de doble instalación. Se añadió GOS-RV-056, sin crear inventario global duplicado.
