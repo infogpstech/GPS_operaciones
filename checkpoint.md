@@ -328,3 +328,8 @@ El protocolo se repite en cada sesión, incluso si los documentos se leyeron ant
 - Commit documental: 1a95ea5532927ba4dd9ee3150328a9c52fcfedf8 (investigacion_F33_esquema_declarativo_2026-11-30.md).
 - Política: respaldos permitidos en carpeta oficial GOS; prohibido usar carpetas/recursos de consulta GPSpedia/CATALOG.
 - BackupStorageDestination usa ROOT_FOLDER_ID/Backups; verificar propiedad efectiva antes de escribir. Sin cambios de código ni escrituras Drive.
+
+## Registro de continuidad — corrección de respaldos (2026-11-30)
+- Commit documental: b25e4a2d9d48ca4e0732fed2af616f7954c4111b (auditoria_preparacion_implementacion_F33_2026-11-30.md).
+- Política: respaldos permitidos en carpeta oficial GOS; prohibido usar carpetas/recursos de consulta GPSpedia/CATALOG.
+- BackupStorageDestination usa ROOT_FOLDER_ID/Backups; verificar propiedad efectiva antes de escribir. Sin cambios de código ni escrituras Drive.
