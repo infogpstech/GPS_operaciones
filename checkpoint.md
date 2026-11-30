@@ -306,3 +306,9 @@ El protocolo se repite en cada sesión, incluso si los documentos se leyeron ant
 - Aclaración: los respaldos sí están permitidos en la carpeta oficial de proyecto GOS; no se permite usar carpetas/recursos de consulta GPSpedia/CATALOG.
 - Revisión de código: BackupStorageDestination usa CONFIG.ROOT_FOLDER_ID y subcarpeta Backups; debe verificarse el valor efectivo de ROOT_FOLDER_ID. No deshabilitar BackupManager por la interpretación anterior.
 - Sin cambios de código funcional ni escrituras en Drive. main permanece intacta.
+
+## Registro de continuidad — corrección de política de respaldos (2026-11-30)
+- Commit documental registrado: bfd0ee39fc564eb151a59e95b99600b38f1bfee3 (Auditoria.txt).
+- Aclaración: los respaldos sí están permitidos en la carpeta oficial de proyecto GOS; no se permite usar carpetas/recursos de consulta GPSpedia/CATALOG.
+- Revisión de código: BackupStorageDestination usa CONFIG.ROOT_FOLDER_ID y subcarpeta Backups; debe verificarse el valor efectivo de ROOT_FOLDER_ID. No deshabilitar BackupManager por la interpretación anterior.
+- Sin cambios de código funcional ni escrituras en Drive. main permanece intacta.
