@@ -255,3 +255,8 @@ El requisito CATORCEAVO sí aparece en `Instrucciones.txt` dentro del bloque `TA
 ### H-48 — Identidad de demostración y sector por defecto pueden contaminar órdenes
 **Severidad media-alta.** `main.js` usa `'Carlos Ruiz'` como fallback para el usuario que bloquea un cupo, el vendedor de la orden y la representación de órdenes sin vendedor. El backend y varias vistas usan `San Pedro Sula` como fallback silencioso cuando falta sector. Esto permite registrar atribuciones ficticias o colocar órdenes en un sector incorrecto en vez de informar que falta la asociación. Eliminar nombres de demostración; exigir identidad/sector válido en operaciones que los necesitan y dejar defaults solo donde exista una regla funcional aprobada.
 
+
+
+### H-49 — Navegación administrativa sin comprobación de rol en el punto de entrada
+**Severidad alta.** `showMainView()` oculta el enlace `nav-admin` según el rol, pero `loadSection()` no valida si el usuario puede abrir `admin`; además, `window.loadSection` se expone globalmente y `renderAdminModule()` solo comprueba que exista un usuario, no su rol. Cualquier usuario con sesión puede invocar la sección administrativa desde la consola/interfaz manipulada y ver sus pestañas. Aunque el requisito mantiene la autorización en frontend y descarta revalidaciones por servicio, la propia UI debe centralizar y aplicar permisos al entrar a cada sección y acción.
+
