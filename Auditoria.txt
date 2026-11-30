@@ -783,3 +783,7 @@ showMainView solo oculta nav-admin, loadSection permite abrir cualquier sección
 
 H-50 MEDIO-ALTO — Control fotográfico no mide encuadre y confunde contraste con nitidez.
 La recepción marca "Encuadre OK" de forma fija. La comprobación calcula brillo medio y desviación absoluta media, pero presenta esta última como nitidez. Las imágenes se reducen a 400 px y se convierten a Base64 en Sheets. Registrar GOS-RV-029 para validar calidad real por categoría y corregir persistencia.
+
+
+H-51 ALTO — Capacidad de agenda fija cuatro cupos cuando no hay técnicos.
+handleGetDivisionTechniciansCount retorna 4 cuando Tecnicos está vacía o no hay técnicos del sector; el frontend también parte de 4 y no filtra personal activo. Puede permitir reservas sin técnicos. Registrar GOS-RV-030 para derivar capacidad del roster activo y disponibilidad real.
