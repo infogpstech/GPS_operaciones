@@ -337,8 +337,8 @@ Se reemplazaron los enunciados activos que todavía decían que Drive GOS estaba
 
 ## 16. Estado actualizado de Gate 0
 
-- Hallazgos de revalidación registrados: H-01 a H-75 en el expediente acumulado y auditorías vinculadas.
-- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-054; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
+- Hallazgos de revalidación registrados: H-01 a H-76 en el expediente acumulado y auditorías vinculadas.
+- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-055; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
 - Gate 0: EN CURSO, no cerrado.
 - F-33: no implementado; es el primer gate técnico.
 - Cambios de código funcional: ninguno.
@@ -484,3 +484,7 @@ Se confirmó que CONFIG prioriza Script Properties sobre los IDs oficiales de fa
 ### H-76 — Alta de clientes no valida datos mínimos ni duplicados
 **Severidad media-alta.** `handleCreateClient()` inserta una fila con todos los campos vacíos si el payload no contiene datos; no valida nombre, teléfono, RTN/correo ni detecta duplicados por identificadores de negocio. La tabla tampoco tiene ID propio (cubierto por H-58). El formulario puede imponer campos requeridos, pero el handler no protege la integridad ante peticiones incompletas ni reintentos duplicados. Definir campos mínimos y claves de coincidencia (RTN/teléfono/correo según tipo de cliente), normalizar valores y hacer la creación idempotente.
 
+
+
+### Integridad de clientes — H-76
+Se verificó que el handler de alta de clientes no exige datos mínimos ni detecta duplicados; se añadió GOS-RV-055.
