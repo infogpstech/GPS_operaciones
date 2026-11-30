@@ -1397,3 +1397,11 @@ Las versiones previas íntegras se conservan como blobs Git en el HEAD padre c63
 - Archivos: Auditoria.txt, tareas_pendientes.txt, plan_de_trabajo_gos.md, checkpoint.md, ChangesLogs.txt, matriz_estados_GOS_Gate0_2026-11-30.md, matriz_trazabilidad_revalidacion_GOS_2026-11-30.md, auditoria_revalidacion_integral_2026-11-30.md y auditoria_firmas_FSM_OI_OT_2026-11-30.md.
 - Code review documental: se corrigió la interpretación del lock global existente en doPost y se ampliaron los hallazgos de firmas, estados, entrega, idempotencia y geocerca. No se modificó código funcional.
 - Verificación posterior: v1_work HEAD e0be4d0a644fafb18c471be87762e3b0892ece1e; main permanece en be1d051e85f2eb296171e88a5b08a6b9144b5dec; comparación 384 adelante / 0 detrás.
+
+
+### Registro de commit — revalidación de firmas y FSM OI/OT
+- Commit: b1de5700b867453d49f8ab54f652e59a94f1e745.
+- Mensaje: docs(gos): register OI OT audit checkpoint.
+- Rama: v1_work.
+- Alcance: checkpoint de la revalidación H-67/H-89/H-91/H-93/H-94/H-95; no se modificó código funcional.
+- Estado verificado tras el commit: v1_work HEAD b1de5700b867453d49f8ab54f652e59a94f1e745; main sin cambios; comparación 385 adelante / 0 detrás.
