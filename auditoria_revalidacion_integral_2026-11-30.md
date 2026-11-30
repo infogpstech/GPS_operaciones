@@ -336,8 +336,8 @@ Se reemplazaron los enunciados activos que todavía decían que Drive GOS estaba
 
 ## 16. Estado actualizado de Gate 0
 
-- Hallazgos de revalidación registrados: H-01 a H-85 en el expediente acumulado y auditorías vinculadas.
-- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-061; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
+- Hallazgos de revalidación registrados: H-01 a H-86 en el expediente acumulado y auditorías vinculadas.
+- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-064; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
 - Gate 0: EN CURSO, no cerrado.
 - F-33: no implementado; es el primer gate técnico.
 - Cambios de código funcional: ninguno.

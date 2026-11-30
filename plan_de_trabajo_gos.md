@@ -433,7 +433,7 @@ La primera pasada amplia confirma que el proyecto requiere correcciones transver
 - La autenticación debe seguir VEINTEAVO: básica, sin validación redundante por servicio ni tokens complejos; los defectos de contraseña, logs y bloqueo temporal sí deben corregirse.
 - No iniciar F-34–F-44 antes de cerrar los cimientos F-33 que afecten a sus datos, integridad y permisos.
 
-Estado: Gate 0 sigue abierto; F-33 es el primer gate técnico. Las tareas GOS-RV-001..061 son hallazgos revalidados, no cambios ya implementados.
+Estado: Gate 0 sigue abierto; F-33 es el primer gate técnico. Las tareas GOS-RV-001..064 son hallazgos revalidados, no cambios ya implementados.
 ===============================================================================
 
 
@@ -456,3 +456,10 @@ La matriz `matriz_trazabilidad_revalidacion_GOS_2026-11-30.md` es el índice de 
 
 ## Reconciliación de Gate 0 — F-34 a F-44 (2026-11-30)
 La matriz `matriz_trazabilidad_revalidacion_GOS_2026-11-30.md` ahora incorpora, para F-34–F-44, archivos, handlers, consumidores, brechas y pruebas de aceptación pendientes. H-82/GOS-RV-060 cubre checklists técnicos versionados; H-83/GOS-RV-061 cubre la consola unificada de despacho. No se declara implementación ni pruebas. El siguiente gate documental es completar evidencia por subrequisito histórico PRIMERO–VEINTICINCOAVO y A-01–A-30; F-33 sigue después del cierre de Gate 0.
+
+
+## Sincronización de Gate 0 — H-85/H-86 (2026-11-30)
+- H-85 / GOS-RV-063: integridad de sesión frontend; resolver junto con H-61/GOS-RV-040 sin contradecir VEINTEAVO.
+- H-86 / GOS-RV-064: transición terminal de geocerca debe cerrar orden, métricas, historial, activeOrder y Wake Lock de forma idempotente.
+- Estas tareas permanecen pendientes; no se modificó código ni se ejecutaron pruebas.
+- El checkpoint y la auditoría acumulada registran H-01..H-86 y GOS-RV-001..064. Gate 0 continúa abierto.

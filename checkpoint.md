@@ -904,3 +904,30 @@ Completar evidencia y trazabilidad por subrequisito de PRIMERO–VEINTICINCOAVO 
 
 ### Próxima actividad
 Completar verificación de subrequisitos restantes y comprobar consistencia entre matriz, auditoría y tareas. Luego cerrar Gate 0 y empezar F-33 con SchemaRegistry, IDs, relaciones, migraciones, FindOrCreate y harness mock.
+
+
+## Continuidad — undécima pasada Gate 0: estado terminal de geocerca (2026-11-30)
+
+### Estado Git previo a este checkpoint
+- HEAD de `v1_work`: `e4b4ea501ab2358954b31fad829e5ba7291bf60a`.
+- HEAD de `main`: `be1d051e85f2eb296171e88a5b08a6b9144b5dec`.
+- Comparación: `v1_work` está 344 commits adelante y 0 detrás de `main`.
+- No se modificó `main`.
+
+### Hallazgo y trazabilidad
+- H-86 confirma que la finalización automática por geocerca establece `Instalación completada`, pero la UI solo limpia `activeOrder` y Wake Lock con `Finalizada`/`Cancelada`, mientras el backend registra métricas solo para `Finalizada`.
+- H-86 y GOS-RV-064 ya están registrados en `auditoria_revalidacion_integral_2026-11-30.md`, `Auditoria.txt` y `tareas_pendientes.txt`; esta actualización los sincroniza con matriz, plan, changelog y checkpoint.
+- GOS-RV-064 exige transición terminal coherente, registro único de métricas/historial, limpieza de orden activa y liberación de Wake Lock.
+- No se modificó código funcional.
+
+### Estado de Gate 0
+- Hallazgos acumulados: H-01 a H-86.
+- Tareas correctivas: GOS-RV-001 a GOS-RV-064.
+- Gate 0: **EN CURSO — NO CERRADO**.
+- F-33: **NO IMPLEMENTADO**.
+- Pruebas: ninguna ejecutada; revisión estática y documental.
+- No existe harness GOS ni lista/archivo Beta identificable en el árbol revisado.
+- `main` permanece intacta.
+
+### Próximo paso
+Completar la consistencia de la matriz y el plan con H-85/H-86 y GOS-RV-063/064; después continuar la auditoría por subrequisito histórico PRIMERO–VEINTICINCOAVO y A-01–A-30. No iniciar F-33 hasta cerrar Gate 0 con evidencia verificable.
