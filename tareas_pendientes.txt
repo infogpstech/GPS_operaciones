@@ -928,3 +928,8 @@ Aceptación: duraciones, horarios, cupos, rutas/zonas, tolerancias, geocerca, al
 GOS-RV-051 — Reducir contención de LockService en doPost.
 Hallazgo: H-72.
 Aceptación: lecturas puras no esperan un lock global; escrituras críticas e inicialización sí usan exclusión mutua en el menor ámbito posible; no hay locks anidados; pruebas de concurrencia mock y estrés verifican ausencia de duplicados y latencia controlada; mantener protección de mutaciones y expiraciones.
+
+
+GOS-RV-052 — Exigir contraseña actual en cambio propio y separar restablecimiento administrativo.
+Hallazgo: H-73.
+Aceptación: changePassword rechaza ausencia de contraseña actual; el usuario solo puede cambiar su propia contraseña con confirmación; el restablecimiento administrativo es acción separada, restringida a roles autorizados y registrada; no se implementa revalidación de sesión en cada servicio; pruebas de omisión, contraseña incorrecta, usuario ajeno y restablecimiento autorizado.
