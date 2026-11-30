@@ -165,3 +165,10 @@ Actualizar checkpoint.md en cada commit posterior de v1_work.
 - Requisitos candidatos F-01 a F-14 (despacho, timeline, asignación, capacidad, checklists, evidencia, offline, ETA, alertas, OCR, materiales, historial, métricas y roles).
 - OSS/API candidatos: Tesseract.js, Tesseract, PaddleOCR, OSRM, Valhalla, GraphHopper, Leaflet, OSM/Nominatim, ZXing e IndexedDB.
 - Investigación preliminar, no implementada; validar licencias, cuotas, políticas y pruebas. Almacenamiento de evidencias sigue pendiente conforme a la prohibición de Drive.
+
+
+## Autonomía tecnológica y configuración central — 2026-11-30
+- Se registró en Instrucciones.txt el criterio de priorizar motores y librerías propios, usar repositorios OSS como referencia/componentes opcionales evaluados, y evitar dependencias críticas pagadas o limitadas.
+- Creado arquitectura_estructura_GOS.md como documento vivo de inventario de carpetas, hojas, columnas y configuración. Su inventario aún requiere auditoría real; no se afirma que el esquema esté verificado.
+- Se exige una hoja de configuración centralizada para parámetros operativos (duraciones, horarios, rutas, sectores, reglas, alertas, checklist y similares), con validación, defaults y control de acceso.
+- Registrada F-32 en tareas pendientes. Se requiere cotejar esquema real y migrar gradualmente valores dispersos; no implementado aún.
