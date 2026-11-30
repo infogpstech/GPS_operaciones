@@ -948,3 +948,8 @@ Aceptación: CONFIG usa los IDs oficiales suministrados como fuente de verdad en
 GOS-RV-055 — Validar alta de clientes y prevenir duplicados.
 Hallazgo: H-76.
 Aceptación: nombre y campos mínimos requeridos según tipo de cliente; RTN/teléfono/correo normalizados; detectar duplicados con reglas explícitas; reintentos idempotentes no crean doble registro; toda fila recibe ID estable desde F-33; pruebas con campos vacíos, datos parciales, RTN/teléfono duplicados y clientes legítimamente distintos.
+
+
+GOS-RV-056 — Implementar trazabilidad de ciclo de vida de materiales/dispositivos por OT.
+Hallazgo: H-78.
+Aceptación: cada dispositivo/material vinculado a OT tiene ID propio, serial/IMEI/SIM cuando aplique, responsable y estado solicitado/reservado/entregado/instalado/defectuoso/sustituido/devuelto/faltante; impedir doble instalación lógica del mismo serial/IMEI; registrar reemplazos/devoluciones; no crear inventario global ni duplicar fuente oficial sin definir custodio; pruebas de ciclo completo.
