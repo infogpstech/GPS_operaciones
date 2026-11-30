@@ -337,8 +337,8 @@ Se reemplazaron los enunciados activos que todavía decían que Drive GOS estaba
 
 ## 16. Estado actualizado de Gate 0
 
-- Hallazgos de revalidación registrados: H-01 a H-69 en el expediente acumulado y auditorías vinculadas.
-- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-048; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
+- Hallazgos de revalidación registrados: H-01 a H-70 en el expediente acumulado y auditorías vinculadas.
+- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-049; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
 - Gate 0: EN CURSO, no cerrado.
 - F-33: no implementado; es el primer gate técnico.
 - Cambios de código funcional: ninguno.
@@ -430,3 +430,7 @@ La lectura de VEINTEAVO exige generación mensual automática. El backend solo g
 ### H-70 — Métricas administrativas no están filtradas por mes ni por tipo de trabajo
 **Severidad alta.** Las tarjetas de métricas cuentan todos los registros históricos sin selector de periodo. El gráfico mensual acumula por número de mes sin comprobar el año, aunque el título indica el año actual. La pestaña Desempeño agrupa asesores y técnicos con todas las órdenes históricas; no calcula comparaciones mensuales ni permite filtrar por tipo de trabajo como exige el requisito. Los gráficos circulares son distribuciones acumuladas, no cortes del mes seleccionado. Las tarjetas tampoco son configurables desde la hoja de configuración. Implementar filtros de periodo/año/tipo, métricas consistentes y configuración centralizada.
 
+
+
+### Métricas administrativas — H-70
+La revisión de Administración confirma que tarjetas y gráficos no cumplen el filtrado mensual/anual/tipo de trabajo; se añadió GOS-RV-049.
