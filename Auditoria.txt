@@ -607,10 +607,10 @@ HALLAZGOS ESTÁTICOS CONFIRMADOS
 7. Hay consumidores que usan índices físicos fijos; reordenar columnas sería una regresión.
 8. No se encontró registro de versión de esquema ni registro formal de migraciones.
 9. El inicializador agrega datos predeterminados, incluyendo asociaciones usuario-sector de ejemplo; deben separarse semillas de catálogo y datos operativos.
-10. BackupManager crea archivos en Drive, lo que contradice la restricción vigente de no guardar archivos/respaldos en Drive GOS. No usarlo para esta migración.
+10. BackupManager crea archivos en Drive. La carpeta oficial GOS está autorizada; el defecto es que el backup incluye solo diez hojas, absorbe errores parciales y no acredita restauración. Completarlo y usar exclusivamente la carpeta oficial GOS; nunca CATALOG.
 
 INVENTARIO ESTÁTICO
-Se identificaron 28 nombres de pestaña referenciados en el backend. Este inventario procede del código y no demuestra que existan en el Spreadsheet real. Las declaraciones de columnas y los consumidores se detallan en investigacion_F33_esquema_declarativo_2026-11-30.md.
+Se identificaron 28 nombres de pestaña referenciados en el backend. El usuario confirmó que el Spreadsheet GOS está vacío; el inventario procede del código y sirve para declarar el bootstrap completo desde cero. Las columnas y consumidores se detallan en investigacion_F33_esquema_declarativo_2026-11-30.md.
 
 INVESTIGACIÓN
 - Tecnología propuesta: servicios nativos de Apps Script (SpreadsheetApp, LockService, PropertiesService); no se recomienda introducir librerías externas ni ORM para esta fase.
@@ -619,12 +619,12 @@ INVESTIGACIÓN
 - Documento específico: investigacion_F33_esquema_declarativo_2026-11-30.md.
 
 LIMITACIONES/BLOQUEOS
-- No se pudo inspeccionar la hoja real: el conector Google Drive/Sheets aparece deshabilitado por administración en este entorno. No afirmar que el Spreadsheet actual está vacío ni ejecutar migraciones reales.
-- Debe completarse el inventario de datos y encabezados reales antes de operar sobre producción.
-- Debe definirse un mecanismo autorizado de respaldo/exportación que no utilice Drive GOS antes de migrar datos.
-- La investigación permite continuar el diseño y pruebas aisladas, pero no declarar F-33 lista ni modificar datos reales.
+- El conector Google Drive/Sheets está deshabilitado en ChatGPT, lo que limita la inspección/ejecución runtime directa; no bloquea el desarrollo Apps Script ni las pruebas mock. El usuario confirmó que el Spreadsheet y la carpeta GOS están vacíos.
+- F-33 debe completar el inventario de tablas/columnas desde el código y declarar el bootstrap desde cero; no se requiere inspección directa del Spreadsheet para programar.
+- La carpeta oficial GOS es el destino autorizado de archivos/evidencias/respaldos; CATALOG es read-only. BackupManager debe corregirse para cobertura, fallos parciales y restauración.
+- F-33 no está lista por diseño/harness/schema incompletos, no por falta del conector Google. Se puede continuar con código y pruebas mock; runtime se valida al ejecutar en Apps Script.
 
-ESTADO: AUDITORÍA ESTÁTICA E INVESTIGACIÓN INICIAL DOCUMENTADAS. F-33 BLOQUEADA PARA MIGRACIÓN/INICIALIZACIÓN EN PRODUCCIÓN. No se modificó código funcional ni se ejecutaron pruebas runtime en esta tarea documental.
+ESTADO: AUDITORÍA ESTÁTICA E INVESTIGACIÓN INICIAL DOCUMENTADAS. F-33 sigue pendiente de esquema declarativo, IDs/relaciones, migraciones y harness; no está bloqueada para desarrollo por falta del conector Google. No se modificó código funcional ni se ejecutaron pruebas runtime en esta tarea documental.
 ================================================================================
 
 
@@ -637,7 +637,7 @@ Hallazgo/decisión: la función FindOrCreate no solo debe reparar estructuras in
 - Spreadsheet: pestañas, encabezados, formatos, filtros, validaciones y relaciones según un esquema declarativo.
 - Drive: jerarquía de carpetas declarada, creada por niveles y con búsqueda dentro de cada carpeta padre para reutilizar existentes y crear únicamente las faltantes.
 
-Requisito de calidad: inicializadores separados para Sheets y Drive, coordinados por bootstrap; idempotencia, concurrencia controlada, diagnóstico, reintentos seguros y pruebas desde ambos recursos vacíos. La creación de carpetas no autoriza guardar documentos, evidencias, archivos o respaldos en Drive GOS. BackupManager continúa excluido como mecanismo de respaldo.
+Requisito de calidad: inicializadores separados para Sheets y Drive, coordinados por bootstrap; idempotencia, concurrencia controlada, diagnóstico, reintentos seguros y pruebas mock desde ambos recursos vacíos. La carpeta oficial GOS puede almacenar documentos, evidencias, archivos y respaldos. BackupManager debe completarse y probarse; CATALOG nunca será destino.
 
 Estado: requisito registrado; diseño y pruebas aisladas pendientes; validación runtime de permisos/creación pendiente de entorno autorizado. No se modificó código funcional en esta actualización documental.
 ================================================================================
@@ -678,16 +678,16 @@ AUDITORÍA DE PREPARACIÓN PARA IMPLEMENTACIONES — F-33 (2026-11-30)
 ================================================================================
 Se realizó verificación estática de la rama v1_work, documentación obligatoria, árbol Git, gos-core.js, configuración encontrada y acceso a Google.
 
-DICTAMEN: F-33 NO ESTÁ LISTA para implementación completa ni para escrituras sobre recursos reales.
+DICTAMEN ACTUALIZADO: F-33 no está lista para cierre/aceptación porque faltan SchemaRegistry, IDs/relaciones, migraciones y harness. Sí se puede comenzar su implementación y pruebas mock sin acceso directo ChatGPT-Google; la prueba runtime se realiza después desde Apps Script.
 
 Hallazgos bloqueantes:
-- El Spreadsheet de README.MD no coincide con el fallback SPREADSHEET_ID de gos-core.js. Script Properties no son accesibles desde este entorno; no se conoce el destino efectivo.
-- Google Drive/Sheets aparece DISABLED_BY_ADMIN; no se pueden verificar permisos, propiedades, ni ejecutar pruebas runtime.
+- El fallback SPREADSHEET_ID y ROOT_FOLDER_ID de gos-core.js ya contienen los IDs oficiales proporcionados por el usuario. CONFIG aún prioriza Script Properties; GOS-RV-054 debe hacer autoritativos los IDs de código y retirar overrides silenciosos.
+- El conector Google aparece DISABLED_BY_ADMIN; esto solo limita la inspección/ejecución runtime directa desde ChatGPT. No impide escribir Apps Script, usar IDs oficiales ni ejecutar mocks.
 - No se encontró configuración reproducible de Apps Script para GOS (.clasp.json/manifiesto appsscript.json de GOS); el único manifiesto hallado pertenece a Legacy/imagen.
 - No se encontró harness de pruebas, package.json, suite automatizada ni workflows CI.
 - SchemaRegistry, MigrationRegistry, contrato global de IDs, matriz relacional, inicializador Drive independiente y bootstrap coordinado no están implementados.
 - Inventario de columnas/consumidores y definiciones Usuarios/Ordenes_Archivo siguen incompletos.
-- BackupManager.generateBackup sigue expuesto por doPost y escribe respaldos JSON en Drive, en conflicto con la norma.
+- BackupManager.generateBackup sigue expuesto por doPost y escribe JSON en Drive oficial GOS, destino permitido; está incompleto (diez hojas, errores absorbidos y sin restauración validada). Debe completarse, no eliminarse.
 - doPost usa ScriptLock para casi todas las acciones, incluidas lecturas; el bootstrap debe diseñarse sin locks anidados.
 - checkpoint previo contiene HEAD antiguo y debe sincronizarse con GitHub.
 
