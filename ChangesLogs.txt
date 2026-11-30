@@ -515,3 +515,16 @@
 - No se modificó código funcional. No se modificó main. No se ejecutaron pruebas runtime de Google.
 - Se ratifica que no se requiere conexión directa de ChatGPT a Google para desarrollar Apps Script y pruebas mock; Drive oficial GOS permite respaldos/evidencias; CATALOG es read-only.
 ===============================================================================
+
+
+===============================================================================
+2026-11-30 — TRAZABILIDAD HISTÓRICA Y NUEVOS HALLAZGOS GATE 0
+===============================================================================
+- Se corrigió la matriz histórica para incluir CATORCEAVO, ubicado dentro de "TAREAS PENDIENTES DE REVISIÓN POR EL MP" en Instrucciones.txt.
+- Se verificó el formulario único, borradores, expiración por consulta, inventario condicional, placa, servicios y autocompletado; se creó GOS-RV-024.
+- H-46: Técnico exterior no recibe el mismo filtro de sector en Agenda/Órdenes que RBAC.isTech; se creó GOS-RV-025.
+- H-47: handleSaveOTDetails carece de lista blanca; createOT no valida VIN de 17 caracteres ni unicidad de VIN/ID; se creó GOS-RV-026.
+- H-48: fallbacks de identidad "Carlos Ruiz" y sector por defecto pueden contaminar registros; se creó GOS-RV-027.
+- Se ampliaron auditoria_revalidacion_integral_2026-11-30.md, Auditoria.txt y tareas_pendientes.txt.
+- No se modificó código funcional ni main. Pruebas runtime no ejecutadas.
+===============================================================================
