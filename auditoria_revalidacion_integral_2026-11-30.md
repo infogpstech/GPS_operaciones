@@ -461,3 +461,8 @@ Se confirmó que doPost mantiene ScriptLock de 10 segundos en casi todas las acc
 
 ### Autenticación básica — H-73
 El handler de cambio de contraseña permite omitir currentPassword; se añadió GOS-RV-052 para exigirla en cambio propio y separar restablecimiento administrativo.
+
+
+### H-74 — La pestaña Configuración informa éxito sin persistir cambios
+**Severidad crítica.** El submit de `admin-config-form` modifica únicamente `AppState.config` en memoria y muestra "Configuraciones ... guardadas correctamente"; no llama a ningún handler Apps Script ni escribe en `Configuracion`. Al recargar se pierden los cambios. El formulario también permite editar `RootFolderId` en el estado local del desarrollador, aunque ese dato es estructural y no debe ser editable como parámetro operativo. Crear contrato de lectura/escritura persistente para parámetros operativos por división; separar IDs estructurales del panel y no mostrar éxito hasta confirmar persistencia.
+
