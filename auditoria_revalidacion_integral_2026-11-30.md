@@ -260,3 +260,8 @@ El requisito CATORCEAVO sí aparece en `Instrucciones.txt` dentro del bloque `TA
 ### H-49 — Navegación administrativa sin comprobación de rol en el punto de entrada
 **Severidad alta.** `showMainView()` oculta el enlace `nav-admin` según el rol, pero `loadSection()` no valida si el usuario puede abrir `admin`; además, `window.loadSection` se expone globalmente y `renderAdminModule()` solo comprueba que exista un usuario, no su rol. Cualquier usuario con sesión puede invocar la sección administrativa desde la consola/interfaz manipulada y ver sus pestañas. Aunque el requisito mantiene la autorización en frontend y descarta revalidaciones por servicio, la propia UI debe centralizar y aplicar permisos al entrar a cada sección y acción.
 
+
+
+### H-50 — Control fotográfico muestra encuadre aprobado sin medirlo y confunde contraste con nitidez
+**Severidad media-alta.** La recepción incluye 11 categorías y comprueba brillo medio y desviación absoluta media de intensidad. El valor de contraste se presenta como "Nitidez", aunque no mide enfoque/resolución; el indicador "Encuadre" aparece como `OK` fijo y no se calcula. La imagen se reduce a un máximo de 400 px y se convierte a JPEG Base64 para guardarse en Sheets. No se demuestra detección de encuadre, enfoque, reflejos, VIN legible ni calidad mínima específica por categoría. Debe tratarse como prevalidación asistida, no como control de calidad real, hasta definir y probar métricas adecuadas.
+
