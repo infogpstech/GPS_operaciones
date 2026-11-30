@@ -767,3 +767,7 @@ La primera lectura de encabezados no identificó un bloque numerado independient
 
 H-46 ALTO — Rol Técnico exterior no recibe aislamiento de sector en Agenda/Órdenes.
 RBAC.isTech() incluye tecnico_exterior, pero renderAgendaModule y renderOrdersModule mantienen listas locales sin ese rol. Un usuario Técnico exterior puede ver pestañas de otros sectores y el listado de órdenes no aplica el filtro sectorial. Registrar GOS-RV-025 para centralizar roles y probar alcance por perfil.
+
+
+H-47 ALTO — Integridad de OT y campos actualizables.
+handleSaveOTDetails escribe cualquier campo recibido que exista en encabezados, sin lista blanca por etapa. handleCreateOT no valida VIN de 17 caracteres ni unicidad global; el ID manual no se valida y la numeración automática no comprueba colisión. Crear GOS-RV-026 con criterios de integridad y pruebas de payloads no permitidos.
