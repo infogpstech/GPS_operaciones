@@ -395,3 +395,8 @@ Se contrastó la regla de privilegios con el formulario de órdenes y RBAC. El f
 
 ### Normalización de roles — H-65
 La comparación de privilegios utiliza cadenas distintas sin normalizar tildes/alias; se registró GOS-RV-044 para catálogo y matriz central.
+
+
+### H-66 — GOS_CORE crea, modifica y elimina usuarios en la hoja externa de GPSpedia
+**Severidad crítica.** `handleCreateUser()`, `handleUpdateUser()`, `handleDeleteUser()`, `getUserRole()`, `handleGetUsers()`, `handleVerifyPassword()` y `handleChangePassword()` utilizan `getGpsPediaUsersSheet()`, que resuelve la hoja de usuarios desde la Spreadsheet de GPSpedia. Por tanto, GOS no mantiene usuarios propios: operaciones del panel de Administración escriben/actualizan/eliminan registros de usuarios en GPSpedia, contradiciendo el límite de consulta read-only y el requisito de infraestructura propia. El login del frontend también llama al servicio heredado AUTH. Crear hoja `Usuarios` propia en GOS mediante F-33, migración no destructiva y pruebas de acceso; cambiar el login a autenticación básica GOS propia antes de permitir cambios de usuarios. Nunca escribir en GPSpedia/CATALOG.
+
