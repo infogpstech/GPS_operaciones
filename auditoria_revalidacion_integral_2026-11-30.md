@@ -337,8 +337,8 @@ Se reemplazaron los enunciados activos que todavía decían que Drive GOS estaba
 
 ## 16. Estado actualizado de Gate 0
 
-- Hallazgos de revalidación registrados: H-01 a H-61 en el expediente acumulado y auditorías vinculadas.
-- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-040; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
+- Hallazgos de revalidación registrados: H-01 a H-62 en el expediente acumulado y auditorías vinculadas.
+- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-041; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
 - Gate 0: EN CURSO, no cerrado.
 - F-33: no implementado; es el primer gate técnico.
 - Cambios de código funcional: ninguno.
@@ -364,3 +364,7 @@ H-60 confirma que todos los enlaces de módulos salvo Administración están vis
 ### H-62 — Agenda y Órdenes muestran trabajos de otros técnicos de la misma división
 **Severidad alta.** El requisito de acceso de Técnico limita la vista a dashboard de su división, sus trabajos asignados y su agenda operativa. `renderDashboardModule()` sí filtra las órdenes por nombre del técnico, pero `renderAgendaModule()` filtra únicamente por división y `renderOrdersModule()` también filtra solo por sector. Por tanto, el técnico ve en Agenda y Órdenes citas y datos de clientes/vehículos asignados a compañeros de su misma división. Aplicar el mismo filtro por técnico asignado en todas las vistas operativas de técnico, conservando acceso ampliado solo para roles autorizados.
 
+
+
+### Corrección de cobertura del rol Técnico — H-62
+Se comparó la matriz de roles original con Agenda, Órdenes y Dashboard: solo el Dashboard filtra por técnico asignado; Agenda y Órdenes filtran por sector. Se creó GOS-RV-041 para limitar vistas de técnico a sus asignaciones y su agenda, sin quitar las vistas ampliadas autorizadas a jefatura.
