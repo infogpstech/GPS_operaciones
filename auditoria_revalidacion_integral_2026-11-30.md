@@ -240,3 +240,8 @@ La instrucción VEINTEAVO se respeta: no se debe introducir revalidación repeti
 
 ### Corrección de trazabilidad — CATORCEAVO
 El requisito CATORCEAVO sí aparece en `Instrucciones.txt` dentro del bloque `TAREAS PENDIENTES DE REVISIÓN POR EL MP` (formulario OI/OT). La inspección de `main.js` confirma un formulario común con borradores y parte de las validaciones dinámicas. Se revalida como PARCIAL/DEFECTUOSO por expiración no autónoma demostrada, VIN sin validación de 17 caracteres, regla de inventario inferida desde el campo empresa y fallback de usuario de demostración. La ausencia de encabezado numerado independiente no elimina el requisito.
+
+
+### H-46 — El rol Técnico exterior no aplica restricciones de sector en Agenda y Órdenes
+**Severidad alta.** `RBAC.isTech()` reconoce `tecnico_exterior`, pero `renderAgendaModule()` y `renderOrdersModule()` usan listas independientes que solo reconocen `tecnico`, `técnico` e `instalador`. Un usuario con rol `tecnico_exterior` no recibe el filtro de sector en Órdenes y puede ver las pestañas/cambios de sector en Agenda. Centralizar la clasificación de roles y usarla en todos los módulos; no mantener listas divergentes.
+
