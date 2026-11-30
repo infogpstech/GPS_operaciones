@@ -363,3 +363,75 @@ El protocolo se repite en cada sesión, incluso si los documentos se leyeron ant
 
 ### Siguiente paso
 - Continuar F-33: resolver y verificar el destino efectivo de Spreadsheet y carpeta oficial GOS; completar el inventario de consumidores/esquemas pendientes; cerrar contrato de IDs y matriz de relaciones; diseñar SchemaRegistry/MigrationRegistry, inicializadores Sheets/Drive y bootstrap; preparar y ejecutar pruebas mock. No habilitar escritura real hasta verificar destino y permisos.
+
+
+# PRIMER CHECKPOINT — APERTURA FORMAL DE IMPLEMENTACIÓN GOS
+
+## Identificación de la etapa
+- Fecha: 2026-11-30
+- Propósito: establecer el inicio formal de la etapa de implementación del proyecto GOS.
+- Repositorio: infogpstech/GPS_operaciones
+- Rama de trabajo autorizada: v1_work
+- Rama protegida: main — NO MODIFICAR.
+- Línea base de main: be1d051e85f2eb296171e88a5b08a6b9144b5dec (confirmada por comparación de ramas).
+- Diferencia verificada: v1_work está 106 commits adelante y 0 detrás de main. El conector de comparación no expuso el SHA del HEAD de v1_work; debe registrarse en la siguiente verificación con la referencia exacta de la rama antes de modificar código. No inventar el SHA.
+
+## Declaración de inicio
+La implementación del proyecto GOS queda formalmente abierta. Este checkpoint no declara funciones nuevas implementadas ni certifica como correctas las tareas históricas. Su primer objetivo obligatorio es revalidar integralmente el proyecto antes de continuar con nuevas implementaciones.
+
+## Regla principal: revalidar incluso lo marcado como completado
+Todas las solicitudes, tareas y requisitos, desde el primero hasta el último, deben verificarse nuevamente aunque en el historial, auditorías, listas o checkpoints aparezcan como COMPLETADOS, IMPLEMENTADOS o CERRADOS. La etiqueta histórica no constituye evidencia de funcionamiento actual.
+
+Para cada requisito se deberá comprobar:
+1. Solicitud original y alcance exacto.
+2. Código/archivo/función realmente responsable.
+3. Flujo completo, dependencias, consumidores y relaciones con otros módulos.
+4. Comportamiento esperado, permisos, errores y casos límite.
+5. Pruebas pertinentes y evidencia reproducible.
+6. Regresiones, seguridad, privacidad, integridad, concurrencia, compatibilidad y experiencia móvil cuando corresponda.
+
+Clasificación actual obligatoria:
+- VERIFICADO Y CONFORME
+- PARCIAL
+- NO IMPLEMENTADO
+- DEFECTUOSO
+- REGRESIÓN
+- BLOQUEADO POR DEPENDENCIA
+- NO APLICA JUSTIFICADO
+
+Los estados previos se conservan como historia. La nueva clasificación se agrega con fecha y evidencia; nunca se borra el rastro de una declaración anterior.
+
+## Secuencia de arranque
+1. Gate 0: auditoría integral de revalidación de todas las tareas históricas.
+2. Registrar hallazgos y tareas correctivas en Auditoria.txt y tareas_pendientes.txt.
+3. Actualizar plan_de_trabajo_gos.md conforme al resultado verificado.
+4. Gate técnico F-33: implementar el esquema declarativo y la inicialización idempotente de Spreadsheet/Drive, encabezados, estilos, filtros, IDs, relaciones, integridad y migraciones, con pruebas aisladas.
+5. Continuar con las fases funcionales únicamente cuando sus dependencias estén verificadas y satisfechas.
+
+## Configuración y entorno
+- Los identificadores de Spreadsheet y carpeta oficiales de GOS ya están definidos en la configuración/código de servicios Apps Script; no se replican en documentación por la regla de no exponer IDs.
+- No se requiere conexión directa de ChatGPT a Google Drive/Workspace para desarrollar el código Apps Script.
+- Se permiten inspección de repositorio, desarrollo, pruebas estáticas y pruebas mock/aisladas.
+- No afirmar que se ejecutaron operaciones reales de Drive/Sheets o Apps Script si no fueron ejecutadas. Diferenciar claramente evidencia estática, mocks y pruebas runtime reales.
+- GOS puede guardar respaldos en su carpeta oficial; nunca usar recursos de consulta GPSpedia/CATALOG para respaldos u operación.
+
+## Documentación de esta sesión
+- Instrucciones.md: leído completo en esta sesión; única fuente normativa. Incluye el orden documental vigente y la aclaración de que no se necesita conexión directa de Google para desarrollar Apps Script.
+- README.MD: recuperado completo desde GitHub; presenta discrepancias/legado que deben contrastarse con Instrucciones.md. La salida de inspección quedó truncada en el registro de conversación, por lo que se deberá completar la lectura verificable en la siguiente pasada antes de implementar.
+- checkpoint.md: recuperado completo; estado anterior desactualizado frente a los nuevos requisitos.
+- plan_de_trabajo_gos.md y tareas_pendientes.txt: recuperados desde GitHub; requieren revalidación integral y reconciliación de entradas históricas.
+- Auditoria.txt e Instrucciones.txt: recuperados desde GitHub; se detectan afirmaciones históricas de política de Drive que ya fueron corregidas por la normativa posterior. Se conserva trazabilidad y se añade corrección explícita.
+- arquitectura_estructura_GOS.md, ChangesLogs.txt, expedientes F-33/FSM y documentos técnicos adicionales: lectura completa pendiente de confirmar en el siguiente ciclo documental, antes de modificar código.
+- plantilla_investigacion_implementacion.md: recuperada; aplicar a cada tarea relevante.
+- No se declara ausencia de documentos Beta sin completar inventario actualizado.
+
+## Estado al abrir el checkpoint
+- Gate 0: PENDIENTE.
+- Revalidación de tareas históricas completadas: PENDIENTE.
+- F-33: pendiente de implementación y aceptación; la investigación/auditoría estática existente es antecedente, no certificación de conformidad.
+- Pruebas de Apps Script/Google runtime: no ejecutadas en esta sesión.
+- Cambios funcionales de código: ninguno en este checkpoint.
+- main: sin modificaciones; comparación confirma 106 ahead / 0 behind.
+
+## Siguiente paso exacto
+Completar el protocolo de lectura documental de Instrucciones.md en su orden exacto, obtener y registrar el SHA real actual de v1_work, realizar la auditoría de revalidación integral desde la primera solicitud hasta la última y convertir cada incumplimiento en tareas verificables. No comenzar cambios funcionales antes de cerrar Gate 0.
