@@ -898,3 +898,6 @@ H-84 MEDIO — Benchmark FSM compara funciones, pero no tiene muestra comparable
 
 
 H-85 CRÍTICO — AppState guarda el usuario/rol/sector en localStorage y init lo confía sin firma ni caducidad; modificar localStorage permite elevar rol en la UI. Relacionado con conflicto H-61; GOS-RV-063.
+
+
+H-86 CRÍTICO — Geocerca envía estado "Instalación completada", pero UI solo libera activeOrder/Wake Lock en Finalizada/Cancelada y backend solo registra métricas en Finalizada. GOS-RV-064.
