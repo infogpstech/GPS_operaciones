@@ -5396,3 +5396,8 @@ SOLICITUD ORIGINAL DEL USUARIO — 2026-11-30
 "Excelente, necesito verifica que todo lo necesario para iniciar las implementaciones ya está disponible y configurado para que se empieza a realizar los cambios"
 
 Alcance registrado: verificar la preparación real del proyecto GOS antes de iniciar implementaciones, incluyendo rama/HEAD, documentación obligatoria, configuración de Apps Script, destinos efectivos de Spreadsheet y Drive, acceso runtime, diseño F-33, esquema/IDs/relaciones, inicializadores, pruebas, despliegue y riesgos de seguridad. No declarar listo ningún componente sin evidencia. Registrar bloqueos y acciones necesarias.
+
+
+ACLARACIÓN DEL USUARIO — RESPALDOS EN DRIVE OFICIAL GOS (2026-11-30)
+«Estamos ya iniciando la fase preparatoria para comenzar las implementaciones se registró unos hallazgos en esta etapa de comprobación del entorno hay una regla que dice que contradice la orden de no utilizar drive para crear respaldos cuando se refiere a la carpeta de consulta es la que no se debe utilizar para crear respaldo sino que en la carpeta oficial para el proyecto sí se pueden crear respaldos entonces esa función de respaldo debe apuntar a la carpeta oficial del proyecto y no a las carpetas de consultas que es el servicio de catalog»
+Interpretación: los respaldos están permitidos en la carpeta oficial de GOS; está prohibido usar carpetas/recursos de consulta de GPSpedia/CATALOG. CATALOG continúa siendo exclusivamente read-only. La función BackupManager no debe deshabilitarse por una prohibición general inexistente; se debe verificar que su destino efectivo sea la carpeta oficial GOS.
