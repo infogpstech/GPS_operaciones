@@ -1091,3 +1091,15 @@ Continuar la revisión de todos los consumidores de Historial_Estados y Log_Rend
 - Motores agenda.js, planificacion.js y reportes.js están vacíos (2 líneas cada uno); no evidencia de extracción funcional de la lógica.
 - Evidencia exclusivamente estática. No se ejecutó entorno Apps Script, prueba real de Sheets/LockService, ni suite runtime; no asignar PASS.
 - Gate 0 sigue abierto; no iniciar implementación funcional.
+
+
+## Revalidación adicional de Agenda, Portal y horas extras — 2026-11-30 (estática)
+- Agenda: renderAgendaModule construye pestañas de sector para roles no técnicos; técnico se fuerza a su sector, pero lista de roles técnicos no incluye técnico exterior y aliases/acento. Reconciliar con H-46, H-62, H-63 y RBAC antes de cambios. La Agenda filtra órdenes por sector en la vista y conserva polling/cache; la vista y sus permisos deben contrastarse con controles backend, no solo UI.
+- Agenda: semana visible se construye desde fecha actual + 8 días; día y fecha se comparan con ISO mediante toISOString (UTC), revisar discrepancias de zona local; reservas/borradores, domingos y slots extraordinarios necesitan casos límite.
+- Portal: revalidada la ruta getClientPortalData; el token se coteja contra Ordenes, pero la carga expone observaciones de la OI y el portal las rotula como observaciones autorizadas. Reconfirmación de H-80/GOS-RV-058; campo interno/publico debe separarse.
+- Portal: data de vehículos, usuarios, fotos y observaciones se interpolan en innerHTML en el portal operativo; confirma riesgo XSS de H-25/H-31/A-13, requiere escape contextual o DOM seguro, y pruebas payloads.
+- Portal QR: renderDigitalReceipt compone URL con origin + /portal.html, envía URL con token a api.qrserver.com para generar QR. Reconfirmación de H-92/GOS-RV-070 (ruta/subdirectorio) y exposición a proveedor externo; investigar generación local, token lifecycle y no exponer tokens en logs/consultas.
+- Horas extra: handleGetOvertimeReport consume Historial_Estados por índices de fila (OI_ID row[2], estado row[4]), selecciona primer inicio y último fin según orden de filas, usa parseDateTime y splitRangeByDays, además de límites diarios. Puede producir resultados sensibles a orden, timezone, eventos incompletos/repetidos y a que Instalación completada y Finalizada ambos se consideren fin; confirmar H-41/GOS-RV-037 y H-87/H-97. El reporte se guarda con comprobación mensual no protegida por lock y retorna cálculo incluso si ya existe una persistencia previa, lo que requiere reconciliar consistencia/idempotencia.
+- No se agregan IDs de hallazgo duplicados; esta evidencia revalida y amplía H-25/H-31/H-80/H-92/H-97 y GOS-RV-003/017/037/058/059/070/075.
+- Motores de negocio AgendaEngine, PlanificacionEngine y ReportesEngine: inspección de archivo confirma exportación stub (solo name), no funcionalidad; matriz trazabilidad ya los identifica como no implementados.
+- Evidencia estática, sin ejecución en Apps Script, navegador autenticado o Sheets real. Gate 0 permanece abierto.

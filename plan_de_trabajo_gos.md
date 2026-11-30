@@ -523,3 +523,10 @@ La revalidación de consumidores OI/OT continúa, sin cambios funcionales. HEAD 
 3. Inventariar motor stubs y trazabilidad de tareas; priorizar bloqueos sin tocar código funcional.
 4. Preparar pruebas reproducibles para Apps Script/Sheets y pruebas de cliente; distinguir pruebas estáticas de runtime.
 5. Mantener Gate 0 abierto hasta revisión completa documental y de auditoría; main protegido.
+
+
+## Gate 0 — revalidación adicional de Portal, Agenda y horas extras (2026-11-30)
+- Portal: comprobar filtrado público, escape XSS, observaciones, token y URL QR; ruta de despliegue y proveedor QR.
+- Agenda: reconciliar permisos/sector con roles reconocidos y backend; timezone UTC/local, slots y cache/polling.
+- Horas extras: reconciliar índice y esquema de eventos, selección de inicio/fin, timezone, estados terminales y persistencia mensual idempotente.
+- Confirmar estos consumidores contra matriz FSM y tareas H-25/H-31/H-46/H-62/H-63/H-80/H-92/H-97; mantener Gate 0 abierto.

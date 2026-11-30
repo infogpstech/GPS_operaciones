@@ -232,3 +232,10 @@ Inspección estática; validar falsos positivos, evidencia de entrega, fuentes c
 | Hallazgo | Estado | Evidencia | Tarea |
 |---|---|---|---|
 | H-97 Dashboard fusiona hito técnico y cierre administrativo | Desalineado | renderDashboardModule agrupa estados Instalación completada y Finalizada en "Completadas" | GOS-RV-075 |
+
+
+### Adenda de revalidación estática — 2026-11-30
+- Portal revalidado: token comprobado en backend; la consulta entrega Observaciones internas y portal las muestra como autorizadas (H-80/GOS-RV-058). Datos interpolados en innerHTML; confirma riesgo XSS anterior (H-25/H-31/A-13). QR usa proveedor externo para generar imagen con URL/token (H-92/GOS-RV-070; riesgo de privacidad por revisión).
+- Agenda revalidada: vista por sector y rol, polling/cache; técnico exterior/alias y RBAC/sector requieren reconciliación (H-46/H-62/H-63). Date comparison y slots requieren tests UTC/local.
+- Horas extra revalidado: consume eventos por columnas posicionales, primer inicio/último fin por iteración y estado final incluyendo Instalación completada/Finalizada; revisar timezone, orden, idempotencia y coherencia con FSM (GOS-RV-037/065/075).
+- Inspección de Motores de negocio confirma stubs AgendaEngine/PlanificacionEngine/ReportesEngine. No runtime; evidencia estática.
