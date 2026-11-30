@@ -627,3 +627,136 @@ Regla: ningún requisito se considera cumplido por su etiqueta histórica. La ve
 
 Después del Gate 0, iniciar F-33 como primer gate técnico de implementación, siguiendo investigación específica, auditoría, respaldo, pruebas y Code Review. La falta de acceso directo a Google Drive/Workspace no impide desarrollar Apps Script y pruebas mock; no se afirmarán pruebas runtime no realizadas.
 ================================================================================
+
+
+===============================================================================
+TAREAS DERIVADAS DE REVALIDACIÓN INTEGRAL — H-21 A H-45 (2026-11-30)
+===============================================================================
+Fuente de evidencia: auditoria_revalidacion_integral_2026-11-30.md.
+Estado inicial de todas las tareas siguientes: PENDIENTE DE CORRECCIÓN Y PRUEBAS. No heredan estado COMPLETADO de solicitudes anteriores.
+
+P0 — INTEGRIDAD, ACCESO Y DATOS
+
+GOS-RV-001 — Retirar secretos de logs de autenticación.
+Hallazgos: H-21.
+Alcance: Legacy/auth/auth.js y cualquier logger/router relacionado.
+Aceptación: ninguna ruta registra contraseña, payload de login, hash ni token; prueba con login correcto/incorrecto confirma ausencia de secretos en Logs y consola.
+
+GOS-RV-002 — Completar autenticación básica GOS propia conforme a VEINTEAVO.
+Hallazgos: H-21 y dependencia de VEINTEAVO.
+Alcance: hash unidireccional con salt individual, verificación sin fallback de texto plano, limitación/bloqueo temporal tras intentos fallidos y fuente de usuarios propia GOS. Mantener login simple y no introducir validación repetitiva de sesión/token entre servicios. No migrar cuentas existentes hasta disponer de ruta de acceso probada y plan de transición.
+Aceptación: pruebas de hash/salt, contraseñas erróneas, bloqueo/expiración y login con cuentas de prueba; no se registra ningún secreto.
+
+GOS-RV-003 — Minimizar datos y tokens expuestos por getOrders.
+Hallazgos: H-22 y H-44.
+Alcance: DTO de órdenes para UI, token del portal y campos internos. Mantener la decisión de sesión simple del usuario; no añadir revalidación por cada llamada.
+Aceptación: getOrders no devuelve token ni campos que la pantalla no necesita; portal conserva validación del token; pruebas de contrato verifican campos permitidos.
+
+GOS-RV-004 — Corregir inyección HTML en UI y portal.
+Hallazgos: H-23.
+Alcance: renderizado de nombres, observaciones, clientes, vehículo, notas, daños, catálogo, mensajes y URLs.
+Aceptación: datos de prueba con etiquetas HTML, comillas, scripts y URLs manipuladas se muestran como texto o se rechazan; ninguna ejecución de código; revisión de sinks innerHTML.
+
+GOS-RV-005 — Completar F-33 SchemaRegistry y FindOrCreate.
+Hallazgos: H-25.
+Alcance: inventario completo de pestañas/columnas/consumidores; encabezados canónicos; estilos; filtros; ID estable por hoja; relaciones; restricciones; migraciones; configuración y pruebas mock desde Spreadsheet vacío.
+Aceptación: todas las hojas declaradas cumplen estándar; idempotencia; preservación de datos; sin encabezados/IDs duplicados ni referencias huérfanas; sin seeds de usuarios/técnicos de demostración.
+
+GOS-RV-006 — Corregir integridad de operaciones OI/OT y recepción.
+Hallazgos: H-41 y H-42.
+Alcance: transiciones permitidas, evento histórico con ID estable, registro obligatorio y consistencia entre Ordenes, Ordenes_Trabajo y RecepcionVehiculos.
+Aceptación: transiciones inválidas rechazadas; cada cambio produce evento único; fallos multihoja se detectan y permiten reintento/compensación sin duplicar recepción ni dejar éxito falso.
+
+P1 — AGENDA Y OPERACIÓN
+
+GOS-RV-007 — Unificar elegibilidad y asignación de técnicos.
+Hallazgos: H-26 y H-39.
+Alcance: sector, turno, disponibilidad, ausencias completas/parciales, skills, carga, tipo de trabajo, traslado, rotación y score explicable.
+Aceptación: no asignar a técnico no elegible; conjunto vacío produce resultado explícito sin fallback a técnico indisponible; empate y score reproducibles; no mantener dos motores contradictorios.
+
+GOS-RV-008 — Corregir reserva, bloqueo y liberación de cupos.
+Hallazgos: H-26 y H-40.
+Alcance: propietario, sector, fecha/hora, estados, concurrencia, expiración y permisos de interfaz.
+Aceptación: solo propietario o rol autorizado puede liberar bloqueo; nunca se borra cupo confirmado; usuario/sector se resuelven por fuente canónica; expiración no depende de que otro usuario haga una petición.
+
+GOS-RV-009 — Corregir ubicación contextual y geocerca.
+Hallazgos: H-27 y H-34.
+Alcance: permiso, watchId, inicio/fin por ciclo de orden, cierre de sesión, actualización solo cuando proceda y unidades homogéneas en metros.
+Aceptación: no se solicita/usa ubicación antes del consentimiento; no hay seguimiento sin orden activa; watch se detiene al terminar; radio de 200 m equivale a 200 m en pruebas con distancias conocidas.
+
+GOS-RV-010 — Separar y completar agenda, despacho y consola en vivo.
+Hallazgos: H-26, H-38 y F-34/F-35.
+Alcance: motores funcionales, consola por sector, estados, filtros, actualización incremental y explicación de asignaciones. Depende de F-33 y GOS-RV-007.
+Aceptación: no duplicar agenda/órdenes; despacho manual continúa disponible; refresco no borra cambios locales; acciones y visibilidad por rol/sector conforme a requisitos.
+
+P1 — PWA, OFFLINE Y EVIDENCIAS
+
+GOS-RV-011 — Corregir alcance de cachés del Service Worker.
+Hallazgos: H-35.
+Aceptación: GOS elimina solo cachés propias con prefijo GOS; no elimina cachés de otras aplicaciones del mismo origen; actualización y rollback probados.
+
+GOS-RV-012 — Alinear manifest e iconos.
+Hallazgos: H-36.
+Aceptación: todos los iconos declarados existen y cumplen tamaños/tipos; instalación PWA probada en Android y escritorio.
+
+GOS-RV-013 — Implementar Outbox offline.
+Hallazgos: H-45.
+Alcance: IndexedDB para mutaciones, idempotencia, orden, reintentos/backoff, estados visibles y resolución de conflictos.
+Aceptación: crear/editar una orden sin red, cerrar/reabrir PWA, reconectar y sincronizar exactamente una vez sin pérdida ni duplicado.
+
+GOS-RV-014 — Persistir fotografías, firmas y evidencias como archivos.
+Hallazgos: H-28.
+Alcance: usar la carpeta oficial GOS con jerarquía FindOrCreate; guardar en Sheets solo ID, metadatos y referencia. CATALOG nunca será destino de escritura.
+Aceptación: subida, lectura, permisos, límites, reintentos y eliminación/retención probados; datos Base64 no saturan celdas.
+
+GOS-RV-015 — Completar BackupManager.
+Hallazgos: H-29 y H-30.
+Alcance: cobertura declarada de todas las hojas operativas, validación de destino GOS, reporte de fallos parciales, integridad/restauración, retención y control de acciones desde la UI. No deshabilitar por prohibición general de Drive; no usar CATALOG.
+Aceptación: un backup solo se marca exitoso si incluye todas las tablas obligatorias y pasa validación; prueba de restauración en entorno aislado; destino limitado a carpeta oficial GOS.
+
+P2 — CONSULTA TÉCNICA, PORTAL Y EXPERIENCIA
+
+GOS-RV-016 — Implementar contrato read-only de CATALOG.
+Hallazgos: H-24 y H-38.
+Alcance: nueve consultas definidas por contrato, solo capacidades requeridas (corte/apertura/pánico según ficha), sin devolver datasets completos ni inventar respuestas. Esperar los servicios/URL actualizados del usuario cuando sean necesarios.
+Aceptación: casos reales del catálogo y casos sin coincidencia; GOS no escribe en CATALOG; no se muestran capacidades inferidas como confirmadas.
+
+GOS-RV-017 — Corregir URL base y privacidad QR/portal.
+Hallazgos: H-31 y H-44.
+Aceptación: URLs respetan subdirectorio GitHub Pages; QR no envía token a proveedor externo; token no se incluye en listados generales; portal escapa datos y solo expone campos autorizados.
+
+GOS-RV-018 — Responsive móvil y navegación táctil.
+Hallazgos: H-37.
+Aceptación: pruebas en anchos 320, 360, 390, 768 y escritorio; no hay overflow horizontal no intencional; menú móvil, controles táctiles y tablas adaptables.
+
+GOS-RV-019 — Sustituir motores stub por módulos reales o retirar imports sin uso.
+Hallazgos: H-38.
+Aceptación: cada motor tiene responsabilidades, contratos, pruebas y consumidores; no se considera implementado por exportar solo un objeto con nombre.
+
+GOS-RV-020 — Revisar dependencias externas y fallbacks.
+Hallazgos: H-44.
+Aceptación: documentar licencia, versión, costo/cuota, privacidad y alternativa local; el núcleo operativo no depende de CDN/servicio externo para registrar y completar una orden.
+
+P3 — CALIDAD Y GOBERNANZA
+
+GOS-RV-021 — Crear harness automatizado para GOS.
+Hallazgos: H-32.
+Aceptación: pruebas unitarias y de integración mock para Apps Script, pruebas de contratos, análisis estático, comando reproducible y CI; distinguir mock de runtime real.
+
+GOS-RV-022 — Corregir documentación contradictoria y mantener mapa real.
+Hallazgos: H-33.
+Alcance: README, arquitectura, plan, tareas, auditorías, F-33 y checkpoint; retirar enlaces/IDs de recursos de documentos según regla vigente; conservar historial con nota de supersesión.
+Aceptación: no quedan políticas vigentes que prohíban respaldos/evidencias en carpeta oficial GOS ni que bloqueen desarrollo por ausencia de conector Google; CATALOG read-only.
+
+GOS-RV-023 — Completar trazabilidad de PRIMERO a VEINTICINCOAVO.
+Alcance: mapa requisito → solicitud → archivo/función → flujo/consumidor → prueba → estado actual → tarea correctiva. No inventar SÉPTIMO, ONCEAVO ni CATORCEAVO, ausentes en Instrucciones.txt.
+Aceptación: cada solicitud y subrequisito localizado tiene clasificación actual y evidencia; toda brecha tiene tarea o justificación.
+
+REGLAS DE EJECUCIÓN
+- Todas estas tareas están pendientes; ninguna se cierra por presencia de código o etiquetas históricas.
+- Respetar dependencias: cerrar Gate 0, después F-33, y luego tareas por fases.
+- Para cada tarea: expediente de investigación, auditoría del código y consumidores, plan, pruebas, Code Review y checkpoint.
+- No modificar main.
+- No es necesario acceso directo de ChatGPT a Google para desarrollar código Apps Script ni para mocks. Registrar como runtime pendiente únicamente lo que requiera ejecución real en la cuenta.
+- Mantener los respaldos/evidencias en Drive oficial GOS; nunca en CATALOG.
+===============================================================================
