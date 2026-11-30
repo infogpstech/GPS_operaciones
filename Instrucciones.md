@@ -383,3 +383,35 @@ Toda hoja/pestaña que GOS cree o administre deberá declararse en el esquema y 
 FindOrCreate/SchemaInitializer debe crear y mantener estas características desde un Spreadsheet vacío, de manera idempotente. La inicialización no debe limitarse a crear pestañas: debe aplicar encabezados, estilos, filtros, IDs y preparar/validar relaciones. Los cambios posteriores deben ser seguros, declarativos y versionados, sin reordenamientos destructivos. Cada entidad/tabla deberá tener su definición de esquema y sus relaciones en un registro central, no dispersas entre handlers.
 
 Criterios mínimos de aceptación F-33: todas las hojas declaradas tienen encabezados normalizados y estilizados, filtros configurados y columna ID conforme al estándar; todas las relaciones previstas están declaradas y validadas; ejecuciones repetidas no duplican hojas, filtros, IDs ni relaciones; las pruebas detectan encabezados duplicados, IDs duplicados y referencias huérfanas.
+
+
+# Protocolo obligatorio de lectura documental al iniciar cada sesión
+
+Antes de comenzar cualquier trabajo de implementación, corrección, mantenimiento, refactorización o cambio arquitectónico en una sesión nueva, se deberá leer la documentación de GOS en el siguiente orden. La lectura debe ser completa para los documentos base; no basta con revisar títulos, fragmentos, resúmenes, checkpoints anteriores ni resultados de búsquedas.
+
+## Orden obligatorio de inspección
+
+1. **`Instrucciones.md`** — leer primero y completo. Es la única fuente normativa vigente. Determina el procedimiento, restricciones, calidad, seguridad y forma de trabajo. Si hay contradicciones, prevalece este documento.
+2. **`README.MD`** — leer completo. Revisar propósito, alcance, arquitectura, servicios, recursos y requisitos funcionales generales. Contrastar sus indicaciones con la normativa vigente y registrar cualquier contradicción o información posiblemente obsoleta; no aplicar instrucciones antiguas que contradigan `Instrucciones.md`.
+3. **`checkpoint.md`** — leer completo. Recuperar el estado exacto, último avance, rama/commit, bloqueos, pruebas realizadas y siguiente paso. Verificarlo contra GitHub; el checkpoint no sustituye la comprobación del estado real.
+4. **`plan_de_trabajo_gos.md`** — leer completo. Identificar fase, dependencias, prioridades, secuencia aprobada y criterios de salida.
+5. **`tareas_pendientes.txt`** — leer completo. Identificar solicitudes abiertas, tareas pendientes, estados y dependencias; no duplicar ni omitir tareas registradas.
+6. **`Auditoria.txt`** — leer completo. Revisar hallazgos, evidencia, defectos, solicitudes previas y estado de cumplimiento. No asumir que un estado declarado históricamente como cumplido sigue vigente sin verificarlo.
+7. **`Instrucciones.txt`** — leer completo. Revisar el historial de solicitudes originales y comprobar cuáles siguen pendientes o requieren verificación. Conservar la trazabilidad y no descartar instrucciones previas.
+8. **`arquitectura_estructura_GOS.md`** — leer completo. Revisar arquitectura, árbol, módulos, hojas, columnas, relaciones, carpetas y dependencias documentadas; cotejar los datos con el repositorio real cuando corresponda.
+9. **`ChangesLogs.txt`** — leer completo o, si su tamaño impide una lectura eficiente, inspeccionar desde el último checkpoint hacia atrás hasta cubrir todos los cambios posteriores al checkpoint y cualquier cambio relacionado con la tarea. Verificar los commits directamente en GitHub.
+10. **Expediente de investigación y documentos específicos de la tarea activa** — leer completos antes de implementar. Incluye investigaciones F-xx, especificaciones, diseños, auditorías especializadas, pruebas, decisiones y requisitos vinculados al módulo afectado.
+11. **`plantilla_investigacion_implementacion.md`** — leer completa cuando la tarea implique una nueva implementación o modificación relevante de función, herramienta, API, servicio, librería, integración o componente; utilizarla para documentar la investigación específica.
+12. **Otros documentos técnicos del alcance** — localizar e inspeccionar los documentos adicionales relacionados con los archivos, servicios, módulos, datos o integraciones que se modificarán. No limitar la lectura a la lista base si existe documentación pertinente adicional.
+
+## Reglas de cumplimiento por sesión
+
+- La lectura documental se realiza **en cada sesión nueva**, antes de iniciar cambios de implementación; no se considera satisfecha por haber leído los documentos en una sesión anterior.
+- Registrar en el checkpoint de la sesión los documentos efectivamente leídos, su versión/commit o fecha cuando sea posible, y cualquier archivo que no exista, no esté accesible, esté incompleto o presente contradicciones.
+- Verificar primero la rama de trabajo, el HEAD actual, la rama protegida y la diferencia entre ambas. No confiar únicamente en el commit anotado en un checkpoint.
+- Leer el documento completo y conservar el orden anterior. Si un documento está ausente o inaccesible, registrar el bloqueo y no afirmar que fue leído. No inventar contenido ni sustituirlo silenciosamente por un resumen.
+- Si la tarea es solo documental, también se aplica este protocolo antes de editar documentación.
+- Después de la lectura, revisar las instrucciones y tareas anteriores, registrar la solicitud actual, auditar el alcance y realizar la investigación obligatoria antes de modificar código, siguiendo el flujo definido en este documento.
+- La documentación específica del proyecto puede crecer; por eso el paso 12 obliga a buscar documentos adicionales relacionados con la tarea. No se permite asumir que la lista fija agota toda la documentación existente.
+
+Este protocolo es una puerta de entrada obligatoria de cada sesión. No autoriza saltar la auditoría, la investigación específica, el respaldo aplicable, las pruebas ni las verificaciones posteriores.
