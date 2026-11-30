@@ -530,3 +530,10 @@ HALLAZGO DE INVESTIGACIÓN (2026-11-30) — REFERENCIAS FSM, APIs Y OSS
 - Dictamen: preliminar; validar licencias, políticas, límites, mantenimiento, privacidad, pruebas móviles y despliegue. No se declara que servicios públicos tengan uso ilimitado ni se aprueba integración aún.
 - Dependencias/riesgos: almacenamiento de evidencia conforme a prohibición de Drive; GPS/permisos; cuotas; sincronización offline y actualización del tablero. No se implementó código.
 - Requisito de continuidad: buscar opciones gratuitas/autoalojables y alternativas que eviten depender de planes de pago para funciones críticas.
+
+
+## Registro de requerimiento — Autonomía tecnológica y configuración (2026-11-30)
+- Se solicitó priorizar desarrollo de motores y librerías propias, usando repositorios abiertos como referencia y evitando dependencias de terceros que impliquen costos o cuotas restrictivas.
+- Se creó arquitectura_estructura_GOS.md como inventario vivo. La jerarquía, esquema de hoja y columnas no se han auditado en esta actualización y quedan pendientes de verificación.
+- Se requiere hoja CONFIGURACIÓN centralizada para valores operativos modificables, incluyendo duración de instalaciones, rutas, horarios, reglas, alertas, sectores y checklists, sin constantes dispersas.
+- F-32 registrada; esta actualización documental no verifica ni implementa el esquema o funciones en código.
