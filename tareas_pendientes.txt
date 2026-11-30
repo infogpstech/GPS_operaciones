@@ -856,3 +856,9 @@ Aceptación: cada fila tiene ID propio, estable, único y no basado en número d
 GOS-RV-038 — Proteger lectura y aplicación de firma guardada del técnico.
 Hallazgo: H-59.
 Aceptación: la UI no descarga el Base64 antes de confirmar la contraseña; primero solicita y verifica contraseña, después obtiene y aplica la firma del usuario actual; no permite seleccionar otro técnico desde el flujo de recepción; pruebas confirman que cancelar o fallar contraseña no descarga/aplica la firma. Mantener el modelo simple y no agregar autenticación repetitiva entre servicios.
+
+
+GOS-RV-039 — Implementar matriz RBAC completa de navegación y módulos.
+Hallazgo: H-60.
+Alcance: index.html, showMainView, loadSection, navegación y acciones de Agenda, Planificación, Reportes, Órdenes, Consulta Técnica, Clientes, Técnicos y Administración.
+Aceptación: cada rol ve solo módulos y acciones autorizados por los requisitos; la navegación directa a sección no permitida se bloquea en frontend; técnico no accede al directorio completo de clientes/reportes administrativos; pruebas de rol para Desarrollador, Jefe/Gerente, Asesor, Técnico y Técnico exterior; no añadir revalidación redundante por servicio.
