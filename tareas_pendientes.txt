@@ -604,3 +604,26 @@ ACLARACIÓN / CORRECCIÓN DE HALLAZGO — DESTINO DE RESPALDOS (2026-11-30)
 - Auditar BackupStorageDestination/BackupManager: el código revisado usa CONFIG.ROOT_FOLDER_ID y crea/usa la subcarpeta Backups. El patrón es correcto si ROOT_FOLDER_ID efectivo es la carpeta oficial GOS; verificar Script Properties y destino real antes de habilitarlo.
 - No deshabilitar ni eliminar BackupManager por la interpretación anterior. Mantenerlo bloqueado frente a destino no verificado y evitar fallback a CATALOG.
 - La discrepancia README.MD vs fallback SPREADSHEET_ID y la falta de acceso runtime continúan pendientes independientes.
+
+
+================================================================================
+GATE 0 — REVALIDACIÓN INTEGRAL ANTES DE IMPLEMENTAR (2026-11-30)
+================================================================================
+Estado: PENDIENTE — PRIMERA ACTIVIDAD DE LA ETAPA DE IMPLEMENTACIÓN.
+
+Objetivo: verificar nuevamente todas las solicitudes y tareas del proyecto, desde la primera hasta la última, sin excluir las que estén marcadas históricamente como completadas.
+
+Subtareas:
+[ ] Inventariar solicitudes originales y requisitos históricos en Instrucciones.txt, Auditoria.txt, README.MD y expedientes específicos.
+[ ] Verificar uno por uno los estados históricos contra la rama v1_work y el código actual.
+[ ] Revisar flujos completos, consumidores, dependencias, datos, permisos y efectos colaterales.
+[ ] Ejecutar pruebas estáticas, unitarias, mock, integración o manuales disponibles según cada requisito; registrar claramente lo que no pueda probarse.
+[ ] Clasificar cada requisito con estado verificado actual: VERIFICADO Y CONFORME / PARCIAL / NO IMPLEMENTADO / DEFECTUOSO / REGRESIÓN / BLOQUEADO POR DEPENDENCIA / NO APLICA JUSTIFICADO.
+[ ] Registrar hallazgos y tareas correctivas en Auditoria.txt y tareas_pendientes.txt sin borrar estados históricos.
+[ ] Actualizar el plan de trabajo según resultados y dependencias reales.
+[ ] Cerrar la línea base en checkpoint.md con commit real, diferencias respecto a main, pruebas y bloqueos.
+
+Regla: ningún requisito se considera cumplido por su etiqueta histórica. La verificación debe producir evidencia actual. No comenzar nuevas funciones funcionales hasta completar la revalidación y convertir los hallazgos en tareas.
+
+Después del Gate 0, iniciar F-33 como primer gate técnico de implementación, siguiendo investigación específica, auditoría, respaldo, pruebas y Code Review. La falta de acceso directo a Google Drive/Workspace no impide desarrollar Apps Script y pruebas mock; no se afirmarán pruebas runtime no realizadas.
+================================================================================
