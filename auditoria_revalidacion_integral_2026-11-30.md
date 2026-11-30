@@ -337,8 +337,8 @@ Se reemplazaron los enunciados activos que todavía decían que Drive GOS estaba
 
 ## 16. Estado actualizado de Gate 0
 
-- Hallazgos de revalidación registrados: H-01 a H-59 en el expediente acumulado y auditorías vinculadas.
-- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-038; todas siguen PENDIENTE, no se ha implementado ninguna de ellas en esta sesión.
+- Hallazgos de revalidación registrados: H-01 a H-61 en el expediente acumulado y auditorías vinculadas.
+- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-040; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
 - Gate 0: EN CURSO, no cerrado.
 - F-33: no implementado; es el primer gate técnico.
 - Cambios de código funcional: ninguno.
@@ -355,3 +355,7 @@ Se reemplazaron los enunciados activos que todavía decían que Drive GOS estaba
 ### H-61 — Existe tensión entre el requisito RBAC anti-acceso-directo y VEINTEAVO
 **Severidad alta / decisión de arquitectura.** El requisito de roles de `Instrucciones.txt` solicita impedir accesos directos mediante rutas/solicitudes/modificaciones externas. VEINTEAVO posterior prohíbe revalidar sesión o rol en cada servicio y establece que los privilegios se apliquen desde la sesión frontend y controles de interfaz, sin autenticación servicio-a-servicio. La UI puede ocultar módulos y bloquear `loadSection`, pero eso no impide que alguien invoque directamente el endpoint Apps Script. No se debe afirmar que RBAC frontend impide solicitudes directas. Para implementar sin contradecir VEINTEAVO, aplicar controles completos en la UI y documentar el riesgo residual; cualquier autorización central única en `doPost` (sin llamadas de revalidación a otros servicios) requiere confirmar que el usuario la acepta antes de incorporarla.
 
+
+
+### Corrección de estado tras cuarta pasada — H-60 y H-61
+H-60 confirma que todos los enlaces de módulos salvo Administración están visibles para todos los roles; la navegación no se filtra por privilegios. H-61 documenta la tensión entre el requisito histórico de bloquear solicitudes directas y VEINTEAVO, que prohíbe revalidaciones por servicio. Se añadieron GOS-RV-039 y GOS-RV-040. RBAC no debe cerrarse hasta aplicar la matriz visual/lógica de UI y registrar la decisión de arquitectura sobre el riesgo de llamadas directas.
