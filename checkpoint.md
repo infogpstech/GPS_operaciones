@@ -374,7 +374,8 @@ El protocolo se repite en cada sesión, incluso si los documentos se leyeron ant
 - Rama de trabajo autorizada: v1_work
 - Rama protegida: main — NO MODIFICAR.
 - Línea base de main: be1d051e85f2eb296171e88a5b08a6b9144b5dec (confirmada por comparación de ramas).
-- Diferencia verificada: v1_work está 106 commits adelante y 0 detrás de main. El conector de comparación no expuso el SHA del HEAD de v1_work; debe registrarse en la siguiente verificación con la referencia exacta de la rama antes de modificar código. No inventar el SHA.
+- HEAD de v1_work verificado al cerrar la actualización documental previa de este checkpoint: `1dcfdf22edfebf4cbdd5fe897b0d174a72dff7c5`.
+- Comparación inmediatamente anterior a esta sincronización: v1_work estaba 113 commits adelante y 0 detrás de main; HEAD de main: `be1d051e85f2eb296171e88a5b08a6b9144b5dec`. Esta corrección del checkpoint genera un commit documental adicional en v1_work; main permanece intacta.
 
 ## Declaración de inicio
 La implementación del proyecto GOS queda formalmente abierta. Este checkpoint no declara funciones nuevas implementadas ni certifica como correctas las tareas históricas. Su primer objetivo obligatorio es revalidar integralmente el proyecto antes de continuar con nuevas implementaciones.
