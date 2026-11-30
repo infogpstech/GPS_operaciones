@@ -217,3 +217,12 @@ La matriz propuesta `matriz_estados_GOS_Gate0_2026-11-30.md` es un borrador de a
 | H-94 concurrencia/idempotencia de creación OT | Riesgo no resuelto | handleCreateOT actualiza contador y crea OT; no se observó lock/idempotencia en bloque inspeccionado | GOS-RV-072 |
 
 Inspección estática; no se ejecutaron pruebas runtime ni de concurrencia. Estos hallazgos complementan H-89/H-91 y permanecen pendientes de Gate 0.
+
+
+### Adenda — H-95 y H-96: geocerca de salida y evidencia de entrega
+| Hallazgo | Estado | Evidencia | Tarea |
+|---|---|---|---|
+| H-95 Automatismo que cambia a Instalación completada por geocerca de salida durante pruebas | Riesgo | main.js checkArrivalStatus invoca markStatus al superar el umbral de distancia, sin evidencia estructurada de pruebas aprobadas | GOS-RV-073 |
+| H-96 Persistencia de firma/fecha de entrega en OT | Desalineado | UI manda firmaDigital/fechaInstalacion; handler OI los persiste en Ordenes, no se observó escritura en campos específicos de entrega OT | GOS-RV-074 |
+
+Inspección estática; validar falsos positivos, evidencia de entrega, fuentes canónicas, FSM e idempotencia antes de corregir.
