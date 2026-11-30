@@ -544,3 +544,14 @@ HALLAZGO DE INVESTIGACIÓN (2026-11-30) — REFERENCIAS FSM, APIs Y OSS
 - El sistema deberá construirlo mediante FindOrCreate: crear hojas y encabezados, normalizar estructura, validar, establecer relaciones y filtros/ordenamientos seguros.
 - CONFIGURACIÓN será inicializada automáticamente y centralizará parámetros operativos.
 - F-33 registrada. La estructura objetivo aún no está implementada ni auditada en código.
+
+
+================================================================================
+HALLAZGOS DE BENCHMARK FSM — 2026-11-30
+================================================================================
+Patrones aplicables: consola de despacho, asignación por skills/capacidad, replanificación explicable, timeline, checklist versionado, historial vehículo/dispositivo, tiempos por etapa, geocerca contextual, alertas deduplicadas, trazabilidad de materiales y portal QR privado.
+Evidencia pública: ERPNext #17034 solicita offline para visitas de mantenimiento; Tesseract.js #611/#148 reportan lentitud OCR; ZXing #42 UI entrecortada, #514 reinicio cámara Firefox y #474 códigos pequeños. Casos individuales, no métricas generales.
+Riesgos: no depender de SaaS/APIs pagas, no OCR autoritativo, no tracking permanente, geocerca no es prueba absoluta, inventario formal requiere fuente/propietario.
+Requisitos F-34..F-44 registrados y planificados. Sin cambios funcionales ni pruebas runtime.
+No se verificaron reseñas comerciales actuales de G2/Capterra/App stores en esta sesión; no se citan puntuaciones.
+================================================================================

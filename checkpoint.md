@@ -179,3 +179,16 @@ Actualizar checkpoint.md en cada commit posterior de v1_work.
 - FindOrCreate inicializa pestañas, encabezados, normalización, relaciones, filtros y ordenamientos desde esquema declarativo; debe ser idempotente y no destructivo.
 - CONFIGURACIÓN también se inicializa con FindOrCreate y centraliza reglas operativas y defaults.
 - F-33 registrada como pendiente; arquitectura_estructura_GOS.md documenta esquema objetivo, no estructuras preexistentes.
+
+
+## Continuidad — benchmark FSM ampliado (2026-11-30)
+- Rama v1_work verificada en b6b992ea1107f2c2e8396b45103172cd221572ba; main intacta.
+- Leídos Instrucciones.md, README.MD, tareas_pendientes.txt, plan, informe FSM y registros.
+- Ampliado informe con comparación de Salesforce, Dynamics, ServiceTitan, Jobber, Odoo y ERPNext.
+- Revisadas incidencias públicas: ERPNext #17034 (offline), Tesseract.js #611/#148 (OCR móvil), ZXing #42 (fluidez), #514 (reinicio cámara Firefox), #474 (códigos pequeños).
+- Registrados F-34..F-44: despacho, capacidad/skills, timeline, checklists, historial vehículo/equipo, tiempos, ubicación contextual, alertas, materiales, resiliencia cámara/QR/OCR y portal QR privado.
+- Reordenado plan para priorizar esquema, integridad, estados e historial antes de despacho avanzado.
+- Evidencia de GitHub son casos individuales, no reseñas representativas; no se inventaron ratings de G2/Capterra.
+- Solo documentación; no se modificó código ni se ejecutaron pruebas runtime.
+- F-33 sigue como cimiento técnico pendiente; F-34..F-44 registrados, no implementados.
+- Próximo paso: completar auditoría técnica F-33 y esquema/consumidores.

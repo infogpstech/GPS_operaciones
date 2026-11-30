@@ -249,3 +249,68 @@ Dashboard en vivo aprobado. Spreadsheet ID: [identificador omitido]. Folder ID i
 5. Gestionar concurrencia, fallos parciales, logs y versionado; bloquear uso si faltan elementos críticos.
 6. Probar inicialización vacía, repetición, reparación, datos preservados, configuración, relaciones, filtros y errores.
 7. Actualizar inventario de arquitectura con esquema objetivo y estado comprobado.
+
+
+================================================================================
+REPLANIFICACIÓN POR BENCHMARK FSM — 2026-11-30
+================================================================================
+Este bloque amplía el plan anterior sin borrar historial. Referencia: investigacion_referencias_FSM_2026-11-30.md.
+
+Principios:
+- Adoptar patrones útiles de Salesforce Field Service, Dynamics 365, ServiceTitan, Jobber, Odoo FSM y ERPNext sin replicar licencias ni dependencias.
+- Priorizar despacho explicable, móvil robusto, integridad y trazabilidad.
+- Incidencias públicas de ERPNext/Tesseract.js/ZXing se convierten en pruebas, no en afirmaciones de fallos generalizados.
+- No seguimiento permanente, OCR autoritativo ni APIs pagas/cuotas como única vía.
+
+## Orden de ejecución revisado
+
+### Etapa 0 — Cimientos
+0.1 Validar continuidad, rama y normativa.
+0.2 Completar saneamiento PWA/rutas y consumidores.
+0.3 Seguridad básica de sesión y permisos conforme a decisiones vigentes.
+0.4 Resolver política de persistencia de evidencias antes de implementar almacenamiento; no Base64 en Sheets.
+0.5 Completar F-33: SchemaRegistry, FindOrCreate idempotente, validación, migración, CONFIGURACIÓN y pruebas con hoja vacía.
+
+### Etapa 1 — Núcleo de órdenes e historial
+1.1 Modelo de órdenes OI/OT, estados y transiciones.
+1.2 Timeline inmutable F-36.
+1.3 Historial de vehículo/dispositivo F-38.
+1.4 Checklists versionados F-37.
+Dependencia: F-33, permisos y persistencia.
+
+### Etapa 2 — Agenda y despacho
+2.1 Modelo de recursos: sector, turno, pausas, ausencias, skills y capacidad.
+2.2 Corregir selección/score y excluir no elegibles F-35.
+2.3 Agenda, ventanas, expiración y conflictos.
+2.4 Consola visual F-34.
+2.5 Replanificación con impacto y confirmación; conservar despacho manual autorizado.
+Dependencia: órdenes, eventos y rutas/geocodificación intercambiables.
+
+### Etapa 3 — Ejecución móvil
+3.1 Outbox IndexedDB idempotente, reintentos/backoff y conflictos.
+3.2 Captura de checklist/evidencia online/offline.
+3.3 Ciclo de vida de cámara/QR y fallback manual.
+3.4 OCR asistido no bloqueante tras benchmark F-43.
+3.5 Ubicación contextual/geocerca no autoritaria F-40.
+3.6 Responsive y navegación móvil.
+Dependencia: contratos de persistencia, límites de almacenamiento y permisos.
+
+### Etapa 4 — Tiempo, alertas y recursos
+4.1 Medir traslado, espera, ejecución y pausas F-39.
+4.2 Alertas internas deduplicadas F-41.
+4.3 Trazabilidad de materiales/dispositivos F-42; inventario formal solo tras definir fuente/propietario.
+4.4 Dashboard en vivo incremental y métricas contextualizadas.
+
+### Etapa 5 — Portal y cliente
+5.1 Comprobante/QR no predecible y portal privado F-44.
+5.2 Evidencias por categoría/etapa y privacidad.
+5.3 Comunicación externa opcional, costo y consentimiento documentados.
+
+### Etapa 6 — Certificación
+6.1 Métricas operativas y reportes.
+6.2 Pruebas offline, cámara, OCR, GPS y despacho concurrente.
+6.3 Code Review obligatorio; observaciones que requieren cambios reinician el procedimiento.
+6.4 Auditoría, limpieza de temporales, README, tareas, changelog y checkpoint.
+
+Prioridad: integridad/esquema/permisos/estados primero; después timeline/checklist/historial; luego capacidad/agenda/despacho; después offline/cámara/ubicación; OCR, mapas avanzados, alertas externas e inventario formal condicionados a pruebas/decisiones.
+Siguiente paso: retomar auditoría técnica de F-33; F-34..F-44 están registrados, no implementados.

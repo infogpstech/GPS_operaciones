@@ -128,3 +128,136 @@ Antes de reutilizar: inspeccionar licencia exacta de versión, dependencia, mant
 
 ## 8. Próxima etapa
 Realizar una inspección técnica más profunda y comparativa de repositorios (estructura, APIs, licencia, componentes reutilizables y pruebas), medir OCR y rutas con casos representativos, y priorizar los requisitos por dependencias, riesgo y beneficio. Este informe no constituye aprobación de implementación inmediata.
+
+
+---
+
+# Ampliación de investigación comparativa — 2026-11-30
+Estado: revisión documental de plataformas y de incidencias públicas; no equivale a encuesta representativa ni a prueba de GOS.
+
+## 9. Comparación funcional orientada a GOS
+
+| Plataforma | Funciones de referencia | Adaptación útil | Límites/decisión |
+|---|---|---|---|
+| Salesforce Field Service | Consola de despacho, mapa/agenda, recursos, territorios, skills, disponibilidad, ventanas, optimización, órdenes, activos y movilidad | Tablero, reglas de elegibilidad, habilidades, ETA y calendario | Comercial empresarial; tomar patrones, no replicar complejidad/licencias. |
+| Dynamics 365 Field Service | Work orders, incident types, booking, recursos, skills, territories, schedule board, activos, inspecciones y app móvil/offline | Plantillas por servicio, agenda, historial, inspecciones y offline | Dependencia del ecosistema Microsoft y planes/licencias; validar disponibilidad por edición. |
+| ServiceTitan | Despacho visual, calendario, seguimiento, historial cliente, cotizaciones, pagos, inventario y reportes | Dashboard, trazabilidad, estado/ETA y métricas | Enfocado en contratistas HVAC/plomería/electricidad; propietario y con procesos comerciales que GOS no requiere. |
+| Jobber | Agenda, asignación, ficha de trabajo, checklists, cotizaciones, facturación, portal y recordatorios | Flujo móvil simple, ficha de orden y checklist | SaaS con límites por plan; CRM/facturación no son prioridad. |
+| Odoo Field Service | Tareas de campo, planificación, mapa, worksheets, tiempos, materiales, firma e inventario | Checklists, tiempos, materiales y entrega | Personalización y mantenimiento pueden elevar costo; confirmar edición/licencia de cada módulo. |
+| ERPNext/Frappe | Visitas de mantenimiento, activos, incidencias, stock, timesheets, asignaciones, workflows y formularios | Modelo de datos, historial, materiales y flujos auditables | OSS/autoalojable, pero el flujo móvil/offline no debe darse por resuelto. |
+
+Funciones útiles identificadas:
+1. Consola de despacho por estados, calendario y mapa opcional.
+2. Planificación por turno, pausas, ausencias, skills, duración, viaje, carga y ventanas.
+3. Recomendación explicable; el despachador confirma o modifica.
+4. Reprogramación con detección de conflictos e impacto sobre otras órdenes.
+5. Checklists por plantilla/etapa con resultados, notas, fotos y bloqueos.
+6. Timeline de eventos con actor y fecha.
+7. Historial de vehículo, dispositivo, serial/IMEI, instalación e incidencias.
+8. Separación de traslado, espera, trabajo efectivo y pausa.
+9. Geocerca contextual con precisión, antigüedad y excepciones; nunca prueba infalible.
+10. Portal QR con información autorizada.
+11. Trazabilidad de materiales/equipos; inventario formal solo al definir fuente.
+12. Indicadores contextualizados: puntualidad, tiempos, retrabajo, primera visita, bloqueos y checklist.
+13. Alertas agrupadas y deduplicadas.
+14. Excepciones auditables para cancelación, reapertura, reasignación y cierre.
+
+## 10. Opiniones de usuarios y problemas públicos
+
+La evidencia de esta ampliación procede de incidencias y solicitudes públicas de GitHub. Son casos individuales, no una muestra estadística ni una puntuación de satisfacción.
+
+### ERPNext
+Issue #17034, “Maintenance Visit/ Schedule Doctype Offline”: un usuario explica que los técnicos pierden conectividad y no pueden registrar visitas. Abierto y etiquetado en el área de servicios/móvil.
+Implicación GOS: Outbox, borradores locales, reintentos, idempotencia y resolución de conflictos desde el diseño.
+Fuente: https://github.com/frappe/erpnext/issues/17034
+
+### Tesseract.js
+Issue #611 reporta OCR lento en aplicación móvil; #148 describe latencia de 18–21 segundos en una prueba; #101 pregunta por uso offline y modelos/idiomas personalizados.
+Implicación: OCR opcional y asíncrono, medir en móviles reales, cargar modelos bajo demanda, reutilizar workers, reducir imagen y permitir corrección manual. Nunca bloquear recepción ni aceptar VIN/placa como dato confirmado automáticamente.
+Fuentes: https://github.com/naptha/tesseract.js/issues/611 ; https://github.com/naptha/tesseract.js/issues/148 ; https://github.com/naptha/tesseract.js/issues/101
+
+### ZXing JavaScript
+Issue #42 reporta UI entrecortada durante decodificación continua de vídeo; #514 describe fallo al reiniciar/cambiar cámara en Firefox móvil; #474 reporta dificultad con códigos pequeños por tamaño/enfoque.
+Implicación: inicio/parada explícitos, liberar MediaStream, gestionar permisos/cambio de cámara, fallback manual y probar Chrome/Firefox/Android/iOS. No mantener decodificación continua si no es necesaria.
+Fuentes: https://github.com/zxing-js/library/issues/42 ; https://github.com/zxing-js/library/issues/514 ; https://github.com/zxing-js/library/issues/474
+
+Los reportes no demuestran que estas herramientas sean defectuosas en general. Se traducen en escenarios de aceptación para GOS: desconexión, latencia OCR, CPU móvil, ciclo de vida de cámara y diferencias de navegador.
+
+## 11. Requisitos técnicos nuevos
+
+### F-34 — Consola visual de despacho
+- Tablero por estados, calendario y mapa opcional; filtros sector/fecha/prioridad/técnico/tipo.
+- Asignar, reasignar y reprogramar con permisos y confirmación.
+- Actualización incremental sin perder filtros, scroll ni foco.
+- Vista compacta móvil; aislamiento de sector validado en servidor.
+- Aceptación: cambios concurrentes no duplican tarjetas ni muestran órdenes de otro sector sin permiso.
+
+### F-35 — Capacidad, skills y asignación explicable
+- Técnico: sector, turno, jornada, pausas, ausencias, skills y disponibilidad.
+- Orden: prioridad, ubicación, ventana, duración y requisitos.
+- Excluir no elegibles antes del score; explicar carga, viaje, duración, skill y prioridad.
+- Replanificación muestra conflictos; despacho manual autorizado requiere motivo.
+- Aceptación: nunca asignar fuera de turno, con ausencia o sin habilidad requerida; si no hay candidato, indicar “sin técnico disponible”.
+
+### F-36 — Timeline inmutable de orden
+- Eventos con ID, orden, actor, hora servidor, acción y metadatos mínimos.
+- No sobrescribir historial; corregir mediante evento compensatorio.
+- Aceptación: reconstruir quién cambió estado, asignación, horario o excepción.
+
+### F-37 — Checklists versionados
+- Plantillas por servicio/etapa; ítems obligatorios, resultados, notas y evidencia.
+- Bloquear cierre normal ante faltantes; excepciones auditables.
+- Mantener versión/snapshot usada por cada orden.
+
+### F-38 — Historial de vehículo y equipo
+- Relacionar vehículo, cliente, orden, dispositivo/serial, técnico, fechas e incidencias.
+- Búsqueda y detección de duplicados con IDs estables; permisos por rol.
+- No modificar órdenes cerradas.
+
+### F-39 — Medición y calibración de tiempos
+- Separar traslado, espera, ejecución, pausa y total.
+- Reportes por tipo/vehículo/sector; sugerencias no cambian CONFIGURACIÓN sin aprobación.
+- Manejar eventos offline e intervalos incompletos.
+
+### F-40 — Ubicación contextual/geocerca
+- Ubicación solo durante contexto operativo autorizado y con permiso visible.
+- Guardar precisión y antigüedad; distancia siempre en metros.
+- Geocerca como señal auxiliar; excepciones para GPS denegado/impreciso.
+- No seguimiento permanente en segundo plano ni bloqueo automático por fallo de GPS.
+
+### F-41 — Alertas internas
+- Asignación no aceptada, retraso, bloqueo, ausencia, evidencia faltante y sincronización fallida.
+- Deduplicación, agrupación, prioridad, caducidad y registro.
+- Canales externos opcionales; sin dependencia de APIs pagas/cuotas.
+
+### F-42 — Materiales y dispositivos por orden
+- Trazar solicitado, reservado, entregado, instalado/usado, defectuoso, devuelto y faltante.
+- Serial/IMEI y vínculo orden/vehículo.
+- Inventario contable formal bloqueado hasta definir fuente y responsable.
+
+### F-43 — Resiliencia de cámara, QR y OCR móvil
+- Ciclo de vida seguro de cámara, liberación de pistas, cambio de cámara y fallback manual.
+- Probar permisos, reinicio, QR pequeño y navegadores/dispositivos.
+- OCR opcional/local/asíncrono, worker reutilizable, límite de tamaño y resultado editable confirmado por persona.
+- Medir latencia/consumo en dispositivos reales; OCR nunca autoritativo.
+
+### F-44 — Portal QR y privacidad
+- QR no predecible, consulta limitada a una orden y campos autorizados.
+- Protección contra enumeración, manipulación, expiración y acceso cruzado.
+- Evidencias filtradas por etapa y permisos.
+
+## 12. Priorización
+Núcleo: F-34 a F-39 y F-41. Alta móvil: F-43 y Outbox. F-40 contextual con controles de privacidad. F-42 inicia con trazabilidad de dispositivos; inventario formal condicionado. F-44 refuerza el portal ya requerido. No adoptar como dependencia plataformas SaaS, APIs de cuota gratuita, geolocalización permanente ni OCR autoritativo.
+
+## 13. Pruebas derivadas
+- Offline: capturar checklist/evento/evidencia, cerrar temporalmente app, reconectar y sincronizar una sola vez.
+- OCR: foto clara, inclinada, oscura, reflejo, baja resolución y móvil de gama baja; medir y confirmar manualmente.
+- Cámara/QR: permiso denegado, frontal/trasera, cambio, reinicio, Firefox/Chrome, QR pequeño y sin enfoque.
+- Despacho: dos despachadores concurrentes, técnico que deja de estar disponible, cambio de turno y ausencia de candidatos.
+- Geocerca: precisión baja, coordenada antigua, GPS denegado, límites en metros y modo offline.
+- Auditoría: reasignación, pausa, reapertura, excepción y cambios de evidencia.
+
+## 14. Límites y siguientes verificaciones
+- Capacidades comerciales se basan en la comparación de producto previamente documentada; precios, planes y ediciones deben verificarse antes de contratar.
+- No se verificaron reseñas actuales de G2, Capterra o tiendas de aplicaciones en esta sesión; no se inventan calificaciones ni porcentajes.
+- Antes de implementar: auditar código/contratos, validar modelo de datos, prototipar con datos ficticios y medir en dispositivos reales.

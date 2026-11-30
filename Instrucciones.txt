@@ -5351,3 +5351,12 @@ Solicitud: investigar plataformas de gestión de personal y servicios de campo, 
 - Inicialización idempotente, segura ante concurrencia, tolerante a fallos, con logs, versión de esquema y migraciones incrementales; nunca sobrescribir datos/configuración sin política explícita.
 - Si estructuras críticas faltan o integridad no puede asegurarse, reportar errores y bloquear operaciones normales hasta recuperarse.
 - Documentar esquema objetivo en arquitectura_estructura_GOS.md con pestañas, cantidad/nombre/descripción de columnas, relaciones, filtros, ordenamientos y parámetros; distinguir esquema diseñado de implementación verificada.
+
+
+================================================================================
+REQUISITOS DERIVADOS DE BENCHMARK FSM — 2026-11-30
+================================================================================
+Se agregan F-34 a F-44 conforme a investigacion_referencias_FSM_2026-11-30.md y plan_de_trabajo_gos.md: despacho visual, capacidad/skills, timeline, checklists versionados, historial vehículo/equipo, medición de tiempos, ubicación contextual, alertas, materiales/dispositivos, resiliencia cámara/QR/OCR y portal QR privado.
+Son requisitos pendientes; cada implementación debe cumplir el procedimiento completo de Instrucciones.md. Incidencias públicas son casos individuales y deben traducirse en pruebas, no generalizarse.
+No introducir seguimiento permanente, OCR autoritativo, APIs pagas/cuotas como dependencia crítica ni inventario formal sin fuente y responsable definidos.
+================================================================================

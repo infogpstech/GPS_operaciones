@@ -438,3 +438,11 @@
 - Registrada premisa de inicio sin pestañas/columnas y requisito de construcción automática del esquema mediante FindOrCreate.
 - Documentada inicialización idempotente, normalización, relaciones, filtros/ordenamientos seguros, configuración central, validación, versionado y recuperación.
 - F-33 registrada; sin implementación de código en esta actualización.
+
+
+[2026-11-30] Investigación FSM ampliada
+- Comparación funcional ampliada y análisis de incidencias públicas ERPNext/Tesseract.js/ZXing.
+- Registrados requisitos F-34 a F-44.
+- Reordenado plan por dependencias.
+- Actualizados investigación, tareas, auditoría, checkpoint e instrucciones complementarias.
+- Solo documentación; sin cambios funcionales ni pruebas runtime. main intacta.

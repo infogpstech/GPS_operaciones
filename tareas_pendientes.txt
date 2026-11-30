@@ -471,3 +471,23 @@ F-33 — Inicializador FindOrCreate de esquema Sheets
 - Manejar concurrencia, fallos parciales, logs, versión de esquema y recuperación; impedir acceso operativo cuando inicialización crítica no se complete.
 - Actualizar arquitectura_estructura_GOS.md con esquema objetivo exacto y significado de columnas, distinguiendo diseño y verificación.
 - Probar hoja vacía, repetición, faltantes, encabezados alterados, datos existentes, duplicados, concurrencia y fallo parcial.
+
+
+================================================================================
+NUEVOS REQUISITOS TÉCNICOS DERIVADOS DE INVESTIGACIÓN FSM — 2026-11-30
+================================================================================
+F-34 Consola visual de despacho: tablero por estados, calendario/mapa opcional, filtros, acciones autorizadas, refresco incremental y aislamiento sectorial.
+F-35 Capacidad/skills: turnos, pausas, ausencias, sector, habilidades, viaje, duración, score explicable; no elegibles excluidos; despacho manual con motivo.
+F-36 Timeline: eventos inmutables con ID, orden, actor, hora servidor y acción; correcciones compensatorias.
+F-37 Checklists versionados: plantillas por servicio/etapa, ítems obligatorios, evidencia y bloqueo de cierre; excepciones auditables.
+F-38 Historial vehículo/equipo: vehículo, cliente, orden, dispositivo/serial, técnico, fecha e incidencias; IDs estables y permisos.
+F-39 Tiempos: separar traslado, espera, ejecución, pausa y total; reportes; cambios de configuración requieren aprobación.
+F-40 Ubicación contextual: permiso visible, precisión/antigüedad, metros, geocerca auxiliar y excepciones; prohibido seguimiento permanente.
+F-41 Alertas internas: asignación, retraso, bloqueo, ausencia, evidencia y sync; deduplicación, agrupación y caducidad.
+F-42 Materiales/dispositivos: solicitado, reservado, entregado, instalado, defectuoso, devuelto/faltante; serial/IMEI; inventario formal condicionado a fuente/propietario.
+F-43 Cámara/QR/OCR: ciclo de cámara seguro, fallback manual, pruebas por navegador; OCR asíncrono editable y medido, nunca autoritativo.
+F-44 Portal QR: token no predecible, acceso limitado a orden/campos autorizados, protección enumeración/manipulación y privacidad.
+
+Evidencia pública: ERPNext #17034 offline; Tesseract.js #611/#148 rendimiento; ZXing #42 UI, #514 reinicio cámara Firefox, #474 QR/código pequeño. Son casos individuales, no estadísticas.
+Estado F-34..F-44: REGISTRADOS — PENDIENTES DE AUDITORÍA E IMPLEMENTACIÓN.
+================================================================================
