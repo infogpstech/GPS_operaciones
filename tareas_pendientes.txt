@@ -577,3 +577,22 @@ REQUISITO TRANSVERSAL — LECTURA DOCUMENTAL OBLIGATORIA AL INICIO DE CADA SESI�
 [ ] Verificar rama, HEAD y diferencias en GitHub; no confiar únicamente en checkpoint.
 [ ] Registrar en cada checkpoint los documentos realmente leídos y los ausentes/inaccesibles/contradictorios.
 Criterio de aceptación: ninguna sesión comienza implementación sin completar y registrar este control. Si falta documentación normativa o crítica, registrar el bloqueo; no afirmar lectura ni sustituirla por conjeturas.
+
+
+================================================================================
+GATE DE PREPARACIÓN F-33 — AUDITORÍA 2026-11-30
+================================================================================
+[ ] Resolver discrepancia del Spreadsheet: README.MD y fallback SPREADSHEET_ID de gos-core.js no coinciden; verificar Script Property efectiva y confirmar el destino canónico vacío.
+[ ] Verificar ROOT_FOLDER_ID y GPSPEDIA_SPREADSHEET_ID efectivos, permisos y proyecto Apps Script correcto.
+[ ] Obtener acceso autorizado a Google Drive/Sheets para pruebas runtime; actualmente el conector aparece DISABLED_BY_ADMIN.
+[ ] Documentar configuración reproducible del proyecto Apps Script GOS (manifiesto, runtime, zona horaria, scopes, servicios, propiedades y despliegue); no se encontró configuración GOS en el repositorio.
+[ ] Completar inventario de tablas, columnas, handlers, triggers, índices físicos y consumidores; completar Usuarios y Ordenes_Archivo.
+[ ] Definir contrato único de IDs estables por tabla y matriz completa de relaciones/integridad.
+[ ] Diseñar/implementar SchemaRegistry, MigrationRegistry, inicializador Sheets, inicializador Drive y bootstrap coordinado.
+[ ] Crear harness automatizado y pruebas mock para arranque vacío, idempotencia, fallos parciales, concurrencia, IDs, relaciones, filtros y estilos.
+[ ] Resolver de forma segura BackupManager.generateBackup, que permanece expuesto en doPost y escribe respaldos en Drive, prohibido por la norma vigente.
+[ ] Diseñar el uso de LockService sin locks anidados y sin bloquear lecturas innecesariamente.
+[ ] Sincronizar checkpoint con HEAD real en cada sesión.
+Criterio de salida: no iniciar escrituras reales ni declarar F-33 LISTA hasta cerrar todos los bloqueos críticos y contar con pruebas aisladas satisfactorias.
+Informe: auditoria_preparacion_implementacion_F33_2026-11-30.md.
+================================================================================
