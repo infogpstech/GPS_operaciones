@@ -235,3 +235,13 @@ Actualizar checkpoint.md en cada commit posterior de v1_work.
 - Bloqueo: falta definir mecanismo autorizado de respaldo/exportación fuera de Drive GOS antes de migrar datos reales.
 - Próximo paso: completar mapa de columnas/consumidores, diseñar SchemaRegistry, migraciones y pruebas aisladas con mocks. No avanzar a F-34 ni modificar datos reales hasta superar F-33.
 - Alcance de este avance: investigación/auditoría y documentación; sin cambios de código funcional ni pruebas runtime.
+
+
+## Aclaración confirmada por el usuario — inicialización desde cero (2026-11-30)
+- El usuario confirmó que el Spreadsheet GOS está vacío y que la carpeta de Drive GOS también está vacía. Esta confirmación reemplaza la incertidumbre anterior sobre posibles datos/estructuras existentes; no fue una inspección directa del conector.
+- F-33 debe crear desde código las pestañas, encabezados y estructura del Spreadsheet, y también la jerarquía de carpetas de Drive requerida.
+- Añadir un inicializador Drive separado (FindOrCreateFolder o equivalente), declarativo e idempotente: localizar por nombre dentro del padre correcto, crear solo lo faltante, reutilizar carpetas existentes y soportar padres faltantes/reintentos sin duplicados.
+- Probar desde Spreadsheet vacío + carpeta vacía, y repetir ejecuciones para comprobar idempotencia. Cubrir fallos parciales y concurrencia.
+- Crear carpetas no autoriza guardar documentos/evidencias/archivos/respaldos en Drive GOS; la restricción vigente sigue activa y BackupManager no se usará como respaldo.
+- El conector sigue sin permitir verificación runtime en esta sesión; la confirmación del estado vacío procede del usuario. La prueba real de permisos/creación queda pendiente de entorno autorizado; el diseño y mocks pueden continuar.
+- Próximo paso F-33: ampliar el esquema declarativo para incluir la jerarquía de carpetas, diseñar ambos inicializadores y sus pruebas aisladas, además de completar el mapa de consumidores de Sheets.
