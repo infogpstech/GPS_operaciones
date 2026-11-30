@@ -888,3 +888,14 @@ Aceptación: Jefe puede crear cupos en cualquier división cuando la regla lo pe
 GOS-RV-044 — Normalizar roles y retirar privilegios heredados de alias no definidos.
 Hallazgo: H-65.
 Aceptación: catálogo único de roles; normalización de acentos, mayúsculas, espacios y guiones; Jefe de División/Jefe de division recibe permisos consistentes; Supervisor no hereda permisos de Asesor salvo definición/aprobación explícita; todas las vistas y acciones consumen la misma matriz.
+
+
+GOS-RV-045 — Separar usuarios/autenticación GOS de GPSpedia y eliminar toda escritura externa.
+Hallazgo: H-66.
+Alcance: getGpsPediaUsersSheet, handleCreateUser, handleUpdateUser, handleDeleteUser, getUserRole, handleGetUsers, handleVerifyPassword, handleChangePassword, login AUTH y F-33 hoja Usuarios.
+Aceptación:
+- Usuarios, contraseñas hash+salt, roles y sectores se guardan en Spreadsheet oficial GOS.
+- El login se realiza mediante el servicio Apps Script GOS; AUTH/USERS de GPSpedia no se invocan.
+- GOS no crea, modifica ni elimina filas en GPSpedia/CATALOG.
+- Migración no destructiva y controlada; no bloquear acceso a usuarios existentes hasta verificar plan de transición y pruebas con cuentas de prueba.
+- Pruebas de CRUD y login con Spreadsheet mock vacío; verificar que no se invoque ningún endpoint externo de escritura.
