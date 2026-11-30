@@ -837,3 +837,8 @@ Jefe de División con tilde puede no recibir privilegios porque RBAC solo compar
 
 H-66 CRÍTICO — GOS_CORE modifica la hoja Users externa de GPSpedia.
 getGpsPediaUsersSheet es utilizado por CRUD de usuarios, getUserRole, verifyPassword y changePassword; el panel GOS escribe/edita/elimina usuarios en GPSpedia. El login UI también llama AUTH heredado. Contradice CATALOG read-only y el requisito de usuarios/servicio propios. GOS-RV-045.
+
+
+H-67 MEDIO-ALTO — Portal obtiene Firma Digital desde OI, pero recepción guarda firmas en OT; no se encontró sincronización.
+H-68 ALTO — Historial por VIN consulta solo Ordenes y RecepcionVehiculos; no consulta Ordenes_Trabajo ni datos de equipo/IMEI/SIM/funcionalidades.
+Tareas: GOS-RV-046 y GOS-RV-047.
