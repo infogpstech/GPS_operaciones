@@ -337,8 +337,8 @@ Se reemplazaron los enunciados activos que todavía decían que Drive GOS estaba
 
 ## 16. Estado actualizado de Gate 0
 
-- Hallazgos de revalidación registrados: H-01 a H-72 en el expediente acumulado y auditorías vinculadas.
-- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-051; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
+- Hallazgos de revalidación registrados: H-01 a H-73 en el expediente acumulado y auditorías vinculadas.
+- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-052; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
 - Gate 0: EN CURSO, no cerrado.
 - F-33: no implementado; es el primer gate técnico.
 - Cambios de código funcional: ninguno.
@@ -457,3 +457,7 @@ Se confirmó que doPost mantiene ScriptLock de 10 segundos en casi todas las acc
 ### H-73 — Cambio de contraseña permite omitir la contraseña actual
 **Severidad crítica.** `handleChangePassword()` exige username y nueva contraseña, pero solo verifica `currentPassword` si el campo viene presente. Si se omite, el handler actualiza la contraseña de cualquier usuario conocido por nombre. El formulario de UI envía contraseña actual, pero la función Apps Script puede invocarse directamente y el backend no exige el campo. Hacer obligatoria la contraseña actual para el cambio propio; separar el restablecimiento administrativo como acción explícita con privilegio y auditoría, sin convertirlo en revalidación repetitiva de sesión.
 
+
+
+### Autenticación básica — H-73
+El handler de cambio de contraseña permite omitir currentPassword; se añadió GOS-RV-052 para exigirla en cambio propio y separar restablecimiento administrativo.
