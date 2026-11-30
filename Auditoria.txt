@@ -876,3 +876,6 @@ La OT conserva campos puntuales de IMEI/SIM/dispositivo, pero no existe registro
 
 
 H-79 ALTO — No hay captura explícita de cámara, lector QR ni OCR. main.js no contiene getUserMedia, BarcodeDetector, ZXing, Tesseract ni liberación de tracks; solo selector de archivos y compresión canvas. GOS-RV-057.
+
+
+H-80 ALTO — Portal muestra el campo interno Observaciones de OI bajo etiqueta "Observaciones Autorizadas", sin lista blanca ni campo público separado. GOS-RV-058.
