@@ -828,3 +828,45 @@ Continuar cerrando subrequisitos no cubiertos por la matriz, revisar que cada ta
 
 ### Próxima actividad
 Completar la revalidación de requisitos restantes y verificar consistencia de toda la matriz; luego cerrar Gate 0 y comenzar F-33 con investigación/diseño/pruebas mock.
+
+
+## Continuidad — novena pasada Gate 0: trazabilidad operativa F-34 a F-44 (2026-11-30)
+
+### Estado Git antes de este checkpoint
+- HEAD de `v1_work`: `e239d7bd2d5204e65194027c52733c8da44a99ff`.
+- HEAD de `main`: `be1d051e85f2eb296171e88a5b08a6b9144b5dec`.
+- Comparación: `v1_work` está 323 commits adelante y 0 detrás de `main`.
+- No se modificó `main`.
+
+### Documentación y alcance revisados
+- Se consultaron nuevamente `Instrucciones.md`, `README.MD`, `tareas_pendientes.txt`, `checkpoint.md`, `Auditoria.txt`, `ChangesLogs.txt`, `plan_de_trabajo_gos.md`, `Instrucciones.txt`, `arquitectura_estructura_GOS.md`, la auditoría de preparación F-33, la investigación FSM y la matriz de trazabilidad.
+- Se inspeccionó el árbol completo (94 archivos). No se encontró suite de pruebas, `package.json`, workflow CI, manifiesto Apps Script de GOS ni archivo/lista Beta identificable.
+- El registro histórico ya contiene H-82/GOS-RV-060 (checklist técnico versionado) y H-83/GOS-RV-061 (consola unificada de despacho); no se duplicaron.
+- La matriz `matriz_trazabilidad_revalidacion_GOS_2026-11-30.md` se amplió con el mapa detallado de F-34 a F-44: archivo/handler, consumidor real, brecha, tareas y pruebas de aceptación.
+- El QR actual usa un generador externo y transmite la URL con token; se vinculó con GOS-RV-017, sin crear una tarea duplicada.
+- Se confirmó que `handleSendNotification` escribe `Notificaciones`, mientras la UI calcula alertas desde `getOrders` y no lee la hoja persistida.
+
+### Estado de F-34 a F-44
+- F-34: parcial; Dashboard y Agenda siguen separados, sin consola unificada — H-83 / GOS-RV-061.
+- F-35: defectuoso; asignación no aplica elegibilidad/score correctamente — GOS-RV-007.
+- F-36: parcial; historial sin ID/idempotencia y sin timeline visible — GOS-RV-006, 037.
+- F-37: no implementado; checklist fotográfico no sustituye checklist técnico versionado — H-82 / GOS-RV-060.
+- F-38: parcial; historial VIN no integra OT ni ciclo de dispositivo — GOS-RV-047, 056.
+- F-39: parcial; falta separación consistente de tiempos por etapa — GOS-RV-031, 032, 048, 049.
+- F-40: defectuoso; ubicación no contextual y unidades mezcladas — GOS-RV-009.
+- F-41: parcial; la UI no consume la tabla Notificaciones — GOS-RV-033.
+- F-42: no implementado; falta ciclo de materiales/dispositivos por OT — GOS-RV-056.
+- F-43: no implementado para cámara/lector/OCR; solo selector de archivos y QR externo — GOS-RV-017, 057.
+- F-44: parcial/riesgo alto; URL, token, datos públicos, observaciones y privacidad — GOS-RV-003, 017, 058, 059.
+
+### Estado de Gate 0
+- Hallazgos acumulados: H-01 a H-83.
+- Tareas correctivas: GOS-RV-001 a GOS-RV-061.
+- Gate 0: **EN CURSO — NO CERRADO**.
+- F-33: **NO IMPLEMENTADO; no iniciar hasta completar la auditoría histórica y cerrar Gate 0**.
+- Código funcional modificado: ninguno.
+- Pruebas ejecutadas en esta pasada: ninguna; revisión estática únicamente.
+- No se modificó `main`.
+
+### Próximo paso
+Completar evidencia y trazabilidad por subrequisito de PRIMERO–VEINTICINCOAVO y A-01–A-30, cotejando cada afirmación histórica con el consumidor real y una prueba de aceptación reproducible. Después cerrar Gate 0 y comenzar F-33 con SchemaRegistry, IDs, relaciones, FindOrCreate, migraciones e harness mock.

@@ -433,7 +433,7 @@ La primera pasada amplia confirma que el proyecto requiere correcciones transver
 - La autenticación debe seguir VEINTEAVO: básica, sin validación redundante por servicio ni tokens complejos; los defectos de contraseña, logs y bloqueo temporal sí deben corregirse.
 - No iniciar F-34–F-44 antes de cerrar los cimientos F-33 que afecten a sus datos, integridad y permisos.
 
-Estado: Gate 0 sigue abierto; F-33 es el primer gate técnico. Las tareas GOS-RV-001..055 son hallazgos revalidados, no cambios ya implementados.
+Estado: Gate 0 sigue abierto; F-33 es el primer gate técnico. Las tareas GOS-RV-001..061 son hallazgos revalidados, no cambios ya implementados.
 ===============================================================================
 
 
@@ -452,3 +452,7 @@ Estas correcciones no cambian el orden de dependencias: Gate 0 → F-33 → inte
 
 ## Matriz de trazabilidad histórica
 La matriz `matriz_trazabilidad_revalidacion_GOS_2026-11-30.md` es el índice de verificación de solicitudes PRIMERO–VEINTICINCOAVO, tareas técnicas A-01..A-29 y funciones F-31..F-44. Cada fila enlaza estado revalidado, archivos/handlers, hallazgos y tareas correctivas. Mantenerla sincronizada con `Auditoria.txt`, `tareas_pendientes.txt` y `checkpoint.md`. La matriz es una primera versión; el Gate 0 no se cierra hasta que cada subrequisito tenga evidencia de prueba.
+
+
+## Reconciliación de Gate 0 — F-34 a F-44 (2026-11-30)
+La matriz `matriz_trazabilidad_revalidacion_GOS_2026-11-30.md` ahora incorpora, para F-34–F-44, archivos, handlers, consumidores, brechas y pruebas de aceptación pendientes. H-82/GOS-RV-060 cubre checklists técnicos versionados; H-83/GOS-RV-061 cubre la consola unificada de despacho. No se declara implementación ni pruebas. El siguiente gate documental es completar evidencia por subrequisito histórico PRIMERO–VEINTICINCOAVO y A-01–A-30; F-33 sigue después del cierre de Gate 0.

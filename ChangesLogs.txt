@@ -634,3 +634,17 @@
 - Se sincronizaron Auditoria.txt, tareas_pendientes.txt, plan_de_trabajo_gos.md y auditoría integral.
 - No se modificó código funcional ni main. Pruebas no ejecutadas.
 ===============================================================================
+
+
+===============================================================================
+2026-11-30 — NOVENA PASADA: TRAZABILIDAD DETALLADA F-34 A F-44
+===============================================================================
+- Se contrastaron los consumidores reales de F-34 a F-44 en main.js, index.html, gos-core.js, despachador, helpers y portal.
+- La matriz ahora detalla archivo/handler, consumidor, estado, tareas y pruebas de aceptación para cada función.
+- Se verificó que H-82/GOS-RV-060 registra ausencia de checklist técnico versionado y H-83/GOS-RV-061 registra ausencia de consola única de despacho.
+- Se confirmó que el QR usa un generador externo y envía la URL del portal con token; este riesgo ya está cubierto por GOS-RV-017, no se duplicó tarea.
+- Se verificó que la hoja Notificaciones se escribe, pero el centro de UI deriva avisos desde getOrders y no consume esa hoja.
+- No existe harness de pruebas GOS, package.json, workflow CI, manifiesto Apps Script GOS ni archivo/lista Beta identificable en el árbol actual.
+- No se ejecutaron pruebas unitarias, mock, navegador, Apps Script, Google Sheets/Drive ni concurrencia real.
+- No se modificó código funcional ni main. Gate 0 continúa abierto; F-33 no se inicia.
+===============================================================================

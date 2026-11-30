@@ -5422,3 +5422,50 @@ Interpretación y alcance:
 
 Estado: SOLICITUD REGISTRADA. El checkpoint inicial formaliza el comienzo de la etapa y la revalidación obligatoria; no declara tareas completadas ni certifica pruebas aún no ejecutadas.
 ================================================================================
+
+
+================================================================================
+NUEVA SOLICITUD DEL USUARIO — CONTINUIDAD DE DESARROLLO GOS / FASE 0 (2026-11-30)
+================================================================================
+Redacción original del usuario:
+
+CONTINUIDAD DE DESARROLLO — GOS
+
+@GitHub
+
+Repositorio: "infogpstech/GPS_operaciones"
+Rama de trabajo: "v1_work"
+Rama base protegida: "main" (NO MODIFICAR).
+
+Instrucciones obligatorias
+
+1. Lee completamente "Instrucciones.md". Es la única fuente normativa vigente del proyecto y debes cumplirla estrictamente.
+2. Lee "README.md" y "tareas_pendientes.txt" para comprender la arquitectura y las condiciones particulares del proyecto.
+3. Lee completamente "tareas_pendientes.txt" para recuperar el estado y el punto exacto donde terminó la sesión anterior.
+4. Consulta el registro de tareas pendientes ("tareas_pendientes.txt" o equivalente), auditorías y lista de pruebas Beta para identificar las actividades por realizar.
+
+Crea un archivo para tu contexto personal en donde registrarlas avances, el trabajo que hiciste y cuál es tu siguiente paso.
+
+También debes registrar ese checkpoint en cada commit que hagas.
+
+Continuidad y ejecución
+
+Verifica el estado real de GitHub y contrástalo con el checkpoint. Después, continúa inmediatamente desde la tarea y el paso exacto donde quedó el trabajo anterior.
+
+Si esa tarea ya está completada, continúa con la siguiente pendiente según su prioridad y dependencias.
+
+Trabaja directamente en el repositorio y exclusivamente en la rama de trabajo. No reinicies tareas, no te limites a elaborar planes ni te detengas ante el primer obstáculo: busca alternativas, resuelve los problemas y ejecuta las pruebas disponibles.
+
+Al terminar cada actividad, actualiza los registros y "checkpoint.md" para conservar la continuidad.
+
+Al finalizar, informa los cambios realizados, pruebas y resultados, commits, pendientes y el siguiente paso de trabajo.
+
+Bien continuemos con la fase inicial fase cero todavía estamos con la auditoría y comienza con el último punto donde se había quedado en el checkpoint
+
+Interpretación y alcance registrado:
+- Retomar la Fase 0 de GOS desde el checkpoint vigente, verificando HEAD y rama base antes de trabajar.
+- Mantener `v1_work` como única rama de trabajo; `main` permanece sin cambios.
+- Continuar la auditoría Gate 0; no iniciar implementación funcional F-33 ni F-34–F-44 hasta cerrar la trazabilidad histórica y sus dependencias.
+- Registrar los hallazgos H-82/H-83 y tareas GOS-RV-060/061 ya existentes, sin duplicarlos.
+- Actualizar checkpoint, auditoría, plan y changelog en cada actividad/commit.
+================================================================================
