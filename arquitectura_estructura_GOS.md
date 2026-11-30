@@ -111,3 +111,28 @@ La hoja de cálculo de GOS se considera inicialmente vacía: no se presupone que
 - Si falla una estructura crítica, reportar error y evitar operar con una base parcialmente inicializada.
 
 El inventario refleja esquema objetivo y estado de verificación, no un supuesto esquema preexistente.
+
+
+
+
+## 8. Inventario estático de esquema detectado en backend — 2026-11-30
+
+**Estado: detectado en código; NO cotejado con el Spreadsheet real.** No interpretar esta lista como prueba de existencia de pestañas ni como esquema productivo confirmado.
+
+Pestañas referenciadas por `findOrCreateSheet` en `services/gos/gos-core.js`:
+- Roles, Estados, Prioridades, TiposTrabajo, Servicios, Turnos, Permisos.
+- Auditoria, Logs, Sectores, Usuarios_Sectores.
+- RecepcionVehiculos, UbicacionesGuardadas, Indisponibilidad.
+- Ordenes_Trabajo, Firmas_Tecnicos, Historial_Viajes_Especiales.
+- Configuracion, Ordenes, Historial_Estados, Tecnicos, Estadisticas.
+- Ordenes_Archivo, Notificaciones, Clientes, Reporte_Horas_Extras, Usuarios, Log_Rendimiento.
+
+El inicializador actual `initializeSystem()` declara 17 pestañas; varias de las demás se crean o se esperan desde handlers separados. Las columnas explícitas encontradas, riesgos y consumidores están documentados en `investigacion_F33_esquema_declarativo_2026-11-30.md`.
+
+### Hallazgos de implementación actual
+- `findOrCreateSheet` crea encabezados/formato únicamente al crear una pestaña; no repara encabezados existentes.
+- `getHeaderMap` solo recorta espacios; no detecta colisiones Unicode, vacíos ni duplicados.
+- No hay versión del esquema ni registro formal de migraciones.
+- Algunos consumidores usan índices físicos fijos, por lo que no se debe reordenar columnas automáticamente.
+- `Configuracion` es el nombre usado en código; se conserva provisionalmente por compatibilidad.
+- El Spreadsheet real y sus encabezados siguen pendientes de inspección autorizada.
