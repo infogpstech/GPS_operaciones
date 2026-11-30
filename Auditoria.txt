@@ -806,3 +806,7 @@ H-57 MEDIO — Clasificación de viajes ignora división y depende de subcadenas
 
 H-58 ALTO — Varias tablas no cumplen la regla de ID estable por fila.
 Encabezados de Auditoria, Logs, Usuarios_Sectores, Firmas_Tecnicos, Configuracion, Historial_Estados, Estadisticas, Notificaciones, Clientes y Reporte_Horas_Extras no declaran ID. Log_Rendimiento reutiliza el ID de orden como ID de evento. Registrar GOS-RV-037 y migración F-33 sin pérdida de relaciones.
+
+
+H-59 ALTO — La firma guardada se descarga antes de confirmar contraseña.
+La UI llama getTechnicianSignature al renderizar recepción y solo solicita contraseña antes de aplicar la firma al formulario; los handlers no restringen el técnico solicitado. GOS-RV-038 para reordenar el flujo sin introducir autenticación repetitiva.
