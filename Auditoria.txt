@@ -641,3 +641,19 @@ Requisito de calidad: inicializadores separados para Sheets y Drive, coordinados
 
 Estado: requisito registrado; diseño y pruebas aisladas pendientes; validación runtime de permisos/creación pendiente de entorno autorizado. No se modificó código funcional en esta actualización documental.
 ================================================================================
+
+
+================================================================================
+REQUISITO OBLIGATORIO DE ESQUEMA UNIFORME — F-33 (2026-11-30)
+================================================================================
+Nueva instrucción del usuario: todas las hojas deben contar con encabezados normalizados y estilizados, filtros, columna ID propia y relaciones entre tablas según el modelo de datos.
+
+Requisitos auditables:
+- Encabezados canónicos, completos, sin celdas vacías ni duplicados; estilo consistente y aplicado automáticamente.
+- Filtros configurados sobre el rango correcto en cada hoja y sin duplicarse al ejecutar FindOrCreate repetidamente.
+- Una columna ID por hoja, con estándar central de formato/generación; identificador único y estable, no derivado de número/posición de fila.
+- Relaciones explícitas en registro central, con campos origen/destino, cardinalidad, obligatoriedad y validación de integridad. Usar IDs estables; documentar tablas independientes cuando corresponda.
+- SchemaRegistry debe definir columnas, estilos, filtros, ID, restricciones y relaciones. Pruebas deben detectar encabezados/IDs duplicados, referencias huérfanas y fallos de idempotencia.
+
+Estado: requisito registrado, diseño del contrato ID y matriz relacional pendientes; no se declara implementado ni probado. La aceptación de F-33 debe incluir todos estos puntos.
+================================================================================
