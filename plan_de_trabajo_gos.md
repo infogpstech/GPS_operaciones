@@ -556,3 +556,17 @@ La referencia histórica a nueve consultas/estructuras de GOS-RV-016 debe contra
 
 ### Topología obligatoria — GOS-RV-079 (decisión del usuario, 2026-11-30)
 La propuesta anterior de modularizar primero dentro de un backend único queda reemplazada como topología final. Los ocho dominios deben tener deployments Apps Script independientes y administrarse desde un único ServiceRouter frontend que concentra sus URLs. La UI y los motores no deben invocar servicios directamente ni almacenar URLs. CATALOG se configura aparte en el mismo router como integración read-only. Evitar tokens y validaciones redundantes entre saltos; mantener controles de acceso en los límites sensibles sin secretos en frontend. Resolver explícitamente coordinación de escrituras entre deployments, ya que ScriptLock no es compartido. La migración se ejecuta gradualmente, respetando Gate 0 y F-33.
+
+
+
+## GOS-RV-080 — Ficha resumida de consulta vehicular (H-102)
+La consulta debe mostrar exclusivamente logo de marca, imagen del vehículo, modelo, versión o tipo de encendido, rango de años y aplicabilidad de bloqueo/apertura. Se excluyen fotos/datos de corte, categoría, notas, cableado y capacidades adicionales. La UI debe consumir una proyección de lista blanca, no el objeto CATALOG crudo. No inferir capacidades por ausencia de campo ni por categoría. Dependencias: Gate 0, F-33 y GOS-RV-078 (contrato CATALOG read-only verificado). Investigación inicial registrada en investigacion_consulta_vehiculos_GOS_2026-11-30.md; no implementar hasta liberar las dependencias.
+
+## Continuidad Gate 0 — evidencia adicional 2026-11-30
+- Revalidar H-80/H-92 del Portal: observaciones internas, interpolación HTML, token y URL/QR.
+- Revalidar H-46/H-62/H-63 y GOS-RV-040/045: handleGetOrders devuelve todas las órdenes; el filtrado por sector ocurre en el cliente; comprobar caché IndexedDB y sesión.
+- Revalidar fechas Agenda: mezcla de fechas locales y toISOString(); probar cambio de día y UTC/local.
+- Revalidar capacidad y reservas: handleGetDivisionTechniciansCount usa fallbacks 4/1; bookSlot permite continuar si falla lock.
+- Revalidar reportes: handleGenerateReport no aplica filtro sector/actor visible en el handler; reportes engine sigue stub.
+- Revalidar horas extras: identidad desde requestorUsername, índices posicionales, orden de eventos, estados terminales y persistencia mensual no idempotente.
+Gate 0 permanece abierto; no se modifica código funcional durante la auditoría.

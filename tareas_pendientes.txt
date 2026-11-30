@@ -1208,3 +1208,29 @@ Aceptación: ocho deployments independientes; único router central frontend; ce
 Dependencias: Gate 0, F-33, GOS-RV-040/045, GOS-RV-076 y GOS-RV-078. El diseño de seguridad de baja latencia se valida antes de habilitar endpoints sensibles.
 Estado: DECISIÓN APROBADA; IMPLEMENTACIÓN PENDIENTE.
 Revalidación estática 2026-11-30: `Utilidades/api-config.js` solo contiene routeAction genérico y seis claves heredadas (AUTH, CATALOG, WRITE, USERS, FEEDBACK, GOS_CORE); `main.js` sigue invocando AUTH/login, CATALOG/getCatalogData y múltiples acciones GOS_CORE. No existen ocho deployments/URLs configurados ni contratos tipados/versionados en el frontend. Esta evidencia se debe usar como línea base; no se declara ServiceRouter terminado.
+
+
+
+GOS-RV-080 — Simplificar las fichas de consulta de vehículos y limitar los datos visibles.
+Hallazgo: H-102.
+Solicitud del usuario: mostrar la imagen del vehículo; no mostrar imagen ni información del corte; representar la marca solo con su logotipo; mostrar nombre del modelo, versión o tipo de encendido, rango de años y únicamente si aplican bloqueo y apertura.
+Alcance:
+- Revisar main.js/renderConsultationModule y openConsultationDetailModal, Motores de negocio/consultas.js y adaptador/contrato CATALOG/getCatalogData.
+- Presentar una ficha compacta y responsive con logo de marca, imagenVehiculo, modelo, versión o tipo de encendido, añoDesde-añoHasta y estado de bloqueo/apertura.
+- No presentar marca como texto, categoría, imágenes imgCorte*, información del corte, notas/observaciones internas, tipo de corte, botón de pánico, micrófono ni otras capacidades.
+- Crear una proyección/DTO de lista blanca para la UI; no entregar al componente visual registros crudos con campos de cortes o notas.
+- Verificar de forma documental y con pruebas el significado real de los campos CATALOG que determinan bloqueo y apertura. Usar "Sin dato" cuando no exista confirmación; no inferir "No" por ausencia de campo ni asumir apertura por categoría.
+Restricciones:
+- CATALOG continúa exclusivamente read-only. No inventar campos/endpoints ni modificar GPSpedia.
+- La imagen de vehículo se obtiene exclusivamente de imagenVehiculo; nunca usar imgCorte1/2/3 como fallback.
+- No eliminar ni modificar el flujo de búsqueda por marca/modelo/año sin justificar compatibilidad.
+Dependencias: cierre de Gate 0 y F-33; GOS-RV-078 (contrato CATALOG real); revalidación de permisos/consulta conforme a GOS-RV-040/045 cuando corresponda.
+Aceptación:
+1. Cada resultado presenta imagen del vehículo o placeholder neutral si falta; nunca una imagen de corte.
+2. Logo corresponde a la marca mediante el catálogo de logos, sin duplicar el nombre de marca como texto.
+3. Se muestran modelo, versión o encendido, rango de años y solo los indicadores de bloqueo/apertura.
+4. No hay modal ni vista secundaria que revele información de corte o capacidades excluidas.
+5. Los estados Sí/No/Sin dato se basan en semántica de CATALOG verificada y se cubren datos incompletos/contradictorios.
+6. La UI no recibe ni renderiza notas internas, datos de cableado/corte o imágenes de corte.
+7. Responsive en móvil/escritorio y pruebas de búsqueda, logo ausente, imagen ausente, rango parcial, versión/encendido faltante y capacidades sin dato.
+Estado: REGISTRADA; INVESTIGACIÓN ESTÁTICA INICIAL; BLOQUEADA PARA IMPLEMENTACIÓN POR DEPENDENCIAS.

@@ -5549,3 +5549,22 @@ REGLA ARQUITECTÓNICA APROBADA POR EL USUARIO — SERVICIOS INDEPENDIENTES Y ROU
 - No almacenar secretos en el frontend ni asumir que una URL pública es una frontera de seguridad.
 - Cada servicio tiene responsabilidad y propietario de datos claros. Apps Script no comparte ScriptLock entre deployments: resolver coordinación real de escrituras antes de permitir operaciones concurrentes que afecten datos compartidos.
 - Esta regla sustituye la propuesta previa de mantener GOS_CORE como destino permanente o de aplazar sin fecha la independencia física. La migración debe ser gradual y probada.
+
+
+
+================================================================================
+NUEVA SOLICITUD — PRESENTACIÓN RESUMIDA DE CONSULTA DE VEHÍCULOS (2026-11-30)
+================================================================================
+Redacción original del usuario:
+"Bien, asegúrate que en la página de consola se vea la imagen del vehículo, pero no la imagen del corte ni la informacion del corte solo marca (logo), nombre del modelo del vehículo, versión o tipo de encendido y rango de años y si aplica a bloqueo y apertura."
+
+Interpretación y alcance:
+- En los resultados de consulta de vehículos de GOS se debe mostrar la imagen propia del vehículo, nunca fotografías o diagramas de cortes ni información técnica del corte.
+- La marca se representa únicamente mediante su logotipo; no se repite el nombre de la marca como texto en la ficha.
+- Mostrar nombre del modelo, versión o tipo de encendido (según los datos disponibles), rango de años y únicamente la aplicabilidad de bloqueo y apertura.
+- No mostrar categoría, notas, observaciones, datos de cableado/corte, tipo de corte, botón de pánico, micrófono ni otras capacidades.
+- La información presentada debe proceder de una proyección permitida de CATALOG; no exponer el registro crudo ni campos internos al componente visual.
+- No inferir que un campo vacío significa "No". Usar "Sin dato" cuando el contrato no permita confirmar la aplicabilidad.
+- Mantener CATALOG exclusivamente read-only y no crear endpoints/campos supuestos.
+- Registrar como H-102/GOS-RV-080, con dependencia de cierre Gate 0, F-33 y certificación del contrato CATALOG/GOS-RV-078. No implementar todavía.
+================================================================================

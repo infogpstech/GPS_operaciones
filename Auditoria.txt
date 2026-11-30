@@ -1128,3 +1128,52 @@ Corrección arquitectónica:
 - GOS-RV-040 debe resolver la autorización de baja latencia en puntos de entrada sin tokens/validaciones redundantes entre saltos ni confianza ciega en el navegador.
 
 Alcance de esta pasada: inspección estática y reconciliación documental. No se modificó código funcional ni se crearon deployments. No se ejecutaron pruebas unitarias, mock, navegador, Apps Script, Sheets ni mediciones de latencia. Gate 0 permanece abierto; F-33 no se declara iniciado ni completado.
+
+
+
+================================================================================
+CONTINUIDAD GATE 0 — REVALIDACIÓN DE PORTAL, AGENDA, REPORTES Y HORAS EXTRAS (2026-11-30)
+================================================================================
+Línea base Git verificada: v1_work HEAD c63d17cb1e0b2012133c88b617b314bb9d6d6bf3; main HEAD be1d051e85f2eb296171e88a5b08a6b9144b5dec. No se modificó main.
+
+### Revalidación estática de consumidores existentes
+
+1. Portal público — H-25/H-31/H-80/H-81/H-92, GOS-RV-003/017/058/059/070:
+- Interfaces/HTML/portal.html, initPortal (aprox. 57–83) invoca GOS_CORE/getClientPortalData con OT y token.
+- services/gos/gos-core.js, handleGetClientPortalData (aprox. 1218–1357) valida igualdad del token almacenado, pero devuelve Observaciones de la OI y una lista de funcionalidades construida desde la OT; incluye datos como bloqueo remoto, apertura, botón de pánico, micrófono, parlante y otras funcionalidades.
+- El portal operativo interpola datos del vehículo, servicio, personal, observaciones y fotografías en innerHTML (aprox. 168–220); no se observa escape contextual de esos valores. La etiqueta "Observaciones Autorizadas" no convierte el campo interno de OI en dato público.
+- La página raíz portal.html solo redirige a Interfaces/HTML/portal.html; el enlace/QR continúa dependiendo de la ruta construida en main.js. La URL completa y el token se envían al proveedor externo api.qrserver.com según evidencia previa.
+- Resultado: H-80/H-92 se mantienen abiertos; la nueva inspección confirma la necesidad de lista blanca backend, separación de observaciones públicas/internas, escape contextual, ciclo de token y ruta QR sin filtración a terceros. No duplicar hallazgos.
+
+2. Agenda y aislamiento por sector — H-46/H-62/H-63/H-93/H-94 y GOS-RV-007/008/030/032/036/040/041/042/043/044/063/071/072:
+- services/gos/gos-core.js, handleGetOrders (aprox. 548–577) devuelve todas las filas de Ordenes como objetos y no recibe usuario, rol ni sector para filtrar.
+- main.js, renderAgendaModule (aprox. 1086–1450) y renderOrdersModule (aprox. 1700–1800) filtran por sector/rol en el navegador. El técnico se fija a su sector en la interfaz, pero el payload general ya contiene órdenes de otros sectores. No constituye aislamiento de datos en backend.
+- AppState/Privilegios y Sector son usados por UI/RBAC cliente; el backend de getOrders no recibe actor autenticado para aplicar autorización por registro. Reconciliar con GOS-RV-040/045 antes de considerar el aislamiento conforme.
+- Agenda combina fechas locales (getFullYear/getMonth/getDate y construcción Date local) con toISOString().split('T')[0] para renderedDateStr y comparación de cambio de día. En zonas UTC negativas puede cambiar el día lógico; requiere pruebas de límites alrededor de medianoche y contrato único de fecha/zona horaria.
+- La UI actualiza la agenda cada 30 segundos y guarda el conjunto completo de órdenes en IndexedDB; no se verificó purga/segmentación por usuario/sector al cambiar sesión. Debe incluirse en la prueba de aislamiento.
+- handleGetDivisionTechniciansCount devuelve 4 cuando no hay filas de técnicos y devuelve 1 cuando todos aparecen indisponibles (activeTechs.length || 1), por lo que el conteo puede presentar capacidad ficticia. Revalidar tarea de capacidad ya existente; no duplicar.
+- bookSlot continúa el formulario aunque lockSlot falle o devuelva error; el aviso no detiene el flujo. La exclusión real depende del backend y del ciclo de reserva; verificar reintentos, doble clic y concurrencia contra GOS-RV-007/008/072.
+
+3. Reportes y motores:
+- main.js, renderReportsModule (aprox. 531–628) genera reportes con GOS_CORE/generateReport y construye tabla/CSV en cliente. No se evidencia en esa función un selector de sector/rol enviado al backend.
+- services/gos/gos-core.js, handleGenerateReport (aprox. 997–1025) filtra por periodo diario/semanal/mensual, pero no aplica filtro de sector/actor en el handler inspeccionado.
+- Motores de negocio/agenda.js y reportes.js permanecen como exports stub de nombre, no como motores funcionales. Se mantiene la clasificación previa de AgendaEngine/ReportesEngine/PlanificacionEngine como no implementados.
+
+4. Horas extras — H-41/H-87/H-97, GOS-RV-037/065/075:
+- handleGetOvertimeReport (aprox. 1680–1799) identifica el rol usando requestorUsername del payload y obtiene el sector desde ese username; la identidad no se vincula en ese handler con una sesión autenticada verificada.
+- Consume Historial_Estados mediante posiciones fijas row[2]/row[4], depende del orden físico de filas para elegir primer evento de inicio y último de fin, y trata Instalación completada y Finalizada como eventos de cierre. La duración se interpreta con parseDateTime/splitRangeByDays y límites horarios locales.
+- La persistencia de Reporte_Horas_Extras comprueba si ya existe cualquier fila del mes, sin clave compuesta sector/técnico/versión ni reconciliación de actualización; retorna el cálculo actual aunque no actualice la persistencia existente.
+- Mantener H-87/GOS-RV-065 y GOS-RV-037 abiertos: un solo hito operativo por tipo de trabajo, eventos con ID/orden lógico/timestamp/actor, timezone explícita, lectura por nombres de encabezado, deduplicación y persistencia idempotente.
+
+### Hallazgo H-102 — Presentación de consulta vehicular no cumple el alcance visual solicitado
+Archivos: main.js, renderConsultationModule/renderResults (aprox. 700–850) y openConsultationDetailModal (aprox. 850–950); Motores de negocio/consultas.js, search/getTechnicalCapabilities (aprox. 1–260); services/GPSpedia/catalog.js y contrato CATALOG/getCatalogData.
+Evidencia:
+- La tarjeta actual usa imagenVehiculo, pero muestra marca y modelo como texto, rango de años y categoría; el logo solo se usa en el selector inicial de marcas.
+- Al pulsar una tarjeta se abre un modal con categoría, versión, encendido, apagado remoto, apertura, botón de pánico y micrófono.
+- ConsultasEngine.getTechnicalCapabilities devuelve "No" por defecto; deriva apagado remoto de tipoCorte1, fuerza apertura a "Sí" para vehículos no motocicleta y utiliza notaImportante/observacion como veto general. No existe evidencia de que estas reglas representen un contrato semántico confirmado para bloqueo/apertura.
+- La búsqueda opera sobre registros crudos de catalogData.cortes, por lo que campos de cortes/notas y sus imágenes permanecen disponibles en la capa de presentación aunque no todos se impriman en la tarjeta.
+
+Requisito del usuario registrado como GOS-RV-080: mostrar imagen del vehículo, logo de marca, modelo, versión o tipo de encendido, rango de años y solo aplicabilidad de bloqueo/apertura. Excluir imagen y datos de cortes, categoría y capacidades adicionales. Crear una proyección de datos permitida y validar los indicadores de bloqueo/apertura contra CATALOG real; los valores no confirmados deben mostrarse como "Sin dato", no inferirse como "No".
+
+Estado de esta pasada: análisis estático. No se modificó código ni datos, no se ejecutaron pruebas de navegador, Apps Script, Google Sheets/Drive ni pruebas automatizadas. Gate 0 permanece abierto; F-33 no está listo para implementación funcional.
+================================================================================

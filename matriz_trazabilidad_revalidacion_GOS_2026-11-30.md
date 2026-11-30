@@ -239,3 +239,12 @@ Inspección estática; validar falsos positivos, evidencia de entrega, fuentes c
 - Agenda revalidada: vista por sector y rol, polling/cache; técnico exterior/alias y RBAC/sector requieren reconciliación (H-46/H-62/H-63). Date comparison y slots requieren tests UTC/local.
 - Horas extra revalidado: consume eventos por columnas posicionales, primer inicio/último fin por iteración y estado final incluyendo Instalación completada/Finalizada; revisar timezone, orden, idempotencia y coherencia con FSM (GOS-RV-037/065/075).
 - Inspección de Motores de negocio confirma stubs AgendaEngine/PlanificacionEngine/ReportesEngine. No runtime; evidencia estática.
+
+
+
+## Solicitud nueva — GOS-RV-080 / H-102: consulta resumida de vehículos
+| Requisito | Estado revalidado | Evidencia | Tarea |
+|---|---|---|---|
+| Mostrar logo, imagen del vehículo, modelo, versión/encendido, años y solo bloqueo/apertura; excluir imágenes/datos de corte y capacidades adicionales | No conforme / pendiente de implementación | main.js renderConsultationModule y openConsultationDetailModal; Motores de negocio/consultas.js getTechnicalCapabilities; CATALOG/getCatalogData aún requiere contrato real | GOS-RV-080 |
+
+La imagenVehiculo es el único campo permitido para la fotografía del vehículo. La aplicabilidad de bloqueo/apertura no puede inferirse de tipoCorte1, de la categoría ni de valores vacíos hasta validar el contrato CATALOG. La tarea depende de Gate 0, F-33 y GOS-RV-078.

@@ -600,3 +600,22 @@ La consulta de metadatos de la rama main devuelve protected=false, protection.en
 ### H-91 — Falta reconciliación canónica OI/OT por tipo de trabajo
 
 El backend actual actualiza Estado de OI mediante handleUpdateOrderStatus y crea OT con estado inicial Recepción, mientras las funciones de geocerca, ejecución, entrega y reportes consumen distintos estados. No se encontró una FSM aprobada que distinga explícitamente el ciclo OI de despacho y el ciclo OT de ejecución/recepción/entrega, ni la matriz exhaustiva de transiciones/precondiciones por tipo de trabajo. Se propone una matriz documental separada; no es aprobación de los nombres/flujo tentativos. GOS-RV-069 debe cerrar la reconciliación y pruebas.
+
+
+
+## Adenda de revalidación — Portal, Agenda, reportes, horas extras y consulta vehicular (2026-11-30)
+Snapshot: c63d17cb1e0b2012133c88b617b314bb9d6d6bf3 (v1_work); main permanece en be1d051e85f2eb296171e88a5b08a6b9144b5dec.
+
+### Portal
+handleGetClientPortalData valida token, pero el payload público incluye Observaciones de OI y funcionalidades internas de OT. La vista interpola vehículo, servicio, personal, observaciones y fotos en innerHTML sin escape contextual visible. Reconfirmados H-25/H-31/H-80/H-81/H-92; no duplicar.
+
+### Agenda y sector
+handleGetOrders devuelve todos los registros; no recibe actor/sector. El filtrado de técnico ocurre en renderAgendaModule/renderOrdersModule. AppState y Privilegios son datos cliente. Reconfirmados H-46/H-62/H-63 y dependencia GOS-RV-040/045. renderAgendaModule mezcla fechas locales con toISOString() para renderedDateStr y polling. La caché IndexedDB almacena el conjunto completo de órdenes. handleGetDivisionTechniciansCount retorna fallback 4 o 1 en ausencia de capacidad real. bookSlot continúa si falla el lock. Reauditar en las tareas existentes.
+
+### Reportes y horas extras
+handleGenerateReport filtra periodo pero no sector/actor en el handler inspeccionado. handleGetOvertimeReport toma requestorUsername del payload para rol/sector, lee Historial_Estados por índices posicionales, selecciona inicio/fin según orden físico, cuenta Instalación completada y Finalizada como cierre y persiste el mes sin idempotencia compuesta. Reconfirmados GOS-RV-037/040/065/075 y H-87/H-97.
+
+### Consulta vehicular — H-102/GOS-RV-080
+La tarjeta actual muestra marca+modelo y categoría, y al pulsar abre modal con versión, encendido, apagado remoto, apertura, botón de pánico y micrófono. ConsultasEngine deriva apagado remoto de tipoCorte1 y presume apertura en vehículos no motocicleta; estas reglas no constituyen semántica CATALOG confirmada. La tarea nueva requiere proyección de lista blanca, logo e imagenVehiculo, modelo, versión/encendido, años y solo bloqueo/apertura. No usar imágenes ni campos de corte. Dependencias Gate 0/F-33/GOS-RV-078.
+
+Alcance: inspección estática de fuentes y contratos locales. Sin pruebas runtime, sin cambios funcionales y sin conexión a Google Sheets/Drive. Gate 0 sigue abierto.

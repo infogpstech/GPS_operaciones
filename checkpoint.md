@@ -1249,3 +1249,57 @@ Las versiones anteriores se conservan íntegramente como blobs Git en el HEAD pa
 - Archivos: arquitectura_servicios_GOS.md, plan_de_trabajo_gos.md, tareas_pendientes.txt, Auditoria.txt, arquitectura_estructura_GOS.md, ChangesLogs.txt y checkpoint.md.
 - Code review documental: se revisó el diff; cambios limitados a alinear la topología aprobada, propiedad de datos y evidencia del ServiceRouter actual. No se modificó código funcional.
 - Verificación posterior al commit 10a9: main continúa en `be1d051e85f2eb296171e88a5b08a6b9144b5dec`; comparación reportó 377 commits adelante y 0 detrás.
+
+
+## Continuidad de sesión — revalidación Gate 0 y registro GOS-RV-080 (2026-11-30)
+
+### Estado Git comprobado
+- Repositorio: infogpstech/GPS_operaciones.
+- Rama de trabajo: v1_work.
+- HEAD inicial y padre de esta actualización: c63d17cb1e0b2012133c88b617b314bb9d6d6bf3.
+- Rama base main: be1d051e85f2eb296171e88a5b08a6b9144b5dec (sin cambios).
+- Árbol base: 2a2318947ab34ff21ac1c6d8be328d242dc87a2f.
+- La rama main continúa sin modificaciones; se trabajó exclusivamente sobre v1_work.
+
+### Documentación inspeccionada en orden normativo
+- Instrucciones.md y README.MD: leídos para procedimiento, alcance y reglas vigentes.
+- checkpoint.md, plan_de_trabajo_gos.md, tareas_pendientes.txt, Auditoria.txt e Instrucciones.txt: contrastados con HEAD y con el último estado registrado.
+- arquitectura_estructura_GOS.md, ChangesLogs.txt, auditoria_revalidacion_integral_2026-11-30.md, matriz_trazabilidad_revalidacion_GOS_2026-11-30.md, matriz_estados_GOS_Gate0_2026-11-30.md, investigacion_referencias_FSM_2026-11-30.md, auditoria_preparacion_implementacion_F33_2026-11-30.md y plantilla_investigacion_implementacion.md: revisados en el alcance de Gate 0 y la nueva tarea.
+- Archivos de código inspeccionados: main.js, Interfaces/HTML/portal.html, portal.html, Motores de negocio/agenda.js, consultas.js, reportes.js, planificacion.js, despachador.js, Utilidades/helpers.js, services/gos/gos-core.js, services/gos/despachador.js y services/GPSpedia/catalog.js.
+
+### Evidencia nueva de revalidación
+- Portal: handleGetClientPortalData incluye observaciones y funcionalidades de OT; la vista inserta datos mediante innerHTML. Reconfirmados H-25/H-31/H-80/H-81/H-92.
+- Agenda: handleGetOrders devuelve todas las órdenes; el filtrado por sector es frontend. renderAgendaModule mezcla fecha local y toISOString; IndexedDB guarda el conjunto recibido. Reconfirmados H-46/H-62/H-63 y dependencia GOS-RV-040/045.
+- Capacidad/reserva: handleGetDivisionTechniciansCount usa fallback 4/1; bookSlot continúa si falla lockSlot. Reauditar contra tareas existentes.
+- Reportes: handleGenerateReport filtra periodo sin filtro de sector/actor visible en el handler; motores Agenda/Reportes/Planificación siguen stub.
+- Horas extras: identidad basada en requestorUsername del payload, índices posicionales, eventos dependientes del orden físico, estados Instalación completada/Finalizada como cierre y persistencia mensual no idempotente.
+- Consulta vehicular: se registra H-102/GOS-RV-080. La UI actual muestra categoría y marca como texto, y un modal expone más capacidades; ConsultasEngine usa heurísticas no certificadas para bloqueo/apertura.
+
+### Solicitud registrada
+- Se conservó en Instrucciones.txt la redacción original del requerimiento de ficha resumida de consulta vehicular.
+- Nueva tarea GOS-RV-080/H-102 y expediente investigacion_consulta_vehiculos_GOS_2026-11-30.md.
+- Dependencias: cierre Gate 0, F-33 y GOS-RV-078 (contrato CATALOG real read-only). Sin cambios funcionales.
+
+### Respaldos
+Las versiones previas íntegras se conservan como blobs Git en el HEAD padre c63d17cb1e0b2012133c88b617b314bb9d6d6bf3:
+- Instrucciones.txt: 040f29a5f11a62e05f8c12b25c956d6b45097d69
+- Auditoria.txt: 4c884da5e1b43a314cce5b277d83d0bdd997d4b1
+- tareas_pendientes.txt: 877f8d80ae292b0797764d458f19222e3ceb7b30
+- plan_de_trabajo_gos.md: 6cd3860d4bb89a3f18641d1283c013538d9537b3
+- checkpoint.md: cfdf62364f342150125cdc334b5ec8c29b692205
+- ChangesLogs.txt: a091e705d34533c65b8bf895ab5562efc7b94380
+- matriz_trazabilidad_revalidacion_GOS_2026-11-30.md: 9bb530f0c4ffce5572efca6ba8e06fbfe82daf78
+- auditoria_revalidacion_integral_2026-11-30.md: 4e25753bc4bfeaae658d3532b6442536dbd80701
+- Los archivos de código inspeccionados no se modificaron.
+
+### Pruebas y límites
+- Revisión estática de código, contratos locales y documentación.
+- No se ejecutaron pruebas unitarias, mock, navegador, Apps Script, Google Sheets/Drive, concurrencia real ni pruebas de despliegue.
+- No se declara Gate 0 cerrado, F-33 listo ni GOS-RV-080 implementado.
+
+### Siguiente paso exacto
+1. Continuar inventario/revalidación histórica Gate 0, priorizando RBAC y migración de usuarios GOS-RV-040/045, consumidores OI/OT y FSM.
+2. Completar investigación de despliegues/automatizaciones externos que puedan consumir services/GPSpedia/catalog.js.
+3. Cerrar Gate 0 con evidencia reproducible; después completar F-33 y su harness/mock.
+4. Certificar el contrato CATALOG GOS-RV-078; solo entonces implementar GOS-RV-080 mediante DTO de lista blanca.
+5. Mantener v1_work como única rama de trabajo y main intacta.

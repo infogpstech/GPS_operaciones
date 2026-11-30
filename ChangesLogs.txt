@@ -809,3 +809,16 @@ Se verificó el HEAD remoto y diferencia con main (369 commits adelante, 0 atrá
 - No se modificó código funcional ni se crearon deployments. Sin pruebas unitarias/mock/runtime ni mediciones de latencia.
 - Gate 0 permanece abierto; F-33 y GOS-RV-079 continúan pendientes.
 ===============================================================================
+
+
+===============================================================================
+2026-11-30 — CONTINUIDAD GATE 0 Y REGISTRO DE GOS-RV-080 / H-102
+===============================================================================
+- Revalidación estática del portal: datos internos/funcionalidades expuestas y uso de innerHTML; se confirman H-25/H-31/H-80/H-81/H-92.
+- Agenda: getOrders devuelve todos los sectores; filtrado solo frontend; mezcla UTC/local y caché IndexedDB; revalidar H-46/H-62/H-63 y GOS-RV-040/045.
+- Reportes y horas extras: filtros de sector/actor no evidentes en handlers, índices posicionales, eventos por orden físico, estados de cierre mezclados y persistencia mensual no idempotente.
+- Se registra H-102/GOS-RV-080 para ficha de consulta vehicular con logo, imagenVehiculo, modelo, versión/encendido, años y solo bloqueo/apertura; sin imágenes/datos de corte ni capacidades extra.
+- Creado expediente investigacion_consulta_vehiculos_GOS_2026-11-30.md. Dependencias: Gate 0, F-33 y GOS-RV-078.
+- Solo documentación; no se modificó código funcional, endpoints, deployments, datos ni main. Sin pruebas runtime.
+- Gate 0 continúa abierto.
+===============================================================================
