@@ -421,3 +421,8 @@
 - Establecida la prohibición de exponer enlaces o IDs de Google Drive/Sheets en documentos del repositorio, incluidos los normativos.
 - Sanitizadas las referencias identificadoras en registros de auditoría, instrucciones, checkpoint y plan de trabajo.
 - Los identificadores operativos no se alteran en código/configuración.
+
+
+## [2026-11-30] Investigación preliminar de plataformas FSM y repositorios OSS
+- Añadido investigacion_referencias_FSM_2026-11-30.md con patrones de plataformas de gestión de campo, requisitos candidatos F-01 a F-14, APIs y repositorios OCR, routing, mapas, QR y offline.
+- Investigación y requisitos registrados; sin implementación funcional.
