@@ -507,3 +507,12 @@ VEINTICUATROAVO — INVESTIGACIÓN APLICADA, IMPLEMENTACIÓN Y DIARIO DE CAMPO (
 - F-33 es gate para cambios de esquema. No implementar nuevas hojas antes de su auditoría y aprobación.
 - Referencias de problemas públicos: ERPNext #17034; Tesseract.js #611/#148/#101; ZXing #42/#514/#474. Son casos individuales, no estadísticas.
 ================================================================================
+
+
+REGLA TRANSVERSAL OBLIGATORIA — INVESTIGACIÓN TÉCNICA POR IMPLEMENTACIÓN
+- Antes de cada implementación de una función, herramienta, librería, API, servicio, integración o componente relevante, crear una investigación específica usando plantilla_investigacion_implementacion.md.
+- Documentar necesidad, estado y dependencias reales de GOS, comportamiento esperado, requisitos funcionales/técnicos, herramienta concreta, licencia, mantenimiento, compatibilidad, seguridad, privacidad, rendimiento móvil/offline, costos/cuotas, alternativas, retos y mitigaciones.
+- Comparar cómo plataformas de referencia resuelven el mismo problema, con fuentes y fechas; separar hechos, pruebas, opiniones y casos aislados.
+- Justificar adoptar, adaptar, desarrollar internamente, usar como referencia o descartar la herramienta. Convertir hallazgos en tareas y criterios de aceptación antes de tocar código.
+- Si faltan evidencias o decisiones críticas, marcar BLOQUEADA; no improvisar ni avanzar con supuestos.
+- La investigación es individual por tarea; investigaciones previas solo se reutilizan tras verificar vigencia y aplicabilidad.
