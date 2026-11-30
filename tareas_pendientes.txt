@@ -973,3 +973,8 @@ Aceptación: token aleatorio único ligado a orden; acción autorizada de revoca
 GOS-RV-060 — Implementar checklists técnicos versionados por servicio/vehículo/OT.
 Hallazgo: H-82.
 Aceptación: plantillas de checklist con versión, vigencia y ámbito; la OT conserva snapshot de la versión usada; pasos obligatorios, evidencia por ítem y responsable/fecha; no cerrar OT si faltan pasos requeridos; una nueva versión no altera OT históricas; pruebas de actualización de plantilla y OT en curso.
+
+
+GOS-RV-061 — Completar consola visual de despacho F-34.
+Hallazgo: H-83.
+Aceptación: una vista unificada de OI/OT por estados; filtros por fecha/estado/tipo/técnico/prioridad; búsqueda por ID/placa/VIN/cliente respetando alcance de rol; detalle breve y acciones contextuales; actualización incremental sin perder edición; indicador caché/sincronización y conflictos concurrentes; móvil prioriza lista; pruebas con 20/50/100 órdenes y dos despachadores concurrentes.
