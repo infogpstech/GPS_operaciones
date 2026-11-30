@@ -501,3 +501,17 @@
 - F-33 permanece como primer gate técnico después de la revalidación integral.
 - Se aclara que no se necesita conexión directa a Google Drive/Workspace para desarrollar Apps Script cuando IDs y servicios están disponibles en el código/configuración; no se afirmarán pruebas runtime no realizadas.
 - Solo documentación y apertura de checkpoint; no se modificó código funcional ni se certificaron tareas históricas.
+
+
+===============================================================================
+2026-11-30 — REVALIDACIÓN INTEGRAL GATE 0 (SEGUNDA PASADA)
+===============================================================================
+- Se amplió auditoria_revalidacion_integral_2026-11-30.md con H-34 a H-45.
+- Se registraron hallazgos adicionales de geolocalización, Service Worker, manifest, responsive, motores stub, asignación, bloqueos de cupos, transiciones OI/OT, configuración de Drive, dependencias externas y Outbox.
+- Auditoria.txt: añadida segunda pasada H-34..H-45.
+- tareas_pendientes.txt: creadas tareas correctivas atómicas GOS-RV-001..GOS-RV-023.
+- plan_de_trabajo_gos.md: reordenada la ejecución según riesgos y dependencias.
+- checkpoint.md: registrado protocolo documental leído, evidencia estática, estado de Gate 0 y HEAD.
+- No se modificó código funcional. No se modificó main. No se ejecutaron pruebas runtime de Google.
+- Se ratifica que no se requiere conexión directa de ChatGPT a Google para desarrollar Apps Script y pruebas mock; Drive oficial GOS permite respaldos/evidencias; CATALOG es read-only.
+===============================================================================
