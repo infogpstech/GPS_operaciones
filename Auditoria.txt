@@ -1033,3 +1033,39 @@ Esto es evidencia preliminar de inspección estática, no pruebas runtime. No se
 - No se agregan IDs de hallazgo duplicados; esta evidencia revalida y amplía H-25/H-31/H-80/H-92/H-97 y GOS-RV-003/017/037/058/059/070/075.
 - Motores de negocio AgendaEngine, PlanificacionEngine y ReportesEngine: inspección de archivo confirma exportación stub (solo name), no funcionalidad; matriz trazabilidad ya los identifica como no implementados.
 - Evidencia estática, sin ejecución en Apps Script, navegador autenticado o Sheets real. Gate 0 permanece abierto.
+
+
+================================================================================
+CONTINUIDAD DE AUDITORÍA — INVENTARIO Y ARQUITECTURA DE SERVICIOS GOS (2026-11-30)
+================================================================================
+
+Alcance solicitado: recuperar y detallar la arquitectura propia de servicios GOS, manteniendo CATALOG exclusivamente como consulta de modelos, nombres, imágenes y capacidades técnicas. No escribir en GPSpedia ni utilizar AUTH/WRITE/USERS/FEEDBACK.
+
+Evidencia estática del HEAD revisado:
+- Utilidades/api-config.js declara seis claves de endpoint: AUTH, CATALOG, WRITE, USERS, FEEDBACK y GOS_CORE.
+- Las llamadas directas encontradas en main.js y en Interfaces/HTML/portal.html utilizan AUTH, CATALOG y GOS_CORE. WRITE, USERS y FEEDBACK no aparecen en esas llamadas directas inspeccionadas; no se declara que estén eliminadas de configuración.
+- main.js utiliza AUTH/login, CATALOG/getCatalogData y numerosas acciones GOS_CORE.
+- GOS_CORE contiene 71 funciones superiores y 48 acciones en doPost; reúne autenticación auxiliar, usuarios, administración, órdenes OI/OT, agenda, despacho, recepción, archivos, reportes, configuración y notificaciones.
+- getGpsPediaUsersSheet abre la hoja Users de GPSpedia. handleGetUsersList, getUserRole, handleCreateUser, handleUpdateUser, handleDeleteUser, handleVerifyPassword y handleChangePassword dependen de ella. H-66/GOS-RV-045 sigue vigente.
+- getTechnicalConsultation fue identificado en la auditoría previa como simulación/local; no debe considerarse consulta CATALOG real.
+- Existe services/GPSpedia/catalog.js con implementación extensa identificada en su cabecera como servicio GPSpedia. No se encontró importación desde main.js, index.html ni el portal operativo inspeccionados. La revisión de todos los consumidores/deployments debe completarse antes de retirarlo; no usarlo ni desplegarlo como servicio GOS.
+
+H-98 MEDIO/ALTO — GOS_CORE concentra dominios sin límites de servicio/contratos internos verificables.
+Evidencia: services/gos/gos-core.js contiene 71 funciones superiores y 48 acciones en doPost; main.js enruta operaciones administrativas, agenda, asignación, recepción, archivos y reportes al mismo endpoint. El inventario previo propuso ocho dominios GOS, pero no existe aún una separación funcional completa ni contratos de servicio verificados.
+Riesgo: alto acoplamiento, cambios transversales, pruebas difíciles y separación prematura de despliegues que puede romper concurrencia y consistencia multihoja.
+Tarea: GOS-RV-076.
+Aceptación: definir propietario único de cada acción, contratos versionados, capa compartida de datos/IDs/migraciones/auditoría/locking/idempotencia; modularizar sin duplicar fuentes de verdad; demostrar pruebas de contrato, regresión y concurrencia antes de desplegar dominios de escritura por separado. Depende de Gate 0, F-33, GOS-RV-040/045 y la reconciliación OI/OT.
+
+H-99 MEDIO — Existe código fuente del servicio GPSpedia/CATALOG dentro del repositorio GOS.
+Evidencia: services/GPSpedia/catalog.js tiene 2,354 líneas y cabecera de componente GPSpedia-CATALOG; contiene configuración propia del servicio externo. No se encontró referencia/importación en los puntos de entrada inspeccionados (main.js, index.html, Interfaces/HTML/portal.html y service-worker.js).
+Riesgo: duplicación de código externo, confusión de propiedad/despliegue, dependencia accidental y exposición de configuración de otro proyecto. No se presume que sea un adaptador ni un servicio propio GOS.
+Tarea: GOS-RV-077.
+Aceptación: inventariar referencias en todo el árbol, automatizaciones y despliegues; confirmar procedencia/propiedad; reemplazar cualquier necesidad por un adaptador cliente mínimo que invoque el endpoint CATALOG autorizado; retirar el archivo solo después de demostrar que no tiene consumidores ni despliegues activos. No copiar ni modificar la implementación externa.
+
+Diseño documentado en arquitectura_servicios_GOS.md:
+- Ocho dominios lógicos propios: GOS-Auth, GOS-Admin, GOS-Orders, GOS-Scheduler, GOS-Dispatch, GOS-Reception, GOS-Files y GOS-Reports.
+- Adaptador GPSpedia-ReadOnly fuera del conjunto de servicios operativos GOS.
+- GOS-Data/Persistence, SchemaRegistry, MigrationRegistry, Lock/Transaction Coordinator, Config, Audit/Logs y Notifications se definen como infraestructura compartida, no como servicios de negocio adicionales.
+- Se conserva la decisión de modularizar primero con persistencia/locking compartido. Los proyectos Apps Script independientes no comparten automáticamente ScriptLock; no desplegar servicios de escritura separados antes de resolver coordinación global.
+- El diseño no cierra Gate 0, F-33, GOS-RV-040 ni GOS-RV-045. No se modificó código funcional ni se ejecutaron pruebas runtime.
+================================================================================

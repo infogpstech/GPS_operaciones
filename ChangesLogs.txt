@@ -774,3 +774,10 @@ Se verificó el HEAD remoto y diferencia con main (369 commits adelante, 0 atrá
 ## [Audit checkpoint] - 2026-11-30 (Portal/Agenda/horas extra)
 - Revalidación estática del portal cliente, URL/QR, exposición de observaciones, interpolación HTML, Agenda roles/sector y cálculo de horas extras.
 - Sin modificación funcional ni pruebas runtime; Gate 0 permanece abierto.
+
+
+## [Architecture checkpoint] - 2026-11-30 (Servicios GOS)
+- Recuperada y detallada la propuesta previa de ocho dominios propios GOS y el adaptador externo GPSpedia-ReadOnly.
+- Inventariadas las seis claves de API_ENDPOINTS, los consumidores directos observados y las acciones del monolito GOS_CORE.
+- Documentados H-98/H-99 y GOS-RV-076/GOS-RV-077.
+- No hubo cambios funcionales, cambios de endpoint ni pruebas runtime. Gate 0 continúa abierto.

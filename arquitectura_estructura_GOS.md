@@ -180,3 +180,13 @@ Este addendum sustituye cualquier frase histórica del documento que prohíba de
 - La raíz de GOS debe resolverse desde configuración estructural confiable del proyecto, no desde una celda operativa que pueda redirigirla.
 - El Spreadsheet y la carpeta GOS se inicializan desde código mediante FindOrCreate idempotente; los metadatos/referencias de archivos se guardan en Sheets y los binarios en Drive oficial GOS.
 - No se necesita conexión directa de ChatGPT a Google Drive/Workspace para escribir o revisar código Apps Script ni para construir pruebas mock. Las operaciones runtime reales solo se declaran probadas cuando se ejecutan realmente en el entorno Google.
+
+
+## 12. Arquitectura de servicios GOS
+La definición de dominios y sus responsabilidades se documenta en `arquitectura_servicios_GOS.md`. El documento distingue:
+- Ocho dominios lógicos propios GOS.
+- Adaptador externo GPSpedia-ReadOnly, exclusivamente CATALOG.
+- Infraestructura compartida de datos, esquema, migraciones, locking, configuración, auditoría, logs y notificaciones.
+- Estado actual del monolito GOS_CORE y migración por fases.
+
+No asumir que los ocho dominios ya están desplegados como endpoints separados. La separación física requiere una estrategia comprobada de coordinación de escrituras y concurrencia entre proyectos Apps Script. Gate 0 y F-33 son dependencias previas.

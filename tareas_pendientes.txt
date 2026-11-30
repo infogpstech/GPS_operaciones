@@ -1111,3 +1111,51 @@ Bloque en revalidación: consumidores de estados OI/OT, dashboard, agenda, métr
 - [ ] Probar Agenda en zona horaria local/UTC, reservas, borradores, domingos y horarios extraordinarios.
 - [ ] Reconciliar horas extras con FSM, selección de eventos, timezone, inicio/fin de hito, duplicidad, locking de reporte mensual y datos históricos.
 - [ ] Revisar consumidores del portal, QR, métricas y reportes antes de cerrar Gate 0.
+
+
+================================================================================
+NUEVAS TAREAS — ARQUITECTURA Y AISLAMIENTO DE SERVICIOS GOS (2026-11-30)
+================================================================================
+
+GOS-RV-076 — Separar GOS_CORE en ocho dominios de servicio propios, con contratos y persistencia coordinada.
+Hallazgo: H-98.
+Dominios objetivo: GOS-Auth, GOS-Admin, GOS-Orders, GOS-Scheduler, GOS-Dispatch, GOS-Reception, GOS-Files y GOS-Reports. CATALOG queda fuera como adaptador externo read-only.
+Alcance:
+- Asignar cada acción actual a un único dominio propietario.
+- Definir contratos de entrada/salida, errores, permisos, idempotencia y versiones.
+- Extraer módulos internamente antes de separar despliegues.
+- Compartir GOS-Data/Persistence, SchemaRegistry, MigrationRegistry, configuración, auditoría, logs, locking y coordinación transaccional.
+- Mantener una sola política de IDs y una sola fuente de verdad por entidad.
+- Migrar consumidores por fases y retirar GOS_CORE solo cuando no queden dependencias.
+Restricciones:
+- No utilizar AUTH, WRITE, USERS ni FEEDBACK de GPSpedia.
+- No dividir escrituras en proyectos Apps Script separados hasta demostrar coordinación de locks/concurrencia y consistencia multihoja.
+- No iniciar implementación funcional antes de cerrar Gate 0 y F-33.
+Dependencias: Gate 0, F-33/GOS-RV-005, GOS-RV-040, GOS-RV-045, GOS-RV-051 y GOS-RV-069..075.
+Aceptación:
+- Cada acción tiene un dominio propietario y contrato versionado.
+- Ningún dominio accede directamente a hojas de GPSpedia.
+- Pruebas de contrato, permisos, fallos, reintentos, idempotencia, concurrencia y regresión pasan.
+- No existen duplicaciones de entidades, IDs, reglas ni fuentes de verdad.
+Estado: DISEÑO DOCUMENTADO; IMPLEMENTACIÓN PENDIENTE.
+
+GOS-RV-077 — Retirar de forma segura el código fuente GPSpedia incluido en el repositorio GOS.
+Hallazgo: H-99.
+Alcance: auditar services/GPSpedia/catalog.js, su procedencia, referencias en todo el árbol, automatizaciones y despliegues. Confirmar si existen consumidores externos antes de eliminarlo.
+Aceptación:
+- GOS consume CATALOG mediante un adaptador cliente read-only y nunca despliega/copia el backend de GPSpedia.
+- No quedan referencias ni despliegues dependientes del archivo antes de retirarlo.
+- El adaptador devuelve solo modelo/nombre/imagen y capacidades permitidas, con respuesta simplificada y manejo de ausencia de coincidencia.
+- Pruebas confirman cero operaciones mutadoras contra GPSpedia.
+Dependencias: GOS-RV-016, auditoría completa de consumidores y contratos CATALOG.
+Estado: PENDIENTE DE AUDITORÍA Y EJECUCIÓN; no borrar el archivo en esta etapa.
+
+REVALIDACIÓN DE ESTA SESIÓN — 2026-11-30
+- [x] Verificar rama v1_work y comparar contra main.
+- [x] Recuperar la propuesta anterior de ocho dominios GOS y el adaptador CATALOG read-only.
+- [x] Inspeccionar API_ENDPOINTS y llamadas directas en main.js y portal operativo.
+- [x] Inventariar acciones del despachador GOS_CORE y referencias de usuarios GPSpedia.
+- [x] Registrar H-98/H-99 y GOS-RV-076/GOS-RV-077.
+- [ ] Completar auditoría de consumidores y despliegues de services/GPSpedia/catalog.js.
+- [ ] Cerrar Gate 0; F-33 sigue siendo el primer gate técnico posterior.
+================================================================================

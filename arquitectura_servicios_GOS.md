@@ -1,0 +1,342 @@
+# Arquitectura objetivo de servicios — GPS Operations Suite (GOS)
+
+**Fecha:** 2026-11-30  
+**Rama de diseño:** `v1_work`  
+**Estado:** diseño de dominios recuperado y detallado; pendiente de aprobación de contratos, Gate 0 y ejecución.  
+**Normativa:** `Instrucciones.md` es la única fuente normativa vigente.
+
+## 1. Decisión arquitectónica recuperada
+
+La auditoría integral del 2026-11-29 ya había propuesto ocho dominios propios de GOS:
+
+1. GOS-Auth
+2. GOS-Admin
+3. GOS-Orders
+4. GOS-Scheduler
+5. GOS-Dispatch
+6. GOS-Reception
+7. GOS-Files
+8. GOS-Reports
+
+La integración externa se limita a un adaptador **GPSpedia-ReadOnly**, que consume exclusivamente CATALOG. Este adaptador no cuenta como servicio operativo de GOS y no recibe escrituras.
+
+Esta estructura recupera y desarrolla la propuesta previa de Auditoria.txt; no se presenta como ocho despliegues ya implementados. Los dominios son responsabilidades independientes de GOS. La separación física en proyectos/despliegues Apps Script queda condicionada a resolver coordinación de escrituras, concurrencia, idempotencia y transacciones compartidas.
+
+## 2. Reglas que no pueden romperse
+
+- GOS mantiene su propio Spreadsheet, carpeta Drive, datos, usuarios, autenticación, servicios y configuración.
+- CATALOG es exclusivamente de consulta. No se registra, modifica, corrige ni elimina información en GPSpedia.
+- GOS no utiliza AUTH, WRITE, USERS ni FEEDBACK de GPSpedia.
+- El adaptador CATALOG devuelve a GOS únicamente la información de vehículo necesaria: marca/modelo, nombre visible, imagen y capacidades técnicas expresadas de forma simplificada Sí/No según el contrato real.
+- No se muestran notas internas, cableados, colores, tipos de corte ni datos técnicos que no sean necesarios para decidir la capacidad.
+- Los resultados operativos que GOS necesite conservar se registran únicamente en el Spreadsheet GOS, nunca en CATALOG.
+- Ningún servicio de dominio debe acceder directamente a hojas de GPSpedia.
+- Los identificadores y URLs de recursos se mantienen exclusivamente en código/configuración, nunca en esta documentación.
+- No se despliegan servicios nuevos ni se cambia código funcional mientras Gate 0 siga abierto. F-33 continúa como primer gate técnico después de Gate 0.
+
+## 3. Responsabilidad de cada servicio
+
+### 3.1 GOS-Auth — autenticación y credenciales
+
+**Responsabilidad**
+- Inicio y cierre de sesión básico de GOS.
+- Verificación de credenciales.
+- Hash de contraseña con salt individual.
+- Bloqueo temporal tras intentos fallidos, según política aprobada.
+- Cambio de contraseña propia y flujo administrativo de restablecimiento separado.
+
+**No debe**
+- Consultar AUTH/USERS de GPSpedia.
+- Consultar la hoja Users de GPSpedia.
+- Repetir validaciones de identidad innecesarias entre cada módulo.
+- Introducir tokens, refresh o revocación distribuida hasta resolver la decisión pendiente GOS-RV-040 y las instrucciones de seguridad vigentes.
+
+**Origen actual que debe migrarse**
+- `main.js`: acción `AUTH/login`.
+- `services/gos/gos-core.js`: `handleVerifyPassword`, `handleChangePassword` y dependencias de `getGpsPediaUsersSheet`.
+
+**Persistencia objetivo:** credenciales y estado de autenticación en el repositorio propio de GOS, con el esquema de F-33.
+
+### 3.2 GOS-Admin — usuarios, roles, permisos y sectores
+
+**Responsabilidad**
+- Alta, consulta, edición y baja lógica de usuarios.
+- Perfiles, roles, privilegios y permisos.
+- Asignación de usuarios a sectores/divisiones.
+- Directorio administrativo y reglas de alcance por rol/sector.
+- Catálogos administrativos necesarios para construir formularios.
+
+**No debe**
+- Guardar ni verificar contraseñas por su cuenta; delega las operaciones de credenciales a GOS-Auth.
+- Leer o escribir usuarios de GPSpedia.
+- Confiar en el nombre de usuario enviado por el cliente como prueba de identidad.
+
+**Origen actual que debe migrarse**
+- `getUsersList`, `createUser`, `updateUser`, `deleteUser`.
+- `getUserSector`, `updateUserSector`, `getUserRole`.
+- Hojas GOS objetivo: Usuarios, Roles, Permisos, Sectores y Usuarios_Sectores, según el esquema definitivo F-33.
+
+### 3.3 GOS-Orders — órdenes y ciclo de vida OI/OT
+
+**Responsabilidad**
+- Crear y consultar Órdenes de Instalación (OI).
+- Crear y consultar Órdenes de Trabajo (OT) vinculadas por IDs estables.
+- Mantener el ciclo de vida operativo de las órdenes.
+- Aplicar comandos y transiciones permitidas por la matriz FSM aprobada.
+- Mantener relación con cliente, vehículo, técnico asignado, servicio y sector.
+- Proporcionar una proyección de datos autorizados para el portal del cliente.
+- Exponer historial de órdenes sin duplicar fuentes de verdad.
+
+**No debe**
+- Permitir que el frontend escriba estados arbitrarios.
+- Mezclar el hito técnico de instalación completada con el cierre administrativo/entrega.
+- Repetir efectos secundarios ante reintentos.
+- Resolver la recepción o almacenar binarios directamente; coordina con GOS-Reception y GOS-Files.
+
+**Origen actual que debe migrarse**
+- `createOrder`, `getOrders`, `updateOrderStatus`.
+- `createOT`, `getOTDetails`, `saveOTDetails`.
+- `getClientPortalData`, `getVehicleHistory`, `archiveOldOrders`.
+
+**Dependencia crítica:** GOS-RV-069 y GOS-RV-071..075, además de F-33 e integridad OI/OT.
+
+### 3.4 GOS-Scheduler — agenda, cupos y disponibilidad
+
+**Responsabilidad**
+- Calendario, turnos y cupos.
+- Bloqueo temporal, confirmación y liberación de espacios.
+- Consulta y registro de indisponibilidad, ausencias y descansos.
+- Capacidad disponible por sector y ventana horaria.
+- Validación de solapamientos y reservas extraordinarias.
+- Proveer al despachador la disponibilidad calculada.
+
+**No debe**
+- Elegir o reasignar por sí solo al técnico final; esa decisión corresponde a GOS-Dispatch.
+- Alterar OI/OT fuera de los comandos autorizados por GOS-Orders.
+- Mantener una segunda fuente de verdad de turnos o indisponibilidades.
+
+**Origen actual que debe migrarse**
+- `getAgendaConfig`, `lockSlot`, `unlockSlot`.
+- `saveUnavailability`, `getUnavailability`, `getDivisionTechniciansCount`.
+
+### 3.5 GOS-Dispatch — asignación y coordinación de técnicos
+
+**Responsabilidad**
+- Elegibilidad de técnicos según rol, sector, habilidades, turno, descanso e indisponibilidad.
+- Rotación y asignación explicable.
+- Reasignación de trabajos y manejo de excepciones.
+- Actualización contextual de ubicación, solo con permiso y cuando sea necesaria para la operación.
+- Cálculo de distancias/tiempos y coordinación de desplazamientos.
+- Coordinación de notificaciones operativas relacionadas con asignaciones.
+
+**No debe**
+- Asignar personal no elegible.
+- Realizar seguimiento permanente ni utilizar ubicación como mecanismo punitivo.
+- Modificar estados de OI/OT saltándose GOS-Orders.
+- Mantener una agenda paralela a GOS-Scheduler.
+
+**Origen actual que debe migrarse**
+- `autoAssignTechnical`, `reassignNextJob`, `updateOrderTechnician`.
+- `getTechnicians`, `updateTechnicianLocation`.
+- `getSavedLocations`, `saveSavedLocation`, `getSpecialTravelHistory`.
+
+### 3.6 GOS-Reception — recepción, inspección y entrega
+
+**Responsabilidad**
+- Recepción física del vehículo y sus evidencias.
+- Checklists de inspección y pruebas, versionados por servicio/etapa cuando F-37 esté implementado.
+- Registro de daños, fotografías y firmas.
+- Inicio y seguimiento de la ejecución técnica de la OT.
+- Confirmación de entrega y firma del cliente.
+- Validación de precondiciones de recepción y entrega antes de solicitar el cambio de estado correspondiente a GOS-Orders.
+
+**No debe**
+- Cerrar administrativamente una orden sin las evidencias obligatorias.
+- Duplicar binarios en Sheets; coordina almacenamiento con GOS-Files.
+- Confundir firma de recepción, firma del técnico y firma de entrega.
+
+**Origen actual que debe migrarse**
+- `saveVehicleReception`.
+- `saveTechnicianSignature`, `getTechnicianSignature`, `deleteTechnicianSignature`, `getSavedSignatures`.
+- Parte de `saveOTDetails), que deberá separarse según propiedad del dato y ciclo FSM.
+
+### 3.7 GOS-Files — archivos, evidencias y respaldos
+
+**Responsabilidad**
+- Crear y localizar carpetas por año/mes/orden.
+- Guardar fotografías, PDF, firmas y documentos como archivos en Drive oficial GOS.
+- Guardar en Spreadsheet únicamente IDs, metadatos y relaciones.
+- Generar respaldos, verificar integridad, informar fallos parciales y permitir restauración controlada.
+- Aplicar retención y organización de archivos.
+
+**No debe**
+- Guardar archivos en carpetas o recursos de GPSpedia/CATALOG.
+- Guardar Base64 de fotografías/documentos como mecanismo de persistencia normal en Sheets.
+- Marcar un respaldo como exitoso si faltan hojas/archivos críticos o hubo errores parciales no resueltos.
+
+**Origen actual que debe migrarse**
+- `getOrCreateOrderFolder`.
+- `BackupStorageDestination`, `BackupManager` y `generateBackup`.
+- Funciones de archivos/fotografías/firmas identificadas durante la auditoría de consumidores.
+
+### 3.8 GOS-Reports — métricas, indicadores y reportes
+
+**Responsabilidad**
+- Métricas incrementales y agregados.
+- Dashboard e indicadores por periodo, técnico, servicio, tipo de trabajo y zona.
+- Reportes de horas extra y cierres periódicos.
+- Exportaciones y consultas históricas autorizadas.
+- Separar ejecución técnica completada, pendiente de entrega y cierre administrativo.
+
+**No debe**
+- Recalcular todo el historial en cada consulta.
+- Contar una OI como administrativamente cerrada solo por haber completado la instalación.
+- Modificar configuración operativa automáticamente a partir de recomendaciones estadísticas.
+
+**Origen actual que debe migrarse**
+- `generateReport`, `getOvertimeReport`, `getTechnicianMetrics`, `updateStatistics`.
+- Métricas derivadas de OI/OT e historial de eventos.
+
+## 4. Componentes transversales compartidos (no son servicios de negocio adicionales)
+
+Estos componentes deben ser reutilizables y tener contratos internos únicos. No deben convertirse prematuramente en despliegues independientes:
+
+| Componente compartido | Responsabilidad |
+|---|---|
+| GOS-Data / Persistence | Acceso único al Spreadsheet GOS, lectura/escritura por encabezados y operaciones de datos |
+| SchemaRegistry / SchemaValidator | Esquemas F-33, encabezados, tipos, IDs, relaciones y validación |
+| MigrationRegistry | Migraciones declarativas, versionadas, incrementales y reversibles |
+| Lock / Transaction Coordinator | Coordinación de escrituras, idempotencia, concurrencia y recuperación de operaciones multihoja |
+| GOS-Config | Parámetros operativos y configuración estructural separada |
+| GOS-Audit / GOS-Logs | Auditoría de acciones, errores, advertencias y trazabilidad |
+| GOS-Notifications | Entrega y deduplicación de notificaciones internas; consumido por los dominios que lo requieran |
+
+La existencia de estos componentes no autoriza nuevas hojas ni cambios de esquema antes de F-33.
+
+## 5. GPSpedia-ReadOnly — adaptador de consulta externa
+
+**Única integración permitida:** CATALOG, acción `getCatalogData`, mediante la configuración vigente de GOS.
+
+**Funciones**
+1. Consultar los modelos disponibles.
+2. Obtener marca, nombre/modelo e imagen necesarios para mostrar el vehículo.
+3. Resolver las capacidades técnicas requeridas para el vehículo y devolverlas en formato simplificado Sí/No.
+4. Normalizar la respuesta para que el resto de GOS no dependa de la estructura interna del catálogo.
+5. Manejar ausencia de coincidencia, datos incompletos, indisponibilidad y errores sin inventar capacidades.
+
+**Límites**
+- Solo lectura; no crear, actualizar, eliminar, comentar ni registrar información en GPSpedia.
+- No utilizar AUTH, WRITE, USERS ni FEEDBACK.
+- No exponer información técnica interna del catálogo.
+- Si GOS necesita conservar el resultado de una consulta asociado a una orden, lo guarda en el Spreadsheet propio de GOS mediante el dominio correspondiente.
+- No se copiará ni desplegará el código fuente de GPSpedia dentro de GOS para simular una integración.
+
+**Estado observado**
+- El frontend obtiene `getCatalogData` directamente y `ConsultasEngine` trabaja sobre los datos recibidos.
+- El handler `getTechnicalConsultation` de GOS_CORE fue identificado en auditoría como una respuesta simulada/local; no es una consulta CATALOG válida.
+- El contrato exacto de campos para imagen, modelo y capacidades debe validarse con respuestas reales de CATALOG antes de implementar el adaptador.
+
+## 6. Topología de despliegue y protección de datos
+
+La auditoría previa recomendó modularizar primero dentro del backend GOS existente, manteniendo una capa común de persistencia y bloqueo. Se conserva esta decisión por un motivo técnico: ocho proyectos Apps Script independientes no comparten automáticamente el mismo `LockService.getScriptLock()`. Si todos escribieran directamente al mismo Spreadsheet, podrían aparecer carreras, IDs duplicados, reservas simultáneas y operaciones multihoja inconsistentes.
+
+Secuencia prevista:
+
+1. Definir los ocho contratos de dominio y su matriz de operaciones.
+2. Separar los módulos internamente dentro del código propiedad de GOS, sin cambiar todavía URLs ni consumidores.
+3. Centralizar el acceso a datos, IDs, migraciones, auditoría e idempotencia.
+4. Mantener una entrada API GOS coordinada mientras se completan pruebas de concurrencia.
+5. Evaluar despliegues Apps Script independientes solo cuando exista una estrategia comprobada de coordinación entre proyectos y no se debilite la integridad de datos.
+6. Migrar consumidores por dominio, probar compatibilidad y retirar endpoints heredados únicamente después de confirmar que no quedan consumidores.
+
+Por tanto, **ocho servicios de dominio propios** es el objetivo lógico. No se afirma que ya existan ocho endpoints desplegados. GOS_CORE es actualmente el backend monolítico/transitorio que debe descomponerse, no un noveno dominio funcional.
+
+## 7. Inventario del estado actual contrastado con código
+
+| Elemento | Estado observado | Dictamen |
+|---|---|---|
+| `Utilidades/api-config.js` | Declara AUTH, CATALOG, WRITE, USERS, FEEDBACK y GOS_CORE | Seis endpoints configurados |
+| Consumidores frontend inspeccionados | main.js y portal operativo usan AUTH, CATALOG y GOS_CORE | WRITE/USERS/FEEDBACK no aparecen en las llamadas directas inspeccionadas |
+| AUTH | main.js usa AUTH/login | Dependencia activa que debe migrarse a GOS-Auth |
+| CATALOG | main.js usa CATALOG/getCatalogData | Mantener como única integración externa |
+| GOS_CORE | 71 funciones superiores y 48 acciones en el despachador doPost | Monolito con responsabilidades mezcladas |
+| Usuarios | getGpsPediaUsersSheet abre la hoja Users de GPSpedia; CRUD y contraseñas dependen de ella | Incumplimiento crítico; GOS-RV-045 |
+| Consulta técnica | getTechnicalConsultation responde con lógica local/simulada según auditoría previa | No sustituye CATALOG |
+| Motores frontend | agenda.js, autenticacion.js, busqueda.js, planificacion.js, reportes.js y sincronizacion.js están vacíos o son stubs; consultas.js sí contiene lógica | La extracción de lógica sigue pendiente |
+| Código CATALOG local | Existe services/GPSpedia/catalog.js, con encabezado de servicio GPSpedia y configuración propia | No tratar como servicio GOS; confirmar consumidores/deployments antes de retirarlo |
+
+El recuento de funciones/acciones es una inspección estática del HEAD auditado, no una prueba de ejecución.
+
+## 8. Matriz de migración de acciones actuales
+
+La asignación siguiente es preliminar y sirve para preparar contratos. No autoriza mover handlers ni cambiar endpoints antes de cerrar Gate 0 y F-33.
+
+| Acción actual | Dominio destino |
+|---|---|
+| login | GOS-Auth |
+| verifyPassword, changePassword | GOS-Auth |
+| getUsersList, createUser, updateUser, deleteUser | GOS-Admin |
+| getUserSector, updateUserSector | GOS-Admin |
+| createOrder, getOrders, updateOrderStatus | GOS-Orders |
+| createOT, getOTDetails, saveOTDetails | GOS-Orders / GOS-Reception según propiedad del dato |
+| getClientPortalData, getVehicleHistory, archiveOldOrders | GOS-Orders |
+| getAgendaConfig, lockSlot, unlockSlot | GOS-Scheduler |
+| saveUnavailability, getUnavailability, getDivisionTechniciansCount | GOS-Scheduler |
+| autoAssignTechnical, reassignNextJob, updateOrderTechnician | GOS-Dispatch |
+| getTechnicians, updateTechnicianLocation | GOS-Dispatch |
+| getSavedLocations, saveSavedLocation, getSpecialTravelHistory | GOS-Dispatch |
+| saveVehicleReception | GOS-Reception |
+| saveTechnicianSignature, getTechnicianSignature, deleteTechnicianSignature, getSavedSignatures | GOS-Reception / GOS-Files |
+| getOrCreateOrderFolder, generateBackup | GOS-Files |
+| generateReport, getOvertimeReport, getTechnicianMetrics, updateStatistics | GOS-Reports |
+| getSystemConfig, getOTConfig, updateOTConfig, initializeSystem | GOS-Config compartido; asignación de propietario por cerrar |
+| sendNotification | GOS-Notifications compartido |
+| getTechnicalConsultation | Retirar/sustituir por GPSpedia-ReadOnly tras validar el contrato CATALOG |
+| getCatalogData | GPSpedia-ReadOnly (consulta externa) |
+
+## 9. Dependencias y orden de ejecución
+
+1. Cerrar Gate 0 y completar la revalidación histórica.
+2. Resolver las decisiones de seguridad/RBAC, en particular GOS-RV-040 y la migración GOS-RV-045.
+3. Completar F-33: SchemaRegistry, IDs, relaciones, migraciones, FindOrCreate y pruebas mock.
+4. Cerrar integridad OI/OT, FSM, concurrencia e idempotencia.
+5. Implementar los módulos de dominio y sus contratos compartidos, sin duplicar fuentes de verdad.
+6. Migrar CATALOG al adaptador read-only y retirar la simulación.
+7. Validar cada dominio con pruebas unitarias, contractuales, integración y regresión.
+8. Retirar endpoints heredados solo cuando la búsqueda de consumidores y las pruebas confirmen que no se utilizan.
+
+## 10. Pruebas de aceptación para la futura separación
+
+- Cada acción tiene un único dominio propietario y contrato de request/response versionado.
+- Ningún dominio de GOS invoca AUTH, WRITE, USERS o FEEDBACK de GPSpedia.
+- CATALOG no recibe ninguna escritura; pruebas con spies/mocks verifican ausencia de operaciones mutadoras.
+- GOS crea/consulta/modifica usuarios exclusivamente en su propia persistencia.
+- Los dominios de escritura utilizan una única política de IDs, integridad, locks e idempotencia.
+- Dos operaciones simultáneas no generan doble reserva, doble OT, doble ID ni efectos secundarios repetidos.
+- Los fallos parciales de OI/OT, recepción, Drive y reportes pueden detectarse y reconciliarse.
+- La migración de consumidores no rompe portal, PWA, agenda, recepción, dashboard ni reportes.
+- Los errores de un dominio se registran con contexto sin exponer contraseñas, tokens, datos personales o IDs de recursos externos.
+- No se declara conformidad runtime hasta ejecutar pruebas reales en Apps Script.
+
+## 11. Estado y decisiones pendientes
+
+**Documentado en esta revisión**
+- Se recupera la propuesta previa de ocho dominios GOS y un adaptador externo CATALOG.
+- Se describen responsabilidades, límites, acciones actuales y estrategia de despliegue.
+- Se confirma que GOS_CORE sigue siendo monolítico y que la dependencia de usuarios GPSpedia continúa presente.
+- Se detecta un archivo de código CATALOG dentro del repositorio que requiere confirmar consumidores antes de retirarlo.
+
+**No realizado**
+- No se modificó código funcional.
+- No se crearon ni desplegaron endpoints.
+- No se migraron usuarios.
+- No se cambió la configuración de API_ENDPOINTS.
+- No se ejecutaron pruebas unitarias, mock, Apps Script ni runtime en Google.
+
+**Decisiones pendientes**
+- Cierre de Gate 0 y F-33.
+- Resolver GOS-RV-040 sobre el límite de seguridad/RBAC sin introducir revalidación repetitiva.
+- Definir los contratos y propietarios de configuración, notificaciones y operaciones compartidas.
+- Confirmar consumidores/deployments de services/GPSpedia/catalog.js antes de retirarlo.
+- Aprobar la estrategia de coordinación de escrituras antes de separar despliegues.
+

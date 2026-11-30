@@ -530,3 +530,21 @@ La revalidación de consumidores OI/OT continúa, sin cambios funcionales. HEAD 
 - Agenda: reconciliar permisos/sector con roles reconocidos y backend; timezone UTC/local, slots y cache/polling.
 - Horas extras: reconciliar índice y esquema de eventos, selección de inicio/fin, timezone, estados terminales y persistencia mensual idempotente.
 - Confirmar estos consumidores contra matriz FSM y tareas H-25/H-31/H-46/H-62/H-63/H-80/H-92/H-97; mantener Gate 0 abierto.
+
+
+## Arquitectura de servicios propios — actualización 2026-11-30
+
+Se recupera y desarrolla la propuesta anterior de ocho dominios lógicos GOS: GOS-Auth, GOS-Admin, GOS-Orders, GOS-Scheduler, GOS-Dispatch, GOS-Reception, GOS-Files y GOS-Reports. GPSpedia-ReadOnly es un adaptador externo CATALOG, no un servicio operativo de GOS.
+
+Secuencia y restricciones:
+1. Mantener Gate 0 como primera puerta; no iniciar código funcional ni desplegar endpoints mientras siga abierto.
+2. Cerrar decisiones de seguridad/RBAC y migración de usuarios (GOS-RV-040/045).
+3. Completar F-33 y su infraestructura de datos, IDs, relaciones, migraciones y pruebas.
+4. Definir contratos y propietarios de acciones; extraer los ocho dominios internamente dentro de la solución GOS.
+5. Mantener persistencia, locking, transacciones e idempotencia coordinados. No separar proyectos Apps Script que escriben al mismo Spreadsheet hasta demostrar una coordinación global.
+6. Migrar consumidores por dominio; retirar AUTH y referencias a WRITE/USERS/FEEDBACK solo tras verificar que no quedan llamadas.
+7. Implementar GPSpedia-ReadOnly como cliente mínimo CATALOG; eliminar la simulación getTechnicalConsultation después de validar la respuesta real.
+8. Auditar services/GPSpedia/catalog.js y retirar el código externo únicamente cuando se confirme que no tiene consumidores ni despliegues.
+9. Certificar contratos, regresiones, concurrencia, ausencia de escrituras CATALOG y recuperación de fallos.
+
+Documentación detallada y matriz de acciones: arquitectura_servicios_GOS.md. Tareas nuevas: GOS-RV-076 y GOS-RV-077. Estas tareas no alteran el orden Gate 0 → F-33 → integridad y servicios de dominio.

@@ -1103,3 +1103,58 @@ Continuar la revisión de todos los consumidores de Historial_Estados y Log_Rend
 - No se agregan IDs de hallazgo duplicados; esta evidencia revalida y amplía H-25/H-31/H-80/H-92/H-97 y GOS-RV-003/017/037/058/059/070/075.
 - Motores de negocio AgendaEngine, PlanificacionEngine y ReportesEngine: inspección de archivo confirma exportación stub (solo name), no funcionalidad; matriz trazabilidad ya los identifica como no implementados.
 - Evidencia estática, sin ejecución en Apps Script, navegador autenticado o Sheets real. Gate 0 permanece abierto.
+
+
+## Continuidad — recuperación y diseño de servicios GOS (2026-11-30)
+
+### Estado Git verificado antes de esta actividad
+- Repositorio: infogpstech/GPS_operaciones.
+- Rama de trabajo: v1_work.
+- HEAD inicial de esta actividad: 057b1ad7446242db25c1bc306262566b7adac6d8.
+- main: be1d051e85f2eb296171e88a5b08a6b9144b5dec.
+- Comparación: v1_work 372 commits adelante y 0 detrás.
+- main reporta protected=false; no se modificó ni se intentará modificar.
+- No se encontró un archivo independiente pruebas_beta.md/lista_pruebas_beta.md ni un directorio de pruebas en el árbol auditado. La ausencia se registra como pendiente de harness, no como prueba aprobada.
+
+### Documentos consultados y evidencia
+- Instrucciones.md: SHA ee1b0fcd6376c302b34db5c75f6bf800c73d2708; normativa revisada.
+- README.MD: SHA 39767e7f6d37d759970e7ad8095df17be9777581; nombre real en mayúsculas.
+- tareas_pendientes.txt: SHA b2808abd9f4bc62a232129b5f0289610ee7f1eef; 1,114 líneas, revisadas secciones Gate 0, F-33 y GOS-RV-045/GOS-RV-016.
+- checkpoint.md: SHA 49b749a4e5c3f6b7d1c20fc3ed77642586de219c; se revisaron el estado acumulado y la última continuidad.
+- plan_de_trabajo_gos.md: SHA 11236292fd35fb798a10de3838526c20d0eaa42c; secuencia Gate 0 → F-33.
+- Auditoria.txt: SHA 2ded4f9fc647a37ecee335253777e693a7e13a11; H-66, propuesta de ocho dominios y auditorías recientes.
+- Instrucciones.txt: SHA ce17e49b34aab7b70d1ab7e5d467c91a0af3bf11; 5,521 líneas. Se inspeccionaron las secciones históricas de microservicios, independencia GOS/CATALOG y las solicitudes recientes; no se certifica relectura exhaustiva de todo el histórico en esta pasada.
+- arquitectura_estructura_GOS.md: SHA 13a2b87179de4990b34a35b1e83f281e27b07d10.
+- ChangesLogs.txt: SHA d7ff853995d3767eb4f79d8ccc5139d207d644a2.
+- auditoria_revalidacion_integral_2026-11-30.md: SHA 4e25753bc4bfeaae658d3532b6442536dbd80701.
+- matriz_trazabilidad_revalidacion_GOS_2026-11-30.md: SHA 9bb530f0c4ffce5572efca6ba8e06fbfe82daf78.
+- investigacion_F33_esquema_declarativo_2026-11-30.md: SHA 9f9b43b10f42e135e5e7a54d2a28f1d2bd341867.
+- investigacion_referencias_FSM_2026-11-30.md: SHA df1ab08487d77f96d7748598a191d3163e440ed3.
+- plantilla_investigacion_implementacion.md: SHA 5092d2f31ec053654e14b53d4b864e050a4d76c8.
+- Se consultaron también services/gos/gos-core.js, services/gos/despachador.js, services/GPSpedia/catalog.js, Utilidades/api-config.js, main.js, portal operativo, index.html y service-worker.js.
+
+### Trabajo realizado
+- Se recuperó la propuesta histórica de ocho dominios GOS: GOS-Auth, GOS-Admin, GOS-Orders, GOS-Scheduler, GOS-Dispatch, GOS-Reception, GOS-Files y GOS-Reports.
+- Se definió GPSpedia-ReadOnly como adaptador externo CATALOG, fuera del conjunto de servicios propios.
+- Se documentaron responsabilidades, límites, acciones actuales y estrategia de migración en arquitectura_servicios_GOS.md.
+- Se verificó que api-config declara seis endpoints; las llamadas directas inspeccionadas en main.js y portal operativo usan AUTH, CATALOG y GOS_CORE.
+- GOS_CORE contiene 71 funciones y 48 acciones doPost, y aún consulta/escribe la hoja Users de GPSpedia mediante getGpsPediaUsersSheet.
+- Se detectó services/GPSpedia/catalog.js (2,354 líneas) como código fuente GPSpedia dentro del repositorio GOS; no se encontró importación desde los entrypoints inspeccionados. No se eliminó.
+- Se registraron H-98/H-99 y GOS-RV-076/GOS-RV-077.
+- Se documentó que ocho dominios lógicos no equivalen a ocho despliegues ya existentes; modularizar primero con persistencia/locking compartidos.
+
+### Estado y pruebas
+- Actividad documental y auditoría estática solamente; no se modificó código funcional ni endpoints.
+- No se ejecutaron pruebas unitarias, mock, Node, Apps Script, Sheets ni runtime.
+- Gate 0 continúa abierto; F-33 no implementado.
+- GOS-RV-045 sigue pendiente: usuarios y autenticación aún dependen de GPSpedia.
+- GOS-RV-040 sigue requiriendo decisión de arquitectura/RBAC.
+- GOS-RV-076 y GOS-RV-077 quedan pendientes de implementación/auditoría adicional.
+- La rama main permanece intacta.
+
+### Siguiente paso exacto
+1. Continuar Gate 0 desde los consumidores pendientes del portal, agenda, horas extras y reportes, y completar trazabilidad histórica.
+2. Completar búsqueda en todo el árbol y en despliegues/automatizaciones de referencias a services/GPSpedia/catalog.js antes de decidir su retiro.
+3. Resolver GOS-RV-040 y el plan seguro de migración de usuarios GOS-RV-045.
+4. Cerrar Gate 0 con evidencia; después iniciar F-33.
+5. Solo después de F-33 e integridad OI/OT, implementar la separación de dominios GOS-RV-076 y el adaptador read-only GOS-RV-077.

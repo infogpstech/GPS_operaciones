@@ -5518,3 +5518,20 @@ Redacción original del usuario:
 "Bien. Empieza"
 
 Interpretación: continuar inmediatamente la auditoría de revalidación Gate 0 en v1_work, verificar estado real remoto, contrastar documentación y código, y seguir desde el punto exacto registrado. main permanece sin modificar. No autoriza saltar la puerta documental ni iniciar implementación funcional antes de completar Gate 0.
+
+
+================================================================================
+CONTINUIDAD DE ARQUITECTURA — SERVICIOS PROPIOS GOS Y CATALOG READ-ONLY (2026-11-30)
+================================================================================
+Redacción original del usuario:
+"Actualmente se está definiendo los papeles de los servicios de voz se definió que solo se iba a consultar catálogos sin utilizarlo para registrar ni modificar nada solamente para las funciones de los vehículos catálogo de volver la imagen y el nombre de los modelos disponibles los resultados de las consultas que se hagan desde GOs y tener sus propios servicios se supone que ya están diseñados ya se estructuraron cuántos servicios son cuáles son qué van a cuál papel de cada uno etcétera etcétera entonces continuamos con"
+
+Interpretación y continuidad:
+- Recuperar la propuesta arquitectónica ya registrada en Auditoria.txt: ocho dominios propios GOS (GOS-Auth, GOS-Admin, GOS-Orders, GOS-Scheduler, GOS-Dispatch, GOS-Reception, GOS-Files y GOS-Reports) más un adaptador externo GPSpedia-ReadOnly.
+- CATALOG se utiliza exclusivamente para consultar modelos, nombres, imágenes y capacidades técnicas necesarias; nunca para registrar ni modificar información.
+- Los resultados operativos que GOS deba conservar se almacenan únicamente en la persistencia propia de GOS.
+- AUTH, WRITE, USERS y FEEDBACK de GPSpedia no se convierten en dependencias de GOS.
+- Detallar responsabilidades, acciones heredadas, límites, contratos pendientes y estrategia de despliegue en arquitectura_servicios_GOS.md.
+- GOS_CORE permanece como backend monolítico/transitorio. La separación lógica se hará con persistencia, IDs, integridad e idempotencia compartidos; no separar despliegues de escritura hasta resolver coordinación de concurrencia entre proyectos Apps Script.
+- Mantener Gate 0 abierto; no implementar ni desplegar servicios funcionales antes de cumplir las dependencias documentadas.
+================================================================================
