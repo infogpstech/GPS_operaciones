@@ -802,3 +802,7 @@ Backend solo inserta; no existe lectura, marcado, destinatario, caducidad ni ded
 H-55 MEDIO-ALTO — Parser de enlaces cortos Maps no resuelve redirecciones y ubicaciones guardadas no actualizan coordenadas. La regla de proximidad solo detecta 50-100 m. GOS-RV-034.
 H-56 MEDIO-ALTO — Indisponibilidad acepta fecha fin anterior, técnico no validado y solapamientos/duplicados. GOS-RV-035.
 H-57 MEDIO — Clasificación de viajes ignora división y depende de subcadenas estáticas de ciudades. GOS-RV-036.
+
+
+H-58 ALTO — Varias tablas no cumplen la regla de ID estable por fila.
+Encabezados de Auditoria, Logs, Usuarios_Sectores, Firmas_Tecnicos, Configuracion, Historial_Estados, Estadisticas, Notificaciones, Clientes y Reporte_Horas_Extras no declaran ID. Log_Rendimiento reutiliza el ID de orden como ID de evento. Registrar GOS-RV-037 y migración F-33 sin pérdida de relaciones.
