@@ -278,3 +278,8 @@ El requisito CATORCEAVO sí aparece en `Instrucciones.txt` dentro del bloque `TA
 ### H-53 — Reorganización por almuerzo puede reasignar o mover órdenes sin validar conflictos reales
 **Severidad alta.** `handleLunchAndRescheduling()` selecciona el primer técnico alternativo de la división, verifica conflicto por coincidencia exacta de fecha/hora, no por solapamiento de duración/traslado y consulta columnas de `Tecnicos` mediante índices físicos `[1]` y `[5]`. Si no encuentra alterno, modifica la hora de la orden sin recalcular todas las siguientes ni comprobar el nuevo encadenamiento completo. La reasignación y el cambio horario se registran como eventos con estado anterior y nuevo idénticos, sin ID propio. Se requiere motor de planificación con intervalos, duración, traslados, descansos y disponibilidad.
 
+
+
+### H-54 — Centro de notificaciones no consume ni gestiona la tabla Notificaciones
+**Severidad alta.** El backend `handleSendNotification()` solo agrega filas a `Notificaciones`; no existe handler `getNotifications`, actualización de estado, destinatario, lectura, caducidad o deduplicación. `updateNotifications()` en frontend consulta `getOrders` cada 30 segundos y reconstruye una lista temporal a partir de tres condiciones (retraso, espera >40 min y citas próximas). El botón de limpiar borra únicamente el array local. Los avisos que el backend registra no llegan al usuario y desaparecen al recargar. Implementar un contrato persistente de notificaciones con destinatario, prioridad, estado leído, caducidad y deduplicación.
+
