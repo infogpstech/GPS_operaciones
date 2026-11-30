@@ -170,7 +170,7 @@ En `Instrucciones.txt` no se localizó un bloque dedicado SÉPTIMO. ONCEAVO apar
 - Pruebas automatizadas, mock y runtime: **no ejecutadas**.
 - Código funcional modificado: **ninguno**.
 - `main`: **sin modificaciones**.
-- H-21 a H-81 están registrados en Auditoria.txt y este expediente; GOS-RV-001 a GOS-RV-060 están creadas en tareas_pendientes.txt. Las políticas documentales activas fueron reconciliadas; queda un barrido final y cerrar la matriz requisito→handler→consumidor→prueba.
+- H-21 a H-81 están registrados en Auditoria.txt y este expediente; GOS-RV-001 a GOS-RV-061 están creadas en tareas_pendientes.txt. Las políticas documentales activas fueron reconciliadas; queda un barrido final y cerrar la matriz requisito→handler→consumidor→prueba.
 
 
 ## 10. Segunda pasada estática — comprobaciones de implementación y flujo
@@ -336,7 +336,7 @@ Se reemplazaron los enunciados activos que todavía decían que Drive GOS estaba
 
 ## 16. Estado actualizado de Gate 0
 
-- Hallazgos de revalidación registrados: H-01 a H-82 en el expediente acumulado y auditorías vinculadas.
+- Hallazgos de revalidación registrados: H-01 a H-83 en el expediente acumulado y auditorías vinculadas.
 - Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-059; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
 - Gate 0: EN CURSO, no cerrado.
 - F-33: no implementado; es el primer gate técnico.
@@ -548,3 +548,7 @@ Se inspeccionaron los módulos de UI y backend; solo existe checklist de fotogra
 ### H-83 — F-34 no tiene una consola única de despacho con estados, filtros y acciones contextuales
 **Severidad media-alta.** `renderDashboardModule()` presenta tarjetas/resúmenes y una lista de órdenes; `renderAgendaModule()` muestra la agenda por sector. No existe una vista unificada que agrupe OI/OT por estados operativos (pendiente, asignada, en camino, llegada, recibido, finalizada, cancelada) con filtros simultáneos por fecha, estado, tipo, técnico y prioridad, búsqueda autorizada y acciones contextuales en una misma pantalla. La actualización de 30 segundos refresca dashboard/agenda, pero no equivale a actualización incremental de una consola de despacho.
 
+
+
+### Consola de despacho F-34 — H-83
+Se contrastó el resultado esperado de F-34 con Dashboard y Agenda: no existe una vista unificada por estados/filtros/acciones. Se añadió GOS-RV-061.
