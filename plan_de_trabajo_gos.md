@@ -239,3 +239,13 @@ Dashboard en vivo aprobado. Spreadsheet ID: [identificador omitido]. Folder ID i
 5. Comparar licencias, costos, cuotas, privacidad, seguridad, mantenimiento, rendimiento móvil, self-hosting y posibilidad de reemplazo.
 6. Resolver política de almacenamiento de evidencias, manteniendo la prohibición de Drive.
 7. Actualizar documentación, checkpoint, auditoría y changelog tras cada cambio estructural y cotejar con el estado real.
+
+
+## Fase de inicialización automática del esquema (F-33)
+1. Definir esquema declarativo de pestañas, columnas, relaciones, IDs, validaciones, filtros y ordenamientos.
+2. Implementar FindOrCreate idempotente desde Sheets vacías y reparar estructuras incompletas.
+3. Crear CONFIGURACIÓN vía FindOrCreate y migrar parámetros operativos desde constantes por fases.
+4. Proteger datos e integridad; implementar migraciones incrementales no destructivas.
+5. Gestionar concurrencia, fallos parciales, logs y versionado; bloquear uso si faltan elementos críticos.
+6. Probar inicialización vacía, repetición, reparación, datos preservados, configuración, relaciones, filtros y errores.
+7. Actualizar inventario de arquitectura con esquema objetivo y estado comprobado.
