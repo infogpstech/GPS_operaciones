@@ -543,3 +543,47 @@ No se reportan documentos base inaccesibles en esta pasada. No se identificó un
 
 ### Próximo paso
 Continuar la trazabilidad requisito por requisito de las solicitudes originales y subrequisitos, revisar handlers/consumidores que aún no están cubiertos, y cerrar Gate 0 antes de implementar cambios funcionales. La siguiente pasada debe cubrir especialmente los flujos de recepción/fotografía, dashboard por rol, firmas, tiempos/horas extra, alertas, mapa/ubicaciones, y contratos de servicios externos.
+
+
+## Continuidad — tercera pasada de Gate 0 (2026-11-30)
+
+### Estado Git previo a este checkpoint
+- HEAD de \`v1_work\`: \`a57d297922e5ed5cbbb20aafda3422dfa640c62a\`.
+- HEAD de \`main\`: \`be1d051e85f2eb296171e88a5b08a6b9144b5dec\`.
+- Comparación antes de este checkpoint: 174 commits adelante, 0 detrás.
+- No se modificó \`main\`.
+
+### Nuevos hallazgos H-49 a H-59
+- H-49: la UI oculta el enlace administrativo, pero no valida rol al entrar a \`loadSection('admin')\`; la función se expone globalmente.
+- H-50: la recepción muestra encuadre aprobado sin medirlo y confunde contraste con nitidez.
+- H-51: capacidad de agenda usa cuatro por defecto y devuelve mínimo uno aunque todos estén indisponibles.
+- H-52: solo se escribe timestamp de recepción; faltan inicio/pruebas/fin/abandono/entrega; métricas sustituyen duración faltante por 90 minutos; mezcla UTC/local.
+- H-53: compensación de almuerzo reasigna/mueve órdenes sin comprobar intervalos reales, usa índices físicos y no recalcula la agenda completa.
+- H-54: el centro UI no consume la tabla Notificaciones; los avisos persistidos no se leen y limpiar solo borra memoria local.
+- H-55: parser no resuelve links cortos de Maps; ubicación existente no actualiza coordenadas/dirección/división.
+- H-56: indisponibilidad permite fecha final anterior y no comprueba solapamientos/duplicados.
+- H-57: clasificación de viajes ignora división y usa lista fija de ciudades.
+- H-58: varias hojas carecen de ID propio; Log_Rendimiento reutiliza ID de la orden.
+- H-59: firma de técnico se descarga antes de verificar contraseña.
+
+### Tareas y documentos sincronizados
+- Tareas correctivas añadidas hasta GOS-RV-038.
+- \`auditoria_revalidacion_integral_2026-11-30.md\` consolidó H-49..H-59 y actualizó el estado de Gate 0.
+- \`Auditoria.txt\` incluye H-49..H-59.
+- \`tareas_pendientes.txt\` incluye GOS-RV-028..038.
+- \`plan_de_trabajo_gos.md\` sincronizado con GOS-RV-001..038.
+- \`ChangesLogs.txt\` registra la tercera pasada.
+- Se corrigieron textos obsoletos en \`plan_de_trabajo_gos.md\`, \`arquitectura_estructura_GOS.md\`, investigación F-33, auditoría de preparación y tareas: no se requiere conector Google para desarrollar/mocks; Drive oficial GOS permite evidencias/respaldos; CATALOG read-only; BackupManager debe completarse, no eliminarse.
+- \`README.MD\` fue sanitizado para retirar IDs/URLs históricos de recursos.
+- No se modificó código funcional.
+
+### Estado
+- Gate 0: **EN CURSO — NO CERRADO**.
+- Tareas GOS-RV-001..038: **PENDIENTES** de implementación y pruebas.
+- F-33: **NO IMPLEMENTADO**; sigue siendo el primer gate técnico.
+- Pruebas: no hay harness GOS identificado; no se han ejecutado pruebas mock ni runtime en esta sesión.
+- No es necesario acceso directo ChatGPT-Google para desarrollar Apps Script ni pruebas mock. La prueba runtime se debe distinguir de las pruebas aisladas.
+- \`main\` permanece intacta.
+
+### Siguiente actividad
+Continuar con los requisitos secundarios que aún requieren trazabilidad explícita: experiencia de recepción y firmas, dashboard y reportes por rol, horas extras, notificaciones, mapa y geolocalización, gestión de evidencias, portal de cliente y contrato read-only de CATALOG. Después cerrar la matriz de Gate 0 y comenzar F-33.
