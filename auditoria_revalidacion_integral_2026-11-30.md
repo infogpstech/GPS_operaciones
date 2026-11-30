@@ -523,3 +523,14 @@ La revisión de portal.html confirma que Observaciones internas de OI se muestra
 
 ### Ciclo de vida de token del portal — H-81
 Se verificó que el token UUID se genera al crear OI, pero no hay revocación/regeneración/expiración. Se añadió GOS-RV-059.
+
+
+## 18. Matriz de trazabilidad histórica
+
+Se creó `matriz_trazabilidad_revalidacion_GOS_2026-11-30.md`, que enlaza:
+- PRIMERO–VEINTICINCOAVO.
+- Tareas históricas A-01–A-30.
+- Funciones F-31–F-44.
+- Archivos/handlers inspeccionados, estado revalidado, hallazgos y tareas correctivas.
+
+La matriz es una primera versión de trazabilidad, no el cierre de Gate 0. Los subrequisitos que no tienen evidencia de ejecución quedan pendientes; no se han convertido en "completados" por existir código o documentación.
