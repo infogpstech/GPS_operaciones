@@ -665,7 +665,7 @@ Aceptación: todas las hojas declaradas cumplen estándar; idempotencia; preserv
 GOS-RV-006 — Corregir integridad de operaciones OI/OT y recepción.
 Hallazgos: H-41 y H-42.
 Alcance: transiciones permitidas, evento histórico con ID estable, registro obligatorio y consistencia entre Ordenes, Ordenes_Trabajo y RecepcionVehiculos.
-Aceptación: transiciones inválidas rechazadas; repetir el mismo estado es idempotente y no duplica historial, métricas ni compensación; cada transición real produce evento único; fallos multihoja se detectan y permiten reintento/compensación sin duplicar recepción ni dejar éxito falso.
+Aceptación: transiciones inválidas rechazadas por backend; repetir el mismo estado es idempotente y no duplica historial, métricas ni compensación; cada transición real produce evento único; Finalizada exige la transición de entrega autorizada y la precondición de firma/confirmación validada en OT; fallos multihoja se detectan y permiten reintento/compensación sin duplicar recepción ni dejar éxito falso.
 
 P1 — AGENDA Y OPERACIÓN
 
@@ -850,7 +850,7 @@ Aceptación: el resultado depende de división/origen y destino; no depende de s
 GOS-RV-037 — Añadir ID estable y único a todas las tablas, incluidas bitácoras y catálogos operativos.
 Hallazgo: H-58.
 Alcance: SchemaRegistry completo y migración de Auditoria, Logs, Usuarios_Sectores, Firmas_Tecnicos, Configuracion, Historial_Estados, Estadisticas, Notificaciones, Clientes, Reporte_Horas_Extras y Log_Rendimiento; revisar también todas las tablas restantes.
-Aceptación: cada fila tiene ID propio, estable, único y no basado en número de fila; IDs de eventos no reutilizan el ID de la orden; las relaciones usan IDs declarados; migración idempotente preserva datos y referencias; pruebas de duplicados y orfandad.
+Aceptación: cada fila tiene ID propio, estable, único y no basado en número de fila; IDs de eventos no reutilizan el ID de la orden; las relaciones usan IDs declarados; migración idempotente preserva datos y referencias; antes de alterar columnas se migran los consumidores posicionales: handleGetOvertimeReport lee Historial_Estados mediante row[0], row[1], row[2] y row[4]; Log_Rendimiento requiere ID propio de registro y un campo separado de referencia a OI/OT; pruebas de duplicados, orfandad y compatibilidad.
 
 
 GOS-RV-038 — Proteger lectura y aplicación de firma guardada del técnico.
@@ -903,7 +903,7 @@ Aceptación:
 
 GOS-RV-046 — Unificar fuente y relación de firmas en OI/OT/portal.
 Hallazgo: H-67.
-Aceptación: firma de recepción/instalación se almacena en la entidad canónica correspondiente; el portal la obtiene desde la OT vinculada mediante ID, sin duplicación ni desincronización; pruebas con firma guardada, firma nueva, ausencia de firma y OT no vinculada.
+Aceptación: definir fuentes canónicas separadas por tipo de firma; Firma_Tecnico y Firma_Cliente_Recepcion permanecen asociadas a OT; Firma_Cliente_Entrega y FechaHora_Entrega se escriben en la OT vinculada por ID; el portal obtiene solo la firma autorizada desde la entidad canónica; no duplicar ni desincronizar firmas en OI/OT; pruebas de recepción, entrega, ausencia de firma, reintentos y OT no vinculada.
 
 GOS-RV-047 — Completar historial por VIN con historial de OI, OT y dispositivos.
 Hallazgo: H-68.
@@ -1027,3 +1027,14 @@ Aceptación:
 - Mantener un único evento aunque watchPosition emita múltiples posiciones o se reintente la petición.
 - No sobrescribir evidencia histórica con la ubicación posterior del técnico.
 - Pruebas de múltiples emisiones, red lenta, reintento, coordenadas inválidas, umbral y persistencia del evento.
+
+GOS-RV-067 — Bloquear el cierre administrativo sin entrega y firma del cliente.
+Hallazgo: H-89.
+Alcance: main.js, acciones de cierre en la lista de órdenes y formulario de entrega; services/gos/gos-core.js, handleUpdateOrderStatus; relación OI/OT y campos Firma_Cliente_Entrega/FechaHora_Entrega; coordinación con GOS-RV-006 y GOS-RV-046.
+Aceptación:
+- Finalizada solo se admite desde la transición de entrega definida por la máquina de estados y para el tipo de trabajo correspondiente; no se permiten saltos desde En Camino, Llegó o Vehículo recibido.
+- El backend exige y valida una confirmación explícita de entrega y una firma de cliente no vacía; no confiar únicamente en el checkbox required del navegador.
+- La firma de entrega y su fecha/hora se guardan en Firma_Cliente_Entrega y FechaHora_Entrega de la OT vinculada por ID; no usar Firma Digital de OI como sustituto de la firma de entrega de OT.
+- La acción genérica Finalizar de la lista de órdenes se elimina o se sustituye por una entrada al flujo formal de entrega cuando la OT sea elegible.
+- Las firmas de recepción y técnico se conservan separadas; no sobrescribirlas ni duplicarlas.
+- Pruebas de estados previos, OT faltante, firma vacía, confirmación ausente, usuario/rol, entrega válida, doble clic y reintentos.

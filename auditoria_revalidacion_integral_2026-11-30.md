@@ -582,3 +582,13 @@ La sesión se persiste en localStorage y la UI confía en role/sector sin integr
 
 ### H-88 — El evento automático no conserva snapshot de ubicación y puede repetirse
 **Severidad alta.** `checkArrivalStatus()` envía lat/lng a `updateTechnicianLocation` por separado, pero la llamada `updateOrderStatus` solo envía OT, estado, usuario y observación textual con distancia. `Historial_Estados` registra fecha/hora y transición, no las coordenadas del evento. La ubicación mutable más reciente de `Tecnicos` no sustituye la evidencia histórica del momento de salida. Además, `watchPosition` puede volver a disparar `markStatus()` mientras la primera petición está pendiente y el backend no valida transición/idempotencia. GOS-RV-066; relacionado con H-41 y F-40.
+
+### Corrección de evidencia H-67 y nuevo H-89 — cierre y firma de entrega
+
+La revisión directa de los consumidores actuales corrige la afirmación de H-67: el formulario de recepción guarda Firma_Tecnico y Firma_Cliente_Recepcion mediante saveOTDetails en Ordenes_Trabajo; el formulario de entrega envía firmaDigital a updateOrderStatus, que la escribe en Ordenes.Firma Digital. Aunque Ordenes_Trabajo declara Firma_Cliente_Entrega y FechaHora_Entrega, no se encontró escritura desde el flujo de entrega. El portal consulta Firma Digital desde Ordenes. La fuente canónica debe definirse por tipo de firma y relacionarse por ID OI↔OT.
+
+H-89 — El cierre Finalizada puede ejecutarse sin validar la entrega y la firma del cliente. La lista general de órdenes muestra una acción Finalizar para En Camino, Llegó y Vehículo recibido; llama directamente a markStatus(..., Finalizada). El backend no valida transición, rol, confirmación ni firma obligatoria. El formulario de entrega tiene checkbox required en frontend y captura firma, pero el backend no recibe el checkbox y no exige la firma; además, la firma se guarda en OI y no en Firma_Cliente_Entrega de OT. Se creó GOS-RV-067, relacionado con H-41/GOS-RV-006, H-67/GOS-RV-046, GOS-RV-037 y H-87/GOS-RV-065.
+
+La aceptación de GOS-RV-006 debe incluir el bloqueo backend de transiciones no permitidas y el requisito de entrega/firma para Finalizada. GOS-RV-037 debe preservar compatibilidad de consumidores durante la incorporación de IDs: el reporte de horas extra lee Historial_Estados por posiciones fijas row[0], row[1], row[2] y row[4], por lo que no se puede insertar una columna ID al inicio sin migrar primero esos consumidores. También se observó que handleLogPerformance usa el ID de la OI como ID de fila de Log_Rendimiento, lo cual no garantiza identidad propia de cada evento de rendimiento.
+
+Estado: hallazgo estático; no se modificó código ni se ejecutaron pruebas runtime.

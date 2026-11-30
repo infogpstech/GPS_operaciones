@@ -473,3 +473,16 @@ La matriz `matriz_trazabilidad_revalidacion_GOS_2026-11-30.md` ahora incorpora, 
 - H-88/GOS-RV-066: el evento automático necesita snapshot de coordenadas y protección idempotente.
 - Orden de dependencias: definir transición/semántica de estados y evento idempotente (H-41/GOS-RV-006/037) antes de ajustar limpieza UI y persistencia de métricas; F-40 y F-39 dependen de ello.
 - Esta actividad es auditoría documental; no autoriza modificar código todavía.
+
+## Revalidación adicional — cierre de entrega, firma y compatibilidad del historial (2026-11-30)
+
+La revisión de H-41/GOS-RV-006/GOS-RV-037, relacionada con H-87/H-88, detectó H-89/GOS-RV-067. El flujo actual permite marcar Finalizada desde estados previos sin pasar por la entrega; el backend no exige confirmación ni firma y el formulario de entrega persiste la firma en OI, no en Firma_Cliente_Entrega de OT.
+
+Orden obligatorio de dependencias:
+1. Definir catálogo canónico de estados, transiciones permitidas, actor autorizado, precondiciones y eventos compensatorios (H-41/GOS-RV-006).
+2. Definir esquema de eventos/IDs y migración compatible. Antes de añadir ID a Historial_Estados, migrar el reporte de horas extra que consume posiciones fijas; Log_Rendimiento debe separar ID propio de la referencia a la OI/OT (GOS-RV-037).
+3. Resolver fuente canónica por tipo de firma y relación OI↔OT (H-67/GOS-RV-046).
+4. Implementar validación backend de entrega/firma antes de Finalizada (H-89/GOS-RV-067).
+5. Con la transición/evento idempotente establecidos, resolver limpieza de activeOrder/Wake Lock (GOS-RV-064), único hito de métricas/reajuste (GOS-RV-065) y snapshot de geocerca (GOS-RV-066).
+
+No se inicia implementación funcional en esta actividad. Gate 0 continúa abierto; F-33 espera el cierre integral de la trazabilidad histórica.

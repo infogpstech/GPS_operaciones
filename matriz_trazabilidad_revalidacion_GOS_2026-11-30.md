@@ -181,3 +181,13 @@ El historial conserva fecha/hora, pero el flujo de salida no adjunta lat/lng al 
 ### Criterio funcional obligatorio para el ciclo de instalación/entrega
 `Haciendo pruebas` → `Instalación completada` (automático por salida de geocerca o declaración manual) → entrega del vehículo y firma digital → `Finalizada`.
 La transición automática no debe cerrar la OT ni omitir la firma. Después de `Instalación completada`, la OT sigue visible para completar la entrega, pero sale del contexto transitorio de seguimiento GPS y libera Wake Lock. Métricas y reajustes de agenda se generan una sola vez al cierre de ejecución; la entrega no duplica esos efectos. El evento de geocerca guarda coordenadas, fecha/hora y origen de forma inmutable/idempotente.
+
+### Adenda — H-89 / GOS-RV-067: cierre administrativo y firma de entrega
+
+| Requisito | Estado revalidado | Evidencia | Tarea |
+|---|---|---|---|
+| Finalización posterior a entrega y firma | Defectuoso: la lista de órdenes permite Finalizada desde En Camino/Llegó/Vehículo recibido; el backend acepta el estado sin validar transición ni firma | main.js: acciones de lista y formulario de entrega; gos-core.js: handleUpdateOrderStatus | GOS-RV-006, GOS-RV-067 |
+| Persistencia de firma de entrega en OT | No cumplido: el formulario envía firmaDigital a Ordenes; Firma_Cliente_Entrega/FechaHora_Entrega están declaradas en OT, pero no se encontró consumidor que las escriba | main.js: formulario de entrega; gos-core.js: updateOrderStatus y esquema Ordenes_Trabajo | GOS-RV-046, GOS-RV-067 |
+| Compatibilidad de IDs de historial | Riesgo de migración: getOvertimeReport consume Historial_Estados por índices fijos; Log_Rendimiento reutiliza OI como ID de fila | gos-core.js: handleGetOvertimeReport y handleLogPerformance | GOS-RV-037, GOS-RV-065 |
+
+H-67 queda precisado: las firmas de recepción se guardan en OT; la firma del flujo de entrega se escribe actualmente en OI. GOS-RV-046 debe resolver cada tipo de firma por separado. H-89 y GOS-RV-067 son nuevos; no cierran Gate 0.

@@ -930,3 +930,16 @@ Aceptación: la transición automática persiste en el mismo evento la fecha/hor
 
 Esta corrección es documental y de auditoría. No se modificó código funcional ni se ejecutaron pruebas runtime.
 ===============================================================================
+
+H-89 ALTO — El cierre "Finalizada" puede ejecutarse sin validar la entrega y la firma del cliente, y la firma de entrega no se persiste en la columna prevista de la OT.
+Archivos: main.js (acciones de Órdenes, aprox. líneas 1769–1770; formulario de entrega, aprox. líneas 5727–5738); services/gos/gos-core.js (handleUpdateOrderStatus, aprox. líneas 320–360; esquema Ordenes_Trabajo, aprox. líneas 162–166 y 2360–2365).
+Dependencias: H-41, H-67, GOS-RV-006, GOS-RV-037, GOS-RV-046 y GOS-RV-065.
+Evidencia:
+- La lista general de órdenes muestra una acción "Finalizar" para estados "En Camino", "Llegó" y "Vehículo recibido". Esa acción llama a markStatus(..., "Finalizada") sin capturar firma ni confirmación de entrega.
+- handleUpdateOrderStatus acepta directamente el estado solicitado; no valida transición previa, rol ni precondiciones de entrega. firmaDigital es opcional y no se comprueba que exista.
+- El formulario específico de entrega sí solicita una casilla de confirmación y una firma, pero el payload solo envía firmaDigital y fechaInstalacion; no envía una confirmación verificable al backend.
+- El handler guarda firmaDigital en la columna "Firma Digital" de Ordenes si existe. La columna "Firma_Cliente_Entrega" está declarada en el esquema de Ordenes_Trabajo, pero la búsqueda estática de sus consumidores no encontró ninguna escritura desde el formulario de entrega.
+- Esto corrige la interpretación anterior de H-67: las firmas de recepción (Firma_Tecnico y Firma_Cliente_Recepcion) sí se envían a Ordenes_Trabajo; la firma del formulario de entrega se envía a Ordenes.Firma Digital. No se debe afirmar que la firma de entrega ya se guarda en OT.
+Riesgo: una orden puede cerrarse administrativamente antes de completar instalación/entrega o sin evidencia de firma; además, la firma queda asociada a OI en vez de a la OT que declara el campo específico.
+Tarea: GOS-RV-067.
+Aceptación: el backend debe rechazar Finalizada si no se cumple la transición autorizada, no existe OT vinculada, falta confirmación explícita de entrega o falta firma de cliente válida persistida en la OT. La UI no debe ofrecer cierre directo desde estados previos; la entrega debe registrar Firma_Cliente_Entrega y FechaHora_Entrega en la OT vinculada por ID. Las reglas para tipos de trabajo distintos de instalación deberán definirse en la máquina de estados, sin permitir saltos arbitrarios. Pruebas: intento desde cada estado previo, firma vacía, confirmación ausente, OT inexistente/no vinculada, firma guardada, usuario no autorizado, doble envío y reintento.

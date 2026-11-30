@@ -695,3 +695,18 @@
 - Se conserva el historial sin dejar instrucciones contradictorias activas.
 - Solo documentación; sin cambios de código ni pruebas runtime.
 ===============================================================================
+
+===============================================================================
+2026-11-30 — DECIMOTERCERA PASADA GATE 0: MÁQUINA DE ESTADOS Y CIERRE DE ENTREGA
+===============================================================================
+- Se reauditaron H-41/GOS-RV-006/GOS-RV-037 junto con H-87/H-88.
+- Se confirmó que handleUpdateOrderStatus actualiza Estado antes de intentar escribir Historial_Estados; un fallo de bitácora no impide responder éxito.
+- Se identificó compatibilidad posicional pendiente: handleGetOvertimeReport consume Historial_Estados por row[0], row[1], row[2] y row[4]. GOS-RV-037 debe migrar consumidores antes de cambiar el orden de columnas.
+- Se verificó que Log_Rendimiento usa el ID de la OI como ID de fila, no un ID propio del evento.
+- H-89/GOS-RV-067: la lista de órdenes permite Finalizada desde estados previos; backend no exige confirmación/firma. El formulario de entrega guarda firmaDigital en OI, no en Firma_Cliente_Entrega de OT.
+- Se corrigió la evidencia de H-67 y se amplió GOS-RV-046 para separar firmas de recepción y entrega.
+- Se actualizaron Instrucciones.txt, Auditoria.txt, auditoría integral, tareas_pendientes.txt, matriz, plan y checkpoint.
+- Solo documentación/auditoría; no se modificó código funcional.
+- Pruebas: inspección estática; no se ejecutaron mocks ni pruebas runtime/Apps Script/Google Sheets.
+- Gate 0 continúa abierto; F-33 no se inicia.
+===============================================================================

@@ -978,3 +978,50 @@ Continuar la auditoría histórica por subrequisito y revisar H-41/GOS-RV-006/03
 - No se modificó código. Pruebas: consistencia textual/documental; no runtime.
 - Commit anterior: `f719f224c8f2d5a913707d336381b2f43685f0f7`.
 - Siguiente paso: continuar auditoría histórica H-41 y trazabilidad de subrequisitos; Gate 0 sigue abierto.
+
+## Continuidad — decimotercera pasada Gate 0: máquina de estados y cierre de entrega (2026-11-30)
+
+### Estado Git verificado
+- Repositorio: infogpstech/GPS_operaciones.
+- Rama de trabajo: v1_work.
+- HEAD confirmado: e1734d965cd20d37657fcd86edc6ae9b0ca786c4.
+- main: be1d051e85f2eb296171e88a5b08a6b9144b5dec.
+- Comparación main...v1_work: 347 commits adelante, 0 detrás.
+- main no fue modificada. La API de GitHub informa que la protección de rama está deshabilitada tanto para v1_work como para main (protected=false); se respeta la instrucción de no modificar main y no se alteró configuración de ramas.
+
+### Documentación consultada y contraste
+- Instrucciones.md: normativa y protocolo de auditoría.
+- README.MD, checkpoint.md, plan_de_trabajo_gos.md, tareas_pendientes.txt, Auditoria.txt, Instrucciones.txt y ChangesLogs.txt: consultados para continuidad, reglas, hallazgos y tareas.
+- auditoria_revalidacion_integral_2026-11-30.md y matriz_trazabilidad_revalidacion_GOS_2026-11-30.md: consultados en las secciones H-41, H-67, H-87, H-88 y tareas vinculadas.
+- Código inspeccionado: services/gos/gos-core.js y main.js; handlers de estado, recepción, OT, historial, métricas, geocerca y formulario de entrega.
+- El árbol no identifica una lista de pruebas Beta ni harness reproducible; la limitación se conserva como pendiente.
+
+### Hallazgos confirmados
+- H-41: handleUpdateOrderStatus escribe el estado antes de intentar guardar Historial_Estados; el error de bitácora se captura y la operación puede responder éxito. No hay máquina de estados, validación de actor/precondiciones ni idempotencia.
+- GOS-RV-006: se amplió para exigir validación backend de transiciones, evento único, integridad OI/OT/recepción y precondiciones de Finalizada.
+- GOS-RV-037: se amplió para proteger consumidores posicionales del historial; handleGetOvertimeReport lee columnas por índices fijos row[0], row[1], row[2] y row[4]. Log_Rendimiento usa el ID de OI como ID de fila, sin identidad propia de evento.
+- H-87/GOS-RV-065: se mantiene riesgo de duplicación de rendimiento y reajuste entre Instalación completada y Finalizada.
+- H-88/GOS-RV-066: se mantiene ausencia de snapshot de coordenadas e idempotencia del evento de geocerca.
+- H-89/GOS-RV-067 (nuevo): la lista de órdenes permite Finalizada desde En Camino, Llegó y Vehículo recibido; backend no exige firma/confirmación. El formulario de entrega escribe firmaDigital en Ordenes, mientras Firma_Cliente_Entrega/FechaHora_Entrega declaradas en OT no tienen escritura identificada.
+- Corrección de H-67/GOS-RV-046: las firmas de recepción se guardan en OT; la firma del flujo de entrega se guarda actualmente en OI. GOS-RV-046 debe distinguir los tipos de firma y su fuente canónica.
+
+### Respaldos previos a la actualización documental
+Se conservaron los blobs originales de GitHub (commit padre e1734d965cd20d37657fcd86edc6ae9b0ca786c4) para reversión:
+- Instrucciones.txt: a35a1b04bdaaf8fedb57640b9f0db8d9dde78643
+- Auditoria.txt: 269add6cbded03e57a935ad552e446cdc082ec07
+- auditoria_revalidacion_integral_2026-11-30.md: 227f2e3c14b555792433557c60a269358b2bad96
+- tareas_pendientes.txt: 356757bc1ef1dff4da6632b74ad0f7644eef7c3b
+- matriz_trazabilidad_revalidacion_GOS_2026-11-30.md: 4d509c0b86cdee77499ff25bfde049966297ffa8
+- plan_de_trabajo_gos.md: 06dad21c9a6a7ae9ebb2426a3342370abc7987ff
+- checkpoint.md: 1eadd5121d49f709e74a823014b2e7bac8d8e413
+- ChangesLogs.txt: c0b3d83ebfd3faa970c9be0fc0d78ff828353536
+
+### Alcance, pruebas y estado
+- Solo documentación y auditoría; no se modificó código funcional.
+- Pruebas ejecutadas: inspección estática y comparación documental. No se ejecutaron pruebas unitarias, mock, runtime, Apps Script, Google Sheets ni concurrencia.
+- Hallazgos acumulados: H-01 a H-89.
+- Tareas correctivas: GOS-RV-001 a GOS-RV-067.
+- Gate 0 continúa abierto; F-33 no se inicia.
+
+### Siguiente paso exacto
+Continuar la revisión de todos los consumidores de Historial_Estados y Log_Rendimiento, definir la matriz canónica de estados/transiciones por tipo de trabajo y terminar la trazabilidad de las firmas OI/OT y el portal. Después revisar la consistencia de H-41/H-67/H-87/H-88/H-89 con las tareas 006/037/046/065/066/067. No modificar código funcional hasta completar Gate 0.
