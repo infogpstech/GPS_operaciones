@@ -516,3 +516,18 @@ REGLA TRANSVERSAL OBLIGATORIA — INVESTIGACIÓN TÉCNICA POR IMPLEMENTACIÓN
 - Justificar adoptar, adaptar, desarrollar internamente, usar como referencia o descartar la herramienta. Convertir hallazgos en tareas y criterios de aceptación antes de tocar código.
 - Si faltan evidencias o decisiones críticas, marcar BLOQUEADA; no improvisar ni avanzar con supuestos.
 - La investigación es individual por tarea; investigaciones previas solo se reutilizan tras verificar vigencia y aplicabilidad.
+
+
+
+
+
+ACTUALIZACIÓN DE ESTADO — INICIO FASE 0 / F-33 (2026-11-30)
+- HEAD auditado: 08a237da9b99e8378ea663ed9cfef0296fb2367d.
+- Investigación específica creada: investigacion_F33_esquema_declarativo_2026-11-30.md.
+- Hallazgos estáticos: FindOrCreate no repara hojas existentes; initializeSystem solo declara 17 tablas; no existe versionado/migraciones; getHeaderMap no detecta duplicados; hay accesos posicionales y seeds de ejemplo.
+- Inventario de 28 nombres de pestañas referenciadas; pendiente cotejo con Spreadsheet real.
+- Decisión tecnológica preliminar: Apps Script nativo; sin ORM ni librería externa.
+- BLOQUEO: Google Drive/Sheets connector deshabilitado por administración, por lo que no se puede verificar el Spreadsheet efectivo. No realizar migraciones ni declarar la hoja vacía.
+- BLOQUEO adicional: definir respaldo/exportación autorizado fuera de Drive GOS antes de tocar datos reales.
+- Próximas subtareas: completar mapa de columnas/consumidores posicionales; diseñar SchemaRegistry completo; construir pruebas aisladas con mocks; validar política de seeds y migraciones; inspeccionar el Spreadsheet real cuando exista acceso autorizado.
+Estado F-33: INVESTIGACIÓN ESTÁTICA INICIAL COMPLETADA / DISEÑO Y PRUEBAS PENDIENTES / MIGRACIÓN REAL BLOQUEADA.
