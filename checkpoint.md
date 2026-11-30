@@ -969,3 +969,12 @@ Completar la consistencia de la matriz y el plan con H-85/H-86 y GOS-RV-063/064;
 
 ### Siguiente paso
 Continuar la auditoría histórica por subrequisito y revisar H-41/GOS-RV-006/037 junto con H-87/H-88 para fijar la máquina de estados, idempotencia, ubicación de eventos y el hito único de métricas por tipo de trabajo. Solo después se podrá cerrar Gate 0 y comenzar F-33.
+
+
+## Corrección de consistencia documental posterior al commit f719f224 (2026-11-30)
+- Se detectó y corrigió una frase heredada en el plan que todavía describía GOS-RV-064 como cierre terminal, y el resumen de tareas 064 como aceptación vigente.
+- El plan ahora declara explícitamente la aceptación anterior supersedida y sincroniza H-01..H-88 / GOS-RV-001..066.
+- La entrada histórica original de GOS-RV-064 se conserva, pero marcada como no ejecutable; la reformulación siguiente es la aceptación vigente.
+- No se modificó código. Pruebas: consistencia textual/documental; no runtime.
+- Commit anterior: `f719f224c8f2d5a913707d336381b2f43685f0f7`.
+- Siguiente paso: continuar auditoría histórica H-41 y trazabilidad de subrequisitos; Gate 0 sigue abierto.

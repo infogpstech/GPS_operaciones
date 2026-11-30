@@ -685,3 +685,13 @@
 - Pruebas ejecutadas: inspección estática; no se ejecutaron mocks, runtime ni Apps Script.
 - Gate 0 continúa abierto; F-33 no se inicia.
 ===============================================================================
+
+
+===============================================================================
+2026-11-30 — CORRECCIÓN DE CONSISTENCIA DE GOS-RV-064
+===============================================================================
+- Marcada como supersedida la aceptación antigua que equiparaba "Instalación completada" con "Finalizada".
+- Corregido el resumen del plan para reflejar H-86..H-88 y GOS-RV-064..066.
+- Se conserva el historial sin dejar instrucciones contradictorias activas.
+- Solo documentación; sin cambios de código ni pruebas runtime.
+===============================================================================

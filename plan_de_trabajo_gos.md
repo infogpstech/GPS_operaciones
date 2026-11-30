@@ -460,9 +460,11 @@ La matriz `matriz_trazabilidad_revalidacion_GOS_2026-11-30.md` ahora incorpora, 
 
 ## Sincronización de Gate 0 — H-85/H-86 (2026-11-30)
 - H-85 / GOS-RV-063: integridad de sesión frontend; resolver junto con H-61/GOS-RV-040 sin contradecir VEINTEAVO.
-- H-86 / GOS-RV-064: transición terminal de geocerca debe cerrar orden, métricas, historial, activeOrder y Wake Lock de forma idempotente.
+- H-86 / GOS-RV-064 (aceptación anterior supersedida): `Instalación completada` no cierra la orden; detiene solo el seguimiento GPS transitorio y libera Wake Lock, conservando la OT pendiente de entrega/firma.
+- H-87 / GOS-RV-065: métricas y reajuste idempotentes, sin duplicarse entre instalación completada y entrega.
+- H-88 / GOS-RV-066: snapshot de coordenadas e idempotencia del evento de salida.
 - Estas tareas permanecen pendientes; no se modificó código ni se ejecutaron pruebas.
-- El checkpoint y la auditoría acumulada registran H-01..H-88 y GOS-RV-001..064. Gate 0 continúa abierto.
+- El checkpoint y la auditoría acumulada registran H-01..H-88 y GOS-RV-001..066. Gate 0 continúa abierto.
 
 
 ## Resolución de contradicción del flujo geocerca → entrega (2026-11-30)

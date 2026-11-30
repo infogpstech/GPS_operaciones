@@ -990,9 +990,9 @@ Hallazgo: H-85 (relacionado con H-61/GOS-RV-040).
 Aceptación: el rol/sector no puede elevarse modificando localStorage sin detección; definir expiración/renovación y logout; si se mantiene frontend-only, documentar explícitamente el riesgo residual y limitar datos/acciones expuestas; si se autoriza verificación central, hacerla una sola vez en gateway y no en cada handler; pruebas de manipulación de role/sector/id, sesión expirada y logout.
 
 
-GOS-RV-064 — Unificar estado terminal de geocerca y liberar recursos.
+GOS-RV-064 — [ACEPTACIÓN ANTERIOR SUPERSEDIDA] Unificar estado terminal de geocerca y liberar recursos.
 Hallazgo: H-86.
-Aceptación: llegada y salida producen transiciones oficiales del catálogo; finalización automática cierra la orden, registra métricas/historial una sola vez, limpia activeOrder y libera Wake Lock; no dejar estado "Instalación completada" aislado si el terminal oficial es Finalizada; pruebas de llegada, salida, recarga y repetición.
+No ejecutar la aceptación histórica siguiente: confundía "Instalación completada" con el cierre terminal "Finalizada" y ordenaba cerrar la OT automáticamente. La aceptación vigente es la reformulación GOS-RV-064 que aparece a continuación: conservar la OT pendiente de entrega/firma y limpiar únicamente el seguimiento GPS transitorio.
 
 
 GOS-RV-064 — Corregir el ciclo frontend al completar la instalación por geocerca (reformulación que supersede la aceptación anterior).
