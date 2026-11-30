@@ -461,3 +461,13 @@ F-32 — Autonomía tecnológica, configuración central y documentación de est
 - Validar configuración, defaults, permisos y trazabilidad. No almacenar secretos en la hoja.
 - Documentar y validar almacenamiento de evidencias sin Drive.
 - No declarar esquemas, estructura o componentes como implementados hasta verificarlos.
+
+
+F-33 — Inicializador FindOrCreate de esquema Sheets
+- Diseñar esquema declarativo de hojas, columnas, orden, tipos, claves, relaciones, filtros y validaciones.
+- Implementar inicializador idempotente FindOrCreate que parta de Sheets vacías: crear pestañas, encabezados, normalizar estructura y establecer filtros/ordenamientos seguros.
+- Inicializar CONFIGURACIÓN con parámetros operativos y defaults; migrar valores operativos dispersos por fases.
+- Validar relaciones, IDs, integridad, duplicados y seguridad; preservar datos ante reparaciones/migraciones.
+- Manejar concurrencia, fallos parciales, logs, versión de esquema y recuperación; impedir acceso operativo cuando inicialización crítica no se complete.
+- Actualizar arquitectura_estructura_GOS.md con esquema objetivo exacto y significado de columnas, distinguiendo diseño y verificación.
+- Probar hoja vacía, repetición, faltantes, encabezados alterados, datos existentes, duplicados, concurrencia y fallo parcial.
