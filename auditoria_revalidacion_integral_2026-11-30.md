@@ -619,3 +619,12 @@ handleGenerateReport filtra periodo pero no sector/actor en el handler inspeccio
 La tarjeta actual muestra marca+modelo y categoría, y al pulsar abre modal con versión, encendido, apagado remoto, apertura, botón de pánico y micrófono. ConsultasEngine deriva apagado remoto de tipoCorte1 y presume apertura en vehículos no motocicleta; estas reglas no constituyen semántica CATALOG confirmada. La tarea nueva requiere proyección de lista blanca, logo e imagenVehiculo, modelo, versión/encendido, años y solo bloqueo/apertura. No usar imágenes ni campos de corte. Dependencias Gate 0/F-33/GOS-RV-078.
 
 Alcance: inspección estática de fuentes y contratos locales. Sin pruebas runtime, sin cambios funcionales y sin conexión a Google Sheets/Drive. Gate 0 sigue abierto.
+
+
+
+
+
+## Adenda RBAC y usuarios — revalidación 2026-11-30
+- H-61/GOS-RV-040: la arquitectura posterior ya define autenticación/autorización en el punto de entrada, sin round-trips repetidos entre servicios. Se documenta política: sesión frontend para UX; contexto firmado verificado localmente una vez por deployment en cada request público; no confiar en identidad/rol/sector del navegador. Mecanismo criptográfico pendiente de prueba Apps Script.
+- H-66/GOS-RV-045: main.js usa AUTH/login; Legacy/auth compara contraseña en texto plano y registra fromSheet/fromClient en logs; GOS_CORE CRUD depende de hoja Users de GPSpedia; SHA-256 no salado y fallback plaintext; doPost no tiene puerta de autorización central. La inicialización local no declara Usuarios propia.
+- Dictamen: GOS-RV-040 política resuelta, implementación pendiente; GOS-RV-045 crítico pendiente de esquema F-33 y migración controlada. Sin cambios funcionales ni pruebas runtime.

@@ -570,3 +570,14 @@ La consulta debe mostrar exclusivamente logo de marca, imagen del vehículo, mod
 - Revalidar reportes: handleGenerateReport no aplica filtro sector/actor visible en el handler; reportes engine sigue stub.
 - Revalidar horas extras: identidad desde requestorUsername, índices posicionales, orden de eventos, estados terminales y persistencia mensual no idempotente.
 Gate 0 permanece abierto; no se modifica código funcional durante la auditoría.
+
+
+
+
+
+## Resolución RBAC y migración de usuarios — GOS-RV-040/045 (2026-11-30)
+### GOS-RV-040 — política
+Se resuelve la contradicción VEINTEAVO vs. servicios independientes: no se harán round-trips de validación entre servicios ni introspección remota repetida. El estado de sesión del frontend sirve para UX, pero no se acepta como prueba de identidad para mutaciones. Cada deployment público verificará localmente el contexto firmado una vez al entrar y aplicará el alcance de la acción; GOS-Auth emite el contexto y GOS-Admin administra roles/permisos/sectores. No confiar en username/rol/sector enviado por el navegador. El mecanismo criptográfico exacto requiere prueba de compatibilidad Apps Script. Política resuelta; implementación pendiente.
+
+### GOS-RV-045 — usuarios GOS
+GOS-Auth administra credenciales y bloqueo por intentos; GOS-Admin administra usuarios/roles/permisos/sectores sin tocar contraseñas. F-33 debe declarar hoja Usuarios con IDs y relaciones estables. Se elimina de forma gradual toda dependencia de GPSpedia AUTH/Users; CATALOG sigue siendo la única integración externa y read-only. Migración controlada, no destructiva, con prueba de login de cuentas piloto antes del corte. Prohibido registrar contraseñas, hashes, salts o credenciales.

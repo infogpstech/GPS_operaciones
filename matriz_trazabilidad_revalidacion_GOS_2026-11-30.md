@@ -248,3 +248,15 @@ Inspección estática; validar falsos positivos, evidencia de entrega, fuentes c
 | Mostrar logo, imagen del vehículo, modelo, versión/encendido, años y solo bloqueo/apertura; excluir imágenes/datos de corte y capacidades adicionales | No conforme / pendiente de implementación | main.js renderConsultationModule y openConsultationDetailModal; Motores de negocio/consultas.js getTechnicalCapabilities; CATALOG/getCatalogData aún requiere contrato real | GOS-RV-080 |
 
 La imagenVehiculo es el único campo permitido para la fotografía del vehículo. La aplicabilidad de bloqueo/apertura no puede inferirse de tipoCorte1, de la categoría ni de valores vacíos hasta validar el contrato CATALOG. La tarea depende de Gate 0, F-33 y GOS-RV-078.
+
+
+
+
+
+## Revalidación RBAC y usuarios — GOS-RV-040/045
+| Requisito | Estado | Evidencia | Tarea |
+|---|---|---|---|
+| Autorización sin round-trips entre servicios y sin confiar en el navegador | Política resuelta; mecanismo pendiente de prueba Apps Script | arquitectura_servicios_GOS.md; main.js AppState/localStorage; doPost sin puerta central | GOS-RV-040 |
+| Usuarios y credenciales propios GOS, sin AUTH/Users GPSpedia | No conforme / crítico | main.js AUTH/login; Legacy/auth/auth.js texto plano y logs de credenciales; GOS_CORE getGpsPediaUsersSheet CRUD externo; SHA-256 sin salt | GOS-RV-045 |
+
+GOS-Auth emite el contexto firmado; cada servicio lo verifica localmente en su punto de entrada, sin consultas de introspección ni autenticación entre saltos. GOS-Admin administra perfiles y permisos. No se inicia migración ni corte antes de probar cuentas piloto y esquema F-33.

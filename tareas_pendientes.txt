@@ -1234,3 +1234,20 @@ Aceptación:
 6. La UI no recibe ni renderiza notas internas, datos de cableado/corte o imágenes de corte.
 7. Responsive en móvil/escritorio y pruebas de búsqueda, logo ausente, imagen ausente, rango parcial, versión/encendido faltante y capacidades sin dato.
 Estado: REGISTRADA; INVESTIGACIÓN ESTÁTICA INICIAL; BLOQUEADA PARA IMPLEMENTACIÓN POR DEPENDENCIAS.
+
+
+
+
+
+### Adenda de resolución — GOS-RV-040 / H-61 (2026-11-30)
+Política acordada para resolver la contradicción:
+- La sesión/rol del frontend se conserva para UX y navegación, no como prueba suficiente para mutaciones sensibles.
+- No habrá round-trips de validación ni autenticación servicio-a-servicio repetida. No se consultará GOS-Auth/GPSpedia por introspección en cada salto.
+- Cada deployment público verifica localmente una vez el contexto firmado de la solicitud y aplica autorización por acción/alcance. No confía en requestorUsername, rol o sector sin integridad criptográfica.
+- GOS-Auth emite el contexto; GOS-Admin administra roles/permisos/sectores.
+- El algoritmo y mecanismo concreto deben probarse en Apps Script antes de implementar; no colocar secretos en frontend.
+Estado: POLÍTICA RESUELTA; MECANISMO TÉCNICO Y PRUEBAS PENDIENTES. La implementación sigue bloqueada por Gate 0/F-33.
+
+### Adenda de evidencia — GOS-RV-045 / H-66
+Se confirma que main.js usa AUTH/login heredado; Legacy/auth/auth.js compara contraseña en texto plano y registra ambos valores en logs. GOS_CORE CRUD lee/escribe/elimina Users de GPSpedia; hashPassword aplica SHA-256 sin salt y verifyPassword conserva fallback de texto plano. initializeSystem no declara hoja Usuarios propia en el bloque de esquema inspeccionado. La tarea sigue CRÍTICA/PENDIENTE.
+Plan de migración: definir esquema Usuarios en F-33; GOS-Auth será único propietario de credenciales y GOS-Admin de perfiles/roles/sectores; export/import controlado sin logs ni artefactos de contraseñas en claro; probar cuentas de prueba, recuperación de acceso y transición antes de desactivar AUTH heredado. No migrar ni eliminar cuentas todavía.

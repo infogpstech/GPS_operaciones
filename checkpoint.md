@@ -1303,3 +1303,25 @@ Las versiones previas íntegras se conservan como blobs Git en el HEAD padre c63
 3. Cerrar Gate 0 con evidencia reproducible; después completar F-33 y su harness/mock.
 4. Certificar el contrato CATALOG GOS-RV-078; solo entonces implementar GOS-RV-080 mediante DTO de lista blanca.
 5. Mantener v1_work como única rama de trabajo y main intacta.
+
+
+
+## Continuidad — resolución RBAC y revalidación de usuarios (2026-11-30)
+- HEAD padre: e25432ca86e80e0a579a1b1fd664428ca574acc9; rama: v1_work. main protegida de forma normativa y sin cambios.
+- Se releyeron VEINTEAVO en Instrucciones.txt, la sección de comunicación/latencia de arquitectura_servicios_GOS.md, tareas GOS-RV-040/045, H-61/H-66, README.MD y el código de autenticación/usuarios.
+- Evidencia: main.js llama AUTH/login y persiste usuario completo en localStorage; Legacy/auth/auth.js compara contraseñas en texto plano y las registra en logs; GOS_CORE CRUD usa Users de GPSpedia, hashPassword es SHA-256 sin salt y verifyPassword acepta fallback plaintext; doPost no aplica autorización central; requestorUsername es controlable por payload.
+- GOS-RV-040: política resuelta: sin round-trips de autenticación entre servicios; frontend para UX; verificación local del contexto firmado en cada límite público y autorización por acción/alcance; mecanismo criptográfico pendiente de prueba Apps Script.
+- GOS-RV-045: crítico pendiente; GOS-Auth será dueño de credenciales y GOS-Admin de usuarios/roles/sectores. F-33 debe definir hoja Usuarios. No migrar/cortar AUTH hasta pruebas piloto y plan no destructivo.
+- Creado investigacion_RBAC_usuarios_GOS_2026-11-30.md; actualizados Auditoria.txt, tareas_pendientes.txt, plan_de_trabajo_gos.md, arquitectura_servicios_GOS.md, matriz y auditoría de revalidación.
+- Sin cambios funcionales, sin despliegues, sin migración de usuarios y sin pruebas runtime.
+- Respaldos previos en el padre e25432ca86e80e0a579a1b1fd664428ca574acc9:
+- arquitectura_servicios_GOS.md: ed9a7c004f7ee37c248d2e2b18e89cd2f7e13632
+- Auditoria.txt: 536ebdafc92a81807d12fccabf4dde5d4aa1b80b
+- tareas_pendientes.txt: e7a001065767083bc922f3173177997256b522f9
+- plan_de_trabajo_gos.md: a4125328b292f851ed827f092fd488ea0894d308
+- checkpoint.md: 7e790af972432b00612d6b182d07a7de07cb6219
+- ChangesLogs.txt: cf23eeb3bcd6a52b8219dcc8910b46d7939e6038
+- matriz_trazabilidad_revalidacion_GOS_2026-11-30.md: dcc37ad6ec518897c51f888af114bd8c8131abd3
+- auditoria_revalidacion_integral_2026-11-30.md: 24644db2cd8c37a71b87299d9bfb19e0f8020f75
+- Registro de commit anterior: e25432ca86e80e0a579a1b1fd664428ca574acc9 (GOS-RV-080/H-102).
+- Siguiente paso: continuar Gate 0, completar matriz de roles/acciones y verificar todas las llamadas que leen/escriben usuarios; después F-33 y harness de autenticación.

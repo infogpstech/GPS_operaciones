@@ -822,3 +822,15 @@ Se verificó el HEAD remoto y diferencia con main (369 commits adelante, 0 atrá
 - Solo documentación; no se modificó código funcional, endpoints, deployments, datos ni main. Sin pruebas runtime.
 - Gate 0 continúa abierto.
 ===============================================================================
+
+
+
+===============================================================================
+2026-11-30 — RESOLUCIÓN DE POLÍTICA RBAC Y REVALIDACIÓN DE USUARIOS
+===============================================================================
+- GOS-RV-040/H-61: se concilia VEINTEAVO con ocho deployments: no round-trips ni introspección remota repetida; sesión frontend para UX; verificación local del contexto firmado en el límite público y autorización por acción/alcance. Primitiva criptográfica pendiente de prueba Apps Script.
+- GOS-RV-045/H-66: se reconfirma dependencia AUTH/Users GPSpedia, comparación de contraseña en texto plano y logs con valores de contraseña, SHA-256 sin salt y fallback plaintext en GOS_CORE.
+- Se documenta propiedad: GOS-Auth para credenciales; GOS-Admin para usuarios/roles/permisos/sectores.
+- Creado investigacion_RBAC_usuarios_GOS_2026-11-30.md y actualizados arquitectura_servicios_GOS.md, Auditoria.txt, tareas_pendientes.txt, plan, matriz y checkpoint.
+- Sin cambios funcionales, sin migración, sin despliegues ni pruebas runtime. Gate 0 y F-33 siguen abiertos.
+===============================================================================

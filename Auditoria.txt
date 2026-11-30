@@ -1177,3 +1177,28 @@ Requisito del usuario registrado como GOS-RV-080: mostrar imagen del vehículo, 
 
 Estado de esta pasada: análisis estático. No se modificó código ni datos, no se ejecutaron pruebas de navegador, Apps Script, Google Sheets/Drive ni pruebas automatizadas. Gate 0 permanece abierto; F-33 no está listo para implementación funcional.
 ================================================================================
+
+
+
+
+================================================================================
+REVALIDACIÓN DE H-61 / H-66 — RBAC, AUTENTICACIÓN Y MIGRACIÓN DE USUARIOS (2026-11-30)
+================================================================================
+### H-61 / GOS-RV-040 — resolución de la contradicción de arquitectura
+La decisión de ocho deployments y el texto vigente de arquitectura_servicios_GOS.md aclaran que la prohibición se refiere a autenticaciones/consultas repetidas entre saltos de servicios, no a confiar ciegamente en parámetros del navegador. Se fija como política: sesión frontend para UX; cada deployment público verifica localmente una sola vez el contexto firmado al entrar y autoriza su acción/alcance; no hace llamadas a GOS-Auth/GPSpedia para introspección en cada request ni revalida entre saltos. GOS-Auth emite el contexto; GOS-Admin administra roles/permisos/sectores. El mecanismo criptográfico queda pendiente de prueba con APIs soportadas de Apps Script. No se implementa aún.
+
+### H-66 / GOS-RV-045 — evidencia ampliada
+- main.js setupAuthListeners (aprox. 2896–2920) ejecuta AUTH/login; el mapa API_ENDPOINTS.AUTH está activo. La implementación de Legacy/auth/auth.js se identifica como GPSpedia-Auth.
+- Legacy/auth/auth.js handleLogin compara el valor de contraseña recibido directamente con la celda; además registra fromSheet y fromClient en el log DEBUG, exponiendo la contraseña almacenada y la recibida. Es un riesgo crítico; no reutilizar ni desplegar este código en GOS.
+- Legacy/auth/auth.js crea SessionToken y escribe tanto la hoja Users externa como ActiveSessions de GPSpedia.
+- main.js AppState.setUser almacena el objeto completo (incluido SessionToken devuelto por AUTH) en localStorage. init() restaura ese objeto y llama showMainView sin validar integridad, firma o vigencia.
+- services/gos/gos-core.js getGpsPediaUsersSheet abre directamente la hoja Users de GPSpedia. handleGetUsersList, getUserRole, handleCreateUser, handleUpdateUser, handleDeleteUser, handleVerifyPassword y handleChangePassword la consumen; create/update escriben y delete elimina filas.
+- Las comprobaciones de rol usan requestorUsername enviado en payload y leen el rol desde la hoja externa; el doPost inspeccionado no aplica una puerta central de autenticación/autorización antes del switch de acciones.
+- initializeSystem crea Roles, Permisos, Sectores y Usuarios_Sectores, pero no crea una hoja Usuarios con credenciales propia en el bloque de esquema inspeccionado.
+- services/gos/gos-core.js hashPassword calcula SHA-256 directo sin salt; verifyPassword acepta también comparación de texto plano. Esto contradice el requisito de salt individual y conserva fallback inseguro.
+- Incompatibilidad funcional: el CRUD GOS escribe hashPassword(password) en la hoja Users externa, pero el login heredado AUTH compara el password recibido en texto plano con el valor de la hoja. No hay contrato consistente de credenciales.
+- El servicio heredado no muestra limitación/bloqueo por intentos fallidos; SESSION_LIMITS limita sesiones simultáneas, no intentos de login.
+
+### Dictamen
+H-61 queda RESUELTO A NIVEL DE POLÍTICA, pero el mecanismo de verificación local debe probarse antes de implementarse. H-66/GOS-RV-045 continúa CRÍTICO y PENDIENTE: retirar dependencia de usuarios GPSpedia, establecer GOS-Auth/GOS-Admin y esquema F-33, hash con salt, bloqueo por intentos y migración controlada. No se declara migración ni corte completado.
+================================================================================

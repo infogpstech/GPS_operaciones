@@ -402,3 +402,26 @@ Esta decisión del usuario complementa y reemplaza cualquier propuesta anterior 
 8. La persistencia compartida respeta propietario único, integridad e idempotencia.
 
 **Estado:** regla arquitectónica aprobada por el usuario; diseño detallado y evaluación de seguridad/Apps Script pendientes. No implica que los ocho deployments ya existan.
+
+
+
+
+## Resolución técnica del conflicto de autenticación — H-61 / GOS-RV-040 (2026-11-30)
+
+La instrucción VEINTEAVO se interpreta junto con la decisión arquitectónica posterior de ocho servicios independientes:
+- El frontend conserva la sesión y los privilegios para navegación/experiencia de usuario; no debe realizar consultas repetidas de validación ni llamadas de autenticación entre saltos internos.
+- El frontend no es una frontera de seguridad: ningún servicio confía en un nombre, rol o sector que llegue sin prueba de integridad desde el navegador.
+- Cada deployment público constituye un punto de entrada independiente. El servicio de entrada aplica una sola verificación local del contexto firmado y autorización de acción/alcance. No consulta GOS-Auth ni GPSpedia para introspección en cada llamada, no encadena servicios de autenticación y no realiza revalidaciones internas redundantes.
+- GOS-Auth es el único emisor del contexto de sesión; GOS-Admin administra roles, permisos y sectores. Los demás servicios consumen claims verificables y aplican únicamente el permiso necesario para su acción.
+- El mecanismo criptográfico concreto debe probarse con APIs soportadas por Apps Script antes de implementarse. No colocar claves privadas/secretos de firma en frontend. No se introducen refresh tokens, sesiones distribuidas ni rondas de autorización servicio-a-servicio.
+- La sesión frontend es una ayuda de UX; la autorización efectiva para operaciones sensibles se deriva de claims verificados y de las reglas del servicio propietario.
+
+Esta interpretación resuelve la contradicción entre "no revalidar sesión entre servicios" y "no confiar en el navegador": elimina round-trips de autenticación, pero conserva una verificación local en el límite de cada request público. Política resuelta; implementación técnica pendiente de prueba.
+
+## Revalidación de GOS-RV-045 — propiedad de usuarios y credenciales
+- GOS-Auth será propietario exclusivo de credenciales, login, hash+salt y bloqueo temporal.
+- GOS-Admin será propietario del CRUD de usuarios, roles, permisos y sectores; no almacena ni verifica contraseñas.
+- Ningún servicio GOS usará AUTH/USERS/WRITE/FEEDBACK de GPSpedia ni leerá/escribirá la hoja Users externa después de la migración.
+- Migración no destructiva y controlada; preservar IDs/relaciones/sectores. No cortar AUTH heredado ni bloquear cuentas hasta probar login de cuentas de prueba y completar el plan de transición.
+- No registrar contraseñas, hashes, salts, tokens ni payloads de credenciales en Logs/Auditoria.
+
