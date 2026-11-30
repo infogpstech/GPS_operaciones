@@ -151,3 +151,14 @@ Premisa confirmada por el usuario (2026-11-30): la carpeta de Drive GOS está va
 - No exponer IDs ni enlaces de recursos Drive/Sheets en esta documentación; conservarlos únicamente en código/configuración autorizada.
 
 La creación de carpetas no autoriza guardar documentos, evidencias, archivos o respaldos en Drive GOS. La política de almacenamiento vigente se mantiene y BackupManager no se considera una solución de respaldo aprobada.
+
+
+## 10. Contrato mínimo obligatorio de cada hoja
+Cada hoja declarada en el esquema de GOS deberá especificar:
+- Columnas y encabezados canónicos, normalizados, completos y únicos.
+- Estilo uniforme de la fila de encabezados, aplicado desde el inicializador y reparable de forma segura.
+- Filtro configurado sobre el rango correcto, sin duplicados.
+- Columna ID propia, única y estable, independiente del número de fila. El método y formato de generación se definen en un contrato central; no usar el índice de fila como identificador.
+- Relaciones con otras tablas, cuando correspondan, declaradas con campos origen/destino, cardinalidad, obligatoriedad y reglas de integridad. Las tablas sin relación deben justificar su independencia.
+
+Estos metadatos deben residir en SchemaRegistry y ser aplicados por FindOrCreate. La inicialización repetida no debe duplicar filtros ni columnas y debe validar unicidad y referencias. El diseño de estilos debe ser legible y consistente en todas las hojas.
