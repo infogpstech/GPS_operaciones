@@ -548,3 +548,18 @@
 - README fue sanitizado para retirar IDs y URLs de recursos y describir servicios GOS/CATALOG con la política actual.
 - No se modificó código funcional ni main. No se ejecutaron pruebas runtime.
 ===============================================================================
+
+
+===============================================================================
+2026-11-30 — CUARTA PASADA: COBERTURA RBAC Y PROPIEDAD DE DATOS
+===============================================================================
+- H-60: navegación general muestra módulos a todos los roles y loadSection no valida permisos; GOS-RV-039.
+- H-61: conflicto entre requisito histórico anti-solicitud-directa y VEINTEAVO frontend-only/sin revalidaciones por servicio; GOS-RV-040 como decisión pendiente.
+- H-62: Agenda y Órdenes muestran asignaciones de otros técnicos del mismo sector; GOS-RV-041.
+- H-63: Asesor puede consultar agenda y órdenes de otras divisiones; GOS-RV-042.
+- H-64: Jefe de División no puede crear cupos en otras divisiones y RBAC restringe edición cruzada sin distinguir autoría; GOS-RV-043.
+- H-65: alias de roles no normalizados; Jefe de División con tilde puede perder privilegios y Supervisor hereda permisos de Asesor; GOS-RV-044.
+- H-66: GOS_CORE utiliza hoja Users externa de GPSpedia para CRUD, roles y contraseñas; login UI usa AUTH heredado. GOS-RV-045.
+- Se actualizaron auditoria_revalidacion_integral_2026-11-30.md, Auditoria.txt, tareas_pendientes.txt y plan_de_trabajo_gos.md.
+- No se modificó código funcional ni main. Pruebas no ejecutadas.
+===============================================================================
