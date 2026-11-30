@@ -968,3 +968,8 @@ Aceptación: endpoint del portal devuelve solo lista blanca de datos públicos; 
 GOS-RV-059 — Implementar ciclo de vida de token del portal.
 Hallazgo: H-81.
 Aceptación: token aleatorio único ligado a orden; acción autorizada de revocar/regenerar con auditoría; token revocado deja de funcionar inmediatamente; expiración configurable si se aprueba; el portal sigue siendo read-only; no exponer tokens en listados generales ni enviarlos a terceros.
+
+
+GOS-RV-060 — Implementar checklists técnicos versionados por servicio/vehículo/OT.
+Hallazgo: H-82.
+Aceptación: plantillas de checklist con versión, vigencia y ámbito; la OT conserva snapshot de la versión usada; pasos obligatorios, evidencia por ítem y responsable/fecha; no cerrar OT si faltan pasos requeridos; una nueva versión no altera OT históricas; pruebas de actualización de plantilla y OT en curso.
