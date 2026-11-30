@@ -1158,3 +1158,12 @@ Continuar la revisión de todos los consumidores de Historial_Estados y Log_Rend
 3. Resolver GOS-RV-040 y el plan seguro de migración de usuarios GOS-RV-045.
 4. Cerrar Gate 0 con evidencia; después iniciar F-33.
 5. Solo después de F-33 e integridad OI/OT, implementar la separación de dominios GOS-RV-076 y el adaptador read-only GOS-RV-077.
+
+
+## Continuidad — precisión del contrato CATALOG y matriz de acciones (2026-11-30)
+- Commit documental anterior de arquitectura: a1872b575980828490eb5ae0010b7cefd5c620c9.
+- Se completó la matriz con las acciones getClients/createClient dentro de GOS-Orders.
+- Se detectó contradicción entre la referencia histórica de nueve consultas/estructuras en GOS-RV-016 y el uso actual de una sola integración CATALOG/getCatalogData.
+- Se creó H-100/GOS-RV-078 para validar el contrato real sin inventar endpoints/campos.
+- No hubo cambios de código ni endpoints; Gate 0 permanece abierto.
+- Siguiente paso: continuar la revalidación Gate 0 pendiente y completar evidencia de contrato CATALOG cuando se disponga de la respuesta real; después F-33.

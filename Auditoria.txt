@@ -1069,3 +1069,18 @@ Diseño documentado en arquitectura_servicios_GOS.md:
 - Se conserva la decisión de modularizar primero con persistencia/locking compartido. Los proyectos Apps Script independientes no comparten automáticamente ScriptLock; no desplegar servicios de escritura separados antes de resolver coordinación global.
 - El diseño no cierra Gate 0, F-33, GOS-RV-040 ni GOS-RV-045. No se modificó código funcional ni se ejecutaron pruebas runtime.
 ================================================================================
+
+
+================================================================================
+ACLARACIÓN DE CONTRATO CATALOG — RECONCILIACIÓN DE GOS-RV-016 (2026-11-30)
+================================================================================
+H-100 MEDIO — El alcance histórico de GOS-RV-016 menciona nueve consultas/estructuras, pero la configuración vigente y los consumidores inspeccionados muestran una integración CATALOG con la acción getCatalogData.
+Evidencia:
+- Utilidades/api-config.js declara una sola clave CATALOG.
+- main.js llama CATALOG/getCatalogData.
+- La solicitud actual del usuario limita CATALOG a consulta de modelos, nombres, imágenes y capacidades técnicas; no autoriza escritura ni endpoints adicionales.
+Riesgo: diseñar rutas/contratos inexistentes, duplicar integración o exponer más datos del catálogo de los necesarios.
+Tarea: GOS-RV-078.
+Aceptación: validar el contrato real de getCatalogData; definir el mapeo de marca/modelo/nombre/imagen y capacidades autorizadas; documentar campos ausentes y no coincidencias; responder Sí/No sin inferir; conservar resultados operativos solo en GOS cuando sea necesario; probar que no se envía ninguna operación mutadora a GPSpedia.
+Estado: pendiente de investigación/contrato real. No se implementó adaptador ni se ejecutaron pruebas runtime.
+================================================================================

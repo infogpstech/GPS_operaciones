@@ -548,3 +548,7 @@ Secuencia y restricciones:
 9. Certificar contratos, regresiones, concurrencia, ausencia de escrituras CATALOG y recuperación de fallos.
 
 Documentación detallada y matriz de acciones: arquitectura_servicios_GOS.md. Tareas nuevas: GOS-RV-076 y GOS-RV-077. Estas tareas no alteran el orden Gate 0 → F-33 → integridad y servicios de dominio.
+
+
+### Reconciliación específica de CATALOG — GOS-RV-078
+La referencia histórica a nueve consultas/estructuras de GOS-RV-016 debe contrastarse con la configuración vigente: una integración CATALOG y la acción getCatalogData. La instrucción actual establece consulta read-only para modelo, nombre, imagen y capacidades técnicas. No crear endpoints ni campos supuestos. La persistencia de resultados operativos, si se requiere, pertenece exclusivamente a GOS. Esta validación precede al adaptador GPSpedia-ReadOnly.

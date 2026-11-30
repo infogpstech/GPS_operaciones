@@ -781,3 +781,10 @@ Se verificó el HEAD remoto y diferencia con main (369 commits adelante, 0 atrá
 - Inventariadas las seis claves de API_ENDPOINTS, los consumidores directos observados y las acciones del monolito GOS_CORE.
 - Documentados H-98/H-99 y GOS-RV-076/GOS-RV-077.
 - No hubo cambios funcionales, cambios de endpoint ni pruebas runtime. Gate 0 continúa abierto.
+
+
+## [Architecture clarification] - 2026-11-30 (Contrato CATALOG)
+- Se completó el mapeo de clientes dentro de GOS-Orders.
+- Se registró la discrepancia de GOS-RV-016 frente a la integración vigente CATALOG/getCatalogData.
+- Nuevo hallazgo H-100/GOS-RV-078: validar contrato real read-only de modelos, nombre, imagen y capacidades sin inventar endpoints.
+- Sin cambios funcionales ni pruebas runtime.

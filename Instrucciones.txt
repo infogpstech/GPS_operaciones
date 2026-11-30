@@ -5535,3 +5535,7 @@ Interpretación y continuidad:
 - GOS_CORE permanece como backend monolítico/transitorio. La separación lógica se hará con persistencia, IDs, integridad e idempotencia compartidos; no separar despliegues de escritura hasta resolver coordinación de concurrencia entre proyectos Apps Script.
 - Mantener Gate 0 abierto; no implementar ni desplegar servicios funcionales antes de cumplir las dependencias documentadas.
 ================================================================================
+
+
+ACLARACIÓN DE VIGENCIA — CONTRATO CATALOG (2026-11-30)
+La referencia histórica a nueve consultas/estructuras de GOS-RV-016 no autoriza inventar endpoints. La integración vigente observada en el código es CATALOG/getCatalogData. El alcance actual se limita a consultar modelos, nombres, imágenes y capacidades técnicas autorizadas, en modo read-only. Los resultados que deban conservarse operativamente pertenecen a GOS. Cualquier campo o acción adicional debe verificarse contra el contrato real antes de implementarse.

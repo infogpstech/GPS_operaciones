@@ -1159,3 +1159,25 @@ REVALIDACIÓN DE ESTA SESIÓN — 2026-11-30
 - [ ] Completar auditoría de consumidores y despliegues de services/GPSpedia/catalog.js.
 - [ ] Cerrar Gate 0; F-33 sigue siendo el primer gate técnico posterior.
 ================================================================================
+
+
+GOS-RV-078 — Reconciliar y certificar el contrato único CATALOG read-only.
+Hallazgo: H-100.
+Alcance:
+- Revalidar GOS-RV-016, que conserva una referencia histórica a nueve consultas/estructuras.
+- Contrastar esa referencia con el endpoint CATALOG y la acción getCatalogData actualmente configurados y consumidos.
+- Definir el mapeo permitido de marca, modelo/nombre, imagen y capacidades técnicas requeridas.
+- Encapsular la respuesta mediante un adaptador read-only para que GOS no dependa de estructuras internas del catálogo.
+Restricciones:
+- No inventar endpoints, URLs, acciones ni campos.
+- No registrar ni modificar datos en GPSpedia.
+- No mostrar notas técnicas internas.
+- Guardar en GOS cualquier resultado operativo que deba persistirse.
+Aceptación:
+- Contrato basado en respuesta real verificada de CATALOG.
+- Modelos disponibles con nombre e imagen correctos.
+- Capacidades únicamente Sí/No y solo cuando exista dato confirmado.
+- Casos sin coincidencia, imagen ausente, respuesta incompleta, error de red y datos contradictorios cubiertos por pruebas.
+- Evidencia de cero escrituras externas.
+Dependencias: GOS-RV-016, GOS-RV-077 y cierre de Gate 0/F-33.
+Estado: PENDIENTE DE CONTRATO Y PRUEBAS.

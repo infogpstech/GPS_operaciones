@@ -232,9 +232,12 @@ La existencia de estos componentes no autoriza nuevas hojas ni cambios de esquem
 - No se copiará ni desplegará el código fuente de GPSpedia dentro de GOS para simular una integración.
 
 **Estado observado**
+- `Utilidades/api-config.js` declara una sola integración CATALOG y el frontend inspeccionado invoca la acción `getCatalogData`; no se verificaron nueve endpoints CATALOG.
+- GOS-RV-016 contiene una referencia histórica a nueve consultas/estructuras. Debe reconciliarse con el contrato real de CATALOG y con la instrucción actual del usuario; no inventar nueve URLs ni acciones.
 - El frontend obtiene `getCatalogData` directamente y `ConsultasEngine` trabaja sobre los datos recibidos.
 - El handler `getTechnicalConsultation` de GOS_CORE fue identificado en auditoría como una respuesta simulada/local; no es una consulta CATALOG válida.
 - El contrato exacto de campos para imagen, modelo y capacidades debe validarse con respuestas reales de CATALOG antes de implementar el adaptador.
+- Los resultados de consulta que deban conservarse por razones operativas se registran únicamente en GOS; no se escriben en CATALOG.
 
 ## 6. Topología de despliegue y protección de datos
 
