@@ -337,8 +337,8 @@ Se reemplazaron los enunciados activos que todavía decían que Drive GOS estaba
 
 ## 16. Estado actualizado de Gate 0
 
-- Hallazgos de revalidación registrados: H-01 a H-68 en el expediente acumulado y auditorías vinculadas.
-- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-047; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
+- Hallazgos de revalidación registrados: H-01 a H-69 en el expediente acumulado y auditorías vinculadas.
+- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-048; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
 - Gate 0: EN CURSO, no cerrado.
 - F-33: no implementado; es el primer gate técnico.
 - Cambios de código funcional: ninguno.
@@ -421,3 +421,7 @@ Se verificó que la firma se guarda en OT pero el portal la busca en OI, y que e
 ### H-69 — Reporte mensual de horas extra no se genera automáticamente ni se actualiza
 **Severidad alta.** El requisito indica generación automática el primer día de cada mes. No se encontró trigger de tiempo en el proyecto; `handleGetOvertimeReport()` calcula el reporte solo cuando un usuario lo solicita. Al persistirlo, comprueba si ya existe cualquier fila para el mes y, si existe, no actualiza los valores aunque se corrijan eventos de origen. La consulta puede devolver datos recalculados mientras la hoja conserva datos antiguos. Implementar generación programada o mecanismo equivalente de cierre mensual, idempotente y versionado; definir cuándo el periodo queda cerrado y cómo se corrigen registros.
 
+
+
+### Horas extra — H-69
+La lectura de VEINTEAVO exige generación mensual automática. El backend solo genera al solicitarlo y no refresca la hoja si ya existe el mes. Se añadió GOS-RV-048.
