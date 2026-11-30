@@ -451,3 +451,13 @@ F-31 — Validar y priorizar investigación de plataformas FSM y capacidades OSS
 - Comparar APIs gratuitas y autoalojables, validar cuotas/políticas/continuidad, descartar dependencias críticas sin alternativa de continuidad.
 - Definir requisitos finales, dependencias y fases antes de implementación.
 - Dependencias: almacenamiento de evidencia aprobado, evaluación de GPS y arquitectura de sincronización.
+
+
+F-32 — Autonomía tecnológica, configuración central y documentación de estructura
+- Evaluar y desarrollar motores/librerías internas (OCR, rutas, asignación, reglas, datos, evidencias) con código abierto como referencia, sin asumir dependencias externas obligatorias.
+- Evitar APIs/servicios de pago o limitados como dependencia crítica; evaluar licencias, costos, cuotas, privacidad, mantenimiento, alternativas y autohospedaje.
+- Crear y mantener arquitectura_estructura_GOS.md: jerarquía real de carpetas, hojas de cálculo, nombres exactos de pestañas, número de columnas, nombres y significado de columnas, formatos, reglas, dependencias y estado de verificación.
+- Auditar la hoja real de GOS y definir una pestaña dedicada a CONFIGURACIÓN para centralizar parámetros operativos (duraciones, horarios, rutas, sectores, reglas, tolerancias, alertas, checklists, etc.) evitando constantes operativas dispersas en código.
+- Validar configuración, defaults, permisos y trazabilidad. No almacenar secretos en la hoja.
+- Documentar y validar almacenamiento de evidencias sin Drive.
+- No declarar esquemas, estructura o componentes como implementados hasta verificarlos.
