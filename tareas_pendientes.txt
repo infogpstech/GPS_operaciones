@@ -943,3 +943,8 @@ Aceptación: cambios de preferencias locales se guardan en Configuracion con ám
 GOS-RV-054 — Hacer explícitos y autoritativos los IDs oficiales de Spreadsheet y Drive GOS.
 Hallazgo: H-75.
 Aceptación: CONFIG usa los IDs oficiales suministrados como fuente de verdad en código; eliminar overrides silenciosos de Script Properties o validarlos explícitamente contra configuración aprobada; no depender de acceso ChatGPT-Google para implementar; el bootstrap falla de forma clara si falta configuración o apunta a CATALOG; pruebas mock verifican IDs usados y destinos permitidos.
+
+
+GOS-RV-055 — Validar alta de clientes y prevenir duplicados.
+Hallazgo: H-76.
+Aceptación: nombre y campos mínimos requeridos según tipo de cliente; RTN/teléfono/correo normalizados; detectar duplicados con reglas explícitas; reintentos idempotentes no crean doble registro; toda fila recibe ID estable desde F-33; pruebas con campos vacíos, datos parciales, RTN/teléfono duplicados y clientes legítimamente distintos.
