@@ -2457,8 +2457,19 @@ function handleGetSavedSignatures() {
 }
 
 function doPost(e) {
+  let scriptLock = null;
+  let lockAcquired = false;
+
   try {
     const request = JSON.parse(e.postData.contents);
+
+    // Las demás acciones pueden escribir o inicializar hojas.
+    // getOrders también actualiza expiraciones y retrasos; por eso no se excluye.
+    if (request.action !== 'getTechnicalConsultation') {
+      scriptLock = LockService.getScriptLock();
+      scriptLock.waitLock(10000);
+      lockAcquired = true;
+    }
     let response;
 
     switch (request.action) {
@@ -2518,6 +2529,14 @@ function doPost(e) {
     return ContentService.createTextOutput(JSON.stringify(response)).setMimeType(ContentService.MimeType.TEXT);
   } catch (error) {
     return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: error.message })).setMimeType(ContentService.MimeType.TEXT);
+  } finally {
+    if (lockAcquired && scriptLock) {
+      try {
+        scriptLock.releaseLock();
+      } catch (releaseError) {
+        console.error("Error al liberar LockService:", releaseError);
+      }
+    }
   }
 }
 

@@ -374,3 +374,10 @@
 - Centralizada la implementación del portal en Interfaces/HTML/portal.html.
 - Conservada portal.html en la raíz como redirector compatible con enlaces QR preexistentes, preservando parámetros de consulta.
 - Se mantiene pendiente la eliminación del duplicado de despachador hasta confirmar consumidores.
+
+
+### Control de concurrencia backend — inicio de tarea 2.1
+- Inventariados 91 puntos de escritura en services/gos/gos-core.js.
+- Añadido LockService central en doPost con waitLock(10000) y liberación en finally.
+- Se protegen también handlers de lectura con efectos de inicialización/escritura indirecta.
+- Pendientes pruebas automatizadas y prueba real concurrente en Apps Script.

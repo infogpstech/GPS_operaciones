@@ -82,3 +82,13 @@ Actualizar checkpoint.md en cada commit posterior de v1_work.
 - Se convirtió portal.html raíz en redirector hacia Interfaces/HTML/portal.html, preservando query y hash; la ruta QR raíz no se elimina.
 - Pendiente probar el redirect en el hosting real y comprobar el portal con un token válido.
 - Próximo paso: inventariar todas las escrituras en gos-core.js antes de aplicar LockService; continuar verificando consumidores del despachador duplicado.
+
+
+## Continuidad después del commit 350e15b7ab210377214bd8ce78faea7b4c1681b0
+- Se centralizó el portal público en Interfaces/HTML/portal.html y se preservó /portal.html como redirector QR-safe.
+- Se inició tarea 2.1 tras inventariar 91 puntos de escritura en services/gos/gos-core.js.
+- doPost ahora adquiere LockService.getScriptLock() con waitLock(10000) para todas las acciones excepto getTechnicalConsultation (handler actualmente puro).
+- El bloqueo se libera en finally, también ante excepciones.
+- Riesgo conocido: serialización de consultas que pueden inicializar hojas; revisar rendimiento y no excluir getters con efectos secundarios.
+- Pendiente ejecutar node --check y pruebas automatizadas de éxito, excepción y timeout; la prueba real de concurrencia requiere Apps Script.
+- Próximo paso exacto: validar este cambio; luego continuar con autenticación por tokens y hash seguro, sin saltar la migración de sesiones.

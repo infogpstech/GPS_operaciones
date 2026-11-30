@@ -407,3 +407,34 @@ Decisión técnica: mantener la ruta pública raíz para no invalidar QR existen
 Pruebas pendientes: abrir enlaces QR reales en hosting, verificar query params, token y carga de CSS/API. No se elimina la ruta pública raíz.
 Estado del duplicado de despachador: pendiente. Ambos archivos comparten blob SHA 70033b3f818457f8f6ea37e982b95868638f1774, pero falta identificar consumidores de Apps Script antes de retirar uno.
 ================================================================================
+
+
+================================================================================
+AUDITORÍA DE CONCURRENCIA — IMPLEMENTACIÓN CENTRALIZADA DE LOCKSERVICE
+================================================================================
+Fecha: 2026-11-29
+Archivo auditado: services/gos/gos-core.js (f5b9640b31896c4e7e383f6f1b7af4872a7e7b27)
+Evidencia previa:
+- 91 puntos de escritura detectados mediante appendRow, setValue, setValues, deleteRow, createFolder y createFile.
+- Los puntos de escritura están distribuidos entre inicialización, órdenes, asignación, estadísticas, logs, Drive, clientes, usuarios, recepción, firmas, OT, bloqueos, expiración y reprogramación.
+- doPost es el punto común de entrada de las acciones GOS.
+- Varias acciones nominalmente GET también mutan: getOrders ejecuta checkAndExpireDrafts y checkAndUpdateJobDelays; getSystemConfig puede inicializar hojas y parámetros; getOvertimeReport persiste datos; otros handlers pueden crear hojas mediante findOrCreateSheet.
+Decisión:
+- Se incorpora un bloqueo central en doPost para todas las acciones salvo getTechnicalConsultation, que en su implementación actual solo transforma datos recibidos y no escribe.
+- Se usa LockService.getScriptLock() y waitLock(10000).
+- El lock se libera en finally, incluso si el handler falla; el error de liberación se registra sin ocultar la respuesta original.
+- getOrders y las acciones de lectura con posibles efectos de inicialización permanecen protegidas.
+Alcance:
+- Protege todas las acciones expuestas por doPost, incluidas escrituras en Sheets y Drive.
+- doGet solo devuelve un mensaje de salud y no escribe.
+- Las funciones internas no deben invocarse desde futuros triggers o entradas alternas sin pasar por un wrapper de lock equivalente.
+Riesgo/limitación:
+- El enfoque central serializa también consultas GOS que pueden inicializar hojas; esto evita condiciones de carrera en findOrCreateSheet, pero puede aumentar latencia. Una optimización posterior deberá separar lecturas puras de inicialización/escritura con pruebas.
+Pruebas requeridas:
+- sintaxis Node
+- adquisición del lock con timeout de 10,000 ms
+- liberación después de éxito y excepción
+- timeout sin ejecutar handler
+- exclusión de getTechnicalConsultation
+- prueba real concurrente en Apps Script pendiente
+================================================================================

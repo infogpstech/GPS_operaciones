@@ -265,3 +265,16 @@ ACTUALIZACIÓN DE ESTADO — SANEAMIENTO DEL PORTAL 2026-11-29
 - .gitignore agregado en commit previo; python_server.log eliminado.
 - Duplicado de despachador y respaldos .bkp permanecen pendientes de análisis de consumidores y limpieza.
 ================================================================================
+
+
+================================================================================
+ACTUALIZACIÓN DE ESTADO — TAREA 2.1 LOCKSERVICE 2026-11-29
+================================================================================
+- Se identificaron 91 puntos de escritura en gos-core.js.
+- Se añadió protección central en doPost para todas las acciones salvo getTechnicalConsultation, que actualmente es una transformación pura sin escrituras.
+- waitLock(10000) aplica el timeout requerido.
+- releaseLock() se ejecuta desde finally.
+- Las acciones getOrders/getSystemConfig y demás consultas con posibles escrituras indirectas también quedan protegidas.
+- Pruebas unitarias de lock y prueba real de concurrencia en Apps Script pendientes.
+Estado: IMPLEMENTACIÓN INICIADA; no marcar como certificada hasta completar pruebas.
+================================================================================
