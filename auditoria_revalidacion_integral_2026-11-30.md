@@ -337,8 +337,8 @@ Se reemplazaron los enunciados activos que todavía decían que Drive GOS estaba
 
 ## 16. Estado actualizado de Gate 0
 
-- Hallazgos de revalidación registrados: H-01 a H-63 en el expediente acumulado y auditorías vinculadas.
-- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-042; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
+- Hallazgos de revalidación registrados: H-01 a H-64 en el expediente acumulado y auditorías vinculadas.
+- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-043; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
 - Gate 0: EN CURSO, no cerrado.
 - F-33: no implementado; es el primer gate técnico.
 - Cambios de código funcional: ninguno.
@@ -382,3 +382,7 @@ La lectura del requisito de rol confirma que Asesor solo puede gestionar cupos/�
 ### H-64 — Jefe de División no puede crear cupos en cualquier división y su edición cruzada es demasiado restrictiva
 **Severidad media-alta.** El requisito permite al Jefe crear cupos en cualquier división, pero el campo `order-sector` está oculto y `renderOrderForm()` lo fija siempre a `AppState.user.Sector`; no existe selector de división para este rol en el formulario. Además, `RBAC.canEditCupo()` rechaza cualquier orden cuyo sector no sea el del Jefe, sin distinguir si el cupo fue creado por un asesor de otra división (caso que sí debe protegerse) o por otro actor/caso autorizado. Implementar alcance diferenciado por rol, división y creador del cupo.
 
+
+
+### Cobertura de Jefe de División — H-64
+Se contrastó la regla de privilegios con el formulario de órdenes y RBAC. El formulario fija la división al sector del usuario y la autorización de edición no distingue la autoría del cupo. Se añadió GOS-RV-043.
