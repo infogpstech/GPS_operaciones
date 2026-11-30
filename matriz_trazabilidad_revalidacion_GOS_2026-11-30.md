@@ -61,7 +61,7 @@
 
 | Función | Estado | Hallazgos/tareas principales |
 |---|---|---|
-| F-31 Investigación FSM | Parcial | Benchmark comparable/fuentes vivas pendientes — GOS-RV-020 |
+| F-31 Investigación FSM | Parcial | Comparación funcional existe; faltan reseñas actuales y precios/planes verificados — GOS-RV-020, 062 |
 | F-32 Autonomía/configuración | Parcial | Parámetros dispersos y configuración UI no persistente — GOS-RV-050, 053 |
 | F-33 Esquema declarativo | No implementado | 17 vs 28 hojas, headers/IDs/relaciones/migraciones y harness — GOS-RV-005, 037, 054 |
 | F-34 Consola despacho | Parcial | Dashboard/Agenda separados; falta vista única por estados, filtros y acciones — GOS-RV-010, 039, 061 |
@@ -127,3 +127,7 @@
 
 ### Adenda — F-37
 La búsqueda de `checklist` en `gos-core.js`, `main.js` y motores de negocio solo encontró la lista fotográfica/calidad. No existe checklist técnico versionado por OT; GOS-RV-060 es la tarea correctiva.
+
+
+### Adenda — F-31 y almacenamiento
+El benchmark funcional de seis plataformas está documentado; falta la muestra comparable de reseñas comerciales y precios/planes vigentes (GOS-RV-062). El plan de investigación fue corregido: Drive oficial GOS permite evidencias y respaldos; CATALOG read-only.
