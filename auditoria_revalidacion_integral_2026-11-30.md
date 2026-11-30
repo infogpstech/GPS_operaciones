@@ -283,3 +283,14 @@ El requisito CATORCEAVO sí aparece en `Instrucciones.txt` dentro del bloque `TA
 ### H-54 — Centro de notificaciones no consume ni gestiona la tabla Notificaciones
 **Severidad alta.** El backend `handleSendNotification()` solo agrega filas a `Notificaciones`; no existe handler `getNotifications`, actualización de estado, destinatario, lectura, caducidad o deduplicación. `updateNotifications()` en frontend consulta `getOrders` cada 30 segundos y reconstruye una lista temporal a partir de tres condiciones (retraso, espera >40 min y citas próximas). El botón de limpiar borra únicamente el array local. Los avisos que el backend registra no llegan al usuario y desaparecen al recargar. Implementar un contrato persistente de notificaciones con destinatario, prioridad, estado leído, caducidad y deduplicación.
 
+
+
+### H-55 — Parser de Google Maps no resuelve enlaces cortos y ubicaciones guardadas no se actualizan
+**Severidad media-alta.** El frontend acepta cadenas que contienen `goo.gl/maps` y `maps.app.goo.gl`, pero `parseGoogleMapsLink()` solo extrae coordenadas presentes en el texto mediante expresiones `@lat,lng`, `query=` o `q=`; un enlace corto normalmente requiere resolver redirección y termina sin coordenadas. En backend, guardar un nombre ya existente solo incrementa `Usos` y `Historial`; no actualiza dirección, coordenadas ni división, por lo que una ubicación corregida permanece obsoleta. La regla de proximidad actual solo detecta distancias entre 50 y 100 m, no coincidencias menores. Definir tolerancia geográfica y resolver enlaces cortos con un flujo compatible y seguro.
+
+### H-56 — Indisponibilidad acepta rangos de fechas inconsistentes y duplicados
+**Severidad media-alta.** El formulario exige fechas y técnico, pero no impide que `Fecha Fin` sea anterior a `Fecha Inicio`. `handleSaveUnavailability()` solo comprueba que los tres valores existan; no valida orden de fechas, retorno horario válido, técnico existente en la división ni solapamientos/duplicados. Los registros se insertan como Activo sin una operación de edición/cancelación demostrada. Un rango inválido puede no bloquear al técnico o generar bloqueos incoherentes.
+
+### H-57 — Clasificación de viajes se basa en listas de ciudades y no usa la división recibida
+**Severidad media.** `classifyTravel(direccion, division)` no utiliza el parámetro `division`; clasifica por coincidencia de subcadenas con listas estáticas de ciudades. No calcula distancia, tiempo de ruta ni contexto de sector. La misma ciudad/dirección puede clasificarse igual desde cualquier división, y un texto que contenga una ciudad como parte de otro nombre puede dar un falso positivo. Definir reglas por origen/destino y validar con rutas reales del país.
+
