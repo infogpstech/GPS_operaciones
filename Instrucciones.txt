@@ -5539,3 +5539,13 @@ Interpretación y continuidad:
 
 ACLARACIÓN DE VIGENCIA — CONTRATO CATALOG (2026-11-30)
 La referencia histórica a nueve consultas/estructuras de GOS-RV-016 no autoriza inventar endpoints. La integración vigente observada en el código es CATALOG/getCatalogData. El alcance actual se limita a consultar modelos, nombres, imágenes y capacidades técnicas autorizadas, en modo read-only. Los resultados que deban conservarse operativamente pertenecen a GOS. Cualquier campo o acción adicional debe verificarse contra el contrato real antes de implementarse.
+
+
+REGLA ARQUITECTÓNICA APROBADA POR EL USUARIO — SERVICIOS INDEPENDIENTES Y ROUTER CENTRAL (2026-11-30)
+- Cada uno de los ocho servicios GOS es independiente, con deployment y URL propios de Apps Script.
+- El frontend utiliza un enrutador central único que contiene el mapa de URLs; la UI y los motores no llaman endpoints directamente.
+- CATALOG es una integración externa separada y exclusivamente read-only.
+- Evitar tokens y validaciones de seguridad repetitivos entre servicios que aumenten latencia; no omitir autenticación/autorización en los límites de entrada y operaciones sensibles.
+- No almacenar secretos en el frontend ni asumir que una URL pública es una frontera de seguridad.
+- Cada servicio tiene responsabilidad y propietario de datos claros. Apps Script no comparte ScriptLock entre deployments: resolver coordinación real de escrituras antes de permitir operaciones concurrentes que afecten datos compartidos.
+- Esta regla sustituye la propuesta previa de mantener GOS_CORE como destino permanente o de aplazar sin fecha la independencia física. La migración debe ser gradual y probada.

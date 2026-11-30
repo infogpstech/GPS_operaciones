@@ -788,3 +788,11 @@ Se verificó el HEAD remoto y diferencia con main (369 commits adelante, 0 atrá
 - Se registró la discrepancia de GOS-RV-016 frente a la integración vigente CATALOG/getCatalogData.
 - Nuevo hallazgo H-100/GOS-RV-078: validar contrato real read-only de modelos, nombre, imagen y capacidades sin inventar endpoints.
 - Sin cambios funcionales ni pruebas runtime.
+
+
+## [Architecture decision] - 2026-11-30 (Servicios independientes / ServiceRouter)
+- Registrada regla del usuario: ocho servicios GOS con deployments y URLs independientes.
+- Frontend centraliza el mapa de URLs en un único ServiceRouter; UI/motores no invocan endpoints directamente.
+- CATALOG queda como integración externa read-only.
+- Se evita autenticación/token redundante por salto, manteniendo autorización en límites sensibles y sin secretos frontend.
+- Añadida tarea GOS-RV-079/H-101. Sin cambios funcionales ni despliegues.

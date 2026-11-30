@@ -552,3 +552,7 @@ Documentación detallada y matriz de acciones: arquitectura_servicios_GOS.md. Ta
 
 ### Reconciliación específica de CATALOG — GOS-RV-078
 La referencia histórica a nueve consultas/estructuras de GOS-RV-016 debe contrastarse con la configuración vigente: una integración CATALOG y la acción getCatalogData. La instrucción actual establece consulta read-only para modelo, nombre, imagen y capacidades técnicas. No crear endpoints ni campos supuestos. La persistencia de resultados operativos, si se requiere, pertenece exclusivamente a GOS. Esta validación precede al adaptador GPSpedia-ReadOnly.
+
+
+### Topología obligatoria — GOS-RV-079 (decisión del usuario, 2026-11-30)
+La propuesta anterior de modularizar primero dentro de un backend único queda reemplazada como topología final. Los ocho dominios deben tener deployments Apps Script independientes y administrarse desde un único ServiceRouter frontend que concentra sus URLs. La UI y los motores no deben invocar servicios directamente ni almacenar URLs. CATALOG se configura aparte en el mismo router como integración read-only. Evitar tokens y validaciones redundantes entre saltos; mantener controles de acceso en los límites sensibles sin secretos en frontend. Resolver explícitamente coordinación de escrituras entre deployments, ya que ScriptLock no es compartido. La migración se ejecuta gradualmente, respetando Gate 0 y F-33.

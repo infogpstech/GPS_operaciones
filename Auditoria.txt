@@ -1084,3 +1084,27 @@ Tarea: GOS-RV-078.
 Aceptación: validar el contrato real de getCatalogData; definir el mapeo de marca/modelo/nombre/imagen y capacidades autorizadas; documentar campos ausentes y no coincidencias; responder Sí/No sin inferir; conservar resultados operativos solo en GOS cuando sea necesario; probar que no se envía ninguna operación mutadora a GPSpedia.
 Estado: pendiente de investigación/contrato real. No se implementó adaptador ni se ejecutaron pruebas runtime.
 ================================================================================
+
+
+================================================================================
+DECISIÓN ARQUITECTÓNICA APROBADA — SERVICIOS INDEPENDIENTES Y ROUTER CENTRAL (2026-11-30)
+================================================================================
+H-101 — La topología debe reflejar ocho servicios GOS independientes y administrados desde un único enrutador frontend.
+Decisión del usuario:
+- Cada servicio tiene su propio deployment y URL de Google Apps Script.
+- El frontend centraliza el mapa de URLs y dirige las operaciones a cada servicio.
+- La comunicación entre servicios no debe agregar tokens ni controles repetitivos que incrementen innecesariamente el tiempo de respuesta.
+Criterio técnico:
+- No se omite autorización de operaciones sensibles ni se guardan secretos en frontend.
+- La identidad/autorización se resuelve en los límites definidos; no repetir validaciones por cada salto.
+- Los deployments independientes no comparten ScriptLock; la coordinación de escrituras debe resolverse explícitamente.
+Tarea: GOS-RV-079.
+Aceptación:
+1. Un único ServiceRouter frontend contiene el mapa de URLs.
+2. UI y motores no contienen URLs de servicios ni llamadas directas.
+3. Ocho deployments independientes, cada uno con configuración y ciclo propio.
+4. Sin tokens/validaciones redundantes por salto; controles adecuados en el punto de entrada.
+5. Pruebas de latencia, round-trips, permisos, aislamiento y concurrencia.
+6. CATALOG separado y read-only.
+Estado: DECISIÓN APROBADA; implementación y evaluación técnica pendientes.
+================================================================================

@@ -343,3 +343,42 @@ La asignación siguiente es preliminar y sirve para preparar contratos. No autor
 - Confirmar consumidores/deployments de services/GPSpedia/catalog.js antes de retirarlo.
 - Aprobar la estrategia de coordinación de escrituras antes de separar despliegues.
 
+
+
+## 12. Regla obligatoria: servicios independientes y enrutador central frontend
+
+Esta decisión del usuario complementa y reemplaza cualquier propuesta anterior de mantener GOS_CORE como endpoint único o posponer indefinidamente la independencia física de los servicios.
+
+### Topología requerida
+- Los ocho servicios GOS-Auth, GOS-Admin, GOS-Orders, GOS-Scheduler, GOS-Dispatch, GOS-Reception, GOS-Files y GOS-Reports son servicios independientes.
+- Cada servicio se administra y despliega por separado en su propio proyecto/deployment de Google Apps Script y tiene su propia URL, ciclo de versión, configuración y responsabilidad.
+- El frontend consume los servicios a través de un único enrutador central (ServiceRouter/API Router).
+- El enrutador central es el único módulo frontend que conoce y mantiene el mapa de URLs de Apps Script. Los módulos de interfaz llaman operaciones lógicas tipadas al enrutador, nunca construyen URLs ni llaman endpoints directamente.
+- La URL de CATALOG se registra también en el enrutador, bajo un adaptador externo de solo lectura y claramente separado de las rutas GOS.
+- No colocar secretos, claves privadas ni credenciales privilegiadas en el frontend. Las URLs de deployment son configuración, no secretos.
+
+### Comunicación y latencia
+- No exigir intercambio repetitivo de tokens, renovación de sesión ni autenticación redundante en cada salto entre servicios GOS.
+- No agregar middleware, consultas de permisos duplicadas ni round-trips de seguridad en cada llamada interna si ya se resolvió la identidad y autorización en el punto de entrada correspondiente.
+- Usar contratos request/response compactos, timeouts razonables, manejo explícito de errores y evitar llamadas encadenadas cuando una operación pueda resolverse en una sola llamada al servicio propietario.
+- La autenticación del usuario y autorización de acciones sensibles se resuelven en el límite de entrada definido por GOS-Auth/GOS-Admin. La autorización no se omite; se evita repetirla innecesariamente.
+- Dado que deployments independientes de Apps Script pueden ser accesibles por URL pública, no se asumirá que el frontend o una URL difícil de adivinar constituyen una frontera de seguridad. Antes de habilitar datos/acciones sensibles se debe definir un mecanismo de confianza de bajo costo y verificable. No se debe inventar una red privada entre deployments que Apps Script no proporciona.
+- La decisión de no usar tokens repetitivos entre servicios no autoriza exponer operaciones administrativas, datos personales o escrituras sin controles de acceso. Si la plataforma requiere un contexto de identidad, debe evaluarse una validación única en el gateway/servicio de entrada o un mecanismo de sesión de baja latencia, no validaciones redundantes por cada servicio.
+
+### Persistencia y coordinación
+- Cada servicio es independiente en despliegue y responsabilidad, pero los datos compartidos mantienen propietario único, contratos de escritura, IDs e idempotencia.
+- La independencia de despliegue no significa que cada servicio pueda escribir libremente en cualquier hoja. Se respetan los propietarios de entidades y la coordinación transaccional definida.
+- Apps Script no comparte automáticamente ScriptLock entre proyectos distintos. Antes de habilitar escrituras concurrentes entre deployments se requiere un coordinador compartido real o una estrategia de escritura propietaria que evite carreras, IDs duplicados y estados parciales.
+- No mantener GOS_CORE como destino permanente del frontend. Su retiro será gradual, una vez migradas y verificadas las operaciones en los ocho servicios independientes.
+
+### Criterios de aceptación
+1. Existe un único módulo central frontend que mantiene las URLs y enruta las acciones.
+2. Ningún componente de UI ni motor de negocio usa URLs hardcodeadas de servicios.
+3. Cada servicio tiene deployment, URL y ciclo de versión independientes.
+4. Las llamadas entre servicios no realizan autenticaciones/tokens redundantes en cada salto.
+5. Los puntos de entrada sensibles sí aplican autorización apropiada, sin exponer secretos en frontend.
+6. Se prueba latencia y número de round-trips antes/después, además de permisos y aislamiento.
+7. CATALOG permanece read-only y no se mezcla con los ocho servicios GOS.
+8. La persistencia compartida respeta propietario único, integridad e idempotencia.
+
+**Estado:** regla arquitectónica aprobada por el usuario; diseño detallado y evaluación de seguridad/Apps Script pendientes. No implica que los ocho deployments ya existan.

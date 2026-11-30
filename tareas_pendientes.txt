@@ -1181,3 +1181,25 @@ Aceptación:
 - Evidencia de cero escrituras externas.
 Dependencias: GOS-RV-016, GOS-RV-077 y cierre de Gate 0/F-33.
 Estado: PENDIENTE DE CONTRATO Y PRUEBAS.
+
+
+GOS-RV-079 — Implementar arquitectura de ocho servicios Apps Script independientes con enrutador central frontend.
+Hallazgo: H-101.
+Decisión aprobada por el usuario:
+- GOS-Auth, GOS-Admin, GOS-Orders, GOS-Scheduler, GOS-Dispatch, GOS-Reception, GOS-Files y GOS-Reports se despliegan y administran independientemente.
+- El frontend centraliza todas las URL en ServiceRouter/API Router; la UI y motores llaman operaciones lógicas.
+- No agregar intercambio repetitivo de tokens ni validaciones redundantes entre servicios que eleven latencia.
+Alcance:
+- Definir contrato uniforme de request/response, catálogo de rutas, timeouts, errores y versionado.
+- Diseñar despliegue/configuración independiente de cada servicio.
+- Migrar gradualmente consumidores desde GOS_CORE.
+- Mantener CATALOG como ruta externa separada y read-only.
+- Definir propietarios de datos, coordinación de escrituras e idempotencia.
+Restricciones:
+- No poner secretos en frontend.
+- No considerar URL pública como control de acceso.
+- No eliminar controles de autorización en operaciones sensibles; evitar repetición por salto.
+- No asumir que ScriptLock se comparte entre proyectos Apps Script.
+Aceptación: ocho deployments independientes; único router central frontend; cero URLs hardcodeadas en UI/motores; cero escrituras CATALOG; pruebas de latencia, round-trips, permisos, concurrencia y regresión.
+Dependencias: Gate 0, F-33, GOS-RV-040/045, GOS-RV-076 y GOS-RV-078. El diseño de seguridad de baja latencia se valida antes de habilitar endpoints sensibles.
+Estado: DECISIÓN APROBADA; IMPLEMENTACIÓN PENDIENTE.

@@ -1167,3 +1167,16 @@ Continuar la revisión de todos los consumidores de Historial_Estados y Log_Rend
 - Se creó H-100/GOS-RV-078 para validar el contrato real sin inventar endpoints/campos.
 - No hubo cambios de código ni endpoints; Gate 0 permanece abierto.
 - Siguiente paso: continuar la revalidación Gate 0 pendiente y completar evidencia de contrato CATALOG cuando se disponga de la respuesta real; después F-33.
+
+
+## Continuidad — regla de independencia de servicios y enrutador central (2026-11-30)
+- HEAD verificado al iniciar esta actualización: 80bd5e132cc90cbf2ece752e99153c12499e1aa2 en v1_work.
+- Regla nueva aprobada por el usuario: los ocho servicios GOS son independientes, cada uno con deployment y URL Apps Script propios.
+- El frontend utiliza un único ServiceRouter que mantiene las URL y enruta acciones; UI y motores no llaman endpoints directamente.
+- CATALOG es ruta externa separada, exclusivamente read-only.
+- No se utilizarán tokens ni verificaciones repetitivas entre servicios que agreguen latencia innecesaria. La autorización de operaciones sensibles se conserva en límites de entrada; no colocar secretos en frontend ni asumir privacidad de URL pública.
+- Se sustituye la propuesta previa de mantener GOS_CORE como endpoint permanente/modularización única. GOS_CORE será retirado gradualmente después de migrar y probar los ocho deployments.
+- Riesgo técnico registrado: ScriptLock no se comparte entre proyectos Apps Script. Propietarios de datos y coordinación de escrituras entre servicios deben quedar resueltos antes de habilitar concurrencia multi-servicio.
+- Nueva decisión/hallazgo H-101 y tarea GOS-RV-079.
+- No se modificó código funcional ni deployments. Gate 0 continúa abierto; F-33 sigue siendo dependencia.
+- Siguiente paso: revisar topología/contratos de los ocho deployments, resolver GOS-RV-040 con esquema de autorización de baja latencia y continuar Gate 0; no saltar F-33.
