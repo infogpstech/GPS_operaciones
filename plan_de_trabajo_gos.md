@@ -351,3 +351,15 @@ Se abrió expediente específico `investigacion_F33_esquema_declarativo_2026-11-
 5. Validar el Spreadsheet real y el mecanismo de respaldo aprobado antes de cualquier migración de producción.
 
 **Bloqueo actual:** Google Drive/Sheets no está disponible para inspección en esta sesión porque el conector aparece deshabilitado por administración. No afirmar que la hoja real está vacía ni tocar datos reales. La restricción de no guardar archivos/respaldos en Drive GOS sigue vigente. No avanzar a F-34 ni crear tablas nuevas hasta superar el gate F-33.
+
+
+## Ajuste Fase 0 / F-33 — inicialización de Spreadsheet y Drive desde cero (2026-11-30)
+El usuario confirmó que el Spreadsheet de GOS y su carpeta de Drive están vacíos. La fase F-33 debe tratar ambos recursos como estructuras nuevas que GOS construirá desde código; no se debe mantener como bloqueo la duda sobre si ya contienen datos previos.
+
+F-33 incorpora dos inicializadores separados, coordinados por un proceso de bootstrap:
+1. Sheets / SchemaInitializer: crear pestañas, encabezados, formato, filtros, validaciones y relaciones declaradas.
+2. Drive / FindOrCreateFolder: crear la jerarquía de carpetas declarada, verificando cada nombre bajo su carpeta padre, reutilizando coincidencias y creando solo las faltantes, incluidos padres ausentes.
+3. Bootstrap coordinador: ejecutar de forma segura, registrar versión/estado, diagnosticar errores parciales y permitir reintentos sin duplicados. No declarar inicialización completa si falla un recurso crítico.
+4. Pruebas: Spreadsheet vacío y carpeta vacía; ejecuciones repetidas; carpetas parciales; padres ausentes; nombres repetidos bajo padres distintos; fallos parciales; concurrencia y permisos insuficientes.
+
+La creación de la jerarquía Drive no modifica la prohibición vigente de almacenar documentos, evidencias, archivos o respaldos en Drive GOS. No utilizar BackupManager para respaldos. La confirmación de vacío procede del usuario; la prueba runtime de permisos y creación real queda pendiente hasta disponer de un entorno autorizado. La estructura exacta de carpetas debe quedar declarada y no dispersa en handlers.
