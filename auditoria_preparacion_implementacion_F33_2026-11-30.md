@@ -159,3 +159,10 @@ Cobertura mínima:
 La rama, los documentos y el código fuente están disponibles para continuar la preparación. No están listos el destino efectivo de datos, el diseño completo del esquema, el contrato de IDs/relaciones, el inicializador Drive, el bootstrap, la infraestructura de pruebas ni el acceso runtime.
 
 No se realizaron cambios funcionales, no se ejecutaron inicializadores, no se modificó ningún Spreadsheet/Drive y no se alteró `main`. Esta auditoría es documental/estática y no equivale a certificación runtime.
+
+## Corrección posterior — BackupManager y destino autorizado (2026-11-30)
+El hallazgo anterior que calificó BackupManager como incompatible por guardar en Drive se corrige. El usuario aclara que GOS sí puede almacenar respaldos en su carpeta oficial de proyecto; la prohibición aplica a las carpetas/recursos de consulta de GPSpedia/CATALOG.
+
+La inspección de `services/gos/gos-core.js` confirma que `BackupStorageDestination.save()` utiliza `CONFIG.ROOT_FOLDER_ID` y crea/usa `Backups` bajo esa raíz. No se identificó una referencia directa al almacenamiento de CATALOG en ese flujo. Por tanto, no se debe eliminar ni deshabilitar BackupManager por la política general. El control pendiente es verificar que el valor efectivo de `ROOT_FOLDER_ID` sea la carpeta oficial GOS y que no exista fallback a CATALOG; sin acceso runtime no se puede confirmar ese valor ni probar la escritura.
+
+El resto de bloqueos F-33 permanece vigente. La corrección de este hallazgo no declara lista la inicialización ni habilita escrituras reales.
