@@ -377,3 +377,8 @@ Se comparó la matriz de roles original con Agenda, Órdenes y Dashboard: solo e
 
 ### Cobertura de Asesor — H-63
 La lectura del requisito de rol confirma que Asesor solo puede gestionar cupos/órdenes de su propia división y sus propios registros. Agenda y Órdenes muestran datos de otras divisiones a asesores. Se añadió GOS-RV-042.
+
+
+### H-64 — Jefe de División no puede crear cupos en cualquier división y su edición cruzada es demasiado restrictiva
+**Severidad media-alta.** El requisito permite al Jefe crear cupos en cualquier división, pero el campo `order-sector` está oculto y `renderOrderForm()` lo fija siempre a `AppState.user.Sector`; no existe selector de división para este rol en el formulario. Además, `RBAC.canEditCupo()` rechaza cualquier orden cuyo sector no sea el del Jefe, sin distinguir si el cupo fue creado por un asesor de otra división (caso que sí debe protegerse) o por otro actor/caso autorizado. Implementar alcance diferenciado por rol, división y creador del cupo.
+
