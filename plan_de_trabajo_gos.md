@@ -405,3 +405,33 @@ La etapa de implementación queda formalmente abierta con un Gate 0 obligatorio:
 7. No avanzar a funciones posteriores hasta superar las dependencias de F-33 que afecten sus datos y operaciones.
 
 La disponibilidad de los IDs de recursos propios de GOS y del código/servicios Apps Script permite desarrollar sin conexión directa a Google Drive o Google Workspace. Se podrán construir y ejecutar pruebas aisladas/mock y validaciones estáticas. La ejecución real en el entorno de Google se registrará únicamente cuando efectivamente se realice.
+
+
+===============================================================================
+REPLANIFICACIÓN POR REVALIDACIÓN GATE 0 — 2026-11-30
+===============================================================================
+Fuente: auditoria_revalidacion_integral_2026-11-30.md y tareas_pendientes.txt (GOS-RV-001 a GOS-RV-023).
+
+La primera pasada amplia confirma que el proyecto requiere correcciones transversales antes de ampliar funciones. Esta replanificación prevalece sobre cualquier bloque anterior que presente como bloqueo la ausencia de conexión directa de ChatGPT a Google o que prohíba el uso de Drive oficial GOS.
+
+## Orden de trabajo actualizado
+
+0. Gate 0 — cerrar trazabilidad histórica PRIMERO–VEINTICINCOAVO; completar evidencia por subrequisito y convertir brechas en tareas.
+1. Seguridad operativa básica: retirar secretos de logs; completar hash+salt/bloqueo y login GOS propio; mantener sesión simple sin revalidación repetitiva; minimizar DTOs y corregir XSS.
+2. F-33 — esquema declarativo: inventario total de tablas/columnas/consumidores; contrato de IDs y relaciones; SchemaRegistry, FindOrCreate, migraciones, configuración y pruebas mock.
+3. Integridad OI/OT y estados: transiciones permitidas, historial de eventos con ID y consistencia multihoja de recepción.
+4. Agenda y despacho: corregir cupos/propietarios, motor de elegibilidad y asignación, sector/skills/disponibilidad, tiempos y consola de despacho.
+5. PWA y ejecución móvil: scope seguro de caché, manifest, responsive, Outbox offline y ciclo de vida de ubicación contextual.
+6. Evidencias y respaldos: archivos en carpeta oficial GOS; metadatos/referencias en Sheets; BackupManager completo, verificable y restaurable. No escribir en CATALOG.
+7. Consulta técnica y portal: contrato read-only de CATALOG, URL base GitHub Pages, QR sin fuga a terceros y portal seguro.
+8. Calidad y documentación: harness, CI, pruebas, Code Review, mapa de arquitectura real y limpieza documental.
+
+## Reglas de disponibilidad y validación
+- Los IDs de los recursos GOS y los servicios Apps Script están definidos en la configuración/código. No se necesita conexión directa de ChatGPT a Google Drive/Workspace para desarrollar, inspeccionar estáticamente o ejecutar pruebas mock.
+- No afirmar que una prueba runtime se ejecutó en Google si no se hizo. La ausencia de runtime real no impide crear módulos, harness, mocks y validar lógica.
+- Drive oficial GOS puede almacenar evidencias, documentos y respaldos. CATALOG es exclusivamente consulta técnica y nunca destino de escritura.
+- La autenticación debe seguir VEINTEAVO: básica, sin validación redundante por servicio ni tokens complejos; los defectos de contraseña, logs y bloqueo temporal sí deben corregirse.
+- No iniciar F-34–F-44 antes de cerrar los cimientos F-33 que afecten a sus datos, integridad y permisos.
+
+Estado: Gate 0 sigue abierto; F-33 es el primer gate técnico. Las tareas GOS-RV-001..023 son hallazgos revalidados, no cambios ya implementados.
+===============================================================================
