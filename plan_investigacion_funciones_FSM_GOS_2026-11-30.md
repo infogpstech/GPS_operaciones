@@ -32,7 +32,7 @@ Los siguientes elementos están documentados como parte del proyecto, pero cada 
 
 Las nuevas funciones no deben crear órdenes paralelas, una agenda duplicada, un segundo catálogo de técnicos ni una fuente de verdad adicional. La interfaz nueva debe consumir y ampliar los servicios y modelos actuales. GPSpedia sigue siendo solo consulta técnica; no se escribe allí.
 
-**Dependencia estructural:** F-33 (FindOrCreate, esquema declarativo, CONFIGURACIÓN, integridad y migraciones) debe resolverse antes de introducir nuevas hojas/columnas. También debe respetarse la restricción vigente de almacenamiento: no asumir que Drive puede usarse para nuevas evidencias; revisar y cumplir la política actual de no guardar documentos/archivos en Drive GOS y definir almacenamiento aprobado antes de ampliar adjuntos.
+**Dependencia estructural:** F-33 (FindOrCreate, esquema declarativo, CONFIGURACIÓN, integridad y migraciones) debe resolverse antes de introducir nuevas hojas/columnas. La carpeta oficial GOS está autorizada para documentos, evidencias, archivos y respaldos; GPSpedia/CATALOG es read-only y nunca será destino de escritura.
 
 ## 4. Requisitos transversales
 
@@ -171,7 +171,7 @@ Estos issues son ejemplos de problemas reportados; no permiten afirmar prevalenc
 ### Fase 0 — Corregir cimientos y riesgos ya detectados
 - Resolver F-33: esquema declarativo, FindOrCreate idempotente, encabezados, CONFIGURACIÓN, integridad, relaciones, migraciones y prueba desde hoja vacía.
 - Auditar y priorizar defectos existentes de geocerca/unidades, cachés PWA, elegibilidad de asignación, expiración de propuestas, URL/token QR y seguimiento GPS.
-- Confirmar almacenamiento permitido para evidencias, evitando asumir Drive; auditar BackupManager conforme a la restricción vigente.
+- Implementar almacenamiento de evidencias/respaldos en la carpeta oficial GOS; auditar y completar BackupManager para cobertura, errores parciales y restauración. No usar CATALOG.
 - Mapear OI/OT, agenda, estados, técnicos, sectores, usuarios, configuración y todos sus consumidores.
 **Gate:** no crear hojas ni módulos nuevos hasta validar F-33 y contratos de datos.
 
