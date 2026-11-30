@@ -220,3 +220,18 @@ Actualizar checkpoint.md en cada commit posterior de v1_work.
 - Si faltan evidencias o decisiones críticas, marcar BLOQUEADA. Investigación previa reutilizable solo tras validar vigencia y aplicabilidad.
 - Plantilla creada: plantilla_investigacion_implementacion.md.
 - Esta actualización es normativa/documental; no modifica código funcional ni declara pruebas runtime.
+
+
+
+
+## Continuidad de desarrollo — inicio Fase 0 / F-33 (2026-11-30)
+- Repositorio: infogpstech/GPS_operaciones; rama de trabajo v1_work; main no modificar.
+- HEAD verificado al iniciar: 08a237da9b99e8378ea663ed9cfef0296fb2367d. Comparación: 48 commits ahead, 0 behind; main HEAD: be1d051e85f2eb296171e88a5b08a6b9144b5dec.
+- Se leyeron Instrucciones.md, README.MD, tareas_pendientes.txt, checkpoint.md, plan_de_trabajo_gos.md, Auditoria.txt, arquitectura_estructura_GOS.md y la investigación FSM relevante.
+- Se inició Fase 0 con F-33. Expediente específico: investigacion_F33_esquema_declarativo_2026-11-30.md.
+- Hallazgos: findOrCreateSheet solo crea encabezados al crear pestaña; initializeSystem declara 17 tablas frente a 28 nombres referenciados; getHeaderMap no normaliza ni detecta duplicados; no hay versionado/migraciones; existen accesos posicionales y seeds operativos de ejemplo; Database es parcial.
+- Tecnología preliminar: Apps Script nativo (SpreadsheetApp, LockService, PropertiesService); sin dependencia externa.
+- Bloqueo: conector Google Drive/Sheets aparece deshabilitado por administración; no se verificó el Spreadsheet real ni se ejecutaron migraciones. No asumir que está vacío.
+- Bloqueo: falta definir mecanismo autorizado de respaldo/exportación fuera de Drive GOS antes de migrar datos reales.
+- Próximo paso: completar mapa de columnas/consumidores, diseñar SchemaRegistry, migraciones y pruebas aisladas con mocks. No avanzar a F-34 ni modificar datos reales hasta superar F-33.
+- Alcance de este avance: investigación/auditoría y documentación; sin cambios de código funcional ni pruebas runtime.
