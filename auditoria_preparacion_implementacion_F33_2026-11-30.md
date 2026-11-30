@@ -83,7 +83,7 @@ Inspección de `services/gos/gos-core.js`:
 
 ### 5.1 Escritura de respaldos en Drive — CONFLICTO CON LA NORMA
 
-`BackupManager.generateBackup()` sigue presente y está expuesto como acción `generateBackup` en `doPost`. `BackupStorageDestination.save()` crea una carpeta `Backups` y un archivo JSON dentro de Drive. Esto contradice la restricción vigente de no guardar respaldos en Drive GOS. No utilizar esta ruta ni invocarla durante pruebas o bootstrap. Debe planificarse su desactivación/eliminación segura en una tarea controlada, después de revisar consumidores.
+`BackupManager.generateBackup()` sigue presente y está expuesto como acción `generateBackup` en `doPost`. `BackupStorageDestination.save()` crea una carpeta `Backups` y un archivo JSON dentro de Drive. La carpeta oficial GOS es un destino permitido; no obstante, la implementación actual es incompleta: serializa solo diez hojas, absorbe errores individuales y puede presentar un respaldo parcial como exitoso. No debe certificarse hasta completar cobertura, detección de errores, validación de destino GOS y restauración. Nunca usar CATALOG.
 
 ### 5.2 Bloqueo global de acciones
 
@@ -91,7 +91,7 @@ Inspección de `services/gos/gos-core.js`:
 
 ### 5.3 Jerarquía Drive existente
 
-El handler actual crea carpetas por orden y subcarpetas `Fotografías`, `PDF`, `Documentación` y `Evidencias`. Esta lógica no equivale al inicializador raíz declarativo. La creación de carpetas no autoriza almacenar archivos, evidencias ni respaldos allí.
+El handler actual crea carpetas por orden y subcarpetas `Fotografías`, `PDF`, `Documentación` y `Evidencias`. Esta lógica no equivale al inicializador raíz declarativo. La carpeta oficial GOS sí autoriza almacenar archivos y evidencias; CATALOG nunca será destino.
 
 ## 6. Infraestructura de pruebas y validación
 
