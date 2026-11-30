@@ -883,3 +883,8 @@ Aceptación: Asesor solo ve agenda/órdenes de su división y solo puede modific
 GOS-RV-043 — Completar privilegios multi-división de Jefe de División.
 Hallazgo: H-64.
 Aceptación: Jefe puede crear cupos en cualquier división cuando la regla lo permite; no puede modificar cupos creados por asesores de otras divisiones; puede administrar los demás casos autorizados por matriz; selector de división visible solo a roles con privilegio; pruebas con Jefes de SPS/Tegucigalpa, asesores y órdenes de otras divisiones.
+
+
+GOS-RV-044 — Normalizar roles y retirar privilegios heredados de alias no definidos.
+Hallazgo: H-65.
+Aceptación: catálogo único de roles; normalización de acentos, mayúsculas, espacios y guiones; Jefe de División/Jefe de division recibe permisos consistentes; Supervisor no hereda permisos de Asesor salvo definición/aprobación explícita; todas las vistas y acciones consumen la misma matriz.
