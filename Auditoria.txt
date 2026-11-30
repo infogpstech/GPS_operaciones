@@ -810,3 +810,7 @@ Encabezados de Auditoria, Logs, Usuarios_Sectores, Firmas_Tecnicos, Configuracio
 
 H-59 ALTO — La firma guardada se descarga antes de confirmar contraseña.
 La UI llama getTechnicianSignature al renderizar recepción y solo solicita contraseña antes de aplicar la firma al formulario; los handlers no restringen el técnico solicitado. GOS-RV-038 para reordenar el flujo sin introducir autenticación repetitiva.
+
+
+H-60 CRÍTICO — Navegación general no aplica permisos por rol.
+index.html deja visibles Agenda, Planificación, Reportes, Órdenes, Consulta Técnica, Clientes y Técnicos para todos; showMainView solo oculta Admin y loadSection no valida permisos. Contradice el requisito de que cada rol vea solo módulos autorizados. GOS-RV-039.
