@@ -86,3 +86,40 @@
 6. Drive oficial GOS puede almacenar archivos/evidencias/respaldo. GPSpedia/CATALOG es read-only.
 7. La falta de conector ChatGPT-Google no bloquea desarrollo Apps Script ni pruebas mock.
 8. \`main\` permanece intacta; toda implementación se hace en \`v1_work\`.
+
+
+## 2A. Tareas correctivas históricas A-01–A-16 y A-17–A-30
+
+| Tarea histórica | Estado actual revalidado | Evidencia | Tarea(s) vigente(s) |
+|---|---|---|---|
+| A-01 Geocerca y unidades | Defectuoso: distancia en metros y umbral en unidades mezcladas; tracking no contextual | `setupGeolocation`, `checkArrivalStatus`, `calculateDistance` | GOS-RV-009 |
+| A-02 Aislar caché PWA | Defectuoso: elimina cachés ajenas; manifest PNG ausentes | `service-worker.js`, `manifest.json` | GOS-RV-011, 012 |
+| A-03 Asignación | Defectuoso: score no comparado, sector/skills/disponibilidad incompletos, fallback a no elegible | `getOptimalTechnicianForJob`, `handleAutoAssignTechnical`, `handleUpdateOrderTechnician` | GOS-RV-007 |
+| A-04 Migración de usuarios/auth | No cumplido: AUTH y Users de GPSpedia siguen en flujo; hash/salt/bloqueo incompletos | `Legacy/auth/auth.js`, `getGpsPediaUsersSheet`, CRUD de usuarios | GOS-RV-001, 002, 045, 052 |
+| A-05 Separar OI/OT en UI | Parcial: OT se crea, pero no tiene vista completa y los campos no tienen whitelist | `handleCreateOT`, `handleSaveOTDetails`, UI | GOS-RV-026 |
+| A-06 Evidencias Drive | No cumplido: fotos/firmas Base64 en Sheets; Drive oficial GOS permitido pero no usado para binarios | `handleSaveVehicleReception`, `saveOTDetails` | GOS-RV-014, 029, 046 |
+| A-07 Outbox offline | No implementado: IndexedDB solo caché; sin cola durable/idempotencia | `Utilidades/helpers.js`, `routeAction` | GOS-RV-013 |
+| A-08 Responsive | No cumplido: sin breakpoints móviles ni menú compacto | `Interfaces/vistas/style.css`, `index.html` | GOS-RV-018 |
+| A-09 Modularización | No cumplido: main.js monolítico y motores stub; despachador duplicado | `main.js`, `Motores de negocio/*`, `services/gos/despachador.js` | GOS-RV-019, 021 |
+| A-10 Integración CATALOG | Parcial/dependencia: handler simulado y endpoints nuevos aún pendientes de entrega | `handleGetTechnicalConsultation`, `getCatalogData`, `api-config.js` | GOS-RV-016 |
+| A-11 Reglas de agenda | Defectuoso: bloque 12–14, expiración por petición, capacidad y zona horaria | `isExtraordinarySlot`, `checkAndExpireDrafts`, cupos | GOS-RV-008, 024, 030, 032, 036, 048 |
+| A-12 Integridad | Defectuoso: whitelist OT, máquina de estados, IDs, rangos y cambio de contraseña | `handleSaveOTDetails`, `handleUpdateOrderStatus`, `handleChangePassword` | GOS-RV-006, 026, 037, 052, 055 |
+| A-13 Portal QR | Parcial/riesgo alto: token UUID sin revocación, URL base incorrecta, token expuesto y portal con XSS | `main.js` QR, `portal.html`, `getClientPortalData` | GOS-RV-017, 058, 059 |
+| A-14 Seguimiento GPS | Defectuoso: watch sin ciclo de vida, sin orden activa y sin liberar al cerrar sesión | `setupGeolocation`, `updateTechnicianLocation` | GOS-RV-009 |
+| A-15 Documentación | Parcial: README sanitizado y políticas activas reconciliadas; barrido histórico final pendiente | README, plan, arquitectura, auditorías | GOS-RV-022 |
+| A-16 Certificación | No cumplido: sin suite, harness, CI ni manifest Apps Script identificado | árbol del repo | GOS-RV-021 |
+| A-17 Tablero en vivo | Parcial: dashboard/agenda con polling 30 s, no consola completa de despacho por estado | `renderDashboardModule`, `renderAgendaModule` | GOS-RV-010 |
+| A-18 Spreadsheet ID/Script Properties | Riesgo: Script Properties pueden sustituir IDs oficiales del código | `CONFIG.SPREADSHEET_ID`, `CONFIG.ROOT_FOLDER_ID` | GOS-RV-054 |
+| A-19 FindOrCreate, headers, filtros y estilo | No cumplido: solo crea/estiliza hojas nuevas; no repara ni normaliza existentes | `findOrCreateSheet`, `getHeaderMap` | GOS-RV-005 |
+| A-20 Relaciones referenciales | No implementado: relaciones por nombres/texto, sin catálogo formal de FK/cardinalidad | tablas OI/OT/Usuarios_Sectores/Clientes | GOS-RV-005 |
+| A-21 IDs prefijados/compactos | Parcial: contador existe, pero varias tablas sin ID y sin unicidad histórica | `getNextId`, encabezados de tablas | GOS-RV-037 |
+| A-22 Rol Desarrollador | Parcial/defectuoso: admin no tiene guard al entrar y permisos globales no están centralizados | `RBAC`, `loadSection`, `renderAdminModule` | GOS-RV-028, 039, 043, 044 |
+| A-23 UI compacta/iconografía | Parcial: estilos inline dispersos y navegación sin adaptación por rol/dispositivo | `main.js`, `index.html`, CSS | GOS-RV-018, 019, 039 |
+| A-24 CSS centralizado | No cumplido: muchos estilos inline; style.css no define breakpoints | `main.js`, `style.css` | GOS-RV-018, 019 |
+| A-25 Funciones JS únicas/modularización | No cumplido: responsabilidades UI/estado/API mezcladas; motores stub | `main.js`, motores | GOS-RV-019 |
+| A-26 Organización por dominios | Parcial: carpetas existen, pero la lógica principal sigue monolítica y hay duplicados | árbol del repo | GOS-RV-019, 021 |
+| A-27 Servicio Apps Script GOS | Parcial: servicio GOS existe, pero usuarios/auth siguen externos | `services/gos/gos-core.js`, `api-config.js` | GOS-RV-045 |
+| A-28 CATALOG read-only | No cumplido completamente: CRUD de usuarios escribe en GPSpedia; consulta técnica simulada/dataset amplio | `getGpsPediaUsersSheet`, `getCatalogData` | GOS-RV-016, 045 |
+| A-29 Prohibición general de Drive | **SUPERSedida por aclaración posterior del usuario.** Drive oficial GOS sí permite evidencias/archivos/respaldos; CATALOG no. El defecto actual es BackupManager parcial, no el uso de Drive GOS | `BackupManager`, `BackupStorageDestination` | GOS-RV-015, 022 |
+| A-30 Sanitización documental de IDs/URLs | Parcial: README ya sanitizado; revisar resto de documentos históricos y no añadir recursos directos | README, docs del repo | GOS-RV-022 |
+
