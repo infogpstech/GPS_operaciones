@@ -416,3 +416,8 @@ La inspección de handlers de administración y autenticación confirma que GOS_
 
 ### Portal y trazabilidad de vehículo — H-67/H-68
 Se verificó que la firma se guarda en OT pero el portal la busca en OI, y que el historial por VIN no consulta datos de Ordenes_Trabajo ni dispositivos instalados. Se añadieron GOS-RV-046 y GOS-RV-047.
+
+
+### H-69 — Reporte mensual de horas extra no se genera automáticamente ni se actualiza
+**Severidad alta.** El requisito indica generación automática el primer día de cada mes. No se encontró trigger de tiempo en el proyecto; `handleGetOvertimeReport()` calcula el reporte solo cuando un usuario lo solicita. Al persistirlo, comprueba si ya existe cualquier fila para el mes y, si existe, no actualiza los valores aunque se corrijan eventos de origen. La consulta puede devolver datos recalculados mientras la hoja conserva datos antiguos. Implementar generación programada o mecanismo equivalente de cierre mensual, idempotente y versionado; definir cuándo el periodo queda cerrado y cómo se corrigen registros.
+
