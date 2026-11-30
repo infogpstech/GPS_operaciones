@@ -484,3 +484,6 @@
 
 
 [2026-11-30] Proceso de desarrollo: se incorpora a Instrucciones.md el protocolo obligatorio de inspección documental al inicio de cada sesión, con orden fijo de lectura, documentos base completos, revisión de expediente de tarea, plantilla de investigación cuando aplique, búsqueda de documentación adicional, verificación de GitHub y registro en checkpoint de lo realmente leído o inaccesible. Se refleja también en los documentos de continuidad. Solo documentación; sin cambios funcionales ni pruebas runtime.
+
+
+[2026-11-30] Auditoría de preparación para implementaciones F-33: se verificó rama, documentación, árbol y código. Dictamen NO LISTA para implementación funcional completa ni escrituras reales. Se documentaron discrepancia del Spreadsheet entre README y fallback de gos-core.js, Google Drive DISABLED_BY_ADMIN, falta de configuración Apps Script GOS y harness de pruebas, diseño F-33 incompleto, BackupManager que todavía escribe respaldos en Drive y riesgos de concurrencia. Se creó auditoria_preparacion_implementacion_F33_2026-11-30.md y se actualizaron checkpoint, plan, tareas y auditoría. Sin cambios funcionales ni pruebas runtime.
