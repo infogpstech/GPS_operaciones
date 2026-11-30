@@ -448,3 +448,7 @@ Las tareas GOS-RV-024..059 amplían el orden anterior y quedan integradas en los
 - Coordinación: notificaciones persistentes; validación de indisponibilidad; ubicaciones guardadas y parser de mapas; clasificación de viajes por contexto geográfico.
 
 Estas correcciones no cambian el orden de dependencias: Gate 0 → F-33 → integridad OI/OT → agenda/despacho → PWA/offline/ubicación → evidencias/respaldos → consulta/portal → calidad y piloto.
+
+
+## Matriz de trazabilidad histórica
+La matriz `matriz_trazabilidad_revalidacion_GOS_2026-11-30.md` es el índice de verificación de solicitudes PRIMERO–VEINTICINCOAVO, tareas técnicas A-01..A-29 y funciones F-31..F-44. Cada fila enlaza estado revalidado, archivos/handlers, hallazgos y tareas correctivas. Mantenerla sincronizada con `Auditoria.txt`, `tareas_pendientes.txt` y `checkpoint.md`. La matriz es una primera versión; el Gate 0 no se cierra hasta que cada subrequisito tenga evidencia de prueba.
