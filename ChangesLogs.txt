@@ -463,3 +463,15 @@
 - Se exige comparar soluciones de plataformas de referencia, documentar retos/mitigaciones y definir pruebas/criterios de aceptación.
 - Creada plantilla_investigacion_implementacion.md.
 - Investigación insuficiente bloquea la implementación; sin cambios funcionales ni pruebas runtime en esta actualización.
+
+
+
+
+
+## [2026-11-30] Inicio Fase 0 — investigación y auditoría F-33
+- Verificado HEAD de v1_work: 08a237da9b99e8378ea663ed9cfef0296fb2367d; comparación con main 48 ahead / 0 behind. main sin modificaciones.
+- Creado investigacion_F33_esquema_declarativo_2026-11-30.md con investigación tecnológica, comparativa de plataformas, requisitos, riesgos, propuesta y pruebas.
+- Auditoría estática: FindOrCreate no repara pestañas existentes, inicializador general declara 17 pestañas, backend referencia 28 nombres, faltan versionado/migraciones y hay accesos posicionales.
+- Actualizados checkpoint, plan, tareas, auditoría y arquitectura.
+- Conector Google Drive/Sheets no disponible por política administrativa; hoja real no inspeccionada.
+- Sin cambios de código funcional ni pruebas runtime. F-33 bloqueada para migración real hasta verificar datos y definir respaldo autorizado fuera de Drive GOS.
