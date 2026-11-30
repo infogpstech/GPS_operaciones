@@ -311,3 +311,125 @@ GOS: órdenes de instalación/trabajo, técnicos, agenda, horarios, asignación/
 La tarea previa de tokens/refresh/revocación complejos queda cancelada por decisión expresa del usuario. Migración de usuarios sigue pendiente antes de retirar la hoja Users externa, para preservar acceso existente.
 Próximo trabajo: continuar el análisis de los nueve contratos read-only y su integración cuando estén disponibles; mientras tanto, corregir el flujo básico de usuarios/hash/bloqueo con migración reversible y sin revalidación por servicio.
 ================================================================================
+
+
+================================================================================
+ACTUALIZACIÓN DE AUDITORÍA INTEGRAL Y ESTADO REAL — 2026-11-29
+================================================================================
+Este bloque actualiza el estado de tareas históricas sin borrar la matriz anterior. Consultar auditoria_integral_2026-11-29.md para el detalle.
+
+MATRIZ CORREGIDA
+| Bloque | Estado actualizado | Pendiente principal |
+|---|---|---|
+| PRIMERO | Cumplido como normativa; cumplimiento histórico irregular | Aplicar procedimiento y no declarar sin evidencia |
+| SEGUNDO | Parcial | Calidad fotográfica real, evidencia Drive y validación de datos |
+| TERCERO | Parcial | Token/URL QR compatibles con despliegue, prueba del portal |
+| CUARTO | Parcial | Máquina de estados, OI/OT en UI e historial integral |
+| QUINTO | Parcial con riesgo crítico | Aislar cachés ajenas, precache completo y probar coexistencia |
+| SEXTO | Parcial | Reglas extraordinarias, capacidad y actualización consistente |
+| SEXTIMO | Parcial/defectuoso | Corregir unidades geofence, seguimiento y feedback |
+| OCTAVO | Requisito de proceso | Auditoría con evidencia completa |
+| NOVENO | Requisito de proceso | Cobertura real de cada punto |
+| DECIMO | Parcial/defectuoso | Roles, usuarios propios y controles de acción |
+| ONCEAVI | Parcial | Geolocalización, ubicaciones y modularidad de servicios |
+| DOCEAVO | Parcial | Responsive, navegación y revisión visual |
+| TRECEAVO | Parcial | Reglas de agenda, reservas y asignación |
+| CATORCEAVO | Parcial | Borradores, expiración autónoma y reglas condicionales |
+| QUINCEAVO | Parcial | Vista independiente OT y validación VIN completa |
+| DIECISEISAVO | Parcial | Independencia completa, Outbox y motores funcionales |
+| DIECISIETEAVO | Parcial | Mantener auditoría trazable y matriz actualizada |
+| DIECIOCHOAVO | Parcial | Plan reordenado por dependencias |
+| DIECINUEVEAVO | Parcial | Continuidad/documentación con nombres reales |
+| VEINTEAVO | No cumplido en código; requisito registrado | Login básico propio, hash+salt, bloqueo temporal; GPSpedia read-only |
+
+TAREAS NUEVAS PRIORIZADAS
+
+[CRÍTICA] A-01 Corregir geocerca:
+- main.js y Utilidades/helpers.js.
+- Usar metros en distancia y umbral; probar fronteras 0/50/199/200/201/299/300/301 m.
+- No activar finalización automática con movimiento mínimo.
+
+[CRÍTICA] A-02 Aislar caché PWA:
+- service-worker.js.
+- Borrar únicamente cachés con prefijo GOS; no borrar cachés de otras PWA.
+- Incluir iconos PNG usados por manifest y probar coexistencia.
+
+[ALTA] A-03 Corregir asignación:
+- services/gos/gos-core.js y Motores de negocio/despachador.js.
+- Seleccionar solo técnicos del sector, disponibles y sin conflicto.
+- Aplicar score real: carga, distancia, duración, habilidades, viajes y descansos.
+- Retornar null/error si nadie es elegible; no seleccionar indisponibles.
+- Retirar duplicado tras verificar consumidores.
+
+[ALTA] A-04 Migración de usuarios y autenticación básica:
+- Migrar usuarios a almacenamiento GOS con transición reversible.
+- Hash con salt por usuario y bloqueo temporal.
+- Eliminar fallback de texto plano.
+- No implementar tokens complejos, refresh ni revalidación repetida.
+
+[ALTA] A-05 Separar OI y OT en interfaz:
+- Listados, filtros, detalle, estados, acciones y vínculo.
+- Validar VIN según requisito y evitar IDs OT duplicados.
+
+[ALTA] A-06 Persistencia de evidencias:
+- Subir fotos, PDF y firmas a Drive propio.
+- Sheets guarda metadatos/IDs/URLs, no imágenes Base64 completas.
+- Validar tamaño, formato, errores y reintentos.
+
+[ALTA] A-07 Outbox offline:
+- Cola IndexedDB durable, ID idempotente, estados, reintentos y reconciliación.
+- Probar estado, recepción, fotos y firmas con desconexión.
+
+[ALTA] A-08 Responsive:
+- Media queries móvil/tablet, navegación compacta, tablas adaptables y targets táctiles.
+- Probar 360/390/480/768/1024 px.
+
+[ALTA] A-09 Modularización:
+- Sustituir stubs por motores funcionales y extraer vistas de main.js.
+- Separar dominios backend y mantener persistencia/locking compartido.
+- No dividir despliegues de escritura hasta resolver coordinación entre Apps Script distintos.
+
+[ALTA] A-10 Integración GPSpedia:
+- Esperar dos archivos y URL/contrato del usuario.
+- Implementar adaptador read-only para las nueve estructuras confirmadas.
+- Eliminar handler simulado como fuente de capacidades; ausencia de respuesta no debe convertirse en un Sí/No inventado.
+
+[MEDIA-ALTA] A-11 Reglas de agenda:
+- Corregir intervalo extraordinario 12:00-14:00 entre semana.
+- Hacer expiración autónoma o definir ejecución periódica.
+- Probar límites, capacidad, prioridad y zona horaria.
+
+[MEDIA-ALTA] A-12 Integridad:
+- Lista blanca de campos OT actualizables.
+- Máquina de estados y transiciones permitidas.
+- Validar tipos, tamaños, IDs y rangos.
+- No agregar revalidación repetida de identidad.
+
+[MEDIA] A-13 Portal QR:
+- Eliminar fallback predecible tok_ID.
+- Generar/guardar token válido para registros heredados mediante flujo controlado.
+- Construir URL respetando base path del hosting y probar QR real.
+
+[MEDIA] A-14 Seguimiento GPS:
+- Iniciar watchPosition después del login y solo para técnicos activos.
+- Detener al cerrar sesión/finalizar trabajo.
+- Manejar fallos de red y permisos.
+
+[MEDIA] A-15 Documentación:
+- Actualizar README.MD (nombre real) con funciones de usuario final.
+- Revisar versiones, URLs legacy y estructura.
+- migracion.html actualmente simula proceso; no es migración real.
+
+[MEDIA] A-16 Certificación:
+- Crear suite de pruebas y checklist de Apps Script/PWA/Drive/móvil/concurrencia.
+- No marcar como completo sin evidencia reproducible.
+
+DEPENDENCIAS DEL USUARIO
+- Dos archivos con servicios/estructuras GPSpedia.
+- URL de consulta.
+- Contratos reales de las nueve consultas (método, parámetros, respuesta).
+Hasta recibirlos no crear endpoints, simular capacidades ni escribir en GPSpedia.
+
+PRECEDENCIA
+VEINTEAVO sustituye tokens complejos y validación por servicio. La seguridad solicitada es login básico, hash+salt y bloqueo temporal; conservar validaciones de datos, integridad y controles para evitar errores accidentales.
+================================================================================

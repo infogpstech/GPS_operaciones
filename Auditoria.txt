@@ -482,3 +482,29 @@ El usuario establece que GOS es un despachador operativo y consulta técnica, no
 - La fuente actual de usuarios todavía apunta a la hoja Users del Spreadsheet de GPSpedia. No se desconectará hasta preparar una migración funcional y reversible que evite bloquear cuentas existentes.
 Este alcance sustituye el plan anterior de tokens complejos. La tarea de autenticación se redefine como login básico + hash con salt + bloqueo temporal; sin revalidaciones repetidas.
 ================================================================================
+
+
+================================================================================
+AUDITORÍA INTEGRAL ACTUALIZADA — 2026-11-29
+================================================================================
+Se realizó revisión acumulada desde PRIMERO hasta VEINTEAVO de Instrucciones.txt y contraste directo con el código de v1_work. El informe completo, con matriz histórica, hallazgos H-01 a H-20, arquitectura objetivo y orden de ejecución, se encuentra en auditoria_integral_2026-11-29.md.
+
+Dictamen resumido:
+- No se certifica 100 % de cumplimiento.
+- Hallazgos críticos: eliminación global de cachés ajenas por Service Worker y error de unidades en geocerca.
+- Asignación de técnicos defectuosa: motor duplicado sin comparación de score y handler backend que puede seleccionar técnico de otra división/no disponible.
+- Seis motores siguen como stubs; main.js mantiene 6,398 líneas y 480 estilos inline.
+- Recepción tiene 11 fotos, daños y firmas, pero control de calidad parcial y fotos Base64 guardadas en Sheets en lugar de archivos Drive.
+- OI/OT existe en backend, pero no hay vista OT independiente.
+- No existe Outbox offline; responsive móvil no implementado.
+- Login/usuarios siguen ligados a AUTH y Users de GPSpedia; SHA-256 sin salt, fallback de texto plano y sin bloqueo temporal.
+- Consulta técnica backend es simulada; las nueve estructuras/URLs nuevas son dependencia pendiente, no se inventarán.
+- GOS sí tiene Spreadsheet, carpeta raíz y endpoint GOS_CORE propios; independencia parcial por dependencia de usuarios.
+- LockService se aplica centralmente en doPost, pero bloquea casi todas las lecturas; falta prueba concurrente real de Apps Script.
+
+Se verificaron Instrucciones.md como normativa vigente y README.MD como nombre real del README (no existe README.md). README.MD mantiene referencias/versiones antiguas y debe actualizarse en tarea documental posterior.
+
+No se ejecutaron pruebas en despliegue, navegador, Apps Script real ni datos de producción. Los estados parcial no equivalen a certificación funcional.
+
+La auditoría no modifica código funcional. La propuesta separa dominios GOS-Auth, GOS-Admin, GOS-Orders, GOS-Scheduler, GOS-Dispatch, GOS-Reception, GOS-Files, GOS-Reports y adaptador GPSpedia-ReadOnly. Primero se modularizará internamente con persistencia/locking común; separar despliegues de escritura sin coordinación puede reintroducir colisiones.
+================================================================================

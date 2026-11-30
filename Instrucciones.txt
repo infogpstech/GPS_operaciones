@@ -5293,3 +5293,24 @@ Agrega lo siguiente como un requisito técnico importante que no debe existir ni
 ## Precedencia y alcance
 Este requisito redefine el nivel de autenticación solicitado para GOS y prevalece sobre propuestas anteriores de tokens de sesión complejos, revalidación en cada endpoint o autenticación servicio-a-servicio. Instrucciones.md sigue siendo la fuente normativa del proyecto; esta sección se registra en Instrucciones.txt como requisito del usuario y debe incorporarse a la normativa vigente solo mediante el procedimiento indicado por Instrucciones.md.
 ================================================================================
+
+
+### VEINTIUNOAVO
+
+# Auditoría integral histórica y propuesta de arquitectura modular
+
+## Redacción original del usuario
+
+"En YouTube stadia no están los servicios eso lo voy a subir después que termines la auditoría necesito que revise la auditoría de todas las tareas desde las primeras tareas hasta la última asegurándose Que qué cosa faltan si cumple no cumplen está parcialmente implementado se puede mejorar etcétera etcétera puedes buscar por internet si existe alguna otra plataforma de gestión de flotas parecida a eso para poder incorporar alguna función que esta no tiene como requisito técnico entonces termina la auditoría y después yo subo dos archivos los servicios de gpspedia y la URL de consulta este plataforma tendrá su propio servicio y sería bueno movilizar cada servicio es decir poder separar los servicios según su función un despachador un administrador etcétera etcétera identifica cómo se podría mejorar la estructura y diseño el plan en base a eso"
+
+## Interpretación técnica y alcance
+
+1. Los servicios nuevos de GPSpedia y la URL de consulta aún no se han entregado. No inventar endpoints ni marcar su ausencia como incumplimiento del usuario; registrarlos como dependencia pendiente.
+2. Revisar todas las solicitudes históricas desde PRIMERO hasta VEINTEAVO y contrastarlas con el código actual, distinguiendo cumplido, parcial, no cumplido, defectuoso, mejora y dependencia pendiente.
+3. Identificar mejoras funcionales y arquitectónicas de plataformas de gestión de flotas como propuestas opcionales; no incorporarlas como requisito hasta aprobación.
+4. GOS conservará su propio servicio Apps Script, Spreadsheet y Drive.
+5. Modularizar servicios por responsabilidad: despacho, administración, órdenes, agenda, recepción, archivos/evidencias, reportes y adaptador de consulta técnica GPSpedia.
+6. La separación modular no debe crear escrituras concurrentes sin coordinación sobre el mismo Spreadsheet.
+7. Mantener el alcance de VEINTEAVO: login básico, hash con salt por usuario y bloqueo temporal; sin tokens complejos ni revalidación repetitiva entre servicios.
+8. No modificar código funcional durante esta auditoría. Documentar hallazgos y convertirlos en tareas antes de implementar.
+9. La matriz corregida, hallazgos y plan se documentan en auditoria_integral_2026-11-29.md, Auditoria.txt, tareas_pendientes.txt y plan_de_trabajo_gos.md.

@@ -127,3 +127,21 @@ Actualizar checkpoint.md en cada commit posterior de v1_work.
 - La propuesta previa de tokens complejos queda cancelada. Migración de Users externa sigue pendiente hasta tener una transición funcional y reversible.
 - El handler getTechnicalConsultation actual es simulado y no satisface la consulta real read-only.
 - Siguiente paso: revisar contrato/ubicación de las nueve consultas y preparar integración read-only; en paralelo, login básico con hash+salt y bloqueo temporal sin revalidación repetida.
+
+
+## Auditoría integral 2026-11-29 — estado actualizado
+- Confirmado que Instrucciones.md es la normativa vigente y existe en la rama.
+- README real: README.MD; README.md no existe.
+- Revisados requerimientos PRIMERO–VEINTEAVO, Auditoria.txt, tareas_pendientes.txt y código principal.
+- Informe completo: auditoria_integral_2026-11-29.md.
+- Matriz corregida y tareas A-01 a A-16 añadidas a tareas_pendientes.txt.
+- No se modificó código funcional en esta auditoría.
+- Hallazgos críticos: geocerca metros/km; Service Worker borra cachés ajenas.
+- Hallazgos altos: asignación por sector/disponibilidad, motores stub, auth/Users externo, evidencia Base64 en Sheets, ausencia Outbox, responsive inexistente y OI/OT UI incompleta.
+- GOS tiene Spreadsheet, carpeta raíz y GOS_CORE propios; independencia parcial por usuarios externos.
+- LockService está en doPost con 10 s; mock documentado, prueba real Apps Script pendiente; actualmente bloquea también lecturas.
+- Plan por dominios GOS-Auth/Admin/Orders/Scheduler/Dispatch/Reception/Files/Reports y adaptador GPSpedia read-only.
+- No se implementan servicios GPSpedia todavía: el usuario entregará dos archivos y URL después de esta auditoría.
+- Funciones benchmark quedan como propuestas, no requisitos aprobados.
+- Estado Git previo al commit documental: v1_work 58505970be515038940dbcbea36dd97e43fa7239; main be1d051e85f2eb296171e88a5b08a6b9144b5dec; 5 commits ahead, 0 behind.
+- main no se modifica.

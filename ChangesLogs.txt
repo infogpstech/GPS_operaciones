@@ -396,3 +396,15 @@
 - GPSpedia se consulta solo mediante nueve estructuras/URLs read-only; GOS no escribe allí.
 - Delimitadas las funciones GOS a despacho y operaciones de técnicos/órdenes/agenda.
 - Cancelada la propuesta de tokens complejos y autenticación servicio-a-servicio.
+
+
+## [Auditoría integral y arquitectura modular] - 2026-11-29
+- Revisados requerimientos PRIMERO a VEINTEAVO contra rama v1_work.
+- Añadido auditoria_integral_2026-11-29.md con matriz, H-01 a H-20 y arquitectura objetivo.
+- Corregida matriz de tareas_pendientes.txt con A-01 a A-16.
+- Reordenado plan_de_trabajo_gos.md por dependencias y dominios de servicio.
+- Confirmado Spreadsheet/Drive/GOS_CORE propios, pero usuarios y login aún dependen de GPSpedia.
+- Confirmados motores stub, falta de Outbox y responsive, UI OI/OT incompleta y consulta técnica backend simulada.
+- Detectados riesgo crítico de borrado de cachés ajenas y error de unidades en geocerca.
+- No se modificó código funcional; pruebas reales Apps Script/PWA/Drive/móvil siguen pendientes.
+- Integración GPSpedia queda bloqueada hasta recibir dos archivos y URL del usuario.
