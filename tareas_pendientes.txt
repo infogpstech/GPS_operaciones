@@ -873,3 +873,8 @@ La UI puede ocultar módulos y bloquear navegación directa en el cliente, pero 
 GOS-RV-041 — Restringir agenda y órdenes del técnico a sus asignaciones.
 Hallazgo: H-62.
 Aceptación: los roles Técnico y Técnico exterior ven solo órdenes cuyo Técnico Asignado coincide con su identidad, más su agenda operativa; no ven clientes, vehículos, direcciones ni citas de compañeros. Jefatura y roles autorizados conservan vistas por división/global según permisos. Pruebas con dos técnicos del mismo sector y un técnico de otro sector.
+
+
+GOS-RV-042 — Restringir Asesor de ventas a su división y sus propios cupos.
+Hallazgo: H-63.
+Aceptación: Asesor solo ve agenda/órdenes de su división y solo puede modificar/cancelar cupos creados por él; no puede cambiar el sector en agenda ni crear en otras divisiones sin autorización de Jefatura; Jefe/Desarrollador conservan vista multi-división según privilegios. Pruebas con dos asesores de sectores distintos y jefe de división.
