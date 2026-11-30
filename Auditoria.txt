@@ -857,3 +857,6 @@ Duraciones, horarios, zonas, radios, alertas, cupos y sectores siguen hardcodead
 
 
 H-72 MEDIO-ALTO — doPost serializa lecturas y escrituras con ScriptLock de 10 s salvo consulta técnica. Puede bloquear consultas concurrentes por una escritura lenta. GOS-RV-051.
+
+
+H-73 CRÍTICO — changePassword permite omitir currentPassword y cambiar contraseña de cualquier usuario por username. El formulario UI la envía, pero handler no la exige. GOS-RV-052.
