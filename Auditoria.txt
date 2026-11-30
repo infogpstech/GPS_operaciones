@@ -821,3 +821,7 @@ H-61 ALTO / DECISIÓN — El requisito RBAC original pide bloquear solicitudes d
 
 H-62 ALTO — Agenda y Órdenes muestran asignaciones de otros técnicos del mismo sector.
 El dashboard personal filtra por técnico, pero Agenda y Órdenes filtran solo por división. Esto contradice el alcance de Técnico: sus trabajos y agenda propia. GOS-RV-041.
+
+
+H-63 ALTO — Asesor puede ver agenda/órdenes de otras divisiones.
+Agenda muestra pestañas de todas las divisiones a cualquier rol no técnico; Órdenes no filtra por sector a asesores. Contradice alcance de Asesor: división propia y cupos propios salvo autorización de Jefatura. GOS-RV-042.
