@@ -229,3 +229,13 @@ Dashboard en vivo aprobado. Spreadsheet ID: [identificador omitido]. Folder ID i
 4. Probar escenarios representativos, fotografías, datos vehiculares y GPS móvil.
 5. Priorizar F-01 a F-14 y definir criterios de aceptación antes de implementar.
 6. Resolver almacenamiento de evidencia y sincronización como dependencias de diseño.
+
+
+## Nueva fase — Autonomía tecnológica, configuración y documentación viva (2026-11-30)
+1. F-32: auditar el árbol real de carpetas y dependencias; documentarlo en arquitectura_estructura_GOS.md.
+2. Inspeccionar hoja de cálculo y registrar pestañas, columnas, cantidad, tipos, significados, validaciones y módulos consumidores en dicho MD.
+3. Verificar/planificar una hoja dedicada a CONFIGURACIÓN; identificar constantes operativas dispersas y migrarlas en fases, con validación y trazabilidad.
+4. Evaluar motores propios y componentes OSS para OCR, rutas, asignación, reglas, datos, evidencias y sincronización, procurando que funciones críticas no dependan de proveedores pagados.
+5. Comparar licencias, costos, cuotas, privacidad, seguridad, mantenimiento, rendimiento móvil, self-hosting y posibilidad de reemplazo.
+6. Resolver política de almacenamiento de evidencias, manteniendo la prohibición de Drive.
+7. Actualizar documentación, checkpoint, auditoría y changelog tras cada cambio estructural y cotejar con el estado real.
