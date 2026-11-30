@@ -1082,3 +1082,11 @@ Hallazgo H-96: el flujo UI de Finalizada manda firmaDigital/fechaInstalacion al 
 
 GOS-RV-075 — Separar métricas de Instalación completada y Finalizada.
 Hallazgo H-97: dashboard cuenta ambos estados bajo "Completadas", aunque instalación completada aún queda pendiente de entrega. Separar métricas y reconciliar dashboard, agenda, reportes y backend.
+
+
+================================================================================
+CONTINUIDAD DE REVALIDACIÓN — SESIÓN 2026-11-30 (EN CURSO)
+================================================================================
+Se reanudó la auditoría Gate 0 y se verificó el estado remoto. HEAD v1_work: ef1a21c21711d2f5060774f9b4e093204f982a78; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec; comparación 369 ahead/0 behind. main intacta.
+
+Bloque en revalidación: consumidores de estados OI/OT, dashboard, agenda, métricas, Historial_Estados, Log_Rendimiento, geocerca y entrega. Evidencia parcial documentada en Auditoria.txt. No implementar funcionalidad hasta cierre Gate 0. Falta terminar lectura documental completa y reconciliación de todos los consumidores, requisitos históricos y pruebas.

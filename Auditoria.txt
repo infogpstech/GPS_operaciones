@@ -989,3 +989,20 @@ H-97 MEDIO/ALTO — El dashboard agrupa "Instalación completada" como estado co
 Evidencia: renderDashboardModule en main.js muestra el conteo "Completadas" filtrando estado OI por "finalizada" o "instalacion completada". Esto contradice el requisito conceptual acordado de que Instalación completada aún debe permanecer pendiente de entrega y que Finalizada corresponde al cierre administrativo. No se observó en este fragmento una métrica separada para pendiente de entrega.
 Riesgo: métricas, carga operativa y seguimiento gerencial pueden reportar como cerradas órdenes que aún esperan entrega y firma del cliente.
 Tarea GOS-RV-075. Aceptación: métricas separadas para ejecución técnica completada, pendiente de entrega y administrativamente finalizada; definición uniforme para dashboard, agenda, reportes y métricas backend; verificación de históricos.
+
+
+================================================================================
+CONTINUIDAD DE AUDITORÍA — REVALIDACIÓN EN CURSO (2026-11-30)
+================================================================================
+Verificación de GitHub: HEAD remoto de v1_work ef1a21c21711d2f5060774f9b4e093204f982a78; main be1d051e85f2eb296171e88a5b08a6b9144b5dec. Comparación: 369 commits adelante, 0 atrás. main no se modificó.
+
+Inspección estática parcial de consumidores:
+- main.js: renderDashboardModule agrupa Instalación completada y Finalizada bajo el contador Completadas; H-97/GOS-RV-075 se revalida como discrepancia de métrica.
+- main.js/renderOrdersModule: acción genérica Finalizar aparece para En Camino, Llegó y Vehículo recibido; correlaciona con H-89/GOS-RV-067 y exige flujo de entrega/formalidad.
+- services/gos/gos-core.js/handleUpdateOrderStatus: escritura directa del estado recibido en OI; registro de Historial_Estados se intenta en bloque catch, por lo que no se evidencia garantía de integridad entre cambio y evento.
+- handleUpdateOrderStatus ejecuta reajuste de almuerzo y handleLogPerformance tanto para Finalizada como para Instalación completada; riesgo de duplicidad documentado en H-87/GOS-RV-065.
+- handleLogPerformance agrega filas en Log_Rendimiento usando OI como ID; no se observó idempotencia en el bloque inspeccionado, en relación con H-67/H-87 y GOS-RV-037/065.
+- handleCreateOT incrementa contador y escribe OT; duplicidad/concurrencia aún no revalidada exhaustivamente; H-94/GOS-RV-072.
+- checkArrivalStatus frontend procesa llegada y salida del sitio; automatismo de salida permanece bajo H-95/GOS-RV-073.
+
+Esto es evidencia preliminar de inspección estática, no pruebas runtime. No se declara auditoría completa ni se añaden hallazgos nuevos numerados en esta etapa. Gate 0 permanece abierto.

@@ -1066,3 +1066,13 @@ Continuar la revisión de todos los consumidores de Historial_Estados y Log_Rend
 ## Continuidad — métrica de cierre versus hito técnico (2026-11-30)
 - H-97/GOS-RV-075: renderDashboardModule agrupa Instalación completada y Finalizada bajo el conteo "Completadas"; no distingue pendiente de entrega/cierre administrativo.
 - Tarea pendiente: reconciliar métricas en dashboard, agenda, reportes y backend con los hitos acordados. Gate 0 permanece abierto; sin implementación funcional.
+
+
+## Continuidad de sesión — Gate 0 iniciado (2026-11-30)
+- Verificación actual de GitHub: HEAD v1_work `ef1a21c21711d2f5060774f9b4e093204f982a78`; main `be1d051e85f2eb296171e88a5b08a6b9144b5dec`; v1_work 369 commits adelante y 0 atrás.
+- main no se modificó. No se realizaron cambios de código.
+- Se reanudó auditoría estática de dashboard, órdenes, estados, historial, métricas, OT y geocerca.
+- Evidencia parcial: dashboard agrupa Instalación completada y Finalizada; acción genérica de Finalizar aparece en lista desde varios estados previos; handler de estado OI no evidencia FSM integral; escritura del historial es capturada y no garantiza atomicidad; métricas y reajuste se invocan en ambos hitos; Log_Rendimiento agrega registros sin idempotencia visible en el bloque inspeccionado.
+- Estos puntos se relacionan con H-89/H-91/H-93/H-95/H-96/H-97 y GOS-RV-067/069/071/073/074/075, no se duplican como nuevos hallazgos.
+- Gate 0 sigue abierto. La lectura documental de esta sesión y la revalidación integral de consumidores no han concluido; no se declara avance certificado ni se ejecutaron pruebas runtime.
+- Siguiente paso: terminar lectura documental normativa e inspeccionar consumidores restantes de Agenda, Reportes, horas extras, eventos, portal, filtros y tipos de trabajo; reconciliar contra FSM y requisitos históricos.
