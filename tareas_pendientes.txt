@@ -1078,3 +1078,7 @@ Hallazgo H-95: checkArrivalStatus en main.js llama markStatus(..., "Instalación
 
 GOS-RV-074 — Reconciliar registro de firma y fecha de entrega con campos de OT.
 Hallazgo H-96: el flujo UI de Finalizada manda firmaDigital/fechaInstalacion al handler OI, que escribe en Ordenes; no se evidenció persistencia en Firma_Cliente_Entrega/FechaHora_Entrega de OT. Separar firmas recepción, instalador y entrega; reconciliar fuente, precondiciones, idempotencia y trazabilidad.
+
+
+GOS-RV-075 — Separar métricas de Instalación completada y Finalizada.
+Hallazgo H-97: dashboard cuenta ambos estados bajo "Completadas", aunque instalación completada aún queda pendiente de entrega. Separar métricas y reconciliar dashboard, agenda, reportes y backend.
