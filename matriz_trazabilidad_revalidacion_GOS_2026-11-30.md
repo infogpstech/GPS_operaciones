@@ -191,3 +191,11 @@ La transición automática no debe cerrar la OT ni omitir la firma. Después de 
 | Compatibilidad de IDs de historial | Riesgo de migración: getOvertimeReport consume Historial_Estados por índices fijos; Log_Rendimiento reutiliza OI como ID de fila | gos-core.js: handleGetOvertimeReport y handleLogPerformance | GOS-RV-037, GOS-RV-065 |
 
 H-67 queda precisado: las firmas de recepción se guardan en OT; la firma del flujo de entrega se escribe actualmente en OI. GOS-RV-046 debe resolver cada tipo de firma por separado. H-89 y GOS-RV-067 son nuevos; no cierran Gate 0.
+
+### Adenda — H-90 / GOS-RV-068: protección real de la rama base
+
+| Requisito operativo | Estado verificado | Evidencia | Tarea |
+|---|---|---|---|
+| Protección de main | No configurada: GitHub devuelve protected=false y protection.enabled=false | Metadatos API de branches/main, 2026-11-30 | GOS-RV-068 |
+
+La regla local de no modificar main se mantiene, pero no está respaldada por protección server-side. No se alteró la configuración de ramas.

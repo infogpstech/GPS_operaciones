@@ -1038,3 +1038,13 @@ Aceptación:
 - La acción genérica Finalizar de la lista de órdenes se elimina o se sustituye por una entrada al flujo formal de entrega cuando la OT sea elegible.
 - Las firmas de recepción y técnico se conservan separadas; no sobrescribirlas ni duplicarlas.
 - Pruebas de estados previos, OT faltante, firma vacía, confirmación ausente, usuario/rol, entrega válida, doble clic y reintentos.
+
+GOS-RV-068 — Activar protección de la rama base main en GitHub.
+Hallazgo: H-90.
+Alcance: reglas de protección/ruleset del repositorio; conservar v1_work como rama de trabajo editable.
+Aceptación:
+- main impide pushes directos no autorizados, force-push y eliminación.
+- Los cambios a main se integran mediante Pull Request conforme a la política aprobada por el propietario.
+- No activar checks obligatorios inexistentes; incorporarlos cuando CI/harness estable esté disponible.
+- Verificar por API que GitHub informa protección activa y que las restricciones están aplicadas.
+- No modificar contenido ni historial de main al configurar la protección.

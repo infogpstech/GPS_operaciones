@@ -943,3 +943,10 @@ Evidencia:
 Riesgo: una orden puede cerrarse administrativamente antes de completar instalación/entrega o sin evidencia de firma; además, la firma queda asociada a OI en vez de a la OT que declara el campo específico.
 Tarea: GOS-RV-067.
 Aceptación: el backend debe rechazar Finalizada si no se cumple la transición autorizada, no existe OT vinculada, falta confirmación explícita de entrega o falta firma de cliente válida persistida en la OT. La UI no debe ofrecer cierre directo desde estados previos; la entrega debe registrar Firma_Cliente_Entrega y FechaHora_Entrega en la OT vinculada por ID. Las reglas para tipos de trabajo distintos de instalación deberán definirse en la máquina de estados, sin permitir saltos arbitrarios. Pruebas: intento desde cada estado previo, firma vacía, confirmación ausente, OT inexistente/no vinculada, firma guardada, usuario no autorizado, doble envío y reintento.
+
+H-90 ALTO — La rama base main no tiene protección activa en la configuración de GitHub.
+Evidencia: lectura de GET /repos/infogpstech/GPS_operaciones/branches/main el 2026-11-30 devuelve protected=false; protection.enabled=false y required status checks desactivados. La rama v1_work también aparece sin protección.
+Riesgo: la indicación operativa de mantener main intacta depende únicamente de disciplina del colaborador; GitHub no impide pushes directos, force-push ni eliminación mediante una regla de protección activa.
+Tarea: GOS-RV-068.
+Alcance: configuración de reglas de protección/ruleset de GitHub para main, manteniendo v1_work disponible para desarrollo.
+Aceptación: main debe impedir pushes directos no autorizados, force-push y eliminación; cambios deberán entrar mediante PR conforme a la política que confirme el propietario. Los checks obligatorios se activarán cuando exista CI/harness estable para evitar bloquear el flujo por checks inexistentes. Verificar la configuración mediante API y confirmar que v1_work sigue siendo editable. No se modificó ninguna configuración de rama en esta auditoría.

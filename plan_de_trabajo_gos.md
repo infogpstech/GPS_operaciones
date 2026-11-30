@@ -486,3 +486,7 @@ Orden obligatorio de dependencias:
 5. Con la transición/evento idempotente establecidos, resolver limpieza de activeOrder/Wake Lock (GOS-RV-064), único hito de métricas/reajuste (GOS-RV-065) y snapshot de geocerca (GOS-RV-066).
 
 No se inicia implementación funcional en esta actividad. Gate 0 continúa abierto; F-33 espera el cierre integral de la trazabilidad histórica.
+
+## Riesgo de protección de ramas — H-90/GOS-RV-068 (2026-11-30)
+
+GitHub informa que main tiene protected=false y protection.enabled=false. La instrucción de no modificar main se ha respetado, pero no existe bloqueo server-side. Registrar como tarea independiente activar ruleset/protección para impedir push directo no autorizado, force-push y eliminación; exigir PR según política del propietario. Los checks requeridos se configurarán cuando exista CI/harness estable. No modificar contenido de main ni cambiar settings durante esta auditoría.

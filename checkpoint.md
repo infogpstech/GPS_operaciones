@@ -1032,3 +1032,8 @@ Continuar la revisión de todos los consumidores de Historial_Estados y Log_Rend
 - Commit de auditoría generado: 0c043ba7261998c991c6e1bdb32e7b47d005e30f.
 - La comparación posterior a ese commit confirmó 348 commits adelante y 0 detrás respecto de main.
 - GitHub informa protected=false y protección deshabilitada para main y v1_work. La instrucción operativa de no modificar main se mantiene; no se alteró la configuración de ramas.
+
+### Hallazgo adicional de integridad del repositorio — H-90
+- La API de GitHub devuelve main protected=false, protection.enabled=false y checks requeridos desactivados; v1_work tampoco está protegida.
+- Se creó GOS-RV-068 para configurar protección server-side de main, sin alterar su contenido. No se cambió ninguna configuración de ramas en esta actividad.
+- Hallazgos acumulados tras esta revisión: H-01 a H-90. Tareas correctivas: GOS-RV-001 a GOS-RV-068.

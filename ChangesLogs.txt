@@ -710,3 +710,12 @@
 - Pruebas: inspección estática; no se ejecutaron mocks ni pruebas runtime/Apps Script/Google Sheets.
 - Gate 0 continúa abierto; F-33 no se inicia.
 ===============================================================================
+
+===============================================================================
+2026-11-30 — HALLAZGO DE PROTECCIÓN DE RAMA BASE
+===============================================================================
+- La API de GitHub devuelve main protected=false y protection.enabled=false; v1_work también aparece sin protección.
+- Se registró H-90/GOS-RV-068 para activar reglas server-side que impidan push directo no autorizado, force-push y eliminación de main.
+- No se modificó la configuración de ramas ni el contenido de main.
+- Actividad documental; sin pruebas runtime.
+===============================================================================

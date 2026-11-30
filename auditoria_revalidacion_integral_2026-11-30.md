@@ -592,3 +592,7 @@ H-89 — El cierre Finalizada puede ejecutarse sin validar la entrega y la firma
 La aceptación de GOS-RV-006 debe incluir el bloqueo backend de transiciones no permitidas y el requisito de entrega/firma para Finalizada. GOS-RV-037 debe preservar compatibilidad de consumidores durante la incorporación de IDs: el reporte de horas extra lee Historial_Estados por posiciones fijas row[0], row[1], row[2] y row[4], por lo que no se puede insertar una columna ID al inicio sin migrar primero esos consumidores. También se observó que handleLogPerformance usa el ID de la OI como ID de fila de Log_Rendimiento, lo cual no garantiza identidad propia de cada evento de rendimiento.
 
 Estado: hallazgo estático; no se modificó código ni se ejecutaron pruebas runtime.
+
+### H-90 — La rama base main no está protegida en GitHub
+
+La consulta de metadatos de la rama main devuelve protected=false, protection.enabled=false y checks requeridos desactivados. La rama v1_work también está sin protección. Por tanto, aunque se ha respetado la instrucción de no modificar main, GitHub no impone esa restricción en el servidor. Se crea GOS-RV-068 para activar una regla/ruleset de protección de main: bloquear pushes directos no autorizados, force-push y eliminación; exigir PR según política del propietario; activar checks requeridos cuando exista CI estable. No se cambió configuración de ramas.
