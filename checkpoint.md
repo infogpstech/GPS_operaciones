@@ -245,3 +245,12 @@ Actualizar checkpoint.md en cada commit posterior de v1_work.
 - Crear carpetas no autoriza guardar documentos/evidencias/archivos/respaldos en Drive GOS; la restricción vigente sigue activa y BackupManager no se usará como respaldo.
 - El conector sigue sin permitir verificación runtime en esta sesión; la confirmación del estado vacío procede del usuario. La prueba real de permisos/creación queda pendiente de entorno autorizado; el diseño y mocks pueden continuar.
 - Próximo paso F-33: ampliar el esquema declarativo para incluir la jerarquía de carpetas, diseñar ambos inicializadores y sus pruebas aisladas, además de completar el mapa de consumidores de Sheets.
+
+
+## Estándar obligatorio de todas las hojas — F-33 (2026-11-30)
+- Cada hoja debe tener encabezados completos, normalizados y sin vacíos/duplicados, con estilo visual uniforme aplicado desde FindOrCreate.
+- Cada hoja debe tener filtros configurados sobre su rango de encabezados/datos, sin duplicarlos en reejecuciones.
+- Cada hoja debe tener su propia columna ID. El ID será único, estable y no dependerá de la posición/número de fila. El formato y método de generación se definirán centralmente en F-33 antes de implementarse.
+- Las relaciones entre tablas deben declararse en una matriz central: campos origen/destino, cardinalidad, obligatoriedad y reglas de integridad. Usar IDs estables; documentar si una tabla es genuinamente independiente.
+- SchemaRegistry debe incluir metadatos de encabezados, estilo, filtros, ID, restricciones y relaciones. Las pruebas deben cubrir duplicados, referencias huérfanas e idempotencia.
+- Criterio de salida: todas las hojas declaradas cumplen los requisitos y todas las relaciones previstas están definidas y validadas.
