@@ -953,3 +953,8 @@ Aceptación: nombre y campos mínimos requeridos según tipo de cliente; RTN/tel
 GOS-RV-056 — Implementar trazabilidad de ciclo de vida de materiales/dispositivos por OT.
 Hallazgo: H-78.
 Aceptación: cada dispositivo/material vinculado a OT tiene ID propio, serial/IMEI/SIM cuando aplique, responsable y estado solicitado/reservado/entregado/instalado/defectuoso/sustituido/devuelto/faltante; impedir doble instalación lógica del mismo serial/IMEI; registrar reemplazos/devoluciones; no crear inventario global ni duplicar fuente oficial sin definir custodio; pruebas de ciclo completo.
+
+
+GOS-RV-057 — Implementar captura de cámara, lector QR y OCR asistido.
+Hallazgo: H-79.
+Aceptación: cámara solo abre por acción del usuario; tracks se liberan al salir/cambiar cámara; QR tiene encuadre, linterna si soportada y fallback manual; OCR es asíncrono, cancelable, editable y requiere confirmación; no enviar fotos a terceros; medir latencia/fluidez en móviles reales; pruebas de permisos, poca luz, reflejos, desenfoque, VIN/serial y QR pequeño.
