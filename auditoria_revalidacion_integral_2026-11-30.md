@@ -170,7 +170,7 @@ En `Instrucciones.txt` no se localizó un bloque dedicado SÉPTIMO. ONCEAVO apar
 - Pruebas automatizadas, mock y runtime: **no ejecutadas**.
 - Código funcional modificado: **ninguno**.
 - `main`: **sin modificaciones**.
-- H-21 a H-81 están registrados en Auditoria.txt y este expediente; GOS-RV-001 a GOS-RV-062 están creadas en tareas_pendientes.txt. Las políticas documentales activas fueron reconciliadas; queda un barrido final y cerrar la matriz requisito→handler→consumidor→prueba.
+- H-21 a H-81 están registrados en Auditoria.txt y este expediente; GOS-RV-001 a GOS-RV-063 están creadas en tareas_pendientes.txt. Las políticas documentales activas fueron reconciliadas; queda un barrido final y cerrar la matriz requisito→handler→consumidor→prueba.
 
 
 ## 10. Segunda pasada estática — comprobaciones de implementación y flujo
@@ -336,7 +336,7 @@ Se reemplazaron los enunciados activos que todavía decían que Drive GOS estaba
 
 ## 16. Estado actualizado de Gate 0
 
-- Hallazgos de revalidación registrados: H-01 a H-84 en el expediente acumulado y auditorías vinculadas.
+- Hallazgos de revalidación registrados: H-01 a H-85 en el expediente acumulado y auditorías vinculadas.
 - Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-061; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
 - Gate 0: EN CURSO, no cerrado.
 - F-33: no implementado; es el primer gate técnico.
@@ -566,3 +566,7 @@ El informe compara funciones y repositorios, pero no contiene muestra de reseña
 ### H-85 — La sesión y el rol se confían a localStorage editable por el usuario
 **Severidad crítica / ligada a H-61.** `AppState.setUser()` serializa el objeto completo del usuario en `localStorage`; `init()` lo lee y asigna directamente a `AppState.user` sin firma, caducidad ni comprobación de integridad. `RBAC` utiliza ese objeto para decidir permisos. Un usuario puede modificar localmente `role`, `sector` o identificador y elevar privilegios en la UI; el logout manual es la única limpieza identificada. El control visual no puede tratar el rol almacenado como autoridad confiable. Resolver junto con GOS-RV-040: aceptar riesgo frontend-only documentado o autorizar una sesión verificable con una única comprobación central, sin revalidaciones repetitivas por handler.
 
+
+
+### Integridad de sesión — H-85
+La sesión se persiste en localStorage y la UI confía en role/sector sin integridad ni expiración. Se añadió GOS-RV-063 y se vinculó a la decisión H-61/GOS-RV-040; no se debe afirmar que RBAC frontend impide manipulación local.
