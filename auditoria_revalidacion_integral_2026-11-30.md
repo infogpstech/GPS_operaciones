@@ -534,3 +534,8 @@ Se creó `matriz_trazabilidad_revalidacion_GOS_2026-11-30.md`, que enlaza:
 - Archivos/handlers inspeccionados, estado revalidado, hallazgos y tareas correctivas.
 
 La matriz es una primera versión de trazabilidad, no el cierre de Gate 0. Los subrequisitos que no tienen evidencia de ejecución quedan pendientes; no se han convertido en "completados" por existir código o documentación.
+
+
+### H-82 — No existe checklist técnico de instalación versionado por OT
+**Severidad alta.** En `gos-core.js` no se encontró modelo/handler de checklist; en `main.js` solo hay checklist de fotografías y de calidad de imagen, no una lista de pasos técnicos de instalación/pruebas. No existe versión de plantilla, snapshot de la versión aplicada a la OT, evidencia por ítem ni bloqueo de cierre por pasos obligatorios. F-37 permanece NO IMPLEMENTADO.
+
