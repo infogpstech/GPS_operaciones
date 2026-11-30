@@ -250,3 +250,8 @@ El requisito CATORCEAVO sí aparece en `Instrucciones.txt` dentro del bloque `TA
 ### H-47 — Actualización de OT sin lista blanca y numeración/VIN incompletos
 **Severidad alta.** `handleSaveOTDetails()` itera todas las propiedades recibidas y escribe cualquier clave que coincida con un encabezado de `Ordenes_Trabajo`; no existe una lista blanca de campos editables por etapa. `handleCreateOT()` compara el VIN ingresado con el de la OI, pero no valida longitud de 17 caracteres ni unicidad del VIN en el registro completo. El ID manual de OT no se valida por formato ni unicidad global. La numeración automática incrementa el contador configurado sin comprobar colisión. Definir campos editables por etapa, validar VIN y garantizar unicidad de OI/OT antes de escribir.
 
+
+
+### H-48 — Identidad de demostración y sector por defecto pueden contaminar órdenes
+**Severidad media-alta.** `main.js` usa `'Carlos Ruiz'` como fallback para el usuario que bloquea un cupo, el vendedor de la orden y la representación de órdenes sin vendedor. El backend y varias vistas usan `San Pedro Sula` como fallback silencioso cuando falta sector. Esto permite registrar atribuciones ficticias o colocar órdenes en un sector incorrecto en vez de informar que falta la asociación. Eliminar nombres de demostración; exigir identidad/sector válido en operaciones que los necesitan y dejar defaults solo donde exista una regla funcional aprobada.
+
