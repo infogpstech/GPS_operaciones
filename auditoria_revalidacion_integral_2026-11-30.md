@@ -170,7 +170,7 @@ En `Instrucciones.txt` no se localizó un bloque dedicado SÉPTIMO. ONCEAVO apar
 - Pruebas automatizadas, mock y runtime: **no ejecutadas**.
 - Código funcional modificado: **ninguno**.
 - `main`: **sin modificaciones**.
-- H-21 a H-81 están registrados en Auditoria.txt y este expediente; GOS-RV-001 a GOS-RV-059 están creadas en tareas_pendientes.txt. Las políticas documentales activas fueron reconciliadas; queda un barrido final y cerrar la matriz requisito→handler→consumidor→prueba.
+- H-21 a H-81 están registrados en Auditoria.txt y este expediente; GOS-RV-001 a GOS-RV-060 están creadas en tareas_pendientes.txt. Las políticas documentales activas fueron reconciliadas; queda un barrido final y cerrar la matriz requisito→handler→consumidor→prueba.
 
 
 ## 10. Segunda pasada estática — comprobaciones de implementación y flujo
@@ -336,7 +336,7 @@ Se reemplazaron los enunciados activos que todavía decían que Drive GOS estaba
 
 ## 16. Estado actualizado de Gate 0
 
-- Hallazgos de revalidación registrados: H-01 a H-81 en el expediente acumulado y auditorías vinculadas.
+- Hallazgos de revalidación registrados: H-01 a H-82 en el expediente acumulado y auditorías vinculadas.
 - Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-059; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
 - Gate 0: EN CURSO, no cerrado.
 - F-33: no implementado; es el primer gate técnico.
@@ -539,3 +539,7 @@ La matriz es una primera versión de trazabilidad, no el cierre de Gate 0. Los s
 ### H-82 — No existe checklist técnico de instalación versionado por OT
 **Severidad alta.** En `gos-core.js` no se encontró modelo/handler de checklist; en `main.js` solo hay checklist de fotografías y de calidad de imagen, no una lista de pasos técnicos de instalación/pruebas. No existe versión de plantilla, snapshot de la versión aplicada a la OT, evidencia por ítem ni bloqueo de cierre por pasos obligatorios. F-37 permanece NO IMPLEMENTADO.
 
+
+
+### Checklists versionados — H-82
+Se inspeccionaron los módulos de UI y backend; solo existe checklist de fotografías/calidad, no checklist técnico por OT. Se añadió GOS-RV-060.
