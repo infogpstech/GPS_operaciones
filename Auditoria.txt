@@ -863,3 +863,6 @@ H-73 CRÍTICO — changePassword permite omitir currentPassword y cambiar contra
 
 
 H-74 CRÍTICO — La pestaña Configuración solo modifica AppState y muestra éxito sin persistir. RootFolderId se presenta como editable en UI aunque es estructural. GOS-RV-053.
+
+
+H-75 MEDIO-ALTO — CONFIG prioriza Script Properties sobre IDs oficiales de código; un override externo puede desviar Spreadsheet/Drive sin que el código muestre la fuente efectiva. GOS-RV-054 para IDs oficiales explícitos y sin overrides silenciosos; no requiere acceso ChatGPT-Google.
