@@ -665,7 +665,7 @@ Aceptación: todas las hojas declaradas cumplen estándar; idempotencia; preserv
 GOS-RV-006 — Corregir integridad de operaciones OI/OT y recepción.
 Hallazgos: H-41 y H-42.
 Alcance: transiciones permitidas, evento histórico con ID estable, registro obligatorio y consistencia entre Ordenes, Ordenes_Trabajo y RecepcionVehiculos.
-Aceptación: transiciones inválidas rechazadas; cada cambio produce evento único; fallos multihoja se detectan y permiten reintento/compensación sin duplicar recepción ni dejar éxito falso.
+Aceptación: transiciones inválidas rechazadas; repetir el mismo estado es idempotente y no duplica historial, métricas ni compensación; cada transición real produce evento único; fallos multihoja se detectan y permiten reintento/compensación sin duplicar recepción ni dejar éxito falso.
 
 P1 — AGENDA Y OPERACIÓN
 
