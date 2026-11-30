@@ -272,3 +272,19 @@ Se formalizó en Instrucciones.md el requisito de leer documentación antes de c
 12. Cualquier documentación técnica adicional del alcance.
 
 El protocolo se repite en cada sesión, incluso si los documentos se leyeron antes. Registrar en cada checkpoint los documentos efectivamente consultados y los inaccesibles/ausentes/contradictorios. La lista base no es exhaustiva. Antes de implementar, verificar rama, HEAD y diferencia con main. No se realizaron cambios funcionales al registrar esta regla.
+
+
+## Auditoría de preparación para iniciar implementaciones — 2026-11-30
+- Rama remota verificada: v1_work HEAD `25bb6972b42c2b34744c487d9873974f647e13ae` antes de registrar esta auditoría; main HEAD `be1d051e85f2eb296171e88a5b08a6b9144b5dec`; comparación: 79 ahead / 0 behind. Los commits documentales de esta auditoría avanzan v1_work; consultar HEAD remoto actual antes de continuar.
+- Se leyó la documentación obligatoria en el orden normativo y el expediente F-33, plantilla y auditoría integral.
+- Dictamen: F-33 NO LISTA para implementación funcional completa ni para escrituras reales.
+- Bloqueo crítico: ID de Spreadsheet en README.MD difiere del fallback SPREADSHEET_ID de gos-core.js. Script Properties no accesibles; destino efectivo no verificado.
+- Google Drive/Sheets: DISABLED_BY_ADMIN; pruebas runtime y permisos no verificables.
+- Faltan SchemaRegistry/MigrationRegistry, contrato IDs, matriz relacional, inventario completo de consumidores, esquemas Usuarios/Ordenes_Archivo, inicializador Drive separado, bootstrap y pruebas automatizadas.
+- No se encontró configuración de despliegue Apps Script para GOS ni harness de pruebas/CI.
+- BackupManager sigue expuesto en doPost y escribe respaldos en Drive; conflicto con la restricción vigente. No invocarlo.
+- doPost mantiene ScriptLock para casi todas las acciones, incluidas lecturas; definir coordinación sin locks anidados.
+- El usuario confirmó Spreadsheet y carpeta raíz vacíos, pero no se ha demostrado que la configuración efectiva apunte a esos recursos.
+- Informe completo: auditoria_preparacion_implementacion_F33_2026-11-30.md.
+- Alcance de esta sesión: auditoría estática y documental. Sin cambios funcionales, sin pruebas runtime y sin escrituras en Google. main permanece intacta.
+- Siguiente paso: resolver el destino canónico/propiedades, completar diseño de F-33 y preparar pruebas aisladas antes de iniciar código funcional.
