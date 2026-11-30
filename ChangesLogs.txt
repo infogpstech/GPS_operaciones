@@ -764,3 +764,8 @@
 ===============================================================================
 Se verificó el HEAD remoto y diferencia con main (369 commits adelante, 0 atrás). Se documentó evidencia parcial de dashboard, transición OI, historial y métricas en auditoría y checkpoint. Sin cambios funcionales ni pruebas runtime. Gate 0 permanece abierto.
 ===============================================================================
+
+
+## [Audit checkpoint] - 2026-11-30
+- Continuación de revalidación estática Gate 0: Dashboard, Agenda, estados OI/OT, recepción, OT, rendimiento y horas extras.
+- No hubo modificación funcional. Pruebas runtime no realizadas. Gate 0 sigue abierto.

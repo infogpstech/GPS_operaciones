@@ -1090,3 +1090,15 @@ CONTINUIDAD DE REVALIDACIÓN — SESIÓN 2026-11-30 (EN CURSO)
 Se reanudó la auditoría Gate 0 y se verificó el estado remoto. HEAD v1_work: ef1a21c21711d2f5060774f9b4e093204f982a78; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec; comparación 369 ahead/0 behind. main intacta.
 
 Bloque en revalidación: consumidores de estados OI/OT, dashboard, agenda, métricas, Historial_Estados, Log_Rendimiento, geocerca y entrega. Evidencia parcial documentada en Auditoria.txt. No implementar funcionalidad hasta cierre Gate 0. Falta terminar lectura documental completa y reconciliación de todos los consumidores, requisitos históricos y pruebas.
+
+
+## Continuidad auditiva — 2026-11-30
+- [ ] Reconciliar dashboard y Agenda con FSM y separación OI/OT; revisar cierre técnico vs administrativo.
+- [ ] Revisar el control de finalización genérico y autorización/validación de transiciones en backend.
+- [ ] Definir consistencia/eventos para Historial_Estados frente a escritura del estado actual.
+- [ ] Probar idempotencia de reprogramación y Log_Rendimiento al completar estado.
+- [ ] Validar recepción y actualización OI/OT ante fallos parciales.
+- [ ] Probar creación OT concurrente, recuperación de existente y contador.
+- [ ] Certificar cálculo horas extras (cruce de días, horario, meses, eventos repetidos, registros incompletos y permisos/sector).
+- [ ] Motores agenda.js, planificacion.js, reportes.js: vacíos; su implementación sigue pendiente.
+- [ ] No hay runtime/Apps Script pruebas certificadas; Gate 0 no se libera.

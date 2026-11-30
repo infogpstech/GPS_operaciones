@@ -1076,3 +1076,18 @@ Continuar la revisión de todos los consumidores de Historial_Estados y Log_Rend
 - Estos puntos se relacionan con H-89/H-91/H-93/H-95/H-96/H-97 y GOS-RV-067/069/071/073/074/075, no se duplican como nuevos hallazgos.
 - Gate 0 sigue abierto. La lectura documental de esta sesión y la revalidación integral de consumidores no han concluido; no se declara avance certificado ni se ejecutaron pruebas runtime.
 - Siguiente paso: terminar lectura documental normativa e inspeccionar consumidores restantes de Agenda, Reportes, horas extras, eventos, portal, filtros y tipos de trabajo; reconciliar contra FSM y requisitos históricos.
+
+
+## Revalidación Gate 0 — continuación 2026-11-30 (estática, no certificada)
+- Rama comprobada: v1_work; commit documental anterior 007255e4898b5674a3b39a2e85de7d961bc5ec14. main se mantiene fuera de modificaciones.
+- Revalidación preliminar de consumidores: dashboard, renderizador de agenda, reportes operativos, horas extras, recepción de vehículo, generación OT y registro de rendimiento.
+- Dashboard semanal: agrupa estados 'Finalizada' e 'Instalación completada' como completadas; la clasificación de hitos administrativos y técnicos sigue pendiente de reconciliación FSM.
+- Orders UI: acción genérica 'Finalizar' disponible en estados 'En Camino', 'Llegó' y 'Vehículo recibido'; requiere verificar flujo OI/OT y entrega, no se aprueba aún.
+- handleUpdateOrderStatus: escritura del estado principal precede al intento de Historial_Estados, que se captura en catch; no se observa atomicidad garantizada.
+- Al marcar Finalizada o Instalación completada, se ejecutan reprogramación de almuerzo y registro de rendimiento; revisar duplicación de efectos y disparadores.
+- handleSaveVehicleReception: crea registro de recepción, actualiza OI y opcionalmente OT mediante escrituras separadas; fallo parcial/consistencia pendiente.
+- handleCreateOT: incrementa numeración y crea OT, y posteriormente cambia estado OI; se observa chequeo de OT existente por OI, pero se debe probar idempotencia y concurrencia en casos de carrera.
+- Horas extras: cálculo deriva eventos del historial; contempla estados iniciales/fin, reglas de ventanas horarias y sector; el reporte mensual persiste una copia, con comprobación de mes existente. Requiere validación temporal, eventos múltiples y registros incompletos.
+- Motores agenda.js, planificacion.js y reportes.js están vacíos (2 líneas cada uno); no evidencia de extracción funcional de la lógica.
+- Evidencia exclusivamente estática. No se ejecutó entorno Apps Script, prueba real de Sheets/LockService, ni suite runtime; no asignar PASS.
+- Gate 0 sigue abierto; no iniciar implementación funcional.

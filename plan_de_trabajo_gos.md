@@ -515,3 +515,11 @@ Se generó `matriz_estados_GOS_Gate0_2026-11-30.md` como propuesta de separació
 
 ## Continuidad de Gate 0 — sesión iniciada 2026-11-30
 La revalidación de consumidores OI/OT continúa, sin cambios funcionales. HEAD remoto v1_work confirmado en `ef1a21c21711d2f5060774f9b4e093204f982a78`; main en `be1d051e85f2eb296171e88a5b08a6b9144b5dec`, diferencia 369 ahead/0 behind. Evidencia parcial de dashboard, handler de estados, historial y rendimiento añadida a Auditoria.txt/checkpoint. Gate 0 no está cerrado. Próximo bloque: lectura documental completa y consumidores restantes (Agenda, reportes, horas extra, portal, filtros y excepciones), reconciliación FSM y pruebas mock/estáticas pertinentes.
+
+
+## Continuación Gate 0 — 2026-11-30
+1. Completar reconciliación del flujo de estados y consumidores OI/OT, dashboard y Agenda.
+2. Auditar integridad de eventos, recepción, creación OT, performance logging y horas extras (casos límites/idempotencia/concurrencia).
+3. Inventariar motor stubs y trazabilidad de tareas; priorizar bloqueos sin tocar código funcional.
+4. Preparar pruebas reproducibles para Apps Script/Sheets y pruebas de cliente; distinguir pruebas estáticas de runtime.
+5. Mantener Gate 0 abierto hasta revisión completa documental y de auditoría; main protegido.
