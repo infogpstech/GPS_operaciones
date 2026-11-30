@@ -386,3 +386,8 @@ La lectura del requisito de rol confirma que Asesor solo puede gestionar cupos/�
 
 ### Cobertura de Jefe de División — H-64
 Se contrastó la regla de privilegios con el formulario de órdenes y RBAC. El formulario fija la división al sector del usuario y la autorización de edición no distingue la autoría del cupo. Se añadió GOS-RV-043.
+
+
+### H-65 — Alias de roles no normalizados: Jefe de División puede perder privilegios y Supervisor hereda permisos de Asesor
+**Severidad alta.** Las comparaciones de rol se hacen con `toLowerCase()` pero sin normalizar acentos ni alias. `RBAC.isJefe()` reconoce `jefe de division` sin tilde, pero no `jefe de división`; `showMainView()` y `renderAgendaModule()` usan listas distintas que ni siquiera incluyen el alias completo. A la vez, `RBAC.isAsesor()` incluye `supervisor`, rol que no está definido en la matriz original, y le concede permisos de Asesor. Centralizar catálogo de roles, normalización de acentos/espacios/guiones y matriz explícita; los roles no definidos no deben heredar privilegios por aproximación.
+
