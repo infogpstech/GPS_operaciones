@@ -226,3 +226,9 @@ Inspección estática; no se ejecutaron pruebas runtime ni de concurrencia. Esto
 | H-96 Persistencia de firma/fecha de entrega en OT | Desalineado | UI manda firmaDigital/fechaInstalacion; handler OI los persiste en Ordenes, no se observó escritura en campos específicos de entrega OT | GOS-RV-074 |
 
 Inspección estática; validar falsos positivos, evidencia de entrega, fuentes canónicas, FSM e idempotencia antes de corregir.
+
+
+### Adenda — H-97: dashboard y semántica de cierre
+| Hallazgo | Estado | Evidencia | Tarea |
+|---|---|---|---|
+| H-97 Dashboard fusiona hito técnico y cierre administrativo | Desalineado | renderDashboardModule agrupa estados Instalación completada y Finalizada en "Completadas" | GOS-RV-075 |
