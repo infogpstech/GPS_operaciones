@@ -1071,3 +1071,10 @@ Hallazgo H-93: handleUpdateOrderStatus escribe el estado solicitado sin validar 
 
 GOS-RV-072 — Garantizar creación OT/numeración concurrente e idempotente.
 Hallazgo H-94: bloque de handleCreateOT lee y modifica contador de configuración y crea OT; no se observó lock/idempotencia ni comprobación previa completa de OT vinculada. Definir cardinalidad y excepciones, lock, reintentos, reconciliación multihoja y pruebas concurrentes. Gate 0 previo.
+
+
+GOS-RV-073 — Revisar automatismo geográfico que completa instalación al salir del área durante pruebas.
+Hallazgo H-95: checkArrivalStatus en main.js llama markStatus(..., "Instalación completada") al exceder umbral tras estado de pruebas, sin evidencia estructurada de aprobación. Definir geocerca como evento contextual y el hito técnico según flujo aprobado; incorporar falsos positivos, GPS impreciso y validación FSM/backend. Gate 0.
+
+GOS-RV-074 — Reconciliar registro de firma y fecha de entrega con campos de OT.
+Hallazgo H-96: el flujo UI de Finalizada manda firmaDigital/fechaInstalacion al handler OI, que escribe en Ordenes; no se evidenció persistencia en Firma_Cliente_Entrega/FechaHora_Entrega de OT. Separar firmas recepción, instalador y entrega; reconciliar fuente, precondiciones, idempotencia y trazabilidad.
