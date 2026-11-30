@@ -563,3 +563,19 @@
 - Se actualizaron auditoria_revalidacion_integral_2026-11-30.md, Auditoria.txt, tareas_pendientes.txt y plan_de_trabajo_gos.md.
 - No se modificó código funcional ni main. Pruebas no ejecutadas.
 ===============================================================================
+
+
+===============================================================================
+2026-11-30 — QUINTA PASADA: PORTAL, VIN, MÉTRICAS, CONFIGURACIÓN Y CONCURRENCIA
+===============================================================================
+- H-67: el portal busca firma en OI mientras el flujo la guarda en OT; GOS-RV-046.
+- H-68: historial por VIN no consulta OT ni dispositivos/IMEI/SIM; GOS-RV-047.
+- H-69: reporte mensual de horas extra se genera bajo demanda y no actualiza meses existentes; GOS-RV-048.
+- H-70: métricas administrativas mezclan años y no filtran periodo/tipo de trabajo; GOS-RV-049.
+- H-71: parámetros operativos dispersos en constantes; GOS-RV-050.
+- H-72: ScriptLock global de 10 s serializa lecturas y escrituras; GOS-RV-051.
+- Se amplió la auditoría de portal/vehículo, horas extra, métricas, configuración y concurrencia.
+- Se actualizó Instrucciones.md para declarar que el ID oficial de Drive GOS debe residir explícitamente en código/configuración y que no se requiere conector Google para desarrollo/mocks.
+- Se corrigió tareas_pendientes.txt: evidencia en Drive oficial GOS permitida, sin bloqueo por inspección real de Spreadsheet, y BackupManager debe completarse.
+- No se modificó código funcional ni main. Pruebas no ejecutadas.
+===============================================================================
