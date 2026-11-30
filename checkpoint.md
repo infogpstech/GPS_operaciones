@@ -1045,3 +1045,12 @@ Continuar la revisión de todos los consumidores de Historial_Estados y Log_Rend
 - Hallazgos acumulados H-01 a H-91; tareas GOS-RV-001 a GOS-RV-069.
 - No se modificó código funcional. Gate 0 abierto; F-33 no iniciado.
 - Siguiente paso: inventariar consumidores de estado en dashboard/portal/agenda/geocerca/recepción, métricas, horas extra y cancelación; reconciliar todos los tipos de trabajo y excepciones con requisitos históricos, ampliar pruebas de aceptación.
+
+
+## Continuidad — revalidación de consumidores OI/OT (2026-11-30)
+- Reinspeccionados en vivo branch v1_work: handleUpdateOrderStatus, handleCreateOT, handleGetOrders, handleGetClientPortalData, renderOrdersModule, markStatus y portal operativo.
+- H-92/GOS-RV-070: enlace QR/portal generado desde main.js apunta a origin + /portal.html; portal operativo está en Interfaces/HTML/portal.html y portal raíz es stub. Verificar despliegues y rutas.
+- H-93/GOS-RV-071: handleUpdateOrderStatus escribe estado recibido sin FSM/rol/precondición observables en el handler; complementar H-89/H-91.
+- H-94/GOS-RV-072: handleCreateOT incrementa contador y registra OT; no se observó lock/idempotencia en el bloque inspeccionado. Verificar cardinalidad, concurrencia y reintentos.
+- Conteo de hallazgos/tareas se incrementa a H-94 y GOS-RV-072. Gate 0 abierto; sin cambios funcionales ni pruebas runtime.
+- Próximo paso: inventario de consumidores restantes y reconciliación de requisitos históricos, no implementación.
