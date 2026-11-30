@@ -497,3 +497,8 @@ Se verificó que el handler de alta de clientes no exige datos mínimos ni detec
 
 ### Materiales y dispositivos — H-78
 Se revisó el alcance F-42: la OT contiene datos puntuales de dispositivo, pero no un historial de movimientos/estados ni prevención de doble instalación. Se añadió GOS-RV-056, sin crear inventario global duplicado.
+
+
+### H-79 — F-43 Cámara, lector QR y OCR asistido no están implementados
+**Severidad alta.** En `main.js` no se encontró `getUserMedia`, `BarcodeDetector`, ZXing, Tesseract ni ciclo de vida de `MediaStreamTrack`. La recepción utiliza un selector de archivos/fotos y compresión canvas; no hay captura de cámara bajo acción explícita, lector QR con fallback manual ni OCR editable/cancelable. F-43 permanece NO IMPLEMENTADO; no presentar el selector de archivos como lector/cámara/OCR.
+
