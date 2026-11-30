@@ -345,3 +345,8 @@ Se reemplazaron los enunciados activos que todavía decían que Drive GOS estaba
 - Pruebas unitarias/mock/runtime: no ejecutadas; el repositorio no contiene un harness GOS identificado.
 - La falta de conexión ChatGPT-Google no bloquea implementación Apps Script ni pruebas mock.
 - No se modificó `main`; la rama `v1_work` conserva 0 commits detrás de `main`.
+
+
+### H-60 — La navegación general no aplica permisos por rol
+**Severidad crítica.** `index.html` muestra Agenda, Planificación, Reportes, Órdenes, Consulta Técnica, Clientes y Técnicos a todos los usuarios autenticados. `showMainView()` solo oculta Administración para ciertos roles y `loadSection()` no verifica permisos de la sección solicitada. Esto contradice la solicitud de que cada rol visualice únicamente módulos y acciones autorizados; un técnico puede abrir directorio de clientes, reportes y otras áreas que no son parte de su alcance operativo. Centralizar la matriz RBAC de frontend, filtrar navegación y validar permisos en `loadSection` y en cada acción de UI. Mantener la decisión de no introducir revalidación repetitiva en cada servicio.
+
