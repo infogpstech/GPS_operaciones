@@ -1061,3 +1061,13 @@ Aceptación:
 - Migración de estados heredados y compatibilidad con reportes, portal, agenda, geocerca, horas extra y consumidores externos.
 - Pruebas unitarias/mock de flujo por tipo de trabajo, transiciones inválidas, roles, concurrencia, doble envío, fallo parcial y reconciliación.
 - No iniciar implementación funcional hasta cerrar Gate 0.
+
+
+GOS-RV-070 — Corregir y certificar generación de enlace/QR del portal cliente.
+Hallazgo H-92: main.js compone enlace con origin + /portal.html; portal operativo reside en Interfaces/HTML/portal.html y portal.html raíz es un stub. Revisar rutas y despliegues en raíz/subdirectorio, QR/token y rutas relativas. No implementar antes del cierre Gate 0.
+
+GOS-RV-071 — Validar FSM, roles y precondiciones en backend para actualización de estados OI.
+Hallazgo H-93: handleUpdateOrderStatus escribe el estado solicitado sin validar transición/rol/precondiciones en el handler inspeccionado. Reconciliar H-89/H-91, estados canónicos, efectos e idempotencia; pruebas de bypass, estado inválido, reintento y fallos parciales.
+
+GOS-RV-072 — Garantizar creación OT/numeración concurrente e idempotente.
+Hallazgo H-94: bloque de handleCreateOT lee y modifica contador de configuración y crea OT; no se observó lock/idempotencia ni comprobación previa completa de OT vinculada. Definir cardinalidad y excepciones, lock, reintentos, reconciliación multihoja y pruebas concurrentes. Gate 0 previo.
