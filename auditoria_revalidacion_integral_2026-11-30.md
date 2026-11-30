@@ -337,8 +337,8 @@ Se reemplazaron los enunciados activos que todavía decían que Drive GOS estaba
 
 ## 16. Estado actualizado de Gate 0
 
-- Hallazgos de revalidación registrados: H-01 a H-71 en el expediente acumulado y auditorías vinculadas.
-- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-050; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
+- Hallazgos de revalidación registrados: H-01 a H-72 en el expediente acumulado y auditorías vinculadas.
+- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-051; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
 - Gate 0: EN CURSO, no cerrado.
 - F-33: no implementado; es el primer gate técnico.
 - Cambios de código funcional: ninguno.
@@ -448,3 +448,7 @@ Se verificaron constantes operativas dispersas en horarios, duraciones, geocerca
 ### H-72 — Lock global de 10 segundos serializa también las consultas de lectura
 **Severidad media-alta.** `doPost()` obtiene `LockService.getScriptLock()` y espera hasta 10 segundos para todas las acciones salvo `getTechnicalConsultation`. La misma cola bloquea lecturas de clientes, técnicos, ubicaciones, firmas, métricas y configuración, aunque no todas mutan datos. Con varios usuarios móviles, una operación lenta de escritura puede bloquear consultas y causar timeout/latencia. Separar lecturas puras de comandos mutables; mantener lock únicamente alrededor de secciones críticas de escritura/inicialización, sin anidar locks y con timeout/reintento documentado.
 
+
+
+### Concurrencia — H-72
+Se confirmó que doPost mantiene ScriptLock de 10 segundos en casi todas las acciones, incluidas lecturas; se añadió GOS-RV-051.
