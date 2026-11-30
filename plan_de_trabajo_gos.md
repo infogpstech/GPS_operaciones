@@ -433,7 +433,7 @@ La primera pasada amplia confirma que el proyecto requiere correcciones transver
 - La autenticación debe seguir VEINTEAVO: básica, sin validación redundante por servicio ni tokens complejos; los defectos de contraseña, logs y bloqueo temporal sí deben corregirse.
 - No iniciar F-34–F-44 antes de cerrar los cimientos F-33 que afecten a sus datos, integridad y permisos.
 
-Estado: Gate 0 sigue abierto; F-33 es el primer gate técnico. Las tareas GOS-RV-001..023 son hallazgos revalidados, no cambios ya implementados.
+Estado: Gate 0 sigue abierto; F-33 es el primer gate técnico. Las tareas GOS-RV-001..055 son hallazgos revalidados, no cambios ya implementados.
 ===============================================================================
 
 
