@@ -779,3 +779,7 @@ main.js usa "Carlos Ruiz" como fallback para usuario de bloqueo, vendedor y pres
 
 H-49 ALTO — Entrada administrativa no valida el rol en la interfaz.
 showMainView solo oculta nav-admin, loadSection permite abrir cualquier sección y window.loadSection está expuesto globalmente; renderAdminModule solo comprueba usuario existente. Un usuario autenticado puede abrir admin manualmente. GOS-RV-028 debe centralizar permisos frontend en los puntos de entrada, sin introducir revalidación repetitiva por servicio.
+
+
+H-50 MEDIO-ALTO — Control fotográfico no mide encuadre y confunde contraste con nitidez.
+La recepción marca "Encuadre OK" de forma fija. La comprobación calcula brillo medio y desviación absoluta media, pero presenta esta última como nitidez. Las imágenes se reducen a 400 px y se convierten a Base64 en Sheets. Registrar GOS-RV-029 para validar calidad real por categoría y corregir persistencia.
