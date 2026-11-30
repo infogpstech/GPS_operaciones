@@ -337,8 +337,8 @@ Se reemplazaron los enunciados activos que todavía decían que Drive GOS estaba
 
 ## 16. Estado actualizado de Gate 0
 
-- Hallazgos de revalidación registrados: H-01 a H-74 en el expediente acumulado y auditorías vinculadas.
-- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-053; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
+- Hallazgos de revalidación registrados: H-01 a H-75 en el expediente acumulado y auditorías vinculadas.
+- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-054; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
 - Gate 0: EN CURSO, no cerrado.
 - F-33: no implementado; es el primer gate técnico.
 - Cambios de código funcional: ninguno.
@@ -475,3 +475,7 @@ Se confirmó que el formulario de configuración solo cambia AppState y no persi
 ### H-75 — Script Properties pueden sustituir los IDs oficiales declarados en código
 **Severidad media-alta.** Los getters de `CONFIG.SPREADSHEET_ID` y `CONFIG.ROOT_FOLDER_ID` priorizan valores de `PropertiesService.getScriptProperties()` sobre los IDs oficiales de fallback. El código puede contener los IDs correctos y aun así utilizar otro valor configurado externamente, cuya presencia no es necesaria para desarrollar ni debe bloquear esta etapa. Establecer una fuente de verdad explícita: los IDs oficiales aprobados en la configuración de código, sin overrides silenciosos; si se conserva configuración externa opcional, debe ser declarada, validada y no permitir destinos fuera de GOS. No se requiere acceso de ChatGPT a Google para realizar esta corrección.
 
+
+
+### IDs de recursos en configuración — H-75
+Se confirmó que CONFIG prioriza Script Properties sobre los IDs oficiales de fallback; se añadió GOS-RV-054 para usar una fuente explícita en código y no depender de acceso directo a Google.
