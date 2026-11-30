@@ -759,3 +759,7 @@ Aclaración de disponibilidad: no se necesita conexión directa de ChatGPT a Goo
 
 Estado: Gate 0 continúa EN CURSO. No se modificó código funcional ni main.
 ===============================================================================
+
+
+CORRECCIÓN DE TRAZABILIDAD HISTÓRICA — CATORCEAVO (2026-11-30)
+La primera lectura de encabezados no identificó un bloque numerado independiente CATORCEAVO, pero la revisión completa de Instrucciones.txt encontró el requisito dentro de "TAREAS PENDIENTES DE REVISIÓN POR EL MP": formulario único OI/OT, borradores mínimos, expiración, validaciones dinámicas, inventario, placa, servicio y autocompletado de vehículos. Se añade a la matriz de revalidación y se registra GOS-RV-024. El estado actual es PARCIAL/DEFECTUOSO: existe formulario y parte del flujo, pero no se acreditó expiración autónoma ni validación VIN de 17 caracteres, entre otras brechas.
