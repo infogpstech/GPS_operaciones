@@ -899,3 +899,12 @@ Aceptación:
 - GOS no crea, modifica ni elimina filas en GPSpedia/CATALOG.
 - Migración no destructiva y controlada; no bloquear acceso a usuarios existentes hasta verificar plan de transición y pruebas con cuentas de prueba.
 - Pruebas de CRUD y login con Spreadsheet mock vacío; verificar que no se invoque ningún endpoint externo de escritura.
+
+
+GOS-RV-046 — Unificar fuente y relación de firmas en OI/OT/portal.
+Hallazgo: H-67.
+Aceptación: firma de recepción/instalación se almacena en la entidad canónica correspondiente; el portal la obtiene desde la OT vinculada mediante ID, sin duplicación ni desincronización; pruebas con firma guardada, firma nueva, ausencia de firma y OT no vinculada.
+
+GOS-RV-047 — Completar historial por VIN con historial de OI, OT y dispositivos.
+Hallazgo: H-68.
+Aceptación: historial muestra todas las órdenes vinculadas al VIN, OI/OT, trabajos, fechas, técnicos, funcionalidades instaladas, dispositivo/serial/IMEI/SIM cuando corresponda, firmas y evidencias permitidas; filtros y permisos por rol; no inventar campos ausentes ni duplicar registros.
