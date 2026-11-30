@@ -531,3 +531,22 @@ ACTUALIZACIÓN DE ESTADO — INICIO FASE 0 / F-33 (2026-11-30)
 - BLOQUEO adicional: definir respaldo/exportación autorizado fuera de Drive GOS antes de tocar datos reales.
 - Próximas subtareas: completar mapa de columnas/consumidores posicionales; diseñar SchemaRegistry completo; construir pruebas aisladas con mocks; validar política de seeds y migraciones; inspeccionar el Spreadsheet real cuando exista acceso autorizado.
 Estado F-33: INVESTIGACIÓN ESTÁTICA INICIAL COMPLETADA / DISEÑO Y PRUEBAS PENDIENTES / MIGRACIÓN REAL BLOQUEADA.
+
+
+================================================================================
+ACLARACIÓN DEL USUARIO — ESTADO INICIAL REAL DE SPREADSHEET Y DRIVE (2026-11-30)
+================================================================================
+Confirmación directa del usuario: la hoja de cálculo de GOS está vacía y la carpeta de Google Drive asignada a GOS también está vacía. Esta confirmación sustituye la incertidumbre anterior sobre si podían existir datos o estructuras previas; no debe seguir registrándose como supuesto que el Spreadsheet podría contener datos históricos.
+
+Tareas derivadas para F-33 / FindOrCreate:
+[ ] Definir el esquema declarativo completo y crear desde código todas las pestañas y encabezados requeridos del Spreadsheet, partiendo de cero.
+[ ] Definir la estructura de carpetas GOS requerida y crearla desde código mediante una operación FindOrCreateFolder idempotente: comprobar cada carpeta dentro de su carpeta padre, crear solo las faltantes y evitar duplicados en ejecuciones repetidas.
+[ ] Crear también los niveles padre faltantes de forma ordenada; registrar IDs internamente en configuración/código cuando sean necesarios, sin exponerlos en documentación.
+[ ] Separar claramente la inicialización del Spreadsheet (hojas, columnas, formato, filtros y relaciones) de la inicialización de Drive (carpetas y jerarquía).
+[ ] Probar ambos inicializadores desde un Spreadsheet y una carpeta vacíos, y repetirlos varias veces para demostrar idempotencia.
+[ ] Definir permisos y manejo de errores de Drive/Sheets; si una creación falla, registrar el recurso y paso afectado, permitir reintento seguro y no marcar inicialización completa.
+
+Alcance de Drive: la creación de carpetas no autoriza guardar documentos, evidencias, archivos ni respaldos en Drive GOS. La prohibición vigente de almacenar esos contenidos y de usar BackupManager para respaldos permanece hasta que exista una decisión expresa que cambie esa política.
+
+Estado de acceso: el conector puede seguir sin permitir inspección directa desde esta sesión; eso no invalida la confirmación del usuario sobre el estado vacío. La validación runtime de permisos y creación deberá realizarse cuando exista un entorno autorizado. La inicialización desde cero sí debe cubrirse con mocks/pruebas aisladas.
+================================================================================
