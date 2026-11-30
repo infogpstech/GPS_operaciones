@@ -452,3 +452,8 @@ Se verificaron constantes operativas dispersas en horarios, duraciones, geocerca
 
 ### Concurrencia — H-72
 Se confirmó que doPost mantiene ScriptLock de 10 segundos en casi todas las acciones, incluidas lecturas; se añadió GOS-RV-051.
+
+
+### H-73 — Cambio de contraseña permite omitir la contraseña actual
+**Severidad crítica.** `handleChangePassword()` exige username y nueva contraseña, pero solo verifica `currentPassword` si el campo viene presente. Si se omite, el handler actualiza la contraseña de cualquier usuario conocido por nombre. El formulario de UI envía contraseña actual, pero la función Apps Script puede invocarse directamente y el backend no exige el campo. Hacer obligatoria la contraseña actual para el cambio propio; separar el restablecimiento administrativo como acción explícita con privilegio y auditoría, sin convertirlo en revalidación repetitiva de sesión.
+
