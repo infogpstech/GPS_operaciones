@@ -166,3 +166,16 @@ El hallazgo anterior que calificó BackupManager como incompatible por guardar e
 La inspección de `services/gos/gos-core.js` confirma que `BackupStorageDestination.save()` utiliza `CONFIG.ROOT_FOLDER_ID` y crea/usa `Backups` bajo esa raíz. No se identificó una referencia directa al almacenamiento de CATALOG en ese flujo. Por tanto, no se debe eliminar ni deshabilitar BackupManager por la política general. El control pendiente es verificar que el valor efectivo de `ROOT_FOLDER_ID` sea la carpeta oficial GOS y que no exista fallback a CATALOG; sin acceso runtime no se puede confirmar ese valor ni probar la escritura.
 
 El resto de bloqueos F-33 permanece vigente. La corrección de este hallazgo no declara lista la inicialización ni habilita escrituras reales.
+
+
+---
+
+## Addendum de corrección — disponibilidad para desarrollar (2026-11-30)
+
+Se corrige el alcance de los bloqueos enumerados en el cuerpo histórico de esta auditoría:
+
+- No se requiere conexión directa de ChatGPT a Google Drive/Workspace para implementar código Apps Script, trabajar con los IDs de recursos que ya constan en la configuración y preparar pruebas aisladas/mock.
+- No se considera bloqueante la imposibilidad de inspeccionar Script Properties efectivas para desarrollar el código. La incertidumbre se resuelve con configuración explícita y validaciones dentro del propio bootstrap, sin recurrir a CATALOG.
+- La prueba runtime real de permisos, creación y lectura en la cuenta Google queda pendiente hasta que se ejecute desde el entorno autorizado, pero no bloquea el desarrollo local ni el cierre de pruebas mock.
+- Drive oficial GOS sí permite respaldos y evidencias; CATALOG/GPSpedia es exclusivamente read-only. BackupManager debe corregirse, no eliminarse por una prohibición general.
+- La configuración de proyecto Apps Script, el harness de pruebas, el esquema y las migraciones siguen siendo trabajo técnico pendiente; no se presentan como resueltos por este addendum.
