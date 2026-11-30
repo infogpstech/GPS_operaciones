@@ -425,7 +425,7 @@ GOS puede crear y conservar respaldos en su carpeta oficial de proyecto de Googl
 
 La integración CATALOG es exclusivamente de consulta y solo lectura. No debe utilizarse su carpeta ni sus recursos de almacenamiento para respaldos, evidencias o archivos operativos de GOS. GOS mantiene su propio Spreadsheet, carpeta raíz, servicios y configuración.
 
-Antes de habilitar respaldos o inicializadores se debe verificar que el destino efectivo de configuración corresponda a la carpeta oficial GOS. No basta con el nombre de una constante o un valor fallback. Si el destino efectivo no puede verificarse, el proceso debe fallar de forma segura y no guardar archivos en una ubicación alternativa. La función BackupManager está permitida cuando cumple esta separación y apunta al destino oficial GOS.
+Antes de habilitar respaldos o inicializadores, el código/configuración de GOS deberá declarar explícitamente el ID oficial de la carpeta GOS y evitar overrides desconocidos de Script Properties que puedan desviar el destino. No se requiere conexión directa de ChatGPT a Google Drive/Workspace para desarrollar, revisar o probar con mocks esta lógica; la validación runtime se acredita al ejecutar el código desde Apps Script. Si la configuración de código no contiene el destino oficial conocido, el proceso debe fallar de forma segura y nunca usar CATALOG ni una ubicación alternativa. La función BackupManager está permitida cuando cumple esta separación y apunta al destino oficial GOS.
 
 Esta aclaración reemplaza cualquier interpretación documental anterior que prohibiera de forma absoluta guardar respaldos en todo Google Drive GOS. No autoriza almacenar respaldos en Drive de GPSpedia/CATALOG.
 
