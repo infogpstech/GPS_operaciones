@@ -306,6 +306,13 @@ Durante todo el proceso deberán cumplirse las siguientes reglas:
 * No confundir los archivos backup .bkp con los archivos oficiales.
 ---
 
+
+## Restricción de exposición de identificadores y enlaces de recursos externos
+
+Está prohibido registrar, copiar o exponer en archivos de documentación, reglas, auditorías, tareas, checkpoints, changelogs, planes, README, ejemplos o cualquier documento del repositorio los enlaces directos o identificadores de hojas de cálculo y carpetas de Google Drive. Esta prohibición también aplica a documentos normativos y registros de tareas.
+
+Los enlaces e identificadores deberán residir exclusivamente en los archivos de código, configuración o servicios que los requieran para operar. No se incluirán en documentación, evidencias textuales ni ejemplos. Antes de cerrar una tarea, revisar y sanear cualquier referencia documental existente. No eliminar ni alterar identificadores en código operativo durante este saneamiento.
+
 # Regla Final
 
 > **Si no se audita, no se modifica.**
