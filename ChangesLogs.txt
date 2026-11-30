@@ -426,3 +426,9 @@
 ## [2026-11-30] Investigación preliminar de plataformas FSM y repositorios OSS
 - Añadido investigacion_referencias_FSM_2026-11-30.md con patrones de plataformas de gestión de campo, requisitos candidatos F-01 a F-14, APIs y repositorios OCR, routing, mapas, QR y offline.
 - Investigación y requisitos registrados; sin implementación funcional.
+
+
+## [2026-11-30] Autonomía tecnológica y configuración central
+- Añadidas directrices normativas para motores propios, evaluación de OSS, evitar dependencias de pago críticas y configuración centralizada.
+- Creado arquitectura_estructura_GOS.md para documentar jerarquía de carpetas y estructura de hojas/columnas/configuración. Inventario pendiente de cotejo real.
+- Registrada F-32 y fase de trabajo; no se declara implementación funcional.
