@@ -1129,14 +1129,18 @@ Alcance:
 - Migrar consumidores por fases y retirar GOS_CORE solo cuando no queden dependencias.
 Restricciones:
 - No utilizar AUTH, WRITE, USERS ni FEEDBACK de GPSpedia.
-- No dividir escrituras en proyectos Apps Script separados hasta demostrar coordinación de locks/concurrencia y consistencia multihoja.
+- La arquitectura final exige ocho deployments Apps Script independientes; no posponer su independencia física por la ausencia de ScriptLock compartido.
+- Asignar un único servicio propietario/escritor por entidad o tabla. Ningún otro deployment modificará esa entidad directamente.
+- Para operaciones que crucen entidades/servicios, definir idempotencia, detección de fallos parciales, coordinación y compensaciones; no asumir transacciones ACID ni locks compartidos entre proyectos.
+- No habilitar mutaciones sensibles hasta cerrar GOS-RV-040 y demostrar el mecanismo de autorización de baja latencia, sin tokens/validaciones redundantes entre saltos.
 - No iniciar implementación funcional antes de cerrar Gate 0 y F-33.
 Dependencias: Gate 0, F-33/GOS-RV-005, GOS-RV-040, GOS-RV-045, GOS-RV-051 y GOS-RV-069..075.
 Aceptación:
 - Cada acción tiene un dominio propietario y contrato versionado.
 - Ningún dominio accede directamente a hojas de GPSpedia.
-- Pruebas de contrato, permisos, fallos, reintentos, idempotencia, concurrencia y regresión pasan.
-- No existen duplicaciones de entidades, IDs, reglas ni fuentes de verdad.
+- Existen ocho deployments independientes y cada entidad tiene un único servicio propietario/escritor.
+- Pruebas de contrato, permisos, fallos parciales, reintentos, idempotencia, concurrencia y regresión pasan; las operaciones multi-servicio tienen compensación/reconciliación documentada.
+- No existen escrituras concurrentes no coordinadas sobre una misma entidad ni duplicaciones de IDs, reglas o fuentes de verdad.
 Estado: DISEÑO DOCUMENTADO; IMPLEMENTACIÓN PENDIENTE.
 
 GOS-RV-077 — Retirar de forma segura el código fuente GPSpedia incluido en el repositorio GOS.
@@ -1203,3 +1207,4 @@ Restricciones:
 Aceptación: ocho deployments independientes; único router central frontend; cero URLs hardcodeadas en UI/motores; cero escrituras CATALOG; pruebas de latencia, round-trips, permisos, concurrencia y regresión.
 Dependencias: Gate 0, F-33, GOS-RV-040/045, GOS-RV-076 y GOS-RV-078. El diseño de seguridad de baja latencia se valida antes de habilitar endpoints sensibles.
 Estado: DECISIÓN APROBADA; IMPLEMENTACIÓN PENDIENTE.
+Revalidación estática 2026-11-30: `Utilidades/api-config.js` solo contiene routeAction genérico y seis claves heredadas (AUTH, CATALOG, WRITE, USERS, FEEDBACK, GOS_CORE); `main.js` sigue invocando AUTH/login, CATALOG/getCatalogData y múltiples acciones GOS_CORE. No existen ocho deployments/URLs configurados ni contratos tipados/versionados en el frontend. Esta evidencia se debe usar como línea base; no se declara ServiceRouter terminado.

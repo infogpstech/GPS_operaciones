@@ -1187,3 +1187,56 @@ Continuar la revisión de todos los consumidores de Historial_Estados y Log_Rend
 - Rama: v1_work.
 - Verificación posterior: HEAD 078a29211fd00c9bbce5a13238daac4236972998; main permanece en su rama protegida sin modificaciones; comparación 375 adelante / 0 detrás.
 - Alcance: documentación arquitectónica, auditoría, tareas, plan, instrucciones y continuidad. Sin código funcional ni deployments.
+
+
+## Continuidad — reconciliación de topología ServiceRouter (2026-11-30)
+
+### Estado Git verificado
+- Repositorio: infogpstech/GPS_operaciones.
+- Rama de trabajo: v1_work.
+- HEAD antes de esta actualización: 505eef3cd91d098ea5d9ece07d3d485fbb392323.
+- main: be1d051e85f2eb296171e88a5b08a6b9144b5dec.
+- Comparación: v1_work 376 commits adelante, 0 detrás.
+- main no se modificó. GitHub reporta protected=false; se mantiene la regla operativa de no tocarla.
+
+### Documentación revisada en esta sesión
+- Instrucciones.md: lectura completa; normativa vigente.
+- README.MD: revisado completo.
+- checkpoint.md: revisado completo y contrastado con HEAD.
+- plan_de_trabajo_gos.md y tareas_pendientes.txt: revisadas para Gate 0, F-33 y GOS-RV-076..079.
+- Auditoria.txt: revalidación de H-98..H-101 y auditoría Gate 0.
+- Instrucciones.txt: lectura histórica por bloques hasta el final; se conservaron solicitudes originales y sus precedencias.
+- arquitectura_estructura_GOS.md, ChangesLogs.txt (desde el checkpoint anterior), arquitectura_servicios_GOS.md, investigación F-33, matriz FSM y plantilla de investigación: consultados en el alcance de la continuidad.
+- No se encontró archivo independiente de pruebas Beta ni directorio de pruebas automatizadas en el árbol revisado.
+
+### Hallazgos de continuidad
+- Se detectó contradicción en arquitectura_servicios_GOS.md y en la versión histórica del plan: ambos conservaban texto que posponía los deployments independientes, aunque H-101/GOS-RV-079 y la instrucción vigente exigen ocho servicios independientes.
+- El código actual tiene routeAction genérico en Utilidades/api-config.js, pero API_ENDPOINTS conserva AUTH, CATALOG, WRITE, USERS, FEEDBACK y GOS_CORE. main.js todavía consume AUTH/login, CATALOG/getCatalogData y muchas acciones GOS_CORE.
+- No hay ocho URLs/deployments GOS configurados ni contratos tipados/versionados del ServiceRouter.
+- Se define como regla de integridad un servicio escritor único por entidad; la coordinación multi-dominio debe ser idempotente y compensable. No se asume que ScriptLock se comparte entre proyectos.
+
+### Trabajo realizado
+- Reconciliación documental de la topología obligatoria en arquitectura_servicios_GOS.md, plan_de_trabajo_gos.md, tareas_pendientes.txt y arquitectura_estructura_GOS.md.
+- Ampliación de la evidencia H-101 en Auditoria.txt, sin duplicar el hallazgo.
+- No se modificó código funcional, endpoints, deployments ni la rama main.
+
+### Respaldos previos
+Las versiones anteriores se conservan íntegramente como blobs Git en el HEAD padre de esta actualización:
+- arquitectura_servicios_GOS.md: `47f4e25693ffb9396973668d9941bf1024241071`
+- plan_de_trabajo_gos.md: `beaf20b8ad5020f49a6a6e2415f64bf53bab284c`
+- tareas_pendientes.txt: `9eca4d78feabef83832151ca76b714bb7f15b0f5`
+- Auditoria.txt: `6dc12a53b7b3ef2dbe34d1df4ebcf75ca13ca216`
+- checkpoint.md: `5c3ef90b50871049e34fbf104cda86454367a67c`
+- ChangesLogs.txt: `dc3ec34d2d357fe79e0bb044d9ad3e0f35e6f8d9`
+- arquitectura_estructura_GOS.md: `7ea816f67bdb3f6f1a39cf19049729d469bf598c`
+
+### Pruebas y límites
+- Verificación estática de API_ENDPOINTS, routeAction y consumidores directos en main.js.
+- No se ejecutaron pruebas unitarias, mocks, navegador, Apps Script, Google Sheets/Drive ni mediciones de latencia.
+- No se declara completado ServiceRouter, ni se liberó Gate 0 o F-33.
+
+### Siguiente paso
+1. Continuar Gate 0: completar la trazabilidad de solicitudes históricas y los consumidores pendientes de Agenda, Portal, Reportes, horas extra, estados OI/OT y firmas.
+2. Resolver GOS-RV-040/045 y la autorización de baja latencia antes de habilitar operaciones sensibles.
+3. Cerrar Gate 0 y después avanzar a F-33 con SchemaRegistry, IDs, relaciones, migraciones y pruebas mock.
+4. Mantener GOS-RV-079 como arquitectura aprobada pero pendiente de implementación; diseñar contratos y ServiceRouter sin cambiar endpoints hasta cumplir sus dependencias.

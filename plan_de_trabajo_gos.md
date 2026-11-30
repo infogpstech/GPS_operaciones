@@ -101,7 +101,7 @@ PLAN DE ARQUITECTURA Y EJECUCIÓN REVISADO — 2026-11-29
 ## Decisión arquitectónica
 GOS tendrá servicio y almacenamiento propios. GPSpedia será una integración técnica externa exclusivamente read-only, pendiente de los dos archivos y URL que entregará el usuario.
 
-Se separa la lógica en dominios funcionales. No se crearán múltiples despliegues de escritura que operen directamente sobre el mismo Spreadsheet sin coordinación: LockService de un proyecto Apps Script no coordina proyectos distintos. La primera etapa será modularización interna con router único y capa compartida de persistencia/locking. La separación de URLs/deployments se evaluará después.
+Se separa la lógica en ocho servicios GOS independientes, cada uno con su propio proyecto/deployment Apps Script, URL, configuración y ciclo de versión. Esta independencia es la topología final aprobada por el usuario y no queda supeditada a una futura evaluación. El frontend mantiene un único ServiceRouter que centraliza las ocho URLs y la ruta externa CATALOG; UI y motores invocan operaciones lógicas, nunca endpoints directamente. La falta de ScriptLock compartido se resuelve asignando un único servicio propietario/escritor por entidad y diseñando idempotencia y compensaciones para operaciones entre dominios; no se permitirá que varios servicios escriban libremente la misma entidad. Los controles sensibles se mantienen en los puntos de entrada con el mínimo de validaciones repetidas; GOS-RV-040 debe cerrar el mecanismo de baja latencia antes de habilitar operaciones sensibles.
 
 ## Dominios objetivo
 1. GOS-Auth: login básico, hash+salt, bloqueo temporal, carga inicial de rol.
@@ -112,7 +112,7 @@ Se separa la lógica en dominios funcionales. No se crearán múltiples desplieg
 6. GOS-Reception: recepción, checklist, daños, firmas y comprobantes.
 7. GOS-Files: fotografías, PDF y evidencias en Drive propio.
 8. GOS-Reports: rendimiento, horas extra, SLA y exportaciones.
-9. GOS-GPSpedia-ReadOnly: adaptador para las nueve consultas técnicas por entregar.
+**Integración externa (no es un noveno servicio GOS):** GPSpedia-ReadOnly, adaptador CATALOG read-only. El contrato vigente observado es CATALOG/getCatalogData; no inventar nueve URLs/acciones.
 
 ## Estructura interna propuesta
 services/gos/router.js
@@ -148,9 +148,9 @@ Resultado: evitar asignaciones incorrectas, estados GPS falsos y daño a otra PW
 Resultado: GOS administra sus cuentas sin bloquear usuarios existentes.
 
 ### Fase 2 — Backend por dominios
-- Extraer router, configuración, DAO, validación, locking y logs.
-- Separar Orders, Scheduler, Dispatch, Admin y Reception.
-- Definir política de escrituras y bloqueo compartido.
+- Definir contratos y propietarios de datos/acciones para los ocho servicios independientes.
+- Preparar los proyectos/deployments separados y el ServiceRouter central, respetando Gate 0, F-33 y GOS-RV-040/045.
+- Asignar un único servicio escritor por entidad; definir idempotencia, coordinación y compensación para operaciones entre dominios. No asumir locks compartidos entre proyectos.
 - Clasificar lecturas puras vs mutaciones; retirar lock de lecturas puras y mover efectos secundarios a comandos de mantenimiento.
 Resultado: modularidad real sin colisiones ni autenticación encadenada.
 

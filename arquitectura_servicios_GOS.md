@@ -20,7 +20,7 @@ La auditoría integral del 2026-11-29 ya había propuesto ocho dominios propios 
 
 La integración externa se limita a un adaptador **GPSpedia-ReadOnly**, que consume exclusivamente CATALOG. Este adaptador no cuenta como servicio operativo de GOS y no recibe escrituras.
 
-Esta estructura recupera y desarrolla la propuesta previa de Auditoria.txt; no se presenta como ocho despliegues ya implementados. Los dominios son responsabilidades independientes de GOS. La separación física en proyectos/despliegues Apps Script queda condicionada a resolver coordinación de escrituras, concurrencia, idempotencia y transacciones compartidas.
+Esta estructura recupera y desarrolla la propuesta previa de Auditoria.txt. La decisión vigente del usuario exige que los ocho dominios sean servicios independientes, cada uno con su propio proyecto/deployment de Google Apps Script y su ciclo de configuración y versión. No se afirma que esos ocho deployments ya existan: su implementación sigue pendiente y respeta las puertas Gate 0, F-33 y las dependencias de seguridad/datos. La coordinación de escrituras se resuelve mediante propiedad única de datos, contratos e idempotencia; no se aplaza la independencia física como arquitectura final.
 
 ## 2. Reglas que no pueden romperse
 
@@ -199,7 +199,7 @@ Esta estructura recupera y desarrolla la propuesta previa de Auditoria.txt; no s
 
 ## 4. Componentes transversales compartidos (no son servicios de negocio adicionales)
 
-Estos componentes deben ser reutilizables y tener contratos internos únicos. No deben convertirse prematuramente en despliegues independientes:
+Estos componentes son infraestructura transversal compartida, no servicios de negocio adicionales ni deployments novenos. Su empaquetado/reutilización entre los ocho proyectos se definirá en el diseño técnico, sin duplicar reglas ni fuentes de verdad:
 
 | Componente compartido | Responsabilidad |
 |---|---|
@@ -241,18 +241,29 @@ La existencia de estos componentes no autoriza nuevas hojas ni cambios de esquem
 
 ## 6. Topología de despliegue y protección de datos
 
-La auditoría previa recomendó modularizar primero dentro del backend GOS existente, manteniendo una capa común de persistencia y bloqueo. Se conserva esta decisión por un motivo técnico: ocho proyectos Apps Script independientes no comparten automáticamente el mismo `LockService.getScriptLock()`. Si todos escribieran directamente al mismo Spreadsheet, podrían aparecer carreras, IDs duplicados, reservas simultáneas y operaciones multihoja inconsistentes.
+La topología aprobada requiere **ocho deployments independientes de Apps Script**, uno por cada servicio GOS. Esta independencia es un requisito de arquitectura, no una opción que se pospone hasta una futura evaluación. Cada deployment tendrá su propia URL, configuración, versión, permisos y ciclo de publicación.
 
-Secuencia prevista:
+El frontend tendrá un único **ServiceRouter/API Router**. Ese módulo será el único lugar que mantiene las URLs de los ocho servicios GOS y la ruta externa CATALOG. Los componentes de UI y los motores de negocio invocarán operaciones lógicas tipadas; no construirán URLs ni llamarán endpoints de Apps Script directamente. CATALOG permanecerá claramente separado como integración externa read-only.
 
-1. Definir los ocho contratos de dominio y su matriz de operaciones.
-2. Separar los módulos internamente dentro del código propiedad de GOS, sin cambiar todavía URLs ni consumidores.
-3. Centralizar el acceso a datos, IDs, migraciones, auditoría e idempotencia.
-4. Mantener una entrada API GOS coordinada mientras se completan pruebas de concurrencia.
-5. Evaluar despliegues Apps Script independientes solo cuando exista una estrategia comprobada de coordinación entre proyectos y no se debilite la integridad de datos.
-6. Migrar consumidores por dominio, probar compatibilidad y retirar endpoints heredados únicamente después de confirmar que no quedan consumidores.
+La independencia de despliegue no significa que todos los servicios puedan escribir en todas las hojas. Se aplicarán estas reglas:
 
-Por tanto, **ocho servicios de dominio propios** es el objetivo lógico. No se afirma que ya existan ocho endpoints desplegados. GOS_CORE es actualmente el backend monolítico/transitorio que debe descomponerse, no un noveno dominio funcional.
+1. Cada entidad/tabla tendrá un único servicio propietario y escritor autorizado. Los demás servicios solicitarán operaciones al propietario mediante contratos definidos.
+2. Un deployment no debe asumir que el `LockService.getScriptLock()` de otro proyecto protege sus escrituras. Los locks son locales al proyecto.
+3. Las operaciones que afecten varias entidades o servicios deberán tener un flujo explícito, idempotencia, detección de fallos parciales y compensaciones/reconciliación. No se afirmará atomicidad distribuida ni se permitirán escrituras cruzadas concurrentes sin coordinación probada.
+4. Las llamadas entre servicios evitarán tokens, renovaciones y consultas de autorización redundantes por cada salto, de acuerdo con la decisión del usuario. Esto no autoriza confiar en el rol/usuario enviado por el navegador ni exponer acciones sensibles sin control. GOS-RV-040 debe definir el mecanismo de autorización de baja latencia en los puntos de entrada antes de habilitar operaciones sensibles.
+5. La configuración de cada deployment se mantendrá separada. Ningún secreto o credencial privilegiada se incluirá en el frontend; las URLs de Apps Script son configuración, no secretos ni controles de acceso.
+
+Secuencia de migración, sin cambiar la topología final:
+
+1. Cerrar Gate 0 y resolver la trazabilidad de estados, usuarios, permisos y consumidores.
+2. Completar F-33 y establecer los contratos de esquema, IDs, relaciones y migraciones.
+3. Definir los ocho contratos de servicio, propietario de cada entidad/acción, formato de errores, idempotencia y operaciones entre dominios.
+4. Diseñar y probar la coordinación de operaciones multi-entidad sin depender de locks compartidos entre proyectos.
+5. Preparar los ocho proyectos/deployments independientes y su configuración; no habilitar mutaciones sensibles hasta resolver GOS-RV-040.
+6. Implementar el ServiceRouter central y migrar consumidores por dominio, manteniendo compatibilidad temporal con GOS_CORE.
+7. Retirar rutas heredadas solo cuando no existan consumidores y las pruebas de regresión hayan pasado.
+
+GOS_CORE es el backend monolítico/transitorio actual, no un noveno dominio ni el destino permanente. Los ocho deployments independientes aún no se han creado ni certificado.
 
 ## 7. Inventario del estado actual contrastado con código
 
@@ -269,6 +280,15 @@ Por tanto, **ocho servicios de dominio propios** es el objetivo lógico. No se a
 | Código CATALOG local | Existe services/GPSpedia/catalog.js, con encabezado de servicio GPSpedia y configuración propia | No tratar como servicio GOS; confirmar consumidores/deployments antes de retirarlo |
 
 El recuento de funciones/acciones es una inspección estática del HEAD auditado, no una prueba de ejecución.
+
+### Estado real del enrutador frontend en el HEAD revalidado
+- `Utilidades/api-config.js` contiene la función central `routeAction(service, action, payload)`, que hace POST JSON y permite mocks mediante `window.routeActionMock`.
+- El mapa actual `API_ENDPOINTS` declara seis claves heredadas: AUTH, CATALOG, WRITE, USERS, FEEDBACK y GOS_CORE. Esto no equivale al registro de ocho servicios GOS independientes.
+- En `main.js`, las llamadas inspeccionadas siguen utilizando AUTH/login, CATALOG/getCatalogData y múltiples acciones GOS_CORE. Por tanto, el frontend todavía no está migrado a GOS-Auth/GOS-Admin/GOS-Orders/GOS-Scheduler/GOS-Dispatch/GOS-Reception/GOS-Files/GOS-Reports.
+- La función actual no define todavía contratos tipados/versionados por dominio, catálogo explícito de acciones, códigos de error estables ni política documentada de timeout/reintentos. Es el punto de partida, no la implementación terminada de ServiceRouter.
+- No se encontraron en este HEAD ocho URLs/deployments GOS configurados ni evidencia de ocho proyectos Apps Script independientes.
+- WRITE, USERS y FEEDBACK continúan declarados en el mapa, aunque no aparecieron en las llamadas directas inspeccionadas de `main.js`. No retirarlos hasta completar la búsqueda de consumidores en todo el árbol y en despliegues.
+- No se ejecutaron pruebas runtime ni mediciones de latencia para esta revalidación.
 
 ## 8. Matriz de migración de acciones actuales
 

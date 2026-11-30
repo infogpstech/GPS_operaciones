@@ -74,7 +74,7 @@ El modelo sugerido no obliga a usar estas columnas literalmente; deberá adaptar
 | Rutas y estimaciones | Separar cálculos propios y proveedor de datos/ruteo; evaluar datos abiertos y ejecución local, diferenciando distancia geográfica de distancia vial. |
 | Asignación | Reglas y puntuación explicables, restricciones y decisiones manuales, parametrizadas. |
 | Reglas y validaciones | Librería interna reutilizable, configuración externa y pruebas unitarias. |
-| Evidencias | Gestión independiente del UI, sin persistencia en Drive; definir almacenamiento antes de implementar. |
+| Evidencias | Gestión independiente del UI; binarios en Drive oficial GOS y metadatos/relaciones en Spreadsheet GOS. CATALOG no es destino. |
 | Datos y sincronización | APIs internas, validación, idempotencia, control de errores y cola offline según viabilidad. |
 
 Los repositorios externos son referencia o componentes opcionales sujetos a evaluación de licencia, costo de operación, seguridad, compatibilidad, mantenimiento, límites y posibilidad de reemplazo. No asumir que un servicio gratuito es ilimitado o tiene SLA.
@@ -189,4 +189,4 @@ La definición de dominios y sus responsabilidades se documenta en `arquitectura
 - Infraestructura compartida de datos, esquema, migraciones, locking, configuración, auditoría, logs y notificaciones.
 - Estado actual del monolito GOS_CORE y migración por fases.
 
-No asumir que los ocho dominios ya están desplegados como endpoints separados. La separación física requiere una estrategia comprobada de coordinación de escrituras y concurrencia entre proyectos Apps Script. Gate 0 y F-33 son dependencias previas.
+La topología aprobada exige ocho servicios GOS independientes, cada uno con su propio deployment de Apps Script y configuración. No se afirma que ya estén desplegados. El frontend centralizará las URLs en un único ServiceRouter; CATALOG será una integración externa read-only y no un noveno servicio. La independencia física no se pospone: la integridad se protege asignando un único servicio escritor por entidad y definiendo idempotencia/compensaciones para operaciones entre dominios, porque ScriptLock no se comparte entre proyectos. Gate 0, F-33 y GOS-RV-040/045 son dependencias previas a habilitar operaciones productivas.

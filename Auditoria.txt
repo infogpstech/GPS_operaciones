@@ -1108,3 +1108,23 @@ Aceptación:
 6. CATALOG separado y read-only.
 Estado: DECISIÓN APROBADA; implementación y evaluación técnica pendientes.
 ================================================================================
+
+
+## Revalidación de H-101 — topología y estado real de ServiceRouter (2026-11-30)
+
+La revisión de continuidad encontró que la decisión del usuario sobre ocho deployments independientes ya estaba registrada en H-101/GOS-RV-079, pero algunos documentos de arquitectura conservaban una secuencia anterior que aplazaba la independencia física. Esa contradicción documental se corrige en esta actualización; no se crea un hallazgo duplicado.
+
+Evidencia estática del HEAD `505eef3cd91d098ea5d9ece07d3d485fbb392323`:
+- `Utilidades/api-config.js` contiene `routeAction(service, action, payload)` como función central de POST, pero su mapa conserva seis claves heredadas: AUTH, CATALOG, WRITE, USERS, FEEDBACK y GOS_CORE.
+- `main.js` sigue llamando AUTH/login, CATALOG/getCatalogData y numerosas acciones GOS_CORE. No está migrado a los ocho servicios GOS.
+- No se encontraron ocho URLs/deployments GOS ni contratos de servicio tipados/versionados en el frontend.
+- WRITE, USERS y FEEDBACK permanecen declarados en configuración; su ausencia en las llamadas directas inspeccionadas de main.js no demuestra que puedan eliminarse sin revisar todos los consumidores.
+- La ruta CATALOG está separada conceptualmente y continúa siendo read-only; su contrato de respuesta real aún requiere certificación GOS-RV-078.
+
+Corrección arquitectónica:
+- Ocho deployments independientes son el requisito final aprobado; no se aplaza esa topología por la falta de ScriptLock compartido.
+- Cada entidad/tabla tendrá un único servicio propietario/escritor. Las operaciones entre dominios requieren idempotencia, control de fallos parciales y compensación/reconciliación.
+- ServiceRouter será el único módulo frontend con las URLs de los ocho servicios y CATALOG. La función actual routeAction es solo un punto de partida, no la implementación terminada.
+- GOS-RV-040 debe resolver la autorización de baja latencia en puntos de entrada sin tokens/validaciones redundantes entre saltos ni confianza ciega en el navegador.
+
+Alcance de esta pasada: inspección estática y reconciliación documental. No se modificó código funcional ni se crearon deployments. No se ejecutaron pruebas unitarias, mock, navegador, Apps Script, Sheets ni mediciones de latencia. Gate 0 permanece abierto; F-33 no se declara iniciado ni completado.

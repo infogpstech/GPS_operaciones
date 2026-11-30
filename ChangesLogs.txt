@@ -796,3 +796,16 @@ Se verificó el HEAD remoto y diferencia con main (369 commits adelante, 0 atrá
 - CATALOG queda como integración externa read-only.
 - Se evita autenticación/token redundante por salto, manteniendo autorización en límites sensibles y sin secretos frontend.
 - Añadida tarea GOS-RV-079/H-101. Sin cambios funcionales ni despliegues.
+
+
+===============================================================================
+2026-11-30 — RECONCILIACIÓN DE TOPOLOGÍA GOS Y ESTADO DE SERVICEROUTER
+===============================================================================
+- Se corrigió la contradicción entre la decisión H-101/GOS-RV-079 y los documentos que aún posponían los deployments independientes.
+- Arquitectura vigente: ocho servicios GOS, cada uno con deployment Apps Script propio; ServiceRouter frontend único para las URLs; CATALOG permanece externo y read-only.
+- Se definió propiedad única de escritura por entidad y coordinación idempotente/compensable para operaciones entre dominios; no se asume ScriptLock compartido entre proyectos.
+- Auditoría estática del frontend: routeAction existe, pero API_ENDPOINTS aún declara AUTH, CATALOG, WRITE, USERS, FEEDBACK y GOS_CORE; main.js sigue usando AUTH/login, CATALOG/getCatalogData y GOS_CORE.
+- Actualizados arquitectura_servicios_GOS.md, plan_de_trabajo_gos.md, tareas_pendientes.txt, arquitectura_estructura_GOS.md, Auditoria.txt y checkpoint.md.
+- No se modificó código funcional ni se crearon deployments. Sin pruebas unitarias/mock/runtime ni mediciones de latencia.
+- Gate 0 permanece abierto; F-33 y GOS-RV-079 continúan pendientes.
+===============================================================================
