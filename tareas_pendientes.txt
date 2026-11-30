@@ -527,7 +527,7 @@ ACTUALIZACIÓN DE ESTADO — INICIO FASE 0 / F-33 (2026-11-30)
 - Hallazgos estáticos: FindOrCreate no repara hojas existentes; initializeSystem solo declara 17 tablas; no existe versionado/migraciones; getHeaderMap no detecta duplicados; hay accesos posicionales y seeds de ejemplo.
 - Inventario de 28 nombres de pestañas referenciadas; pendiente cotejo con Spreadsheet real.
 - Decisión tecnológica preliminar: Apps Script nativo; sin ORM ni librería externa.
-- BLOQUEO: Google Drive/Sheets connector deshabilitado por administración, por lo que no se puede verificar el Spreadsheet efectivo. No realizar migraciones ni declarar la hoja vacía.
+- Nota de alcance: la falta del conector Google no bloquea desarrollo Apps Script ni pruebas mock. El código debe usar los IDs GOS definidos/configurados y validar sus parámetros durante bootstrap. La prueba runtime real queda pendiente hasta ejecutarse desde Apps Script autorizado.
 - BLOQUEO adicional: definir respaldo/exportación autorizado fuera de Drive GOS antes de tocar datos reales.
 - Próximas subtareas: completar mapa de columnas/consumidores posicionales; diseñar SchemaRegistry completo; construir pruebas aisladas con mocks; validar política de seeds y migraciones; inspeccionar el Spreadsheet real cuando exista acceso autorizado.
 Estado F-33: INVESTIGACIÓN ESTÁTICA INICIAL COMPLETADA / DISEÑO Y PRUEBAS PENDIENTES / MIGRACIÓN REAL BLOQUEADA.
@@ -546,7 +546,7 @@ Tareas derivadas para F-33 / FindOrCreate:
 [ ] Probar ambos inicializadores desde un Spreadsheet y una carpeta vacíos, y repetirlos varias veces para demostrar idempotencia.
 [ ] Definir permisos y manejo de errores de Drive/Sheets; si una creación falla, registrar el recurso y paso afectado, permitir reintento seguro y no marcar inicialización completa.
 
-Alcance de Drive: la creación de carpetas no autoriza guardar documentos, evidencias, archivos ni respaldos en Drive GOS. La prohibición vigente de almacenar esos contenidos y de usar BackupManager para respaldos permanece hasta que exista una decisión expresa que cambie esa política.
+Alcance de Drive: la carpeta oficial GOS sí autoriza documentos, evidencias, archivos y respaldos. CATALOG/GPSpedia es read-only y nunca será destino. BackupManager debe completarse y certificarse; no deshabilitarlo por una prohibición general.
 
 Estado de acceso: el conector puede seguir sin permitir inspección directa desde esta sesión; eso no invalida la confirmación del usuario sobre el estado vacío. La validación runtime de permisos y creación deberá realizarse cuando exista un entorno autorizado. La inicialización desde cero sí debe cubrirse con mocks/pruebas aisladas.
 ================================================================================
@@ -584,13 +584,13 @@ GATE DE PREPARACIÓN F-33 — AUDITORÍA 2026-11-30
 ================================================================================
 [ ] Resolver discrepancia del Spreadsheet: README.MD y fallback SPREADSHEET_ID de gos-core.js no coinciden; verificar Script Property efectiva y confirmar el destino canónico vacío.
 [ ] Verificar ROOT_FOLDER_ID y GPSPEDIA_SPREADSHEET_ID efectivos, permisos y proyecto Apps Script correcto.
-[ ] Obtener acceso autorizado a Google Drive/Sheets para pruebas runtime; actualmente el conector aparece DISABLED_BY_ADMIN.
+[ ] Preparar pruebas mock y documentar el procedimiento de validación runtime Apps Script. Ejecutar prueba real cuando se disponga del entorno autorizado; la falta del conector ChatGPT no bloquea el desarrollo.
 [ ] Documentar configuración reproducible del proyecto Apps Script GOS (manifiesto, runtime, zona horaria, scopes, servicios, propiedades y despliegue); no se encontró configuración GOS en el repositorio.
 [ ] Completar inventario de tablas, columnas, handlers, triggers, índices físicos y consumidores; completar Usuarios y Ordenes_Archivo.
 [ ] Definir contrato único de IDs estables por tabla y matriz completa de relaciones/integridad.
 [ ] Diseñar/implementar SchemaRegistry, MigrationRegistry, inicializador Sheets, inicializador Drive y bootstrap coordinado.
 [ ] Crear harness automatizado y pruebas mock para arranque vacío, idempotencia, fallos parciales, concurrencia, IDs, relaciones, filtros y estilos.
-[ ] Resolver de forma segura BackupManager.generateBackup, que permanece expuesto en doPost y escribe respaldos en Drive, prohibido por la norma vigente.
+[ ] Completar BackupManager.generateBackup: cobertura de todas las tablas obligatorias, destino exclusivo de carpeta oficial GOS, fallos parciales explícitos, validación de integridad y prueba de restauración.
 [ ] Diseñar el uso de LockService sin locks anidados y sin bloquear lecturas innecesariamente.
 [ ] Sincronizar checkpoint con HEAD real en cada sesión.
 Criterio de salida: no iniciar escrituras reales ni declarar F-33 LISTA hasta cerrar todos los bloqueos críticos y contar con pruebas aisladas satisfactorias.
