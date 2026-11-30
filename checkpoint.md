@@ -769,3 +769,30 @@ Continuar inspección de handlers restantes y completar trazabilidad de cada req
 
 ### Próxima actividad
 Completar trazabilidad de F-34 a F-44 y requisitos históricos pendientes, consolidar el mapa requisito → archivo/handler → consumidor → prueba, y cerrar Gate 0. Luego iniciar F-33 con IDs oficiales, esquema declarativo, relaciones, migraciones y harness mock.
+
+
+## Continuidad — matriz de trazabilidad histórica creada (2026-11-30)
+
+### Estado Git previo a este checkpoint
+- HEAD de \`v1_work\`: \`37292bb2d86cbfc0a98b331e1e722f5f597f1588\`.
+- HEAD de \`main\`: \`be1d051e85f2eb296171e88a5b08a6b9144b5dec\`.
+- Comparación antes de este checkpoint: 308 commits adelante, 0 detrás.
+- No se modificó \`main\`.
+
+### Nuevo artefacto
+- Se creó \`matriz_trazabilidad_revalidacion_GOS_2026-11-30.md\`.
+- La matriz enlaza PRIMERO–VEINTICINCOAVO, A-01–A-30 y F-31–F-44 con estado revalidado, archivos/handlers, hallazgos y tareas correctivas.
+- Se incorporó referencia en \`Auditoria.txt\`, \`auditoria_revalidacion_integral_2026-11-30.md\`, \`plan_de_trabajo_gos.md\` y \`ChangesLogs.txt\`.
+- La matriz es una primera versión; requiere cierre por subrequisito y evidencia de prueba.
+
+### Estado
+- Gate 0: **EN CURSO — NO CERRADO**.
+- Hallazgos: H-01 a H-81.
+- Tareas correctivas: GOS-RV-001 a GOS-RV-059.
+- F-33: **NO IMPLEMENTADO**.
+- Código funcional: sin cambios; solo documentación/auditoría.
+- Pruebas automatizadas/mock/runtime: no ejecutadas.
+- \`main\` permanece intacta; \`v1_work\` 308 commits adelante y 0 detrás antes de este checkpoint.
+
+### Próxima actividad
+Continuar cerrando subrequisitos no cubiertos por la matriz, revisar que cada tarea histórica tenga evidencia verificable y completar el mapa requisito→handler→consumidor→prueba. Después cerrar Gate 0 y comenzar F-33.
