@@ -1388,3 +1388,12 @@ Las versiones previas íntegras se conservan como blobs Git en el HEAD padre c63
 - auditoria_revalidacion_integral_2026-11-30.md: e60630e6001ae5e27569d938ba5f88d8c1f6e9c1
 - Registro de commit anterior: b1e40c8bf48830d534b84e5cb53060c7e47fe860 (trazabilidad CATALOG).
 - Siguiente paso: revisar automatismos/consumidores de estado restantes y reconciliar firmas OI/OT con todos los tipos de trabajo; luego pruebas mock FSM y F-33.
+
+
+### Registro de commit — revalidación de firmas y FSM OI/OT
+- Commit: e0be4d0a644fafb18c471be87762e3b0892ece1e.
+- Mensaje: docs(gos): audit OI OT signatures and state transitions.
+- Rama: v1_work.
+- Archivos: Auditoria.txt, tareas_pendientes.txt, plan_de_trabajo_gos.md, checkpoint.md, ChangesLogs.txt, matriz_estados_GOS_Gate0_2026-11-30.md, matriz_trazabilidad_revalidacion_GOS_2026-11-30.md, auditoria_revalidacion_integral_2026-11-30.md y auditoria_firmas_FSM_OI_OT_2026-11-30.md.
+- Code review documental: se corrigió la interpretación del lock global existente en doPost y se ampliaron los hallazgos de firmas, estados, entrega, idempotencia y geocerca. No se modificó código funcional.
+- Verificación posterior: v1_work HEAD e0be4d0a644fafb18c471be87762e3b0892ece1e; main permanece en be1d051e85f2eb296171e88a5b08a6b9144b5dec; comparación 384 adelante / 0 detrás.
