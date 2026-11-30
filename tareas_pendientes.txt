@@ -809,3 +809,9 @@ GOS-RV-029 — Rediseñar y validar control de calidad fotográfica.
 Hallazgo: H-50.
 Alcance: recepción de vehículo, 11 categorías fotográficas, legibilidad VIN, encuadre, enfoque, iluminación, reflejos y persistencia de evidencias.
 Aceptación: cada indicador corresponde a una métrica realmente calculada; no mostrar "Encuadre OK" fijo ni llamar nitidez a una desviación de contraste sin validación; pruebas con fotos borrosas, oscuras, sobreexpuestas, fuera de encuadre y VIN ilegible; mantener binarios en Drive oficial GOS y metadatos en Sheets.
+
+
+GOS-RV-030 — Calcular capacidad de agenda solo con técnicos activos y elegibles.
+Hallazgo: H-51.
+Alcance: handleGetDivisionTechniciansCount, formulario de órdenes, agenda y esquema de técnicos.
+Aceptación: no usar capacidad predeterminada de cuatro; sin técnicos activos el sector tiene cero cupos o estado explícito sin capacidad; excluir indisponibles y turnos incompatibles; pruebas con 0, 1, 4, técnicos inactivos y ausencias parciales.
