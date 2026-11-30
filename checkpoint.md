@@ -667,3 +667,39 @@ Completar la trazabilidad detallada de los subrequisitos restantes, especialment
 
 ### Próxima actividad
 Cerrar la trazabilidad de cada subrequisito restante y revisar el resto de los handlers/consumidores; luego consolidar matriz final Gate 0. Una vez cerrada, iniciar F-33 con investigación específica, diseño de IDs/relaciones, SchemaRegistry, FindOrCreate y harness mock. No esperar acceso directo de ChatGPT a Google para iniciar desarrollo.
+
+
+## Continuidad — sexta pasada Gate 0: autenticación y configuración (2026-11-30)
+
+### Estado Git previo a este checkpoint
+- HEAD de \`v1_work\`: \`d24f1fcc7929109f790d7f09250309ada4b7beb7\`.
+- HEAD de \`main\`: \`be1d051e85f2eb296171e88a5b08a6b9144b5dec\`.
+- Comparación antes de este checkpoint: 260 commits adelante, 0 detrás.
+- No se modificó \`main\`.
+
+### Hallazgos nuevos H-73 a H-75
+- H-73: \`handleChangePassword\` permite omitir contraseña actual y cambiar la de cualquier usuario conocido.
+- H-74: el formulario de configuración modifica solo AppState y muestra éxito sin guardar en Spreadsheet; RootFolderId se presenta como editable.
+- H-75: CONFIG prioriza Script Properties sobre IDs oficiales de código; se requiere fuente de verdad explícita en código, sin depender de acceso Google.
+
+### Tareas actualizadas
+- Se añadieron GOS-RV-052, GOS-RV-053 y GOS-RV-054.
+- Tareas correctivas acumuladas: GOS-RV-001 a GOS-RV-054.
+- Se amplió auditoria_revalidacion_integral_2026-11-30.md hasta H-75.
+- Auditoria.txt registra H-73..H-75.
+- plan_de_trabajo_gos.md y ChangesLogs.txt sincronizados.
+- Se corrigió GOS-RV-043 para incluir al Desarrollador en la creación de cupos multi-división.
+
+### Estado
+- Gate 0: **EN CURSO — NO CERRADO**.
+- Hallazgos acumulados: H-01 a H-75.
+- Tareas: GOS-RV-001..054; todas pendientes, salvo GOS-RV-040 que requiere decisión de arquitectura.
+- F-33: **NO IMPLEMENTADO**.
+- Código funcional modificado: ninguno.
+- Pruebas automatizadas/mock/runtime: no ejecutadas.
+- No se requiere acceso directo ChatGPT-Google para desarrollar Apps Script ni pruebas mock.
+- Drive oficial GOS permite evidencias y respaldos; GPSpedia/CATALOG es read-only.
+- \`main\` permanece intacta.
+
+### Siguiente actividad
+Completar trazabilidad de los requisitos pendientes de los módulos de administración, clientes, técnicos, reportes, portal, consultas CATALOG y recepción; cerrar Gate 0 y luego iniciar F-33. El diseño/implementación de F-33 deberá usar los IDs oficiales ya definidos en código, sin depender de Script Properties desconocidas ni de conexión directa de ChatGPT a Google.
