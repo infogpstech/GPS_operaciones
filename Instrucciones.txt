@@ -5223,3 +5223,46 @@ La plataforma GOS (GPS Operations Suite) operará con total independencia técni
 1. Incorporar y alinear formalmente el plan de acción con los 10 hallazgos críticos documentados en `tareas_pendientes.txt`.
 2. Estructurar la hoja de ruta de corrección técnica en fases ejecutables ordenadas por capas arquitectónicas, integración entre servicios y matriz de dependencias.
 3. Asegurar la trazabilidad completa entre cada hallazgo identificado y su correspondiente tarea de remediación, garantizando el principio de independencia total de GPSpedia.
+
+
+================================================================================
+### DIECINUEVEAVO
+
+# Continuidad de Desarrollo GOS — Auditoría, Plan y Ejecución
+
+## Redacción Original del Usuario
+
+CONTINUIDAD DE DESARROLLO — GOS
+
+@GitHub
+
+Repositorio: "infogpstech/GPS_operaciones"
+Rama de trabajo: "v1_work"
+Rama base protegida: "main" (NO MODIFICAR).
+
+Instrucciones obligatorias
+
+1. Lee completamente "Instrucciones.md". Es la única fuente normativa vigente del proyecto y debes cumplirla estrictamente.
+2. Lee "README.md" y "tareas_pendientes.txt" para comprender la arquitectura y las condiciones particulares del proyecto.
+3. Lee completamente "tareas_pendientes.txt" para recuperar el estado y el punto exacto donde terminó la sesión anterior.
+4. Consulta el registro de tareas pendientes ("tareas_pendientes.txt" o equivalente), auditorías y lista de pruebas Beta para identificar las actividades por realizar.
+
+Crea un archivo para tu contexto personal en donde registrarlas avances, el trabajo que hiciste y cuál es tu siguiente paso.
+
+También debes registrar ese checkpoint en cada commit que hagas.
+
+Continuidad y ejecución
+
+Verifica el estado real de GitHub y contrástalo con el checkpoint. Después, continúa inmediatamente desde la tarea y el paso exacto donde quedó el trabajo anterior.
+
+Si esa tarea ya está completada, continúa con la siguiente pendiente según su prioridad y dependencias.
+
+Trabaja directamente en el repositorio y exclusivamente en la rama de trabajo. No reinicies tareas, no te limites a elaborar planes ni te detengas ante el primer obstáculo: busca alternativas, resuelve los problemas y ejecuta las pruebas disponibles.
+
+Al terminar cada actividad, actualiza los registros y "checkpoint.md" para conservar la continuidad.
+
+Al finalizar, informa los cambios realizados, pruebas y resultados, commits, pendientes y el siguiente paso de trabajo.
+
+Primer trabajo es auditar que todos los requisitos indicados en tareas_pendientes.txt se cumplan, hacer la auditoría, registrar los hallazgos, diseñar el plan y empezar con los cambios.
+
+================================================================================

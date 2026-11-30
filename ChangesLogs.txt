@@ -357,3 +357,14 @@
   - Modificados los archivos `portal.html` de la raíz (Línea 7, 55) e `Interfaces/HTML/portal.html` (Línea 7, 55) para apuntar directamente a sus recursos modulares `./Interfaces/vistas/style.css` y `./Utilidades/api-config.js`.
   - Removidos permanentemente los archivos duplicados de la raíz `api-config.js` y `style.css` para limpiar la estructura del repositorio.
   - Removido el directorio vacío `Motores/` para asegurar que no queden residuos de estructuras redundantes.
+
+
+## [Trabajo de continuidad] - 2026-11-29
+### Auditoría inicial y corrección del precache PWA
+- Verificado el estado de v1_work frente a main; ambas ramas partían del mismo commit.
+- Contrastados los requisitos de tareas_pendientes.txt con el código disponible.
+- Confirmados hallazgos de seguridad, concurrencia, modularidad, responsive, offline y duplicidad.
+- Ampliado el precache del Service Worker con todos los motores importados por main.js.
+- Incrementada la caché de gos-pwa-cache-v2 a gos-pwa-cache-v3.
+- Añadidos checkpoint.md y plan_de_trabajo_gos.md para continuidad.
+- Pruebas funcionales de navegador y Apps Script pendientes.

@@ -1,0 +1,76 @@
+# Checkpoint de desarrollo — GPS Operations Suite (GOS)
+
+## Identificación
+- Repositorio: infogpstech/GPS_operaciones
+- Rama de trabajo: v1_work
+- Rama protegida: main (prohibido modificar)
+- Fecha: 2026-11-29
+- Commit base auditado: be1d051e85f2eb296171e88a5b08a6b9144b5dec
+
+## Documentación leída
+- Instrucciones.md: completa; única fuente normativa.
+- README.MD: completo; nombre real con mayúsculas.
+- tareas_pendientes.txt: completo.
+- Auditoria.txt e Instrucciones.txt: revisados.
+- Árbol Git: 81 entradas. No existe archivo de pruebas Beta.
+- No existían checkpoint.md, plan_de_trabajo_gos.md ni .gitignore.
+
+## Estado Git inicial
+- main y v1_work idénticas, 0 commits de diferencia.
+- Ningún cambio realizado en main.
+
+## Auditoría de tareas pendientes
+- 1.1 PWA: parcial; faltaban seis motores importados en el precache.
+- 1.2 Manifest/iconos: referencias y archivos SVG/PNG presentes; prueba real pendiente.
+- 1.3 Saneamiento: portales con rutas relativas distintas; despachadores idénticos; python_server.log y cinco .bkp versionados; sin .gitignore.
+- 2.1 LockService: ausente.
+- 2.2 Tokens: doPost no valida token; se confía en requestorUsername.
+- 2.3 Contraseñas: SHA-256 sin salt y fallback de texto plano.
+- 2.4 Drive: estructura Año/Mes/Orden y subcarpetas presente; falta verificar todas las escrituras.
+- 3.1 Despachador: score no se compara ni actualiza minScore; fallback puede seleccionar técnico indisponible.
+- 3.2 Agenda, 3.3 Reportes, 3.4 Búsqueda, 3.5 Autenticación: motores vacíos; lógica dispersa fuera de ellos.
+- 4.1 main.js: 480 atributos style.
+- 4.2 main.js: 6,398 líneas.
+- 4.3 UI: no separa OI y OT.
+- 5.1 CSS: no hay media queries móviles.
+- 5.2 Navegación móvil: no identificada; pendiente prueba visual.
+- 5.3 Offline: sincronizacion.js es stub; no hay Outbox.
+- 6.1 CATALOG: ConsultasEngine genera Sí/No, pero api-config conserva AUTH/WRITE/USERS/FEEDBACK y login usa AUTH.
+- 6.2 Certificación: pendiente; existen .bkp y no hay suite integral.
+
+## Cambio iniciado en esta sesión
+- service-worker.js: CACHE_NAME pasó de gos-pwa-cache-v2 a gos-pwa-cache-v3.
+- Se añadieron agenda.js, planificacion.js, busqueda.js, sincronizacion.js, autenticacion.js y reportes.js al precache.
+- consultas.js ya estaba precacheado.
+- El cambio conserva los listeners de install, activate y fetch.
+
+## Registros
+- Auditoria.txt: añadida matriz de hallazgos y limitaciones.
+- tareas_pendientes.txt: añadida matriz de estado verificado.
+- Instrucciones.txt: añadida solicitud original como DIECINUEVEAVO.
+- ChangesLogs.txt: registrado el cambio de PWA.
+- plan_de_trabajo_gos.md: hoja de ruta nueva.
+- checkpoint.md: archivo de continuidad nuevo.
+
+## Respaldos de archivos originales
+Los blobs originales están en el commit padre be1d051e85f2eb296171e88a5b08a6b9144b5dec:
+- service-worker.js: 7c1c86a066be6b3a8f1f14e8282ee6ce41a292e5
+- Instrucciones.txt: d4e22bdcd1b2bd2330aa6c7c03235b609da04068
+- Auditoria.txt: 955fbaef78688ba3ee4545a319fa18690b3d248c
+- tareas_pendientes.txt: 1bf6f12f0fb93d841cfe8d4a9388e7b1a8eef8df
+- ChangesLogs.txt: 58315f58fcae002ef453cb461ed1d4bcc990476f
+
+## Pruebas
+- Confirmada existencia de los siete motores importados por main.js.
+- Confirmada existencia de recursos declarados en manifest.json.
+- Pendiente: node --check, prueba de instalación/actualización de PWA y modo offline real.
+- Pendiente: Apps Script, concurrencia, autenticación, Drive y pruebas de regresión.
+
+## Siguiente paso exacto
+1. Verificar el commit y ejecutar node --check sobre service-worker.js.
+2. Resolver saneamiento de archivos con consumidores verificados.
+3. Auditar todas las funciones de escritura y aplicar LockService con timeout de 10 s y finally.
+4. Implementar tokens de sesión y autenticación backend segura.
+5. Continuar almacenamiento independiente, motores, OI/OT, responsive y Outbox según plan_de_trabajo_gos.md.
+
+Actualizar checkpoint.md en cada commit posterior de v1_work.

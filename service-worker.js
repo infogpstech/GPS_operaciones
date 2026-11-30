@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gos-pwa-cache-v2';
+const CACHE_NAME = 'gos-pwa-cache-v3';
 const urlsToCache = [
   './',
   './index.html',
@@ -6,7 +6,13 @@ const urlsToCache = [
   './main.js',
   './Utilidades/api-config.js',
   './Utilidades/helpers.js',
+  './Motores de negocio/agenda.js',
+  './Motores de negocio/planificacion.js',
+  './Motores de negocio/busqueda.js',
   './Motores de negocio/consultas.js',
+  './Motores de negocio/sincronizacion.js',
+  './Motores de negocio/autenticacion.js',
+  './Motores de negocio/reportes.js',
   './Motores de negocio/despachador.js',
   './manifest.json',
   './Recursos/logo-gos.svg',

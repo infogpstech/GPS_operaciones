@@ -337,3 +337,61 @@ Auditor: Antigravity / Jules (Software Engineer)
   * Fase 6: Certificación Técnica, Integración GPSpedia Read-Only y Cierre (Resuelve Hallazgo 10 y Validación Integral).
 - Se preserva el principio innegociable de independencia de GPSpedia (persistencia, almacenamiento y servicios propios de GOS; GPSpedia solo para validación binaria Sí/No).
 ================================================================================
+
+
+================================================================================
+AUDITORÍA DE CONTINUIDAD GOS — 2026-11-29
+================================================================================
+Repositorio: infogpstech/GPS_operaciones | Rama: v1_work
+Commit base verificado: be1d051e85f2eb296171e88a5b08a6b9144b5dec
+Normativa: Instrucciones.md leída íntegramente.
+Arquitectura: README.MD leída íntegramente (el nombre real está en mayúsculas).
+Pendientes: tareas_pendientes.txt leído íntegramente.
+Registros revisados: Auditoria.txt e Instrucciones.txt.
+
+Estado Git:
+- main y v1_work estaban idénticas al iniciar: 0 commits de diferencia.
+- No existía checkpoint.md.
+- No existe plan_de_trabajo_gos.md aunque Auditoria.txt lo menciona.
+- El árbol completo tiene 81 entradas; no contiene archivo/lista de pruebas Beta ni equivalente.
+- No existe .gitignore.
+
+Matriz contra tareas_pendientes.txt:
+1.1 PARCIAL: rutas principales correctas, pero el precache omitía seis motores importados por main.js. Se añaden y se incrementa caché a v3.
+1.2 VERIFICADO ESTÁTICAMENTE: manifest/index apuntan a Recursos y los SVG/PNG referenciados existen; falta prueba real de instalación.
+1.3 PARCIAL/PENDIENTE: dos portales con rutas relativas distintas; despachadores idénticos; python_server.log y cinco .bkp versionados; no hay .gitignore.
+2.1 NO IMPLEMENTADO: cero referencias a LockService en gos-core.js.
+2.2 NO IMPLEMENTADO/INSEGURO: doPost no valida tokens; acciones confían en requestorUsername.
+2.3 INSEGURO: SHA-256 sin salt y fallback de contraseña en texto plano.
+2.4 PARCIAL: se crea Año/Mes/Orden y subcarpetas Fotografías/PDF/Documentación/Evidencias; falta verificar todas las rutas de persistencia en Drive propio.
+3.1 NO CUMPLIDO: score se calcula sin compararlo ni actualizar minScore; fallback puede devolver técnico indisponible.
+3.2 NO CUMPLIDO COMO MÓDULO: agenda.js es stub.
+3.3 NO CUMPLIDO COMO MÓDULO: reportes.js es stub.
+3.4 NO CUMPLIDO COMO MÓDULO: busqueda.js es stub; Levenshtein y búsqueda siguen fuera del motor.
+3.5 NO CUMPLIDO COMO MÓDULO: autenticacion.js es stub; RBAC cliente no protege backend.
+4.1 NO CUMPLIDO: main.js contiene 480 atributos style.
+4.2 NO CUMPLIDO: main.js contiene 6,398 líneas.
+4.3 NO CUMPLIDO EN UI: renderOrdersModule no separa vistas OI y OT.
+5.1 NO CUMPLIDO: style.css solo contiene media queries de impresión.
+5.2 PENDIENTE DE PRUEBA VISUAL: no se identificó navegación móvil dedicada.
+5.3 NO CUMPLIDO: sincronizacion.js es stub; IndexedDB solo cubre caché, no Outbox.
+6.1 PARCIAL: ConsultasEngine devuelve capacidades Sí/No, pero api-config conserva AUTH/WRITE/USERS/FEEDBACK y main.js usa AUTH para login; requiere aislamiento.
+6.2 PENDIENTE: no se ejecutó validación integral; hay respaldos .bkp versionados.
+
+Hallazgos adicionales:
+- La auditoría anterior no coincide en varios puntos con el código actual; prevalece evidencia directa.
+- portal.html raíz y Interfaces/HTML/portal.html difieren en rutas relativas de CSS y api-config.
+- Los siete motores importados por main.js son agenda, planificacion, busqueda, consultas, sincronizacion, autenticacion y reportes; seis faltaban en urlsToCache.
+- Los respaldos .bkp identificados: Motores de negocio/despachador.js.bkp, index.html.bkp, manifest.json.bkp, service-worker.js.bkp y services/gos/despachador.js.bkp.
+
+Cambio iniciado:
+- service-worker.js: cache v2 -> v3.
+- Se agregan al precache los seis motores importados que faltaban.
+- Se preserva el comportamiento de instalación, activación y fetch.
+
+Limitaciones:
+- Auditoría estática de requisitos y archivos críticos; faltan pruebas reales de navegador, Apps Script, Drive y concurrencia.
+- La ausencia de Beta se verificó en el árbol completo de 81 entradas.
+- Los blobs originales de los archivos editados se conservan en el commit padre y sus SHA se registran en checkpoint.md.
+Siguiente paso: validar diff/sintaxis del Service Worker; después saneamiento controlado y capa crítica de LockService/autenticación.
+================================================================================
