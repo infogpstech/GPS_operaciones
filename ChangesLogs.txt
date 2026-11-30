@@ -671,3 +671,17 @@
 - No se ejecutaron pruebas unitarias, mock, navegador, Apps Script, Google Sheets/Drive ni concurrencia real.
 - Gate 0 continúa abierto; F-33 no se inicia.
 ===============================================================================
+
+
+===============================================================================
+2026-11-30 — DUODÉCIMA PASADA: RESOLUCIÓN DE CONTRADICCIÓN GEOFENCE/ENTREGA
+===============================================================================
+- Se corrigió la interpretación errónea de H-86: "Instalación completada" es un hito técnico no terminal; "Finalizada" requiere entrega y firma digital.
+- GOS-RV-064 se reformuló para detener activeOrder de seguimiento y liberar Wake Lock sin cerrar/ocultar la OT pendiente de entrega.
+- Se comprobó que backend registra rendimiento y reajuste tanto en "Instalación completada" como en "Finalizada"; se añadió H-87/GOS-RV-065 por duplicación potencial.
+- Se comprobó que el evento histórico no recibe coordenadas snapshot y que watchPosition puede repetir la transición; se añadió H-88/GOS-RV-066.
+- Se actualizaron Instrucciones.txt, Auditoria.txt, tareas_pendientes.txt, auditoría integral, matriz, plan y checkpoint.
+- Solo documentación/auditoría; no se modificó código funcional.
+- Pruebas ejecutadas: inspección estática; no se ejecutaron mocks, runtime ni Apps Script.
+- Gate 0 continúa abierto; F-33 no se inicia.
+===============================================================================

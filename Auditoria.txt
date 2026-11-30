@@ -901,3 +901,32 @@ H-85 CRÍTICO — AppState guarda el usuario/rol/sector en localStorage y init l
 
 
 H-86 CRÍTICO — Geocerca envía estado "Instalación completada", pero UI solo libera activeOrder/Wake Lock en Finalizada/Cancelada y backend solo registra métricas en Finalizada. GOS-RV-064.
+
+
+===============================================================================
+CORRECCIÓN DE INTERPRETACIÓN — H-86 Y HALLAZGOS DERIVADOS (2026-11-30)
+===============================================================================
+La formulación inicial de H-86/GOS-RV-064 fue incorrecta al tratar "Instalación completada" como estado terminal equivalente a "Finalizada". Se conserva el registro histórico, pero queda expresamente SUPERSEDIDO por esta corrección, que se apega a los requisitos originales:
+
+- "Instalación completada" es el hito de término del trabajo técnico en sitio, disparado tras completar pruebas con monitoreo y detectar que el técnico abandonó la ubicación. Debe conservarse como estado operativo visible y persistir en historial.
+- "Finalizada" es el cierre posterior a la entrega del vehículo, con firma digital y confirmación de entrega. No se debe adelantar automáticamente ni reemplazar por el evento de geocerca.
+- La orden permanece consultable y pendiente de entrega después de "Instalación completada"; no debe cerrarse ni desaparecer de la gestión.
+- Al completar la instalación por geocerca, la UI debe detener el seguimiento geográfico de esa orden, limpiar el contexto transitorio activeOrder y liberar Wake Lock. Al recargar, la inicialización no debe reactivar una orden que ya está en "Instalación completada" como objetivo de geocerca, aunque debe seguir visible para la entrega.
+- El backend sí llama actualmente a handleLogPerformance y handleLunchAndRescheduling tanto para "Instalación completada" como para "Finalizada". Por ello, la afirmación previa de que solo registra métricas en "Finalizada" es falsa y queda retirada.
+- Se detecta el riesgo inverso: al ejecutar ambas transiciones puede duplicarse el registro de rendimiento y la compensación/reprogramación. Se crea H-87/GOS-RV-065 para definir un único evento de cierre operativo por OT y hacer idempotentes métricas/reprogramación.
+- El requisito original exige guardar fecha, hora y ubicación del evento automático. Historial_Estados guarda fecha/hora y observaciones, pero el flujo checkArrivalStatus no envía lat/lng como snapshot del evento; la ubicación más reciente del técnico se guarda por separado y no sustituye la evidencia vinculada a la transición. Además, watchPosition puede volver a disparar la transición antes de completar la primera solicitud. Se crea H-88/GOS-RV-066 para ubicación contextual e idempotencia del evento automático.
+
+H-87 ALTO — El backend puede registrar dos veces rendimiento y reajuste al pasar de instalación completada a entrega.
+Archivos: services/gos/gos-core.js, handleUpdateOrderStatus (aprox. líneas 320–400), handleLogPerformance (aprox. línea 2972).
+Dependencias: H-41, GOS-RV-006, GOS-RV-037, F-39.
+Tarea: GOS-RV-065.
+Aceptación: cada OT genera una sola medición de ejecución y un solo reajuste de agenda por el hito operativo que corresponda al tipo de trabajo; la entrega posterior no repite esas operaciones; los reintentos son idempotentes.
+
+H-88 ALTO — El evento automático de salida no conserva snapshot de coordenadas y puede repetirse.
+Archivos: main.js, checkArrivalStatus (aprox. líneas 357–402); services/gos/gos-core.js, handleUpdateOrderStatus (aprox. líneas 320–400).
+Dependencias: H-41, GOS-RV-006, GOS-RV-037, GOS-RV-009.
+Tarea: GOS-RV-066.
+Aceptación: la transición automática persiste en el mismo evento la fecha/hora de servidor y lat/lng capturados; no depende de la última ubicación mutable del técnico; se procesa una sola vez aunque watchPosition emita varias posiciones o la red reintente; no altera la semántica de "Instalación completada" ni "Finalizada".
+
+Esta corrección es documental y de auditoría. No se modificó código funcional ni se ejecutaron pruebas runtime.
+===============================================================================

@@ -433,7 +433,7 @@ La primera pasada amplia confirma que el proyecto requiere correcciones transver
 - La autenticación debe seguir VEINTEAVO: básica, sin validación redundante por servicio ni tokens complejos; los defectos de contraseña, logs y bloqueo temporal sí deben corregirse.
 - No iniciar F-34–F-44 antes de cerrar los cimientos F-33 que afecten a sus datos, integridad y permisos.
 
-Estado: Gate 0 sigue abierto; F-33 es el primer gate técnico. Las tareas GOS-RV-001..064 son hallazgos revalidados, no cambios ya implementados.
+Estado: Gate 0 sigue abierto; F-33 es el primer gate técnico. Las tareas GOS-RV-001..066 son hallazgos revalidados, no cambios ya implementados.
 ===============================================================================
 
 
@@ -462,4 +462,12 @@ La matriz `matriz_trazabilidad_revalidacion_GOS_2026-11-30.md` ahora incorpora, 
 - H-85 / GOS-RV-063: integridad de sesión frontend; resolver junto con H-61/GOS-RV-040 sin contradecir VEINTEAVO.
 - H-86 / GOS-RV-064: transición terminal de geocerca debe cerrar orden, métricas, historial, activeOrder y Wake Lock de forma idempotente.
 - Estas tareas permanecen pendientes; no se modificó código ni se ejecutaron pruebas.
-- El checkpoint y la auditoría acumulada registran H-01..H-86 y GOS-RV-001..064. Gate 0 continúa abierto.
+- El checkpoint y la auditoría acumulada registran H-01..H-88 y GOS-RV-001..064. Gate 0 continúa abierto.
+
+
+## Resolución de contradicción del flujo geocerca → entrega (2026-11-30)
+- Se corrige H-86/GOS-RV-064: `Instalación completada` no es terminal; `Finalizada` exige entrega y firma del cliente.
+- H-87/GOS-RV-065: métricas y reajuste pueden ejecutarse en ambos estados y duplicarse; elegir un solo hito de ejecución por tipo de trabajo.
+- H-88/GOS-RV-066: el evento automático necesita snapshot de coordenadas y protección idempotente.
+- Orden de dependencias: definir transición/semántica de estados y evento idempotente (H-41/GOS-RV-006/037) antes de ajustar limpieza UI y persistencia de métricas; F-40 y F-39 dependen de ello.
+- Esta actividad es auditoría documental; no autoriza modificar código todavía.

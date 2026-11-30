@@ -931,3 +931,41 @@ Completar verificación de subrequisitos restantes y comprobar consistencia entr
 
 ### Próximo paso
 Completar la consistencia de la matriz y el plan con H-85/H-86 y GOS-RV-063/064; después continuar la auditoría por subrequisito histórico PRIMERO–VEINTICINCOAVO y A-01–A-30. No iniciar F-33 hasta cerrar Gate 0 con evidencia verificable.
+
+
+## Continuidad — duodécima pasada Gate 0: resolución de contradicción geocerca/entrega (2026-11-30)
+
+### Estado Git previo
+- HEAD de `v1_work`: `57efa96058c05a63851620ca78f762d9e07213de`.
+- HEAD de `main`: `be1d051e85f2eb296171e88a5b08a6b9144b5dec`.
+- Comparación: 345 commits adelante, 0 detrás.
+- `main` no se modifica.
+
+### Decisión basada en requisitos
+- El requisito ONCEAVI ordena cambiar a `Instalación completada` al abandonar el sitio tras pruebas con monitoreo y guardar evento, fecha, hora, ubicación y notificar dashboards.
+- El requisito de firma digital separa la recepción preinstalación de la firma/confirmación postinstalación al entregar el vehículo.
+- Por tanto, `Instalación completada` es hito de ejecución técnica, no estado terminal administrativo. `Finalizada` solo después de entrega y firma. `Cancelada` es independiente.
+- La orden debe seguir visible y pendiente de entrega, pero no debe continuar como objetivo de seguimiento GPS ni mantener Wake Lock por una instalación ya completada. El contexto activeOrder debe limitarse a estados que realmente requieren seguimiento.
+
+### Corrección de auditoría
+- H-86/GOS-RV-064 se corrige: defecto frontend de ciclo de seguimiento y rehidratación; se retira la falsa afirmación de que backend solo registra métricas en `Finalizada`.
+- Se confirmó que `handleUpdateOrderStatus` llama a `handleLogPerformance` y `handleLunchAndRescheduling` en ambos estados; H-87/GOS-RV-065 registra riesgo de duplicación en secuencia instalación→entrega.
+- H-88/GOS-RV-066 registra que Historial_Estados no recibe lat/lng como snapshot del evento automático y que watchPosition puede disparar llamadas repetidas antes de la primera respuesta.
+- Referencias estáticas observadas: `main.js` checkArrivalStatus aprox. L357, markStatus L403, selección activeTechJob L3203; `gos-core.js` handleUpdateOrderStatus L320 y condición de métricas L382.
+
+### Registros actualizados
+- `Instrucciones.txt`: solicitud original de resolución registrada.
+- `Auditoria.txt` y auditoría integral: H-86 corregido; H-87/H-88 añadidos.
+- `tareas_pendientes.txt`: GOS-RV-064 reformulada; GOS-RV-065 y 066 añadidas.
+- Matriz F-40, plan, changelog y este checkpoint sincronizados.
+- Hallazgos acumulados: H-01..H-88.
+- Tareas correctivas: GOS-RV-001..GOS-RV-066.
+
+### Pruebas y alcance
+- Inspección estática de `Instrucciones.txt`, `main.js`, `services/gos/gos-core.js`, `README.MD` y registros de auditoría.
+- No se ejecutaron pruebas unitarias/mock/runtime ni Apps Script/Google Sheets.
+- No se modificó código funcional.
+- Gate 0 continúa abierto; F-33 no se inicia.
+
+### Siguiente paso
+Continuar la auditoría histórica por subrequisito y revisar H-41/GOS-RV-006/037 junto con H-87/H-88 para fijar la máquina de estados, idempotencia, ubicación de eventos y el hito único de métricas por tipo de trabajo. Solo después se podrá cerrar Gate 0 y comenzar F-33.

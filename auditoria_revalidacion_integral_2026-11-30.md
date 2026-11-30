@@ -336,8 +336,8 @@ Se reemplazaron los enunciados activos que todavía decían que Drive GOS estaba
 
 ## 16. Estado actualizado de Gate 0
 
-- Hallazgos de revalidación registrados: H-01 a H-86 en el expediente acumulado y auditorías vinculadas.
-- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-064; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
+- Hallazgos de revalidación registrados: H-01 a H-88 en el expediente acumulado y auditorías vinculadas.
+- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-066; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
 - Gate 0: EN CURSO, no cerrado.
 - F-33: no implementado; es el primer gate técnico.
 - Cambios de código funcional: ninguno.
@@ -572,6 +572,13 @@ El informe compara funciones y repositorios, pero no contiene muestra de reseña
 La sesión se persiste en localStorage y la UI confía en role/sector sin integridad ni expiración. Se añadió GOS-RV-063 y se vinculó a la decisión H-61/GOS-RV-040; no se debe afirmar que RBAC frontend impide manipulación local.
 
 
-### H-86 — Finalización automática por geocerca usa un estado que no libera la orden ni cierra métricas
-**Severidad crítica.** `checkArrivalStatus()` cambia el estado a `Instalación completada` al salir de la geocerca después de pruebas. Sin embargo, `markStatus()` solo limpia `AppState.activeOrder` y libera Wake Lock para `Finalizada` o `Cancelada`; `handleUpdateOrderStatus()` registra rendimiento/estadísticas únicamente cuando el estado es exactamente `Finalizada`. La finalización automática puede dejar la orden activa en el cliente, mantener Wake Lock y no registrar métricas. Unificar catálogo y transición terminal, o mapear la acción automática al estado terminal oficial con auditoría.
+### H-86 — El hito de instalación completada no cierra el seguimiento transitorio de geocerca
+**Severidad alta.** `checkArrivalStatus()` cambia correctamente el estado a `Instalación completada` al retirarse del sitio tras las pruebas con monitoreo, conforme al requisito ONCEAVI. Este estado NO es equivalente a `Finalizada`: los requisitos separan la conclusión técnica de la entrega con firma digital. Sin embargo, `markStatus()` solo limpia `AppState.activeOrder` y libera Wake Lock para `Finalizada`/`Cancelada`; además, la inicialización selecciona cualquier orden no finalizada/cancelada/expirada como `activeTechJob`, lo que puede reactivar una instalación ya completada como objetivo de geocerca. La orden debe permanecer abierta y visible para entrega, pero dejar de ser objetivo de seguimiento geográfico y liberar Wake Lock. La afirmación anterior sobre ausencia de métricas en `Instalación completada` era incorrecta: el backend ejecuta `handleLogPerformance` y `handleLunchAndRescheduling` tanto para `Instalación completada` como para `Finalizada`; véanse H-87 y H-41 para el riesgo de duplicación. GOS-RV-064 (aceptación corregida).
 
+
+
+### H-87 — Métricas y reajuste de agenda pueden duplicarse entre instalación completada y entrega
+**Severidad alta.** En `services/gos/gos-core.js`, `handleUpdateOrderStatus()` llama a `handleLunchAndRescheduling()` y `handleLogPerformance()` tanto para `Instalación completada` como para `Finalizada`. Como el flujo de requisitos permite ambas transiciones secuenciales, una misma OT puede generar dos registros de rendimiento y dos reajustes. La repetición de una transición también carece de idempotencia (relación con H-41). GOS-RV-065.
+
+### H-88 — El evento automático no conserva snapshot de ubicación y puede repetirse
+**Severidad alta.** `checkArrivalStatus()` envía lat/lng a `updateTechnicianLocation` por separado, pero la llamada `updateOrderStatus` solo envía OT, estado, usuario y observación textual con distancia. `Historial_Estados` registra fecha/hora y transición, no las coordenadas del evento. La ubicación mutable más reciente de `Tecnicos` no sustituye la evidencia histórica del momento de salida. Además, `watchPosition` puede volver a disparar `markStatus()` mientras la primera petición está pendiente y el backend no valida transición/idempotencia. GOS-RV-066; relacionado con H-41 y F-40.

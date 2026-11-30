@@ -5469,3 +5469,20 @@ Interpretación y alcance registrado:
 - Registrar los hallazgos H-82/H-83 y tareas GOS-RV-060/061 ya existentes, sin duplicarlos.
 - Actualizar checkpoint, auditoría, plan y changelog en cada actividad/commit.
 ================================================================================
+
+
+================================================================================
+NUEVA SOLICITUD DEL USUARIO — RESOLUCIÓN DE CONTRADICCIONES DEL FLUJO GOS (2026-11-30)
+================================================================================
+Redacción original:
+"Bien. Resuelve las contradicciones apegandote a los requisitos técnicos y las necesidades de la plataforma"
+
+Interpretación:
+- Resolver las contradicciones documentales y técnicas detectadas en H-86 sin alterar los requisitos funcionales aprobados.
+- Distinguir el hito operativo "Instalación completada" de la finalización administrativa/entrega "Finalizada".
+- Mantener la captura de firma y confirmación de entrega como condición del estado "Finalizada".
+- No convertir la salida de geocerca en cierre administrativo de la orden.
+- Corregir el ciclo de activeOrder/Wake Lock para detener seguimiento de geocerca tras la instalación, sin ocultar ni cerrar la orden pendiente de entrega.
+- Reauditar métricas, reprogramación, historial, ubicación e idempotencia antes de cualquier implementación.
+- Mantener esta actividad en Fase 0 (auditoría); no modificar código funcional hasta documentar tareas, dependencias y pruebas.
+================================================================================

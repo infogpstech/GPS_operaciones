@@ -993,3 +993,37 @@ Aceptación: el rol/sector no puede elevarse modificando localStorage sin detecc
 GOS-RV-064 — Unificar estado terminal de geocerca y liberar recursos.
 Hallazgo: H-86.
 Aceptación: llegada y salida producen transiciones oficiales del catálogo; finalización automática cierra la orden, registra métricas/historial una sola vez, limpia activeOrder y libera Wake Lock; no dejar estado "Instalación completada" aislado si el terminal oficial es Finalizada; pruebas de llegada, salida, recarga y repetición.
+
+
+GOS-RV-064 — Corregir el ciclo frontend al completar la instalación por geocerca (reformulación que supersede la aceptación anterior).
+Hallazgo: H-86.
+Alcance: main.js, checkArrivalStatus, markStatus y la selección activeTechJob durante la inicialización.
+Aceptación:
+- Mantener "Instalación completada" como hito no terminal del trabajo técnico, sin convertirlo en "Finalizada".
+- Al confirmar el hito, limpiar el activeOrder transitorio de seguimiento y liberar Wake Lock.
+- Tras recargar, no volver a seleccionar una orden en "Instalación completada" como objetivo de geocerca.
+- La orden sigue visible y disponible para el flujo de entrega, firma digital y confirmación que culmina en "Finalizada".
+- "Cancelada" conserva su significado independiente.
+- Pruebas: geocerca de salida, respuesta tardía, recarga, entrega posterior, firma, cancelación y coexistencia de otras órdenes.
+
+GOS-RV-065 — Hacer idempotentes las métricas y el reajuste de agenda por OT.
+Hallazgo: H-87.
+Alcance: services/gos/gos-core.js, handleUpdateOrderStatus, handleLogPerformance y handleLunchAndRescheduling.
+Aceptación:
+- Definir el hito único de cierre operativo por tipo de trabajo.
+- "Instalación completada" registra el fin de ejecución de la instalación; "Finalizada" registra entrega/cierre administrativo y no vuelve a medir ni reajustar la misma ejecución.
+- Para otros tipos de trabajo, definir explícitamente qué transición constituye el cierre de ejecución.
+- Impedir duplicados por doble clic, reintento, repetición de estado o concurrencia.
+- Mantener historial de entrega separado del dato de rendimiento operativo.
+- Pruebas de transición secuencial, repetición, reintento, dos solicitudes concurrentes y varios tipos de trabajo.
+
+GOS-RV-066 — Persistir ubicación e idempotencia del evento de salida por geocerca.
+Hallazgo: H-88.
+Alcance: main.js, checkArrivalStatus; services/gos/gos-core.js, handleUpdateOrderStatus y esquema de Historial_Estados.
+Aceptación:
+- Enviar latitud/longitud como snapshot asociado al evento automático.
+- Guardar fecha/hora del servidor, coordenadas, OT, estado anterior/nuevo y origen automático en el mismo evento.
+- Agregar protección frontend contra solicitudes simultáneas y validación/idempotencia backend; la protección frontend por sí sola no es suficiente.
+- Mantener un único evento aunque watchPosition emita múltiples posiciones o se reintente la petición.
+- No sobrescribir evidencia histórica con la ubicación posterior del técnico.
+- Pruebas de múltiples emisiones, red lenta, reintento, coordenadas inválidas, umbral y persistencia del evento.

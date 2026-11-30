@@ -70,7 +70,7 @@
 | F-37 Checklists versionados | No implementado | Solo checklist fotográfico; sin checklist técnico versionado por OT — GOS-RV-060 |
 | F-38 Historial vehículo/equipo | Parcial | VIN consulta OI/fotos, no OT/dispositivos — GOS-RV-047 |
 | F-39 Tiempos | Parcial | Faltan timestamps y separación traslado/espera/ejecución — GOS-RV-031, 048 |
-| F-40 Ubicación contextual | Defectuoso | Seguimiento permanente, unidades mixtas y finalización automática no libera activeOrder/Wake Lock ni registra métricas — GOS-RV-009, 034, 064 |
+| F-40 Ubicación contextual | Defectuoso | Seguimiento sin ciclo de vida; la instalación completada no limpia el contexto transitorio; evento automático sin snapshot de coordenadas e idempotencia — GOS-RV-009, 034, 064, 066 |
 | F-41 Alertas | Parcial | `handleSendNotification` persiste en `Notificaciones`, pero `updateNotifications()` deriva avisos desde `getOrders` y no consume esa hoja — GOS-RV-033 |
 | F-42 Materiales/dispositivos | No implementado | Sin ciclo de vida por OT; no crear inventario global duplicado — GOS-RV-056 |
 | F-43 Cámara/QR/OCR | No implementado | Solo selector de archivos y QR generado mediante servicio externo; no hay cámara/lector/OCR. El token del portal viaja en la consulta al generador QR — GOS-RV-017, 057 |
@@ -168,5 +168,16 @@ F-34–F-44 quedan trazados a sus consumidores y tareas, pero siguen pendientes 
 La sesión frontend se almacena en localStorage editable y el rol se confía sin integridad/expiración. El requisito debe resolverse junto con GOS-RV-040; no atribuir seguridad de solicitudes directas a un guard visual.
 
 
-### Adenda — H-86 / GOS-RV-064
-La salida de geocerca produce el estado `Instalación completada`, mientras los efectos terminales de frontend/backend dependen de `Finalizada`. La transición automática puede dejar `AppState.activeOrder`, Wake Lock y métricas sin cerrar. La corrección debe normalizar el estado terminal y ser idempotente; no se ejecutó prueba runtime.
+### Adenda — H-86 / GOS-RV-064 (interpretación corregida)
+`Instalación completada` es un hito técnico no terminal; `Finalizada` es la entrega posterior con firma/confirmación. El defecto real es que `markStatus()` no limpia el seguimiento transitorio ni libera Wake Lock al completar instalación y la inicialización puede reactivar ese estado como activeTechJob. La orden debe permanecer abierta/visible para entrega. No se debe convertir automáticamente a `Finalizada`.
+
+### Adenda — H-87 / GOS-RV-065
+El backend ejecuta rendimiento y reajuste tanto para `Instalación completada` como para `Finalizada`; la secuencia puede duplicar medición y reajuste. Definir un único hito de ejecución por tipo de trabajo y hacer idempotentes los efectos.
+
+### Adenda — H-88 / GOS-RV-066
+El historial conserva fecha/hora, pero el flujo de salida no adjunta lat/lng al evento; la última ubicación del técnico se escribe por separado. `watchPosition` puede disparar varias solicitudes mientras la primera sigue pendiente. Persistir snapshot de ubicación e idempotencia por evento.
+
+
+### Criterio funcional obligatorio para el ciclo de instalación/entrega
+`Haciendo pruebas` → `Instalación completada` (automático por salida de geocerca o declaración manual) → entrega del vehículo y firma digital → `Finalizada`.
+La transición automática no debe cerrar la OT ni omitir la firma. Después de `Instalación completada`, la OT sigue visible para completar la entrega, pero sale del contexto transitorio de seguimiento GPS y libera Wake Lock. Métricas y reajustes de agenda se generan una sola vez al cierre de ejecución; la entrega no duplica esos efectos. El evento de geocerca guarda coordenadas, fecha/hora y origen de forma inmutable/idempotente.
