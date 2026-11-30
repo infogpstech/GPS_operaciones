@@ -167,3 +167,16 @@ Estos metadatos deben residir en SchemaRegistry y ser aplicados por FindOrCreate
 GOS dispone de su propia carpeta oficial de proyecto en Drive y puede guardar respaldos dentro de ella, preferentemente en una subcarpeta dedicada `Backups`. La prohibición de almacenamiento aplica a las carpetas y recursos de consulta de GPSpedia/CATALOG, que son exclusivamente read-only y no deben recibir respaldos, evidencias ni archivos operativos de GOS.
 
 El destino debe resolverse desde la configuración efectiva de GOS y validarse antes de escribir. No se debe utilizar el Drive de CATALOG como fallback. La existencia de `ROOT_FOLDER_ID` en código no sustituye la verificación de su valor efectivo.
+
+
+---
+
+## Addendum vigente — almacenamiento y límites GOS/CATALOG (2026-11-30)
+
+Este addendum sustituye cualquier frase histórica del documento que prohíba de forma general el uso de Google Drive para GOS.
+
+- La carpeta oficial del proyecto GOS puede almacenar documentos, archivos operativos, fotografías, firmas, evidencias y respaldos, conforme a la jerarquía declarada y permisos definidos.
+- Los recursos y carpetas de consulta técnica de GPSpedia/CATALOG son exclusivamente de lectura desde GOS. No se escriben allí datos, respaldos, evidencias ni archivos operativos.
+- La raíz de GOS debe resolverse desde configuración estructural confiable del proyecto, no desde una celda operativa que pueda redirigirla.
+- El Spreadsheet y la carpeta GOS se inicializan desde código mediante FindOrCreate idempotente; los metadatos/referencias de archivos se guardan en Sheets y los binarios en Drive oficial GOS.
+- No se necesita conexión directa de ChatGPT a Google Drive/Workspace para escribir o revisar código Apps Script ni para construir pruebas mock. Las operaciones runtime reales solo se declaran probadas cuando se ejecutan realmente en el entorno Google.
