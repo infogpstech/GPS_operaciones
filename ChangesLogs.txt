@@ -730,3 +730,13 @@
 - Actualizados auditoría, tareas, matriz, plan y checkpoint.
 - Solo documentación; no se modificó código ni se ejecutaron pruebas runtime.
 ===============================================================================
+
+
+===============================================================================
+2026-11-30 — ADENDA OI/OT: H-92, H-93 Y H-94
+===============================================================================
+- H-92/GOS-RV-070: discrepancia entre URL de portal/QR y ubicación del portal operativo; revisar rutas y despliegues.
+- H-93/GOS-RV-071: el handler updateOrderStatus no evidencia validación FSM/rol/precondición para estado entrante.
+- H-94/GOS-RV-072: creación OT y contador no evidencian lock/idempotencia en el bloque inspeccionado.
+- Se registraron tareas y trazabilidad documental. No se modificó código funcional ni se ejecutaron pruebas runtime.
+===============================================================================
