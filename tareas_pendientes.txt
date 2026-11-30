@@ -550,3 +550,17 @@ Alcance de Drive: la creación de carpetas no autoriza guardar documentos, evide
 
 Estado de acceso: el conector puede seguir sin permitir inspección directa desde esta sesión; eso no invalida la confirmación del usuario sobre el estado vacío. La validación runtime de permisos y creación deberá realizarse cuando exista un entorno autorizado. La inicialización desde cero sí debe cubrirse con mocks/pruebas aisladas.
 ================================================================================
+
+
+================================================================================
+REQUISITO TRANSVERSAL F-33 — ENCABEZADOS, ESTILOS, FILTROS, ID Y RELACIONES (2026-11-30)
+================================================================================
+[ ] Declarar el esquema de cada hoja con encabezados completos y normalizados (nombres canónicos, sin vacíos ni duplicados).
+[ ] Aplicar automáticamente a todas las hojas un estilo uniforme y profesional de encabezados (tipografía, color, contraste, alineación y énfasis), desde FindOrCreate.
+[ ] Configurar filtros sobre los encabezados/rango de datos de cada hoja, de forma idempotente y sin duplicar filtros.
+[ ] Incluir una columna ID propia en cada hoja. Definir un estándar central de nombre, formato y generación: ID único, estable, no dependiente del número de fila ni modificable por ordenamientos. El formato concreto se decidirá/documentará en F-33 antes de programar; no improvisar prefijos o secuencias.
+[ ] Crear un registro central de relaciones entre tablas: campos origen/destino, cardinalidad, obligatoriedad, reglas de integridad y comportamiento ante referencias inexistentes.
+[ ] Utilizar IDs estables para relacionar registros; no usar nombres visibles, índices de fila ni posiciones físicas como claves relacionales.
+[ ] Validar unicidad de IDs, referencias huérfanas, relaciones duplicadas y consistencia; documentar excepciones para tablas realmente independientes.
+[ ] Incluir pruebas desde Spreadsheet vacío y ejecuciones repetidas: estilos/filtros/IDs/relaciones se crean una sola vez y se mantienen consistentes.
+Criterio de aceptación: ninguna hoja declarada queda sin encabezados normalizados/estilizados, filtros o columna ID; todas las relaciones previstas están explícitamente definidas y validadas. Esta es una regla transversal obligatoria de F-33.
