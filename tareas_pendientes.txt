@@ -803,3 +803,9 @@ GOS-RV-028 — Aplicar permisos de rol al entrar a cada sección administrativa.
 Hallazgo: H-49.
 Alcance: showMainView, loadSection, renderAdminModule y navegación/acciones administrativas.
 Aceptación: usuarios sin rol Desarrollador/Jefe/Gerencia autorizado no pueden abrir Administración aunque invoquen loadSection directamente; las acciones visibles y disponibles se derivan de una matriz central de permisos frontend; pruebas por rol cubren navegación directa, manipulación de DOM y llamadas desde consola. No agregar revalidación repetitiva en cada servicio.
+
+
+GOS-RV-029 — Rediseñar y validar control de calidad fotográfica.
+Hallazgo: H-50.
+Alcance: recepción de vehículo, 11 categorías fotográficas, legibilidad VIN, encuadre, enfoque, iluminación, reflejos y persistencia de evidencias.
+Aceptación: cada indicador corresponde a una métrica realmente calculada; no mostrar "Encuadre OK" fijo ni llamar nitidez a una desviación de contraste sin validación; pruebas con fotos borrosas, oscuras, sobreexpuestas, fuera de encuadre y VIN ilegible; mantener binarios en Drive oficial GOS y metadatos en Sheets.
