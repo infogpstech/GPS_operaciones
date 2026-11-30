@@ -171,3 +171,67 @@ En `Instrucciones.txt` no aparecen bloques numerados SÉPTIMO, ONCEAVO ni CATORC
 - Código funcional modificado: **ninguno**.
 - `main`: **sin modificaciones**.
 - Próximo paso: registrar H-21 a H-33 en Auditoria.txt, crear tareas correctivas priorizadas y reconciliar las políticas documentales antes de tocar código funcional.
+
+
+## 10. Segunda pasada estática — comprobaciones de implementación y flujo
+
+Esta pasada amplía la primera matriz. El código funcional del snapshot auditado no ha cambiado: la comparación de GitHub entre el snapshot `641414f4e981ce52e0e1f641052babcf97f1558d` y el HEAD actual de esta revisión muestra únicamente la incorporación del presente expediente de auditoría.
+
+### H-34 — Seguimiento de ubicación no contextual y geocerca con unidades incompatibles
+**Severidad crítica.** En `main.js`, `init()` ejecuta `setupGeolocation()` antes de comprobar si existe sesión. `setupGeolocation()` inicia `watchPosition()` sin conservar su identificador ni una ruta para detenerlo al cerrar sesión o abandonar la tarea. Mientras existe usuario, cada actualización llama `updateTechnicianLocation`, incluso sin orden activa. `calculateDistance()` devuelve metros; `checkArrivalStatus()` compara ese resultado con `0.2` (comentado como 200 m) o con `RadioLlegada / 1000`, que representa kilómetros. La comparación mezcla unidades y el umbral predeterminado efectivo es 0.2 metros, no 200 metros. Corregir como ubicación contextual: permiso explícito, orden activa/estado permitido, ciclo de vida de watch y unidad única en metros.
+
+### H-35 — Service Worker elimina cachés ajenas al proyecto
+**Severidad alta.** En `service-worker.js`, el evento `activate` enumera todas las cachés del origen y elimina cualquier nombre distinto de `gos-pwa-cache-v3`. En un origen compartido (por ejemplo, GitHub Pages bajo el mismo dominio) esto puede borrar cachés de otras aplicaciones. Debe eliminar solo versiones antiguas cuyo prefijo/propietario sea GOS.
+
+### H-36 — Manifiesto PWA referencia iconos no presentes
+**Severidad media.** `manifest.json` declara iconos PNG de 192 y 512 px que no aparecen en el árbol del repositorio; los recursos visibles son SVG. La instalación PWA puede quedar sin los iconos requeridos o presentar fallbacks. Alinear manifest y archivos reales y validar instalación en Android/Chrome.
+
+### H-37 — Responsive móvil no implementado en la hoja de estilos
+**Severidad alta.** `Interfaces/vistas/style.css` solo contiene reglas `@media print`; no define breakpoints móviles/tablet. La navegación principal en `index.html` mantiene todos los enlaces en una fila flexible sin menú móvil. Las rejillas con ancho mínimo fijo provocan desplazamiento horizontal. El requisito responsive no se considera cumplido por usar `auto-fit` en algunos formularios.
+
+### H-38 — Motores declarados pero sin lógica de negocio
+**Severidad alta.** `agenda.js`, `autenticacion.js`, `busqueda.js`, `planificacion.js`, `reportes.js` y `sincronizacion.js` exportan objetos con solo propiedad `name`. `main.js` los importa, pero no constituyen motores funcionales. `ConsultasEngine` sí implementa búsqueda, pero su cálculo de capacidades se basa en reglas genéricas (por ejemplo, presume apertura/botón de pánico en todo vehículo no motocicleta y micrófono en vehículo no clasificado de alta gama), no en los campos reales de cada corte. Esto no satisface una consulta técnica fiable ni puede reemplazar la respuesta de CATALOG.
+
+### H-39 — La rotación y el reajuste no constituyen asignación explicable
+**Severidad alta.** `Motores de negocio/despachador.js` calcula `score` pero no lo compara con `minScore`; `bestTech` se sobrescribe con cada técnico elegible y, si todos están indisponibles, devuelve `technicians[0]`. En backend, `handleAutoAssignTechnical` mantiene otra lógica de rotación, mientras `handleReassignNextJob` elige el primer técnico que encuentra libre en la misma hora. No hay un único motor de elegibilidad/score ni criterios consistentes de skills, carga, indisponibilidad, sector y traslado. No asignar automáticamente cuando el conjunto elegible esté vacío.
+
+### H-40 — Bloqueos de cupo sin propiedad ni aislamiento suficiente
+**Severidad alta.** `handleUnlockSlot` recibe fecha/hora y elimina cualquier fila cuyo ID coincida con el prefijo del bloqueo y estado `reservando`; no comprueba propietario. `handleLockSlot` consulta `Usuarios`, hoja que no forma parte del inicializador de 17 pestañas, y si no encuentra usuario/sector utiliza San Pedro Sula por defecto. La expiración de borradores se ejecuta al recibir determinadas acciones, no existe evidencia de un trigger programado autónomo. Deben validarse dueño/estado/sector y expiración sin afectar reservas confirmadas.
+
+### H-41 — Transiciones de estado y bitácora no son una máquina de estados
+**Severidad alta.** `handleUpdateOrderStatus` acepta el estado enviado sin validar transición permitida, rol operativo, secuencia o estado previo. El historial se escribe en `Historial_Estados` con fecha/hora y OrdenID, pero no cuenta con ID de evento ni garantía de inmutabilidad; el error al escribir historial se captura y la actualización principal puede responder éxito. Separar comando de cambio de estado, validación de transición y evento histórico; definir política de fallo si la bitácora obligatoria no puede guardarse.
+
+### H-42 — La creación de OI/OT y la recepción pueden dejar estados inconsistentes
+**Severidad alta.** `handleSaveVehicleReception` registra recepción y actualiza OI/OT mediante escrituras secuenciales. La actualización de OT está en un bloque `try/catch` que absorbe el fallo, por lo que la recepción puede responder éxito aunque OT no se haya actualizado. La UI de recepción también intenta guardar datos de OT por separado antes de llamar al handler. No hay operación transaccional multihoja ni mecanismo de compensación/reintento que garantice consistencia.
+
+### H-43 — Configuración estructural puede desviarse desde datos operativos
+**Severidad alta.** `handleGetSystemConfig` devuelve todos los parámetros, incluido `RootFolderId`, al frontend. `handleGetOrCreateOrderFolder` prefiere el valor `Sistema.RootFolderId` de la hoja sobre `CONFIG.ROOT_FOLDER_ID`. La raíz de Drive no debe poder cambiarse mediante una celda operativa editable; separar configuración estructural confiable de parámetros de agenda.
+
+### H-44 — Rutas/recursos externos críticos sin estrategia de sustitución
+**Severidad media-alta.** `index.html` carga Leaflet desde CDN; el flujo QR usa `api.qrserver.com`; la UI de consulta usa thumbnails de Drive y placeholders de `via.placeholder.com`. La generación QR envía la URL completa con token a un tercero. Deben evaluarse privacidad, disponibilidad, caché, licencia y fallback local; ningún proveedor externo debe ser indispensable para completar una orden o consultar un comprobante.
+
+### H-45 — Persistencia local no es una cola offline
+**Severidad alta.** `Utilidades/helpers.js` crea stores IndexedDB para `orders`, `clients`, `locations` y `config`, pero no hay store de mutaciones/outbox, clave idempotente, reintentos, backoff, orden de sincronización ni reconciliación de conflictos. `routeAction` realiza POST directo y propaga el error de red. El requisito offline permanece NO IMPLEMENTADO.
+
+## 11. Ajuste de interpretación de los hallazgos de autenticación
+
+La instrucción VEINTEAVO se respeta: no se debe introducir revalidación repetitiva de sesión ni autenticación servicio-a-servicio por cada llamada. Eso no convierte el estado local del navegador en una barrera técnica contra llamadas directas a un endpoint público. La auditoría separa:
+- **Requisito funcional solicitado:** inicio de sesión básico, rol conservado en la sesión de frontend, sin validaciones redundantes por cada servicio.
+- **Defectos actuales demostrables:** contraseña en texto plano en servicio heredado, registro de payload/contraseña en logs, SHA-256 sin salt y fallback que acepta texto plano, ausencia de bloqueo temporal, fuente AUTH/USERS externa a GOS.
+- **Riesgo residual que debe documentarse:** una llamada directa al endpoint Apps Script no queda limitada por los controles visuales RBAC del navegador. La decisión de aceptar ese alcance debe permanecer explícita; no introducir complejidad de tokens contra la instrucción del usuario.
+
+## 12. Revalidación adicional de contratos y consumidores
+
+- `Utilidades/api-config.js` declara seis destinos: AUTH, CATALOG, WRITE, USERS, FEEDBACK y GOS_CORE. En `main.js`, AUTH se utiliza para login, CATALOG para obtener el conjunto completo de datos y GOS_CORE para las operaciones. WRITE, USERS y FEEDBACK no aparecen invocados desde `main.js` en el snapshot inspeccionado, pero sus URLs heredadas siguen publicadas en el archivo de configuración y en README.
+- La UI de consulta descarga `getCatalogData` y conserva `cortes`, `logos` y otros datos completos en AppState. No se ha localizado consumo de nueve endpoints separados de consulta; la dependencia del contrato nuevo de CATALOG sigue abierta.
+- La inicialización de GOS no es autónoma al entrar al sistema: `handleGetSystemConfig` solo llama `initializeSystem()` si `Configuracion` contiene únicamente el encabezado. Si esa hoja ya tiene parámetros, no verifica/crea las demás tablas.
+- El backup enumera diez hojas. `Database.getTableValues()` llama `findOrCreateSheet()`, de modo que un nombre faltante puede crear una pestaña vacía durante el proceso de respaldo y luego parecer respaldada. Los errores individuales se capturan y el proceso puede guardar un JSON parcial como exitoso.
+- El destino Drive de respaldo/evidencias de GOS está permitido por el usuario. La revisión debe comprobar la raíz configurada en código/Script Properties y nunca usar CATALOG; no se necesita conexión directa de ChatGPT a Google para desarrollar la lógica o pruebas mock.
+
+## 13. Estado tras la segunda pasada
+
+- La segunda pasada estática amplía la cobertura, pero Gate 0 sigue abierto hasta completar trazabilidad de cada requisito histórico y convertir todos los defectos en tareas priorizadas.
+- No se modificó código funcional ni se ejecutaron pruebas runtime en Google.
+- La falta de conexión directa a Drive/Sheets no se considera bloqueo para desarrollar código Apps Script o pruebas mock.
+- HEAD de `v1_work` al momento de esta pasada: `84fec5468bf2798a8f83367c35a315ac5a3752bb`; `main` permanece en `be1d051e85f2eb296171e88a5b08a6b9144b5dec`, comparación 116 adelante / 0 detrás.
+- Próxima actividad: registrar H-34 a H-45 en Auditoria.txt, convertir H-21 a H-45 en tareas atómicas con criterios de aceptación y seguir cubriendo los flujos secundarios del historial PRIMERO–VEINTICINCOAVO.
