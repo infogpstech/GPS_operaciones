@@ -78,7 +78,7 @@ Las columnas anteriores son las encontradas en declaraciones explícitas; no con
 4. El registro de relaciones es parcial: OT conserva `OI_ID`; recepción/historial usan `OrdenID`; varios vínculos de técnico/sector se guardan por nombre. No se deben introducir claves nuevas sin plan de migración y mapeo.
 5. Los IDs se generan mediante contador en Configuracion; debe auditarse duplicidad histórica y proteger la secuencia. No usar número de fila como identidad.
 6. La inicialización actual agrega valores de ejemplo a Sectores y Usuarios_Sectores. No se debe poblar una base real con asociaciones de demostración ni sobrescribir valores operativos.
-7. El objeto BackupManager crea archivos en Drive. Esto contradice la restricción vigente de no guardar archivos/respaldos en Drive GOS. F-33 no deberá usar ese mecanismo como estrategia de respaldo.
+7. BackupManager crea archivos en Drive. El uso de la carpeta oficial GOS está permitido; el problema actual es la cobertura parcial, el manejo de errores y la validación/restauración. F-33 debe corregir y probar BackupManager, sin utilizar CATALOG.
 8. La documentación y código aún contienen diferentes convenciones de nombre para Configuración; mantener compatibilidad y registrar un nombre canónico único.
 
 ## 3. Investigación de tecnología y herramienta
@@ -228,7 +228,7 @@ El usuario confirmó expresamente que el Spreadsheet de GOS está vacío y la ca
 3. Se requiere un inicializador de carpetas de Drive (por ejemplo, DriveFolderInitializer / FindOrCreateFolder) separado del inicializador de Sheets. Debe recorrer la jerarquía declarada, buscar cada carpeta dentro de su padre, crear únicamente las faltantes y devolver/reutilizar la referencia existente cuando ya esté creada.
 4. Ambos procesos deben ser idempotentes, repetibles y seguros ante ejecuciones concurrentes; deben registrar progreso y errores y permitir reintentos sin duplicar recursos.
 5. La investigación y las pruebas deben incluir el caso inicial de Spreadsheet vacío + carpeta raíz vacía, así como una segunda y tercera ejecución sin duplicados.
-6. La creación de carpetas no cambia por sí sola la política de almacenamiento: sigue prohibido guardar documentos, evidencias, archivos o respaldos en Drive GOS, y BackupManager no debe utilizarse como mecanismo de respaldo. Las carpetas podrán existir como estructura organizativa hasta que se apruebe expresamente otro uso.
+6. La carpeta oficial GOS está autorizada para documentos, evidencias, archivos y respaldos. CATALOG es read-only. BackupManager debe completarse, validar destino GOS, detectar fallos parciales y demostrar restauración.
 7. La estructura exacta y los nombres de carpetas deben quedar declarados en el esquema/configuración del proyecto; no deben inventarse durante la ejecución ni crearse de forma dispersa desde handlers.
 
 ### Ajuste del estado de F-33
