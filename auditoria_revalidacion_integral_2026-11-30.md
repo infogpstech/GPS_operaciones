@@ -359,3 +359,8 @@ Se reemplazaron los enunciados activos que todavía decían que Drive GOS estaba
 
 ### Corrección de estado tras cuarta pasada — H-60 y H-61
 H-60 confirma que todos los enlaces de módulos salvo Administración están visibles para todos los roles; la navegación no se filtra por privilegios. H-61 documenta la tensión entre el requisito histórico de bloquear solicitudes directas y VEINTEAVO, que prohíbe revalidaciones por servicio. Se añadieron GOS-RV-039 y GOS-RV-040. RBAC no debe cerrarse hasta aplicar la matriz visual/lógica de UI y registrar la decisión de arquitectura sobre el riesgo de llamadas directas.
+
+
+### H-62 — Agenda y Órdenes muestran trabajos de otros técnicos de la misma división
+**Severidad alta.** El requisito de acceso de Técnico limita la vista a dashboard de su división, sus trabajos asignados y su agenda operativa. `renderDashboardModule()` sí filtra las órdenes por nombre del técnico, pero `renderAgendaModule()` filtra únicamente por división y `renderOrdersModule()` también filtra solo por sector. Por tanto, el técnico ve en Agenda y Órdenes citas y datos de clientes/vehículos asignados a compañeros de su misma división. Aplicar el mismo filtro por técnico asignado en todas las vistas operativas de técnico, conservando acceso ampliado solo para roles autorizados.
+
