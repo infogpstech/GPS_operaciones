@@ -479,3 +479,8 @@ Se confirmó que el formulario de configuración solo cambia AppState y no persi
 
 ### IDs de recursos en configuración — H-75
 Se confirmó que CONFIG prioriza Script Properties sobre los IDs oficiales de fallback; se añadió GOS-RV-054 para usar una fuente explícita en código y no depender de acceso directo a Google.
+
+
+### H-76 — Alta de clientes no valida datos mínimos ni duplicados
+**Severidad media-alta.** `handleCreateClient()` inserta una fila con todos los campos vacíos si el payload no contiene datos; no valida nombre, teléfono, RTN/correo ni detecta duplicados por identificadores de negocio. La tabla tampoco tiene ID propio (cubierto por H-58). El formulario puede imponer campos requeridos, pero el handler no protege la integridad ante peticiones incompletas ni reintentos duplicados. Definir campos mínimos y claves de coincidencia (RTN/teléfono/correo según tipo de cliente), normalizar valores y hacer la creación idempotente.
+
