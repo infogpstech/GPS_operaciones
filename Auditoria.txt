@@ -860,3 +860,6 @@ H-72 MEDIO-ALTO — doPost serializa lecturas y escrituras con ScriptLock de 10 
 
 
 H-73 CRÍTICO — changePassword permite omitir currentPassword y cambiar contraseña de cualquier usuario por username. El formulario UI la envía, pero handler no la exige. GOS-RV-052.
+
+
+H-74 CRÍTICO — La pestaña Configuración solo modifica AppState y muestra éxito sin persistir. RootFolderId se presenta como editable en UI aunque es estructural. GOS-RV-053.
