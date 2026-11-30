@@ -5401,3 +5401,24 @@ Alcance registrado: verificar la preparación real del proyecto GOS antes de ini
 ACLARACIÓN DEL USUARIO — RESPALDOS EN DRIVE OFICIAL GOS (2026-11-30)
 «Estamos ya iniciando la fase preparatoria para comenzar las implementaciones se registró unos hallazgos en esta etapa de comprobación del entorno hay una regla que dice que contradice la orden de no utilizar drive para crear respaldos cuando se refiere a la carpeta de consulta es la que no se debe utilizar para crear respaldo sino que en la carpeta oficial para el proyecto sí se pueden crear respaldos entonces esa función de respaldo debe apuntar a la carpeta oficial del proyecto y no a las carpetas de consultas que es el servicio de catalog»
 Interpretación: los respaldos están permitidos en la carpeta oficial de GOS; está prohibido usar carpetas/recursos de consulta de GPSpedia/CATALOG. CATALOG continúa siendo exclusivamente read-only. La función BackupManager no debe deshabilitarse por una prohibición general inexistente; se debe verificar que su destino efectivo sea la carpeta oficial GOS.
+
+
+================================================================================
+NUEVA SOLICITUD DEL USUARIO — PRIMER CHECKPOINT E INICIO DE IMPLEMENTACIÓN (2026-11-30)
+================================================================================
+Redacción original del usuario:
+
+"Okay cree el primer checkpoint que da inicio a la implementación indicando que comienza la implementación del proyecto que las tareas aunque estén marcadas como completados entonces se tienen que verificar antes para comenzar con el proyecto"
+
+Interpretación y alcance:
+- Crear el primer checkpoint formal de inicio de la etapa de implementación de GOS.
+- Antes de desarrollar nuevas funciones, reauditar todas las tareas y solicitudes históricas, desde las primeras hasta las últimas, incluso las que aparezcan marcadas como completadas.
+- Verificar cada estado contra código, dependencias, flujos y pruebas pertinentes; no aceptar el estado histórico como evidencia suficiente.
+- Registrar resultados actuales, hallazgos, regresiones, bloqueos y criterios de aceptación en Auditoria.txt y tareas_pendientes.txt.
+- Mantener trazabilidad histórica: no borrar el estado anterior; agregar el resultado de la nueva verificación.
+- La primera actividad de implementación es la auditoría de revalidación integral. F-33 continúa como primer gate técnico de implementación por ser el cimiento del esquema y la integridad de datos.
+- La disponibilidad de IDs de Spreadsheet/carpeta y servicios Apps Script permite desarrollar sin conexión directa a Google Drive/Workspace. Las pruebas mock/estáticas pueden ejecutarse; no afirmar que hubo pruebas runtime en Google si no se realizaron.
+- Mantener v1_work como única rama de trabajo y proteger main sin modificaciones.
+
+Estado: SOLICITUD REGISTRADA. El checkpoint inicial formaliza el comienzo de la etapa y la revalidación obligatoria; no declara tareas completadas ni certifica pruebas aún no ejecutadas.
+================================================================================
