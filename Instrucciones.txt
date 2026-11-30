@@ -5328,3 +5328,14 @@ VEINTIDOSAVO (2026-11-30): Tablero de despacho en vivo aprobado como prioridad. 
 
 ### VEINTITRESAVO — Investigación FSM, APIs gratuitas/autoalojables y repositorios OSS
 Solicitud: investigar plataformas de gestión de personal y servicios de campo, adaptando funciones a GOS como gestor de instalaciones GPS; buscar APIs públicas o gratuitas, repositorios OCR y otras funciones open source útiles; recopilar hallazgos como requisitos técnicos. Investigación inicial registrada en investigacion_referencias_FSM_2026-11-30.md. Requisitos candidatos F-01 a F-14. Investigación preliminar, no implementación.
+
+
+## Directrices de autonomía tecnológica, motores propios y configuración centralizada
+
+- Los repositorios de código abierto deben utilizarse preferentemente como referencia para diseño, algoritmos, buenas prácticas y prototipos. No se incorporarán dependencias externas obligatorias sin evaluar licencia, mantenimiento, compatibilidad, costos, cuotas, privacidad y alternativa de reemplazo.
+- Priorizar módulos y librerías propias para OCR, rutas, asignación, reglas, datos, evidencias, geolocalización y otros motores cuando su desarrollo sea viable y no implique costos de servicio. Si un componente abierto resulta más seguro, eficiente y sin costo de operación, podrá usarse como componente opcional tras evaluar licencia y condiciones.
+- No introducir dependencias de APIs comerciales, cuotas pagadas, servicios con costos ocultos o proveedores indispensables para el funcionamiento central. Preferir funcionamiento local, datos abiertos, componentes intercambiables y alternativas autogestionables.
+- Mantener un Markdown técnico actualizado que documente el árbol de carpetas del repositorio y la estructura de datos de GOS: hojas de cálculo, nombre de cada hoja, número de columnas, nombre y significado de cada columna, datos almacenados, dependencias y responsables funcionales. La documentación debe reflejar la estructura real, no una propuesta desactualizada.
+- La hoja de configuración centralizada debe ser la fuente de parámetros operativos modificables: duraciones de instalación, reglas de asignación, horarios, rutas, sectores, alertas, tolerancias, checklist, evidencias y otras reglas. Evitar constantes operativas dispersas en el código. Validar valores, documentar defaults y registrar cambios relevantes.
+- Separar configuración operativa editable de parámetros estructurales/secretos. No guardar credenciales, tokens ni datos sensibles en una hoja de configuración accesible indebidamente.
+- Actualizar la documentación estructural cada vez que cambie el árbol de carpetas, hojas, columnas o configuraciones. Registrar cambios y validar que la documentación coincida con el código y la hoja real.
