@@ -15,7 +15,7 @@ Registrar aquí el árbol real de directorios y archivos de la aplicación, agru
 - Motores/librerías reutilizables aislados del UI y de proveedores externos.
 - Integraciones encapsuladas mediante adaptadores sustituibles.
 - Configuración operativa consultada desde el repositorio de configuración centralizado; evitar parámetros dispersos.
-- No almacenar evidencias o respaldos en Google Drive para GOS. La alternativa de almacenamiento deberá definirse, evaluarse y documentarse antes de implementarla.
+- La carpeta oficial del proyecto GOS puede almacenar documentos, evidencias, archivos y respaldos. CATALOG/GPSpedia es read-only y nunca será destino de escritura.
 
 ## 2. Inventario de hojas de cálculo
 
@@ -150,7 +150,7 @@ Premisa confirmada por el usuario (2026-11-30): la carpeta de Drive GOS está va
 - Coordinar inicialización y reintentos, registrar errores y no marcar bootstrap como completo si falta una carpeta crítica.
 - No exponer IDs ni enlaces de recursos Drive/Sheets en esta documentación; conservarlos únicamente en código/configuración autorizada.
 
-La creación de carpetas no autoriza guardar documentos, evidencias, archivos o respaldos en Drive GOS. La política de almacenamiento vigente se mantiene y BackupManager no se considera una solución de respaldo aprobada.
+La carpeta oficial GOS sí autoriza guardar documentos, evidencias, archivos y respaldos; CATALOG nunca será destino. BackupManager debe corregirse y certificarse para cobertura, integridad y restauración.
 
 
 ## 10. Contrato mínimo obligatorio de cada hoja
