@@ -596,3 +596,7 @@ Estado: hallazgo estático; no se modificó código ni se ejecutaron pruebas run
 ### H-90 — La rama base main no está protegida en GitHub
 
 La consulta de metadatos de la rama main devuelve protected=false, protection.enabled=false y checks requeridos desactivados. La rama v1_work también está sin protección. Por tanto, aunque se ha respetado la instrucción de no modificar main, GitHub no impone esa restricción en el servidor. Se crea GOS-RV-068 para activar una regla/ruleset de protección de main: bloquear pushes directos no autorizados, force-push y eliminación; exigir PR según política del propietario; activar checks requeridos cuando exista CI estable. No se cambió configuración de ramas.
+
+### H-91 — Falta reconciliación canónica OI/OT por tipo de trabajo
+
+El backend actual actualiza Estado de OI mediante handleUpdateOrderStatus y crea OT con estado inicial Recepción, mientras las funciones de geocerca, ejecución, entrega y reportes consumen distintos estados. No se encontró una FSM aprobada que distinga explícitamente el ciclo OI de despacho y el ciclo OT de ejecución/recepción/entrega, ni la matriz exhaustiva de transiciones/precondiciones por tipo de trabajo. Se propone una matriz documental separada; no es aprobación de los nombres/flujo tentativos. GOS-RV-069 debe cerrar la reconciliación y pruebas.

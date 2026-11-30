@@ -1037,3 +1037,11 @@ Continuar la revisión de todos los consumidores de Historial_Estados y Log_Rend
 - La API de GitHub devuelve main protected=false, protection.enabled=false y checks requeridos desactivados; v1_work tampoco está protegida.
 - Se creó GOS-RV-068 para configurar protección server-side de main, sin alterar su contenido. No se cambió ninguna configuración de ramas en esta actividad.
 - Hallazgos acumulados tras esta revisión: H-01 a H-90. Tareas correctivas: GOS-RV-001 a GOS-RV-068.
+
+## Continuidad — matriz FSM OI/OT y reconciliación (2026-11-30)
+- Verificados nuevamente documentos normativos y continuidad, así como handlers de estado, creación OT, lista de órdenes y formulario de entrega.
+- Se observa la diferencia de ciclo: handleUpdateOrderStatus escribe el estado en Ordenes (OI); creación de OT registra estado Recepción en Ordenes_Trabajo y cambia OI a Vehículo recibido. No se encontró FSM aprobada y exhaustiva que separe ciclos y precondiciones por tipo de trabajo.
+- H-91/GOS-RV-069 creado. Se generó matriz FSM documental como borrador, no aprobado: matriz_estados_GOS_Gate0_2026-11-30.md.
+- Hallazgos acumulados H-01 a H-91; tareas GOS-RV-001 a GOS-RV-069.
+- No se modificó código funcional. Gate 0 abierto; F-33 no iniciado.
+- Siguiente paso: inventariar consumidores de estado en dashboard/portal/agenda/geocerca/recepción, métricas, horas extra y cancelación; reconciliar todos los tipos de trabajo y excepciones con requisitos históricos, ampliar pruebas de aceptación.

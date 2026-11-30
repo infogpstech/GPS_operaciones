@@ -490,3 +490,7 @@ No se inicia implementación funcional en esta actividad. Gate 0 continúa abier
 ## Riesgo de protección de ramas — H-90/GOS-RV-068 (2026-11-30)
 
 GitHub informa que main tiene protected=false y protection.enabled=false. La instrucción de no modificar main se ha respetado, pero no existe bloqueo server-side. Registrar como tarea independiente activar ruleset/protección para impedir push directo no autorizado, force-push y eliminación; exigir PR según política del propietario. Los checks requeridos se configurarán cuando exista CI/harness estable. No modificar contenido de main ni cambiar settings durante esta auditoría.
+
+## Matriz FSM OI/OT — H-91/GOS-RV-069 (2026-11-30)
+
+Se generó `matriz_estados_GOS_Gate0_2026-11-30.md` como propuesta de separación OI despacho y OT ejecución/recepción/entrega. Es borrador de investigación y no autoriza código. Reconciliar tipos de trabajo, excepciones, consumidores, migración, permisos, evento idempotente y evidencia; convertir brechas en tareas y pruebas. Gate 0 permanece abierto.

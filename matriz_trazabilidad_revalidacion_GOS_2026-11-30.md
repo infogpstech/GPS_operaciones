@@ -199,3 +199,11 @@ H-67 queda precisado: las firmas de recepción se guardan en OT; la firma del fl
 | Protección de main | No configurada: GitHub devuelve protected=false y protection.enabled=false | Metadatos API de branches/main, 2026-11-30 | GOS-RV-068 |
 
 La regla local de no modificar main se mantiene, pero no está respaldada por protección server-side. No se alteró la configuración de ramas.
+
+### Adenda — H-91/GOS-RV-069: máquina de estados canónica OI/OT
+
+| Requisito | Estado | Evidencia | Tarea |
+|---|---|---|---|
+| FSM completa por tipo de trabajo, ciclo OI separado del OT y transiciones/precondiciones | No reconciliada | handleUpdateOrderStatus; creación OT en Recepción; consumidores de geocerca/entrega y reportes | GOS-RV-069 |
+
+La matriz propuesta `matriz_estados_GOS_Gate0_2026-11-30.md` es un borrador de análisis; no es una especificación aprobada. Debe contrastarse con requisitos históricos y consumidores antes de implementarse.

@@ -1048,3 +1048,16 @@ Aceptación:
 - No activar checks obligatorios inexistentes; incorporarlos cuando CI/harness estable esté disponible.
 - Verificar por API que GitHub informa protección activa y que las restricciones están aplicadas.
 - No modificar contenido ni historial de main al configurar la protección.
+
+GOS-RV-069 — Reconciliar máquina de estados OI/OT por tipo de trabajo y consumidor.
+Hallazgo: H-91.
+Alcance: catálogo de estados, transición, actores, precondiciones, evidencia, efectos, compensación, idempotencia, OI/OT/RecepcionVehiculos, geocerca, portal, dashboard, agenda, métricas, notificaciones, reportes y horas extra.
+Aceptación:
+- Inventario de estados y consumidores actualizado.
+- FSM aprobada por tipo de trabajo, con distinción de ciclo OI y OT, actores, precondiciones, evidencia, efectos y excepciones.
+- Validación backend como autoridad; UI/portal/dashboard no pueden saltar estados ni ocultar inconsistencia.
+- Transiciones idempotentes, eventos con IDs propios, timestamps servidor, snapshot y actor/origen; errores multihoja no se reportan como éxito.
+- Compensaciones y reintentos documentados; métricas/agenda con hito único.
+- Migración de estados heredados y compatibilidad con reportes, portal, agenda, geocerca, horas extra y consumidores externos.
+- Pruebas unitarias/mock de flujo por tipo de trabajo, transiciones inválidas, roles, concurrencia, doble envío, fallo parcial y reconciliación.
+- No iniciar implementación funcional hasta cerrar Gate 0.
