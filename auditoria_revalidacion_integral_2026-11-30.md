@@ -425,3 +425,8 @@ Se verificó que la firma se guarda en OT pero el portal la busca en OI, y que e
 
 ### Horas extra — H-69
 La lectura de VEINTEAVO exige generación mensual automática. El backend solo genera al solicitarlo y no refresca la hoja si ya existe el mes. Se añadió GOS-RV-048.
+
+
+### H-70 — Métricas administrativas no están filtradas por mes ni por tipo de trabajo
+**Severidad alta.** Las tarjetas de métricas cuentan todos los registros históricos sin selector de periodo. El gráfico mensual acumula por número de mes sin comprobar el año, aunque el título indica el año actual. La pestaña Desempeño agrupa asesores y técnicos con todas las órdenes históricas; no calcula comparaciones mensuales ni permite filtrar por tipo de trabajo como exige el requisito. Los gráficos circulares son distribuciones acumuladas, no cortes del mes seleccionado. Las tarjetas tampoco son configurables desde la hoja de configuración. Implementar filtros de periodo/año/tipo, métricas consistentes y configuración centralizada.
+
