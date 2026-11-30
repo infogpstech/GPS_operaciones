@@ -583,3 +583,46 @@ Acción: crear plantilla_investigacion_implementacion.md y establecer un gate ob
 Criterio de salida: LISTA PARA IMPLEMENTAR solo cuando evidencia, decisiones críticas, dependencias y criterios de aceptación estén documentados. Si falta información crítica, BLOQUEADA; no asumir ni inventar. Registrar desviaciones entre investigación e implementación.
 Alcance de esta actualización: documentación normativa/proceso; no se declara modificación funcional ni pruebas runtime.
 ================================================================================
+
+
+
+
+================================================================================
+INICIO DE FASE 0 — AUDITORÍA E INVESTIGACIÓN F-33 (2026-11-30)
+================================================================================
+Solicitud: iniciar la primera etapa del plan de desarrollo GOS y continuar el proyecto.
+Rama auditada: v1_work. HEAD antes de este registro: 08a237da9b99e8378ea663ed9cfef0296fb2367d. main se mantiene sin cambios.
+
+ALCANCE INICIADO
+- F-33: esquema declarativo, FindOrCreate idempotente, encabezados, CONFIGURACIÓN, relaciones, IDs, integridad, migraciones, control de concurrencia y prueba desde Spreadsheet vacío.
+- Aplicación obligatoria de la plantilla de investigación técnica por implementación.
+
+HALLAZGOS ESTÁTICOS CONFIRMADOS
+1. services/gos/gos-core.js:123-143 — findOrCreateSheet solo crea encabezados y formato cuando la pestaña no existe. No repara hojas existentes sin encabezados o con columnas incompletas.
+2. initializeSystem, líneas 146-268, declara 17 pestañas y no cubre todas las pestañas creadas/consumidas por handlers.
+3. handleGetSystemConfig, líneas 583-635, ejecuta initializeSystem solo cuando Configuracion está recién creada/vacía; si ya contiene datos, no garantiza reparar otras hojas faltantes.
+4. getHeaderMap, líneas 272-280, solo recorta espacios y no detecta encabezados vacíos/duplicados ni normaliza equivalencias Unicode.
+5. Database es una capa parcial; los handlers acceden directamente a Sheet/Range.
+6. getNextId usa contadores en Configuracion sin validar duplicados históricos en las tablas destino.
+7. Hay consumidores que usan índices físicos fijos; reordenar columnas sería una regresión.
+8. No se encontró registro de versión de esquema ni registro formal de migraciones.
+9. El inicializador agrega datos predeterminados, incluyendo asociaciones usuario-sector de ejemplo; deben separarse semillas de catálogo y datos operativos.
+10. BackupManager crea archivos en Drive, lo que contradice la restricción vigente de no guardar archivos/respaldos en Drive GOS. No usarlo para esta migración.
+
+INVENTARIO ESTÁTICO
+Se identificaron 28 nombres de pestaña referenciados en el backend. Este inventario procede del código y no demuestra que existan en el Spreadsheet real. Las declaraciones de columnas y los consumidores se detallan en investigacion_F33_esquema_declarativo_2026-11-30.md.
+
+INVESTIGACIÓN
+- Tecnología propuesta: servicios nativos de Apps Script (SpreadsheetApp, LockService, PropertiesService); no se recomienda introducir librerías externas ni ORM para esta fase.
+- Se compararon patrones de esquema declarativo y migraciones de Frappe/ERPNext, Odoo y Salesforce Metadata API como referencias arquitectónicas, no como código para copiar.
+- Se definieron requisitos de idempotencia, cambios aditivos, preservación de columnas/datos, validación, versión, migraciones reintentables y pruebas con mocks.
+- Documento específico: investigacion_F33_esquema_declarativo_2026-11-30.md.
+
+LIMITACIONES/BLOQUEOS
+- No se pudo inspeccionar la hoja real: el conector Google Drive/Sheets aparece deshabilitado por administración en este entorno. No afirmar que el Spreadsheet actual está vacío ni ejecutar migraciones reales.
+- Debe completarse el inventario de datos y encabezados reales antes de operar sobre producción.
+- Debe definirse un mecanismo autorizado de respaldo/exportación que no utilice Drive GOS antes de migrar datos.
+- La investigación permite continuar el diseño y pruebas aisladas, pero no declarar F-33 lista ni modificar datos reales.
+
+ESTADO: AUDITORÍA ESTÁTICA E INVESTIGACIÓN INICIAL DOCUMENTADAS. F-33 BLOQUEADA PARA MIGRACIÓN/INICIALIZACIÓN EN PRODUCCIÓN. No se modificó código funcional ni se ejecutaron pruebas runtime en esta tarea documental.
+================================================================================
