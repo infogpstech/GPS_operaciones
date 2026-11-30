@@ -144,15 +144,14 @@ En `Instrucciones.txt` no se localizó un bloque dedicado SÉPTIMO. ONCEAVO apar
 | F-43 — cámara/QR/OCR | PARCIAL: captura de fotos y generación QR; no hay escáner QR/OCR asistido ni Outbox. |
 | F-44 — portal QR | PARCIAL / RIESGO ALTO: token UUID y validación en portal existen, pero token se expone desde getOrders, URL base es incorrecta para GitHub Pages y portal tiene XSS potencial. |
 
-## 7. Documentación y recursos con contradicciones detectadas
+## 7. Documentación y recursos — estado de reconciliación
 
-- `README.MD` señala un Spreadsheet antiguo y publica URLs heredadas; contradice los IDs oficiales definidos en la configuración de GOS y el contrato read-only de CATALOG.
-- `arquitectura_estructura_GOS.md` contiene prohibición antigua de respaldos/evidencias en Drive GOS en secciones 1, 4, 6, 9; sección 11 y normativa actual permiten Drive oficial GOS.
-- `investigacion_F33_esquema_declarativo_2026-11-30.md` conserva frases antiguas que prohíben BackupManager/Drive GOS, aunque su sección final ya aclara la política correcta.
-- `tareas_pendientes.txt` todavía lista como bloqueo la falta de conector Google para iniciar desarrollo y dice que BackupManager está prohibido; ambas afirmaciones están superadas.
-- `plan_de_trabajo_gos.md` y auditorías históricas requieren sincronización con la política de respaldos y con la regla de que la falta de acceso directo a Google no bloquea desarrollo.
-- `Instrucciones.txt` conserva la redacción histórica de VEINTIDOSAVO; la aclaración posterior de respaldos en Drive oficial GOS es la regla vigente.
-- No se encontraron en el árbol actual una suite de pruebas GOS, `package.json`, manifiesto Apps Script GOS ni expediente Beta identificable por los nombres buscados. No se afirma que no existan en otro repositorio o despliegue.
+- `README.MD`: ya se retiraron los IDs/URLs históricos de recursos y se actualizó el texto para describir GOS como servicio propio y CATALOG read-only.
+- `arquitectura_estructura_GOS.md`, `plan_de_trabajo_gos.md`, investigación F-33, auditoría de preparación y `tareas_pendientes.txt`: se corrigieron las políticas activas que prohibían Drive GOS o condicionaban el desarrollo al conector Google. Drive oficial GOS permite respaldos/evidencias; CATALOG no es destino.
+- `Instrucciones.md`: se aclaró que los IDs oficiales deben estar explícitos en código/configuración y que no se requiere acceso directo ChatGPT-Google para desarrollar o hacer mocks.
+- `Instrucciones.txt` conserva solicitudes originales como historial; cuando una instrucción posterior las corrige, la aclaración vigente prevalece. No borrar el historial de solicitudes.
+- Los documentos mantienen algunas frases antiguas en secciones históricas/checkpoints; no se consideran políticas activas cuando están supersedidas por addenda y por `Instrucciones.md`.
+- No se encontró en el árbol actual una suite de pruebas GOS, `package.json`, manifiesto Apps Script GOS ni expediente Beta identificable por los nombres buscados. No se afirma que no existan en otro repositorio o despliegue.
 
 ## 8. Bloqueos y decisiones pendientes para cerrar Gate 0
 
@@ -171,12 +170,12 @@ En `Instrucciones.txt` no se localizó un bloque dedicado SÉPTIMO. ONCEAVO apar
 - Pruebas automatizadas, mock y runtime: **no ejecutadas**.
 - Código funcional modificado: **ninguno**.
 - `main`: **sin modificaciones**.
-- Próximo paso: registrar H-21 a H-33 en Auditoria.txt, crear tareas correctivas priorizadas y reconciliar las políticas documentales antes de tocar código funcional.
+- H-21 a H-81 están registrados en Auditoria.txt y este expediente; GOS-RV-001 a GOS-RV-059 están creadas en tareas_pendientes.txt. Las políticas documentales activas fueron reconciliadas; queda un barrido final y cerrar la matriz requisito→handler→consumidor→prueba.
 
 
 ## 10. Segunda pasada estática — comprobaciones de implementación y flujo
 
-Esta pasada amplía la primera matriz. El código funcional del snapshot auditado no ha cambiado: la comparación de GitHub entre el snapshot `641414f4e981ce52e0e1f641052babcf97f1558d` y el HEAD actual de esta revisión muestra únicamente la incorporación del presente expediente de auditoría.
+Esta pasada amplía la primera matriz. El código funcional del snapshot auditado no ha cambiado: la comparación de GitHub entre el snapshot `641414f4e981ce52e0e1f641052babcf97f1558d` y el HEAD actual muestra únicamente cambios documentales (`Auditoria.txt`, `ChangesLogs.txt`, `Instrucciones.md`, `README.MD`, arquitectura, auditorías, checkpoint, investigación F-33, plan y tareas). No se modificaron archivos de implementación.
 
 ### H-34 — Seguimiento de ubicación no contextual y geocerca con unidades incompatibles
 **Severidad crítica.** En `main.js`, `init()` ejecuta `setupGeolocation()` antes de comprobar si existe sesión. `setupGeolocation()` inicia `watchPosition()` sin conservar su identificador ni una ruta para detenerlo al cerrar sesión o abandonar la tarea. Mientras existe usuario, cada actualización llama `updateTechnicianLocation`, incluso sin orden activa. `calculateDistance()` devuelve metros; `checkArrivalStatus()` compara ese resultado con `0.2` (comentado como 200 m) o con `RadioLlegada / 1000`, que representa kilómetros. La comparación mezcla unidades y el umbral predeterminado efectivo es 0.2 metros, no 200 metros. Corregir como ubicación contextual: permiso explícito, orden activa/estado permitido, ciclo de vida de watch y unidad única en metros.
