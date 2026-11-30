@@ -640,3 +640,17 @@ Alcance: inspección estática de fuentes y contratos locales. Sin pruebas runti
 - GOS y frontend Legacy declaran la misma URL CATALOG; no hay vínculo demostrable entre esa URL y una de las fuentes del repositorio.
 - GOS consume getCatalogData; fuente 2.4.1 incluye payload amplio y acciones feed adicionales. Adaptador GOS debe ser read-only y proyectar lista blanca.
 - Sin acceso a Apps Script ni respuesta real, no se certifica deployment activo ni semántica bloqueo/apertura. H-99/GOS-RV-077 y H-100/GOS-RV-078 siguen abiertos.
+
+
+
+
+
+## Adenda OI/OT, firmas y FSM — revalidación 2026-11-30
+- Recepción: la UI no valida el resultado de saveOTDetails antes de registrar recepción; el backend puede devolver éxito pese a fallo de OI/OT secundario.
+- Firmas: recepción en OT; entrega en OI.Firma Digital; portal lee OI. No existe fuente canónica consistente.
+- Estados: markStatus actualiza OI; OT solo se actualiza en creación/recepción. handleCreateOT cambia OI a Vehículo recibido antes de completar recepción.
+- Cierre: acción Finalizar genérica omite formulario; backend no valida firma/confirmación ni transición.
+- FSM: handleUpdateOrderStatus no valida estado anterior, actor/rol, tipo de trabajo ni precondiciones; historial sin ID evento/idempotency key.
+- OT: doPost sí toma ScriptLock global en el monolito actual; handleCreateOT incrementa contador antes de comprobar duplicado, y no valida ID manual único.
+- Geocerca: cambia estado sin snapshot estructurado de coordenadas/precisión/fuente.
+- Gate 0 abierto; sin pruebas runtime.

@@ -1259,3 +1259,16 @@ Plan de migración: definir esquema Usuarios en F-33; GOS-Auth será único prop
 ### Adenda de revalidación H-99/H-100 — fuentes y deployment CATALOG (2026-11-30)
 GOS-RV-077: el árbol contiene dos fuentes GPSpedia-CATALOG distintas: services/GPSpedia/catalog.js v2.4.1 (2,355 líneas) y Legacy/catalog/catalog.js v2.4.0 (620 líneas), con configuraciones de Spreadsheet diferentes. La URL CATALOG de GOS coincide con la declarada en el frontend Legacy, pero no existe manifiesto/automatización que vincule esa URL con alguna de las dos fuentes. No se encontró importación explícita del archivo services/GPSpedia/catalog.js en los módulos ejecutables inspeccionados. No eliminar, copiar ni desplegar hasta verificar proyecto y deployment activos en Apps Script.
 GOS-RV-078: main.js consume únicamente CATALOG/getCatalogData en las llamadas inspeccionadas. La fuente 2.4.1 devuelve una estructura amplia (cortes, cortesPhysical, logos, tutoriales y otras colecciones) y contiene acciones de feed adicionales; el adaptador GOS debe permitir solo lecturas aprobadas y entregar un DTO de lista blanca. No se dispone de respuesta runtime real ni confirmación de la semántica de bloqueo/apertura. Estado: PENDIENTE DE CONTRATO Y PRUEBAS.
+
+
+
+
+
+### Adenda de revalidación OI/OT, firmas e idempotencia (2026-11-30)
+- GOS-RV-046/H-67: la UI no verifica el resultado de saveOTDetails y continúa a saveVehicleReception aunque falle el guardado de firmas; el backend permite updates arbitrarios por encabezado; saveVehicleReception puede devolver success aunque falle actualización secundaria de OI/OT. El portal lee firma desde OI, aunque recepción se guarda en OT y entrega debería estar en OT.
+- GOS-RV-067/H-89: el botón Finalizar aparece para En Camino/Llegó/Vehículo recibido; el formulario de entrega valida firma/checkbox solo en frontend; handleUpdateOrderStatus no valida entrega ni firma y guarda firmaDigital en OI.Firma Digital.
+- GOS-RV-069/H-91: el código actualiza estados de técnico en OI; OT recibe estado solo al crear/registrar recepción. handleCreateOT marca OI Vehículo recibido antes de completar recepción. La matriz FSM sigue siendo propuesta y debe separar ciclo OI/OT por tipo de trabajo.
+- GOS-RV-071/H-93: handleUpdateOrderStatus escribe cualquier status solicitado sin validar FSM, actor, rol, sector, tipo de trabajo ni precondiciones; Historial_Estados no tiene ID propio ni idempotency key.
+- GOS-RV-072/H-94: corrección de evidencia: doPost sí toma ScriptLock global para acciones de escritura del deployment actual. Sin embargo, handleCreateOT incrementa contador antes de revisar OT existente; un reintento consume número. En modo manual no se observa unicidad de manualOtId; falta idempotency key y la coordinación no se comparte entre deployments futuros.
+- GOS-RV-073/H-95: geocerca marca Instalación completada al salir del radio tras pruebas, sin snapshot estructurado de ubicación/precisión/timestamp en el evento.
+No iniciar implementación hasta cerrar Gate 0/F-33 y aprobar FSM/propietarios de datos.

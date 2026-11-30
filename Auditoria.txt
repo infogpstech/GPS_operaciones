@@ -1234,3 +1234,48 @@ REVALIDACIÓN H-99 / H-100 — TRAZABILIDAD DE FUENTES Y DEPLOYMENT CATALOG (202
 H-99/GOS-RV-077 continúa abierto: propiedad, procedencia y deployment de la fuente 2.4.1 no están demostrados; no retirar archivo. H-100/GOS-RV-078 continúa abierto: solo se confirma la configuración y estructura local; no hay contrato runtime ni semántica certificada. GOS-RV-080 depende de este cierre.
 No se realizaron llamadas mutadoras ni escrituras en GPSpedia. No hubo pruebas runtime.
 ================================================================================
+
+
+
+
+================================================================================
+REVALIDACIÓN H-67/H-89/H-91/H-93/H-94/H-95 — FIRMAS Y CICLO OI/OT (2026-11-30)
+================================================================================
+### H-67 / GOS-RV-046 — firmas y fuentes canónicas
+- main.js en recepción ejecuta saveOTDetails para escribir Firma_Tecnico, Firma_Cliente_Recepcion y FechaHora_Recepcion en OT, pero no comprueba result.status; si el backend responde {status:error} sin lanzar excepción, continúa con saveVehicleReception. También captura excepciones y continúa, por lo que puede registrar recepción sin firmas guardadas.
+- handleSaveOTDetails solo comprueba otId; aplica cualquier clave de updates que coincida con un encabezado, sin lista permitida, actor, relación con OI ni validación de tipo. Una llamada directa puede modificar cualquier columna de OT.
+- handleSaveVehicleReception crea RecepcionVehiculos, llama handleUpdateOrderStatus para cambiar la OI y después actualiza fotos/daños/checklist/estado de OT. Si el update de OI devuelve error como objeto, el handler no lo evalúa. Si falla la actualización de OT, el catch solo registra el error y la función igualmente devuelve success. La operación multihoja puede quedar parcial.
+- handleGetClientPortalData lee Firma Digital desde la fila de OI. Las firmas de recepción viven en OT; la entrega debe vivir en OT.Firma_Cliente_Entrega/FechaHora_Entrega. No hay fuente canónica coherente.
+- renderPostInstallationForm envía firmaDigital y fechaInstalacion a updateOrderStatus. handleUpdateOrderStatus guarda la firma en Ordenes.Firma Digital y no en Ordenes_Trabajo.Firma_Cliente_Entrega/FechaHora_Entrega.
+Dictamen: H-67 confirmado y ampliado. GOS-RV-046 sigue abierto.
+
+### H-89 / GOS-RV-067 — bypass del cierre administrativo
+- La lista de órdenes presenta acción genérica Finalizar para estados En Camino, Llegó y Vehículo recibido.
+- El formulario de entrega sí requiere checkbox y firma en frontend, pero el backend handleUpdateOrderStatus no exige confirmación, firma no vacía ni estado OT elegible.
+- La acción updateOrderStatus escribe status arbitrario en la OI; firmaDigital y fechaInstalacion también se escriben en OI. La validación required del navegador puede omitirse llamando directamente al endpoint.
+Dictamen: cierre puede ejecutarse sin entrega formal; H-89 sigue ALTO/abierto.
+
+### H-91 / GOS-RV-069 y H-93 / GOS-RV-071 — divergencia de OI/OT y FSM
+- markStatus actualiza siempre Ordenes (OI) mediante updateOrderStatus; las fases Iniciando, Instalando, Haciendo pruebas, Instalación completada y Finalizada no se escriben en Ordenes_Trabajo (OT) mediante esa ruta.
+- handleCreateOT crea OT con Estado Recepción y FechaHora_Recepcion = ahora; inmediatamente cambia la OI a Vehículo recibido antes de completar el formulario/registro de recepción.
+- handleSaveVehicleReception vuelve a cambiar OI a Vehículo recibido y también OT a Vehículo recibido. OI y OT comparten etiquetas de estado sin una separación canónica consistente.
+- La matriz FSM propone OI como despacho y OT como ejecución/recepción/pruebas/entrega, pero el código no implementa esa separación; estados propuestos como Pendiente de entrega no se observan en la transición de entrega actual.
+- handleUpdateOrderStatus no valida transición, rol, tipo de trabajo, precondiciones, vínculo OT ni estado anterior permitido. Escribe directamente el texto de estado y agrega una fila a Historial_Estados.
+- Historial_Estados no tiene ID de evento ni clave de idempotencia; usa Fecha y Hora separadas, actor recibido como usuario en payload y no registra snapshot geográfico estructurado.
+Dictamen: H-91/H-93 siguen abiertos. La matriz de estados es propuesta, no FSM certificada.
+
+### H-94 / GOS-RV-072 — creación OT, contador e idempotencia
+- Corrección de alcance: doPost adquiere LockService.getScriptLock() para las acciones de escritura, incluida createOT; por tanto, la llamada actual queda serializada dentro del deployment monolítico. La evidencia anterior de ausencia de lock a nivel de handler no debe interpretarse como ausencia total de lock en la ruta doPost.
+- handleCreateOT incrementa el contador de OT antes de comprobar si ya existe una OT para el OI. Un reintento para un OI ya procesado consume un número y luego retorna la OT existente.
+- En modo manual no se observa comprobación de unicidad de manualOtId frente a otras OT; el lock no sustituye una restricción única.
+- No existe idempotency key ni registro de resultado de comando. El LockService actual no se comparte entre los ocho futuros deployments.
+Dictamen: H-94 permanece abierto, con alcance corregido: lock monolítico actual sí existe; falta idempotencia, orden de validación y coordinación futura entre servicios.
+
+### H-95 / GOS-RV-073 — geocerca
+- checkArrivalStatus llama markStatus(..., "Instalación completada") cuando el dispositivo sale del radio después de Haciendo pruebas; la observación guarda distancia textual, pero no se adjunta snapshot de coordenadas/precisión/fuente/instante del evento.
+- La geocerca altera el estado operativo directamente; debe ser evidencia contextual que proponga/confirme un hito según FSM y reglas configuradas, no una autoridad independiente de cierre.
+Dictamen: H-95 sigue abierto.
+
+### Alcance de ejecución
+Inspección estática de main.js, services/gos/gos-core.js, matriz_estados_GOS_Gate0_2026-11-30.md y tareas existentes. Sin cambios funcionales, sin acceso a Sheets/Apps Script y sin pruebas runtime. Gate 0 continúa abierto.
+================================================================================

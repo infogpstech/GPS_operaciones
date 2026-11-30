@@ -275,3 +275,20 @@ GOS-Auth emite el contexto firmado; cada servicio lo verifica localmente en su p
 | Semántica capacidades | No hay respuesta runtime verificada | Bloqueo/apertura no certificados |
 
 No existe .clasp.json, workflow GitHub de deployment ni appsscript.json en services/GPSpedia. El manifiesto encontrado en Legacy/imagen no acredita CATALOG. La verificación de deployment activo requiere inspección externa de Apps Script; no se declara inexistente.
+
+
+
+
+
+## Revalidación de código — firmas y transiciones OI/OT (2026-11-30)
+| Elemento | Evidencia actual | Consecuencia |
+|---|---|---|
+| Firma recepción | UI llama saveOTDetails, no comprueba status y continúa; backend actualiza OT por claves libres | Recepción puede quedar sin firma o con campos no autorizados |
+| Firma entrega | UI llama updateOrderStatus; backend escribe Firma Digital en OI | No se llena Firma_Cliente_Entrega/FechaHora_Entrega de OT |
+| Portal | Lee Firma Digital de OI | Fuente no canónica frente a firmas de recepción/entrega en OT |
+| Ciclo técnico | markStatus actualiza OI; OT cambia en creación/recepción | OI/OT divergen y comparten estados |
+| FSM backend | handleUpdateOrderStatus escribe estado arbitrario | No hay validación de transición/precondición |
+| Creación OT | Lock global actual, pero contador antes de duplicate check; sin idempotency key/unicidad manual | Consumo de números y riesgo de IDs duplicados |
+| Geocerca | Marca Instalación completada por salida de radio | Falta snapshot estructurado; no debe ser autoridad aislada |
+
+La matriz FSM de este archivo sigue siendo propuesta, no certificación. Corregir GOS-RV-072: existe ScriptLock global en doPost del monolito actual; no sustituye idempotencia ni coordinación entre deployments.

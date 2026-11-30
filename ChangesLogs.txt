@@ -848,3 +848,17 @@ Se verificó el HEAD remoto y diferencia con main (369 commits adelante, 0 atrá
 - Se actualiza evidencia H-99/H-100 y GOS-RV-077/078. No se copia, modifica, despliega ni elimina la fuente.
 - Sin acceso a Apps Script ni pruebas runtime. Gate 0 sigue abierto.
 ===============================================================================
+
+
+
+===============================================================================
+2026-11-30 — REVALIDACIÓN DE FIRMAS Y FSM OI/OT
+===============================================================================
+- Recepción puede continuar aunque falle el guardado de firmas; el backend puede informar éxito con actualización parcial.
+- Firma de entrega se guarda en OI.Firma Digital, mientras el esquema OT prevé Firma_Cliente_Entrega/FechaHora_Entrega; portal lee OI.
+- markStatus actualiza OI; OT solo recibe estado en creación/recepción. Cierre genérico permite omitir entrega formal; backend no valida FSM.
+- Historial no tiene ID de evento/idempotency key. Geocerca cambia estado sin snapshot estructurado.
+- Corrección H-94: doPost sí usa ScriptLock global en el monolito actual; contador OT se incrementa antes de revisar duplicado y no existe idempotency key/unicidad manual.
+- Actualizada evidencia GOS-RV-046/067/069/071/072/073. Creado auditoria_firmas_FSM_OI_OT_2026-11-30.md.
+- Sin cambios funcionales ni pruebas runtime. Gate 0 continúa abierto.
+===============================================================================

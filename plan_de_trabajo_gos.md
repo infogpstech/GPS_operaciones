@@ -588,3 +588,17 @@ GOS-Auth administra credenciales y bloqueo por intentos; GOS-Admin administra us
 
 ## Adenda GOS-RV-077/GOS-RV-078 — trazabilidad de CATALOG (2026-11-30)
 La inspección del árbol encuentra dos fuentes GPSpedia-CATALOG: services/GPSpedia/catalog.js v2.4.1 y Legacy/catalog/catalog.js v2.4.0, con configuraciones de datos distintas. La URL CATALOG declarada por GOS coincide con la del frontend Legacy, pero no existe .clasp.json, manifiesto de CATALOG ni workflow de despliegue que demuestre qué fuente está publicada. No asumir correspondencia ni retirar la fuente 2.4.1. GOS solo consume getCatalogData en el código inspeccionado; el handler entrega una estructura amplia que debe reducirse mediante adaptador/DTO read-only. Sin acceso al deployment y sin respuesta real no se certifica el contrato ni la semántica bloqueo/apertura. GOS-RV-077/078 continúan abiertos y bloquean GOS-RV-080.
+
+
+
+
+
+## Revalidación de firmas y FSM OI/OT — 2026-11-30
+Se amplía GOS-RV-046/067/069/071/072/073:
+- Firmas de recepción se envían a OT, pero la UI continúa aunque saveOTDetails falle; recepción puede reportarse exitosa con actualización parcial. Firma de entrega se guarda en OI.Firma Digital aunque la OT tiene Firma_Cliente_Entrega/FechaHora_Entrega. Portal lee firma desde OI.
+- La acción genérica Finalizar permite saltar el formulario de entrega. El backend escribe estado y firma sin validar FSM ni precondiciones.
+- El técnico cambia estados de OI; OT solo recibe estado en creación/recepción. handleCreateOT marca OI Vehículo recibido antes de guardar recepción.
+- saveOTDetails acepta cualquier columna enviada; se requiere allowlist por operación.
+- Corrección H-94: doPost sí serializa acciones con ScriptLock en el deployment actual. No hay idempotency key; handleCreateOT consume contador antes de revisar OT existente y no valida unicidad de IDs manuales. El lock actual no se comparte entre deployments.
+- Geocerca cambia estado a Instalación completada sin snapshot estructurado del evento.
+La matriz FSM existente es propuesta; falta aprobar estados/transiciones por tipo de trabajo y alinear todos los consumidores antes de implementar.

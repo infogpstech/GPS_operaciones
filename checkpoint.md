@@ -1367,3 +1367,24 @@ Las versiones previas íntegras se conservan como blobs Git en el HEAD padre c63
 - Archivos: Auditoria.txt, tareas_pendientes.txt, plan_de_trabajo_gos.md, checkpoint.md, ChangesLogs.txt, matriz_trazabilidad_revalidacion_GOS_2026-11-30.md, auditoria_revalidacion_integral_2026-11-30.md y auditoria_fuentes_CATALOG_2026-11-30.md.
 - Code review documental: cambios limitados a evidencia estática de fuentes CATALOG, configuración de consumidores y límites de verificación de deployment. No se modificó código funcional ni archivos de GPSpedia.
 - Verificación posterior: v1_work HEAD 56ad42ddb1aca8dea4b329a928fbd9de0a1767f1; main permanece en be1d051e85f2eb296171e88a5b08a6b9144b5dec; comparación 382 adelante / 0 detrás.
+
+
+
+## Continuidad — revalidación de firmas y FSM OI/OT (2026-11-30)
+- HEAD padre: b1e40c8bf48830d534b84e5cb53060c7e47fe860; rama v1_work.
+- Se inspeccionaron main.js, services/gos/gos-core.js, matriz_estados_GOS_Gate0_2026-11-30.md, tareas y auditoría.
+- Hallazgos confirmados: recepción puede seguir tras fallo de saveOTDetails; saveVehicleReception puede informar success con actualización parcial; firma de entrega se guarda en OI y el portal lee OI; markStatus cambia OI y OT solo recibe estado en creación/recepción; cierre genérico omite formulario; backend no valida FSM; historial carece de ID/idempotencia; geocerca cambia estado sin snapshot.
+- Corrección H-94: doPost sí aplica ScriptLock global en el monolito actual; handleCreateOT incrementa contador antes de comprobar OT existente y carece de idempotency key/unicidad manual. Lock no se comparte entre deployments.
+- Creado auditoria_firmas_FSM_OI_OT_2026-11-30.md y actualizados Auditoria.txt, tareas_pendientes.txt, plan, matriz FSM, matriz trazabilidad y revalidación.
+- Sin cambios funcionales, sin pruebas runtime, sin modificaciones a main.
+- Respaldos en el padre b1e40c8bf48830d534b84e5cb53060c7e47fe860:
+- Auditoria.txt: 3d0a460044510c4b3af4834957104f08eba55da8
+- tareas_pendientes.txt: f073852e2e43b687a5e9eca93f3c8155ca55ce59
+- plan_de_trabajo_gos.md: fd77a23b80c1ba2b7930ed92e758ca654113a26c
+- checkpoint.md: ad1f3901dbd1bc7fdc819a2c2d856be9f558b531
+- ChangesLogs.txt: 0f5be8aaa8b53b70e22a26c372d5cecb35e8eb4a
+- matriz_estados_GOS_Gate0_2026-11-30.md: ed8bead24ecc49c914e578d5bbff17b389f4a40e
+- matriz_trazabilidad_revalidacion_GOS_2026-11-30.md: aa9aca701ef191d4fe269568455ae674ebff03d5
+- auditoria_revalidacion_integral_2026-11-30.md: e60630e6001ae5e27569d938ba5f88d8c1f6e9c1
+- Registro de commit anterior: b1e40c8bf48830d534b84e5cb53060c7e47fe860 (trazabilidad CATALOG).
+- Siguiente paso: revisar automatismos/consumidores de estado restantes y reconciliar firmas OI/OT con todos los tipos de trabajo; luego pruebas mock FSM y F-33.

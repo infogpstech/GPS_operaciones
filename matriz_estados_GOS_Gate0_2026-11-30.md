@@ -72,3 +72,20 @@ Estado: propuesta documental para reconciliar requisitos; no autorizada para imp
 - GOS-RV-046/GOS-RV-067: firmas diferenciadas y cierre administrativo.
 - GOS-RV-064/065/066: geocerca, limpieza de contexto, métricas idempotentes y snapshot.
 - GOS-RV-069: validar esta propuesta FSM contra todos los tipos de trabajo, estados existentes, funciones, excepciones, portales, reportes y reglas históricas; convertir diferencias en tareas y pruebas, sin cerrar Gate 0 por esta tabla.
+
+
+
+
+
+## Revalidación de código — firmas y transiciones OI/OT (2026-11-30)
+| Elemento | Evidencia actual | Consecuencia |
+|---|---|---|
+| Firma recepción | UI llama saveOTDetails, no comprueba status y continúa; backend actualiza OT por claves libres | Recepción puede quedar sin firma o con campos no autorizados |
+| Firma entrega | UI llama updateOrderStatus; backend escribe Firma Digital en OI | No se llena Firma_Cliente_Entrega/FechaHora_Entrega de OT |
+| Portal | Lee Firma Digital de OI | Fuente no canónica frente a firmas de recepción/entrega en OT |
+| Ciclo técnico | markStatus actualiza OI; OT cambia en creación/recepción | OI/OT divergen y comparten estados |
+| FSM backend | handleUpdateOrderStatus escribe estado arbitrario | No hay validación de transición/precondición |
+| Creación OT | Lock global actual, pero contador antes de duplicate check; sin idempotency key/unicidad manual | Consumo de números y riesgo de IDs duplicados |
+| Geocerca | Marca Instalación completada por salida de radio | Falta snapshot estructurado; no debe ser autoridad aislada |
+
+La matriz FSM de este archivo sigue siendo propuesta, no certificación. Corregir GOS-RV-072: existe ScriptLock global en doPost del monolito actual; no sustituye idempotencia ni coordinación entre deployments.
