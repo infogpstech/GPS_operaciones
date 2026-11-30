@@ -363,3 +363,11 @@ F-33 incorpora dos inicializadores separados, coordinados por un proceso de boot
 4. Pruebas: Spreadsheet vacío y carpeta vacía; ejecuciones repetidas; carpetas parciales; padres ausentes; nombres repetidos bajo padres distintos; fallos parciales; concurrencia y permisos insuficientes.
 
 La creación de la jerarquía Drive no modifica la prohibición vigente de almacenar documentos, evidencias, archivos o respaldos en Drive GOS. No utilizar BackupManager para respaldos. La confirmación de vacío procede del usuario; la prueba runtime de permisos y creación real queda pendiente hasta disponer de un entorno autorizado. La estructura exacta de carpetas debe quedar declarada y no dispersa en handlers.
+
+
+## Estándar de construcción de hojas — obligatorio en F-33
+La inicialización desde cero debe construir cada hoja completamente, no crear solo la pestaña y sus columnas. Cada definición declarativa debe especificar encabezados normalizados, estilo uniforme de encabezados, filtros, columna ID propia y relaciones con otras tablas cuando correspondan.
+
+El ID debe ser único y estable, independiente del número de fila y del ordenamiento. El formato y la generación se definirán en un contrato central, después de evaluar UUID/prefijo/secuencia y sus consecuencias; no se aceptan IDs basados únicamente en la fila. Las relaciones se documentarán en una matriz central con campos origen/destino, cardinalidad, obligatoriedad y reglas de integridad; se usarán IDs estables y se justificarán las tablas sin relaciones.
+
+El SchemaRegistry debe ser la fuente única de estos metadatos. FindOrCreate deberá aplicarlos de forma idempotente, reparar estilos/filtros cuando sea seguro y validar integridad sin borrar datos ni reordenar columnas destructivamente. La aceptación F-33 exige pruebas de encabezados duplicados, IDs duplicados, referencias huérfanas y ejecuciones repetidas.
