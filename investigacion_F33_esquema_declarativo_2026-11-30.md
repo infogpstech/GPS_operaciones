@@ -266,3 +266,12 @@ Por instrucción expresa del usuario, el esquema declarativo de F-33 debe inclui
 
 ## Aclaración de almacenamiento de respaldos (2026-11-30)
 La restricción de almacenamiento no es una prohibición general sobre Drive GOS. Los respaldos sí pueden guardarse en la carpeta oficial del proyecto GOS, bajo una subcarpeta dedicada; nunca en las carpetas/recursos de consulta de GPSpedia/CATALOG. El código auditado delega en `BackupStorageDestination.save()`, que usa `CONFIG.ROOT_FOLDER_ID` y la subcarpeta `Backups`. La arquitectura existente parece alineada si la propiedad efectiva apunta a la carpeta oficial GOS. La verificación runtime de esa propiedad y permisos sigue pendiente. No deshabilitar BackupManager por la interpretación anterior y no usar CATALOG como destino alternativo.
+
+
+---
+
+## Addendum de precedencia — política vigente de almacenamiento (2026-11-30)
+
+Las referencias anteriores de este expediente que prohíben todo uso de Drive GOS quedan supersedidas. GOS sí puede utilizar su carpeta oficial para respaldos, fotografías, firmas, documentos y evidencias. CATALOG/GPSpedia es read-only y nunca debe ser destino de escritura o respaldo. BackupManager no se elimina por una prohibición general de Drive; debe corregirse para cobertura completa, verificación de destino GOS, integridad, restauración y fallos parciales.
+
+La ausencia de conexión directa de ChatGPT a Google Drive/Workspace no bloquea el desarrollo de Apps Script ni las pruebas mock. Los IDs de GOS están en la configuración/código. No afirmar que se realizaron pruebas runtime reales en Google si no se ejecutaron.
