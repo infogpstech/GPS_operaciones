@@ -443,3 +443,8 @@ La revisión de Administración confirma que tarjetas y gráficos no cumplen el 
 
 ### Configuración centralizada — H-71
 Se verificaron constantes operativas dispersas en horarios, duraciones, geocerca, rutas, alertas y capacidad; se añadió GOS-RV-050.
+
+
+### H-72 — Lock global de 10 segundos serializa también las consultas de lectura
+**Severidad media-alta.** `doPost()` obtiene `LockService.getScriptLock()` y espera hasta 10 segundos para todas las acciones salvo `getTechnicalConsultation`. La misma cola bloquea lecturas de clientes, técnicos, ubicaciones, firmas, métricas y configuración, aunque no todas mutan datos. Con varios usuarios móviles, una operación lenta de escritura puede bloquear consultas y causar timeout/latencia. Separar lecturas puras de comandos mutables; mantener lock únicamente alrededor de secciones críticas de escritura/inicialización, sin anidar locks y con timeout/reintento documentado.
+
