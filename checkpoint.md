@@ -626,3 +626,44 @@ Continuar con los requisitos secundarios que aún requieren trazabilidad explíc
 
 ### Próxima actividad
 Completar la trazabilidad detallada de los subrequisitos restantes, especialmente el flujo de portal/QR, reporte de horas extra, métricas, historial por VIN, recepción/firmas y servicios CATALOG. Después consolidar la matriz Gate 0, revisar todas las tareas derivadas y comenzar F-33 con investigación/plan/pruebas mock, sin esperar acceso Google.
+
+
+## Continuidad — quinta pasada Gate 0: portal, historial, métricas y backend (2026-11-30)
+
+### Estado Git previo a este checkpoint
+- HEAD de \`v1_work\`: \`0e2679a7d5d9953a19921515e6f8d8e5934cc4cc\`.
+- HEAD de \`main\`: \`be1d051e85f2eb296171e88a5b08a6b9144b5dec\`.
+- Comparación antes de este checkpoint: 240 commits adelante, 0 detrás.
+- No se modificó \`main\`.
+
+### Nuevos hallazgos H-67 a H-72
+- H-67: el portal obtiene Firma Digital de OI, mientras la recepción guarda firmas en OT; posible firma vacía en el portal.
+- H-68: el historial por VIN solo consulta OI y fotos; no incorpora OT ni dispositivos/seriales/IMEI/SIM.
+- H-69: el reporte mensual de horas extra no se genera automáticamente el día primero y no actualiza un mes ya persistido.
+- H-70: métricas administrativas mezclan años y no filtran por mes/tipo de trabajo; gráficos no cumplen comparaciones mensuales requeridas.
+- H-71: duraciones, horarios, geocerca, rutas, alertas y capacidad siguen dispersos como constantes operativas.
+- H-72: doPost aplica ScriptLock global de 10 segundos también a lecturas, generando contención entre usuarios.
+
+### Tareas y documentos sincronizados
+- Se añadieron GOS-RV-046 a GOS-RV-051.
+- \`Auditoria.txt\` registra H-67 a H-72.
+- \`tareas_pendientes.txt\` incluye GOS-RV-046..051.
+- \`plan_de_trabajo_gos.md\` sincronizado con GOS-RV-001..051.
+- \`auditoria_revalidacion_integral_2026-11-30.md\` actualizada con H-67..H-72 y el estado de 51 tareas.
+- \`ChangesLogs.txt\` registra la quinta pasada.
+- \`Instrucciones.md\` aclara que el ID oficial de Drive GOS se declara explícitamente en código/configuración; no se requiere conector Google para desarrollo o mocks.
+- \`tareas_pendientes.txt\` y expedientes F-33/plan fueron corregidos para permitir archivos/evidencias/respaldo en Drive oficial GOS y no bloquear desarrollo por falta de acceso directo.
+
+### Estado de Gate 0
+- Gate 0: **EN CURSO — NO CERRADO**.
+- Hallazgos acumulados: H-01 a H-72.
+- Tareas correctivas: GOS-RV-001 a GOS-RV-051, pendientes de implementación/pruebas; GOS-RV-040 requiere decisión de arquitectura.
+- F-33: **NO IMPLEMENTADO**.
+- Código funcional modificado: ninguno.
+- Pruebas automatizadas/mock/runtime: no ejecutadas; no se identificó harness GOS.
+- La falta de conector ChatGPT-Google no bloquea Apps Script ni mocks.
+- Drive oficial GOS permite respaldos/evidencias; GPSpedia/CATALOG permanece read-only.
+- \`main\` intacta.
+
+### Próxima actividad
+Cerrar la trazabilidad de cada subrequisito restante y revisar el resto de los handlers/consumidores; luego consolidar matriz final Gate 0. Una vez cerrada, iniciar F-33 con investigación específica, diseño de IDs/relaciones, SchemaRegistry, FindOrCreate y harness mock. No esperar acceso directo de ChatGPT a Google para iniciar desarrollo.
