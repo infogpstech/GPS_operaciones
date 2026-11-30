@@ -5,13 +5,13 @@
 
 const CONFIG = {
   get SPREADSHEET_ID() {
-    return PropertiesService.getScriptProperties().getProperty("SPREADSHEET_ID") || "1IiXxydi02QnVUVwWsEnC5lpB730mASI-6rTsmuI4XhE";
+    return PropertiesService.getScriptProperties().getProperty("SPREADSHEET_ID") || "1nAN8KD1RHn5B7iRdWkASAwAnoiPI954HKJn7DWYDRJc";
   },
   get GPSPEDIA_SPREADSHEET_ID() {
     return PropertiesService.getScriptProperties().getProperty("GPSPEDIA_SPREADSHEET_ID") || "1M6zAVch_EGKGGRXIo74Nbn_ihH1APZ7cdr2kNdWfiDs";
   },
   get ROOT_FOLDER_ID() {
-    return PropertiesService.getScriptProperties().getProperty("ROOT_FOLDER_ID") || "1-8QqhS-wtEFFwyBG8CmnEOp5i8rxSM-2";
+    return PropertiesService.getScriptProperties().getProperty("ROOT_FOLDER_ID") || "1zqsxw6MMbVjFqzQT0xZokUxubY1JHVeu";
   }
 };
 

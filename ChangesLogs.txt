@@ -408,3 +408,10 @@
 - Detectados riesgo crítico de borrado de cachés ajenas y error de unidades en geocerca.
 - No se modificó código funcional; pruebas reales Apps Script/PWA/Drive/móvil siguen pendientes.
 - Integración GPSpedia queda bloqueada hasta recibir dos archivos y URL del usuario.
+
+
+## [VEINTIDOSAVO] - 2026-11-30
+- Dashboard live añadido como tarea.
+- IDs fallback GOS actualizados.
+- FindOrCreate, formato, relaciones, IDs compactos, rol developer y normas de estructura/UI registrados.
+- CATALOG read-only Cortes; prohibición de documentos en Drive GOS.

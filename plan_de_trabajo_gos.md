@@ -211,3 +211,7 @@ No ampliar a combustible, facturación o telemetría completa sin decisión expr
 - Mantener validación de datos, integridad, idempotencia y prevención de errores accidentales.
 - Ningún despliegue de escritura independiente comparte Spreadsheet sin coordinación comprobada.
 ================================================================================
+
+
+## VEINTIDOSAVO: nuevos requisitos
+Dashboard en vivo aprobado. Spreadsheet ID: 1nAN8KD1RHn5B7iRdWkASAwAnoiPI954HKJn7DWYDRJc. Folder ID indicado 1zqsxw6MMbVjFqzQT0xZokUxubY1JHVeu, sin guardar documentos/archivos desde servicios. FindOrCreate de hojas y columnas, encabezados normalizados, filtros, negrita +2px, tablas. Relaciones referenciales. ID compacto con prefijo y contador seguro. Rol Desarrollador. UI compacta uniforme, iconos expandibles, sombras grises, botones '+' normalizados. CSS central ui y una definición por selector; JS funciones únicas, módulos por función. Estructura tipo Android Studio, HTML por dominio, servicios Apps Script dedicados. CATALOG solo Cortes read-only. Deshabilitar escritura de archivos Drive y revisar backups.

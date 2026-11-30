@@ -145,3 +145,10 @@ Actualizar checkpoint.md en cada commit posterior de v1_work.
 - Funciones benchmark quedan como propuestas, no requisitos aprobados.
 - Estado Git previo al commit documental: v1_work 58505970be515038940dbcbea36dd97e43fa7239; main be1d051e85f2eb296171e88a5b08a6b9144b5dec; 5 commits ahead, 0 behind.
 - main no se modifica.
+
+
+## VEINTIDOSAVO — 2026-11-30
+- Dashboard en vivo aprobado.
+- Fallback SPREADSHEET_ID actualizado a 1nAN8KD1RHn5B7iRdWkASAwAnoiPI954HKJn7DWYDRJc; ROOT_FOLDER_ID a 1zqsxw6MMbVjFqzQT0xZokUxubY1JHVeu. Script Properties podrían prevalecer y deben revisarse.
+- FindOrCreate completo, relaciones, IDs compactos, rol developer, UI/CSS/JS y estructura APK-style pendientes.
+- GPSpedia CATALOG solo consulta read-only Cortes. Prohibición de guardar archivos en Drive GOS; revisar BackupManager.

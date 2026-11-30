@@ -433,3 +433,6 @@ Hasta recibirlos no crear endpoints, simular capacidades ni escribir en GPSpedia
 PRECEDENCIA
 VEINTEAVO sustituye tokens complejos y validación por servicio. La seguridad solicitada es login básico, hash+salt y bloqueo temporal; conservar validaciones de datos, integridad y controles para evitar errores accidentales.
 ================================================================================
+
+
+VEINTIDOSAVO — A-17 tablero en vivo; A-18 verificar Spreadsheet ID y Script Properties; A-19 FindOrCreate hojas/columnas, encabezados, filtros, negrita/+2px y tablas; A-20 relaciones referenciales; A-21 IDs prefijados compactos y seguros; A-22 rol Desarrollador; A-23 UI compacta/iconografía expansible/sombras grises; A-24 CSS central ui, un bloque por selector; A-25 funciones JS únicas y modularización; A-26 organización tipo Android Studio, vistas por dominio y rutas; A-27 carpeta servicios Apps Script; A-28 CATALOG solo consulta Cortes, read-only; A-29 prohibir Drive uploads/archivos, auditar backups.
