@@ -1358,3 +1358,12 @@ Las versiones previas íntegras se conservan como blobs Git en el HEAD padre c63
 - auditoria_revalidacion_integral_2026-11-30.md: acf01e34461a310d68b5659e1a2232a12e3fdaac
 - Registro de commit anterior: 2f84099b372456d8fa26c115f9d791b264a5250f (checkpoint RBAC).
 - Siguiente paso: continuar Gate 0 con conciliación de firmas, estados OI/OT y automatismos; obtener evidencia externa de deployment CATALOG antes de cerrar GOS-RV-077/078.
+
+
+### Registro de commit — trazabilidad de fuentes y deployment CATALOG
+- Commit: 56ad42ddb1aca8dea4b329a928fbd9de0a1767f1.
+- Mensaje: docs(gos): trace CATALOG sources and deployment boundary.
+- Rama: v1_work.
+- Archivos: Auditoria.txt, tareas_pendientes.txt, plan_de_trabajo_gos.md, checkpoint.md, ChangesLogs.txt, matriz_trazabilidad_revalidacion_GOS_2026-11-30.md, auditoria_revalidacion_integral_2026-11-30.md y auditoria_fuentes_CATALOG_2026-11-30.md.
+- Code review documental: cambios limitados a evidencia estática de fuentes CATALOG, configuración de consumidores y límites de verificación de deployment. No se modificó código funcional ni archivos de GPSpedia.
+- Verificación posterior: v1_work HEAD 56ad42ddb1aca8dea4b329a928fbd9de0a1767f1; main permanece en be1d051e85f2eb296171e88a5b08a6b9144b5dec; comparación 382 adelante / 0 detrás.
