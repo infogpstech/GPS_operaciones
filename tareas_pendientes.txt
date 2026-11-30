@@ -760,3 +760,18 @@ REGLAS DE EJECUCIÓN
 - No es necesario acceso directo de ChatGPT a Google para desarrollar código Apps Script ni para mocks. Registrar como runtime pendiente únicamente lo que requiera ejecución real en la cuenta.
 - Mantener los respaldos/evidencias en Drive oficial GOS; nunca en CATALOG.
 ===============================================================================
+
+
+GOS-RV-024 — Completar CATORCEAVO: formulario único de OI/OT, borradores y reglas condicionales.
+Estado: PENDIENTE.
+Alcance:
+- Mantener un formulario coherente para alta de OI y datos de trabajo, sin duplicar formularios ni fuentes.
+- Confirmar que guardar borrador solo exige Fecha, Hora y Cliente; no permitir confirmar cupo hasta completar los campos definidos.
+- Implementar expiración autónoma de 60 minutos desde el inicio del turno, con liberación segura del cupo y evento histórico; no depender de que otro usuario consulte órdenes.
+- Definir la fuente canónica que determina si un cliente requiere número de inventario; no inferirlo únicamente porque tenga empresa, salvo regla aprobada.
+- Mostrar placa según año sin convertirla en obligatoria cuando el requisito la define opcional.
+- Aplicar el tipo de servicio únicamente cuando Tracklink esté seleccionado; verificar combinación Tracklink/Controlcar.
+- Validar VIN de 17 caracteres y unicidad cuando se crea la OT vinculada, según QUINCEAVO.
+- Verificar autocompletado por cliente: un vehículo completa los datos; varios vehículos dejan la selección del vehículo sin asumir uno.
+- Eliminar fallbacks de identidad/nombre de usuario de demostración.
+Aceptación: pruebas de borrador mínimo, confirmación completa/incompleta, vencimiento exacto, liberación de cupo, cliente con 0/1/múltiples vehículos, cliente con/sin inventario, Tracklink/Controlcar y VIN de 16/17/18 caracteres.
