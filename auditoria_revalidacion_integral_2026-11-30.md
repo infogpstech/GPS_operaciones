@@ -543,3 +543,8 @@ La matriz es una primera versión de trazabilidad, no el cierre de Gate 0. Los s
 
 ### Checklists versionados — H-82
 Se inspeccionaron los módulos de UI y backend; solo existe checklist de fotografías/calidad, no checklist técnico por OT. Se añadió GOS-RV-060.
+
+
+### H-83 — F-34 no tiene una consola única de despacho con estados, filtros y acciones contextuales
+**Severidad media-alta.** `renderDashboardModule()` presenta tarjetas/resúmenes y una lista de órdenes; `renderAgendaModule()` muestra la agenda por sector. No existe una vista unificada que agrupe OI/OT por estados operativos (pendiente, asignada, en camino, llegada, recibido, finalizada, cancelada) con filtros simultáneos por fecha, estado, tipo, técnico y prioridad, búsqueda autorizada y acciones contextuales en una misma pantalla. La actualización de 30 segundos refresca dashboard/agenda, pero no equivale a actualización incremental de una consola de despacho.
+
