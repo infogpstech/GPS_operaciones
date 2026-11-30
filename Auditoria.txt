@@ -854,3 +854,6 @@ Tarjetas cuentan histórico completo; gráfico mensual agrupa por mes sin filtra
 
 H-71 ALTO — Parámetros operativos dispersos.
 Duraciones, horarios, zonas, radios, alertas, cupos y sectores siguen hardcodeados; Configuracion no es fuente única tipada. GOS-RV-050.
+
+
+H-72 MEDIO-ALTO — doPost serializa lecturas y escrituras con ScriptLock de 10 s salvo consulta técnica. Puede bloquear consultas concurrentes por una escritura lenta. GOS-RV-051.
