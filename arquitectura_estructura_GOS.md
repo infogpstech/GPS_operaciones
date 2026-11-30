@@ -1,0 +1,97 @@
+# Arquitectura de carpetas y estructura de datos de GOS
+
+**Estado:** documento vivo. La estructura descrita debe cotejarse con el árbol real del repositorio y con la hoja de cálculo antes de declarar cualquier inventario como verificado. Actualizar al modificar estructura, tablas, columnas o configuraciones.
+
+## 1. Jerarquía del repositorio
+
+Registrar aquí el árbol real de directorios y archivos de la aplicación, agrupado por responsabilidad, incluyendo interfaces, módulos, servicios, librerías, recursos, configuración, pruebas y documentación. No se deben inventar rutas ni dar por existente una estructura propuesta.
+
+| Ruta / archivo | Tipo / responsabilidad | Consumidores / dependencias | Estado |
+|---|---|---|---|
+| Pendiente de inventario | Documentar cada elemento del árbol real | Por verificar | No auditado |
+
+### Criterios de organización
+- Interfaces y estilos visuales separados de lógica de negocio y servicios.
+- Motores/librerías reutilizables aislados del UI y de proveedores externos.
+- Integraciones encapsuladas mediante adaptadores sustituibles.
+- Configuración operativa consultada desde el repositorio de configuración centralizado; evitar parámetros dispersos.
+- No almacenar evidencias o respaldos en Google Drive para GOS. La alternativa de almacenamiento deberá definirse, evaluarse y documentarse antes de implementarla.
+
+## 2. Inventario de hojas de cálculo
+
+Inventariar la hoja real utilizada por GOS, incluyendo cada pestaña (hoja), su nombre exacto, columnas, orden, cantidad de columnas, tipo/formato, significado, ejemplo no sensible, reglas de validación y módulos que consumen o escriben. Este inventario está pendiente de auditoría; no se presupone ninguna hoja ni esquema.
+
+| Hoja (nombre exacto) | N.º columnas | Finalidad | Estado |
+|---|---:|---|---|
+| Pendiente de inspección | — | Inventario verificado de pestañas | No auditado |
+
+### Plantilla de definición por hoja
+
+Para cada pestaña, completar una tabla de columnas:
+
+| N.º | Nombre exacto de columna | Tipo / formato | Información guardada y propósito | Reglas / valores permitidos | Consumidores |
+|---:|---|---|---|---|---|
+| — | Pendiente de inspección | — | — | — | — |
+
+No publicar identificadores de recursos, enlaces directos, credenciales ni información sensible en este documento.
+
+## 3. Hoja de CONFIGURACIÓN
+
+**Debe existir una pestaña dedicada a configuración operativa** (nombre exacto por confirmar en la inspección). No declarar como implementada hasta verificarlo.
+
+### Parámetros que deben centralizarse
+- Duraciones estimadas y tolerancias por tipo de servicio/instalación.
+- Criterios y límites de asignación, prioridades, carga, disponibilidad y reprogramación.
+- Sectores, reglas territoriales y parámetros de rutas, distancias y estimaciones.
+- Horarios laborales, jornadas, pausas, ventanas y restricciones de calendario.
+- Umbrales y reglas para retrasos, alertas, vencimientos y notificaciones.
+- Checklist, evidencias obligatorias y criterios de validación por tipo de trabajo.
+- Parámetros de motores (OCR, cálculo, detección, etc.) y activación de funcionalidades, cuando proceda.
+- Valores predeterminados y ajustes de comportamiento que puedan ser modificados por operación sin editar código.
+
+### Modelo de registro de configuración (propuesta, no esquema confirmado)
+
+| Campo sugerido | Propósito |
+|---|---|
+| Clave | Identificador único del parámetro |
+| Valor | Valor actual |
+| Tipo | Tipo de dato / validación |
+| Grupo | Agrupación lógica |
+| Descripción | Explicación de efecto y uso |
+| Unidad | Unidad de tiempo, distancia, porcentaje, etc. |
+| Valor predeterminado | Valor seguro de fallback |
+| Activo | Permite activar/desactivar parámetros cuando corresponda |
+| Actualizado | Fecha de modificación |
+| Actualizado por | Actor autorizado, si se implementa auditoría |
+
+El modelo sugerido no obliga a usar estas columnas literalmente; deberá adaptarse a la estructura existente, manteniendo validación, trazabilidad y permisos. Secretos y credenciales no deben almacenarse en una hoja accesible de configuración.
+
+## 4. Motores propios y componentes abiertos
+
+| Motor / librería | Prioridad / criterio |
+|---|---|
+| OCR | Evaluar procesamiento local, extracción y normalización propias, con revisión humana y confianza; no depender de una API pagada para el flujo esencial. |
+| Rutas y estimaciones | Separar cálculos propios y proveedor de datos/ruteo; evaluar datos abiertos y ejecución local, diferenciando distancia geográfica de distancia vial. |
+| Asignación | Reglas y puntuación explicables, restricciones y decisiones manuales, parametrizadas. |
+| Reglas y validaciones | Librería interna reutilizable, configuración externa y pruebas unitarias. |
+| Evidencias | Gestión independiente del UI, sin persistencia en Drive; definir almacenamiento antes de implementar. |
+| Datos y sincronización | APIs internas, validación, idempotencia, control de errores y cola offline según viabilidad. |
+
+Los repositorios externos son referencia o componentes opcionales sujetos a evaluación de licencia, costo de operación, seguridad, compatibilidad, mantenimiento, límites y posibilidad de reemplazo. No asumir que un servicio gratuito es ilimitado o tiene SLA.
+
+## 5. Proceso de actualización
+
+1. Inspeccionar el árbol real, la hoja y sus pestañas/columnas.
+2. Registrar estructura exacta y significado, evitando datos sensibles.
+3. Verificar la documentación contra código y esquema real.
+4. Actualizar este archivo, checkpoint, auditoría y changelog cuando corresponda.
+5. Registrar los cambios de esquema y su impacto, validación y compatibilidad.
+
+## 6. Pendiente de verificación
+
+- Inventario de carpetas/archivos reales y dependencias.
+- Nombres exactos de pestañas, cantidad y nombres de columnas y semántica.
+- Existencia y estructura actual de la pestaña de configuración.
+- Parámetros actualmente incrustados en el código que deben migrarse a configuración.
+- Validación, permisos y trazabilidad para editar la configuración.
+- Política viable de almacenamiento de evidencias sin Google Drive.
