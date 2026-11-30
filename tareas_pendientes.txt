@@ -918,3 +918,8 @@ Aceptación: reporte se genera el primer día del mes sin que un usuario tenga q
 GOS-RV-049 — Completar métricas administrativas con periodos, filtros y configuración.
 Hallazgo: H-70.
 Aceptación: tarjetas muestran el periodo seleccionado; gráfico mensual filtra por año real; distribución de asesores/técnicos permite mes y tipo de trabajo; comparaciones mensuales; tarjetas configurables desde parámetros autorizados; métricas derivadas de eventos reales y no de duraciones ficticias.
+
+
+GOS-RV-050 — Centralizar parámetros operativos y eliminar constantes dispersas.
+Hallazgo: H-71.
+Aceptación: duraciones, horarios, cupos, rutas/zonas, tolerancias, geocerca, alertas, estados y checklist se leen de configuración tipada; cada parámetro tiene unidad, rango, default y ámbito; cambios se validan y registran; IDs, secretos y parámetros estructurales no se exponen en hoja editable; pruebas con valores inválidos y configuración por división.
