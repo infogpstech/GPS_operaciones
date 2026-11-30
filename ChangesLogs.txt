@@ -749,3 +749,11 @@
 - H-96/GOS-RV-074: firma/fecha de cierre se envía al handler OI y no se evidencia persistencia en campos específicos de firma/fecha de entrega OT.
 - Adenda documental a auditoría, tareas, checkpoint, matriz y plan. No se modificó código funcional ni se ejecutaron pruebas runtime.
 ===============================================================================
+
+
+===============================================================================
+2026-11-30 — MÉTRICAS DASHBOARD H-97/GOS-RV-075
+===============================================================================
+- Se registró la agrupación de Instalación completada y Finalizada como "Completadas" en dashboard, discrepante con hito pendiente de entrega.
+- Se agregó tarea de reconciliación de métricas. Sin cambios funcionales ni pruebas runtime.
+===============================================================================
