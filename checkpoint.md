@@ -254,3 +254,21 @@ Actualizar checkpoint.md en cada commit posterior de v1_work.
 - Las relaciones entre tablas deben declararse en una matriz central: campos origen/destino, cardinalidad, obligatoriedad y reglas de integridad. Usar IDs estables; documentar si una tabla es genuinamente independiente.
 - SchemaRegistry debe incluir metadatos de encabezados, estilo, filtros, ID, restricciones y relaciones. Las pruebas deben cubrir duplicados, referencias huérfanas e idempotencia.
 - Criterio de salida: todas las hojas declaradas cumplen los requisitos y todas las relaciones previstas están definidas y validadas.
+
+
+## Protocolo de lectura documental por sesión — registrado 2026-11-30
+Se formalizó en Instrucciones.md el requisito de leer documentación antes de comenzar trabajos en cada sesión nueva. Orden obligatorio:
+1. Instrucciones.md (normativa, completa).
+2. README.MD (requisitos y arquitectura general, completo).
+3. checkpoint.md (estado, completo y contrastado con GitHub).
+4. plan_de_trabajo_gos.md (completo).
+5. tareas_pendientes.txt (completo).
+6. Auditoria.txt (completo).
+7. Instrucciones.txt (completo).
+8. arquitectura_estructura_GOS.md (completo).
+9. ChangesLogs.txt (cambios posteriores al checkpoint y relacionados; ampliar según tamaño).
+10. Expediente de investigación y documentos de la tarea activa (completos).
+11. plantilla_investigacion_implementacion.md cuando aplique.
+12. Cualquier documentación técnica adicional del alcance.
+
+El protocolo se repite en cada sesión, incluso si los documentos se leyeron antes. Registrar en cada checkpoint los documentos efectivamente consultados y los inaccesibles/ausentes/contradictorios. La lista base no es exhaustiva. Antes de implementar, verificar rama, HEAD y diferencia con main. No se realizaron cambios funcionales al registrar esta regla.
