@@ -697,3 +697,11 @@ Informe técnico completo: auditoria_preparacion_implementacion_F33_2026-11-30.m
 
 No hubo cambios funcionales, inicializadores ni escrituras en Google. No se declara F-33 lista. Las pruebas simuladas pueden prepararse una vez cerrado el diseño; las pruebas reales requieren acceso autorizado y resolución del destino efectivo.
 ================================================================================
+
+
+ACLARACIÓN DE AUDITORÍA — POLÍTICA CORRECTA DE RESPALDOS GOS (2026-11-30)
+Se corrige la interpretación del hallazgo anterior sobre BackupManager. La restricción de no almacenar respaldos aplica a las carpetas/recursos de consulta técnica de GPSpedia/CATALOG, no a la carpeta oficial de proyecto GOS. El usuario confirma que la carpeta oficial GOS sí puede almacenar respaldos.
+
+Revisión estática de services/gos/gos-core.js: BackupStorageDestination.save() obtiene CONFIG.ROOT_FOLDER_ID, abre esa carpeta y busca/crea una subcarpeta llamada Backups; BackupManager.generateBackup() serializa las hojas operativas y delega el guardado a ese destino. No se observó en ese flujo una referencia al folder de GPSpedia/CATALOG. Por tanto, el diseño de destino es compatible con la aclaración siempre que ROOT_FOLDER_ID efectivo apunte a la carpeta oficial GOS.
+
+Corrección del dictamen: no corresponde deshabilitar ni eliminar BackupManager por una prohibición general de Drive. Se mantiene como verificación pendiente confirmar el valor efectivo de Script Properties y que la carpeta raíz sea la oficial de GOS. No usar recursos Drive/CATALOG como destino alternativo. La falta de acceso runtime sigue impidiendo validar permisos y escritura real.
