@@ -797,3 +797,8 @@ handleLunchAndRescheduling reasigna al primer técnico libre por coincidencia ex
 
 H-54 ALTO — Centro de notificaciones no consume la tabla Notificaciones.
 Backend solo inserta; no existe lectura, marcado, destinatario, caducidad ni deduplicación. La UI recalcula alertas temporales desde getOrders y limpiar solo borra el array local. GOS-RV-033.
+
+
+H-55 MEDIO-ALTO — Parser de enlaces cortos Maps no resuelve redirecciones y ubicaciones guardadas no actualizan coordenadas. La regla de proximidad solo detecta 50-100 m. GOS-RV-034.
+H-56 MEDIO-ALTO — Indisponibilidad acepta fecha fin anterior, técnico no validado y solapamientos/duplicados. GOS-RV-035.
+H-57 MEDIO — Clasificación de viajes ignora división y depende de subcadenas estáticas de ciudades. GOS-RV-036.
