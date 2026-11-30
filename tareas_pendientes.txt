@@ -781,3 +781,13 @@ GOS-RV-025 — Unificar roles y restricciones de sector para Técnico/Técnico e
 Hallazgo: H-46.
 Alcance: RBAC, Agenda, Órdenes y cualquier vista con filtrado por rol/sector. Sustituir listas de roles repetidas por una clasificación central; asegurar que tecnico_exterior reciba el mismo alcance operativo de técnico cuando corresponda.
 Aceptación: pruebas por rol (tecnico, técnico, instalador, tecnico_exterior, jefe, asesor, desarrollador) verifican visibilidad de sectores, órdenes y acciones; Técnico exterior no puede cambiar a otros sectores ni consultar órdenes fuera del alcance autorizado.
+
+
+GOS-RV-026 — Validar integridad de OT, VIN y campos actualizables por etapa.
+Hallazgo: H-47.
+Alcance: handleCreateOT, handleSaveOTDetails y flujo de edición desde main.js.
+Aceptación:
+- VIN obligatorio de exactamente 17 caracteres, normalizado y único según la regla del proyecto; detectar coincidencias antes de crear OT.
+- ID manual y automático de OT cumplen formato central y unicidad global; contador no puede generar colisiones.
+- Lista blanca de campos actualizables por etapa/rol; rechazar claves desconocidas, campos de identidad y campos que no correspondan a la etapa.
+- Pruebas para VIN 16/17/18, duplicado, ID manual duplicado, contador desfasado y payload con campo prohibido.
