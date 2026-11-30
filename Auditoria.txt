@@ -842,3 +842,7 @@ getGpsPediaUsersSheet es utilizado por CRUD de usuarios, getUserRole, verifyPass
 H-67 MEDIO-ALTO — Portal obtiene Firma Digital desde OI, pero recepción guarda firmas en OT; no se encontró sincronización.
 H-68 ALTO — Historial por VIN consulta solo Ordenes y RecepcionVehiculos; no consulta Ordenes_Trabajo ni datos de equipo/IMEI/SIM/funcionalidades.
 Tareas: GOS-RV-046 y GOS-RV-047.
+
+
+H-69 ALTO — Reporte mensual de horas extra solo se calcula bajo demanda y no se actualiza si ya existe el mes.
+No se encontró trigger de tiempo; la hoja Reporte_Horas_Extras se inserta solo si no existe fila del mes. Contradice generación automática el día primero y puede dejar valores obsoletos. GOS-RV-048.
