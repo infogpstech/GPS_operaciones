@@ -705,3 +705,31 @@ Se corrige la interpretación del hallazgo anterior sobre BackupManager. La rest
 Revisión estática de services/gos/gos-core.js: BackupStorageDestination.save() obtiene CONFIG.ROOT_FOLDER_ID, abre esa carpeta y busca/crea una subcarpeta llamada Backups; BackupManager.generateBackup() serializa las hojas operativas y delega el guardado a ese destino. No se observó en ese flujo una referencia al folder de GPSpedia/CATALOG. Por tanto, el diseño de destino es compatible con la aclaración siempre que ROOT_FOLDER_ID efectivo apunte a la carpeta oficial GOS.
 
 Corrección del dictamen: no corresponde deshabilitar ni eliminar BackupManager por una prohibición general de Drive. Se mantiene como verificación pendiente confirmar el valor efectivo de Script Properties y que la carpeta raíz sea la oficial de GOS. No usar recursos Drive/CATALOG como destino alternativo. La falta de acceso runtime sigue impidiendo validar permisos y escritura real.
+
+
+================================================================================
+AUDITORÍA DE APERTURA — PRIMER CHECKPOINT DE IMPLEMENTACIÓN GOS (2026-11-30)
+================================================================================
+
+Solicitud auditada: iniciar formalmente la implementación del proyecto y verificar nuevamente todas las tareas, incluso aquellas que figuren históricamente como completadas.
+
+Interpretación:
+- Los estados COMPLETADO/IMPLEMENTADO de documentos anteriores son antecedentes, no evidencia de conformidad actual.
+- Se requiere una auditoría integral desde la primera solicitud registrada hasta la última, contrastando código, arquitectura, dependencias, consumidores, permisos, flujos y pruebas.
+- Debe conservarse el historial y registrar el estado verificado actual sin sobrescribir el registro anterior.
+- La primera tarea de la etapa es la revalidación integral; después se ejecutan las correcciones en orden de dependencias. F-33 es el primer gate técnico de esquema/integridad.
+- La falta de conexión directa a Google Drive/Workspace no bloquea la escritura del código Apps Script: los IDs y servicios de GOS están en la configuración/código. Sí debe distinguirse entre pruebas estáticas/mock y pruebas reales ejecutadas en Google.
+
+Criterios de auditoría por requisito:
+1. Identificar solicitud original y su ubicación documental.
+2. Identificar archivos, funciones, datos, pantallas y consumidores relacionados.
+3. Verificar implementación real y flujo completo, no solo existencia de funciones o nombres.
+4. Ejecutar pruebas pertinentes disponibles y conservar resultado reproducible.
+5. Evaluar regresiones, seguridad, privacidad, concurrencia, accesibilidad y compatibilidad según aplique.
+6. Clasificar: VERIFICADO Y CONFORME / PARCIAL / NO IMPLEMENTADO / DEFECTUOSO / REGRESIÓN / BLOQUEADO POR DEPENDENCIA / NO APLICA JUSTIFICADO.
+7. Crear tarea correctiva y criterios de aceptación cuando no cumpla.
+
+Estado inicial: REVALIDACIÓN INTEGRAL PENDIENTE. Ninguna tarea histórica se declara nuevamente conforme por el solo hecho de aparecer como completada. No se declara código implementado en este registro.
+
+Alcance de este registro: apertura de la etapa y definición de auditoría. No equivale a ejecución de pruebas ni a certificación de funciones.
+================================================================================
