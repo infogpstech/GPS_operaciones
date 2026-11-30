@@ -552,3 +552,8 @@ Se inspeccionaron los módulos de UI y backend; solo existe checklist de fotogra
 
 ### Consola de despacho F-34 — H-83
 Se contrastó el resultado esperado de F-34 con Dashboard y Agenda: no existe una vista unificada por estados/filtros/acciones. Se añadió GOS-RV-061.
+
+
+### H-84 — Benchmark FSM tiene comparación funcional, pero falta muestra de reseñas y verificación comercial actual
+**Severidad media.** `investigacion_referencias_FSM_2026-11-30.md` compara Salesforce Field Service, Dynamics 365, ServiceTitan, Jobber, Odoo y ERPNext, y aporta issues públicos de ERPNext/Tesseract/ZXing. Sin embargo, el propio documento reconoce que no reunió una muestra comparable de reseñas recientes de G2/Capterra/App Stores ni verificó precios/planes/ediciones vigentes. F-31 se mantiene PARCIAL: no inventar puntuaciones ni conclusiones de prevalencia; completar con fecha, versión/plan, muestra, tema y fuente verificable.
+
