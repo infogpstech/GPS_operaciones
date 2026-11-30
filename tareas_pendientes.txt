@@ -868,3 +868,8 @@ GOS-RV-040 — Resolver alcance RBAC frente a solicitudes directas.
 Hallazgo: H-61.
 Estado: DECISIÓN DE ARQUITECTURA PENDIENTE ANTES DE CERRAR RBAC.
 La UI puede ocultar módulos y bloquear navegación directa en el cliente, pero no puede impedir por sí sola llamadas directas al endpoint Apps Script. VEINTEAVO prohíbe revalidaciones por servicio y privilegia sesión frontend; el requisito de roles anterior exige impedir solicitudes directas. Antes de programar RBAC definitivo, documentar si se acepta el riesgo residual frontend-only o si se autoriza una única puerta central de permisos en doPost, sin autenticación repetitiva ni consulta a GPSpedia. No inventar tokens ni complejidad adicional.
+
+
+GOS-RV-041 — Restringir agenda y órdenes del técnico a sus asignaciones.
+Hallazgo: H-62.
+Aceptación: los roles Técnico y Técnico exterior ven solo órdenes cuyo Técnico Asignado coincide con su identidad, más su agenda operativa; no ven clientes, vehículos, direcciones ni citas de compañeros. Jefatura y roles autorizados conservan vistas por división/global según permisos. Pruebas con dos técnicos del mismo sector y un técnico de otro sector.
