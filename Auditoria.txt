@@ -817,3 +817,7 @@ index.html deja visibles Agenda, Planificación, Reportes, Órdenes, Consulta T�
 
 
 H-61 ALTO / DECISIÓN — El requisito RBAC original pide bloquear solicitudes directas; VEINTEAVO posterior prohíbe revalidaciones por servicio y concentra privilegios en sesión/UI. Frontend puede bloquear navegación, no llamadas directas al endpoint. No afirmar lo contrario. Crear GOS-RV-040 para acordar riesgo residual frontend-only o una única puerta central en doPost, sin auth repetitiva ni llamadas a GPSpedia.
+
+
+H-62 ALTO — Agenda y Órdenes muestran asignaciones de otros técnicos del mismo sector.
+El dashboard personal filtra por técnico, pero Agenda y Órdenes filtran solo por división. Esto contradice el alcance de Técnico: sus trabajos y agenda propia. GOS-RV-041.
