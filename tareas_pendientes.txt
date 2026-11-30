@@ -938,3 +938,8 @@ Aceptación: changePassword rechaza ausencia de contraseña actual; el usuario s
 GOS-RV-053 — Persistir configuración operativa y separar parámetros estructurales.
 Hallazgo: H-74.
 Aceptación: cambios de preferencias locales se guardan en Configuracion con ámbito de división y se recuperan tras recargar; UI muestra éxito solo tras respuesta confirmada; valores tipados y validados; RootFolderId y otros IDs estructurales no aparecen como campos editables ni pueden cambiarse desde la hoja operativa; pruebas de persistencia y permisos por rol/división.
+
+
+GOS-RV-054 — Hacer explícitos y autoritativos los IDs oficiales de Spreadsheet y Drive GOS.
+Hallazgo: H-75.
+Aceptación: CONFIG usa los IDs oficiales suministrados como fuente de verdad en código; eliminar overrides silenciosos de Script Properties o validarlos explícitamente contra configuración aprobada; no depender de acceso ChatGPT-Google para implementar; el bootstrap falla de forma clara si falta configuración o apunta a CATALOG; pruebas mock verifican IDs usados y destinos permitidos.
