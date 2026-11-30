@@ -815,3 +815,14 @@ GOS-RV-030 — Calcular capacidad de agenda solo con técnicos activos y elegibl
 Hallazgo: H-51.
 Alcance: handleGetDivisionTechniciansCount, formulario de órdenes, agenda y esquema de técnicos.
 Aceptación: no usar capacidad predeterminada de cuatro; sin técnicos activos el sector tiene cero cupos o estado explícito sin capacidad; excluir indisponibles y turnos incompatibles; pruebas con 0, 1, 4, técnicos inactivos y ausencias parciales.
+
+
+GOS-RV-031 — Registrar tiempos reales de cada etapa OI/OT y corregir métricas.
+Hallazgo: H-52.
+Alcance: timestamps de recepción, inicio, pruebas, fin, abandono y entrega; handleLogPerformance; reportes de horas/tiempos; zona horaria única declarada.
+Aceptación: cada transición guarda su timestamp de servidor una sola vez; duración calculada con eventos reales; no se usa 90 min como sustituto de datos faltantes; pruebas alrededor de medianoche y cambios de zona horaria; los reportes reproducen los eventos fuente.
+
+GOS-RV-032 — Corregir compensación de almuerzo y replanificación de órdenes.
+Hallazgo: H-53.
+Alcance: intervalos de trabajo, duración estimada/real, traslado, disponibilidad parcial, solapamientos, reasignación y bitácora.
+Aceptación: ningún técnico recibe órdenes solapadas; cambios horarios recalculan el resto del día; no usar índices físicos de columnas; solo reasignar a técnicos elegibles; registrar evento único y verificable por cada cambio.
