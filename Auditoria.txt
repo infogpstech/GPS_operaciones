@@ -879,3 +879,6 @@ H-79 ALTO — No hay captura explícita de cámara, lector QR ni OCR. main.js no
 
 
 H-80 ALTO — Portal muestra el campo interno Observaciones de OI bajo etiqueta "Observaciones Autorizadas", sin lista blanca ni campo público separado. GOS-RV-058.
+
+
+H-81 ALTO — Token de portal no tiene revocación/regeneración/expiración. Se genera al crear OI y se valida indefinidamente; no se encontró acción para invalidarlo si se comparte por error. GOS-RV-059.
