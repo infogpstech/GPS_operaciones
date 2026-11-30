@@ -221,3 +221,11 @@ Dashboard en vivo aprobado. Spreadsheet ID: [identificador omitido]. Folder ID i
 - Prohibido consignar enlaces directos o identificadores de recursos Google Drive/Sheets en documentación, reglas, auditorías, tareas, checkpoints, planes, changelogs, README, ejemplos o documentos de cualquier clase.
 - Los valores deberán mantenerse exclusivamente en código/configuración/servicios que los requieran. Saneamiento documental no implica alterar configuración o código operativo.
 - Revisar y limpiar registros documentales existentes antes de finalizar.
+
+## Fase de investigación y evaluación funcional (registrada 2026-11-30)
+1. Comparar patrones FSM y adaptarlos al flujo de instalación GPS.
+2. Auditar candidatos OSS para OCR, mapas/rutas, QR y offline; licencias, dependencias y rendimiento móvil.
+3. Evaluar APIs gratuitas/autohospedadas y continuidad, evitando dependencias críticas de pago sin alternativa.
+4. Probar escenarios representativos, fotografías, datos vehiculares y GPS móvil.
+5. Priorizar F-01 a F-14 y definir criterios de aceptación antes de implementar.
+6. Resolver almacenamiento de evidencia y sincronización como dependencias de diseño.
