@@ -5339,3 +5339,15 @@ Solicitud: investigar plataformas de gestión de personal y servicios de campo, 
 - La hoja de configuración centralizada debe ser la fuente de parámetros operativos modificables: duraciones de instalación, reglas de asignación, horarios, rutas, sectores, alertas, tolerancias, checklist, evidencias y otras reglas. Evitar constantes operativas dispersas en el código. Validar valores, documentar defaults y registrar cambios relevantes.
 - Separar configuración operativa editable de parámetros estructurales/secretos. No guardar credenciales, tokens ni datos sensibles en una hoja de configuración accesible indebidamente.
 - Actualizar la documentación estructural cada vez que cambie el árbol de carpetas, hojas, columnas o configuraciones. Registrar cambios y validar que la documentación coincida con el código y la hoja real.
+
+
+## FindOrCreate e inicialización automática de la estructura de datos
+- GOS comienza con su hoja de cálculo sin estructura de datos definida: puede estar completamente vacía, sin pestañas, encabezados ni columnas. La inicialización automática es requisito central.
+- Implementar inicializador idempotente FindOrCreate: inspeccionar hojas y encabezados; crear hojas ausentes, definir y normalizar encabezados y orden, validar integridad y configurar filtros/ordenamientos operativos.
+- Mantener esquema oficial declarativo de hojas, columnas, orden, tipo/formato, descripción, validaciones, claves, relaciones y dependencias. Reparar faltantes sin borrar datos válidos ni truncar de forma destructiva.
+- Establecer relaciones mediante identificadores estables y referencias verificables; validar unicidad, integridad referencial y valores.
+- Filtros y ordenamientos definidos por hoja/función; no asumir que ordenar físicamente filas es seguro ni romper asociaciones ID-registro.
+- Crear CONFIGURACIÓN mediante FindOrCreate para parámetros operativos, defaults, validación y controles de edición. Centralizar duración de instalaciones, horarios, sectores, rutas, asignación, alertas, tolerancias y checklist, evitando constantes dispersas.
+- Inicialización idempotente, segura ante concurrencia, tolerante a fallos, con logs, versión de esquema y migraciones incrementales; nunca sobrescribir datos/configuración sin política explícita.
+- Si estructuras críticas faltan o integridad no puede asegurarse, reportar errores y bloquear operaciones normales hasta recuperarse.
+- Documentar esquema objetivo en arquitectura_estructura_GOS.md con pestañas, cantidad/nombre/descripción de columnas, relaciones, filtros, ordenamientos y parámetros; distinguir esquema diseñado de implementación verificada.
