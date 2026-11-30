@@ -978,3 +978,8 @@ Aceptación: plantillas de checklist con versión, vigencia y ámbito; la OT con
 GOS-RV-061 — Completar consola visual de despacho F-34.
 Hallazgo: H-83.
 Aceptación: una vista unificada de OI/OT por estados; filtros por fecha/estado/tipo/técnico/prioridad; búsqueda por ID/placa/VIN/cliente respetando alcance de rol; detalle breve y acciones contextuales; actualización incremental sin perder edición; indicador caché/sincronización y conflictos concurrentes; móvil prioriza lista; pruebas con 20/50/100 órdenes y dos despachadores concurrentes.
+
+
+GOS-RV-062 — Completar benchmark comparativo FSM y muestra de reseñas.
+Hallazgo: H-84.
+Aceptación: comparar Salesforce Field Service, Dynamics 365, ServiceTitan, Jobber, Odoo y ERPNext por funciones relevantes a GOS; verificar planes/precios/licencias con fecha y edición; recopilar una muestra documentada de reseñas actuales de fuentes accesibles (G2/Capterra/App Stores cuando sea posible), etiquetar tema y limitación; separar experiencia anecdótica de patrón; no inventar calificaciones ni promedios; traducir hallazgos a decisiones adoptar/adaptar/aplazar/descartar.
