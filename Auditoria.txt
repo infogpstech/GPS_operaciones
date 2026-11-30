@@ -833,3 +833,7 @@ El formulario oculta order-sector y fija la división del usuario; RBAC.canEditC
 
 H-65 ALTO — Alias de roles no normalizados.
 Jefe de División con tilde puede no recibir privilegios porque RBAC solo compara "jefe de division"; las listas de showMainView/Agenda también difieren. Supervisor no figura en matriz original, pero RBAC.isAsesor le concede permisos de Asesor. GOS-RV-044.
+
+
+H-66 CRÍTICO — GOS_CORE modifica la hoja Users externa de GPSpedia.
+getGpsPediaUsersSheet es utilizado por CRUD de usuarios, getUserRole, verifyPassword y changePassword; el panel GOS escribe/edita/elimina usuarios en GPSpedia. El login UI también llama AUTH heredado. Contradice CATALOG read-only y el requisito de usuarios/servicio propios. GOS-RV-045.
