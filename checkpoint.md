@@ -436,3 +436,71 @@ Los estados previos se conservan como historia. La nueva clasificación se agreg
 
 ## Siguiente paso exacto
 Completar el protocolo de lectura documental de Instrucciones.md en su orden exacto, obtener y registrar el SHA real actual de v1_work, realizar la auditoría de revalidación integral desde la primera solicitud hasta la última y convertir cada incumplimiento en tareas verificables. No comenzar cambios funcionales antes de cerrar Gate 0.
+
+
+---
+
+## Continuidad de sesión — avance de revalidación integral (2026-11-30)
+
+### Estado Git verificado al registrar esta actualización
+- Rama de trabajo: `v1_work`.
+- HEAD previo a este checkpoint: `bd9ed09ffe72372f6f18bbba8c349c9327b7330f`.
+- Rama base `main`: `be1d051e85f2eb296171e88a5b08a6b9144b5dec`.
+- Comparación previa a este checkpoint: `v1_work` 120 commits adelante y 0 detrás.
+- No se modificó `main`.
+
+### Documentos base leídos en esta sesión, en el orden normativo
+1. `Instrucciones.md` — leído completo.
+2. `README.MD` — leído completo.
+3. `checkpoint.md` — leído completo antes de esta actualización.
+4. `plan_de_trabajo_gos.md` — leído completo.
+5. `tareas_pendientes.txt` — leído completo.
+6. `Auditoria.txt` — leído completo.
+7. `Instrucciones.txt` — leído completo (5,425 líneas).
+8. `arquitectura_estructura_GOS.md` — leído completo.
+9. `ChangesLogs.txt` — leído completo.
+10. Expedientes F-33, auditoría de preparación, auditoría integral, investigación FSM y plantilla de investigación — revisados.
+11. `diario_tecnico_instalador.md` — revisado.
+12. Árbol del repositorio y archivos de implementación vinculados — inspeccionados estáticamente.
+
+No se reportan documentos base inaccesibles en esta pasada. No se identificó un expediente Beta con los nombres buscados; no se afirma que no exista fuera del árbol inspeccionado.
+
+### Trabajo realizado
+- Revalidación estática amplia de las solicitudes históricas PRIMERO–VEINTICINCOAVO y de F-31 a F-44.
+- Inspección ampliada de `main.js`, `services/gos/gos-core.js`, `Utilidades/api-config.js`, `Utilidades/helpers.js`, motores de negocio, `service-worker.js`, `manifest.json`, `index.html`, CSS y portal.
+- Se confirmó que el snapshot de código auditado no cambió entre `641414f4e981ce52e0e1f641052babcf97f1558d` y la rama actual; las diferencias intermedias corresponden a documentación de auditoría.
+- Se amplió el expediente `auditoria_revalidacion_integral_2026-11-30.md` con H-34 a H-45.
+- Se registraron H-34 a H-45 en `Auditoria.txt`.
+- Se añadieron 23 tareas atómicas GOS-RV-001 a GOS-RV-023 en `tareas_pendientes.txt`.
+- Se actualizó la secuencia de trabajo en `plan_de_trabajo_gos.md`.
+- No se modificó código funcional ni se ejecutaron pruebas runtime.
+
+### Hallazgos confirmados en esta pasada
+- Seguimiento de geolocalización se inicia antes del login, sin ciclo de vida del watch; se envían ubicaciones mientras hay sesión aunque no exista orden activa y la geocerca mezcla metros con kilómetros.
+- El Service Worker elimina cachés ajenas a GOS dentro del mismo origen.
+- Manifest referencia iconos PNG no presentes.
+- CSS no tiene breakpoints móviles.
+- Seis motores de negocio son stubs; la lógica de capacidades de ConsultasEngine infiere valores por reglas genéricas.
+- Motor de asignación no compara score y puede devolver un técnico no elegible cuando todos están indisponibles.
+- Liberación de cupos no valida propietario; el bloqueo consulta una hoja Usuarios no inicializada y usa sector por defecto.
+- Cambios de estado no validan transiciones; historial sin ID propio y sin garantía de persistencia obligatoria.
+- Recepción OI/OT puede responder éxito pese a fallo parcial.
+- Configuración de RootFolderId puede desviarse desde la hoja operativa.
+- Persistencia IndexedDB no implementa Outbox.
+- Los servicios heredados AUTH/USERS siguen en el flujo de login/usuarios; no cumplen la independencia requerida.
+- El código contiene dependencias externas para QR/mapas/recursos y el QR remite el token a proveedor externo.
+
+### Correcciones de interpretación vigentes
+- No se requiere conexión directa de ChatGPT a Google Drive/Workspace para desarrollar código Apps Script, configurar los IDs ya presentes y construir pruebas mock.
+- La limitación de no disponer de runtime Google solo impide declarar que se ejecutaron operaciones reales en la cuenta.
+- Drive oficial GOS sí puede almacenar evidencias, archivos y respaldos. CATALOG sigue siendo exclusivamente de consulta.
+- VEINTEAVO se respeta: autenticación básica, sin validaciones repetitivas ni tokens complejos. Corregir hash/salt, logs de secretos y bloqueo temporal no equivale a introducir revalidación por servicio.
+
+### Estado de gates
+- Gate 0: **EN CURSO — NO CERRADO**.
+- Trazabilidad completa de cada subrequisito histórico: **PENDIENTE**.
+- H-21 a H-45: hallazgos registrados; tareas GOS-RV-001..023 creadas, pendientes de ejecución.
+- F-33: **NO IMPLEMENTADO**; continúa como primer gate técnico.
+- Pruebas unitarias/mock/runtime: **NO EJECUTADAS**; no existe harness GOS identificado en el repositorio.
+- Cambios funcionales: **NINGUNO**.
+- Próximo paso: continuar la trazabilidad requisito por requisito, revisar flujos secundarios/handlers restantes y cerrar la matriz Gate 0 antes de abrir cambios funcionales.
