@@ -771,3 +771,7 @@ RBAC.isTech() incluye tecnico_exterior, pero renderAgendaModule y renderOrdersMo
 
 H-47 ALTO — Integridad de OT y campos actualizables.
 handleSaveOTDetails escribe cualquier campo recibido que exista en encabezados, sin lista blanca por etapa. handleCreateOT no valida VIN de 17 caracteres ni unicidad global; el ID manual no se valida y la numeración automática no comprueba colisión. Crear GOS-RV-026 con criterios de integridad y pruebas de payloads no permitidos.
+
+
+H-48 MEDIO-ALTO — Identidad ficticia y sector por defecto.
+main.js usa "Carlos Ruiz" como fallback para usuario de bloqueo, vendedor y presentación de órdenes sin vendedor. Backend/vistas asignan San Pedro Sula cuando falta asociación de sector. Puede contaminar órdenes e informes con identidad ficticia o sector incorrecto. Crear GOS-RV-027 para eliminar fallbacks de demostración y exigir identidad/sector válido donde corresponda.
