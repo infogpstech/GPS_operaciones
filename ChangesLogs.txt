@@ -579,3 +579,15 @@
 - Se corrigió tareas_pendientes.txt: evidencia en Drive oficial GOS permitida, sin bloqueo por inspección real de Spreadsheet, y BackupManager debe completarse.
 - No se modificó código funcional ni main. Pruebas no ejecutadas.
 ===============================================================================
+
+
+===============================================================================
+2026-11-30 — SEXTA PASADA: AUTENTICACIÓN, CONFIGURACIÓN Y CONTINUIDAD
+===============================================================================
+- H-73: changePassword permite omitir currentPassword; se creó GOS-RV-052.
+- H-74: pestaña Configuración solo modifica AppState y muestra éxito sin persistir; RootFolderId aparece editable; GOS-RV-053.
+- H-75: CONFIG prioriza Script Properties sobre IDs oficiales de código; GOS-RV-054.
+- Se corrigió H-64 para incluir que Desarrollador también necesita seleccionar división al crear cupos globales.
+- Se añadieron GOS-RV-052..054; Auditoria.txt y plan_de_trabajo_gos.md sincronizados.
+- No se modificó código funcional ni main. Pruebas no ejecutadas.
+===============================================================================
