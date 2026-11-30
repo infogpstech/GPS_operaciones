@@ -600,3 +600,16 @@
 - Se sincronizaron Auditoria.txt, tareas_pendientes.txt, plan_de_trabajo_gos.md y expediente de revalidación.
 - No se modificó código funcional ni main. Pruebas no ejecutadas.
 ===============================================================================
+
+
+===============================================================================
+2026-11-30 — OCTAVA PASADA: F-42, F-43 Y PORTAL DE CLIENTE
+===============================================================================
+- H-78: no existe ciclo de vida de dispositivos/materiales por OT; se creó GOS-RV-056.
+- H-79: no hay captura explícita de cámara, lector QR ni OCR; se creó GOS-RV-057.
+- H-80: portal muestra Observaciones internas de OI como "Observaciones Autorizadas"; se creó GOS-RV-058.
+- H-81: token del portal no tiene revocación/regeneración/expiración; se creó GOS-RV-059.
+- Se amplió GOS-RV-017 para exigir noindex/nofollow en la página final del portal.
+- Se corrigieron criterios de GOS-RV-032 para considerar delayMinutes, almuerzo y traslados; GOS-RV-006 para idempotencia de estados; GOS-RV-007 para asignación/reasignación manual.
+- No se modificó código funcional ni main. Pruebas no ejecutadas.
+===============================================================================
