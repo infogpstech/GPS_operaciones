@@ -338,3 +338,28 @@ El protocolo se repite en cada sesión, incluso si los documentos se leyeron ant
 - Commit documental: 644f4649f1734c41c570e4f1d942c158b4007bd9 (ChangesLogs.txt).
 - Política: respaldos permitidos en carpeta oficial GOS; prohibido usar carpetas/recursos de consulta GPSpedia/CATALOG.
 - BackupStorageDestination usa ROOT_FOLDER_ID/Backups; verificar propiedad efectiva antes de escribir. Sin cambios de código ni escrituras Drive.
+
+## Checkpoint de continuidad — aclaración de respaldos GOS/CATALOG (2026-11-30)
+
+### Solicitud y decisión
+- El usuario aclaró que la carpeta oficial de proyecto GOS sí puede almacenar respaldos. La prohibición aplica a carpetas/recursos de consulta GPSpedia/CATALOG, no a todo Google Drive GOS.
+- Se corrigió la interpretación previa que marcaba BackupManager como incompatible por escribir en Drive.
+- Auditoría estática de `services/gos/gos-core.js`: `BackupStorageDestination.save()` obtiene `CONFIG.ROOT_FOLDER_ID` y crea/usa `Backups` bajo esa raíz. El patrón es correcto si el valor efectivo corresponde a la carpeta oficial GOS. No se observó destino CATALOG en ese flujo.
+- No se debe deshabilitar BackupManager por la regla anterior. Antes de habilitar escritura se debe verificar el valor efectivo de `ROOT_FOLDER_ID`; si no se puede verificar, fallar de forma segura y nunca usar CATALOG como fallback.
+
+### Documentos actualizados
+- `Instrucciones.md` (normativa), `Instrucciones.txt` (solicitud literal), `tareas_pendientes.txt`, `Auditoria.txt`, `plan_de_trabajo_gos.md`, `arquitectura_estructura_GOS.md`, `investigacion_F33_esquema_declarativo_2026-11-30.md`, `auditoria_preparacion_implementacion_F33_2026-11-30.md` y `ChangesLogs.txt`.
+- Se mantienen los registros históricos; las entradas nuevas los corrigen explícitamente sin borrar trazabilidad.
+- Protocolo de lectura documental verificado en `Instrucciones.md`. README existente es `README.MD`; no se encontró `README.md`. No se encontró archivo de pruebas Beta en el inventario de archivos del repositorio.
+
+### Verificación GitHub
+- Rama: `v1_work`; último HEAD verificado antes de este checkpoint: `ce5fc3413c7655ac863ee8595f726a6e8183ebe9`.
+- Comparación con `main`: 104 commits ahead, 0 behind; `main` HEAD `be1d051e85f2eb296171e88a5b08a6b9144b5dec`, sin cambios.
+- Commit de actualización de ChangesLogs: `36f4e7de832faace93b8f3fe6201252ff7a39d61`.
+
+### Alcance y pruebas
+- Solo documentación; no se modificó código funcional ni se realizaron escrituras en Google Drive/Sheets.
+- No se pudo comprobar runtime el valor de Script Properties ni ejecutar un respaldo real: Google Drive/Sheets permanece inaccesible desde este entorno.
+
+### Siguiente paso
+- Continuar F-33: resolver y verificar el destino efectivo de Spreadsheet y carpeta oficial GOS; completar el inventario de consumidores/esquemas pendientes; cerrar contrato de IDs y matriz de relaciones; diseñar SchemaRegistry/MigrationRegistry, inicializadores Sheets/Drive y bootstrap; preparar y ejecutar pruebas mock. No habilitar escritura real hasta verificar destino y permisos.
