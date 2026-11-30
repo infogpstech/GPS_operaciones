@@ -832,3 +832,16 @@ GOS-RV-033 — Completar centro de notificaciones persistentes.
 Hallazgo: H-54.
 Alcance: handleSendNotification, Notificaciones, centro UI, destinatarios, prioridad, lectura, caducidad y deduplicación.
 Aceptación: notificaciones del backend aparecen al destinatario correcto, sobreviven a recargas, se marcan leídas/archivadas, expiran según regla, no se duplican en cada actualización y se filtran por rol/sector.
+
+
+GOS-RV-034 — Corregir consulta y mantenimiento de ubicaciones guardadas.
+Hallazgo: H-55.
+Aceptación: enlaces completos y cortos de Google Maps resuelven coordenadas o informan claramente que no son compatibles; tolerancia de proximidad definida y probada (incluye 0, 25, 49, 50, 75, 100, 101 m); actualizar un nombre existente permite corregir dirección/coordenadas/división sin duplicar; evitar que se conserven datos obsoletos.
+
+GOS-RV-035 — Validar indisponibilidad y solapamientos.
+Hallazgo: H-56.
+Aceptación: fecha final no puede ser anterior a inicial; técnico debe pertenecer a división; horario parcial debe ser válido; detectar solapamientos y duplicados; permitir desactivar/cancelar con historial; pruebas de límites de fecha y hora.
+
+GOS-RV-036 — Clasificar viajes con origen, destino y reglas geográficas.
+Hallazgo: H-57.
+Aceptación: el resultado depende de división/origen y destino; no depende de subcadenas ambiguas; se documentan umbrales de distancia/tiempo, zonas de moto/viaje largo y excepciones; pruebas con direcciones reales por sector.
