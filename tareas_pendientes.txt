@@ -564,3 +564,16 @@ REQUISITO TRANSVERSAL F-33 — ENCABEZADOS, ESTILOS, FILTROS, ID Y RELACIONES (2
 [ ] Validar unicidad de IDs, referencias huérfanas, relaciones duplicadas y consistencia; documentar excepciones para tablas realmente independientes.
 [ ] Incluir pruebas desde Spreadsheet vacío y ejecuciones repetidas: estilos/filtros/IDs/relaciones se crean una sola vez y se mantienen consistentes.
 Criterio de aceptación: ninguna hoja declarada queda sin encabezados normalizados/estilizados, filtros o columna ID; todas las relaciones previstas están explícitamente definidas y validadas. Esta es una regla transversal obligatoria de F-33.
+
+
+================================================================================
+REQUISITO TRANSVERSAL — LECTURA DOCUMENTAL OBLIGATORIA AL INICIO DE CADA SESIÓN (2026-11-30)
+================================================================================
+[ ] Aplicar en cada sesión nueva el orden documental establecido en Instrucciones.md antes de iniciar cualquier implementación o edición documental.
+[ ] Leer completos los documentos base en este orden: Instrucciones.md, README.MD, checkpoint.md, plan_de_trabajo_gos.md, tareas_pendientes.txt, Auditoria.txt, Instrucciones.txt y arquitectura_estructura_GOS.md.
+[ ] Revisar ChangesLogs.txt para cubrir cambios posteriores al checkpoint y los relacionados con la tarea.
+[ ] Leer el expediente de investigación y documentos de la tarea activa; consultar plantilla_investigacion_implementacion.md cuando corresponda.
+[ ] Buscar y leer documentos técnicos adicionales del alcance; la lista base no es exhaustiva.
+[ ] Verificar rama, HEAD y diferencias en GitHub; no confiar únicamente en checkpoint.
+[ ] Registrar en cada checkpoint los documentos realmente leídos y los ausentes/inaccesibles/contradictorios.
+Criterio de aceptación: ninguna sesión comienza implementación sin completar y registrar este control. Si falta documentación normativa o crítica, registrar el bloqueo; no afirmar lectura ni sustituirla por conjeturas.
