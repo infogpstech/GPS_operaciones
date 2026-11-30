@@ -299,3 +299,8 @@ El requisito CATORCEAVO sí aparece en `Instrucciones.txt` dentro del bloque `TA
 ### H-58 — El esquema actual incumple la regla de ID estable en varias tablas
 **Severidad alta.** La inicialización de 17 pestañas declara encabezados sin columna ID para `Auditoria`, `Logs`, `Usuarios_Sectores` y `Firmas_Tecnicos`. Otros handlers crean tablas también sin ID: `Configuracion`, `Historial_Estados`, `Estadisticas`, `Notificaciones`, `Clientes` y `Reporte_Horas_Extras`. `Log_Rendimiento` usa el ID de la orden como ID de cada registro de rendimiento, por lo que no puede distinguir múltiples eventos de una misma orden. La regla nueva exige un identificador estable y único por fila en todas las hojas, más relaciones explícitas; F-33 debe migrar estas tablas sin perder referencias ni romper consumidores.
 
+
+
+### H-59 — Firma guardada del técnico se descarga antes de confirmar contraseña
+**Severidad alta.** En el formulario de recepción, una llamada inmediata a `getTechnicianSignature` obtiene la firma guardada para el nombre de usuario antes de que el técnico pulse "Usar Mi Firma Guardada" e introduzca su contraseña. La contraseña se verifica después, únicamente antes de copiar el Base64 al campo oculto; por tanto, la confirmación no protege la lectura del dato, solo su aplicación visual. Los handlers de guardar/leer/eliminar firma tampoco comprueban que el técnico solicitado sea el usuario actual. Reordenar el flujo para solicitar y verificar contraseña antes de descargar la firma, limitar la UI al usuario actual y documentar el riesgo residual de endpoints públicos sin introducir una autenticación compleja por servicio.
+
