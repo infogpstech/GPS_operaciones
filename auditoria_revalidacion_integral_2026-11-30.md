@@ -337,8 +337,8 @@ Se reemplazaron los enunciados activos que todavía decían que Drive GOS estaba
 
 ## 16. Estado actualizado de Gate 0
 
-- Hallazgos de revalidación registrados: H-01 a H-65 en el expediente acumulado y auditorías vinculadas.
-- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-044; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
+- Hallazgos de revalidación registrados: H-01 a H-66 en el expediente acumulado y auditorías vinculadas.
+- Tareas correctivas atómicas: GOS-RV-001 a GOS-RV-045; todas siguen PENDIENTE/DECISIÓN, no se ha implementado ninguna de ellas en esta sesión.
 - Gate 0: EN CURSO, no cerrado.
 - F-33: no implementado; es el primer gate técnico.
 - Cambios de código funcional: ninguno.
@@ -400,3 +400,7 @@ La comparación de privilegios utiliza cadenas distintas sin normalizar tildes/a
 ### H-66 — GOS_CORE crea, modifica y elimina usuarios en la hoja externa de GPSpedia
 **Severidad crítica.** `handleCreateUser()`, `handleUpdateUser()`, `handleDeleteUser()`, `getUserRole()`, `handleGetUsers()`, `handleVerifyPassword()` y `handleChangePassword()` utilizan `getGpsPediaUsersSheet()`, que resuelve la hoja de usuarios desde la Spreadsheet de GPSpedia. Por tanto, GOS no mantiene usuarios propios: operaciones del panel de Administración escriben/actualizan/eliminan registros de usuarios en GPSpedia, contradiciendo el límite de consulta read-only y el requisito de infraestructura propia. El login del frontend también llama al servicio heredado AUTH. Crear hoja `Usuarios` propia en GOS mediante F-33, migración no destructiva y pruebas de acceso; cambiar el login a autenticación básica GOS propia antes de permitir cambios de usuarios. Nunca escribir en GPSpedia/CATALOG.
 
+
+
+### Propiedad de usuarios y aislamiento GPSpedia — H-66
+La inspección de handlers de administración y autenticación confirma que GOS_CORE utiliza la hoja Users de GPSpedia para CRUD y validación de usuarios, mientras que el login UI usa AUTH heredado. Se añadió GOS-RV-045: migrar usuarios a la hoja GOS propia y eliminar escrituras/lecturas de autenticación externas; CATALOG queda exclusivamente read-only para consulta técnica.
