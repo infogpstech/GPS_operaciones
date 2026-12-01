@@ -1423,3 +1423,24 @@ Tarea relacionada: GOS-RV-045 / GOS-RV-040. Nueva tarea de remediación: GOS-RV-
 
 Dictamen: H-103 CRÍTICO / ABIERTO. Se relaciona con H-61/H-66 y GOS-RV-040/GOS-RV-045, pero agrega escenarios concretos de escalamiento de privilegios, sector y contraseña que requieren pruebas propias. No se implementó corrección; Gate 0/F-33 permanece abierto.
 ================================================================================
+
+
+================================================================================
+REVALIDACIÓN DOCUMENTAL — F-33 Y PREPARACIÓN (2026-12-01)
+================================================================================
+Se revisaron de nuevo los expedientes de preparación F-33, auditoría integral y esquema declarativo contra tareas/checkpoint/plan.
+
+### Estado actual comprobado en los expedientes
+- El gate de preparación F-33 sigue pendiente: configuración reproducible de Apps Script, inventario completo de pestañas/columnas/consumidores (incluyendo Usuarios y Ordenes_Archivo), IDs/relaciones, SchemaRegistry/MigrationRegistry, inicializadores Sheets/Drive, bootstrap coordinado, harness mock, BackupManager restaurable y diseño de locks.
+- La auditoría preparatoria documenta una discrepancia entre README.MD y el fallback SPREADSHEET_ID de gos-core.js. La Script Property efectiva no está comprobada; no se debe inicializar ni escribir en recursos reales antes de validar el destino desde el propio bootstrap.
+- La arquitectura confirma que findOrCreateSheet no repara hojas existentes vacías/incompletas, initializeSystem declara sólo 17 pestañas y hay creación dispersa; handleGetSystemConfig no asegura bootstrap completo si CONFIG contiene registros; getHeaderMap sólo trim y no detecta duplicados normalizados; getNextId no verifica colisión en tabla destino; lock global doPost puede producir lock anidado si initialization/acciones internas lo adquieren nuevamente.
+- Se conserva la corrección de política: Drive oficial GOS es destino permitido para respaldo/evidencias; CATALOG permanece read-only. BackupManager no debe eliminarse, pero su destino, cobertura, restauración y fallo parcial deben certificarse.
+- No se presenta el usuario confirmado como evidencia runtime de Spreadsheet/carpeta vacíos; es dato declarado, aún no verificado directamente.
+- Gate 0 permanece abierto y F-33 no está liberado.
+
+### Clasificación de esta pasada
+- No se creó un hallazgo nuevo porque estos defectos ya están registrados en F-33/GOS-RV-005 y en H-/tareas previas. Se añadió evidencia de revalidación y precisión de bloqueo.
+- No se modificó código funcional, esquema ni datos.
+- No se ejecutaron pruebas runtime Google, navegador, mocks automatizados o despliegues.
+- Próxima actividad: completar inventario de requisitos históricos/expedientes específicos y consumidores, incluyendo revisión de discrepancias y pruebas estáticas de los motores/handlers asociados; mantener F-33 como bloqueado hasta que Gate 0 cierre.
+================================================================================
