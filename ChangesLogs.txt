@@ -918,3 +918,6 @@ Se verificó el HEAD remoto y diferencia con main (369 commits adelante, 0 atrá
 
 
 2026-12-01 — Gate 0: revalidación de filtros sectoriales, IndexedDB, sesión y geolocalización. Órdenes y Agenda reciben dataset amplio, filtros client-side; caché por usuario/sector no verificado; sesión local restaurada; watchPosition antes de autenticación, ubicación y automatismos dependen de payload/state local. Vinculado a GOS-RV-009/034/040/045/081/F-40. Sin duplicación, cambios funcionales ni runtime.
+
+
+2026-12-01 — Gate 0: revalidación FSM, notificadores, expiración, delays, reassign y logs. updateOrderStatus sin FSM/idempotencia, actor payload, efectos duplicables; getOrders muta, expiración elimina reservas, delay/notificación concurrente; notificaciones sin ID idempotente; reasignación con hora textual/criterios incompletos; log actor fijo. Vinculado a tareas existentes, sin duplicados ni código/runtime.
