@@ -2371,3 +2371,16 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - CI run 46701337606, commit d0898d7545616b999344b9ee275692a5a034772c: SUCCESS, 41/41 PASS, 0 FAIL, 0 skipped.
 - Code Review manual aprobado tras comparar el diff con su padre: test y documentación, sin cambios productivos.
 - La condición queda caracterizada: Configuracion parcialmente poblada omite initializeSystem; el getter responde success y Roles/Sectores faltan. F-33 continúa bloqueado.
+
+
+## Continuidad de sesión — 2026-12-01 (GOS-RV-022)
+- Repositorio: infogpstech/GPS_operaciones; rama exclusiva: v1_work.
+- HEAD verificado al iniciar: c3608781067b65f4eaef0251fb032494642fcc5e. main: be1d051e85f2eb296171e88a5b08a6b9144b5dec; comparación GitHub: v1_work 651 commits ahead, 0 behind. No se escribió en main.
+- Documentación base revisada en esta sesión: Instrucciones.md, README.MD (nombre real; README.md no existe), checkpoint.md, plan_de_trabajo_gos.md, tareas_pendientes.txt, Auditoria.txt, Instrucciones.txt, arquitectura_estructura_GOS.md, ChangesLogs.txt (tramo posterior al checkpoint), pruebas_beta.md, plantilla_investigacion_implementacion.md y expedientes de seguridad/operaciones F-33.
+- Estado contrastado: último registro de tareas contiene GOS-RV-022 (aislamiento SpreadsheetApp.openById) y GOS-RV-023 (diseño de aceptación de seguridad). El código y la prueba de RV-022 ya estaban implementados en commit 9b31bfe836a9998133b994445019302d819d43fa; los registros aún lo mostraban pendiente.
+- Revisión del cambio RV-022 contra blobs previos: apps-script.js cf268d33dc133b9830efe806842157f913f22136 y runtime-characterization.test.js 24620445b520eff5e46cd16d4c2a886069369463. Diff acotado a whitelist del mock y test negativo; sin cambios en backend.
+- CI run 46705626032 sobre 1e0b58cc686b8807e9e9ef0573bceab941439564: SUCCESS, 53/53 PASS, 0 FAIL, 0 skipped. El run es posterior al cambio RV-022 e incluye la prueba de aislamiento.
+- Limitación de entorno: clonación local no disponible por resolución DNS de github.com; se utilizó evidencia GitHub Actions existente. No se ejecutaron Apps Script, Sheets, Drive ni pruebas Beta.
+- GOS-RV-022 queda cerrada como IMPLEMENTADA (CI/mocks) y Code Review aprobado, exclusivamente test-only.
+- GOS-RV-023 sigue BLOQUEADA para aceptación ejecutable: faltan contrato real de sesión/actor, PoC de firma/KDF compatible, matriz RBAC definitiva y capa de autorización de producción importable/testable. No se fabricaron pruebas que simulen seguridad inexistente.
+- Próximo paso: continuar Gate 0/F-33 con el siguiente subcaso de caracterización seguro que no dependa de autorización no definida; mantener SEC-01..14 como diseño, no aprobación. No tocar código productivo ni despliegues hasta resolver los gates.

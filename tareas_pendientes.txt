@@ -1700,14 +1700,14 @@ Se prepara mock local de SpreadsheetApp, LockService, DriveApp, PropertiesServic
 ================================================================================
 GOS-RV-022 — Aislamiento de SpreadsheetApp.openById en harness
 ================================================================================
-- [PENDIENTE DE CI/REVIEW] El mock actualmente direcciona cualquier ID desconocido al Spreadsheet GOS. Cambiarlo para permitir únicamente IDs de prueba conocidos y lanzar error para IDs desconocidos.
-- Añadir prueba runtime de rechazo para ID no configurado.
-- Verificar que los nueve casos existentes conservan su comportamiento, sumar el nuevo caso y comparar cambios contra respaldo del mock/test.
-- Alcance exclusivamente harness; no modifica código Apps Script productivo.
-================================================================================
-
-
-================================================================================
+- [IMPLEMENTADA — CI/REVIEW APROBADOS, TEST-ONLY] El mock de tests/gos/mocks/apps-script.js acepta únicamente los dos destinos sintéticos configurados (GOS_TEST y LEGACY_USERS_TEST); cualquier otro ID lanza "Unexpected Spreadsheet destination".
+- Prueba runtime en tests/gos/runtime-characterization.test.js: rechaza UNAUTHORIZED_TEST_ID y confirma que los dos IDs autorizados resuelven a sus fixtures correctos.
+- Respaldo previo al cambio: apps-script.js blob cf268d33dc133b9830efe806842157f913f22136; runtime-characterization.test.js blob 24620445b520eff5e46cd16d4c2a886069369463.
+- Comparación manual del commit 9b31bfe836a9998133b994445019302d819d43fa: cambio limitado a whitelist del mock, prueba nueva y registros de auditoría/checkpoint; no modifica services/gos/gos-core.js ni accede a recursos reales.
+- CI run 46705626032, commit 1e0b58cc686b8807e9e9ef0573bceab941439564: SUCCESS; suite 53/53 PASS, 0 FAIL, 0 skipped. La ejecución incluye el test de aislamiento y las pruebas añadidas posteriormente al harness.
+- Code Review: aprobado para el alcance test-only. El mock ya no enmascara IDs desconocidos mediante fallback al Spreadsheet GOS.
+- Limitación: CI usa Node y mocks en memoria; no valida permisos reales de Apps Script/Sheets ni autoriza despliegues. Gate 0/F-33 permanece BLOQUEADO.
+================================================================================================================================================================
 GOS-RV-023 — DISEÑO DE ACEPTACIÓN DE SEGURIDAD (DISEÑO / PENDIENTE)
 ================================================================================
 - SEC-01..14 definidos en diseno_aceptacion_seguridad_GOS_RV-023.md.

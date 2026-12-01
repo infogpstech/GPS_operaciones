@@ -1315,3 +1315,11 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## [2026-12-01] — F33-SEED-07 verificado
 - CI run 46701337606: SUCCESS, 41/41 PASS. Code Review aprobado; diff limitado a test/documentación. Se confirma bootstrap omitido con Configuracion parcial, sin cambios productivos.
+
+
+## [2026-12-01] — GOS-RV-022 cierre de aislamiento de SpreadsheetApp.openById
+- Se confirmó whitelist de dos destinos sintéticos y rechazo de IDs desconocidos.
+- Respaldo comparado: apps-script.js cf268d33dc133b9830efe806842157f913f22136; runtime-characterization.test.js 24620445b520eff5e46cd16d4c2a886069369463.
+- Commit de implementación revisado: 9b31bfe836a9998133b994445019302d819d43fa; alcance limitado a mock/test y documentación.
+- CI run 46705626032: SUCCESS, 53/53 PASS. Code Review aprobado para alcance test-only; sin cambios productivos.
+- Gate 0/F-33 sigue bloqueado; no se ejecutó Apps Script real.

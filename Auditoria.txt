@@ -2382,3 +2382,19 @@ F33-SEED-07 — RESULTADO CI Y CODE REVIEW (2026-12-01)
 - Code Review manual aprobado: diff revisado contra el commit padre; agrega únicamente un test de caracterización y sus registros, sin cambios en services/gos/gos-core.js.
 - Se confirma en mock que una Configuracion con un parámetro impide el bootstrap de otras hojas ausentes y el getter responde success. Hallazgo de inicialización incompleta, no aceptación funcional.
 ================================================================================
+
+
+================================================================================
+GOS-RV-022 — CIERRE DE AISLAMIENTO DE DESTINOS EN HARNESS (2026-12-01)
+================================================================================
+Auditoría de cierre:
+- Se revisó el cambio introducido en 9b31bfe836a9998133b994445019302d819d43fa.
+- Antes: SpreadsheetApp.openById aceptaba cualquier ID no coincidente con el fixture externo y lo dirigía silenciosamente al Spreadsheet GOS.
+- Después: whitelist explícita de SPREADSHEET_ID sintético GOS y GPSPEDIA_SPREADSHEET_ID sintético legacy; ID desconocido produce excepción.
+- Prueba añadida: rechazo de UNAUTHORIZED_TEST_ID y resolución de ambos destinos permitidos.
+- Respaldos cotejados: apps-script.js cf268d33dc133b9830efe806842157f913f22136; runtime-characterization.test.js 24620445b520eff5e46cd16d4c2a886069369463.
+- Diff del commit revisado: solo mock, prueba y registros; sin modificación del backend productivo.
+- CI 46705626032: SUCCESS, 53/53 PASS. El test de aislamiento está presente en la suite.
+- Dictamen: GOS-RV-022 IMPLEMENTADA (validación local CI) y Code Review aprobado para alcance test-only.
+- Limitación: no demuestra aislamiento real de Apps Script ni valida permisos/IDs externos. Gate 0/F-33 continúa BLOQUEADO.
+================================================================================

@@ -468,3 +468,12 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 ## Lectura documental de continuidad (2026-12-01)
 - Revisados Instrucciones.md, README.MD, checkpoint.md, plan_de_trabajo_gos.md, tareas_pendientes.txt, Auditoria.txt, Instrucciones.txt, arquitectura_estructura_GOS.md, ChangesLogs.txt desde el tramo de continuidad vigente, pruebas_beta.md, plantilla_investigacion_implementacion.md y expedientes F-33/RBAC/operaciones relacionados.
 - La lectura de los documentos base se realizó por rangos; no se consultó Spreadsheet/Drive real ni deployments Apps Script. Gate 0/F-33 sigue bloqueado.
+
+
+## Sesión 2026-12-01 — continuidad GOS / GOS-RV-022
+- HEAD verificado: c3608781067b65f4eaef0251fb032494642fcc5e en v1_work; main permanece en be1d051e85f2eb296171e88a5b08a6b9144b5dec (651 ahead / 0 behind).
+- Revisados los documentos normativos/base, plan, auditoría, tareas, checkpoint, matriz Beta y expedientes F-33/seguridad relevantes.
+- Cerrada GOS-RV-022: mock openById restringe los destinos a fixtures sintéticos; IDs desconocidos son rechazados. Cambio revisado contra los blobs previos y commit 9b31bfe836a9998133b994445019302d819d43fa.
+- CI 46705626032: 53/53 PASS. Validación solo Node/mocks; no equivale a prueba de Apps Script real.
+- GOS-RV-023 queda bloqueada para aceptación ejecutable hasta definir sesión/actor, PoC firma/KDF, RBAC y guard de producción.
+- Siguiente: seguir con caracterización aislada de Gate 0/F-33 sin modificar producción ni desplegar.
