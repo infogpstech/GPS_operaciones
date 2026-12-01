@@ -1794,6 +1794,6 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 
 
 [ F33-REC-05/06 — CONTADORES E ÍNDICES DE CONFIGURACION ]
-- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Tests reproducen IDs repetidos cuando faltan encabezados Clave/Valor y el uso exclusivo de la primera fila ante Counter_TEST duplicados. Respaldo: b42b596daed545b9b996ca1be1644924aa2a4a55.
-- [EN IMPLEMENTACIÓN] Caracterizar getNextId con headers incompatibles y claves Counter duplicadas. Riesgo de devolver IDs repetidos y no imponer unicidad de claves.
-- Solo tests mock; resolver contrato PK/UK, esquema y migración antes de cualquier corrección funcional.
+- [IMPLEMENTADA — CI/REVIEW APROBADOS] Tests reproducen IDs repetidos cuando faltan encabezados Clave/Valor y el uso exclusivo de la primera fila ante Counter_TEST duplicados.
+- CI run 46699810388, commit eaffd36a3eed83daeff4bd079605194f900d93c6: SUCCESS; 36/36 PASS, 0 FAIL, 0 skipped.
+- Code Review aprobado: diff limitado a dos tests y documentación; sin cambios productivos. La unicidad de contadores sigue siendo bloqueo F-33.

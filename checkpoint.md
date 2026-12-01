@@ -2193,3 +2193,10 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Tests añadidos para IDs repetidos por headers Configuracion incompatibles y tratamiento first-match de claves Counter duplicadas.
 - Respaldo del test: blob b42b596daed545b9b996ca1be1644924aa2a4a55.
 - CI/Code Review pendientes; solo FakeSpreadsheet, sin cambios productivos.
+
+
+## Resultado y Code Review — F33-REC-05/06 contadores
+- CI run 46699810388, commit eaffd36a3eed83daeff4bd079605194f900d93c6: SUCCESS, 36/36 PASS, 0 FAIL, 0 skipped.
+- Tests confirman repetición de identificadores con encabezados Configuracion incompatibles y falta de detección de Counter duplicados.
+- Code Review aprobado; diff solo tests/documentación. No hay corrección funcional y no se autoriza producción.
+- F-33 permanece bloqueado hasta definir esquema, PK/UK, migración y política de recuperación.
