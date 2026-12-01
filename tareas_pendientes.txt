@@ -2766,3 +2766,13 @@ Estado: EXPEDIENTE PROPUESTO; SIN APROBACIÓN NI IMPLEMENTACIÓN.
 - Pendiente: pruebas mock de duplicados/resolución de relaciones, lectura de handlers dependientes, migración reversible y Code Review.
 - Siguiente: DATA-43 caracterización mock de identidad/relaciones y migración reversible por dominios, empezando por OI-OT-Historial-Recepción y Usuarios-Sectores-Credenciales.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-43 — SIMULACIÓN AISLADA TEST-ONLY (2026-12-01)
+================================================================================
+- Expediente: simulacion_migracion_reversible_GOS_DATA43_2026-12-01.md.
+- Se añadió tests/gos/data43-migration-simulation.test.js con escenarios sintéticos de resolución única, referencias duplicadas y faltantes, snapshot y rollback sin mutación.
+- Sin modificación de handlers/core, datos Google reales ni deployments. Contratos y Gate 0/F-33 no se aprueban.
+- CI/Review aún pendientes; si falla, revisar/ajustar causa y repetir, sin reducir assertions ni alcance.
+================================================================================
