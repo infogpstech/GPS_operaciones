@@ -321,3 +321,10 @@
 
 ## [2026-12-01] — GOS-DATA-56
 - Añadida prueba runtime para ID OI duplicado: recepción se registra y solo se actualiza la primera fila coincidente. Sin cambio productivo; CI pendiente.
+
+
+## [2026-12-01] — cierre GOS-DATA-56
+- CI 46764316557 SUCCESS, 137/137 PASS. Confirmada ambigüedad de OI duplicada en cambio de estado de recepción.
+
+## [2026-12-01] — GOS-DATA-57
+- Añadida prueba runtime de OT duplicada: solo la primera fila coincidente se actualiza al guardar recepción. Sin cambios productivos; CI pendiente.
