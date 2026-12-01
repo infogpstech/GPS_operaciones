@@ -289,3 +289,9 @@
 - CI final 46767705443: 144/144 PASS; DATA-63 test 56 PASS. Code Review aprobado.
 - Mock corregido para preservar getValues al inyectar fallo setValue; la prueba confirma que el catch OT oculta el error y el API devuelve success con OT sin cambios pese a recepción/OI guardadas.
 - No hay corrección productiva ni validación de deployment real.
+
+
+## GOS-DATA-64 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data64-reception-partial-ot-write-runtime.test.js. Permite la escritura Fotos y provoca fallo únicamente en la segunda escritura OT (Danos).
+- Comprueba Fotos nueva y Danos/CalidadCheck/Estado antiguos, recepción y OI persistidas, historial/Auditoria presentes, diagnóstico y lock liberado.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.

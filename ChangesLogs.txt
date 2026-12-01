@@ -379,3 +379,7 @@
 
 [2026-12-01] — cierre GOS-DATA-63
 - CI inicial 46767475100 falló por mock incompleto de getRange; corregido preservando FakeRange. CI final 46767705443 SUCCESS, 144/144 PASS. Fallo de escritura OT caracterizado; no se modificó producción.
+
+
+[2026-12-01] — GOS-DATA-64 caracterización runtime
+- Añadida prueba de fallo en segunda escritura OT: Fotos persiste, Danos/CalidadCheck/Estado quedan antiguos, mientras recepción/OI e historial/Auditoria avanzan y API responde success. Test-only; CI pendiente.

@@ -586,3 +586,9 @@
 - Code Review y diff aprobados; sin cambios productivos ni mocks compartidos. Hallazgo confirmado: fallo OT queda absorbido, recepción/OI/historial/Auditoria persisten y API devuelve success mientras OT permanece antigua.
 - DATA-63 CARACTERIZADA/VALIDADA EN CI, no corregida. Gate 0/F-33 y Beta continúan bloqueados/pendientes.
 - Siguiente: DATA-64, inyectar fallo en segunda escritura OT para confirmar persistencia parcial (Fotos nueva y campos posteriores antiguos).
+
+
+## GOS-DATA-64 — prueba runtime añadida (2026-12-01)
+- Test añadido: tests/gos/data64-reception-partial-ot-write-runtime.test.js. La instrumentación conserva FakeRange, permite setValue de Fotos y lanza en la segunda escritura Danos.
+- Assertions verifican estado mixto exacto de OT, respuesta API, recepción, estado OI, historial, Auditoria, diagnóstico y liberación de lock.
+- Solo test nuevo y registros; sin cambios productivos ni mocks compartidos. CI pendiente.

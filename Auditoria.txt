@@ -988,3 +988,9 @@ Test-only; sin cambios productivos ni mocks compartidos, sin datos reales ni des
 - CI final GOS static audit 46767705443 SUCCESS: 144/144 PASS, 0 FAIL, 0 skipped; DATA-63 aparece explícitamente como test 56 PASS.
 - Code Review manual: APROBADO. El test confirma fallo localizado en setValue OT, recepción y OI persistidas, OT sin cambios, historial y Auditoria presentes, diagnóstico capturado y lock liberado. No modifica producción ni mocks compartidos.
 - H-RECEPTION-OT-PARTIAL confirmado en harness. DATA-63 CARACTERIZADA/VALIDADA EN CI, NO CORREGIDA EN PRODUCCIÓN. Gate 0/F-33 y Beta siguen pendientes.
+
+
+## GOS-DATA-64 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data64-reception-partial-ot-write-runtime.test.js. Permite la escritura Fotos y provoca fallo únicamente en la segunda escritura OT (Danos).
+- Comprueba Fotos nueva y Danos/CalidadCheck/Estado antiguos, recepción y OI persistidas, historial/Auditoria presentes, diagnóstico y lock liberado.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.
