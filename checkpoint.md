@@ -1741,3 +1741,8 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 ## Registro de commit — tareas pendientes XSS/API (2026-12-01)
 - Conciliado en `tareas_pendientes.txt` el recuento de 106 sinks y el avance parcial del mapa de acciones, sin cerrar tareas de implementación. Commit: `7cf128de1d52dee0524075cd8d07871703de5e7e`.
 - Las doce acciones sin llamada literal en main.js quedan como rastreo pendiente, no como handlers huérfanos confirmados. Checkpoint actualizado tras el commit.
+
+
+## Registro de commit — solicitud original de continuidad (2026-12-01)
+- Añadida a `Instrucciones.txt` la solicitud original de continuidad de esta sesión, conservando su redacción. Commit: `fdc5610dd1c518281106c55d12a52930c19e7425`.
+- Se conserva `Instrucciones.md` como única fuente normativa vigente. Checkpoint actualizado tras el registro.
