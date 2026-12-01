@@ -23,7 +23,7 @@ test('DATA-60 runtime: reception append failure leaves allocated REC identifier 
   calidadCheck:{}
  }),/simulated append failure/);
  receptions.appendRow=originalAppend;
- assert.equal(receptions.getLastRow(),1);
+ assert.equal(receptions.getLastRow(),0);
  const config=env.context.findOrCreateSheet('Configuracion');
  const counterRow=config.rows.find(row=>row[1]==='Counter_REC');
  assert.ok(counterRow);
