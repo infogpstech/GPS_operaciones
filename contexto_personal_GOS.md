@@ -127,3 +127,10 @@ Archivos inspeccionados: `main.js` y `services/gos/gos-core.js`.
 - Eventos sin orden/validación, atribución por asignación actual, ambigüedad de periodo y UTC/local; persistencia mensual y errores ocultos.
 - Vincular tareas existentes; sin código ni runtime.
 - Siguiente: Portal/QR, recepción, caché/sector y demás consumidores históricos.
+
+
+## Continuidad Gate 0 — Portal/QR (2026-12-01)
+- Revisión estática de Portal, QR, token, handler y proyección.
+- Riesgos: fallback token tok_<ID>, envío de URL tokenizada a servicio QR externo, interpolación innerHTML sin escape contextual visible, proyección de observaciones/fotos/daños/firma y control de cache/referrer/expiración sin verificar.
+- Asociar a H-80/H-92 y tareas RBAC/privacidad, no duplicar.
+- Próximo: recepción, caché/sector y consumidores restantes.
