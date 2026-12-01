@@ -1594,3 +1594,12 @@ Creado auditoria_operaciones_criticas_integridad_F33_2026-12-01.md.
 Hallazgos: doPost no muestra autenticación/identidad validada antes del dispatcher; actor recibido por payload en deleteUser/lockSlot; saveVehicleReception puede devolver éxito pese a fallo al actualizar OT; createOT incrementa contador antes de detectar duplicado y compara OI_ID por posición; saveOTDetails no aplica lista blanca de campos; archiveOldOrders copia y elimina sin verificación/compensación; unlockSlot elimina bloqueos sin validar propietario; BackupManager omite tablas y permite éxito parcial.
 El lock global no equivale a transacción ni coordina deployments independientes. No se modificó código funcional ni se ejecutaron pruebas. Hallazgos bloqueantes para Gate 0.
 ================================================================================
+
+
+================================================================================
+AUDITORÍA DE CONTRATOS FRONTEND–API Y SERVICIOS (2026-12-01)
+================================================================================
+Creado auditoria_contratos_frontend_api_servicios_F33_2026-12-01.md.
+Se detectaron 62 llamadas routeAction estáticas en main.js y 39 pares servicio/acción únicos. Se confirma llamada AUTH/login desde GOS aunque README.MD/arquitectura_servicios_GOS.md prohíben AUTH heredado; CATALOG es la única integración externa permitida. API_ENDPOINTS conserva además definiciones heredadas WRITE/USERS/FEEDBACK. El backend operativo sigue concentrado en doPost GOS_CORE, mientras la arquitectura objetivo establece ocho servicios/deployments independientes. Motores de negocio/autenticacion.js, sincronizacion.js y reportes.js son stubs. routeAction no adjunta identidad/contexto de actor confiable. Portal público requiere revisar token/alcance/caducidad.
+Hallazgos estáticos; no se llamaron endpoints ni se hicieron cambios funcionales. F-33/Gate 0 sigue bloqueado.
+================================================================================
