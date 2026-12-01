@@ -1889,3 +1889,11 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Definido esquema objetivo Usuarios/Credenciales/Usuarios_Sectores y migración read-only reversible.
 - Auth emite contexto firmado; cada deployment lo verifica localmente, sin introspección/refresh redundante. KDF/firma aún requieren PoC Apps Script.
 - Añadidas pruebas F33-AUTH-01..09. No se accedió a cuentas reales ni se modificó código. Gate 0/F-33 bloqueado.
+
+
+## Registro de commit — migración de identidad GOS-Auth/GOS-Admin (2026-12-01)
+- Commit documental: `f2ee489d07ebec9a1e0f48cc72697a09136c1d62`.
+- Mensaje: `docs(gos): define auth and admin identity migration`.
+- Archivos: plan de migración de usuarios/credenciales, arquitectura de servicios, matriz F-33, Auditoria, tareas, ChangesLogs, plan, contexto y checkpoint.
+- Revisión documental: solo contratos/planes y pruebas; sin modificación funcional ni lectura/escritura de cuentas reales.
+- Próximo paso: preparar harness aislado para verificar KDF/firma y migración; aún no seleccionar algoritmo ni hacer cutover sin PoC Apps Script.
