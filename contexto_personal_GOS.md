@@ -148,3 +148,10 @@ Archivos inspeccionados: `main.js` y `services/gos/gos-core.js`.
 - Sesión restaurada de localStorage no validada; geolocation watchPosition se inicia antes de autenticación y lifecycle/contexto de orden requiere diseño F-40.
 - Vinculado a GOS-RV-009/034/040/045/081 y H-103. Sin cambios funcionales/runtime.
 - Próximo: completar inventario de consumidores, estados, notificaciones y observabilidad.
+
+
+## Continuidad Gate 0 — FSM/notificaciones/automatismos (2026-12-01)
+- Revalidación de updateOrderStatus, expire drafts, delays, reassign, notifications y logging.
+- FSM sin precondiciones/idempotencia; actor payload; getOrders muta; expiración elimina Reservando; delay/notificaciones susceptibles a concurrencia; reassign hora textual; logger actor fijo.
+- Vinculado a FSM, GOS-RV-022/023/065, idempotencia/observabilidad; sin código runtime.
+- Próximo: consolidar matriz y revisar expedientes históricos y faltantes, pruebas de cobertura y Gate 0.
