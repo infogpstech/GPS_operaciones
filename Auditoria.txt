@@ -1663,3 +1663,37 @@ Test-only; sin cambios productivos/mocks compartidos, recursos reales ni Beta. G
 - Test: tests/gos/data80-read-handlers-create-sheets-defaults-runtime.test.js. Cubre getClients, getUserSector, getDivisionTechniciansCount, getTechnicianMetrics y getOTConfig.
 - Verifica hojas/esquemas, listas vacías, fallback de sector, count=4, métricas vacías, defaults OT y locks.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-80 — cierre CI y Code Review (2026-12-01)
+- Commit de prueba: d0b4525121436b57d449a076f7636a3b96e67b20.
+- CI GOS static audit 46772072715 SUCCESS: 161/161 PASS, 0 FAIL, 0 skipped. DATA-80 aparece como test 73 PASS.
+- Code Review manual: APROBADO. getClients, getUserSector, getDivisionTechniciansCount, getTechnicianMetrics y getOTConfig crean hojas/esquemas y devuelven defaults/listas vacías según contrato. Locks liberados; sin cambios productivos/mocks compartidos.
+- H-READ-CREATES-SHEETS-4 confirmado en harness. DATA-80 CARACTERIZADA/VALIDADA EN CI, NO CORREGIDA. Gate 0/F-33 y Beta pendientes.
+
+
+# Auditoría GOS-DATA-81 — consolidación de evidencia runtime para Gate 0/F-33 (2026-12-01)
+
+## 1. Objetivo
+Consolidar resultados de las caracterizaciones DATA-61 a DATA-80 en la matriz de handlers/persistencia y verificar que cada hallazgo tiene test, evidencia CI y alcance claro.
+
+## 2. Alcance
+- DATA-61 a DATA-75: fallos parciales de recepción/OT, reintentos, contrato saveOTDetails, identidad/estado y selectores OT/OI.
+- DATA-76 a DATA-80: efectos de esquema en consultas getOTDetails, firmas, viajes, clientes, técnicos, métricas, configuración, portal e historial VIN.
+- Tests añadidos: 20 archivos de caracterización runtime (DATA-61 a DATA-80).
+- No se han modificado handlers productivos ni mocks compartidos en esta secuencia.
+
+## 3. Reconciliación requerida
+- Añadir a matriz cada test y su resultado CI.
+- Distinguir hallazgo confirmado en harness de defecto productivo confirmado.
+- Marcar los casos de contrato ambiguo (idempotencia, cardinalidad OI/OT, FSM) como decisión pendiente, no como bug.
+- Mantener Gate 0/F-33 bloqueado para cambios de esquema/handlers; Beta no se ejecuta.
+- Identificar qué hallazgos requieren decisión de producto/contrato antes de diseñar correcciones.
+
+## 4. Criterios
+1. Matriz enlaza test, handler, efecto y evidencia CI.
+2. Se preservan estados de tareas y no se reabren tareas completadas.
+3. Se identifica el siguiente paso de implementación habilitable y los bloqueos.
+4. Diff de documentación solamente y Code Review.
+
+**Estado:** AUDITORÍA COMPLETADA; CONSOLIDACIÓN DOCUMENTAL PENDIENTE.

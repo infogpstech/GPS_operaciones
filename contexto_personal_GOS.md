@@ -519,3 +519,11 @@
 - Test: tests/gos/data80-read-handlers-create-sheets-defaults-runtime.test.js. Cubre getClients, getUserSector, getDivisionTechniciansCount, getTechnicianMetrics y getOTConfig.
 - Verifica hojas/esquemas, listas vacías, fallback de sector, count=4, métricas vacías, defaults OT y locks.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-80 — cierre validado (2026-12-01)
+- CI 46772072715: 161/161 PASS; DATA-80 test 73 PASS. Code Review aprobado.
+- Cinco consultas de lectura caracterizadas; sin cambios productivos.
+
+## GOS-DATA-81 — siguiente paso
+- Consolidar los resultados DATA-61 a DATA-80 en matriz F-33 y dejar explícitos los límites de evidencia y decisiones pendientes.

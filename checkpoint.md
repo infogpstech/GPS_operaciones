@@ -848,3 +848,13 @@
 - Test añadido: tests/gos/data80-read-handlers-create-sheets-defaults-runtime.test.js. Cubre cinco acciones de lectura en Spreadsheet vacío.
 - Assertions: Clientes/Usuarios_Sectores/Tecnicos/Configuracion con headers; Tecnicos/Log_Rendimiento vacías en escenarios respectivos; defaults de sector/count/config y listas/métricas vacías; locks liberados.
 - Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.
+
+
+## GOS-DATA-80 — cierre y siguiente tarea (2026-12-01)
+- CI 46772072715 SUCCESS: 161/161 PASS, 0 FAIL, 0 skipped; DATA-80 test 73 PASS.
+- Code Review aprobado. Cinco consultas caracterizadas; hojas/esquemas/defaults y locks comprobados. Sin cambios productivos.
+- DATA-80 CARACTERIZADA/VALIDADA EN CI; Gate 0/F-33/Beta pendientes.
+
+## GOS-DATA-81 — consolidación F-33
+- Se completaron caracterizaciones DATA-61 a DATA-80 con 20 tests runtime nuevos y CI acumulado 161/161.
+- Siguiente: actualizar matriz handler/persistencia y resumir evidencias, sin modificar handlers ni mocks.

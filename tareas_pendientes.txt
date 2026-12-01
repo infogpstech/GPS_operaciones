@@ -3589,3 +3589,14 @@ Expediente: auditoria_consultas_clientes_sector_metricas_config_GOS_DATA80_2026-
 - Test: tests/gos/data80-read-handlers-create-sheets-defaults-runtime.test.js. Cubre getClients, getUserSector, getDivisionTechniciansCount, getTechnicianMetrics y getOTConfig.
 - Verifica hojas/esquemas, listas vacías, fallback de sector, count=4, métricas vacías, defaults OT y locks.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+================================================================================
+GOS-DATA-81 — CONSOLIDACIÓN DE EVIDENCIA RUNTIME EN MATRIZ F-33
+================================================================================
+Estado: AUDITORÍA COMPLETADA; ACTUALIZACIÓN DOCUMENTAL PENDIENTE.
+Objetivo: incorporar DATA-61 a DATA-80 a la matriz de handlers/persistencia con test, CI, hallazgo y límites de evidencia.
+Restricciones: solo documentación; no tocar producción, esquema ni mocks compartidos; Gate 0/F-33/Beta siguen bloqueados.
+Criterios: cobertura enlazada, hallazgos/decisiones diferenciados, siguiente paso y bloqueos registrados.
+Expediente: auditoria_consolidacion_runtime_F33_GOS_DATA81_2026-12-01.md.
+================================================================================

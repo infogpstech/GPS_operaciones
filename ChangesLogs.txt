@@ -559,3 +559,10 @@
 
 [2026-12-01] — GOS-DATA-80 caracterización runtime
 - Añadida prueba de cinco consultas que crean hojas/headers o devuelven valores por defecto. Sin cambios productivos; CI pendiente.
+
+
+[2026-12-01] — cierre GOS-DATA-80
+- CI 46772072715 SUCCESS, 161/161 PASS. Consultas de clientes/sector/métricas/configuración caracterizadas; sin cambios productivos.
+
+[2026-12-01] — inicio GOS-DATA-81
+- Iniciada consolidación de DATA-61 a DATA-80 en matriz F-33 para enlazar pruebas, hallazgos y decisiones pendientes.
