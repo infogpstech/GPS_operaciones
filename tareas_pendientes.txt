@@ -1865,5 +1865,6 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 
 
 [ GOS-AUTH-15 — ESCRITURA DE CONFIGURACIÓN OT SIN IDENTIDAD ]
-- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Test de seguridad llama doPost con updateOTConfig sin usuario, token ni sesión; el endpoint responde success y persiste baseNumber.
-- Hallazgo de autenticación/autoridad; no afirmar exposición pública explotable hasta revisar despliegue y controles externos. Respaldo test: 52c4fff5ba2f318be176809a1d1ece70355ecc63.
+- [IMPLEMENTADA — CI/REVIEW APROBADOS] Test de seguridad llama doPost con updateOTConfig sin usuario, token ni sesión; responde success y persiste baseNumber.
+- CI run 46704118744, commit e9b71b3074dc81eb245b49afb3c9a7670780c424: SUCCESS; 49/49 PASS, 0 FAIL, 0 skipped.
+- Code Review aprobado; diff cotejado con respaldo, solo test/documentación. La exposición externa depende del despliegue y no se afirma sin verificarlo.

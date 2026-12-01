@@ -1275,3 +1275,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## [2026-12-01] — GOS-AUTH-15 endpoint updateOTConfig
 - Test de seguridad caracteriza escritura vía doPost sin credenciales de identidad; CI pendiente, sin cambios productivos.
+
+
+## [2026-12-01] — GOS-AUTH-15 verificado
+- CI run 46704118744: SUCCESS, 49/49 PASS. Code Review aprobado; test confirma escritura updateOTConfig sin identidad/token. No se afirma exposición pública sin revisar deployment.

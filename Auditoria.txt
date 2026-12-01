@@ -2281,3 +2281,13 @@ GOS-AUTH-15 — AUDITORÍA DE updateOTConfig SIN CREDENCIALES (2026-12-01)
 - Hallazgo: la ruta no exige identidad/autorización en la capa doPost examinada. La posibilidad de invocación externa depende de configuración del despliegue y barreras fuera del código revisado; no se declara explotación pública sin comprobarlas.
 - Respaldo test: blob 52c4fff5ba2f318be176809a1d1ece70355ecc63. CI/Code Review pendientes. Sin cambios productivos.
 ================================================================================
+
+
+================================================================================
+GOS-AUTH-15 — RESULTADO CI Y CODE REVIEW (2026-12-01)
+================================================================================
+- CI run 46704118744: SUCCESS, 49/49 PASS, 0 FAIL, 0 skipped; logs revisados.
+- Code Review aprobado: diff cotejado con respaldo, solo test/documentación; sin cambios productivos.
+- Confirmado en el dispatcher: updateOTConfig acepta una petición sin identidad/token/sesión y persiste baseNumber; LockService se adquiere/libera correctamente.
+- Hallazgo de autorización en el código. No se verificó el nivel de acceso del deployment ni controles externos, por lo que no se declara explotación pública.
+================================================================================

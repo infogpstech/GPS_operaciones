@@ -424,3 +424,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## GOS-AUTH-15 — updateOTConfig sin identidad (2026-12-01)
 - Test mock añadido para ruta de escritura sin usuario/token. Pendiente CI/Review; exposición externa no confirmada.
+
+
+## GOS-AUTH-15 — verificado (2026-12-01)
+- CI run 46704118744: 49/49 PASS; Code Review aprobado. doPost permite updateOTConfig sin identidad/token en el código probado; acceso externo no confirmado.
