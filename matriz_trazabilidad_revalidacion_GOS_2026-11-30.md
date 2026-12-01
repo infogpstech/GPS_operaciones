@@ -292,3 +292,19 @@ No existe .clasp.json, workflow GitHub de deployment ni appsscript.json en servi
 | Geocerca | Marca Instalación completada por salida de radio | Falta snapshot estructurado; no debe ser autoridad aislada |
 
 La matriz FSM de este archivo sigue siendo propuesta, no certificación. Corregir GOS-RV-072: existe ScriptLock global en doPost del monolito actual; no sustituye idempotencia ni coordinación entre deployments.
+
+
+## Adenda de trazabilidad — continuidad Gate 0, 2026-12-01
+
+| Área revalidada | Resultado estático | Tareas vinculadas | Evidencia / prueba pendiente |
+|---|---|---|---|
+| Agenda y fechas | UTC/local no uniforme; fallback capacidad | GOS-RV-007/008/030/032/036/065 | TZ local, cambios de día, capacity truth |
+| Reportes y métricas | Filtros sector/actor backend no visibles | GOS-RV-023/031/049/050/040/045 | endpoint directo por sector/rol |
+| Horas extra | Payload actor, eventos no ordenados, atribución actual, persistencia mensual no idempotente | GOS-RV-037/065/075/081 | historial, meses cruzados, reintentos |
+| Portal/QR | token fallback, proveedor QR externo, interpolación HTML, minimización de datos | H-80/H-92, GOS-RV-058/070, RBAC/privacy | XSS, token, expiración, referrer/cache |
+| Recepción/OT | duplicación, sincronización parcial, contador, allowlist | GOS-RV-026/046/047/067/069/071/072/073, H-94 | doble envío, fallo entre hojas, firma/ID |
+| Cache/sector/session | dataset amplio filtrado UI; cache/session aislamiento no comprobado | GOS-RV-009/034/040/045/081 | cache multiusuario, logout, sesión vencida |
+| GPS/FSM | watchPosition lifecycle y contexto local; mutaciones arbitrarias | GOS-RV-009/034/F-40, FSM | GPS activo, precisión, transiciones, idempotencia |
+| Notificaciones/automatismos | mutaciones en getOrders, efectos secundarios reintentos, log actor fijo | GOS-RV-022/023/065 | concurrency, recuperación, outbox |
+
+Inspección estática; no constituye conformidad runtime. Los hallazgos están vinculados a tickets existentes, sin duplicar.
