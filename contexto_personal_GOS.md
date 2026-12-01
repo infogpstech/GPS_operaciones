@@ -188,3 +188,12 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Dispatcher: 50 acciones; 62 llamadas routeAction en main.js; 40 pares servicio/acción (38 GOS_CORE, AUTH/login, CATALOG/getCatalogData). No hay acciones GOS_CORE invocadas por main sin handler. Doce acciones no tienen llamada literal en main.js y deben rastrearse en otros consumidores.
 - Se creó `auditoria_clasificacion_sinks_XSS_GOS_2026-12-01.md`. Sin cambios funcionales, pruebas de navegador, mocks, endpoints, Apps Script ni despliegues.
 - Próximo paso: registrar clasificación en Auditoria/tareas/ChangesLogs, registrar el prompt de continuidad, completar rastreo de consumidores API en archivos restantes y continuar revalidación Gate 0. F-33 sigue bloqueado.
+
+
+## Continuidad adicional — rastreo de consumidores del dispatcher (2026-12-01)
+- Se amplió la inspección a `Utilidades/api-config.js`, `index.html`, ambos portales, los motores de negocio, `Utilidades/helpers.js` y ambos despachadores.
+- No se localizaron llamadas adicionales a las doce acciones del dispatcher fuera de `main.js` y el portal. Los motores de agenda/planificación/búsqueda/autenticación/sincronización/reportes continúan como stubs de dos líneas; `consultas.js`, despachadores y helpers tampoco invocan esas acciones.
+- Las doce acciones quedan clasificadas como sin consumidor frontend localizado, no huérfanas confirmadas: faltan triggers, clientes externos y llamadas backend internas.
+- Expediente actualizado: `auditoria_clasificacion_sinks_XSS_GOS_2026-12-01.md`; checkpoint de actividad registra la lectura documental pendiente y la siguiente tarea.
+- Estado Git antes de actualización: `0b3bea9b9f170b36e263feda8578d6161c4f2ef0`; `v1_work` 546 ahead / 0 behind de `main`.
+- Próximo paso: revisar triggers y clientes externos, terminar lectura documental histórica en el orden normativo y continuar el mapa API/RBAC. Gate 0/F-33 permanece bloqueado.
