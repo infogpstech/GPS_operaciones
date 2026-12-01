@@ -266,3 +266,7 @@
 ## [2026-12-01] — DATA-48 usuarios y sectores
 - Añadido test mock para colisiones de username normalizado, estado inactivo, entrada vacía y dependencias posicionales en usuarios/sectores.
 - Hallazgo estático sobre handlers documentado; sin cambios productivos ni CI confirmada.
+
+
+## [2026-12-01] — DATA-49 consulta OT/historial
+- Añadida caracterización sintética de lookup de detalles OT y asociación de fotos de recepción. Revisión estática detecta primer match por OR y sobrescritura de recepciones repetidas; no se modifica producción.
