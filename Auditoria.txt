@@ -791,3 +791,9 @@ GOS-DATA-57 — OT DUPLICADA (2026-12-01)
 - `handleSaveVehicleReception` valida `!orderId || !tecnico` sin normalizar espacios; cadenas whitespace-only pasan y se persisten.
 - Reproducción runtime aislada y evidencia: `auditoria_recepcion_campos_obligatorios_espacios_GOS_DATA58_2026-12-01.md`.
 - Estado: caracterizado, no corregido. CI 46765094969 SUCCESS.
+
+
+## GOS-DATA-59 — Fallo parcial de serialización en recepción
+- La asignación del ID REC ocurre antes de serializar campos; BigInt causa excepción, deja contador incrementado y no crea fila.
+- Evidencia: auditoria_serializacion_recepcion_fallo_parcial_GOS_DATA59_2026-12-01.md.
+- CI 46765234748 SUCCESS, 140/140 PASS. Hallazgo caracterizado, no corregido.
