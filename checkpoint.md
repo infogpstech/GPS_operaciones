@@ -800,3 +800,13 @@
 - Test añadido: tests/gos/data77-read-actions-create-sheets-runtime.test.js. Ejecuta getSavedSignatures y getSpecialTravelHistory en entornos Spreadsheet vacíos separados.
 - Assertions: Firmas_Tecnicos creada con headers, Tecnicos creada vacía sin headers, Historial_Viajes_Especiales creada con headers; ambas respuestas success y locks liberados.
 - Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.
+
+
+## GOS-DATA-77 — cierre y siguiente tarea (2026-12-01)
+- CI 46771297813 SUCCESS: 158/158 PASS, 0 FAIL, 0 skipped; DATA-77 test 70 PASS.
+- Code Review aprobado. getSavedSignatures crea Firmas_Tecnicos con encabezados; getSpecialTravelHistory crea Tecnicos vacía y Historial_Viajes_Especiales con encabezados. Sin cambios productivos.
+- DATA-77 CARACTERIZADA/VALIDADA EN CI; Gate 0/F-33 y Beta pendientes.
+
+## GOS-DATA-78 — auditoría inicial
+- Otras consultas también crean recursos: getTechnicians/getSavedLocations sin encabezados; getUnavailability/getTechnicianSignature con encabezados.
+- Expediente: auditoria_consultas_crean_hojas_restantes_GOS_DATA78_2026-12-01.md. Siguiente: pruebas runtime aisladas de cuatro acciones.

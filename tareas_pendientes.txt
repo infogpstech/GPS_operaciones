@@ -3501,3 +3501,27 @@ Expediente: auditoria_consultas_crean_hojas_firmas_viajes_GOS_DATA77_2026-12-01.
 - Test: tests/gos/data77-read-actions-create-sheets-runtime.test.js. Ejecuta getSavedSignatures y getSpecialTravelHistory con Spreadsheet vacío.
 - Comprueba Firmas_Tecnicos con encabezados, Tecnicos vacía sin encabezados, Historial_Viajes_Especiales con encabezados, respuestas success y locks liberados.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-77 — cierre CI y Code Review (2026-12-01)
+- Commit de prueba: 5c1de7b2e5498fdf4a3ae7104b5b1c7d458895f9.
+- CI GOS static audit 46771297813 SUCCESS: 158/158 PASS, 0 FAIL, 0 skipped. DATA-77 aparece como test 70 PASS.
+- Code Review manual: APROBADO. getSavedSignatures crea Firmas_Tecnicos con encabezados; getSpecialTravelHistory crea Tecnicos vacía sin encabezados y Historial_Viajes_Especiales con encabezados. Ambas consultas devuelven success y liberan lock. Sin cambios productivos/mocks.
+- H-READ-CREATES-SHEETS confirmado en runtime. DATA-77 CARACTERIZADA/VALIDADA EN CI, NO CORREGIDA. Gate 0/F-33 y Beta pendientes.
+
+
+================================================================================
+GOS-DATA-78 — AUDITORÍA INICIAL Y CONVERSIÓN A TAREA (2026-12-01)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; CARACTERIZACIÓN RUNTIME PENDIENTE.
+
+Hallazgo preliminar H-READ-CREATES-SHEETS-2:
+- getTechnicians/getSavedLocations crean hojas vacías sin encabezados al consultar si faltan.
+- getUnavailability/getTechnicianSignature crean hojas con encabezados durante consultas.
+- Estos efectos de esquema completan el inventario de consultas de lectura con findOrCreateSheet aún no caracterizadas runtime.
+
+Objetivo: probar cuatro acciones con Spreadsheet vacío, sus respuestas y hojas creadas.
+Restricciones: test-only; sin producción/mocks compartidos/recursos reales/Beta; Gate 0/F-33 bloqueado.
+Criterios: estructura exacta de hojas, respuesta, locks, CI PASS y Code Review aprobado.
+Expediente: auditoria_consultas_crean_hojas_restantes_GOS_DATA78_2026-12-01.md.
+================================================================================

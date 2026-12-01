@@ -526,3 +526,10 @@
 
 [2026-12-01] — GOS-DATA-77 caracterización runtime
 - Añadida prueba de efectos de esquema en getSavedSignatures/getSpecialTravelHistory: crean hojas ausentes durante consultas. Sin cambios productivos; CI pendiente.
+
+
+[2026-12-01] — cierre GOS-DATA-77
+- CI 46771297813 SUCCESS, 158/158 PASS. Confirmados efectos de esquema en consultas de firmas/viajes; sin cambios productivos.
+
+[2026-12-01] — inicio GOS-DATA-78
+- Auditoría identifica cuatro lecturas adicionales que crean hojas ausentes; se prepara prueba runtime.

@@ -1538,3 +1538,39 @@ Test-only; sin cambios productivos/mocks compartidos, sin servicios reales ni Be
 - Test: tests/gos/data77-read-actions-create-sheets-runtime.test.js. Ejecuta getSavedSignatures y getSpecialTravelHistory con Spreadsheet vacío.
 - Comprueba Firmas_Tecnicos con encabezados, Tecnicos vacía sin encabezados, Historial_Viajes_Especiales con encabezados, respuestas success y locks liberados.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-77 — cierre CI y Code Review (2026-12-01)
+- Commit de prueba: 5c1de7b2e5498fdf4a3ae7104b5b1c7d458895f9.
+- CI GOS static audit 46771297813 SUCCESS: 158/158 PASS, 0 FAIL, 0 skipped. DATA-77 aparece como test 70 PASS.
+- Code Review manual: APROBADO. getSavedSignatures crea Firmas_Tecnicos con encabezados; getSpecialTravelHistory crea Tecnicos vacía sin encabezados y Historial_Viajes_Especiales con encabezados. Ambas consultas devuelven success y liberan lock. Sin cambios productivos/mocks.
+- H-READ-CREATES-SHEETS confirmado en runtime. DATA-77 CARACTERIZADA/VALIDADA EN CI, NO CORREGIDA. Gate 0/F-33 y Beta pendientes.
+
+
+# Auditoría GOS-DATA-78 — efectos de esquema en otras consultas GOS (2026-12-01)
+
+## 1. Objetivo
+Ampliar la caracterización runtime de lecturas que usan findOrCreateSheet y pueden crear recursos ausentes: getTechnicians, getSavedLocations, getUnavailability y getTechnicianSignature.
+
+## 2. Evidencia estática
+- handleGetTechnicians llama findOrCreateSheet("Tecnicos") sin encabezados; crea una hoja vacía si falta y responde lista vacía.
+- handleGetSavedLocations llama findOrCreateSheet("UbicacionesGuardadas") sin encabezados; crea una hoja vacía y responde lista vacía.
+- handleGetUnavailability llama findOrCreateSheet("Indisponibilidad", headers); crea hoja con encabezados al consultar si falta.
+- handleGetTechnicianSignature llama findOrCreateSheet("Firmas_Tecnicos", ["Tecnico", "Firma"]); crea hoja con encabezados si falta.
+- DATA-77 cubrió getSavedSignatures/getSpecialTravelHistory; DATA-78 amplía a estos cuatro endpoints.
+
+## 3. Diseño
+- Ejecutar cada acción en un FakeSpreadsheet aislado y vacío.
+- Comprobar respuesta success/data vacío o firma null según el handler.
+- Comprobar hoja creada y su estructura exacta: Tecnicos/UbicacionesGuardadas sin encabezados; Indisponibilidad/Firmas_Tecnicos con encabezados.
+- Comprobar lock adquirido/liberado por invocación.
+
+## 4. Restricciones
+Test-only; sin cambios productivos/mocks compartidos, sin servicios reales ni Beta. Gate 0/F-33 bloqueado.
+
+## 5. Criterios
+1. Cuatro consultas ejecutadas con recursos ausentes.
+2. Efectos de esquema verificados por separado.
+3. CI PASS, diff limitado y Code Review aprobado.
+
+**Estado:** AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.
