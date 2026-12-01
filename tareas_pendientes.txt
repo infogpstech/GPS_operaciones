@@ -1829,6 +1829,6 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 
 
 [ F33-SEED-08 — FALLO DE BOOTSTRAP A TRAVÉS DE getSystemConfig ]
-- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Test provoca fallo al crear Prioridades después de persistir parámetros por defecto; verifica que el reintento de handleGetSystemConfig responde success pero deja Prioridades y Sectores ausentes.
-- Hallazgo: configuración inicial persistida impide volver a disparar initializeSystem en siguientes llamadas.
-- Respaldo test: 210d33792150f445b6afb3e34a33c5f31bfac774. Sin cambios productivos.
+- [IMPLEMENTADA — CI/REVIEW APROBADOS] Test provoca fallo al crear Prioridades tras persistir defaults; reintento de handleGetSystemConfig devuelve success pero deja Prioridades y Sectores ausentes.
+- CI run 46701677962, commit ee5c457cbdf7eb0407c90f710201d7a58cedcf2b: SUCCESS; 42/42 PASS, 0 FAIL, 0 skipped.
+- Code Review aprobado: diff cotejado con respaldo, un test y registros; sin cambios productivos. Hallazgo de estado parcial persistente confirmado en mock.

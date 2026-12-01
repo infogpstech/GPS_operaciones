@@ -1231,3 +1231,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## [2026-12-01] — F33-SEED-08 fallo/reintento del getter de configuración
 - Añadida prueba que evidencia que parámetros iniciales persistidos evitan reintentar bootstrap tras fallo intermedio. CI pendiente; sin cambios productivos.
+
+
+## [2026-12-01] — F33-SEED-08 verificado
+- CI run 46701677962: SUCCESS, 42/42 PASS. Code Review aprobado; test-only. Estado parcial persistente tras fallo de bootstrap caracterizado en mock.
