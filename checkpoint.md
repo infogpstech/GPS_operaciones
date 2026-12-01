@@ -1872,3 +1872,11 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Actualizada arquitectura_servicios_GOS.md con el modelo de propiedad única y comandos entre dominios.
 - Se separa Users/perfil GOS-Admin de Credenciales/GOS-Auth; Reception solicita mutaciones OT a Orders; Dispatch solicita asignaciones a Orders; Scheduler administra Reservas; Reports escribe solo agregados; Files administra archivos; Admin posee registros centrales.
 - Sin cambios funcionales ni pruebas mock/runtime. Próximo: completar definición de entidades nuevas y contratos de comandos, migración de usuarios, idempotencia/compensaciones; después harness. Gate 0/F-33 sigue bloqueado.
+
+
+## Registro de commit — propiedad única de tablas por servicio (2026-12-01)
+- Commit documental: `ecaf47817a6a5784ca5fb054da224345b19486b4`.
+- Mensaje: `docs(gos): define single-writer ownership across services`.
+- Archivos: `matriz_propiedad_tablas_servicios_GOS_F33_2026-12-01.md`, `arquitectura_servicios_GOS.md`, Auditoria.txt, tareas_pendientes.txt, ChangesLogs.txt, plan, contexto y checkpoint.
+- Revisión del diff: documentación y propuesta de propiedad única; no modifica código funcional ni despliegues.
+- Comparación posterior: 558 commits ahead / 0 behind; main intacta.
