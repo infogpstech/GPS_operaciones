@@ -587,3 +587,11 @@ Restricciones: no inicializar, migrar, crear seeds, aprobar UNIQUE/FK, consultar
 
 Resultado: expediente documental creado y registrado en tareas_pendientes.txt y checkpoint.md. Sin ejecución de pruebas en esta sesión; Code Review técnico y mock caracterización permanecen pendientes. Próxima tarea DATA-43: pruebas mock para resolución de IDs/relaciones y propuesta de migración reversible por dominios.
 ================================================================================
+
+
+================================================================================
+AUDITORÍA GOS-DATA-43 — SIMULACIÓN DE MIGRACIÓN REVERSIBLE (2026-12-01)
+================================================================================
+Se cambió a una simulación aislada ejecutable mediante Node test runner (incluida por el glob tests/gos/*.test.js de npm test). El test implementa resolver referencias únicas, marcar duplicados como ambiguos y referencias ausentes como unresolved, guardar snapshot y generar salida separada sin mutar origen. Rollback se verifica desde el snapshot.
+No caracteriza aún handlers productivos ni garantiza runtime Apps Script; es una prueba del patrón de migración segura. No toca Sheets, Drive, credentials, bootstrap, seeds ni deployments. CI debe validar ejecución; se corregirán fallos de implementación/expectativa sin rebajar assertions.
+================================================================================
