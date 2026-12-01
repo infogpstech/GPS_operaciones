@@ -274,3 +274,7 @@
 
 ## [2026-12-01] — DATA-50 identificadores OT
 - Añadida caracterización sintética de colisiones de ID manual y automático por contador desfasado, entradas vacías y base inválida. Hallazgo estático, sin cambio de handler.
+
+
+## [2026-12-01] — corrección DATA-48 desde salida CI
+- Hallado workflow real GOS static audit. CI reportó dos errores de implementación en helper de DATA-48; corregida forma de retorno manteniendo assertions. Commit 35f4c7011d81f3399145df5ee72e5a87d1d9b871.
