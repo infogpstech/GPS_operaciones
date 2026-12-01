@@ -1697,3 +1697,12 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Los archivos de norma, registro Beta, auditoría sectorial, tareas y changelog están en v1_work. Último bloque documental incluye pruebas_beta.md y auditoria_aislamiento_sectorial_renderizado_GOS_2026-12-01.md.
 - Esta comparación confirma divergencia de ramas, no equivale a Code Review, pruebas de integración ni aprobación de despliegue.
 - Gate 0/F-33 sigue BLOQUEADO. No se marcaron tareas funcionales como IMPLEMENTADAS porque no se realizaron pruebas locales, comparación de código contra respaldos ni Code Review de implementación.
+
+
+
+## Continuidad — autorización por acción y límites de confianza (2026-12-01)
+- Revisado dispatcher doPost y handlers de contraseñas, OT, agenda, indisponibilidad, firmas, métricas, viajes, ubicaciones y reasignación.
+- Creado auditoria_autorizacion_acciones_GOS_2026-12-01.md.
+- Registrados H-109 a H-116/GOS-RV-087 a GOS-RV-094: ausencia de guard central, cambio de contraseña sin currentPassword obligatorio, escritura OT sin allowlist, agenda/indisponibilidad con datos de payload, firmas sin ownership, métricas e historial sin alcance, división de ubicación manipulable y reasignación/configuración sin autorización visible.
+- No hubo cambios funcionales, pruebas mock, Code Review, comparación de código contra respaldo ni despliegues. Gate 0/F-33 sigue BLOQUEADO.
+- Siguiente: cerrar inventario de acciones del dispatcher y construir matriz RBAC acción-recurso-rol-sector con criterios de rechazo; después diseñar harness local/mock para ejecutar casos negativos sin tocar Apps Script desplegado.
