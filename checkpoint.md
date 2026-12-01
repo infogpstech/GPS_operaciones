@@ -953,3 +953,9 @@
 
 ## GOS-DATA-88 — siguiente auditoría
 - lockSlot compara sector y puede permitir mismo horario en sectores distintos; DATA-86 muestra que unlockSlot elimina ambos. Siguiente: test de reserva cross-sector.
+
+
+## GOS-DATA-88 — prueba runtime añadida (2026-12-01)
+- Test añadido: tests/gos/data88-lockslot-cross-sector-runtime.test.js. Lock existente Sector A; usuario válido asignado a Sector B pide misma fecha/hora.
+- Assertions: API success, dos locks vigentes y separados por sector, IDs/sectores correctos y lock liberado.
+- Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.

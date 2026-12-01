@@ -606,3 +606,9 @@
 
 ## GOS-DATA-88 — siguiente
 - Caracterizar lockSlot permitiendo mismo horario en sectores distintos con usuario-sector válido.
+
+
+## GOS-DATA-88 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data88-lockslot-cross-sector-runtime.test.js. Prepara lock vigente Sector A y usuario-b asignado a Sector B; solicita mismo horario.
+- Comprueba success y dos locks simultáneos en sectores distintos, con IDs/sectores correctos y lock liberado.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.

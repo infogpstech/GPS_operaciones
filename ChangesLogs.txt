@@ -614,3 +614,7 @@
 
 [2026-12-01] — cierre GOS-DATA-87 / inicio DATA-88
 - CI 46774579488 SUCCESS, 165/165 PASS. Confirmada expiración y bloqueo mismo sector; nueva prueba de reservas cross-sector.
+
+
+[2026-12-01] — GOS-DATA-88 caracterización runtime
+- Añadida prueba que confirma que lockSlot permite mismo horario en sectores distintos cuando Usuarios define sectores diferentes. Sin cambios productivos; CI pendiente.
