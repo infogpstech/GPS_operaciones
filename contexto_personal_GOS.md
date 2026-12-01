@@ -416,3 +416,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## F33-OTCONFIG-13/14 — duplicados OT (2026-12-01)
 - Tests mock añadidos para filtro de estado ausente y actualización solo de la primera fila duplicada. CI/Review pendientes.
+
+
+## F33-OTCONFIG-13/14 — verificado (2026-12-01)
+- CI run 46703683660: 48/48 PASS; Code Review aprobado. Getter OT ignora Estado y updateOTConfig cambia solo la primera fila duplicada; sin cambios productivos.

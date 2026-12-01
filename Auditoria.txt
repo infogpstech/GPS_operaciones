@@ -2261,3 +2261,13 @@ F33-OTCONFIG-13/14 — AUDITORÍA DE CONFIGURACIÓN OT DUPLICADA (2026-12-01)
 - Tests añadidos: (1) valor OT_Base_Number Inactivo posterior sobrescribe el valor Activo; (2) updateOTConfig cambia primera fila a 4000, deja segunda en 9000 y getter devuelve 9000.
 - Respaldo test: blob 982f59af5bbc8ecc27a34a37bd555cc5f84f462c. CI/Code Review pendientes. Sin cambios productivos.
 ================================================================================
+
+
+================================================================================
+F33-OTCONFIG-13/14 — RESULTADO CI Y CODE REVIEW (2026-12-01)
+================================================================================
+- CI run 46703683660: SUCCESS, 48/48 PASS, 0 FAIL, 0 skipped; logs revisados.
+- Code Review aprobado: diff contra respaldo confirma dos tests y documentación; sin cambios productivos.
+- Confirmado: el getter OT ignora Estado y el último duplicado gana; el actualizador solo modifica la primera coincidencia, por lo que puede informar success sin cambiar el valor efectivo leído por el getter.
+- Caracterización mock, no aceptación funcional. F-33/Gate 0 permanece bloqueado.
+================================================================================

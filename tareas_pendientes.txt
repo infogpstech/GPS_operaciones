@@ -1859,5 +1859,6 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 
 
 [ F33-OTCONFIG-13/14 — DUPLICADOS Y ESTADO DE CONFIGURACIÓN OT ]
-- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Tests caracterizan que getOTConfig no filtra Estado y que un duplicado posterior Inactivo prevalece; updateOTConfig modifica solo la primera fila duplicada, pero el getter devuelve el valor de la última.
-- Respaldo test: 982f59af5bbc8ecc27a34a37bd555cc5f84f462c. Sin cambios productivos.
+- [IMPLEMENTADA — CI/REVIEW APROBADOS] Tests confirman que getOTConfig permite que un duplicado posterior Inactivo prevalezca; updateOTConfig cambia solo la primera fila y el getter sigue leyendo la última.
+- CI run 46703683660, commit b67f20b7bf856953fdb41d1fa98b222f0b3ea97d: SUCCESS; 48/48 PASS, 0 FAIL, 0 skipped.
+- Code Review aprobado; diff cotejado con respaldo, solo tests/documentación. Sin cambios productivos.
