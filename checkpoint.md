@@ -608,3 +608,13 @@
 - Test añadido: tests/gos/data65-identical-reception-retry-runtime.test.js. Ejecuta dos solicitudes idénticas secuenciales a doPost.
 - Assertions: ambas success, IDs distintos, dos recepciones, dos transiciones de historial, dos auditorías y dos adquisiciones/liberaciones del lock.
 - Sin cambios productivos ni mocks compartidos. Interpretación pendiente de revisión: ausencia de deduplicación caracterizada, no defecto confirmado. CI pendiente.
+
+
+## GOS-DATA-65 — cierre y siguiente tarea (2026-12-01)
+- CI 46768301919 SUCCESS: 146/146 PASS, 0 FAIL, 0 skipped; DATA-65 test 58 PASS.
+- Code Review aprobado. Dos envíos idénticos producen dos IDs/recepciones y eventos independientes. Se registra ausencia de deduplicación como comportamiento caracterizado, no defecto confirmado sin contrato de idempotencia.
+- Sin cambios productivos. Gate 0/F-33 y Beta siguen pendientes.
+
+## GOS-DATA-66 — auditoría inicial
+- handleCreateOT inserta OT y después actualiza Estado OI; un fallo de setValue en OI provoca respuesta error con OT/contador ya persistidos y sin compensación.
+- Expediente: auditoria_fallo_actualizacion_OI_crear_OT_GOS_DATA66_2026-12-01.md. Siguiente: test runtime con fallo localizado en actualización OI tras insertar OT.

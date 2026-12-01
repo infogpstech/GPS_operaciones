@@ -309,3 +309,11 @@
 - Test: tests/gos/data65-identical-reception-retry-runtime.test.js. Envía dos veces el mismo payload a doPost de forma secuencial.
 - Verifica dos respuestas success, IDs REC distintos, dos filas de recepción para la misma OI, dos eventos de historial y auditoría y dos ciclos de LockService.
 - Dictamen neutral: no hay idempotencia/deduplicación en contrato; múltiples recepciones pueden ser válidas. CI pendiente.
+
+
+## GOS-DATA-65 — cierre validado (2026-12-01)
+- CI 46768301919: 146/146 PASS; test 58 DATA-65 PASS. Code Review aprobado.
+- Se caracterizó ausencia de deduplicación para solicitudes idénticas; dictamen neutral por posibilidad de múltiples recepciones legítimas.
+
+## GOS-DATA-66 — siguiente auditoría
+- Caracterizar creación OT parcial si falla actualización posterior de Estado OI; no cambiar producción ni mocks compartidos.

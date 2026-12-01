@@ -1037,3 +1037,40 @@ Test-only; sin cambios productivos, mocks compartidos, esquema ni servicios real
 - Test: tests/gos/data65-identical-reception-retry-runtime.test.js. Envía dos veces el mismo payload a doPost de forma secuencial.
 - Verifica dos respuestas success, IDs REC distintos, dos filas de recepción para la misma OI, dos eventos de historial y auditoría y dos ciclos de LockService.
 - Dictamen neutral: no hay idempotencia/deduplicación en contrato; múltiples recepciones pueden ser válidas. CI pendiente.
+
+
+## GOS-DATA-65 — cierre CI y Code Review (2026-12-01)
+- Commit de prueba: e9351b7c1cc7b0873a3331d720303fd243fbfb47.
+- CI GOS static audit 46768301919 SUCCESS: 146/146 PASS, 0 FAIL, 0 skipped. DATA-65 aparece como test 58 PASS.
+- Code Review manual: APROBADO. La prueba ejecuta dos solicitudes idénticas secuenciales y verifica dos IDs REC distintos, dos recepciones para la misma OI, dos transiciones históricas, dos eventos de Auditoria y dos ciclos de lock.
+- Dictamen neutral: se confirma que no existe idempotencia/deduplicación en el contrato actual; no se clasifica como defecto porque múltiples recepciones por OI pueden ser legítimas y no hay clave que distinga reintento de evento nuevo.
+- DATA-65 CARACTERIZADA/VALIDADA EN CI; no requiere corrección productiva sin contrato aprobado. Gate 0/F-33 y Beta siguen pendientes.
+
+
+# Auditoría GOS-DATA-66 — fallo al actualizar OI después de crear OT (2026-12-01)
+
+## 1. Objetivo
+Caracterizar el efecto parcial de handleCreateOT cuando la fila de OT se inserta correctamente, pero falla la escritura posterior del estado de OI.
+
+## 2. Evidencia estática
+- services/gos/gos-core.js, handleCreateOT: valida OI y VIN; reserva/incrementa la numeración OT; anexa la fila en Ordenes_Trabajo; después llama handleUpdateOrderStatus para marcar la OI como Vehículo recibido.
+- La llamada a handleUpdateOrderStatus no está dentro de un try/catch local. Si falla la escritura del estado OI, la excepción sube a doPost.
+- doPost captura la excepción y responde status error, pero no elimina ni compensa la OT ya anexada ni revierte el contador OT.
+- Por tanto, el cliente recibe error aunque la OT exista y el contador haya avanzado; la OI puede conservar el estado anterior. Un reintento posterior puede encontrar OT existente, pero el handler incrementa la numeración antes de comprobar la existencia.
+- DATA-51 ya caracteriza colisiones de IDs OT; DATA-66 se limita a la frontera de persistencia OT -> actualización OI.
+
+## 3. Diseño de prueba
+- Preparar OI sintética con VIN y estado Pendiente, y Configuracion con numeración automática.
+- Inyectar fallo solo en setValue de Estado de la hoja Ordenes, preservando lecturas y demás operaciones.
+- Invocar doPost createOT y verificar respuesta error, fila OT persistida, contador OT incrementado, estado OI sin cambio, ausencia/presencia de historial según el punto de fallo y liberación del lock.
+- No cambiar producción ni mocks compartidos.
+
+## 4. Restricciones
+Test-only; no usar recursos Google reales, no desplegar Apps Script ni ejecutar Beta. No modificar contrato ni introducir compensaciones antes de Gate 0/F-33.
+
+## 5. Criterios
+1. Fallo localizado en actualización de Estado OI tras appendRow OT.
+2. Verificar por separado respuesta, fila OT, contador, OI, historial y lock.
+3. CI PASS, diff limitado y Code Review aprobado.
+
+**Estado:** AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.

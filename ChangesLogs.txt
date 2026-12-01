@@ -394,3 +394,10 @@
 
 [2026-12-01] — GOS-DATA-65 caracterización runtime
 - Añadida prueba de dos envíos idénticos secuenciales a saveVehicleReception. El handler crea dos IDs/filas y eventos independientes; no se afirma que sea incorrecto sin contrato de idempotencia. Sin cambios productivos; CI pendiente.
+
+
+[2026-12-01] — cierre GOS-DATA-65
+- CI 46768301919 SUCCESS, 146/146 PASS. Dos solicitudes idénticas generan dos recepciones; ausencia de idempotencia documentada sin clasificarla como defecto.
+
+[2026-12-01] — inicio GOS-DATA-66
+- Auditoría de handleCreateOT identifica OT/contador persistidos antes de actualizar estado OI; se caracteriza fallo parcial posterior.

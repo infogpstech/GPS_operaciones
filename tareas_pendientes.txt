@@ -3138,3 +3138,29 @@ Expediente: auditoria_reintento_recepcion_idempotencia_GOS_DATA65_2026-12-01.md.
 - Test: tests/gos/data65-identical-reception-retry-runtime.test.js. Envía dos veces el mismo payload a doPost de forma secuencial.
 - Verifica dos respuestas success, IDs REC distintos, dos filas de recepción para la misma OI, dos eventos de historial y auditoría y dos ciclos de LockService.
 - Dictamen neutral: no hay idempotencia/deduplicación en contrato; múltiples recepciones pueden ser válidas. CI pendiente.
+
+
+## GOS-DATA-65 — cierre CI y Code Review (2026-12-01)
+- Commit de prueba: e9351b7c1cc7b0873a3331d720303fd243fbfb47.
+- CI GOS static audit 46768301919 SUCCESS: 146/146 PASS, 0 FAIL, 0 skipped. DATA-65 aparece como test 58 PASS.
+- Code Review manual: APROBADO. La prueba ejecuta dos solicitudes idénticas secuenciales y verifica dos IDs REC distintos, dos recepciones para la misma OI, dos transiciones históricas, dos eventos de Auditoria y dos ciclos de lock.
+- Dictamen neutral: se confirma que no existe idempotencia/deduplicación en el contrato actual; no se clasifica como defecto porque múltiples recepciones por OI pueden ser legítimas y no hay clave que distinga reintento de evento nuevo.
+- DATA-65 CARACTERIZADA/VALIDADA EN CI; no requiere corrección productiva sin contrato aprobado. Gate 0/F-33 y Beta siguen pendientes.
+
+
+================================================================================
+GOS-DATA-66 — AUDITORÍA INICIAL Y CONVERSIÓN A TAREA (2026-12-01)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; CARACTERIZACIÓN RUNTIME PENDIENTE.
+Prioridad: ALTA — integridad de creación OI/OT.
+
+Hallazgo preliminar H-CREATE-OT-PARTIAL:
+- handleCreateOT inserta la OT y luego actualiza el estado OI. Si setValue del estado OI falla, doPost devuelve error pero la OT y el contador permanecen guardados.
+- No existe compensación para revertir la fila OT o el contador.
+- El incremento del contador ocurre antes de la verificación de OT existente; DATA-51 ya caracteriza ese consumo en escenario de ID/duplicado.
+
+Objetivo: caracterizar fallo localizado en actualización OI después de appendRow OT, verificando API, OT, contador, OI, historial y lock.
+Restricciones: test-only, sin producción/mocks compartidos/recursos reales/Beta; Gate 0/F-33 bloqueado.
+Criterios: inyección localizada, efectos separados, CI PASS y Code Review aprobado.
+Expediente: auditoria_fallo_actualizacion_OI_crear_OT_GOS_DATA66_2026-12-01.md.
+================================================================================
