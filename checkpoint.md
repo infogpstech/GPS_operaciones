@@ -403,3 +403,9 @@
 - Commit test: 6807300176ce98a7252fd4cf269ccc2cd62097d3.
 - Se inspeccionaron handleGetOTDetails y handleGetVehicleHistory. El primero retorna la primera coincidencia por OT ID u OI ID (OR), lo que puede ocultar ambigüedad OI-only y no valida selectores contradictorios. El segundo construye mapa de fotos con asignación, por lo que recepciones múltiples del mismo OrdenID se sobrescriben.
 - Test sintético añadido para selectores OT/OI y conservación de múltiples recepciones. No cambia producción. CI sin confirmación.
+
+
+## GOS-DATA-50 — colisiones de identificadores OT (2026-12-01)
+- Commit: ce0c870e805790b2a3272daab88c1878c13c2470.
+- Lectura estática de handleCreateOT: el ID manual se acepta sin comprobar duplicados; el automático deriva de Configuracion y no valida colisión con IDs existentes si el contador está desfasado. El handler se ejecuta bajo lock global de doPost para acciones distintas de consulta técnica, pero el lock no evita contador obsoleto ni duplicado manual.
+- Añadida caracterización sintética para duplicado manual, ID libre, valor vacío, contador desfasado y base numérica inválida. Sin cambio productivo; CI no confirmada.
