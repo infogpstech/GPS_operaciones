@@ -1617,3 +1617,18 @@ La matriz `matriz_pruebas_F33_Gate0_2026-12-01.md` ahora incluye F33-SCH-10..14,
 Se cubren: conciliación 28 tablas; IDs/eventos; Usuarios local/externo; archivo; FK OI/OT; relaciones de catálogos/personas; backup 28/28; seeds; doce acciones no consumidas por UI y automatismos.
 Todos los casos permanecen pendientes de ejecución en harness mock. No se marcan como implementados. Gate 0/F-33 permanece BLOQUEADO.
 ================================================================================
+
+
+================================================================================
+F-33 — MATRIZ HANDLER/PERSISTENCIA COMPLETA (2026-12-01)
+================================================================================
+Creada `matriz_handler_persistencia_columnas_GOS_F33_2026-12-01.md`, con 50 acciones del dispatcher, tablas/columnas, índices físicos, efectos directos e indirectos.
+
+Subtareas vinculadas:
+- Completar la definición de actor/permiso por cada acción y separar queries de commands.
+- Resolver los efectos de getOrders/getSystemConfig/getAgendaConfig/getOvertimeReport/getOrCreateOrderFolder.
+- Corregir/definir ownership de Usuarios externo/local, firmas, ubicación, OT y reportes.
+- Diseñar idempotencia/compensación para createOT, recepción, updateStatus, archive, usuarios y reassign.
+- Completar el inventario de columnas sensibles/proyecciones por rol/sector.
+La matriz es estática y no equivale a contrato final ni a prueba. Sin cambios funcionales ni runtime. Gate 0/F-33 sigue BLOQUEADO.
+================================================================================

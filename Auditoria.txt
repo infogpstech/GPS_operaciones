@@ -1719,3 +1719,19 @@ Se ampliaron los casos locales de `matriz_pruebas_F33_Gate0_2026-12-01.md` con:
 - Contratos/permiso de doce acciones sin consumidor UI y triggers.
 Los casos son propuestas de pruebas aisladas, no se han ejecutado. No se cambió código funcional ni se accedió a recursos Google. Gate 0/F-33 sigue BLOQUEADO.
 ================================================================================
+
+
+================================================================================
+F-33 — MATRIZ DETALLADA HANDLER/TABLA/COLUMNA/EFECTO (2026-12-01)
+================================================================================
+Creada `matriz_handler_persistencia_columnas_GOS_F33_2026-12-01.md`, que cubre las 50 acciones de doPost y las funciones internas con efectos secundarios.
+
+Nuevas precisiones:
+- Queries mutadoras: getOrders expira borradores/actualiza retrasos; getSystemConfig/getAgendaConfig inicializan; getOvertimeReport persiste reportes; getOrCreateOrderFolder crea carpetas.
+- Usuarios: CRUD y passwords operan sobre Users externo; lockSlot consulta Usuarios local sin encabezados.
+- Métricas y eventos: updateStatistics usa clave compuesta no declarada; Log_Rendimiento.ID reutiliza OI ID; Historial_Estados no tiene ID de evento.
+- OI/OT: createOT, recepción, updateStatus y archiveOldOrders tienen escrituras multihoja con recuperación/idempotencia incompleta.
+- Lecturas: clientes, técnicos, órdenes, métricas, indisponibilidad, firmas y OT no presentan filtro uniforme actor/sector.
+- Acciones sin consumidor UI: mutaciones administrativas siguen accesibles por doPost.
+No se ejecutaron pruebas ni cambios funcionales. Gate 0/F-33 permanece bloqueado.
+================================================================================

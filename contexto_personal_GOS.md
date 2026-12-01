@@ -224,3 +224,9 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Ampliada `matriz_pruebas_F33_Gate0_2026-12-01.md` con 12 pruebas nuevas sobre 28 tablas, IDs, eventos, usuarios, archivo, FK, BackupManager, seeds, acciones API y triggers.
 - Los casos permanecen propuestos/no ejecutados; el harness no existe todavía.
 - Próximo paso: mapear handler->tabla/columna/índice/efecto y resolver el contrato de usuarios/ownership. F-33 sigue bloqueado.
+
+
+## Continuidad — matriz handler/persistencia (2026-12-01)
+- Creada `matriz_handler_persistencia_columnas_GOS_F33_2026-12-01.md` con 50 acciones, tablas, columnas, índices físicos y efectos indirectos.
+- Se confirmó que varias acciones GET mutan datos o recursos; CRUD de usuarios depende de GPSpedia; local Usuarios no tiene headers; getOTDetails expone columnas internas; queries generales carecen de filtro sectorial uniforme.
+- Siguiente paso: cerrar ownership y proyección de columnas por dominio/rol; rastrear índices físicos y seeds; luego diseñar harness mock. No implementación funcional hasta Gate 0.

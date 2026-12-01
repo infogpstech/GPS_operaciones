@@ -57,3 +57,7 @@ Nota: este listado refleja los case encontrados en el switch de doPost, no una g
 - Verificar todas las columnas de las tablas y los índices posicionales restantes.
 - Consolidar contratos y pruebas mock; F-33 permanece bloqueado hasta completar Gate 0.
 
+
+
+## Ampliación — matriz de persistencia detallada
+La matriz completa de 50 acciones, tablas, columnas, índices, escrituras y efectos indirectos se encuentra en `matriz_handler_persistencia_columnas_GOS_F33_2026-12-01.md`. La matriz diferencia consultas puras de consultas que crean hojas, inicializan seeds, expiran reservas, actualizan retrasos, escriben reportes o crean carpetas.

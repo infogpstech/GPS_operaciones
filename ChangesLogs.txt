@@ -1047,3 +1047,9 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Se amplió `matriz_pruebas_F33_Gate0_2026-12-01.md` con 12 casos de tablas, IDs, relaciones, usuarios, archivado, BackupManager, seeds, acciones sin consumidor UI y triggers.
 - Se actualizó `arquitectura_estructura_GOS.md` para distinguir inventario estático de código de inspección runtime.
 - Todos los casos siguen PENDIENTES; no se ejecutaron mocks ni pruebas runtime.
+
+
+## [2026-12-01] — Matriz handler/persistencia F-33
+- Creada `matriz_handler_persistencia_columnas_GOS_F33_2026-12-01.md` con 50 acciones, tablas, columnas, índices y efectos.
+- Identificados getters con side-effects, escrituras multihoja, accesos posicionales, exposición de datos y dependencias de usuarios externas.
+- Actualizados inventario API, Auditoria, tareas, plan, contexto y checkpoint. Sin código funcional ni pruebas runtime.

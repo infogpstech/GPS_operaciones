@@ -620,3 +620,15 @@ Secuencia F-33 actualizada:
 4. Declarar SchemaRegistry y migraciones; después construir mocks y validar bootstrap desde Spreadsheet vacío.
 5. Completar BackupManager, checksum/restauración y pruebas aisladas.
 6. Solo tras Code Review, comparación manual con respaldo y aprobación Gate 0, registrar pruebas Beta y validar deployments aislados.
+
+
+## F-33 — Matriz de persistencia por acción (2026-12-01)
+
+Se completó el mapa estático de 50 acciones de doPost a recursos/columnas/efectos en `matriz_handler_persistencia_columnas_GOS_F33_2026-12-01.md`.
+
+Prioridad inmediata:
+1. Separar query/command para las acciones GET que inicializan, expiran, notifican, guardan reportes o crean carpetas.
+2. Definir owner de escritura por entidad y permisos/sector por acción.
+3. Definir proyecciones de columnas sensibles para OT, portal, usuarios, firmas y métricas.
+4. Resolver las referencias por nombre/índice fijo y el contrato de IDs/FK.
+5. Diseñar pruebas aisladas y harness; no activar recursos reales.

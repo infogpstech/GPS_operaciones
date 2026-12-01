@@ -1834,3 +1834,10 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Archivos: `arquitectura_estructura_GOS.md`, `matriz_pruebas_F33_Gate0_2026-12-01.md`, `Auditoria.txt`, `tareas_pendientes.txt`, `ChangesLogs.txt`, `contexto_personal_GOS.md` y este checkpoint.
 - Revisión del diff: únicamente documentación/matriz de pruebas; sin cambios funcionales.
 - Comparación posterior: 552 commits ahead / 0 behind; `main` intacta.
+
+
+## Continuidad F-33 — matriz handler/persistencia (2026-12-01)
+- Se mapearon estáticamente las 50 acciones del dispatcher a tablas/columnas y efectos directos/indirectos.
+- Creada `matriz_handler_persistencia_columnas_GOS_F33_2026-12-01.md`; ampliados `inventario_api_handlers_persistencia_F33_2026-12-01.md`, Auditoria.txt, tareas_pendientes.txt, ChangesLogs.txt y plan.
+- Se separaron queries puras de consultas mutadoras y se identificaron las operaciones multihoja, accesos físicos y proyecciones sensibles.
+- Sin cambios funcionales, sin tests mock ni runtime. Próximo: consolidar ownership y reglas de columnas por dominio; mapear índices posicionales y seeds restantes; diseñar harness. Gate 0/F-33 sigue bloqueado.
