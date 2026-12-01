@@ -197,3 +197,15 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Expediente actualizado: `auditoria_clasificacion_sinks_XSS_GOS_2026-12-01.md`; checkpoint de actividad registra la lectura documental pendiente y la siguiente tarea.
 - Estado Git antes de actualización: `0b3bea9b9f170b36e263feda8578d6161c4f2ef0`; `v1_work` 546 ahead / 0 behind de `main`.
 - Próximo paso: revisar triggers y clientes externos, terminar lectura documental histórica en el orden normativo y continuar el mapa API/RBAC. Gate 0/F-33 permanece bloqueado.
+
+
+## Continuidad — infraestructura de despliegue y RBAC (2026-12-01)
+- HEAD de entrada: `46809a17db91379f20bfe9f269bb055618cd1b2f`; comparación `v1_work` 548 ahead / 0 behind; main base `be1d051e85f2eb296171e88a5b08a6b9144b5dec`.
+- Se leyó Instrucciones.md completo, README.MD completo, Instrucciones.txt por bloques hasta el final, checkpoint por bloques, tareas/plan/auditoría por secciones y la matriz Beta/RBAC/F-33.
+- Se revisó el árbol completo: 115 entradas. No hay manifiesto Apps Script GOS, .clasp, workflows, package.json ni tests. El único appsscript.json está en Legacy/imagen.
+- Escaneo de 18 fuentes JS/HTML: no se encontraron triggers declarados en código GOS; gos-core.js tiene doGet/doPost. No se puede inferir la ausencia de triggers manuales en el proyecto Apps Script live.
+- Se mapearon 12 acciones sin consumidor frontend localizado; no se consideran huérfanas confirmadas y siguen expuestas en doPost. Varias son mutadoras/destructivas.
+- Se creó auditoria_infraestructura_apps_script_triggers_GOS_2026-12-01.md y se amplió matriz RBAC con decisiones derivadas de requisitos históricos y deny-by-default.
+- Node 22/npm 10 están disponibles; no existe checkout local/harness en el entorno, por lo que no se ejecutó suite. Los nueve casos Beta permanecen PENDIENTES.
+- No se modificó código funcional ni se llamaron endpoints, Apps Script, Sheets/Drive o triggers.
+- Siguiente paso: cerrar conciliación histórica de tareas/solicitudes; terminar matriz handler->tablas/columnas/efectos/relaciones; diseñar harness aislado (GOS-RV-021) y completar los casos Beta antes de cualquier deployment.

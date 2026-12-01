@@ -1792,3 +1792,13 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 ## Registro de commit — ampliación de contexto personal (2026-12-01)
 - Se actualizó `contexto_personal_GOS.md` con el rastreo adicional de consumidores y el siguiente paso exacto. Commit: `05fdcc8200e24115c9ad40e766056d8b1302231b`.
 - Se conserva el estado de lectura documental parcial indicado en el cierre anterior; no se afirma Gate 0 cerrado.
+
+
+## Continuidad — infraestructura Apps Script, triggers y RBAC (2026-12-01)
+- HEAD de entrada verificado: `46809a17db91379f20bfe9f269bb055618cd1b2f`; `main...v1_work`: 548 ahead / 0 behind; base main `be1d051e85f2eb296171e88a5b08a6b9144b5dec`.
+- Completada inspección del árbol Git (115 entradas) y escaneo de 18 fuentes ejecutables. No hay manifiesto/clasp/workflow/harness GOS ni ocho deployments versionados. No se hallaron triggers en código; triggers manuales live siguen sin verificar.
+- Se documentaron doce acciones sin consumidor frontend localizado; varias mutadoras/destructivas continúan en el dispatcher y no pueden considerarse inaccesibles.
+- Se creó `auditoria_infraestructura_apps_script_triggers_GOS_2026-12-01.md`; se amplió `matriz_RBAC_accion_recurso_GOS_2026-12-01.md` con decisiones históricas y deny-by-default.
+- Node/npm disponibles; no hay checkout local ni runner, por lo que no se ejecutaron pruebas. BETA-GOS-001..009 permanecen pendientes.
+- Sin cambios funcionales, endpoints, triggers, Apps Script, Sheets/Drive ni despliegues.
+- Gate 0/F-33 sigue BLOQUEADO. Próximo paso: completar la reconciliación histórica y la matriz de persistencia/relaciones; después crear harness mock y ejecutar pruebas locales de schema, RBAC, XSS e idempotencia.

@@ -1024,3 +1024,12 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Inventario API: 50 acciones dispatcher, 62 llamadas routeAction y 40 pares únicos en main.js. Doce acciones no tienen invocación literal en main.js; su uso en otros consumidores queda por verificar.
 - Actualizados Auditoria.txt, tareas_pendientes.txt, Instrucciones.txt, contexto_personal_GOS.md y checkpoint.md.
 - Sin cambios funcionales, pruebas de navegador, mocks, llamadas a endpoints, Apps Script, Sheets/Drive ni despliegues. Gate 0/F-33 sigue bloqueado.
+
+
+## [2026-12-01] — Infraestructura Apps Script, triggers y preparación Beta
+- Creado `auditoria_infraestructura_apps_script_triggers_GOS_2026-12-01.md`.
+- Inventario de 115 rutas Git: faltan manifiestos/configuración reproducible de GOS, workflows, harness y ocho deployments versionados.
+- No se encontraron triggers declarados en código GOS; no se afirma que no existan triggers configurados manualmente.
+- Doce acciones dispatcher sin consumidor frontend localizado; varias son mutadoras y deben seguir protegidas.
+- Los nueve casos Beta permanecen pendientes; Node/npm están disponibles, pero no hay checkout local/harness.
+- Actualizados tareas, auditoría, matriz RBAC, contexto y checkpoint. Sin código funcional ni pruebas runtime.

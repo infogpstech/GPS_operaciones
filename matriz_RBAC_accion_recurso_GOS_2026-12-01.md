@@ -104,3 +104,24 @@ Leyenda: **P** permitido dentro del alcance asignado; **C** condicionado a permi
 - No se modificó código funcional.
 - No se ejecutaron pruebas locales ni Beta.
 - Antes de implementación: contrastar cada fila con solicitudes históricas y matriz de estados; resolver los ocho puntos pendientes; incorporar permisos al esquema F-33.
+
+
+## 9. Reconciliación histórica de los ocho puntos de permisos (2026-12-01)
+
+Se contrastaron los puntos abiertos de la matriz con las solicitudes históricas DECIMO, QUINCEAVO, VEINTEAVO y los requisitos de agenda/recepción. Se aplica deny-by-default cuando no existe permiso explícito.
+
+| Punto previo | Decisión derivada de requisitos históricos | Límite que sigue vigente |
+|---|---|---|
+| 1. Edición OT por técnico/tipo | Técnico no edita la OI ni los datos comerciales/planificación. Puede operar su OT asignada: estados permitidos, observaciones, checklist, evidencias, funcionalidades instaladas y firmas propias, según etapa/tipo de trabajo | No editar campos ajenos a su etapa; la lista de campos debe definirse en FSM/SchemaRegistry |
+| 2. Alcance del Jefe | Administración ordinaria sobre su división. Puede consultar dashboards de otras divisiones y crear/solicitar cupos en cualquier división; puede aprobar solicitudes extraordinarias de asesores de otras divisiones | No puede editar cupos creados por asesores de otras divisiones. El permiso de lectura cruzada se limita al dashboard expresamente solicitado; no implica acceso global a datos personales |
+| 3. Creación/cancelación OI | Asesor y Jefe pueden crear OI. Asesor gestiona/cancela sus propios cupos extraordinarios; Jefe administra cupos y autoriza extraordinarios dentro de las reglas de división | No inferir permiso general de cancelar OI confirmadas o ajenas; denegar salvo flujo FSM/permiso explícito |
+| 4. Indisponibilidad de terceros | Jefe registra indisponibilidad de técnicos de su división; Desarrollador puede hacerlo globalmente | No permitir que un técnico modifique indisponibilidad ajena ni que un Jefe afecte otra división sin autorización |
+| 5. Firmas ajenas | Técnico registra su propia firma una sola vez y la aplica tras confirmación de identidad. El Jefe puede eliminar firmas desde Administración | No se habilita consulta masiva/descarga de firmas ajenas; limitar gestión a necesidad operativa y división |
+| 6. Métricas individuales | Jefe consulta métricas/reportes de su división; Desarrollador tiene alcance global | Asesor/Técnico no reciben dashboard administrativo ni métricas individuales ajenas |
+| 7. Backup/restauración | El privilegio global de Desarrollador cubre generación/restauración controlada; no hay requisito explícito para Jefe | Denegar a Jefe y demás roles hasta aprobación expresa; restauración requiere entorno aislado y doble verificación |
+| 8. Portal | Cliente consulta por token solo datos expresamente públicos: vehículo, estado, servicio, instalador/vendedor en campos mínimos, lugar/fechas autorizadas y evidencias aprobadas | Nunca IMEI/SIM, cableado, notas internas, ubicación personal, otras órdenes, credenciales ni firmas internas. Firma de entrega no se publica salvo requisito explícito |
+
+### Dictamen de reconciliación
+- Los ocho puntos dejan de estar "sin decisión" a nivel de política preliminar: cinco se derivan directamente de solicitudes históricas y tres se resuelven mediante denegación por defecto donde no existe autorización explícita.
+- Los límites de campo, etapa, estado y alcance siguen sujetos a la FSM y al esquema F-33; esta reconciliación no sustituye esos contratos ni autoriza implementar permisos en handlers.
+- La matriz permanece PRELIMINAR/BLOQUEADA hasta validar la cobertura requisito por requisito y ejecutar pruebas negativas locales.

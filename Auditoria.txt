@@ -1674,3 +1674,19 @@ Estado:
 - H-106/GOS-RV-084 y GOS-RV-004 se amplían con la clasificación; no se crea un ticket XSS duplicado.
 - Gate 0/F-33 continúa BLOQUEADO.
 ================================================================================
+
+
+================================================================================
+AUDITORÍA GATE 0 — INFRAESTRUCTURA APPS SCRIPT, TRIGGERS Y CONSUMIDORES (2026-12-01)
+================================================================================
+Se creó `auditoria_infraestructura_apps_script_triggers_GOS_2026-12-01.md`.
+
+- Árbol inspeccionado: 115 entradas. No se encuentran manifiestos/clasp/workflows/harness de GOS. `Legacy/imagen/appsscript.json` no acredita un servicio GOS ni CATALOG.
+- El backend GOS versionado sigue siendo `services/gos/gos-core.js` con `doGet`/`doPost`; no existen ocho proyectos/deployments GOS en el árbol.
+- No se localizaron triggers instalables/temporizados en las fuentes GOS inspeccionadas. Esta evidencia no descarta triggers creados manualmente desde Apps Script; se requiere inventario autorizado del proyecto real.
+- No se localizó consumidor frontend para doce acciones del switch. Se clasifican como acciones sin consumidor UI localizado, no como huérfanas confirmadas. Varias son mutadoras/destructivas y siguen accesibles por el dispatcher; el control debe ser backend y deny-by-default.
+- `pruebas_beta.md` contiene nueve casos, todos PENDIENTES. No hay suite local ni configuración de runner. Node/npm están disponibles en el entorno; no se ejecutó Node sobre el repositorio porque no hay checkout local ni harness.
+- Sin llamadas a endpoints, sin ejecución de triggers, sin Apps Script, sin lecturas/escrituras de Sheets/Drive y sin despliegues.
+- Vinculado a GOS-RV-021, GOS-RV-077, GOS-RV-079 y GOS-RV-081/087; no se crean tickets duplicados.
+- Gate 0/F-33 permanece BLOQUEADO.
+================================================================================

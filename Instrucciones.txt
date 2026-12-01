@@ -5658,3 +5658,17 @@ Al terminar cada actividad, actualiza los registros y "checkpoint.md" para conse
 
 Al finalizar, informa los cambios realizados, pruebas y resultados, commits, pendientes y el siguiente paso de trabajo.
 ================================================================================
+
+
+================================================================================
+NUEVA SOLICITUD ORIGINAL — CONTINUAR GATE 0 HASTA PREPARAR IMPLEMENTACIONES (2026-12-01)
+================================================================================
+Redacción original:
+"Continúa no te detengas avanza hasta que todo esté listo para la implementaciones"
+
+Interpretación:
+- Continuar automáticamente la auditoría Gate 0 y la preparación técnica hasta contar con evidencia suficiente para iniciar implementaciones.
+- No marcar como listo ningún servicio, prueba, trigger, contrato, permiso o esquema sin verificación.
+- Mantener `v1_work` como rama de trabajo y `main` sin modificaciones.
+- Resolver los pendientes por dependencias; si un bloqueo de herramienta aparece, buscar alternativa segura sin reducir controles.
+================================================================================

@@ -1564,3 +1564,24 @@ CONCILIACIÓN DE RECUENTO XSS Y MAPA API — 2026-12-01
 - No se ejecutaron pruebas XSS, mocks, pruebas de navegador ni runtime. No se marca GOS-RV-004/GOS-RV-084 como implementada.
 - Siguiente: localizar consumidores de las doce acciones en HTML/motores y completar el mapa de contratos, sin duplicar tareas existentes. Gate 0/F-33 permanece BLOQUEADO.
 ================================================================================
+
+
+================================================================================
+AMPLIACIÓN DE GATE 0 — INVENTARIO DE DEPLOYMENTS, TRIGGERS Y ACCIONES SIN CONSUMIDOR (2026-12-01)
+================================================================================
+Se creó `auditoria_infraestructura_apps_script_triggers_GOS_2026-12-01.md`.
+
+Evidencia:
+- Árbol Git completo: 115 entradas; no hay `.clasp.json`, `appsscript.json` de GOS, `.github/workflows/`, `package.json` ni carpeta `tests/`. El único manifiesto localizado pertenece a `Legacy/imagen`.
+- `services/gos` contiene un backend monolítico `gos-core.js` y un despachador; no están los ocho proyectos/deployments requeridos.
+- Búsqueda estática en 18 fuentes JS/HTML: no hay definiciones `ScriptApp.newTrigger`, `newTrigger`, `timeBased` ni handlers de trigger en el código GOS. `gos-core.js` expone `doGet` y `doPost`. No puede concluirse que no existan triggers configurados manualmente en Google; el inventario live sigue pendiente.
+- Doce acciones del dispatcher no tienen consumidor frontend localizado. Siete mutan datos/configuración/archivos y deben permanecer protegidas por RBAC; no retirarlas hasta confirmar consumidores externos.
+- BETA-GOS-001..009 continúan PENDIENTES; no hay harness local en el árbol.
+
+Actualización de tareas existentes (sin tickets duplicados):
+- GOS-RV-021: incluir harness/mocks y pruebas contractuales reproducibles; Node/npm están disponibles, pero no hay runner ni checkout local configurado en este entorno.
+- GOS-RV-077: antes de retirar fuente GPSpedia incluida, comprobar consumidores externos/deployments y triggers desde los proyectos Apps Script.
+- GOS-RV-079: falta evidencia versionada de los ocho proyectos, manifests, deployments, configuración y propietario de cada entidad.
+- GOS-RV-087/081: las doce acciones sin consumidor UI siguen expuestas en doPost; no asumir que son inaccesibles por no tener botón.
+- Gate 0/F-33 sigue BLOQUEADO. No se ejecutaron triggers, endpoints, Apps Script ni pruebas Beta.
+================================================================================
