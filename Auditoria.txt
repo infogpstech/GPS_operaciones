@@ -1640,3 +1640,10 @@ AUDITORÍA DE AUTORIZACIÓN POR ACCIÓN Y LÍMITES DE CONFIANZA (2026-12-01)
 ================================================================================
 Creado auditoria_autorizacion_acciones_GOS_2026-12-01.md. Hallazgos H-109 a H-116/GOS-RV-087 a GOS-RV-094: dispatcher sin guard central de sesión; cambio de contraseña omite currentPassword si no se envía; edición/lectura OT sin allowlist/alcance; agenda e indisponibilidad confían en sector/técnico/username del payload; firmas sin ownership; métricas e historial de viajes sin autorización sectorial; ubicaciones aceptan división cliente; reasignación de técnico y configuración sin autorización visible. Solo inspección estática, sin mocks, despliegue ni cambio funcional.
 ================================================================================
+
+
+================================================================================
+MATRIZ PRELIMINAR RBAC POR ACCIÓN Y RECURSO (2026-12-01)
+================================================================================
+Creado matriz_RBAC_accion_recurso_GOS_2026-12-01.md a partir de la política RBAC resuelta en investigacion_RBAC_usuarios_GOS_2026-11-30.md y los handlers auditados. Se establecen principios deny-by-default, sesión/actor confiables, alcance backend, permisos atómicos y una matriz preliminar de Técnico, Despachador, Jefe de división, Admin/Desarrollador y Portal. Los permisos condicionados no se habilitan hasta validar requisitos históricos. Ocho puntos de negocio quedan pendientes de confirmación. No se implementa código ni se declara Gate 0 cerrado.
+================================================================================
