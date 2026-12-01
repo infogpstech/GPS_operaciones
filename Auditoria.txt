@@ -1283,3 +1283,9 @@ Test-only; no cambiar producción ni mocks compartidos; sin recursos reales ni B
 3. CI PASS, diff limitado y Code Review aprobado.
 
 **Estado:** AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.
+
+
+## GOS-DATA-71 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data71-save-ot-details-invalid-updates-type-runtime.test.js. Envía updates como array vacío, cadena y null.
+- Comprueba success sin cambios para array/cadena, error para null, fila OT intacta y tres ciclos de lock.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.

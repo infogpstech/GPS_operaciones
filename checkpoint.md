@@ -698,3 +698,9 @@
 ## GOS-DATA-71 — auditoría inicial
 - saveOTDetails no valida tipo de updates: arrays/cadenas se convierten en claves numéricas ignoradas con success; null provoca excepción/error.
 - Expediente: auditoria_tipos_invalidos_updates_saveOTDetails_GOS_DATA71_2026-12-01.md. Siguiente: test de array, cadena y null.
+
+
+## GOS-DATA-71 — prueba runtime añadida (2026-12-01)
+- Test añadido: tests/gos/data71-save-ot-details-invalid-updates-type-runtime.test.js. Prueba array vacío, cadena y null.
+- Assertions: array/cadena devuelven success sin cambios; null devuelve error; OT permanece intacta; tres locks liberados.
+- Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.

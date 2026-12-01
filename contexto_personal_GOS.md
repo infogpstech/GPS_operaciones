@@ -387,3 +387,9 @@
 
 ## GOS-DATA-71 — siguiente auditoría
 - Caracterizar tipos estructurales inválidos en updates (array, cadena, null) y respuestas dispares.
+
+
+## GOS-DATA-71 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data71-save-ot-details-invalid-updates-type-runtime.test.js. Envía updates como array vacío, cadena y null.
+- Comprueba success sin cambios para array/cadena, error para null, fila OT intacta y tres ciclos de lock.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.
