@@ -582,3 +582,7 @@
 
 [2026-12-01] — cierre GOS-DATA-83 / inicio DATA-84
 - SchemaRegistry reconciliado con catálogo/matriz: 28 tablas + 4 candidatas; recurso local Usuarios identificado como auxiliar no registrado. Nueva auditoría de lockSlot y fallback sector.
+
+
+[2026-12-01] — GOS-DATA-84 caracterización runtime
+- Añadida prueba de lockSlot creando hoja Usuarios sin headers y asignando sector por defecto San Pedro Sula. Sin cambios productivos; CI pendiente.

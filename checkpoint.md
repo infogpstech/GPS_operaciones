@@ -897,3 +897,9 @@
 ## GOS-DATA-84 — auditoría inicial
 - handleLockSlot crea Usuarios si falta, espera Nombre_Usuario/Sector y usa fallback San Pedro Sula cuando no encuentra usuario; luego persiste lock en Ordenes.
 - Expediente: auditoria_lockSlot_Usuarios_local_GOS_DATA84_2026-12-01.md. Siguiente: test runtime aislado.
+
+
+## GOS-DATA-84 — prueba runtime añadida (2026-12-01)
+- Test añadido: tests/gos/data84-lockslot-users-sheet-sector-fallback-runtime.test.js. Ordenes tiene encabezados; Usuarios falta.
+- Assertions: lockSlot success, Usuarios creada vacía sin headers, fila LOCK con sector fallback San Pedro Sula, username/ID/LOCK_TS y lock liberado.
+- Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.

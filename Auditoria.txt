@@ -1736,3 +1736,9 @@ Consolidar resultados de las caracterizaciones DATA-61 a DATA-80 en la matriz de
 - handleLockSlot crea hoja Usuarios si falta, no tiene headers centralizados y espera Nombre_Usuario/Sector. Si no encuentra usuario, aplica sector por defecto San Pedro Sula y guarda lock en Ordenes.
 - Objetivo: caracterizar creación de Usuarios y fallback de sector mediante doPost lockSlot con Spreadsheet vacío/sintético.
 - Sin cambios productivos ni mocks compartidos; no definir permisos backend. Gate 0/F-33 permanece bloqueado.
+
+
+## GOS-DATA-84 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data84-lockslot-users-sheet-sector-fallback-runtime.test.js. Ejecuta lockSlot con Ordenes ya inicializada y hoja Usuarios ausente.
+- Comprueba creación de Usuarios vacía sin encabezados, lock creado con sector por defecto San Pedro Sula, username/ID/LOCK_TS y liberación del lock.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.

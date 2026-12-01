@@ -554,3 +554,9 @@
 
 ## GOS-DATA-84 — siguiente
 - Caracterizar lockSlot creando hoja Usuarios y aplicando sector fallback cuando no existe relación de usuario.
+
+
+## GOS-DATA-84 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data84-lockslot-users-sheet-sector-fallback-runtime.test.js. Ejecuta lockSlot con Ordenes ya inicializada y hoja Usuarios ausente.
+- Comprueba creación de Usuarios vacía sin encabezados, lock creado con sector por defecto San Pedro Sula, username/ID/LOCK_TS y liberación del lock.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.
