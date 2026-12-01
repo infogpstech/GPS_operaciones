@@ -1159,3 +1159,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## [2026-12-01] — corrección del guard regex GOS-RV-051
 - Corregido doble escape en las expresiones regulares del test estático. Se conserva criterio de una única exclusión. CI/Code Review pendientes.
+
+
+## [2026-12-01] — GOS-RV-051 guard LockService corregido
+- CI inicial 30/31 por regex doblemente escapada; corrección documentada. Confirmación run 46697254994: SUCCESS, 31/31 PASS. Code Review aprobado, sin cambios productivos.

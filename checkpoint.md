@@ -2122,3 +2122,10 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Se reemplazaron las dos expresiones regulares doblemente escapadas por regex literales correctamente escapadas.
 - Respaldo del archivo previo: blob 55e8847ac8793c5b423b62762353a68243f26f87; diff limitado a dos líneas.
 - CI/Code Review pendientes; el handler permanece sin cambios.
+
+
+## Resultado y Code Review — GOS-RV-051 guard estático LockService
+- CI run 46697254994, commit bb739d0f4f81106e7b61248dd687f6bcf703ae1f: SUCCESS, 31/31 PASS, 0 FAIL, 0 skipped.
+- CI anterior 46696946465 falló 30/31 por doble escape del test; se registró el hallazgo y se corrigió con reinicio del ciclo.
+- Code Review aprobado: dos regex corregidas, diff comparado con respaldo; sin cambios productivos.
+- La exclusión única de getTechnicalConsultation queda protegida estáticamente. No se ha validado concurrencia real ni se han evaluado todos los GET para exención.

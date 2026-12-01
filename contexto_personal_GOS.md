@@ -308,3 +308,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## GOS-RV-051 — corrección regex (2026-12-01)
 - Corregidas dos líneas del guard estático tras fallo CI 30/31; nueva ejecución pendiente. Sin cambios productivos.
+
+
+## GOS-RV-051 — guard estático LockService corregido (2026-12-01)
+- Regex corregidas tras CI inicial 30/31. CI confirmatorio 46697254994: 31/31 PASS; Code Review aprobado. Solo pruebas, sin cambios productivos.

@@ -1728,7 +1728,7 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 - [IMPLEMENTADA — VALIDACIÓN MOCK/CI] Caracterización de acción no soportada: doPost adquiere y libera ScriptLock.
 - CI run 46694084482: 24/24 PASS, 0 FAIL, 0 skipped.
 - Alcance restringido a harness Node/mocks. No certifica Apps Script ni autorización.
-- [PENDIENTE] Extender el test a excepciones internas y fallos de liberación usando mocks controlados; separar caracterización de criterios de aceptación.
+- [IMPLEMENTADA — CI/REVIEW MOCK APROBADOS] Extensiones posteriores caracterizan fallos de adquisición/liberación, excepción de handler y error de parseo previo al lock. CI runs 46695593059 (27/27) y 46696064235 (29/29) PASS. No valida LockService real ni autorización.
 
 
 [ GOS-RV-026 — CARACTERIZACIÓN lockSlot (2026-12-01) ]
@@ -1752,6 +1752,7 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 [ GOS-RV-051 — CARACTERIZACIÓN DE EXENCIÓN LOCKSERVICE (2026-12-01) ]
 - [IMPLEMENTADA — CI/REVIEW MOCK APROBADOS] Test de getTechnicalConsultation confirma respuesta de categoría Moto y cero intentos/adquisiciones/liberaciones de ScriptLock.
 - CI run 46696491034, commit 54b20dae94e4a594cad0b60e3aacde37192e60c1: SUCCESS; 30/30 PASS, 0 FAIL, 0 skipped.
+- Guard estático protege la exclusión única: CI run 46697254994, commit bb739d0f4f81106e7b61248dd687f6bcf703ae1f: SUCCESS; 31/31 PASS.
 - Code Review aprobado para alcance test-only; diff comparado con respaldo y sin cambios en backend. No acredita concurrencia real.
 - Restricción: no ampliar la lista de acciones exentas ni modificar handlers; cada excepción futura requiere auditoría de pureza y efectos laterales.
 - Aceptación: CI, Code Review, comparación con respaldo y checkpoint. No equivale a prueba de latencia/concurrencia real.
@@ -1765,5 +1766,6 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 
 
 [ GOS-RV-051 — CORRECCIÓN CODE REVIEW REGEX ]
-- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Corregido el doble escape en tests/gos/static-audit.test.js; el patrón conserva la comprobación exacta y el conteo de una exclusión. Respaldo test: 55e8847ac8793c5b423b62762353a68243f26f87.
-- Repetir CI y Code Review; no tocar backend.
+- [IMPLEMENTADA — CI/REVIEW APROBADOS] Corregido el doble escape del guard; la prueba verifica la condición exacta y una sola exclusión.
+- CI run 46697254994, commit bb739d0f4f81106e7b61248dd687f6bcf703ae1f: SUCCESS; 31/31 PASS, 0 FAIL, 0 skipped.
+- Code Review del diff: aprobado; solo se modificaron las dos regex registradas, sin cambios productivos. El CI previo falló por el propio test (doble escape), quedó documentado y corregido.

@@ -1998,3 +1998,13 @@ GOS-RV-051 — CORRECCIÓN DEL GUARD REGEX (2026-12-01)
 - Respaldo previo del test: blob 55e8847ac8793c5b423b62762353a68243f26f87. Cambio restringido a las dos líneas observadas por Code Review.
 - CI y nuevo Code Review pendientes.
 ================================================================================
+
+
+================================================================================
+GOS-RV-051 — RESULTADO CI Y CODE REVIEW DEL GUARD (2026-12-01)
+================================================================================
+- CI inicial run 46696946465: 30/31 PASS; fallo causado por doble escape en la prueba, documentado como observación bloqueante.
+- Se corrigieron únicamente las dos regex. CI confirmatorio run 46697254994, commit bb739d0f4f81106e7b61248dd687f6bcf703ae1f: SUCCESS, 31/31 PASS, 0 FAIL, 0 skipped.
+- Logs revisados. Code Review manual aprobado: el test verifica el único guard de exclusión de doPost y el conteo de condiciones; diff contra respaldo limitado a dos líneas, sin cambio productivo.
+- La prueba es estática; no certifica concurrencia ni latencia real.
+================================================================================
