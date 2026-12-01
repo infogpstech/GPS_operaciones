@@ -1965,3 +1965,11 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Commit del test: `c4bc0177689bd61f84a99463796149b93b2ae986`. En este commit inicial el checkpoint no quedó incluido; se corrige inmediatamente con este commit documental de continuidad. No se considera aprobada hasta ejecutar CI.
 - No se ejecutó Apps Script ni se accedió a recursos reales. No se ha podido ejecutar npm test localmente en este entorno; debe verificarse CI por método alterno.
 - Próximo: documentar GOS-RV-025 en auditoría/tareas/contexto, verificar CI, revisión y comparación de alcance; continuar ampliando mocks independientes sin falsear aceptación ni Gate 0.
+
+
+## Resultado CI — GOS-RV-025 (2026-12-01)
+- GitHub Actions run 46694084482, commit de prueba `c4bc0177689bd61f84a99463796149b93b2ae986`: SUCCESS.
+- Job `static-audit`: 24/24 PASS, 0 FAIL, 0 skipped. El test nuevo confirma adquisición y liberación del lock ante acción no soportada.
+- Logs revisados directamente; el test pasó. Esto caracteriza el mock y flujo doPost, no valida lock en Apps Script real.
+- Revisión manual del diff: test añadido únicamente al archivo runtime-characterization.test.js; no altera código productivo. Comparación con respaldo lógico (contenido previo obtenido de GitHub) confirma que el agregado está acotado.
+- No certifica Gate 0 ni seguridad funcional; pruebas Beta siguen pendientes.
