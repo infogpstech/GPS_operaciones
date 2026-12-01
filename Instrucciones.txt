@@ -5698,3 +5698,10 @@ CONTINUIDAD AUTORIZADA — CARACTERIZACIÓN DE FALLOS DE LOCKSERVICE (2026-12-01
 Solicitud original: "se te dio la instruccion de no detenerte, lee las instruccione y normas de desarollo, y continua con lo que sigue sin detenerte, puedes informar pero debes de continuar automaticamente."
 Alcance aplicado: continuar la tarea ya registrada en GOS-RV-025, ampliando el harness mock para caracterizar fallo de adquisición de ScriptLock y fallo de liberación. No modificar handlers productivos ni declarar aceptación de seguridad/runtime real.
 ================================================================================
+
+
+================================================================================
+CONTINUIDAD AUTORIZADA — EXCEPCIONES DEL HANDLER Y PARSEO (2026-12-01)
+================================================================================
+Se continúa GOS-RV-025 sin detener el flujo: caracterizar en el harness que una excepción de handler posterior a adquirir ScriptLock activa finally y libera el lock, y que un error de parseo previo a la adquisición no intenta liberarlo. Alcance exclusivo de tests/mocks; no cambiar código productivo.
+================================================================================

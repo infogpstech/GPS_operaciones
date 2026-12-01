@@ -1913,3 +1913,15 @@ GOS-RV-025 — IMPLEMENTACIÓN DE CARACTERIZACIÓN DE FALLOS LOCKSERVICE (2026-1
 - Code Review manual del diff: aprobado para el alcance documentado; la modificación funcional se limita al mock y dos pruebas, sin cambios en services/gos/gos-core.js. Se comparó contra blobs de respaldo y no se detectaron cambios fuera de alcance.
 - Limitación: caracteriza el comportamiento del harness; no demuestra LockService real ni concurrencia Apps Script.
 ================================================================================
+
+
+================================================================================
+GOS-RV-025 — AUDITORÍA COMPLEMENTARIA: EXCEPCIONES DEL HANDLER Y PARSEO (2026-12-01)
+================================================================================
+- Archivos: tests/gos/runtime-characterization.test.js y tests/gos/mocks/apps-script.js (solo si se requiere instrumentación adicional); flujo en services/gos/gos-core.js, doPost.
+- Estado observado: JSON.parse ocurre antes de LockService; la adquisición ocurre antes del dispatcher; las excepciones de handlers se capturan en catch y finally libera cuando lockAcquired=true.
+- Escenarios: (1) lockSlot invocado sin payload para provocar excepción controlada al desestructurar, verificando respuesta error y release; (2) JSON malformado, verificando error y cero intentos/adquisiciones/liberaciones.
+- Dependencias: doPost -> JSON.parse -> waitLock -> dispatcher/handler -> catch/finally; mock LockService y ContentService.
+- Riesgo: confundir error previo a adquisición con fallo del handler; afirmar que se liberó si solo se intentó. No modificar backend; los casos solo caracterizan el código presente.
+- Respaldo: HEAD dff6be1e813183cf54843a77a325378aa3b3eb18; se conservarán los blobs originales de test/mock y se comparará el diff exacto.
+================================================================================

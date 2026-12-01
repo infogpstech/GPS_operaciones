@@ -2056,3 +2056,10 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Code Review manual: aprobado para el alcance de harness; los dos nuevos escenarios cubren timeout de adquisición y fallo de liberación. Los contadores distinguen intentos de operaciones exitosas.
 - Diff cotejado con los blobs de respaldo; sin cambios en código productivo ni en archivos no previstos.
 - Próximo: continuar con los escenarios restantes del harness y el inventario Gate 0. F-33 sigue bloqueado; pruebas Beta no ejecutadas.
+
+
+## Siguiente subcaso — GOS-RV-025 excepciones internas y parseo (2026-12-01)
+- HEAD de entrada: dff6be1e813183cf54843a77a325378aa3b3eb18.
+- Auditoría: JSON.parse se ejecuta antes de adquirir ScriptLock; el dispatcher se ejecuta después de waitLock; las excepciones de handler pasan por catch y finally.
+- Pruebas previstas: excepción provocada por payload ausente en lockSlot y JSON malformado antes de lock. Solo tests/mocks; no tocar código productivo.
+- Gate 0/F-33 permanece bloqueado.
