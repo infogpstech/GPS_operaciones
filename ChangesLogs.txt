@@ -1079,3 +1079,9 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Añadidos package.json, tests/gos/static-audit.test.js, tests/gos/README.md y .github/workflows/gos-static-audit.yml.
 - Harness Node 22 sin dependencias; 12 pruebas de caracterización estática. Sin despliegues ni accesos a recursos Google.
 - Ejecución pendiente de resultado de GitHub Actions.
+
+
+## [2026-12-01] — Primera ejecución del harness GOS
+- GitHub Actions run 46656125220: SUCCESS, 11/11 pruebas estáticas PASS.
+- Se añadió test 12 de ausencia de validación central y se actualizaron checkout/setup-node a v5; pendiente nuevo run.
+- No se ejecutó Apps Script ni se accedió a recursos Google.

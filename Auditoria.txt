@@ -1805,3 +1805,16 @@ Se prepara un harness Node sin dependencias para caracterización estática:
 - Workflow de GitHub Actions limitado a Node 22 y npm test en v1_work.
 - No llama endpoints, no accede a Apps Script/Sheets/Drive y no despliega.
 La ejecución queda pendiente de que GitHub Actions procese el commit. No se marca como prueba aprobada hasta revisar logs.
+
+
+================================================================================
+RESULTADO DE PRIMERA EJECUCIÓN — HARNESS GOS (2026-12-01)
+================================================================================
+GitHub Actions run 46656125220 sobre commit 934d8b407879d401bd5f4469fece6cdad92a822b:
+- Workflow GOS static audit: SUCCESS.
+- Job static-audit: 11 pruebas, 11 PASS, 0 FAIL, 0 skipped.
+- Node 22.23.5 / npm 10.9.9; ejecución de pruebas ~46 ms.
+- El resultado verifica caracterización estática, no ejecución Apps Script, autorización real, persistencia ni XSS dinámico.
+Se añadió una prueba 12 para el dispatcher sin validación central y se actualizaron actions a v5 para evitar el aviso de runtime Node20. La nueva versión requiere un run de confirmación.
+No se desplegó Apps Script ni se accedió a Sheets/Drive.
+================================================================================

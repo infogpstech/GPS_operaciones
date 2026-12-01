@@ -83,3 +83,13 @@ test('baseline risk marker: verifyPassword accepts a plaintext fallback', () => 
 test('baseline: no installable Apps Script trigger declaration is versioned in GOS core', () => {
   assert.doesNotMatch(core, /ScriptApp\.newTrigger|newTrigger\s*\(|timeBased\s*\(/);
 });
+
+
+test('baseline risk marker: dispatcher does not validate a trusted session before dispatch', () => {
+  const start = core.indexOf('function doPost(e)');
+  const dispatcher = core.slice(start);
+  const switchIndex = dispatcher.indexOf('switch (request.action)');
+  assert.ok(switchIndex > 0);
+  const beforeDispatch = dispatcher.slice(0, switchIndex);
+  assert.doesNotMatch(beforeDispatch, /verifySignedContext|validateSessionContext|authorizeAction/);
+});

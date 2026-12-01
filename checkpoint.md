@@ -1904,3 +1904,10 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - El harness usa Node 22 y no tiene dependencias externas, endpoints, Apps Script, Sheets/Drive ni despliegues.
 - Las pruebas son caracterización estática de la línea base; los marcadores de riesgo no certifican seguridad.
 - Ejecución pendiente de verificar en GitHub Actions; no declarar PASS hasta leer el resultado.
+
+
+## Resultado de harness — primera ejecución (2026-12-01)
+- GitHub Actions run 46656125220, commit 934d8b407879d401bd5f4469fece6cdad92a822b: SUCCESS.
+- Job static-audit: 11/11 PASS, 0 FAIL; Node 22.23.5/npm 10.9.9; pruebas ~46 ms.
+- Se amplía el harness a 12 pruebas (nuevo marcador de ausencia de validación central del dispatcher) y se actualizan actions checkout/setup-node a v5 por aviso de runtime Node20.
+- La ejecución es estática y no certifica Apps Script/Sheets/Drive ni comportamiento runtime. Nuevo run pendiente.

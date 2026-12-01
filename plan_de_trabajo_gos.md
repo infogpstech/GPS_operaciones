@@ -663,3 +663,7 @@ Antes de declarar el esquema listo:
 
 ## GOS-RV-021 — Harness local (2026-12-01)
 Se añadió un harness Node 22 sin dependencias y un workflow de pruebas estáticas en v1_work. Primero validar su ejecución y resultados; después ampliar mocks de Apps Script (SpreadsheetApp, LockService, DriveApp, PropertiesService y ContentService). Ninguna prueba del harness puede llamar servicios reales ni desplegar.
+
+
+## GOS-RV-021 — Resultado inicial de harness
+GitHub Actions ejecutó 11/11 pruebas estáticas con éxito en commit 934d8b407879d401bd5f4469fece6cdad92a822b. Se amplía a 12 pruebas y se actualizan actions a v5; el nuevo commit debe volver a pasar. No se considera que estas pruebas implementen ni validen seguridad funcional.

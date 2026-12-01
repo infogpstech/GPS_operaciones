@@ -261,3 +261,10 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - No hay dependencias npm ni llamadas a Google; las pruebas Beta de despliegue permanecen separadas.
 - El checkout local no pudo obtenerse por resolución DNS de github.com; se usa GitHub Actions como alternativa para ejecutar el harness tras el push.
 - Próximo: revisar ejecución y logs, corregir harness sin debilitar pruebas; luego ampliar mocks de SpreadsheetApp/LockService/DriveApp.
+
+
+## Continuidad — ejecución inicial del harness (2026-12-01)
+- GitHub Actions run 46656125220: 11/11 pruebas estáticas aprobadas sobre commit 934d8b407879d401bd5f4469fece6cdad92a822b.
+- Node local disponible, pero git clone local falló por DNS; se usó GitHub Actions como alternativa y se obtuvo resultado verificable.
+- Harness ampliado a 12 pruebas; actions checkout/setup-node actualizadas a v5, pendiente confirmación del siguiente run.
+- Ninguna prueba accede a Apps Script, Sheets o Drive.
