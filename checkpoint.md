@@ -517,3 +517,12 @@
 - CI final 46765455502 SUCCESS: 141/141 PASS, 0 FAIL. Test confirma excepción de appendRow, contador REC consumido, sin fila ni cambio de estado OI.
 - Solo test/documentación; sin cambios productivos, mocks, datos reales ni despliegue. Gate 0/F-33 bloqueado.
 - Siguiente: DATA-61 — revisar errores en el registro de auditoría de éxito y la consistencia de la respuesta tras persistencia de recepción.
+
+
+## GOS-DATA-61 — inicio y auditoría (2026-12-01)
+- HEAD real verificado: 3cba1aaed0d0bbddd9a31d7b488672f12aca372f; árbol 8969d245fb603f2514098e9777214fdb4550d154. main: be1d051e85f2eb296171e88a5b08a6b9144b5dec. Comparación: v1_work 876 commits adelante, 0 detrás; main no se modifica.
+- Leídos Instrucciones.md completo (510 líneas), README.MD completo, tareas_pendientes.txt completo (2,980 líneas), checkpoint.md (519 líneas), pruebas_beta.md, plantilla_investigacion_implementacion.md, y expedientes DATA-60; inspeccionados Instrucciones.txt, Auditoria.txt, ChangesLogs.txt, contexto_personal_GOS.md y plan_de_trabajo_gos.md.
+- Próxima tarea DATA-61 confirmada; no aparece previamente en tareas_pendientes.txt.
+- Auditoría de handleSaveVehicleReception, handleUpdateOrderStatus, logToSheet y doPost: logToSheet absorbe errores; el handler no comprueba resultado de logging y puede responder success tras persistencia sin registro de auditoría.
+- Expediente: auditoria_recepcion_auditoria_fallo_GOS_DATA61_2026-12-01.md. Solo auditoría/documentación en este commit; test runtime siguiente.
+- Backup: blobs originales registrados en el expediente; historial Git preserva el estado previo. Gate 0/F-33 sigue bloqueado; Beta no ejecutada.

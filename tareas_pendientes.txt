@@ -2977,3 +2977,23 @@ GOS-DATA-57 — OT DUPLICADA EN RECEPCIÓN
 
 
 [GOS-DATA-60 — CARACTERIZADA] Si appendRow de RecepcionVehiculos falla, la excepción se propaga, Counter_REC queda consumido y no se actualiza OI. CI final 46765455502 SUCCESS, 141/141. CI inicial falló por expectativa incorrecta del mock (0 filas en hoja vacía), corregida sin cambiar producción ni debilitar el escenario.
+
+
+================================================================================
+GOS-DATA-61 — AUDITORÍA INICIAL Y CONVERSIÓN A TAREA (2026-12-01)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; CARACTERIZACIÓN RUNTIME PENDIENTE.
+Prioridad: ALTA dentro de la secuencia de integridad de recepción; no libera Gate 0/F-33.
+
+Hallazgo preliminar H-RECEPTION-AUDIT-LOSS:
+- handleSaveVehicleReception persiste RecepcionVehiculos, intenta actualizar OI/OT y después registra el evento de éxito mediante logToSheet("Auditoria", ...).
+- logToSheet captura errores de appendRow y solo ejecuta console.error; no devuelve estado ni propaga el fallo.
+- El handler devuelve success después de esa llamada, sin saber si la auditoría se guardó.
+- doPost serializa la respuesta del handler, por lo que puede responder success aunque falte el evento de auditoría.
+- Debe verificarse mediante handler real, doPost y mocks aislados; no inferir impacto en despliegue real.
+
+Objetivo: caracterizar fallo de appendRow en Auditoria después de persistir recepción y comprobar por separado respuesta API, fila de recepción, estado OI, ausencia de auditoría, diagnóstico y liberación del lock.
+Restricciones: test-only; no cambiar services/gos/gos-core.js ni mocks compartidos; no usar Sheets/Drive reales; no corregir el diseño antes de completar Gate 0/F-33.
+Criterios: fallo localizado en Auditoria; respuesta JSON verificada; persistencia y estado inspeccionados independientemente; error diagnosticado; CI, comparación y Code Review aprobados.
+Expediente: auditoria_recepcion_auditoria_fallo_GOS_DATA61_2026-12-01.md.
+================================================================================

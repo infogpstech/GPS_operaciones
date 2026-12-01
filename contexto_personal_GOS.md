@@ -230,3 +230,10 @@
 - Cuatro entidades candidatas: Credenciales, Archivos, Reservas y EventosRecepcion.
 - 16 tablas declaran ID, pero Log_Rendimiento usa OI ID y Ordenes_Archivo hereda ID; otras 12 carecen de ID propio o headers verificables.
 - Tipos/FKs/unique/nullability pendientes; Gate 0/F-33 no liberado.
+
+
+## GOS-DATA-61 — auditoría inicial (2026-12-01)
+- Recuperación de continuidad verificada en HEAD 3cba1aaed0d0bbddd9a31d7b488672f12aca372f; main permanece intacta.
+- DATA-61 caracteriza si un fallo de escritura en Auditoria se oculta después de persistir recepción. Se inspeccionaron handler, logger, actualización OI, doPost y harness Apps Script.
+- Decisión: test-only con inyección localizada en hoja Auditoria; sin cambios productivos, mocks compartidos, recursos reales ni Beta por Gate 0/F-33.
+- Próximo paso: añadir prueba de doPost, ejecutar CI, revisar diff y Code Review; después continuar automáticamente con siguiente tarea pendiente.
