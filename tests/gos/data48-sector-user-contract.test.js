@@ -7,7 +7,7 @@ function normalizedMatches(rows, username, column){
 }
 function firstActiveSector(rows,username){
  const matches=normalizedMatches(rows,username,0).filter(row=>row[2]==='Activo');
- return matches.length===1?{status:'resolved',sector:matches[0][1]}:matches.length?'ambiguous':'missing';
+ return matches.length===1?{status:'resolved',sector:matches[0][1]}:{status:matches.length?'ambiguous':'missing'};
 }
 test('DATA-48 mock: normalized duplicate sector usernames are ambiguous',()=>{
  const rows=[['alice','North','Activo'],[' ALICE ','South','Activo']];
