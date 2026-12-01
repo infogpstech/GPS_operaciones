@@ -292,3 +292,10 @@
 
 ## [2026-12-01] — GOS-DATA-52
 - Añadida prueba runtime para confirmar pérdida de fotos de recepciones anteriores en handleGetVehicleHistory. Hallazgo DATA-49 validado contra handler real en harness aislado; CI pendiente.
+
+
+## [2026-12-01] — cierre GOS-DATA-52
+- CI 46763624595 SUCCESS, 133/133 PASS. La prueba runtime confirma sobrescritura de fotos históricas por recepción posterior.
+
+## [2026-12-01] — GOS-DATA-53
+- Añadida prueba runtime que reproduce asociación cruzada al guardar recepción: OI y OT pueden pertenecer a órdenes distintas y el handler actualiza ambas. Sin cambios productivos; CI pendiente.
