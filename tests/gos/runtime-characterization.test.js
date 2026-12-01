@@ -792,3 +792,77 @@ test('data integrity characterization: BackupManager is statically limited to te
   ]);
   assert.equal(names.length, 10);
 });
+
+
+test('data integrity characterization: retrying updateStatistics increments the aggregate twice', () => {
+  const env = createAppsScriptEnvironment(core);
+  const stats = env.gos.insertSheet('Estadisticas');
+  stats.appendRow(['Marca', 'Modelo', 'Técnico', 'Tipo Trabajo', 'Cantidad', 'Promedio', 'Última Act', 'Zona', 'Servicio']);
+
+  const request = {
+    postData: {
+      contents: JSON.stringify({
+        action: 'updateStatistics',
+        payload: {
+          marca: 'Toyota',
+          modelo: 'Hilux',
+          tecnico: 'Tecnico A',
+          tiempoMinutos: 45,
+          tipoTrabajo: 'Instalación',
+          zona: 'San Pedro Sula',
+          servicio: 'GPS'
+        }
+      })
+    }
+  };
+
+  const first = JSON.parse(env.context.doPost(request).getContent());
+  const retry = JSON.parse(env.context.doPost(request).getContent());
+
+  assert.equal(first.status, 'success');
+  assert.equal(retry.status, 'success');
+  assert.equal(stats.getLastRow(), 2);
+  assert.equal(stats.rows[1][4], 2);
+  assert.equal(stats.rows[1][5], 45);
+  assert.equal(env.lockState.acquired, 2);
+  assert.equal(env.lockState.released, 2);
+});
+
+test('data integrity characterization: updateStatistics merges different zones and services into the first aggregate row', () => {
+  const env = createAppsScriptEnvironment(core);
+  const stats = env.gos.insertSheet('Estadisticas');
+  stats.appendRow(['Marca', 'Modelo', 'Técnico', 'Tipo Trabajo', 'Cantidad', 'Promedio', 'Última Act', 'Zona', 'Servicio']);
+
+  const submit = (payload) => JSON.parse(env.context.doPost({
+    postData: {
+      contents: JSON.stringify({ action: 'updateStatistics', payload })
+    }
+  }).getContent());
+
+  const first = submit({
+    marca: 'Toyota',
+    modelo: 'Hilux',
+    tecnico: 'Tecnico A',
+    tiempoMinutos: 40,
+    tipoTrabajo: 'Instalación',
+    zona: 'San Pedro Sula',
+    servicio: 'GPS'
+  });
+  const second = submit({
+    marca: 'Toyota',
+    modelo: 'Hilux',
+    tecnico: 'Tecnico A',
+    tiempoMinutos: 60,
+    tipoTrabajo: 'Instalación',
+    zona: 'Tegucigalpa',
+    servicio: 'Cámara'
+  });
+
+  assert.equal(first.status, 'success');
+  assert.equal(second.status, 'success');
+  assert.equal(stats.getLastRow(), 2);
+  assert.equal(stats.rows[1][4], 2);
+  assert.equal(stats.rows[1][5], 50);
+  assert.equal(stats.rows[1][7], 'San Pedro Sula');
+  assert.equal(stats.rows[1][8], 'GPS');
+});

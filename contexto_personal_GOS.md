@@ -578,3 +578,9 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - CI 46724322058: 60/60 PASS. Test 46 confirma respuesta success con tabla Clientes omitida por error de lectura; test 47 fija los diez nombres de la lista.
 - Code Review y comparación contra respaldo 16d501eae5575c0561170b0511ad6cfbd223db0c aprobados; no se modificó producción ni mocks.
 - H-121 confirmado solo en harness; cobertura y restauración real siguen pendientes de F-33. Continuar con GOS-DATA-25 updateStatistics/idempotencia.
+
+
+## GOS-DATA-25 — updateStatistics (2026-12-01)
+- H-122: reintentar updateStatistics incrementa Cantidad otra vez; la clave actual omite Zona y Servicio, por lo que agrega dimensiones distintas en la misma fila y conserva los valores iniciales.
+- Se añadieron dos pruebas runtime mock test-only; no modificar producción hasta definir clave de agregación e idempotencia dentro de F-33.
+- La acción no tiene consumidor frontend literal ni llamada interna adicional localizada; consumidores externos siguen sin verificar.

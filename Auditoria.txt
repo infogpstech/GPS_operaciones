@@ -2691,3 +2691,34 @@ GOS-DATA-24 — RESULTADO CI / CODE REVIEW (2026-12-01)
 - Limitación: Node/mocks; no valida Drive/Sheets reales, completitud de binarios ni restauración.
 - Dictamen: GOS-DATA-24 CARACTERIZADA (validación local); correctivo productivo pendiente F-33/SchemaRegistry. No se modificó backend ni datos.
 ================================================================================
+
+
+================================================================================
+AUDITORÍA — GOS-DATA-25 / UPDATESTATISTICS SIN IDEMPOTENCIA (2026-12-01)
+================================================================================
+Solicitud de continuidad: «continua».
+Hallazgo H-122 — services/gos/gos-core.js, función handleUpdateStatistics:
+- Lee Marca, Modelo, Técnico y Tipo Trabajo para localizar una fila existente en Estadisticas.
+- Si encuentra coincidencia, incrementa Cantidad en uno y recalcula Promedio; no utiliza identificador de evento ni clave de idempotencia.
+- Si la misma solicitud se repite por retry, timeout o doble envío, se incrementa el agregado otra vez aunque represente la misma operación lógica.
+- Zona y Servicio se guardan al crear la fila, pero no se usan para encontrarla ni se actualizan al modificarla. Dos operaciones con iguales cuatro campos principales y diferente zona/servicio se agregan juntas y mantienen los valores de la primera fila.
+- La función aparece en el dispatcher y en su propia definición; no hay llamada interna adicional en gos-core.js. La acción tampoco apareció en el barrido frontend anterior. No se verificaron consumidores externos.
+
+Pruebas añadidas:
+1. Crear Estadisticas sintética, enviar dos veces el mismo payload por doPost y verificar Cantidad=2 aunque solo existe una fila.
+2. Enviar dos payloads con misma Marca/Modelo/Técnico/Tipo Trabajo pero diferente Zona/Servicio; verificar una sola fila, promedio 50 y conservación de los valores de la primera solicitud.
+
+Riesgos:
+- Inflación de cantidades y promedios ante reintentos automáticos o doble envío.
+- Mezcla de grupos de servicio/zona si esos campos deben distinguir las métricas.
+- Sin un evento/operación ID, el handler no puede diferenciar un retry de un trabajo distinto con los mismos atributos.
+- La política de agregación esperada (si Zona/Servicio son dimensiones) aún debe confirmarse con el contrato funcional.
+
+Correctivo F-33 pendiente:
+- Definir si el agregado debe agruparse por las cuatro columnas actuales o incluir Zona/Servicio.
+- Si cada operación representa un evento único, definir una clave estable de evento y registro de eventos procesados, con coste mínimo y sin validaciones de sesión/usuario/rol.
+- Actualizar Promedio/Cantidad solo después de comprobar que el evento no se haya aplicado previamente.
+- No corregir producción hasta completar el contrato de Estadisticas/SchemaRegistry.
+
+Alcance: solo pruebas mock; sin cambios de backend productivo ni acceso a Sheets reales.
+================================================================================

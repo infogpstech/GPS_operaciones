@@ -1407,3 +1407,8 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - CI 46724322058: SUCCESS, 60/60 PASS; test 46 confirma archivo parcial con success y test 47 verifica la lista fija de diez recursos.
 - Code Review aprobado tras comparar runtime test con respaldo 16d501eae5575c0561170b0511ad6cfbd223db0c.
 - H-121 confirmado solo en mock; sin cambios productivos. Siguiente: GOS-DATA-25 updateStatistics.
+
+
+## [2026-12-01] — GOS-DATA-25 / H-122 updateStatistics
+- Añadidas dos pruebas mock: reintento idéntico incrementa Cantidad y distintas Zona/Servicio se mezclan por clave incompleta.
+- Sin cambios productivos ni acceso a datos reales. CI/Review pendientes.

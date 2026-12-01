@@ -2531,3 +2531,12 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - H-121 confirmado en mock: el backup puede informar success con una tabla omitida. Los 18 recursos fuera de la lista fija no se incluyen; restauración y Drive real no probados.
 - GitHub Pages build/deployment pendiente de confirmación; no se desplegó Apps Script.
 - Siguiente: GOS-DATA-25 — caracterizar updateStatistics ante reintentos/duplicados y su ausencia de clave idempotente, sin cambios productivos.
+
+
+## GOS-DATA-25 — updateStatistics, caracterización añadida
+- HEAD de partida: f9313972ecd84b94cff8d59cbcd134eff42531b0; rama v1_work.
+- H-122: handler agrega por Marca/Modelo/Técnico/Tipo Trabajo, sin eventId/idempotencyKey; una repetición incrementa Cantidad. Zona/Servicio no participan en la clave y conservan valores del primer registro.
+- Confirmado estáticamente: handleUpdateStatistics solo aparece en su definición y dispatcher; updateStatistics no tiene otro consumidor interno en gos-core.js ni referencia literal en los archivos frontend inventariados.
+- Se añadieron dos pruebas runtime mock: reintento idéntico duplica el conteo y combinación igual con distinta Zona/Servicio se fusiona en la primera fila.
+- Solo se modifica tests/gos/runtime-characterization.test.js; no se cambia el handler ni datos reales.
+- CI/Code Review pendientes. Siguiente: npm test y revisión de diff; luego estudiar getAgendaConfig/bootstrap indirecto.

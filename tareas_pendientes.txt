@@ -2043,3 +2043,15 @@ GOS-DATA-24 — RESULTADO CI Y CODE REVIEW (2026-12-01)
 - Code Review aprobado: se comprobó que el fallo de lectura se absorbe, se registra warning, el archivo se guarda y la respuesta permanece success aunque Clientes no aparezca en el JSON.
 - H-121 confirmado en harness mock. No se valida Drive/Sheets real ni restauración. GOS-DATA-24 queda CARACTERIZADA; correctivo productivo pendiente F-33.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-25 — UPDATESTATISTICS SIN IDEMPOTENCIA / CLAVE INCOMPLETA (2026-12-01)
+================================================================================
+- [CARACTERIZACIÓN TEST-ONLY IMPLEMENTADA; CI/REVIEW PENDIENTES] H-122: updateStatistics usa Marca, Modelo, Técnico y Tipo Trabajo como clave de agregación; no recibe ID de evento ni clave de idempotencia.
+- Repetir exactamente la misma petición incrementa Cantidad otra vez; un reintento tras timeout puede contar dos veces la misma operación.
+- Zona y Servicio se guardan al insertar, pero no participan en la búsqueda de la fila ni se actualizan al encontrar coincidencia. Dos operaciones con la misma combinación de cuatro campos y distinta zona/servicio se mezclan y conservan los primeros valores.
+- Se añadieron dos pruebas runtime mock: reintento idéntico y mezcla de zona/servicio.
+- La acción no tiene llamada literal localizada en los 21 archivos frontend revisados y no tiene llamada interna adicional en gos-core.js; consumidores externos no verificados.
+- Alcance test-only; no modificar backend ni datos reales. Correctivo F-33: definir evento/clave de agregación y política de dimensiones; idempotencia simple y actualización coherente del resumen.
+================================================================================
