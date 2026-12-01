@@ -1562,3 +1562,12 @@ Las versiones previas íntegras se conservan como blobs Git en el HEAD padre c63
 - Actualizados Auditoria.txt, tareas_pendientes.txt, ChangesLogs.txt y contexto_personal_GOS.md; checkpoint siguiente commit.
 - No código funcional ni runtime. Gate 0/F-33 abiertos.
 - Próximo: inventario restante de consumidores, estados, notificaciones/observabilidad y consolidación Gate 0.
+
+
+### Revalidación Gate 0 — FSM/notificaciones/automatismos (2026-12-01)
+- Revisados updateOrderStatus, expire drafts, delays, reassign, sendNotification y logToSheet.
+- Hallazgos: transición sin FSM/idempotencia, payload actor, historial repetido, efectos secundarios, getOrders mutador, expiración eliminación, notificaciones/reassign susceptibles a repetición/concurrencia, logger actor fijo.
+- Vinculado a FSM/GOS-RV-022/023/065 y tareas existentes, no duplicados.
+- Actualizados Auditoria.txt, tareas_pendientes.txt, ChangesLogs.txt y contexto_personal_GOS.md; checkpoint siguiente commit.
+- Sin cambios funcionales ni runtime; Gate 0/F-33 abierto.
+- Próximo: consolidar matriz/expedientes y validar cobertura restante.
