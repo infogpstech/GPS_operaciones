@@ -960,3 +960,10 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Localizadas las acciones doPost y 49 funciones handlers/utilidades en gos-core.js; mapeadas tablas y efectos secundarios principales.
 - Registradas tareas de autorización por acción, integridad multi-hoja, idempotencia, separación de comandos/consultas y migración de usuarios externos.
 - Sin cambios funcionales ni pruebas runtime.
+
+
+[2026-12-01] Auditoría estática de operaciones críticas F-33
+- Añadido auditoria_operaciones_criticas_integridad_F33_2026-12-01.md.
+- Revisados doPost, recepción, createOT/saveOTDetails, archivado, deleteUser, lock/unlockSlot y BackupManager.
+- Registrados bloqueos por actor manipulable, escritura multi-hoja parcial, campos mutables sin lista blanca, archivado no atómico, liberación de cupos sin propietario y backup incompleto.
+- Sin cambios funcionales ni pruebas runtime.
