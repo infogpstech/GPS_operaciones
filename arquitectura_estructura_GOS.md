@@ -31,7 +31,7 @@ Registrar aquí el árbol real de directorios y archivos de la aplicación, agru
 
 ## 2. Inventario de hojas de cálculo
 
-Inventariar la hoja real utilizada por GOS, incluyendo cada pestaña (hoja), su nombre exacto, columnas, orden, cantidad de columnas, tipo/formato, significado, ejemplo no sensible, reglas de validación y módulos que consumen o escriben. Este inventario está pendiente de auditoría; no se presupone ninguna hoja ni esquema.
+Inventariar la hoja real utilizada por GOS, incluyendo cada pestaña (hoja), su nombre exacto, columnas, orden, cantidad de columnas, tipo/formato, significado, ejemplo no sensible, reglas de validación y módulos que consumen o escriben. El inventario de código se encuentra conciliado en la tabla siguiente y en el expediente F-33; no equivale a inspección runtime del Spreadsheet ni confirma la existencia real de las pestañas.
 
 | Hoja (nombre exacto) | N.º columnas | Finalidad | Estado |
 |---|---:|---|---|

@@ -45,3 +45,22 @@ Esta matriz convierte el diseño de F-33 en verificaciones aisladas reproducible
 
 ## Gate de liberación
 F-33 no se libera hasta que: (1) inventario y contratos estén completos; (2) todos los tests aislados pasen; (3) pruebas de rollback/restauración pasen; (4) code review y comparación con respaldo concluyan; (5) pruebas runtime en Apps Script se ejecuten con destino verificado y autorización; (6) ningún test escriba en CATALOG ni recurso ajeno. Los puntos 1–5 no se consideran satisfechos por esta matriz.
+
+
+## Ampliación derivada del inventario consolidado de 28 tablas (2026-12-01)
+
+| ID | Subsistema | Caso | Resultado esperado | Bloqueo |
+|---|---|---|---|---|
+| F33-SCH-10 | Conteo/esquema | Conciliar 17 definiciones de initializeSystem, 24 nombres literales, 13 coincidencias y unión de 28 | Inventario validado sin omisiones ni doble conteo | Sí |
+| F33-SCH-11 | ID por tabla | Verificar las 12 tablas sin ID propio/headers y las tablas con ID semánticamente inválido | Cada tabla tiene ID estable propio o una excepción justificada y clave natural única | Sí |
+| F33-SCH-12 | Eventos | Repetir Log_Rendimiento e Historial_Estados con el mismo OI/hito | Cada evento obtiene ID propio e idempotency key; no se duplica | Sí |
+| F33-SCH-13 | Usuarios | Comparar Usuarios local sin headers con Users externo y Usuarios_Sectores | Una única fuente GOS y esquema definido; no fallback silencioso a usuario/sector por defecto | Sí |
+| F33-SCH-14 | Archivo | Inicializar Ordenes_Archivo vacía y archivar/reintentar la misma OI | Encabezados canónicos; archivado idempotente y reversible; no borrar origen hasta verificar copia | Sí |
+| F33-REL-01 | Relaciones OI/OT | Crear OI, OT, recepción, eventos y archivo | FK/cardinalidad correctas; no OT duplicada; recepción/historial enlazados por IDs | Sí |
+| F33-REL-02 | Catálogos | Usar estados, roles, sectores, tipos, servicios, prioridades y turnos | Referencias a IDs/keys válidas; rechazar valores huérfanos | Sí |
+| F33-REL-03 | Personas | Relacionar técnico, cliente, usuario, firma y sector | IDs estables; no usar nombres libres como FK | Sí |
+| F33-BKP-04 | BackupManager | Comparar lista de respaldo contra las 28 tablas/recursos aprobados | Cobertura completa o exclusiones justificadas; fallos parciales hacen fallar el resultado global | Sí |
+| F33-SEED-02 | Seeds | Inicializar Usuarios_Sectores y catálogos con datos vacíos | No crear usuarios/relaciones de demostración; seeds solo de catálogos aprobados | Sí |
+| F33-API-01 | Acciones sin consumidor UI | Invocar mocks de las doce acciones sin consumidor frontend localizado | Cada acción tiene propietario, permiso y contrato; mutaciones denegadas sin actor válido | Sí |
+| F33-API-02 | Triggers | Simular trigger autorizado y ausencia de trigger | Automatismos no dependen de lecturas de usuario; ejecución programada idempotente y auditable | Sí |
+

@@ -1703,3 +1703,19 @@ El inventario identifica encabezados exactos y cuenta columnas, tablas sin encab
 
 El Spreadsheet no fue inspeccionado en runtime; los 28 son nombres de código, no hojas reales verificadas. No se ejecutó código Apps Script, inicializador, mocks ni escrituras. Gate 0/F-33 continúa BLOQUEADO.
 ================================================================================
+
+
+================================================================================
+AMPLIACIÓN DE MATRIZ DE PRUEBAS F-33 — TABLAS/IDs/RELACIONES (2026-12-01)
+================================================================================
+Se ampliaron los casos locales de `matriz_pruebas_F33_Gate0_2026-12-01.md` con:
+- Conciliación 17/24/13/28 de inventario.
+- IDs propios y eventos duplicables.
+- Conflicto Usuarios local vs Users externo y relación Usuarios_Sectores.
+- Inicialización/archivado idempotente de Ordenes_Archivo.
+- FK de OI/OT/recepción/historial y catálogos/personas.
+- Cobertura completa de BackupManager.
+- Exclusión de seeds de demostración.
+- Contratos/permiso de doce acciones sin consumidor UI y triggers.
+Los casos son propuestas de pruebas aisladas, no se han ejecutado. No se cambió código funcional ni se accedió a recursos Google. Gate 0/F-33 sigue BLOQUEADO.
+================================================================================

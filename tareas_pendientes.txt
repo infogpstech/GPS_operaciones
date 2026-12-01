@@ -1608,3 +1608,12 @@ Brechas confirmadas:
 
 No se modifica código funcional ni se ejecutan inicializadores, mocks o recursos reales. GOS-RV-005/F-33 permanece BLOQUEADO.
 ================================================================================
+
+
+================================================================================
+F-33 — AMPLIACIÓN DE MATRIZ DE PRUEBAS (2026-12-01)
+================================================================================
+La matriz `matriz_pruebas_F33_Gate0_2026-12-01.md` ahora incluye F33-SCH-10..14, F33-REL-01..03, F33-BKP-04, F33-SEED-02 y F33-API-01..02.
+Se cubren: conciliación 28 tablas; IDs/eventos; Usuarios local/externo; archivo; FK OI/OT; relaciones de catálogos/personas; backup 28/28; seeds; doce acciones no consumidas por UI y automatismos.
+Todos los casos permanecen pendientes de ejecución en harness mock. No se marcan como implementados. Gate 0/F-33 permanece BLOQUEADO.
+================================================================================

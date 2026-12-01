@@ -1819,3 +1819,10 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Identificados 12 esquemas sin ID propio/encabezados verificables; Usuarios local sin esquema; Ordenes_Archivo sin encabezados; Log_Rendimiento ID reutilizado; relaciones por texto; BackupManager 10/28.
 - Sin cambios funcionales, sin pruebas mock, sin Apps Script, Sheets/Drive ni despliegues.
 - Siguiente paso: completar la matriz handler->tabla->columna->efecto y rastrear todos los índices físicos/semillas; definir ownership, claves y relaciones aprobadas antes de diseñar SchemaRegistry. Gate 0/F-33 sigue BLOQUEADO.
+
+
+## Registro de ampliación — pruebas F-33 y arquitectura (2026-12-01)
+- Actualizada `arquitectura_estructura_GOS.md` para distinguir inventario estático de código y validación runtime.
+- Añadidos casos F33-SCH-10..14, F33-REL-01..03, F33-BKP-04, F33-SEED-02 y F33-API-01..02 a `matriz_pruebas_F33_Gate0_2026-12-01.md`.
+- Actualizados Auditoria.txt, tareas_pendientes.txt, ChangesLogs.txt y contexto_personal_GOS.md.
+- Todos los casos permanecen pendientes de ejecución. Sin cambios funcionales, mocks, Apps Script, Sheets/Drive ni despliegues.

@@ -1041,3 +1041,9 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Actualizada `arquitectura_estructura_GOS.md` con árbol de 115 entradas y conteo estático de tablas.
 - Hallazgos: IDs faltantes/reutilizados, Usuarios sin esquema, Ordenes_Archivo sin encabezados, relaciones por texto, seeds de demostración, BackupManager 10/28.
 - Sin cambios funcionales ni pruebas runtime. F-33 sigue bloqueado.
+
+
+## [2026-12-01] — Ampliación de pruebas F-33
+- Se amplió `matriz_pruebas_F33_Gate0_2026-12-01.md` con 12 casos de tablas, IDs, relaciones, usuarios, archivado, BackupManager, seeds, acciones sin consumidor UI y triggers.
+- Se actualizó `arquitectura_estructura_GOS.md` para distinguir inventario estático de código de inspección runtime.
+- Todos los casos siguen PENDIENTES; no se ejecutaron mocks ni pruebas runtime.

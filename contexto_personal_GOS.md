@@ -217,3 +217,10 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Se corrigió la interpretación: 17 definiciones de initializeSystem + 24 nombres de llamadas literales, con 13 coincidencias, unión 28; cuatro tablas pasan por el bucle dinámico y once no están en initializeSystem.
 - Pendiente: completar mapa handler/columna/efecto, índices posicionales y seeds; no se ha definido SchemaRegistry ni ejecutado tests.
 - Gate 0/F-33 permanece bloqueado.
+
+
+## Continuidad F-33 — pruebas de esquema y relaciones (2026-12-01)
+- Actualizada `arquitectura_estructura_GOS.md` para que no describa como "pendiente de auditoría" el inventario estático ya realizado; sigue sin verificarse el Spreadsheet real.
+- Ampliada `matriz_pruebas_F33_Gate0_2026-12-01.md` con 12 pruebas nuevas sobre 28 tablas, IDs, eventos, usuarios, archivo, FK, BackupManager, seeds, acciones API y triggers.
+- Los casos permanecen propuestos/no ejecutados; el harness no existe todavía.
+- Próximo paso: mapear handler->tabla/columna/índice/efecto y resolver el contrato de usuarios/ownership. F-33 sigue bloqueado.
