@@ -594,3 +594,7 @@
 
 [2026-12-01] — GOS-DATA-85 caracterización runtime
 - Añadida prueba de lockSlot/unlockSlot sin esquema Ordenes: ambos responden success aunque no exista estructura válida; lockSlot añade fila vacía. Sin cambios productivos; CI pendiente.
+
+
+[2026-12-01] — cierre GOS-DATA-85 / inicio DATA-86
+- CI 46774055228 SUCCESS, 163/163 PASS. Comandos slot sin esquema caracterizados. Nueva auditoría de desbloqueo cross-sector.

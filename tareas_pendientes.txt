@@ -3687,3 +3687,16 @@ Ambos comandos usan findOrCreateSheet("Ordenes") sin headers. Caracterizar lockS
 - Test: tests/gos/data85-slot-commands-without-orders-schema-runtime.test.js. Ejecuta lockSlot y unlockSlot con Spreadsheet vacío.
 - Comprueba lockSlot success con Ordenes que contiene una fila vacía sin columnas y hoja Usuarios creada; unlockSlot success con Ordenes vacía sin filas. Locks liberados.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+================================================================================
+GOS-DATA-85 — CIERRE CI (2026-12-01)
+================================================================================
+CI 46774055228 SUCCESS: 163/163 PASS, 0 FAIL, 0 skipped. DATA-85 test 75 PASS. lockSlot/unlockSlot responden success sin esquema Ordenes; lockSlot deja fila vacía. Code Review aprobado; sin cambios productivos.
+
+GOS-DATA-86 — AUDITORÍA INICIAL unlockSlot ENTRE SECTORES
+================================================================================
+Estado: AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.
+Expediente: auditoria_unlockSlot_cross_sector_GOS_DATA86_2026-12-01.md.
+unlockSlot filtra por fecha/hora/ID LOCK y estado, no por usuario ni sector, aunque lockSlot permite reservas por sector. Caracterizar si elimina locks de otros sectores/usuarios. Test-only; sin RBAC backend ni cambios productivos.
+================================================================================

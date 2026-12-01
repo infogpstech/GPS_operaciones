@@ -573,3 +573,10 @@
 - Test: tests/gos/data85-slot-commands-without-orders-schema-runtime.test.js. Ejecuta lockSlot y unlockSlot con Spreadsheet vacío.
 - Comprueba lockSlot success con Ordenes que contiene una fila vacía sin columnas y hoja Usuarios creada; unlockSlot success con Ordenes vacía sin filas. Locks liberados.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-85 — cierre validado
+- CI 46774055228: 163/163 PASS; DATA-85 test 75 PASS. Comandos slot responden success sin esquema Ordenes; lockSlot crea fila vacía.
+
+## GOS-DATA-86 — siguiente
+- Caracterizar si unlockSlot elimina locks de otros usuarios/sectores para misma fecha/hora.

@@ -917,3 +917,11 @@
 - Test añadido: tests/gos/data85-slot-commands-without-orders-schema-runtime.test.js. Ejecuta lockSlot y unlockSlot sin hoja Ordenes ni headers.
 - Assertions: lockSlot responde success pero crea solo fila vacía (0 columnas) y Usuarios; unlockSlot responde success sin filas; ambos locks liberados.
 - Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.
+
+
+## GOS-DATA-85 — cierre validado
+- CI 46774055228 SUCCESS: 163/163 PASS; DATA-85 test 75 PASS. lockSlot/unlockSlot devuelven success aun sin esquema Ordenes; lockSlot deja fila vacía.
+- Code Review aprobado; sin cambios productivos.
+
+## GOS-DATA-86 — siguiente auditoría
+- unlockSlot filtra por fecha/hora/ID LOCK, no por usuario ni sector, mientras lockSlot permite locks por sector. Caracterizar eliminación cross-sector.
