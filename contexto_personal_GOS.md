@@ -209,3 +209,10 @@
 ## GOS-DATA-39 — cambio test-only aplicado
 - Dos pruebas que verifican ausencia de sesión/middleware ahora se llaman baseline policy conformance.
 - Aserciones intactas. Backup previo: 1e1cb93802d8346a02695bb1b2ec92aab721ee94. CI pendiente.
+
+
+## GOS-DATA-39 — cierre
+- Dos títulos de tests de conformidad cambiados de baseline risk marker a baseline policy conformance.
+- CI 46742695563: 87/87 PASS. Pages 46742692573: build SUCCESS; deploy estaba en curso.
+- Code Review aprobado; backup previo 1e1cb93802d8346a02695bb1b2ec92aab721ee94.
+- Sin cambios funcionales ni de seguridad del servidor.

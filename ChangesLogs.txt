@@ -202,3 +202,9 @@
 ## [2026-12-01] — GOS-DATA-39 renombre de pruebas
 - Dos títulos baseline risk marker cambiados a baseline policy conformance, sin alterar aserciones.
 - Backup previo static-audit.test.js: 1e1cb93802d8346a02695bb1b2ec92aab721ee94. CI pendiente.
+
+
+## [2026-12-01] — Cierre GOS-DATA-39
+- Dos tests de static-audit renombrados a baseline policy conformance; sin cambios en aserciones.
+- CI 46742695563: 87/87 PASS. Pages 46742692573: build SUCCESS; deploy pendiente al cierre.
+- Code Review aprobado. Backup previo: 1e1cb93802d8346a02695bb1b2ec92aab721ee94.

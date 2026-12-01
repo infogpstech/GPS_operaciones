@@ -288,3 +288,13 @@
 - Se renombraron únicamente los dos títulos en tests/gos/static-audit.test.js; ninguna aserción cambió.
 - Backup íntegro previo: 1e1cb93802d8346a02695bb1b2ec92aab721ee94.
 - CI y Code Review pendientes.
+
+
+## GOS-DATA-39 — cerrada (2026-12-01)
+- Commit test-only: fda38c9ed47d39015aeaa20c010e8416012828e1.
+- CI 46742695563: SUCCESS, 87/87 PASS, 0 FAIL, 0 skipped.
+- Pages 46742692573: build SUCCESS; deploy en ejecución al registrar el cierre.
+- Backup previo static-audit.test.js: 1e1cb93802d8346a02695bb1b2ec92aab721ee94.
+- Code Review aprobado: solo se cambiaron dos nombres de test; aserciones e implementación intactas.
+- Se eliminaron etiquetas engañosas que llamaban “riesgo” a comportamientos exigidos por la política vigente. GOS-DATA-39 CERRADA.
+- Próximo paso: consolidar Gate 0/F-33, priorizando los correctivos ya caracterizados y sin abrir despliegues reales.

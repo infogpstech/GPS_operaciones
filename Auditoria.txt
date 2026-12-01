@@ -535,3 +535,16 @@ GOS-DATA-39 — CAMBIO TEST-ONLY (2026-12-01)
 - Se cambiaron exclusivamente dos títulos “baseline risk marker” a “baseline policy conformance”.
 - No se alteraron aserciones, importaciones ni producción.
 - Backup previo: 1e1cb93802d8346a02695bb1b2ec92aab721ee94. CI/Review pendientes.
+
+
+================================================================================
+GOS-DATA-39 — CIERRE TRAS CI Y CODE REVIEW (2026-12-01)
+================================================================================
+- Dos tests renombrados en tests/gos/static-audit.test.js: routeAction envía action/payload sin sesión; doPost no valida sesión antes del switch.
+- Las aserciones no cambiaron. Otros risk markers permanecen porque describen problemas reales.
+- CI 46742695563: SUCCESS, 87/87 PASS, 0 FAIL, 0 skipped.
+- GitHub Pages 46742692573: build SUCCESS; deploy estaba en ejecución al registrar el cierre.
+- Backup íntegro previo: 1e1cb93802d8346a02695bb1b2ec92aab721ee94.
+- Code Review manual aprobado: diff limitado a dos nombres de prueba, sin cambios funcionales.
+- Dictamen: GOS-DATA-39 CERRADA. No se implementó sesión ni middleware.
+================================================================================

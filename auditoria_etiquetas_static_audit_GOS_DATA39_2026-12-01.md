@@ -36,3 +36,13 @@ No cambiar expresiones regulares, aserciones, código productivo ni política. E
 ## 5. Dictamen inicial
 
 GOS-DATA-39 elimina una clasificación documental engañosa del harness. No implementa ni solicita autenticación de servidor. Las pruebas restantes que señalan defectos reales conservan sus etiquetas.
+
+
+## Cierre y validación (2026-12-01)
+- Commit: fda38c9ed47d39015aeaa20c010e8416012828e1.
+- Diff: únicamente dos títulos cambiaron de `baseline risk marker` a `baseline policy conformance`; expresiones regulares y aserciones sin cambios.
+- CI 46742695563: SUCCESS, 87/87 PASS, 0 FAIL, 0 skipped.
+- GitHub Pages 46742692573: build SUCCESS; deploy se encontraba en ejecución al registrar este cierre.
+- Backup íntegro previo: 1e1cb93802d8346a02695bb1b2ec92aab721ee94.
+- Code Review manual APROBADO. No se modificó producción, configuración ni mocks.
+- GOS-DATA-39 CERRADA; el harness ahora distingue las verificaciones de conformidad de los riesgos reales pendientes.
