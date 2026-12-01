@@ -667,3 +667,12 @@ GOS-DATA-49 — OT DETAILS E HISTORIAL DE RECEPCIONES (2026-12-01)
 - Test sintético DATA-49 modela OT exacta, lookup OI ambiguo, contradicción, OT ID duplicado y colección de fotos de recepciones múltiples/aislamiento por orden.
 - No se cambió backend; CI no confirmada; no se toca Gate 0/F-33.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-50 — IDENTIFICADORES DE ORDEN DE TRABAJO (2026-12-01)
+================================================================================
+- handleCreateOT se inspeccionó estáticamente: no aparece validación de unicidad del manualOtId antes de registrar. Numeración automática usa base de Configuracion y no verifica si OT-${nextVal} ya existe; el lock de doPost serializa escrituras, pero no corrige un contador desactualizado.
+- Test sintético cubre ID manual duplicado/disponible/vacío, colisión por contador desfasado y base numérica malformada.
+- No se modifica producción ni datos reales; CI sin verificación. Gate 0/F-33 permanece bloqueado.
+================================================================================
