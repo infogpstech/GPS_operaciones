@@ -1576,3 +1576,12 @@ Se creó trazabilidad_operaciones_persistencia_F33_2026-12-01.md con el mapa est
 Hallazgos nuevos: Database no centraliza validación/relaciones/idempotencia; FindOrCreate no reconcilia hojas existentes; getters con efectos laterales; semillas de datos operativos; Historial_Estados sin ID propio visible; relaciones por nombres visibles; BackupManager puede devolver éxito con respaldo parcial; configuración mezcla contadores y rotación; consulta técnica simulada.
 Alcance parcial: falta dispatcher completo, resto de handlers y consumidores frontend/servicios. No se modificó código funcional ni se ejecutaron pruebas o escrituras reales. F-33/Gate 0 continúa BLOQUEADO.
 ================================================================================
+
+
+================================================================================
+INVENTARIO DEL DISPATCHER Y HANDLERS — F-33 (2026-12-01)
+================================================================================
+Se creó inventario_api_handlers_persistencia_F33_2026-12-01.md tras inspección estática de las 3,325 líneas de services/gos/gos-core.js. Se localizaron las acciones del switch doPost y 49 funciones (handlers/utilidades) con recursos y escrituras directas.
+Se amplía el mapa a OI/OT, recepción, usuarios externos, técnicos/sectores, firmas, notificaciones, métricas, disponibilidad, ubicaciones, archivado, Drive y portal. Riesgos: operaciones multi-hoja sin transacción/compensación visible, comandos ejecutados desde getters, CRUD de usuarios en Users externo, operaciones automáticas con side-effects, archivado copia-y-borra, y falta de contratos uniformes de autorización/actor/idempotencia.
+La revisión sigue siendo estática y parcial; no se ejecutaron pruebas ni se validó Apps Script/Sheets/Drive. F-33/Gate 0 continúa BLOQUEADO.
+================================================================================
