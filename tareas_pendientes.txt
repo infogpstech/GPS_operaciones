@@ -1485,3 +1485,13 @@ Dependencia: cierre de inventario F-33 y pruebas aisladas; no iniciar implementa
 - [BLOQUEANTE] unlockSlot: exigir actor autorizado y comprobar propietario/sector del bloqueo antes de eliminarlo.
 - [BLOQUEANTE] BackupManager: cobertura declarativa de todas las tablas, error global si falta una requerida, versión de esquema, integridad y prueba de restauración; validar destino oficial GOS.
 - [PENDIENTE] Normalizar errores devueltos por doPost y evitar exponer detalles internos.
+
+
+[ F-33 / GATE 0 — CONTRATOS FRONTEND/API Y SERVICIOS (2026-12-01) ]
+- [BLOQUEANTE] Trazar todas las llamadas routeAction de main.js, Interfaces/HTML, portal y motores contra doPost y handlers; detectar faltantes y huérfanos.
+- [BLOQUEANTE] Retirar AUTH/WRITE/USERS/FEEDBACK heredados del runtime GOS; solo CATALOG read-only puede ser integración GPSpedia. Diseñar autenticación y usuarios propios GOS.
+- [BLOQUEANTE] Diseñar sesión GOS y actor derivado en servidor; localStorage/AppState/payload no son autoridad de identidad, rol o sector.
+- [BLOQUEANTE] Auditar Interfaces/HTML/portal.html y getClientPortalData: token limitado, caducidad, vinculación OI/OT y minimización de datos.
+- [PENDIENTE] Contrato de errores estructurados y clasificación de reintentos/idempotencia en routeAction.
+- [BLOQUEANTE] Planificar transición de GOS_CORE monolítico a los ocho servicios independientes definidos en arquitectura_servicios_GOS.md, con propietario de datos y contratos interservicio.
+- [PENDIENTE] Crear pruebas de contrato con routeActionMock y backend simulado, sin endpoints/Sheets/Drive productivos.
