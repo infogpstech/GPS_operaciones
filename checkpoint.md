@@ -354,3 +354,10 @@
 - Se añadió tests/gos/data43-migration-simulation.test.js, aislado, sin Apps Script, Sheets/Drive ni handler productivo. Simula resolución de referencias sintéticas y rollback.
 - Pruebas automatizadas locales no disponibles en el entorno; npm test queda en CI de GitHub, resultado pendiente de verificación.
 - No se modificó código productivo ni se aprobaron contratos de esquema. Gate 0/F-33 permanece bloqueado.
+
+
+## GOS-DATA-44 — revisión de cardinalidad y dependencias (2026-12-01)
+- Revisión estática puntual de handlers: createOT, saveOTDetails, getOTDetails, saveVehicleReception, getVehicleHistory, getUserSector, updateUserSector, deleteUser y updateOrderStatus.
+- Expediente auditoria_dependencias_cardinalidad_GOS_DATA44_2026-12-01.md registra riesgos de cardinalidad, referencias cruzadas, recepciones múltiples, VIN y usuario textual.
+- Test sintético tests/gos/data44-cardinality-characterization.test.js, sin runtime real.
+- CI no comprobado aún. Sin producción, Sheets/Drive ni deployments. Gate 0/F-33 continúa bloqueado.
