@@ -1729,3 +1729,10 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 - CI run 46694084482: 24/24 PASS, 0 FAIL, 0 skipped.
 - Alcance restringido a harness Node/mocks. No certifica Apps Script ni autorización.
 - [PENDIENTE] Extender el test a excepciones internas y fallos de liberación usando mocks controlados; separar caracterización de criterios de aceptación.
+
+
+[ GOS-RV-026 — CARACTERIZACIÓN lockSlot (2026-12-01) ]
+- [IMPLEMENTADA — CARACTERIZACIÓN MOCK/CI] Se registra respuesta success del handler lockSlot en fixture vacía/incompleta y liberación del lock por doPost.
+- CI inicial del supuesto incorrecto: 24/25 FAIL en una prueba; se documentó y corrigió la expectativa.
+- CI de confirmación run 46694430738: 25/25 PASS.
+- [PENDIENTE/BLOQUEANTE F-33] Validar headers, actor, sector y propiedad de reserva; el resultado mock no constituye aceptación funcional.
