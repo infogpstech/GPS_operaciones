@@ -1373,3 +1373,39 @@ Test-only; no introducir allowlist ni modificar frontend/backend/mocks compartid
 - Test: tests/gos/data73-save-ot-details-identity-mutation-runtime.test.js. Envía ID y OI_ID en updates de saveOTDetails.
 - Comprueba respuesta success y modificación de ID primario y referencia OI en la fila OT; lock liberado.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-73 — cierre CI y Code Review (2026-12-01)
+- Commit de prueba: f2f4da931def3382d989b2b881c3f6e42eb286d1.
+- CI GOS static audit 46770242127 SUCCESS: 154/154 PASS, 0 FAIL, 0 skipped. DATA-73 aparece como test 66 PASS.
+- Code Review manual: APROBADO. El test demuestra que saveOTDetails acepta cambios de ID y OI_ID y devuelve success; solo se modifica test y documentación. El consumidor UI localizado no envía estos campos, pero el endpoint backend los acepta.
+- H-SAVE-OT-IDENTITY-MUTABLE confirmado en harness. DATA-73 CARACTERIZADA/VALIDADA EN CI, NO CORREGIDA EN PRODUCCIÓN. Gate 0/F-33 y Beta pendientes.
+
+
+# Auditoría GOS-DATA-74 — cambio directo de estado OT mediante saveOTDetails (2026-12-01)
+
+## 1. Objetivo
+Caracterizar si saveOTDetails permite cambiar Estado de OT directamente, sin pasar por handleUpdateOrderStatus ni generar el historial de transición correspondiente.
+
+## 2. Evidencia estática
+- handleSaveOTDetails acepta cualquier clave presente en headerMap y ejecuta setValue; Estado es una columna de Ordenes_Trabajo.
+- La acción updateOrderStatus es la ruta separada que actualiza Ordenes y agrega Historial_Estados, además de lógica secundaria en ciertos estados.
+- saveOTDetails no llama handleUpdateOrderStatus, no crea historial y no valida un conjunto de transiciones/estados.
+- El consumidor frontend localizado usa saveOTDetails para firmas/fecha, no para Estado; el endpoint backend genérico permite aun así enviar Estado.
+- La matriz FSM sigue siendo propuesta pendiente de aprobación; esta prueba caracteriza el bypass de ruta, no determina por sí sola qué transiciones son válidas.
+
+## 3. Diseño
+- Preparar OI sintética en estado Pendiente y OT vinculada en estado Recepción.
+- Enviar saveOTDetails con updates.Estado = Finalizada.
+- Comprobar API success, Estado OT cambiado, OI sin cambio y ausencia de Historial_Estados.
+- No invocar updateOrderStatus ni modificar producción.
+
+## 4. Restricciones
+Test-only; sin cambios productivos/mocks compartidos/servicios reales/Beta. No inventar FSM ni clasificar una transición como inválida sin contrato aprobado. Gate 0/F-33 bloqueado.
+
+## 5. Criterios
+1. Cambio directo de Estado reproducible.
+2. Divergencia OI/OT e historial comprobada por separado.
+3. CI PASS, diff limitado y Code Review aprobado.
+
+**Estado:** AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.

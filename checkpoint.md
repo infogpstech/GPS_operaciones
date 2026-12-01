@@ -736,3 +736,13 @@
 - Test añadido: tests/gos/data73-save-ot-details-identity-mutation-runtime.test.js. Cambia ID y OI_ID a través del endpoint genérico.
 - Assertions: API success, ambos campos modificados, otros detalles sin cambio y LockService liberado.
 - Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.
+
+
+## GOS-DATA-73 — cierre y siguiente tarea (2026-12-01)
+- CI 46770242127 SUCCESS: 154/154 PASS, 0 FAIL, 0 skipped; DATA-73 test 66 PASS.
+- Code Review aprobado. saveOTDetails permite modificar ID y OI_ID y devuelve success; el frontend localizado no usa esos campos. Sin cambios productivos.
+- DATA-73 CARACTERIZADA/VALIDADA EN CI; Gate 0/F-33 y Beta pendientes.
+
+## GOS-DATA-74 — auditoría inicial
+- saveOTDetails permite cambiar Estado OT directamente sin pasar por updateOrderStatus, generar Historial_Estados ni sincronizar Estado OI.
+- Expediente: auditoria_cambio_estado_OT_saveOTDetails_GOS_DATA74_2026-12-01.md. Siguiente: test runtime de cambio de Estado y efectos asociados.

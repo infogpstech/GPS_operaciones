@@ -421,3 +421,11 @@
 - Test: tests/gos/data73-save-ot-details-identity-mutation-runtime.test.js. Envía ID y OI_ID en updates de saveOTDetails.
 - Comprueba respuesta success y modificación de ID primario y referencia OI en la fila OT; lock liberado.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-73 — cierre validado (2026-12-01)
+- CI 46770242127: 154/154 PASS; DATA-73 test 66 PASS. Code Review aprobado.
+- Confirmado que saveOTDetails permite cambiar ID/OI_ID; sin cambios productivos.
+
+## GOS-DATA-74 — siguiente auditoría
+- Caracterizar cambio directo de Estado OT sin historial ni sincronización de OI por saveOTDetails.

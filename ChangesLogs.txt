@@ -482,3 +482,10 @@
 
 [2026-12-01] — GOS-DATA-73 caracterización runtime
 - Añadida prueba que confirma que saveOTDetails permite modificar ID y OI_ID, cambiando identidad y vínculo OT/OI. Sin cambios productivos; CI pendiente.
+
+
+[2026-12-01] — cierre GOS-DATA-73
+- CI 46770242127 SUCCESS, 154/154 PASS. Confirmada modificación de ID/OI_ID mediante saveOTDetails. Sin cambios productivos.
+
+[2026-12-01] — inicio GOS-DATA-74
+- Auditoría detecta que saveOTDetails admite Estado y evita el flujo updateOrderStatus; se caracteriza divergencia OI/OT e historial.
