@@ -2906,3 +2906,11 @@ GOS-DATA-53 — CONCORDANCIA OI/OT EN RECEPCIÓN
 - Expediente: auditoria_concordancia_recepcion_OT_GOS_DATA53_2026-12-01.md (commit a89d821275bc3984e513101dcf4fc1a5a345013e).
 - El handler acepta orderId de una OI y otId de otra, actualizando la OT no relacionada. CI pendiente; sin corrección productiva.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-53 — CIERRE CI
+================================================================================
+- CI 46763752121 SUCCESS: 134/134 PASS, 0 FAIL. Caso runtime DATA-53 incluido.
+- Falta validación OI_ID de la OT en handleSaveVehicleReception; confirmado en harness. No se corrige producción por Gate 0/F-33.
+================================================================================
