@@ -1633,3 +1633,10 @@ AUDITORÍA DE FILTRADO SECTORIAL, SESIÓN Y RENDERIZADO DINÁMICO (2026-12-01)
 ================================================================================
 Creado auditoria_aislamiento_sectorial_renderizado_GOS_2026-12-01.md. Se confirma que getOrders, getTechnicians, getClients y getSavedLocations devuelven conjuntos completos sin autorización sectorial en backend; el filtrado de órdenes se realiza en cliente y la agenda almacena respuesta completa en IndexedDB. Se observaron datos dinámicos interpolados mediante innerHTML en ubicaciones, técnicos y órdenes. localStorage restaura un objeto de usuario no verificable y routeAction no adjunta sesión GOS validable. Se registran H-104 a H-108 / GOS-RV-082 a GOS-RV-086. Además, el selector de técnico calcula score pero termina escogiendo el último técnico elegible o el primero como fallback, sin garantizar elegibilidad del fallback. Solo inspección estática; no se ejecutaron mocks, despliegues ni pruebas reales.
 ================================================================================
+
+
+================================================================================
+AUDITORÍA DE AUTORIZACIÓN POR ACCIÓN Y LÍMITES DE CONFIANZA (2026-12-01)
+================================================================================
+Creado auditoria_autorizacion_acciones_GOS_2026-12-01.md. Hallazgos H-109 a H-116/GOS-RV-087 a GOS-RV-094: dispatcher sin guard central de sesión; cambio de contraseña omite currentPassword si no se envía; edición/lectura OT sin allowlist/alcance; agenda e indisponibilidad confían en sector/técnico/username del payload; firmas sin ownership; métricas e historial de viajes sin autorización sectorial; ubicaciones aceptan división cliente; reasignación de técnico y configuración sin autorización visible. Solo inspección estática, sin mocks, despliegue ni cambio funcional.
+================================================================================
