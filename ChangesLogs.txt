@@ -996,3 +996,10 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Definido criterio para marcar tareas IMPLEMENTADAS: pruebas locales aplicables, comparación manual contra respaldo y Code Review aprobados; deployment pendiente queda explícito como BETA PENDIENTE.
 - Incorporada regla de buscar alternativas seguras ante bloqueos de GitHub Actions, CLI o Node.js sin reducir controles.
 - Solo documentación; no se modificó código funcional ni se desplegaron servicios.
+
+
+## [2026-12-01] — Auditoría de aislamiento sectorial y renderizado dinámico
+- Creado auditoria_aislamiento_sectorial_renderizado_GOS_2026-12-01.md.
+- Registrados H-104 a H-108/GOS-RV-082 a GOS-RV-086: filtros sectoriales ausentes en handlers de listados, datos de órdenes filtrados solo en cliente, caché IndexedDB no segmentada, sesión basada en localStorage, y sinks innerHTML con datos dinámicos.
+- Detectado riesgo adicional en selector de técnico: score no determina la selección y fallback no garantiza elegibilidad.
+- Solo documentación; sin cambios funcionales ni pruebas/deployments.
