@@ -373,3 +373,9 @@
 
 ## GOS-DATA-70 — siguiente auditoría
 - Caracterizar claves desconocidas en updates: se omiten y la API puede responder success sin persistirlas.
+
+
+## GOS-DATA-70 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data70-save-ot-details-unknown-fields-runtime.test.js. Comprueba payload mixto (campo válido + clave mal escrita) y payload solo con clave desconocida.
+- Verifica que ambas llamadas responden success; el campo válido se actualiza, la clave desconocida se ignora y la segunda llamada no cambia datos.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.

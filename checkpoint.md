@@ -682,3 +682,9 @@
 ## GOS-DATA-70 — auditoría inicial
 - saveOTDetails ignora claves de updates no presentes en encabezados y devuelve success incluso si no se actualiza campo alguno.
 - Expediente: auditoria_campos_desconocidos_saveOTDetails_GOS_DATA70_2026-12-01.md. Siguiente: test con payload mixto y payload solo desconocido.
+
+
+## GOS-DATA-70 — prueba runtime añadida (2026-12-01)
+- Test añadido: tests/gos/data70-save-ot-details-unknown-fields-runtime.test.js. Ejecuta payload mixto y payload solo con clave desconocida.
+- Assertions: ambas respuestas success; campo válido se persiste; clave desconocida no altera Danos; segunda llamada no cambia fila; dos locks liberados.
+- Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.

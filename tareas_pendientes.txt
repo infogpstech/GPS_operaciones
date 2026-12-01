@@ -3285,3 +3285,9 @@ Restricciones: test-only; sin producción/mocks compartidos/recursos reales/Beta
 Criterios: ambos escenarios reproducibles, CI PASS y Code Review aprobado.
 Expediente: auditoria_campos_desconocidos_saveOTDetails_GOS_DATA70_2026-12-01.md.
 ================================================================================
+
+
+## GOS-DATA-70 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data70-save-ot-details-unknown-fields-runtime.test.js. Comprueba payload mixto (campo válido + clave mal escrita) y payload solo con clave desconocida.
+- Verifica que ambas llamadas responden success; el campo válido se actualiza, la clave desconocida se ignora y la segunda llamada no cambia datos.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.
