@@ -345,3 +345,5 @@
 - static-audit.test.js incluye una prueba documental para DATA-42 que valida la presencia de las 28 tablas y cuatro entidades propuestas y las señales explícitas de no-aprobación; commit c30c1d19947e5fc0b70ab1c6cdc05f02b53cf0ee. CI pendiente de GitHub Actions.
 
 - Ajuste de expectativa en prueba documental DATA-42: el título del gate respetaba mayúscula inicial; commit 0877b52b68b5c9f5d2d1a62c64dc36380c2f478. No se ejecutó localmente; verificación CI no visible aún.
+
+- Segundo ajuste de test documental DATA-42: corregida capitalización de frase de bootstrap; commit ce68cd02f3ee1d6cbe8ee97f07980cf9ed6f6796. No CI visible en la consulta de Actions/statuses.
