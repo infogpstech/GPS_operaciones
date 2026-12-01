@@ -1526,3 +1526,12 @@ Las versiones previas íntegras se conservan como blobs Git en el HEAD padre c63
 - Auditoria.txt, tareas_pendientes.txt, ChangesLogs.txt y contexto_personal_GOS.md actualizados; este checkpoint se registra en commit siguiente.
 - No se modificó código funcional, datos ni recursos Google; no se ejecutaron pruebas runtime.
 - Gate 0 abierto; F-33 bloqueado. Próximo paso: continuar la revalidación de consumidores históricos restantes contra evidencia y pruebas.
+
+
+### Revalidación Gate 0 — Reportes, desempeño y horas extra (2026-12-01)
+- Revisados main.js y services/gos/gos-core.js: handleGenerateReport, renderMetricasTab, renderDesempenoTab, handleGetTechnicianMetrics, handleGetOvertimeReport y utilidades.
+- Hallazgos: alcance sector/actor backend no visible; horas extra usa requestorUsername payload; eventos no ordenados/validación terminal insuficiente; atribución por asignación actual; ambigüedad de periodo; UTC/local; persistencia mensual con chequeo amplio y error de guardado capturado.
+- Asociado a tareas existentes GOS-RV-023/031/049/050/040/045/081 y FSM/idempotencia; no duplicados.
+- Auditoria.txt, tareas_pendientes.txt, ChangesLogs.txt y contexto_personal_GOS.md actualizados. Checkpoint se registra en siguiente commit.
+- No código funcional ni pruebas runtime/Google resources. Gate 0/F-33 abiertos.
+- Próximo paso: Portal/QR, recepción, caché/sector y consumidores restantes.
