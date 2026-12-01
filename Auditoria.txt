@@ -2020,3 +2020,13 @@ GOS-RV-051 — AUDITORÍA: ARGUMENTO DE TIMEOUT waitLock (2026-12-01)
 - Alcance: añadir waitTimeouts al mock y aserciones para acción protegida (10000) y consulta exenta (ninguna llamada). Sin cambios productivos.
 - Respaldo: HEAD 32f41c34465efc36976f2d7f8db5365d81f7c03c; conservar blobs originales de mock y test antes de modificar.
 ================================================================================
+
+
+================================================================================
+GOS-RV-051 — IMPLEMENTACIÓN DE REGISTRO DE TIMEOUT waitLock (2026-12-01)
+================================================================================
+- El mock registra el argumento de cada waitLock en lockState.waitTimeouts.
+- Las pruebas runtime verifican 10000 ms para lockSlot y fallo de adquisición, y lista vacía para getTechnicalConsultation exenta.
+- Archivos: tests/gos/mocks/apps-script.js y tests/gos/runtime-characterization.test.js. Sin cambios productivos.
+- Respaldos: ccacd51cf180118c54926814fe0a38eb3aee3390 y 23eef7392261b487247b7453ae7cd5e663d67cab. CI/Code Review pendientes.
+================================================================================

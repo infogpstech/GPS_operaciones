@@ -1772,5 +1772,5 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 
 
 [ GOS-RV-051 — VERIFICACIÓN DEL TIMEOUT DE LOCKSERVICE (2026-12-01) ]
-- [EN IMPLEMENTACIÓN] Registrar argumentos waitLock en el mock y verificar 10000 ms para lockSlot, y cero invocaciones para getTechnicalConsultation.
+- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Mock registra waitTimeouts; pruebas verifican 10000 ms en acción protegida y cero llamadas para getTechnicalConsultation. Respaldo: ccacd51cf180118c54926814fe0a38eb3aee3390, 23eef7392261b487247b7453ae7cd5e663d67cab.
 - Alcance de caracterización del contrato; no es prueba de latencia/concurrencia real. No modificar backend.

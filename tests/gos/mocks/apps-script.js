@@ -160,7 +160,7 @@ function createAppsScriptEnvironment(source, options = {}) {
     GPSPEDIA_SPREADSHEET_ID: 'LEGACY_USERS_TEST',
     ROOT_FOLDER_ID: 'DRIVE_TEST'
   };
-  const lockState = { waitAttempts: 0, acquired: 0, releaseAttempts: 0, released: 0 };
+  const lockState = { waitAttempts: 0, waitTimeouts: [], acquired: 0, releaseAttempts: 0, released: 0 };
   const logs = [];
 
   const context = {
@@ -178,8 +178,9 @@ function createAppsScriptEnvironment(source, options = {}) {
     },
     LockService: {
       getScriptLock: () => ({
-        waitLock: () => {
+        waitLock: (timeout) => {
           lockState.waitAttempts++;
+          lockState.waitTimeouts.push(timeout);
           if (options.lockWaitError) throw new Error(String(options.lockWaitError));
           lockState.acquired++;
         },

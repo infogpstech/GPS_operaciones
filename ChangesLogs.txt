@@ -1163,3 +1163,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## [2026-12-01] — GOS-RV-051 guard LockService corregido
 - CI inicial 30/31 por regex doblemente escapada; corrección documentada. Confirmación run 46697254994: SUCCESS, 31/31 PASS. Code Review aprobado, sin cambios productivos.
+
+
+## [2026-12-01] — GOS-RV-051 timeout waitLock
+- Mock registra el argumento waitLock; pruebas verifican 10000 ms para lockSlot y cero invocaciones para getTechnicalConsultation. CI/Code Review pendientes.

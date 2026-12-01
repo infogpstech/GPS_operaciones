@@ -2135,3 +2135,9 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - HEAD de entrada: 32f41c34465efc36976f2d7f8db5365d81f7c03c.
 - doPost usa waitLock(10000); el mock actual no registra argumentos. Se añadirá registro y aserciones para ruta protegida y consulta exenta.
 - Solo mock/tests; no se cambia backend ni se afirma concurrencia real.
+
+
+## Implementación — timeout waitLock GOS-RV-051
+- Mock registra waitTimeouts; pruebas comprueban timeout de 10000 ms en ruta protegida y cero llamadas en getTechnicalConsultation.
+- Respaldos de mock/test: ccacd51cf180118c54926814fe0a38eb3aee3390 y 23eef7392261b487247b7453ae7cd5e663d67cab.
+- CI/Code Review pendientes; sin cambios productivos ni medición de tiempo real.

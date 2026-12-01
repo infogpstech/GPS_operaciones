@@ -312,3 +312,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## GOS-RV-051 — guard estático LockService corregido (2026-12-01)
 - Regex corregidas tras CI inicial 30/31. CI confirmatorio 46697254994: 31/31 PASS; Code Review aprobado. Solo pruebas, sin cambios productivos.
+
+
+## GOS-RV-051 — timeout waitLock (2026-12-01)
+- Mock/test ampliados para verificar el argumento 10000 ms y la ruta exenta sin llamadas. CI/Code Review pendientes; no es concurrencia real.

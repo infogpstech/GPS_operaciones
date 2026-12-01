@@ -136,6 +136,7 @@ test('runtime characterization: lockSlot empty fixture returns success and relea
   assert.equal(response.status, 'success');
   assert.equal(env.lockState.acquired, 1);
   assert.equal(env.lockState.released, 1);
+  assert.deepEqual(env.lockState.waitTimeouts, [10000]);
 });
 
 test('runtime characterization: doPost stops dispatch when ScriptLock acquisition fails', () => {
@@ -146,6 +147,7 @@ test('runtime characterization: doPost stops dispatch when ScriptLock acquisitio
   assert.equal(response.status, 'error');
   assert.equal(response.message, 'synthetic lock timeout');
   assert.equal(env.lockState.waitAttempts, 1);
+  assert.deepEqual(env.lockState.waitTimeouts, [10000]);
   assert.equal(env.lockState.acquired, 0);
   assert.equal(env.lockState.releaseAttempts, 0);
   assert.equal(env.lockState.released, 0);
@@ -185,6 +187,7 @@ test('runtime characterization: doPost does not attempt ScriptLock release when 
   const response = JSON.parse(output.getContent());
   assert.equal(response.status, 'error');
   assert.equal(env.lockState.waitAttempts, 0);
+  assert.deepEqual(env.lockState.waitTimeouts, []);
   assert.equal(env.lockState.acquired, 0);
   assert.equal(env.lockState.releaseAttempts, 0);
   assert.equal(env.lockState.released, 0);
