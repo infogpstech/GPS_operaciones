@@ -3094,3 +3094,11 @@ Restricciones: test-only; no modificar producción/mocks compartidos; no usar se
 Criterios: inyección en segunda escritura, valores parciales comprobados, CI PASS y Code Review aprobado.
 Expediente: auditoria_escritura_parcial_OT_recepcion_GOS_DATA64_2026-12-01.md.
 ================================================================================
+
+
+## GOS-DATA-63 — cierre CI y Code Review (2026-12-01)
+- Commit inicial de prueba: cbcf0ef81631e68e2e05192e83d877f8e910e5f0. CI 46767475100 FAILURE: 143/144 PASS por mock de prueba incompleto (getRange no conservaba getValues).
+- Corrección test-only: e3d42b0a5b092d5cd20f3cccf5d38ee53dd35fc0 preserva FakeRange y reemplaza únicamente setValue; no se alteraron assertions.
+- CI final GOS static audit 46767705443 SUCCESS: 144/144 PASS, 0 FAIL, 0 skipped; DATA-63 aparece explícitamente como test 56 PASS.
+- Code Review manual: APROBADO. El test confirma fallo localizado en setValue OT, recepción y OI persistidas, OT sin cambios, historial y Auditoria presentes, diagnóstico capturado y lock liberado. No modifica producción ni mocks compartidos.
+- H-RECEPTION-OT-PARTIAL confirmado en harness. DATA-63 CARACTERIZADA/VALIDADA EN CI, NO CORREGIDA EN PRODUCCIÓN. Gate 0/F-33 y Beta siguen pendientes.

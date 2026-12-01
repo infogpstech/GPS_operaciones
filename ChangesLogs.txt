@@ -375,3 +375,7 @@
 
 [2026-12-01] — auditoría inicial GOS-DATA-64
 - Identificada ausencia de rollback entre las cuatro escrituras OT del handler de recepción. Se documenta escenario de fallo en segunda escritura tras actualizar Fotos; prueba pendiente después del cierre DATA-63.
+
+
+[2026-12-01] — cierre GOS-DATA-63
+- CI inicial 46767475100 falló por mock incompleto de getRange; corregido preservando FakeRange. CI final 46767705443 SUCCESS, 144/144 PASS. Fallo de escritura OT caracterizado; no se modificó producción.

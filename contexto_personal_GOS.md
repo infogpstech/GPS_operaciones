@@ -283,3 +283,9 @@
 ## GOS-DATA-64 — auditoría pendiente de prueba
 - Riesgo de escritura parcial: OT puede conservar Fotos nuevo y campos Danos/CalidadCheck/Estado antiguos si falla una escritura posterior dentro del bloque de recepción.
 - Próxima caracterización tras cerrar DATA-63; test-only.
+
+
+## GOS-DATA-63 — cierre validado (2026-12-01)
+- CI final 46767705443: 144/144 PASS; DATA-63 test 56 PASS. Code Review aprobado.
+- Mock corregido para preservar getValues al inyectar fallo setValue; la prueba confirma que el catch OT oculta el error y el API devuelve success con OT sin cambios pese a recepción/OI guardadas.
+- No hay corrección productiva ni validación de deployment real.

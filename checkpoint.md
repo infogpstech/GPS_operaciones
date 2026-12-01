@@ -578,3 +578,11 @@
 ## GOS-DATA-64 — auditoría inicial
 - El bloque OT realiza cuatro setValue secuenciales dentro de un try/catch sin compensación. DATA-63 prueba fallo de la primera escritura; DATA-64 cubrirá fallo de la segunda después de que Fotos haya cambiado.
 - Expediente: auditoria_escritura_parcial_OT_recepcion_GOS_DATA64_2026-12-01.md. No implementar hasta cerrar ciclo DATA-63 (CI, revisión y Code Review).
+
+
+## GOS-DATA-63 — cierre validado y siguiente etapa (2026-12-01)
+- CI inicial 46767475100: 143/144 PASS; causa en instrumentación de prueba (getRange sin getValues), no en código productivo. Corregido preservando FakeRange y todas las assertions.
+- CI final 46767705443 SUCCESS: 144/144 PASS, 0 FAIL, 0 skipped; DATA-63 test 56 PASS.
+- Code Review y diff aprobados; sin cambios productivos ni mocks compartidos. Hallazgo confirmado: fallo OT queda absorbido, recepción/OI/historial/Auditoria persisten y API devuelve success mientras OT permanece antigua.
+- DATA-63 CARACTERIZADA/VALIDADA EN CI, no corregida. Gate 0/F-33 y Beta continúan bloqueados/pendientes.
+- Siguiente: DATA-64, inyectar fallo en segunda escritura OT para confirmar persistencia parcial (Fotos nueva y campos posteriores antiguos).
