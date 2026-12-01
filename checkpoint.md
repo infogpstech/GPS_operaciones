@@ -1680,3 +1680,14 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Actualizados Auditoria.txt y tareas_pendientes.txt. Las tareas históricas no se marcaron en bloque como implementadas; se exige revisar evidencia individual antes de cambiar estados.
 - No hubo cambios funcionales, despliegues ni pruebas Beta. Gate 0 permanece BLOQUEADO.
 - Siguiente paso: continuar auditoría de vistas y módulos restantes, clasificar fuentes de datos y sinks dinámicos, revisar filtros sectoriales y acciones con actor declarado; aplicar métodos alternos si una herramienta de GitHub/CLI/Node falla.
+
+
+
+## Continuidad — aislamiento sectorial y renderizado dinámico (2026-12-01)
+- Inspeccionados handlers de órdenes, clientes, técnicos y ubicaciones, el estado de sesión de main.js, routeAction y motores Consultas/Despachador.
+- Creado auditoria_aislamiento_sectorial_renderizado_GOS_2026-12-01.md.
+- Hallazgos H-104 a H-108/GOS-RV-082 a GOS-RV-086: listados completos sin filtro sectorial en backend; filtro de órdenes solo en frontend; agenda conserva datos completos en IndexedDB; localStorage restaura actor manipulable; innerHTML interpola valores de ubicaciones, técnicos y órdenes; ubicaciones no se filtran por división.
+- Hallazgo adicional: getOptimalTechnicianForJob calcula score pero no lo usa y fallback no asegura elegibilidad.
+- No se modificó código funcional ni se ejecutaron pruebas locales, Code Review, comparación de respaldos o despliegues. Casos Beta deben registrarse en pruebas_beta.md al definir implementación.
+- Gate 0/F-33 permanece BLOQUEADO.
+- Siguiente paso: completar clasificación contextual de sinks, revisar acciones restantes y matriz de exposición por recurso/rol; después preparar mocks negativos de aislamiento y XSS.
