@@ -400,3 +400,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## GOS-RV-053 — aserción cross-realm (2026-12-01)
 - Test de agrupación usa Array.from para normalizar el arreglo del VM; CI inicial falló por realm distinto, no por datos. Repetición pendiente.
+
+
+## F33-CONFIG-11 / GOS-RV-053 — verificado (2026-12-01)
+- CI run 46702806440: 45/45 PASS. Comparación cross-realm corregida; Code Review aprobado. Solo test/documentación.

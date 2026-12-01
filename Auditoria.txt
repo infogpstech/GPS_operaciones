@@ -2219,3 +2219,14 @@ GOS-RV-053 — OBSERVACIÓN CI: COMPARACIÓN DE ARREGLO CROSS-REALM (2026-12-01)
 - Corrección: convertir resultado con Array.from antes de comparar. No relajar contenido ni orden y no tocar backend.
 - Respaldo test: blob dbb93b4f110df402f580466b2e23cbbe873bb25e.
 ================================================================================
+
+
+================================================================================
+F33-CONFIG-11 / GOS-RV-053 — RESULTADO CI Y CODE REVIEW (2026-12-01)
+================================================================================
+- CI inicial run 46702601456: 44/45; el fallo fue comparación cross-realm de arreglo, con mismos valores/orden.
+- Corrección: Array.from(result.data.Agenda.Turno), sin relajar aserción.
+- CI confirmatorio run 46702806440: SUCCESS, 45/45 PASS, 0 FAIL, 0 skipped; logs revisados.
+- Code Review aprobado: diff cotejado con respaldo, solo normalización de aserción y documentación. Sin cambios productivos.
+- Comportamiento positivo de agrupación repetida queda caracterizado; no se resuelve pérdida de primer valor falsy.
+================================================================================

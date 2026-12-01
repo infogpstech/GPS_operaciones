@@ -1841,9 +1841,9 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 
 
 [ F33-CONFIG-11 — AGRUPACIÓN DE VALORES REPETIDOS ]
-- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Test positivo confirma que valores repetidos no vacíos se devuelven como arreglo conservando el orden de filas.
-- Complementa F33-CONFIG-09/10: la agrupación funciona para valores truthy, pero no para primer valor falsy.
-- Respaldo test: 96bffe2ef0f8b5a17397848a3d02bcff797674bd.
+- [IMPLEMENTADA — CI/REVIEW APROBADOS] Test positivo confirma que valores repetidos no vacíos se devuelven como arreglo conservando el orden de filas.
+- CI run 46702806440, commit c27f6b5d8269519feeaad9f9fa19d1cab0635b6c: SUCCESS; 45/45 PASS, 0 FAIL, 0 skipped.
+- Code Review aprobado; aserción normalizada con Array.from tras fallo inicial de comparación cross-realm. Sin cambios productivos.
 
 
 [ GOS-RV-053 — CORRECCIÓN DE ASERCIÓN CROSS-REALM ]
