@@ -351,3 +351,11 @@
 - Test: tests/gos/data68-create-ot-append-failure-runtime.test.js. Inyecta fallo solo en appendRow de Ordenes_Trabajo después de reservar el ID automático.
 - Comprueba respuesta error, hoja OT sin fila de datos, contador incrementado, OI sin cambio, historial ausente y lock liberado.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-68 — cierre validado (2026-12-01)
+- CI 46769046668: 149/149 PASS; DATA-68 test 61 PASS. Code Review aprobado.
+- Confirmado consumo de contador OT al fallar appendRow; OT no creada y OI no cambia. No deployment real.
+
+## GOS-DATA-69 — siguiente auditoría
+- Caracterizar escrituras parciales en handleSaveOTDetails cuando falla una de varias actualizaciones de campos.

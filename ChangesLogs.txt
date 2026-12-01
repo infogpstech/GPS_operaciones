@@ -427,3 +427,10 @@
 
 [2026-12-01] — GOS-DATA-68 caracterización runtime
 - Añadida prueba de fallo appendRow OT tras reservar contador automático. API devuelve error, contador queda incrementado, no se crea OT y OI no cambia. Sin cambios productivos; CI pendiente.
+
+
+[2026-12-01] — cierre GOS-DATA-68
+- CI 46769046668 SUCCESS, 149/149 PASS. Confirmado contador OT consumido tras fallo appendRow sin OT insertada. Sin cambios productivos.
+
+[2026-12-01] — inicio GOS-DATA-69
+- Auditoría detecta escritura secuencial sin rollback en saveOTDetails; se caracteriza fallo en segunda actualización.

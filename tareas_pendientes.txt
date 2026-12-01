@@ -3232,3 +3232,27 @@ Expediente: auditoria_fallo_append_OT_GOS_DATA68_2026-12-01.md.
 - Test: tests/gos/data68-create-ot-append-failure-runtime.test.js. Inyecta fallo solo en appendRow de Ordenes_Trabajo después de reservar el ID automático.
 - Comprueba respuesta error, hoja OT sin fila de datos, contador incrementado, OI sin cambio, historial ausente y lock liberado.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-68 — cierre CI y Code Review (2026-12-01)
+- Commit de prueba: 258a1b1df15e8f09497e511100714124ded4c655.
+- CI GOS static audit 46769046668 SUCCESS: 149/149 PASS, 0 FAIL, 0 skipped. DATA-68 aparece como test 61 PASS.
+- Code Review manual: APROBADO. El test falla únicamente appendRow de Ordenes_Trabajo tras reservar contador; verifica API error, OT sin fila de datos, contador 1001, OI Pendiente, historial ausente y lock liberado. Sin cambios productivos ni mocks compartidos.
+- H-CREATE-OT-COUNTER-CONSUMED confirmado en harness. DATA-68 CARACTERIZADA/VALIDADA EN CI, NO CORREGIDA EN PRODUCCIÓN. Gate 0/F-33 y Beta pendientes.
+
+
+================================================================================
+GOS-DATA-69 — AUDITORÍA INICIAL Y CONVERSIÓN A TAREA (2026-12-01)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; CARACTERIZACIÓN RUNTIME PENDIENTE.
+
+Hallazgo preliminar H-SAVE-OT-PARTIAL:
+- handleSaveOTDetails escribe los campos reconocidos de updates en secuencia y no compensa escrituras previas si falla una posterior.
+- doPost devuelve error al propagarse la excepción, pero el primer campo puede quedar persistido.
+- La tarea se limita a claves reconocidas y a la frontera de persistencia parcial; las claves desconocidas ignoradas requieren análisis contractual separado.
+
+Objetivo: caracterizar fallo en segunda escritura de saveOTDetails y comprobar API/valores por campo/lock.
+Restricciones: test-only, sin producción/mocks compartidos/recursos reales/Beta; Gate 0/F-33 bloqueado.
+Criterios: inyección localizada, estado parcial comprobado, CI PASS y Code Review aprobado.
+Expediente: auditoria_escritura_parcial_saveOTDetails_GOS_DATA69_2026-12-01.md.
+================================================================================

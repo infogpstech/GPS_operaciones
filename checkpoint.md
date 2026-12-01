@@ -656,3 +656,13 @@
 - Test añadido: tests/gos/data68-create-ot-append-failure-runtime.test.js. Falla únicamente appendRow OT después de actualizar Counter_OT.
 - Assertions: respuesta error, OT solo con encabezado, contador 1001, OI Pendiente, historial ausente y LockService liberado.
 - Solo test nuevo y registros; sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-68 — cierre y siguiente tarea (2026-12-01)
+- CI 46769046668 SUCCESS: 149/149 PASS, 0 FAIL, 0 skipped; DATA-68 test 61 PASS.
+- Code Review aprobado. Fallo de appendRow OT deja contador incrementado, OT sin fila y OI sin cambio; API devuelve error. Sin cambios productivos.
+- DATA-68 CARACTERIZADA/VALIDADA EN CI, no corregida en producción. Gate 0/F-33/Beta pendientes.
+
+## GOS-DATA-69 — auditoría inicial
+- handleSaveOTDetails realiza setValue secuenciales sin rollback; un fallo posterior puede dejar campos anteriores persistidos aunque doPost responda error.
+- Expediente: auditoria_escritura_parcial_saveOTDetails_GOS_DATA69_2026-12-01.md. Siguiente: test con fallo en segunda escritura y verificación de estado parcial.
