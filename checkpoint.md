@@ -2221,4 +2221,12 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 
 ## Implementación — F33-SEED-05 relaciones demostrativas
 - Test añadido: initializeSystem agrega tres mappings de usuario-sector predeterminados a hoja vacía.
-- Respaldo del test: blob 1c016391eb3f1356997a8eec19a05294c1e5f3ae. CI/Review pendientes; se trata como riesgo de contaminación de datos, no como comportamiento aceptado.
+- Respaldo del test: blob 1c016391eb3f1356997a8eec19a05294c1e5f3ae.
+- CI run 46700665281: SUCCESS, 39/39 PASS, 0 FAIL, 0 skipped.
+- Code Review aprobado, solo test/documentación. Se mantiene como riesgo de contaminación, no como comportamiento aceptado.
+
+
+## Resultado y Code Review — F33-SEED-05 Usuarios_Sectores
+- CI run 46700665281, commit cbf8771c4299ec5df5c83adc86536cffcdd45ee3: SUCCESS, 39/39 PASS, 0 FAIL, 0 skipped.
+- Se confirma que el bootstrap añade tres asociaciones usuario-sector demostrativas en una hoja vacía sin comprobar existencia/identidad de los usuarios.
+- Code Review aprobado; diff test-only. Riesgo de relaciones huérfanas o asociaciones no autorizadas permanece abierto. No se ejecutó en Sheets real.

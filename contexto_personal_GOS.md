@@ -360,3 +360,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## F33-SEED-05 — Usuarios_Sectores (2026-12-01)
 - Test caracteriza inserción de tres relaciones usuario-sector demostrativas en bootstrap. CI/Review pendientes; riesgo de relaciones huérfanas/ownership.
+
+
+## F33-SEED-05 — verificado (2026-12-01)
+- CI run 46700665281: 39/39 PASS; Code Review aprobado. Bootstrap mock inserta asociaciones demostrativas sin verificar identidad; no validar/usar en producción.
