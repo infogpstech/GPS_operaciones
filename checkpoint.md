@@ -1714,3 +1714,14 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - La matriz define perfiles de referencia, permisos atómicos, deny-by-default, reglas de alcance y pruebas locales propuestas. Los permisos no resueltos permanecen condicionados; ocho decisiones de negocio requieren validación histórica antes de codificarse.
 - Sin cambios funcionales, sin pruebas ejecutadas, sin despliegues. Gate 0/F-33 permanece BLOQUEADO.
 - Siguiente: contrastar los permisos condicionados con requisitos históricos y cerrar el inventario completo de acciones del dispatcher; preparar harness mock para autorización y pruebas negativas.
+
+
+## Continuidad — clasificación contextual de sinks XSS y contratos API (2026-12-01)
+- HEAD inicial de esta sesión verificado en GitHub: `32a3d6874378c2698dd6825122f5659ff08ca280`; base `main`: `be1d051e85f2eb296171e88a5b08a6b9144b5dec`.
+- Tras registrar la auditoría `auditoria_clasificacion_sinks_XSS_GOS_2026-12-01.md`, commit documental: `7c486eae86d16f985cb83b8b2958764f1e44c117`.
+- Recuento reproducible de `main.js`: 6,398 líneas y 106 asignaciones a `.innerHTML`. Se corrige el valor histórico 109 en tareas pendientes mediante nota de conciliación, sin borrar historial.
+- Se clasificaron los sinks por fuente y contexto; portal público presenta interpolación directa de campos backend en HTML y atributos, riesgo XSS confirmado como patrón.
+- Inventario del dispatcher: 50 acciones en switch; 62 llamadas `routeAction` en `main.js`, 40 pares servicio/acción únicos (38 GOS_CORE, AUTH/login y CATALOG/getCatalogData). No hay pares GOS_CORE del frontend sin handler; 12 acciones del dispatcher no tienen invocación literal en main.js y requieren rastreo de otros consumidores antes de considerarlas huérfanas.
+- No se modificó código funcional; no se ejecutaron pruebas de navegador/mocks, endpoints, Apps Script ni despliegues.
+- Gate 0/F-33 permanece BLOQUEADO.
+- Próximo paso: completar clasificación de consumidores API en archivos restantes y conciliar los hallazgos de XSS con las tareas GOS-RV-004/GOS-RV-084 existentes; preparar pruebas locales negativas y continuar revalidación histórica.
