@@ -2248,3 +2248,8 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 ## Implementación — F33-SEED-07 Configuracion parcial
 - Test verifica que handleGetSystemConfig omite bootstrap al encontrar un parámetro existente y deja Roles/Sectores ausentes pese a responder success.
 - Respaldo del test: blob 7eb911c5c6c8174fdc632ab060912ae2778ed422. CI/Review pendientes; solo mock.
+
+
+## Implementación — F33-SEED-08
+- Test integrado de fallo/reintento en handleGetSystemConfig: defaults quedan escritos, bootstrap falla y siguiente llamada devuelve success sin reconstruir hojas faltantes.
+- Respaldo test: blob 210d33792150f445b6afb3e34a33c5f31bfac774. CI/Code Review pendientes; solo test.

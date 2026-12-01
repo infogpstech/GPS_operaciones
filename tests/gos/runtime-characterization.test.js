@@ -359,3 +359,25 @@ test('runtime characterization: getSystemConfig skips bootstrap when Configuraci
   assert.equal(env.gos.getSheetByName('Roles'), null);
   assert.equal(env.gos.getSheetByName('Sectores'), null);
 });
+
+test('runtime characterization: getSystemConfig does not retry bootstrap after configuration defaults persist through failure', () => {
+  const env = createAppsScriptEnvironment(core);
+  const originalInsertSheet = env.gos.insertSheet.bind(env.gos);
+  env.gos.insertSheet = (name) => {
+    if (name === 'Prioridades') throw new Error('synthetic bootstrap failure');
+    return originalInsertSheet(name);
+  };
+
+  assert.throws(() => env.context.handleGetSystemConfig(), /synthetic bootstrap failure/);
+  const config = env.gos.getSheetByName('Configuracion');
+  assert.equal(config.getLastRow(), 9);
+  assert.ok(env.gos.getSheetByName('Roles'));
+  assert.ok(env.gos.getSheetByName('Estados'));
+  assert.equal(env.gos.getSheetByName('Prioridades'), null);
+
+  env.gos.insertSheet = originalInsertSheet;
+  const retry = env.context.handleGetSystemConfig();
+  assert.equal(retry.status, 'success');
+  assert.equal(env.gos.getSheetByName('Prioridades'), null);
+  assert.equal(env.gos.getSheetByName('Sectores'), null);
+});

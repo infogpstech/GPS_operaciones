@@ -376,3 +376,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## F33-SEED-07 — Configuracion parcial (2026-12-01)
 - Test mock añadido para detectar que handleGetSystemConfig no repara otras hojas faltantes cuando Configuracion ya tiene datos. CI/Review pendientes.
+
+
+## F33-SEED-08 — fallo/reintento de getSystemConfig (2026-12-01)
+- Prueba mock añadida para el estado parcial persistente después de un fallo de initializeSystem. CI/Review pendientes; sin cambios productivos.

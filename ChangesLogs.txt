@@ -1227,3 +1227,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## [2026-12-01] — F33-SEED-07 Configuracion parcial
 - Test mock añadido para reproducir getter success sin bootstrap de hojas faltantes cuando Configuracion contiene parámetros. CI/Review pendientes.
+
+
+## [2026-12-01] — F33-SEED-08 fallo/reintento del getter de configuración
+- Añadida prueba que evidencia que parámetros iniciales persistidos evitan reintentar bootstrap tras fallo intermedio. CI pendiente; sin cambios productivos.

@@ -2158,3 +2158,14 @@ F33-SEED-07 — AUDITORÍA DE BOOTSTRAP CON CONFIGURACION PARCIAL (2026-12-01)
 - Test mock añadido: Configuracion con header y un parámetro ExistingFlag; handleGetSystemConfig responde success y Roles/Sectores siguen ausentes.
 - Respaldo del test: blob 7eb911c5c6c8174fdc632ab060912ae2778ed422. CI/Code Review pendientes. Sin cambios productivos.
 ================================================================================
+
+
+================================================================================
+F33-SEED-08 — AUDITORÍA DE FALLO Y REINTENTO EN handleGetSystemConfig (2026-12-01)
+================================================================================
+- handleGetSystemConfig inserta ocho parámetros por defecto en Configuracion y después llama initializeSystem.
+- Si initializeSystem falla durante la creación de hojas, Configuracion ya tiene nueve filas incluyendo encabezado. En la llamada siguiente la condición sheet.getLastRow() === 1 es falsa y se omite el bootstrap completo.
+- Test mock inyecta error al crear Prioridades; comprueba que Roles/Estados existen, Prioridades no, Configuracion ya contiene defaults y el segundo getter devuelve success sin reparar Prioridades ni Sectores.
+- Respaldo test: blob 210d33792150f445b6afb3e34a33c5f31bfac774. CI/Code Review pendientes. Riesgo: estado incompleto persistente y éxito aparente.
+- Sin cambios productivos; Gate 0/F-33 continúa bloqueado.
+================================================================================
