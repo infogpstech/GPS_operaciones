@@ -1722,3 +1722,10 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 - Test runtime añadido como marcador de riesgo en harness aislado; no equivale a aceptación.
 - Corregir tras establecer identidad/propiedad de reservas y tests negativos de no-mutación. Gate 0 continúa bloqueado.
 ================================================================================
+
+
+[ GOS-RV-025 — CICLO LOCKSERVICE / HARNESS (2026-12-01) ]
+- [IMPLEMENTADA — VALIDACIÓN MOCK/CI] Caracterización de acción no soportada: doPost adquiere y libera ScriptLock.
+- CI run 46694084482: 24/24 PASS, 0 FAIL, 0 skipped.
+- Alcance restringido a harness Node/mocks. No certifica Apps Script ni autorización.
+- [PENDIENTE] Extender el test a excepciones internas y fallos de liberación usando mocks controlados; separar caracterización de criterios de aceptación.
