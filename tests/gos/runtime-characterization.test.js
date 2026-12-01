@@ -275,3 +275,27 @@ test('runtime characterization: initializeSystem retry skips incomplete sector s
     ['SEC002', 'Tegucigalpa', 'Activo']
   ]);
 });
+
+test('runtime characterization: getNextId repeats identifiers when Configuracion headers are incompatible', () => {
+  const env = createAppsScriptEnvironment(core);
+  const config = env.gos.insertSheet('Configuracion');
+  config.appendRow(['Legacy', 'KeyName', 'CounterValue', 'Status']);
+
+  const first = env.context.getNextId('TEST');
+  const second = env.context.getNextId('TEST');
+  assert.equal(first, second);
+  assert.equal(config.getLastRow(), 3);
+  assert.deepEqual(config.rows.slice(1).map((row) => row[2]), [1, 1]);
+});
+
+test('runtime characterization: getNextId updates only the first duplicate counter key', () => {
+  const env = createAppsScriptEnvironment(core);
+  const config = env.gos.insertSheet('Configuracion');
+  config.appendRow(['Categoría', 'Clave', 'Valor', 'Estado']);
+  config.appendRow(['Sistema', 'Counter_TEST', 4, 'Activo']);
+  config.appendRow(['Sistema', 'Counter_TEST', 9, 'Activo']);
+
+  const nextId = env.context.getNextId('TEST');
+  assert.match(nextId, new RegExp('^TEST-' + new Date().getFullYear() + '-000005$'));
+  assert.deepEqual(config.rows.slice(1).map((row) => row[2]), [5, 9]);
+});

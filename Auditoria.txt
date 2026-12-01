@@ -2088,3 +2088,12 @@ F33-REC-05/06 — AUDITORÍA DE getNextId: ESQUEMA E ÍNDICES DUPLICADOS (2026-1
 - Alcance: dos pruebas mock para reproducir ambos casos. No corregir implementación ni asumir que lock evita duplicados preexistentes.
 - Respaldo: HEAD 8da123343334a0e75baac8a033a39516e45a97a0; conservar blob original del test antes del cambio.
 ================================================================================
+
+
+================================================================================
+F33-REC-05/06 — TESTS DE ESQUEMA Y DUPLICIDAD DE CONTADORES (2026-12-01)
+================================================================================
+- Añadidos tests runtime para Configuracion con encabezados incompatibles: getNextId no encuentra Counter_TEST, añade dos filas con valor 1 y devuelve dos veces el mismo identificador.
+- Añadido test con dos filas Counter_TEST: getNextId actualiza solo la primera (4 -> 5) y deja la segunda en 9, sin detectar duplicidad.
+- Respaldo del test: blob b42b596daed545b9b996ca1be1644924aa2a4a55. CI/Code Review pendientes. Solo mock; sin cambios productivos.
+================================================================================

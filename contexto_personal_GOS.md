@@ -336,3 +336,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## F33-REC-03/04 — verificado (2026-12-01)
 - CI run 46699370928: 34/34 PASS; Code Review aprobado. Test mock confirma encabezados no reparados y semillas incompletas tras reintento; no valida runtime real.
+
+
+## F33-REC-05/06 — contadores getNextId (2026-12-01)
+- Tests mock añadidos para headers Configuracion incompatibles y claves de contador duplicadas. CI/Review pendientes; no modifica producción.

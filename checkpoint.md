@@ -2187,3 +2187,9 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - HEAD de entrada: 8da123343334a0e75baac8a033a39516e45a97a0.
 - getNextId no valida que getHeaderMap contenga Clave/Valor y solo usa la primera coincidencia de Counter_<prefix>. Se probarán headers incompatibles y claves duplicadas.
 - Solo caracterización mock, sin cambios funcionales ni escrituras reales.
+
+
+## Implementación — F33-REC-05/06 contadores e índices
+- Tests añadidos para IDs repetidos por headers Configuracion incompatibles y tratamiento first-match de claves Counter duplicadas.
+- Respaldo del test: blob b42b596daed545b9b996ca1be1644924aa2a4a55.
+- CI/Code Review pendientes; solo FakeSpreadsheet, sin cambios productivos.
