@@ -1893,3 +1893,15 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 - [IMPLEMENTADA — CI/REVIEW APROBADOS] Test confirma que dos solicitudes idénticas generan dos IDs y filas de recepción para el mismo orderId.
 - CI run 46705626032, commit 1e0b58cc686b8807e9e9ef0573bceab941439564: SUCCESS; 53/53 PASS, 0 FAIL, 0 skipped.
 - Code Review aprobado; diff cotejado con respaldo, solo test/documentación. Sin cambios productivos.
+
+
+================================================================================
+GOS-DATA-20 — CARACTERIZACIÓN DE CONSUMO DEL CONTADOR EN REINTENTO DE OT (2026-12-01)
+================================================================================
+- [AUDITORÍA COMPLETADA — TEST PENDIENTE] H-117: handleCreateOT incrementa OT_Base_Number antes de consultar si ya existe una OT vinculada a la OI.
+- En una repetición con la misma OI/VIN, el handler devuelve la OT existente, pero el contador ya fue incrementado; el número queda consumido sin crear una nueva OT.
+- Alcance inmediato: añadir prueba de caracterización con Spreadsheet/hojas en memoria y datos sintéticos. No modificar services/gos/gos-core.js ni datos reales.
+- Dependencias: runtime-characterization.test.js, mock Apps Script, configuración OT y hoja Ordenes_Trabajo.
+- Criterio: reproducir dos llamadas consecutivas para una OI con OT existente; verificar retorno de la OT existente y avance innecesario del contador. Ejecutar CI, revisar diff y comparar contra respaldo.
+- Correctivo futuro: idempotencia, unicidad de ID y orden de validaciones bajo el contrato F-33/FSM; no corregir antes de cerrar esquema/propiedad/consistencia multi-hoja.
+================================================================================

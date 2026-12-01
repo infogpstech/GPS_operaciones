@@ -483,3 +483,9 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Caracterización del riesgo H-106 revisada contra respaldo; test runtime y documentación únicamente.
 - CI 46705626032: 53/53 PASS; Code Review aprobado para test-only.
 - unlockSlot sigue sin validar propietario/actor/sector. La prueba documenta el defecto, no lo corrige. Corrección bloqueada por GOS-RV-023/contrato de identidad.
+
+
+## GOS-DATA-20 — auditoría inicial (2026-12-01)
+- Detectado H-117 en handleCreateOT: el contador OT se incrementa antes de buscar OT existente por OI_ID. Reintentos devuelven OT existente, pero consumen números.
+- Registrado alcance test-only; sin cambios productivos. Respaldo runtime test: 42dd7d18ccbd2ec3847a40bb1d3d2e784a32e305.
+- Próximo paso: caracterizar el comportamiento con mock aislado, CI y Code Review.

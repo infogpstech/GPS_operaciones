@@ -2393,3 +2393,12 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - CI 46705626032: SUCCESS, 53/53 PASS. La prueba confirma el riesgo en mock, no la aceptación de la operación.
 - Estado: caracterización terminada; corrección de unlockSlot permanece BLOQUEADA hasta definir actor/propiedad/sector y pruebas negativas de no-mutación dentro del contrato de seguridad GOS-RV-023.
 - Próximo: mantener GOS-RV-023 como bloqueo real y continuar con el siguiente caso de integridad/contrato que pueda caracterizarse sin inventar identidad ni modificar producción.
+
+
+## Siguiente actividad — GOS-DATA-20 (2026-12-01)
+- Revisión de handleCreateOT identificó H-117: el contador OT se incrementa antes de verificar si ya existe una OT para la OI; una repetición devuelve la OT existente pero consume otro número.
+- Dependencias auditadas: Ordenes.ID/VIN, Configuracion.OT_Base_Number/OT_Auto_Numeration/OT_Generation_Method, Ordenes_Trabajo.ID/OI_ID y getHeaderMap.
+- Registrado GOS-DATA-20 en tareas_pendientes.txt y Auditoria.txt antes de editar tests.
+- Alcance autorizado: caracterización en mocks; no tocar backend ni Spreadsheet/Drive real.
+- Respaldo previo del test: tests/gos/runtime-characterization.test.js blob 42dd7d18ccbd2ec3847a40bb1d3d2e784a32e305.
+- Siguiente paso exacto: añadir el test sintético de reintento OT, ejecutar CI, revisar diff y actualizar los registros/checkpoint en el commit de cierre.

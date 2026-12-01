@@ -2409,3 +2409,17 @@ GOS-RV-024 — RESULTADO DE CARACTERIZACIÓN / CODE REVIEW (2026-12-01)
 - Code Review aprobado para la caracterización test-only. El hallazgo H-106 se confirma en el mock, no es aceptación funcional.
 - Estado: caracterización implementada; corrección productiva bloqueada hasta definir identidad, actor, sector y propiedad de reservas. Gate 0 continúa abierto.
 ================================================================================
+
+================================================================================
+GOS-DATA-20 — AUDITORÍA DE CONSUMO DEL CONTADOR OT EN REINTENTOS (2026-12-01)
+================================================================================
+H-117 — handleCreateOT:
+- Archivo: services/gos/gos-core.js, función handleCreateOT.
+- Flujo: valida oiId/VIN y busca la OI; lee OT_Base_Number; incrementa el contador y construye otId; después abre Ordenes_Trabajo y busca si ya existe una OT por OI_ID.
+- Efecto: cuando la OI ya tiene OT, devuelve el registro existente, pero conserva el incremento previo del contador. Un reintento consume números sin crear una fila.
+- Dependencias: Configuracion (OT_Base_Number, OT_Auto_Numeration, OT_Generation_Method), Ordenes (ID/VIN), Ordenes_Trabajo (ID/OI_ID), getHeaderMap y flujo de recepción.
+- Riesgos: secuencias con huecos, contador no alineado con registros, reintentos no idempotentes; no se debe inferir que el hueco rompe unicidad, pero es una inconsistencia verificable.
+- Alcance autorizado para esta etapa: test de caracterización aislado. No cambiar handler ni esquema F-33.
+- Prueba propuesta: crear OI y OT sintéticas existentes, configurar contador base, invocar handleCreateOT repetidamente con VIN correcto; confirmar respuesta OT existente y que OT_Base_Number avanza en cada intento.
+- Criterio: test reproducible, suite CI PASS, diff test-only revisado contra respaldo y checkpoint actualizado.
+================================================================================
