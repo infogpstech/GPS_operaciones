@@ -1691,3 +1691,9 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - No se modificó código funcional ni se ejecutaron pruebas locales, Code Review, comparación de respaldos o despliegues. Casos Beta deben registrarse en pruebas_beta.md al definir implementación.
 - Gate 0/F-33 permanece BLOQUEADO.
 - Siguiente paso: completar clasificación contextual de sinks, revisar acciones restantes y matriz de exposición por recurso/rol; después preparar mocks negativos de aislamiento y XSS.
+
+## Verificación de rama tras documentación de auditoría (2026-12-01)
+- Comparación GitHub `main...v1_work`: estado ahead; 520 commits adelante y 0 detrás. Base main observada: be1d051e85f2eb296171e88a5b08a6b9144b5dec. main permanece sin modificaciones por esta sesión.
+- Los archivos de norma, registro Beta, auditoría sectorial, tareas y changelog están en v1_work. Último bloque documental incluye pruebas_beta.md y auditoria_aislamiento_sectorial_renderizado_GOS_2026-12-01.md.
+- Esta comparación confirma divergencia de ramas, no equivale a Code Review, pruebas de integración ni aprobación de despliegue.
+- Gate 0/F-33 sigue BLOQUEADO. No se marcaron tareas funcionales como IMPLEMENTADAS porque no se realizaron pruebas locales, comparación de código contra respaldos ni Code Review de implementación.
