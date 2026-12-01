@@ -120,3 +120,10 @@ GOS-DATA-29 — AMPLIACIÓN DE CARACTERIZACIÓN H-126 (2026-12-01)
 - Se añadió un quinto caso que prepara IDs no contiguos y demuestra que createUser asigna data.length como nuevo ID, duplicando un ID existente.
 - Se mantiene alcance test-only; no se modificó backend ni se accedió a datos reales.
 - Repetir CI, comparación y Code Review sobre la ampliación antes de cerrar H-126.
+
+
+
+GOS-DATA-29 — COBERTURA COMPLEMENTARIA H-126 (2026-12-01)
+- Se añaden pruebas de getUsersList (lista vacía pese a usuario existente) y changePassword (no localiza usuario) ante encabezados Users reordenados.
+- La cobertura mock de handlers de usuarios/credenciales abarca getUserRole, getUsersList, createUser, updateUser, deleteUser, verifyPassword y changePassword, más la relación Usuarios_Sectores.
+- CI y Code Review de la ampliación pendientes.

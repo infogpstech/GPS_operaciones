@@ -38,3 +38,9 @@
 ## GOS-DATA-29 — ampliación H-126
 - Quinta prueba mock demuestra colisión de ID en createUser por usar data.length. Sin cambios productivos ni datos reales.
 - Respaldo previo runtime test: 9d8b162f9b7cf95d4f6ecaad3087d534c1e75582. CI/Review pendientes.
+
+
+
+## GOS-DATA-29 — cobertura complementaria
+- Se añadieron tests de getUsersList y changePassword con columnas Users reordenadas; total siete casos nuevos para H-126.
+- Sin cambios productivos ni acceso a datos reales. Backup runtime test: 12e410082f6909cd7f1b9a705def6b137a9d5495.

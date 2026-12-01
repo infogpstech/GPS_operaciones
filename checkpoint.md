@@ -52,3 +52,10 @@
 - Se añadió una quinta prueba para demostrar que handleCreateUser usa data.length como ID y puede duplicar un ID existente.
 - Respaldo previo de runtime test para esta ampliación: 9d8b162f9b7cf95d4f6ecaad3087d534c1e75582.
 - CI y revisión de esta ampliación pendientes; la etapa sigue test-only.
+
+
+
+## GOS-DATA-29 — cobertura complementaria H-126
+- Se añadieron dos casos mock para completar handlers restantes: getUsersList omite usuarios con encabezados reordenados y changePassword no localiza al usuario.
+- Respaldo previo runtime test: 12e410082f6909cd7f1b9a705def6b137a9d5495.
+- CI y revisión de esta ampliación pendientes; sin cambios productivos.

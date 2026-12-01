@@ -1128,3 +1128,35 @@ test('data integrity characterization: createUser can reuse an existing ID becau
   assert.equal(users.rows[3][1], 'new-user');
   assert.equal(users.rows[2][0], users.rows[3][0]);
 });
+
+
+test('data integrity characterization: getUsersList omits users when legacy Users columns are reordered', () => {
+  const env = createAppsScriptEnvironment(core);
+  const users = env.users.insertSheet('Users');
+  users.appendRow(['Username', 'ID', 'Password', 'Role', 'Phone', 'Email', 'FullName', 'Reserved']);
+  users.appendRow(['alice', 1, 'synthetic-hash', 'Tecnico', '', '', 'Alice', '']);
+
+  env.context.getUserRole = () => 'desarrollador';
+  env.context.handleGetUserSector = () => ({ status: 'success', sector: 'Norte' });
+
+  const response = env.context.handleGetUsersList({ requestorUsername: 'admin' });
+  assert.equal(response.status, 'success');
+  assert.deepEqual(response.data, []);
+});
+
+test('data integrity characterization: changePassword cannot locate a user when legacy Users columns are reordered', () => {
+  const env = createAppsScriptEnvironment(core);
+  const users = env.users.insertSheet('Users');
+  users.appendRow(['Username', 'ID', 'Password', 'Role', 'Phone', 'Email', 'FullName', 'Reserved']);
+  users.appendRow(['alice', 1, 'synthetic-old-hash', 'Tecnico', '', '', 'Alice', '']);
+
+  const response = env.context.handleChangePassword({
+    username: 'alice',
+    currentPassword: 'synthetic-old-password',
+    newPassword: 'synthetic-new-password'
+  });
+
+  assert.equal(response.status, 'error');
+  assert.equal(response.message, 'Usuario no encontrado');
+  assert.equal(users.rows[1][2], 'synthetic-old-hash');
+});

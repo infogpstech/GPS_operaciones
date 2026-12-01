@@ -2284,3 +2284,9 @@ Decisión: continuar test-only para documentar los defectos y mantener Gate 0/F-
 GOS-DATA-29 — AMPLIACIÓN DE H-126
 - Quinto test: createUser genera ID desde data.length y puede colisionar con un ID persistente ya existente.
 - Estado: caracterización ampliada; CI/Code Review pendientes.
+
+
+
+GOS-DATA-29 — COBERTURA COMPLEMENTARIA H-126
+- Se añadieron dos pruebas de getUsersList y changePassword; la cobertura de caracterización incluye los siete handlers de usuarios/credenciales y el vínculo sectorial.
+- Estado: ampliación test-only; CI/Code Review pendientes.
