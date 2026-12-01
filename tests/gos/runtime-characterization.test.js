@@ -420,5 +420,5 @@ test('runtime characterization: getSystemConfig groups repeated truthy values in
 
   const result = env.context.handleGetSystemConfig();
   assert.equal(result.status, 'success');
-  assert.deepEqual(result.data.Agenda.Turno, ['08:00', '10:00', '13:00']);
+  assert.deepEqual(Array.from(result.data.Agenda.Turno), ['08:00', '10:00', '13:00']);
 });

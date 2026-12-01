@@ -1247,3 +1247,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## [2026-12-01] — F33-CONFIG-11 agrupación positiva
 - Añadida prueba de múltiples valores repetidos no vacíos y preservación de orden. CI pendiente; sin cambios productivos.
+
+
+## [2026-12-01] — GOS-RV-053 corrección de aserción cross-realm
+- Se normaliza el arreglo VM con Array.from para comparar contenido/orden. CI inicial 44/45 documentado; repetición pendiente.

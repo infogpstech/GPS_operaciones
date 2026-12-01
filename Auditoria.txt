@@ -2209,3 +2209,13 @@ F33-CONFIG-11 — AUDITORÍA DE AGRUPACIÓN POSITIVA DE VALORES (2026-12-01)
 - Este caso delimita el comportamiento normal y contrasta con F33-CONFIG-09: la agrupación funciona si el primer valor es truthy; vacío/cero se sobrescriben.
 - Respaldo test: blob 96bffe2ef0f8b5a17397848a3d02bcff797674bd. CI/Code Review pendientes. Sin cambios productivos.
 ================================================================================
+
+
+================================================================================
+GOS-RV-053 — OBSERVACIÓN CI: COMPARACIÓN DE ARREGLO CROSS-REALM (2026-12-01)
+================================================================================
+- CI run 46702601456: 44/45; falló F33-CONFIG-11 por deepStrictEqual entre arreglo creado dentro del VM y arreglo del contexto Node.
+- El log muestra mismos tres elementos y orden; la diferencia es el prototipo/realm, no el resultado funcional.
+- Corrección: convertir resultado con Array.from antes de comparar. No relajar contenido ni orden y no tocar backend.
+- Respaldo test: blob dbb93b4f110df402f580466b2e23cbbe873bb25e.
+================================================================================

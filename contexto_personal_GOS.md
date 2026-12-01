@@ -396,3 +396,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## F33-CONFIG-11 — agrupación positiva (2026-12-01)
 - Test mock añadido para arreglo de valores repetidos y orden de filas. CI/Review pendientes.
+
+
+## GOS-RV-053 — aserción cross-realm (2026-12-01)
+- Test de agrupación usa Array.from para normalizar el arreglo del VM; CI inicial falló por realm distinto, no por datos. Repetición pendiente.

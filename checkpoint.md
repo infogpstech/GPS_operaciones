@@ -2275,3 +2275,8 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 ## Implementación — F33-CONFIG-11
 - Test positivo verifica agrupación de tres valores repetidos en arreglo y orden de filas.
 - Respaldo test: blob 96bffe2ef0f8b5a17397848a3d02bcff797674bd. CI/Code Review pendientes; solo test.
+
+
+## Observación bloqueante — F33-CONFIG-11 cross-realm
+- CI run 46702601456: 44/45; test falló por comparación de prototipo cross-realm pese a contenido idéntico.
+- Normalización con Array.from; CI/review de corrección pendientes. Sin cambios productivos.
