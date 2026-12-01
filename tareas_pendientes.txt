@@ -3612,3 +3612,19 @@ Estado: COMPLETADA — DOCUMENTACIÓN Y MATRIZ ACTUALIZADAS.
 - Gate 0/F-33 sigue bloqueado por SchemaRegistry/contratos, RBAC/ownership, FSM, proyecciones y migración reversible.
 Siguiente tarea: DATA-82 — preparar paquete de decisiones de contrato para los campos críticos de OT/recepción antes de cualquier implementación productiva.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-81 — CIERRE DE CONSOLIDACIÓN F-33 (2026-12-01)
+================================================================================
+Estado: COMPLETADA.
+Matriz F-33 ampliada con DATA-61 a DATA-80; 20 pruebas runtime nuevas; CI acumulado 161/161 PASS. No se modificó producción.
+
+GOS-DATA-82 — PAQUETE DE DECISIONES DE CONTRATO (2026-12-01)
+================================================================================
+Estado: PROPUESTA DOCUMENTAL COMPLETADA; DECISIONES NO APROBADAS.
+Expediente: paquete_decisiones_contrato_GOS_DATA82_2026-12-01.md.
+Incluye 15 decisiones pendientes y recomendaciones preliminares sobre cardinalidad, IDs/FKs, allowlist, FSM, idempotencia, fallos parciales, consultas puras, ownership, roles de interfaz, portal y migración.
+No implementar decisiones sin aprobación; Gate 0/F-33 permanece bloqueado.
+Siguiente: GOS-DATA-83 — SchemaRegistry preliminar de 28 tablas, documentación solamente.
+================================================================================

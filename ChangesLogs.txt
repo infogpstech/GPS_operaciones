@@ -570,3 +570,7 @@
 
 [2026-12-01] — GOS-DATA-81 consolidación
 - Actualizada matriz F-33 con evidencia de 20 caracterizaciones runtime DATA-61 a DATA-80. CI acumulado 161/161 PASS. Sin cambios productivos.
+
+
+[2026-12-01] — GOS-DATA-81/82
+- Matriz F-33 consolidada con DATA-61 a DATA-80 (20 tests; CI 161/161). Creado paquete de 15 decisiones contractuales preliminares; no se aplican cambios productivos. Roles/visibilidad permanecen en frontend según política vigente.

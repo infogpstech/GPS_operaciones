@@ -533,3 +533,10 @@
 - Matriz F-33 actualizada con evidencia runtime DATA-61 a DATA-80; 20 tests nuevos y CI acumulado 161/161 PASS.
 - Gate 0 sigue bloqueado: contratos/SchemaRegistry, RBAC/ownership, FSM, proyecciones, idempotencia/cardinalidad y migración reversible requieren decisiones aprobadas.
 - Siguiente: DATA-82, preparar decisiones de contrato antes de implementación productiva.
+
+
+## GOS-DATA-81/82 — consolidación y decisiones
+- Matriz F-33 incorpora DATA-61 a DATA-80, 20 pruebas y CI 161/161 PASS.
+- Paquete DATA-82 recoge 15 decisiones contractuales OT/recepción y dependencias; todas propuestas/no aprobadas.
+- Instrucciones vigentes: roles y visibilidad en frontend; no añadir RBAC/middleware/sesiones firmadas al backend.
+- Gate 0/F-33 bloqueado; siguiente DATA-83 SchemaRegistry preliminar 28 tablas, solo documentación.

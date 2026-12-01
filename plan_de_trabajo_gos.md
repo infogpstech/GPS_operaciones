@@ -678,3 +678,10 @@ Añadir/ejecutar tests aislados con mocks de SpreadsheetApp, DriveApp, LockServi
 - Matriz F-33 actualizada con resultados, límites y decisiones pendientes.
 - Gate 0/F-33 sigue bloqueado; no modificar esquema/handlers productivos ni ejecutar Beta hasta aprobar SchemaRegistry, contratos, ownership/RBAC, FSM, proyecciones y migración reversible.
 - Próxima actividad: DATA-82, paquete de decisiones de contrato OT/recepción.
+
+
+## Actualización 2026-12-01 — DATA-81/82
+- Consolidada la evidencia runtime DATA-61 a DATA-80 en la matriz F-33 (20 tests, CI acumulado 161/161 PASS).
+- Paquete de 15 decisiones contractuales preliminares creado; ninguna se considera aprobada ni autoriza modificar handlers/esquema.
+- Roles/visibilidad se organizan en frontend; no añadir RBAC de servidor, middleware ni sesiones avanzadas.
+- Próximo: SchemaRegistry preliminar de 28 tablas, documentación solamente; Gate 0/F-33 sigue bloqueado.

@@ -1703,3 +1703,14 @@ Consolidar resultados de las caracterizaciones DATA-61 a DATA-80 en la matriz de
 - Actualizada matriz F-33 con addendum DATA-61 a DATA-80: 20 tests nuevos, 20 hallazgos/escenarios, CI acumulado 161/161 PASS.
 - Separados hallazgos de harness de defectos productivos; decisiones de idempotencia, cardinalidad, allowlist, inmutabilidad, FSM y ownership siguen abiertas.
 - No se modificó código productivo ni mocks compartidos. Gate 0/F-33 continúa bloqueado.
+
+
+## GOS-DATA-81 — cierre de consolidación (2026-12-01)
+- Matriz F-33 actualizada con evidencia runtime DATA-61 a DATA-80, 20 tests y CI acumulado 161/161 PASS. Revisión documental aprobada; no hay cambios de producción.
+- Corrección normativa: el mapeo de roles/visibilidad es de interfaz; no se requiere RBAC de servidor, middleware ni sesiones firmadas. Se conserva el requisito de ownership de tablas y relaciones.
+- Gate 0/F-33 sigue bloqueado por contratos de datos, SchemaRegistry, cardinalidad, campos permitidos/inmutables, FSM, idempotencia, proyecciones, triggers y migración reversible.
+
+## GOS-DATA-82 — paquete de decisiones de contrato (2026-12-01)
+- Expediente creado: paquete_decisiones_contrato_GOS_DATA82_2026-12-01.md.
+- Reúne 15 decisiones abiertas de OI/OT/recepción, firmas, idempotencia, updates, lecturas, ownership, roles de interfaz, portal, triggers y migración. Cada recomendación queda marcada como preliminar/no aprobada.
+- No se modifica producción ni se aplican decisiones por inferencia. Próximo: SchemaRegistry preliminar sin escrituras reales.

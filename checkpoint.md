@@ -866,3 +866,13 @@
 - Decisiones aún no aprobadas: idempotencia, cardinalidad OI/OT, allowlist/inmutabilidad, FSM, ownership, proyecciones y SchemaRegistry.
 - Sin cambios productivos ni mocks. Gate 0/F-33 permanece bloqueado; Beta no ejecutada.
 - Próxima etapa: DATA-82, paquete de decisiones de contrato antes de modificar handlers/esquema.
+
+
+## GOS-DATA-81 — consolidación completada
+- Matriz F-33 actualizada con 20 caracterizaciones runtime DATA-61 a DATA-80; CI acumulado 161/161 PASS. No se modificó producción.
+- Se corrigió el lenguaje de bloqueo: roles/visibilidad son de interfaz según Instrucciones.md; no se implementa RBAC/middleware/sesión avanzada en servidor.
+
+## GOS-DATA-82 — paquete de decisiones completado
+- Documento paquete_decisiones_contrato_GOS_DATA82_2026-12-01.md con 15 decisiones propuestas y recomendaciones no aprobadas.
+- Ninguna decisión aplicada a handlers/esquema; Gate 0/F-33 sigue bloqueado.
+- Siguiente: DATA-83, SchemaRegistry preliminar de 28 tablas en documentación, sin acceso a Google ni migración.
