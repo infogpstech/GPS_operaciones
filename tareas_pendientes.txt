@@ -1705,3 +1705,11 @@ GOS-RV-022 — Aislamiento de SpreadsheetApp.openById en harness
 - Verificar que los nueve casos existentes conservan su comportamiento, sumar el nuevo caso y comparar cambios contra respaldo del mock/test.
 - Alcance exclusivamente harness; no modifica código Apps Script productivo.
 ================================================================================
+
+
+================================================================================
+GOS-RV-023 — DISEÑO DE ACEPTACIÓN DE SEGURIDAD (DISEÑO / PENDIENTE)
+================================================================================
+- SEC-01..14 definidos en diseno_aceptacion_seguridad_GOS_RV-023.md.
+- Pendientes: contrato de sesión/actor, PoC firma/KDF compatible, matriz rol-sector-acción, capa testable real, pruebas de no-mutación.
+- No declarar implementado ni aprobado. Gate 0 continúa bloqueado.

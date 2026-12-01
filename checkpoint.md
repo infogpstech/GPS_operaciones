@@ -1942,3 +1942,10 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Code Review y comparación manual contra respaldo: PASS para el alcance; cambios limitados al mock, prueba y registros.
 - Estado: IMPLEMENTADA (CI/local). Apps Script/Beta sigue pendiente Gate 0.
 - Próximo: añadir pruebas de aceptación negativas y positivos de seguridad en capas (sesión, actor, permisos/sector) sin alterar código productivo hasta cerrar Gate 0.
+
+
+## Continuidad — GOS-RV-023 diseño de aceptación de seguridad (2026-12-01)
+- Verificado HEAD v1_work: 859eee9c5c42efff304506a5d277bdadd78ce06b; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec; main intacta.
+- Se preparó matriz SEC-01..14 para sesiones, actor, rol, sector, permisos, acciones sensibles, bloqueo e idempotencia; documento `diseno_aceptacion_seguridad_GOS_RV-023.md`.
+- No se modificó código productivo ni se simularon resultados de aceptación. Los escenarios son diseño, algunos bloqueados por contrato de sesión/KDF y Gate 0.
+- Próximo paso: avanzar hacia pruebas de caracterización de límites de autorización aprovechando código real, sin introducir fake pass; revisar el contrato de acción/handler y preparar fixtures aislados.

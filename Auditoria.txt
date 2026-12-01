@@ -1852,3 +1852,12 @@ Los tests usan únicamente memoria local y datos sintéticos. El resultado de ej
 - Code Review manual del diff: whitelist explícita, error en destinos inesperados; sin cambio en código productivo ni APIs reales. Sin observaciones bloqueantes para el alcance de harness.
 - Comparación manual con respaldo tomado de la versión previa: solo cambios de whitelist mock, test de aislamiento y documentación de esta tarea; no se detectan diferencias ajenas al alcance.
 - Estado: IMPLEMENTADA (validación local/CI del harness). No equivale a certificación Beta ni habilita despliegues Apps Script.
+
+
+================================================================================
+GOS-RV-023 — MATRIZ PREPARATORIA DE ACEPTACIÓN DE SEGURIDAD
+================================================================================
+- Diseñada matriz SEC-01..14: sesión ausente/alterada, actor, elevación de rol, sector, permiso, cuenta, password, acciones sensibles, esquema inválido, duplicados y efectos parciales.
+- Documento: diseno_aceptacion_seguridad_GOS_RV-023.md.
+- Estado: DISEÑO, sin pruebas de aceptación ejecutadas. Los escenarios requieren capa real testable y contrato de autorización.
+- Gate 0 permanece bloqueado; no se desplegó Apps Script ni se accedió a recursos reales.

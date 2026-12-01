@@ -1109,3 +1109,8 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - CI 46690174399: 22/22 PASS (12 static, 10 runtime/mock).
 - Code Review y comparación manual contra respaldo aprobados para el alcance del mock.
 - Implementación marcada como validación local/CI; sin certificación Apps Script.
+
+
+## [2026-12-01] — GOS-RV-023 matriz de aceptación de seguridad
+- Documento preparatorio SEC-01..14 para sesión, actor, rol, sector, permisos, acciones sensibles, validación de datos y idempotencia.
+- Sin cambios productivos ni tests falsamente aprobados; bloqueos y prerrequisitos explícitos.
