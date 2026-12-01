@@ -365,3 +365,11 @@
 - Test: tests/gos/data69-save-ot-details-partial-write-runtime.test.js. Permite escribir Fotos y falla solo al escribir Danos.
 - Comprueba respuesta error, Fotos nuevo, Danos/Observaciones antiguos y liberación del lock.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-69 — cierre validado (2026-12-01)
+- CI 46769255210: 150/150 PASS; DATA-69 test 62 PASS. Code Review aprobado.
+- Confirmada escritura parcial de saveOTDetails al fallar la segunda columna; sin cambios productivos.
+
+## GOS-DATA-70 — siguiente auditoría
+- Caracterizar claves desconocidas en updates: se omiten y la API puede responder success sin persistirlas.

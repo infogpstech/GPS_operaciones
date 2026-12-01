@@ -438,3 +438,10 @@
 
 [2026-12-01] — GOS-DATA-69 caracterización runtime
 - Añadida prueba de fallo en segunda escritura de saveOTDetails: Fotos persiste, Danos/Observaciones permanecen anteriores y API responde error. Sin cambios productivos; CI pendiente.
+
+
+[2026-12-01] — cierre GOS-DATA-69
+- CI 46769255210 SUCCESS, 150/150 PASS. Confirmada escritura parcial de saveOTDetails; sin cambios productivos.
+
+[2026-12-01] — inicio GOS-DATA-70
+- Auditoría detecta que claves desconocidas de updates se ignoran sin error y la API devuelve success. Se documenta prueba test-only.

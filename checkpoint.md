@@ -672,3 +672,13 @@
 - Test añadido: tests/gos/data69-save-ot-details-partial-write-runtime.test.js. La segunda escritura (Danos) falla; Fotos ya se ha escrito.
 - Assertions: API error, estado parcial exacto Fotos nuevo/Danos y Observaciones anteriores, LockService liberado.
 - Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.
+
+
+## GOS-DATA-69 — cierre y siguiente tarea (2026-12-01)
+- CI 46769255210 SUCCESS: 150/150 PASS, 0 FAIL, 0 skipped; DATA-69 test 62 PASS.
+- Code Review aprobado. Fallo en segunda escritura de saveOTDetails deja Fotos nuevo y Danos/Observaciones antiguos; API devuelve error. Sin cambios productivos.
+- DATA-69 CARACTERIZADA/VALIDADA EN CI; Gate 0/F-33 y Beta pendientes.
+
+## GOS-DATA-70 — auditoría inicial
+- saveOTDetails ignora claves de updates no presentes en encabezados y devuelve success incluso si no se actualiza campo alguno.
+- Expediente: auditoria_campos_desconocidos_saveOTDetails_GOS_DATA70_2026-12-01.md. Siguiente: test con payload mixto y payload solo desconocido.
