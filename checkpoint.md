@@ -1641,3 +1641,15 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - El LockService existente serializa llamadas dentro del mismo proyecto, pero no ofrece transacción multi-hoja ni coordinación entre deployments.
 - No se modificó código funcional ni se ejecutaron pruebas. Gate 0 sigue BLOQUEADO.
 - Siguiente paso: completar revisión de usuarios, autorización por acción, notificaciones, expiración/retrasos, métricas y frontend; consolidar la matriz de controles y pruebas mock.
+
+
+## Continuidad — contratos frontend/API y arquitectura de servicios F-33 (2026-12-01)
+- Revalidado Instrucciones.md, README.MD, Instrucciones.txt, tareas_pendientes.txt y checkpoint. Instrucciones.md mantiene procedimiento de auditoría/documentación antes de implementación; README y arquitectura_servicios_GOS establecen GOS independiente y CATALOG como única integración externa.
+- Revisados main.js (328,698 caracteres), Utilidades/api-config.js, Motores de negocio/autenticacion.js, sincronizacion.js, reportes.js y portal.html.
+- Se localizaron 62 llamadas routeAction literales y 39 pares servicio/acción únicos en main.js.
+- Hallazgo: main.js aún llama AUTH/login, en contradicción con la norma CATALOG-only; API_ENDPOINTS conserva endpoints heredados AUTH/WRITE/USERS/FEEDBACK. No se afirma que todos los endpoints heredados se usen; sí se confirma uso de AUTH/login.
+- Backend de servicio aún es doPost monolítico GOS_CORE; arquitectura objetivo establece ocho servicios/deployments independientes. Los motores de autenticación/sincronización/reportes revisados son stubs.
+- routeAction envía {action,payload} sin identidad autenticada ni contexto confiable de actor; localStorage/AppState y requestorUsername no pueden tratarse como autoridad. Pendiente auditar portal real en Interfaces/HTML/portal.html.
+- Creado auditoria_contratos_frontend_api_servicios_F33_2026-12-01.md; actualizados Auditoria.txt, tareas_pendientes.txt y ChangesLogs.txt.
+- No se modificó código funcional ni se llamaron endpoints; no se usaron Sheets/Drive ni despliegues. F-33/Gate 0 sigue BLOQUEADO.
+- Siguiente etapa: revisar frontend completo por módulos/Interfaces, portal, autenticación y rutas de sesión; conciliar contratos/acciones y construir pruebas mock aisladas.
