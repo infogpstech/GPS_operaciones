@@ -129,7 +129,7 @@ test('documentation contract: DATA-42 draft lists every inventoried GOS resource
     'Reporte_Horas_Extras', 'Usuarios local GOS', 'Log_Rendimiento'
   ];
   for (const resource of resources) assert.ok(data42ContractDraft.includes(resource), resource + ' must be included in the DATA-42 draft');
-  for (const gate of ['NO APROBADA', 'NO IMPLEMENTADA', 'no se consultó Spreadsheet', 'no se ejecuta bootstrap']) {
+  for (const gate of ['NO APROBADA', 'NO IMPLEMENTADA', 'No se consultó Spreadsheet', 'no se ejecuta bootstrap']) {
     assert.ok(data42ContractDraft.includes(gate), gate + ' must remain explicit');
   }
 });
