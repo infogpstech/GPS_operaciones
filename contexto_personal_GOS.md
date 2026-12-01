@@ -372,3 +372,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## F33-SEED-06 — verificado (2026-12-01)
 - CI run 46700988947: 40/40 PASS; Code Review aprobado. Repetir bootstrap no duplica catálogos completos, pero no repara catálogos parciales.
+
+
+## F33-SEED-07 — Configuracion parcial (2026-12-01)
+- Test mock añadido para detectar que handleGetSystemConfig no repara otras hojas faltantes cuando Configuracion ya tiene datos. CI/Review pendientes.

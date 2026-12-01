@@ -1821,3 +1821,8 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 - [IMPLEMENTADA — CI/REVIEW APROBADOS] Test verifica que dos inicializaciones consecutivas no duplican seeds cuando los siete catálogos están completos.
 - CI run 46700988947, commit 38f0e5d8d508df5a151994e0ae6dff4208b5aa7d: SUCCESS; 40/40 PASS, 0 FAIL, 0 skipped.
 - Code Review aprobado: diff solo test/documentación. Contraste importante: seeds completas no duplican, pero las parciales tampoco se completan en reintento (F33-REC-04).
+
+
+[ F33-SEED-07 — CONFIGURACION PARCIAL Y HOJAS AUSENTES ]
+- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Test confirma que handleGetSystemConfig no llama initializeSystem cuando Configuracion ya contiene al menos un parámetro, dejando otras hojas requeridas (Roles/Sectores) ausentes.
+- Riesgo: estado parcial permanente aunque el getter responda success. Vinculado a F33-SEED-03.

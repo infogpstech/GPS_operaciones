@@ -346,3 +346,16 @@ test('runtime characterization: repeated initializeSystem calls do not duplicate
     );
   }
 });
+
+test('runtime characterization: getSystemConfig skips bootstrap when Configuracion already contains parameters', () => {
+  const env = createAppsScriptEnvironment(core);
+  const config = env.gos.insertSheet('Configuracion');
+  config.appendRow(['Categoría', 'Clave', 'Valor', 'Estado']);
+  config.appendRow(['Sistema', 'ExistingFlag', 'enabled', 'Activo']);
+
+  const result = env.context.handleGetSystemConfig();
+  assert.equal(result.status, 'success');
+  assert.equal(result.data.Sistema.ExistingFlag, 'enabled');
+  assert.equal(env.gos.getSheetByName('Roles'), null);
+  assert.equal(env.gos.getSheetByName('Sectores'), null);
+});

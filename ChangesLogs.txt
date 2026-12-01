@@ -1223,3 +1223,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## [2026-12-01] — F33-SEED-06 verificado
 - CI run 46700988947: SUCCESS, 40/40 PASS. Code Review aprobado; idempotencia solo para catálogos completos, sin cambios productivos.
+
+
+## [2026-12-01] — F33-SEED-07 Configuracion parcial
+- Test mock añadido para reproducir getter success sin bootstrap de hojas faltantes cuando Configuracion contiene parámetros. CI/Review pendientes.

@@ -2243,3 +2243,8 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - CI run 46700988947, commit 38f0e5d8d508df5a151994e0ae6dff4208b5aa7d: SUCCESS, 40/40 PASS, 0 FAIL, 0 skipped.
 - Dos inicializaciones mantienen estables los siete catálogos completos, sin filas duplicadas.
 - Code Review aprobado; solo test/documentación. La prueba no resuelve el caso de seed parcial (F33-REC-04) ni los datos demostrativos (F33-SEED-05).
+
+
+## Implementación — F33-SEED-07 Configuracion parcial
+- Test verifica que handleGetSystemConfig omite bootstrap al encontrar un parámetro existente y deja Roles/Sectores ausentes pese a responder success.
+- Respaldo del test: blob 7eb911c5c6c8174fdc632ab060912ae2778ed422. CI/Review pendientes; solo mock.
