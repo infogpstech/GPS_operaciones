@@ -3039,3 +3039,28 @@ Expediente: auditoria_fallo_historial_recepcion_GOS_DATA62_2026-12-01.md.
 - Test: tests/gos/data62-reception-history-failure-runtime.test.js. Ejecuta doPost real en VM aislada y falla solo appendRow de Historial_Estados.
 - Verifica respuesta success, recepción persistida, OI actualizada, historial sin fila, Auditoria final registrada, diagnóstico y liberación del lock.
 - No modifica producción ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-62 — cierre CI y Code Review (2026-12-01)
+- Commit de prueba: f708b9afe763b4f2c973fae3d5ea9870a2dd2c73. CI 46767220990 SUCCESS; job static-audit SUCCESS; 143/143 PASS, 0 FAIL, 0 skipped. El log identifica DATA-62 como test 55 PASS.
+- Code Review manual: APROBADO. Una sola prueba nueva; fallo inyectado únicamente en appendRow de Historial_Estados. Comprueba recepción, estado OI, historial ausente, Auditoria presente, diagnóstico y lock. No se modifican handlers ni mocks compartidos.
+- H-RECEPTION-HISTORY-LOSS confirmado en harness: el catch interno absorbe el fallo de historial después de cambiar Estado OI; recepción y Auditoria se guardan y doPost responde success sin fila histórica. No es validación de deployment real.
+- DATA-62: CARACTERIZADA Y VALIDADA EN CI, NO CORREGIDA EN PRODUCCIÓN. Gate 0/F-33 sigue bloqueado; Beta no ejecutada.
+
+
+================================================================================
+GOS-DATA-63 — AUDITORÍA INICIAL Y CONVERSIÓN A TAREA (2026-12-01)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; CARACTERIZACIÓN RUNTIME PENDIENTE.
+Prioridad: ALTA dentro de integridad parcial de recepción OI/OT.
+
+Hallazgo preliminar H-RECEPTION-OT-PARTIAL:
+- handleSaveVehicleReception captura errores al buscar/actualizar la OT y continúa con log de Auditoria y respuesta success.
+- Un fallo de setValue puede dejar RecepcionVehiculos y OI actualizadas, pero la OT sin Fotos/Danos/CalidadCheck/Estado nuevos.
+- El evento Auditoria de recepción no distingue que la actualización de OT falló.
+
+Objetivo: caracterizar fallo localizado en escritura de OT mediante doPost y mocks aislados, verificando respuesta, recepción, estado OI, OT, historial, auditoría, diagnóstico y lock.
+Restricciones: test-only; no modificar producción ni mocks compartidos; sin recursos reales ni Beta; Gate 0/F-33 bloqueado.
+Criterios: inyección localizada, efectos comprobados separadamente, CI PASS, diff y Code Review aprobados.
+Expediente: auditoria_fallo_actualizacion_OT_recepcion_GOS_DATA63_2026-12-01.md.
+================================================================================

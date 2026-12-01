@@ -356,3 +356,10 @@
 
 [2026-12-01] — GOS-DATA-62 caracterización runtime
 - Añadida prueba doPost para fallo localizado de appendRow en Historial_Estados durante recepción. Comprueba que el estado OI y recepción persisten, API responde success, Auditoria registra el evento final y el fallo histórico se captura. Sin cambios productivos; CI pendiente.
+
+
+[2026-12-01] — cierre GOS-DATA-62
+- CI 46767220990 SUCCESS, 143/143 PASS. Fallo de appendRow en Historial_Estados caracterizado; recepción y estado OI persisten, doPost devuelve success, Auditoria final registra éxito. Sin cambios productivos.
+
+[2026-12-01] — inicio GOS-DATA-63
+- Auditoría detecta que el bloque OT de handleSaveVehicleReception absorbe fallos de escritura y puede dejar OT desactualizada mientras el API devuelve success. Se prepara caracterización test-only.

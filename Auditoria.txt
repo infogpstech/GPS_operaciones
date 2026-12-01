@@ -905,3 +905,37 @@ No modificar services/gos/gos-core.js, no alterar el comportamiento de logging, 
 - Test: tests/gos/data62-reception-history-failure-runtime.test.js. Ejecuta doPost real en VM aislada y falla solo appendRow de Historial_Estados.
 - Verifica respuesta success, recepción persistida, OI actualizada, historial sin fila, Auditoria final registrada, diagnóstico y liberación del lock.
 - No modifica producción ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-62 — cierre CI y Code Review (2026-12-01)
+- Commit de prueba: f708b9afe763b4f2c973fae3d5ea9870a2dd2c73. CI 46767220990 SUCCESS; job static-audit SUCCESS; 143/143 PASS, 0 FAIL, 0 skipped. El log identifica DATA-62 como test 55 PASS.
+- Code Review manual: APROBADO. Una sola prueba nueva; fallo inyectado únicamente en appendRow de Historial_Estados. Comprueba recepción, estado OI, historial ausente, Auditoria presente, diagnóstico y lock. No se modifican handlers ni mocks compartidos.
+- H-RECEPTION-HISTORY-LOSS confirmado en harness: el catch interno absorbe el fallo de historial después de cambiar Estado OI; recepción y Auditoria se guardan y doPost responde success sin fila histórica. No es validación de deployment real.
+- DATA-62: CARACTERIZADA Y VALIDADA EN CI, NO CORREGIDA EN PRODUCCIÓN. Gate 0/F-33 sigue bloqueado; Beta no ejecutada.
+
+
+# Auditoría GOS-DATA-63 — fallo al actualizar detalles de OT desde recepción (2026-12-01)
+
+## 1. Objetivo
+Caracterizar el fallo de escritura en Ordenes_Trabajo dentro del flujo saveVehicleReception, después de persistir recepción y actualizar la OI. La tarea continúa la secuencia de integridad parcial sin cambiar producción.
+
+## 2. Evidencia estática
+- services/gos/gos-core.js, handleSaveVehicleReception: después de insertar RecepcionVehiculos y llamar handleUpdateOrderStatus, si se suministra otId, localiza la OT y escribe Fotos, Danos, CalidadCheck y Estado.
+- Todo el bloque de consulta/actualización OT está dentro de try/catch. Si cualquier setValue falla, se captura con console.error y el handler continúa al log de Auditoria y devuelve success.
+- Por tanto, recepción y OI pueden quedar actualizadas mientras la OT conserva detalles/estado anteriores; el evento Auditoria final puede seguir registrando éxito de recepción sin informar la actualización parcial.
+- DATA-61 y DATA-62 ya cubren fallos de appendRow en Auditoria e Historial_Estados respectivamente. DATA-63 aísla una escritura OT.
+
+## 3. Diseño
+- doPost real en harness VM aislado, con OI y OT sintéticas relacionadas por OI_ID.
+- Inyectar excepción únicamente en el setValue de la fila OT, dejando operativas RecepcionVehiculos, Ordenes, Historial_Estados y Auditoria.
+- Comprobar respuesta API, recepción, estado OI, OT sin modificar, historial, auditoría final, diagnóstico y liberación del lock.
+
+## 4. Restricciones
+Test-only. No modificar gos-core.js, mocks compartidos, endpoints, esquema ni servicios Google reales. No desplegar Apps Script ni ejecutar Beta. Gate 0/F-33 permanece bloqueado.
+
+## 5. Criterios de aceptación
+1. Fallo localizado en escritura OT y no en las demás hojas.
+2. Comprobación independiente de cada efecto y de la respuesta JSON.
+3. CI PASS, diff limitado y Code Review aprobado.
+
+**Estado:** AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.

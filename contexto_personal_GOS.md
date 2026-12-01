@@ -258,3 +258,12 @@
 - Test: tests/gos/data62-reception-history-failure-runtime.test.js. Ejecuta doPost real en VM aislada y falla solo appendRow de Historial_Estados.
 - Verifica respuesta success, recepción persistida, OI actualizada, historial sin fila, Auditoria final registrada, diagnóstico y liberación del lock.
 - No modifica producción ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-62 — cierre validado (2026-12-01)
+- CI 46767220990: 143/143 PASS; test 55 DATA-62 PASS. Code Review aprobado.
+- Confirmado en harness: el fallo de historial no impide respuesta success ni persistencia de recepción/estado OI; el evento Auditoria final se registra. No deployment real.
+
+## GOS-DATA-63 — siguiente auditoría
+- Caracterizar fallo en actualización de Ordenes_Trabajo durante recepción; el catch actual oculta el error y el handler devuelve success.
+- Test aislado; no tocar producción ni mocks compartidos.

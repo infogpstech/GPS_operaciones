@@ -550,3 +550,14 @@
 - Test añadido: tests/gos/data62-reception-history-failure-runtime.test.js. Falla appendRow únicamente en Historial_Estados durante doPost de recepción.
 - Assertions separan respuesta API, recepción, estado OI, historial ausente, Auditoria final presente, error capturado y LockService liberado.
 - Solo test nuevo y registros; core productivo y mocks compartidos intactos. CI pendiente; siguiente: revisar ejecución, diff y Code Review.
+
+
+## GOS-DATA-62 — cierre y siguiente tarea (2026-12-01)
+- CI 46767220990 SUCCESS: 143/143 PASS, 0 FAIL, 0 skipped; DATA-62 aparece como test 55 PASS.
+- Code Review/diff: APROBADOS; solo test y registros; sin cambios productivos ni en mocks compartidos.
+- H-RECEPTION-HISTORY-LOSS confirmado en harness: falla Historial_Estados, pero recepción, estado OI y Auditoria quedan guardados y doPost devuelve success. No valida deployment real.
+- DATA-62 CARACTERIZADA/VALIDADA EN CI, no corregida en producción. Gate 0/F-33 y Beta siguen pendientes.
+
+## GOS-DATA-63 — auditoría inicial
+- El bloque OT opcional de handleSaveVehicleReception absorbe fallos de lectura/escritura y continúa respondiendo success. Puede dejar OT desactualizada aunque recepción y OI estén guardadas.
+- Expediente: auditoria_fallo_actualizacion_OT_recepcion_GOS_DATA63_2026-12-01.md. Siguiente: prueba doPost con fallo localizado en setValue de OT.
