@@ -1787,3 +1787,8 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 2. Revisar triggers/ejecuciones programadas y posibles clientes externos para las doce acciones backend sin consumidor frontend localizado; verificar también sus efectos laterales y permisos.
 3. Completar mapa frontend/API/dispatcher/handlers y reconciliarlo con matriz RBAC y tareas existentes.
 4. Preparar mocks negativos XSS y autorización después de cerrar las dependencias documentales, sin tocar servicios reales.
+
+
+## Registro de commit — ampliación de contexto personal (2026-12-01)
+- Se actualizó `contexto_personal_GOS.md` con el rastreo adicional de consumidores y el siguiente paso exacto. Commit: `05fdcc8200e24115c9ad40e766056d8b1302231b`.
+- Se conserva el estado de lectura documental parcial indicado en el cierre anterior; no se afirma Gate 0 cerrado.
