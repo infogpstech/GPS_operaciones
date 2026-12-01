@@ -3321,3 +3321,28 @@ Expediente: auditoria_tipos_invalidos_updates_saveOTDetails_GOS_DATA71_2026-12-0
 - Test: tests/gos/data71-save-ot-details-invalid-updates-type-runtime.test.js. Envía updates como array vacío, cadena y null.
 - Comprueba success sin cambios para array/cadena, error para null, fila OT intacta y tres ciclos de lock.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-71 — cierre CI y Code Review (2026-12-01)
+- Commit de prueba: 5f3df6497d209c6572fb90989b028b025aa74491.
+- CI GOS static audit 46769714731 SUCCESS: 152/152 PASS, 0 FAIL, 0 skipped. DATA-71 aparece como test 64 PASS.
+- Code Review manual: APROBADO. Array y cadena de updates responden success sin cambios; null responde error; fila OT intacta y tres locks liberados. Sin cambios productivos ni mocks compartidos.
+- H-SAVE-OT-UPDATES-TYPE confirmado en harness. DATA-71 CARACTERIZADA/VALIDADA EN CI, NO CORREGIDA EN PRODUCCIÓN. Gate 0/F-33 y Beta pendientes.
+
+
+================================================================================
+GOS-DATA-72 — AUDITORÍA INICIAL Y CONVERSIÓN A TAREA (2026-12-01)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; CARACTERIZACIÓN RUNTIME PENDIENTE.
+Prioridad: ALTA — integridad de firma y comprobante de recepción.
+
+Hallazgo preliminar H-RECEPTION-SIGNATURE-PARTIAL:
+- El frontend intenta guardar las firmas en OT antes de saveVehicleReception.
+- Si saveOTDetails falla, el catch solo registra console.error y el flujo continúa a saveVehicleReception; la recepción puede finalizar success sin las firmas.
+- saveVehicleReception no vuelve a escribir los campos de firma, por lo que no repara ese fallo.
+
+Objetivo: caracterizar secuencia de error de firma seguido de recepción exitosa y comprobar campos OT, recepción, OI e historial.
+Restricciones: test-only; no cambiar frontend/backend/mocks compartidos; sin recursos reales ni Beta; Gate 0/F-33 bloqueado.
+Criterios: fallo localizado, secuencia comprobada, CI PASS y Code Review aprobado.
+Expediente: auditoria_fallo_firma_recepcion_GOS_DATA72_2026-12-01.md.
+================================================================================

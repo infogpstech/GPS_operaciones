@@ -393,3 +393,11 @@
 - Test: tests/gos/data71-save-ot-details-invalid-updates-type-runtime.test.js. Envía updates como array vacío, cadena y null.
 - Comprueba success sin cambios para array/cadena, error para null, fila OT intacta y tres ciclos de lock.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-71 — cierre validado (2026-12-01)
+- CI 46769714731: 152/152 PASS; DATA-71 test 64 PASS. Code Review aprobado.
+- Confirmado comportamiento inconsistente para updates array/string/null. Sin cambios productivos.
+
+## GOS-DATA-72 — siguiente auditoría
+- Caracterizar el flujo de recepción: frontend captura error al guardar firmas OT y continúa guardando recepción, que no vuelve a persistir las firmas.

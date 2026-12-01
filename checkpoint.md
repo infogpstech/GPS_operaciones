@@ -704,3 +704,13 @@
 - Test añadido: tests/gos/data71-save-ot-details-invalid-updates-type-runtime.test.js. Prueba array vacío, cadena y null.
 - Assertions: array/cadena devuelven success sin cambios; null devuelve error; OT permanece intacta; tres locks liberados.
 - Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.
+
+
+## GOS-DATA-71 — cierre y siguiente tarea (2026-12-01)
+- CI 46769714731 SUCCESS: 152/152 PASS, 0 FAIL, 0 skipped; DATA-71 test 64 PASS.
+- Code Review aprobado. Array/cadena de updates responden success sin cambios; null responde error. Sin cambios productivos.
+- DATA-71 CARACTERIZADA/VALIDADA EN CI; Gate 0/F-33/Beta pendientes.
+
+## GOS-DATA-72 — auditoría inicial
+- main.js guarda firmas OT antes de recepción, pero captura el fallo y continúa con saveVehicleReception. El segundo handler no repara campos de firma; puede emitirse comprobante exitoso sin firmas persistidas.
+- Expediente: auditoria_fallo_firma_recepcion_GOS_DATA72_2026-12-01.md. Siguiente: test secuencial saveOTDetails fallido + saveVehicleReception exitoso.

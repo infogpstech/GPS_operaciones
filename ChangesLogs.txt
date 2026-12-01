@@ -460,3 +460,10 @@
 
 [2026-12-01] — GOS-DATA-71 caracterización runtime
 - Añadida prueba de tipos inválidos en updates: array/cadena responden success sin cambios, null responde error. Sin cambios productivos; CI pendiente.
+
+
+[2026-12-01] — cierre GOS-DATA-71
+- CI 46769714731 SUCCESS, 152/152 PASS. Tipos inválidos de updates caracterizados; sin cambios productivos.
+
+[2026-12-01] — inicio GOS-DATA-72
+- Auditoría de main.js detecta que el flujo continúa con recepción aunque falle el guardado previo de firmas OT. Se prepara caracterización secuencial.
