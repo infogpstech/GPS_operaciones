@@ -1359,3 +1359,21 @@ Criterios de aceptación:
 
 No iniciar corrección funcional hasta liberar F-33 y completar el diseño de esquema y contratos. Mantener H-103 abierto hasta pasar pruebas negativas y revisión de seguridad.
 ================================================================================
+
+
+================================================================================
+AVANCE DE REVALIDACIÓN DOCUMENTAL F-33 — 2026-12-01
+================================================================================
+Se revalidaron los expedientes de auditoría integral, preparación F-33 e investigación del esquema contra el código y registros. No se marcan como cerrados los ítems Gate 0/F-33.
+
+Confirmaciones:
+- Discrepancia README.MD/fallback SPREADSHEET_ID y propiedad efectiva no verificada: no ejecutar escritura real.
+- findOrCreateSheet no repara estructura existente incompleta; initializeSystem es incompleto; creación de hojas dispersa.
+- handleGetSystemConfig puede omitir bootstrap si Configuracion contiene registros.
+- getHeaderMap no detecta encabezados normalizados/duplicados; getNextId no comprueba colisiones en la tabla.
+- doPost usa lock global en el deployment actual; diseñar inicialización para evitar locks anidados.
+- BackupManager requiere cobertura, destino, fallo parcial y restauración verificables. Drive GOS oficial permitido, CATALOG read-only.
+- Los expedientes existentes ya registran estos problemas; no se duplican tickets.
+
+Próximo: revalidar requisitos históricos y consumidores por archivo/función, recopilar evidencia/tests estáticos, convertir diferencias en tareas no duplicadas y completar Gate 0. No habilitar F-33 ni escritura real.
+================================================================================
