@@ -1514,3 +1514,11 @@ Dependencia: cierre de inventario F-33 y pruebas aisladas; no iniciar implementa
 - [BLOQUEANTE] Validar href/src con allowlist de esquemas y orígenes; restringir fotos a MIME/data:image permitido o URLs de Drive autorizadas.
 - [PENDIENTE] Normalizar mensajes de error y renderizarlos como texto.
 - [PENDIENTE] Crear pruebas XSS para clientes, ubicaciones, vehículos, órdenes, notificaciones, historial, portal y errores.
+
+
+[ NORMA OPERATIVA — PRUEBAS BETA Y BLOQUEOS DE HERRAMIENTAS (2026-12-01) ]
+- [IMPLEMENTADA — NORMA DOCUMENTAL] Registrar en pruebas_beta.md toda prueba que requiera despliegue de servicios Apps Script.
+- [IMPLEMENTADA — NORMA DOCUMENTAL] Marcar una tarea como IMPLEMENTADA solo tras pruebas locales aplicables, Code Review aprobado y comparación manual contra respaldo íntegro; si requiere despliegue, mantener BETA PENDIENTE hasta aprobar su caso.
+- [IMPLEMENTADA — NORMA DOCUMENTAL] No detener tareas por fallos de GitHub Actions/CLI/Node.js: diagnosticar y buscar métodos alternos seguros sin debilitar controles. Si no hay alternativa, documentar el bloqueo y continuar partes independientes.
+- [PENDIENTE] Aplicar esta clasificación al revisar individualmente el estado de las tareas históricas; no convertir estados anteriores en implementados sin evidencia verificable.
+- [PENDIENTE] Detallar y ejecutar los casos BETA-GOS-001 a BETA-GOS-009 cuando Gate 0, aislamiento y precondiciones estén aprobados.
