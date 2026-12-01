@@ -270,3 +270,7 @@
 
 ## [2026-12-01] — DATA-49 consulta OT/historial
 - Añadida caracterización sintética de lookup de detalles OT y asociación de fotos de recepción. Revisión estática detecta primer match por OR y sobrescritura de recepciones repetidas; no se modifica producción.
+
+
+## [2026-12-01] — DATA-50 identificadores OT
+- Añadida caracterización sintética de colisiones de ID manual y automático por contador desfasado, entradas vacías y base inválida. Hallazgo estático, sin cambio de handler.
