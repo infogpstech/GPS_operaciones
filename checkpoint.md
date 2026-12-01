@@ -313,3 +313,11 @@
 - Commit de matriz/revalidación: 12a9ab4b60aba8c4b6d94c9eb8b515538505bb1b.
 - Este commit registra solicitud original, changelog, contexto y checkpoint final.
 - Sin cambios productivos, pruebas nuevas ni despliegue Apps Script.
+
+
+## GOS-DATA-41 — registro consolidado provisional (2026-12-01)
+- Expediente: registro_consolidado_tablas_GOS_DATA41_2026-12-01.md.
+- Se consolidan 28 tablas con columnas actuales, ID, owner propuesto y handlers clave.
+- Cuatro entidades nuevas candidatas: Credenciales, Archivos, Reservas y EventosRecepcion.
+- Users externo, CATALOG y Legacy excluidos del SchemaRegistry GOS.
+- No hay tipos, nullability, unique keys, FKs o cardinalidad aprobados. No implementar ni inicializar; Gate 0/F-33 sigue bloqueado.

@@ -2740,3 +2740,16 @@ Estado: REVALIDACIÓN DOCUMENTAL COMPLETADA; GATE 0/F-33 SIGUE BLOQUEADO.
 - Persisten bloqueos: SchemaRegistry, IDs/FKs, seeds, Database read-only, migración Usuarios, raíz Drive, BackupManager/restore, locks, triggers, deployments y runtime aislado.
 Expediente: revalidacion_gate0_F33_GOS_DATA40_2026-12-01.md
 ================================================================================
+
+
+================================================================================
+GOS-DATA-41 — REGISTRO CONSOLIDADO DE TABLAS/COLUMNAS/IDS/OWNERS (2026-12-01)
+================================================================================
+Estado: INVENTARIO CONSOLIDADO PROVISIONAL COMPLETADO; SCHEMAREGISTRY PENDIENTE.
+- Se consolidan las 28 tablas de código con encabezados, estado de ID, propietario propuesto y handlers clave.
+- Se separan cuatro entidades nuevas candidatas: Credenciales, Archivos, Reservas y EventosRecepcion.
+- Users externo, CATALOG y Legacy quedan fuera del SchemaRegistry GOS.
+- 16 tablas declaran ID; Log_Rendimiento reutiliza OI ID y Ordenes_Archivo hereda ID; otras 12 no tienen ID propio o headers verificables.
+- No se aprueban aún tipos, nullability, unique keys, FKs, cardinalidad ni retención. No implementar ni inicializar.
+Expediente: registro_consolidado_tablas_GOS_DATA41_2026-12-01.md
+================================================================================

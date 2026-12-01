@@ -178,3 +178,10 @@ Continua
 - Se añadieron criterios read-only, raíz Drive, rutas GOS/Legacy y Usuarios.
 - Gate 0/F-33 sigue bloqueado; no se modificó código ni se ejecutaron operaciones reales.
 - Expediente: revalidacion_gate0_F33_GOS_DATA40_2026-12-01.md.
+
+
+================================================================================
+SOLICITUD DE CONTINUIDAD — GOS-DATA-41 (2026-12-01)
+================================================================================
+Continua
+================================================================================

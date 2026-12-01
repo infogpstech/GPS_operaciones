@@ -559,3 +559,14 @@ Se añadieron F33-SCH-14, F33-DRV-06, F33-API-03, F33-USR-01 y F33-SEC-01.
 Gate 0/F-33 continúa bloqueado por SchemaRegistry/IDs/FKs, seeds, read-only Database, usuarios, raíz Drive, BackupManager/restore, locks, triggers, deployments y pruebas runtime aisladas.
 Dictamen: revalidación documental completada; no se liberan implementaciones ni operaciones reales.
 ================================================================================
+
+
+================================================================================
+AUDITORÍA GOS-DATA-41 — REGISTRO CONSOLIDADO DE ESQUEMA (2026-12-01)
+================================================================================
+Solicitud: «Continua».
+Se consolidaron inventario_esquema_tablas_columnas, matriz_handler_persistencia_columnas, inventario_indices_seeds_compatibilidad y matriz_propiedad. La unión estática contiene 28 tablas: 17 declaradas en initializeSystem y 24 llamadas literales, con 13 coincidencias.
+Se relacionaron encabezados actuales, estado de ID, propietario propuesto y handlers clave. Se añadieron cuatro entidades candidatas (Credenciales, Archivos, Reservas, EventosRecepcion), no incluidas en las 28.
+Se confirma que 16 tablas declaran ID, pero Log_Rendimiento reutiliza OI ID y Ordenes_Archivo hereda ID; 12 carecen de ID propio o headers verificables. No hay tipos/nullability/unique/FK/cardinalidad aprobados.
+Dictamen: GOS-DATA-41 inventario provisional completado; SchemaRegistry y Gate 0/F-33 siguen bloqueados.
+================================================================================

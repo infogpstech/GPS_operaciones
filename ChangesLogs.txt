@@ -214,3 +214,9 @@
 - Matriz Gate 0/F-33 actualizada con DATA-34..39 y cinco criterios nuevos.
 - Casos AUTH de KDF, sesión firmada, RBAC backend y localStorage autenticado marcados supersedidos por política vigente.
 - Gate 0 permanece bloqueado; solo documentación.
+
+
+## [2026-12-01] — GOS-DATA-41 registro de esquema
+- Nuevo expediente registro_consolidado_tablas_GOS_DATA41_2026-12-01.md.
+- Consolidación provisional de 28 tablas con columnas, estado ID, propietario propuesto y handlers; cuatro entidades nuevas candidatas.
+- Sin cambios de código ni aprobación final del SchemaRegistry.

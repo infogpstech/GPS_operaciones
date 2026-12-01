@@ -223,3 +223,10 @@
 - KDF/salt obligatorio, sesión firmada, RBAC backend y localStorage como sesión quedan supersedidos.
 - Gate 0 sigue bloqueado por esquema, IDs/FKs, seeds, read-only, usuarios, raíz Drive, BackupManager, locks, triggers, deployments y pruebas runtime aisladas.
 - Siguiente: GOS-DATA-41, inventario canónico de tablas/columnas/IDs/relaciones por handler.
+
+
+## GOS-DATA-41 — inventario consolidado
+- Registro provisional de 28 tablas con encabezados actuales, ID, owner y handlers clave.
+- Cuatro entidades candidatas: Credenciales, Archivos, Reservas y EventosRecepcion.
+- 16 tablas declaran ID, pero Log_Rendimiento usa OI ID y Ordenes_Archivo hereda ID; otras 12 carecen de ID propio o headers verificables.
+- Tipos/FKs/unique/nullability pendientes; Gate 0/F-33 no liberado.
