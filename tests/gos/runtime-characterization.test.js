@@ -436,3 +436,29 @@ test('runtime characterization: getSystemConfig category __proto__ mutates retur
   assert.equal(result.data.Sistema.InjectedFlag, 'inherited');
   assert.equal(Object.hasOwn(result.data.Sistema, 'InjectedFlag'), false);
 });
+
+test('runtime characterization: getOTConfig allows a later inactive duplicate to override active settings', () => {
+  const env = createAppsScriptEnvironment(core);
+  const config = env.gos.insertSheet('Configuracion');
+  config.appendRow(['Categoría', 'Clave', 'Valor', 'Estado']);
+  config.appendRow(['Sistema', 'OT_Base_Number', '2500', 'Activo']);
+  config.appendRow(['Sistema', 'OT_Base_Number', '9000', 'Inactivo']);
+
+  const result = env.context.handleGetOTConfig();
+  assert.equal(result.status, 'success');
+  assert.equal(result.data.OT_Base_Number, 9000);
+});
+
+test('runtime characterization: updateOTConfig changes only the first duplicate row', () => {
+  const env = createAppsScriptEnvironment(core);
+  const config = env.gos.insertSheet('Configuracion');
+  config.appendRow(['Categoría', 'Clave', 'Valor', 'Estado']);
+  config.appendRow(['Sistema', 'OT_Base_Number', '2500', 'Activo']);
+  config.appendRow(['Sistema', 'OT_Base_Number', '9000', 'Activo']);
+
+  const result = env.context.handleUpdateOTConfig({ baseNumber: 4000 });
+  assert.equal(result.status, 'success');
+  assert.equal(config.rows[1][2], '4000');
+  assert.equal(config.rows[2][2], '9000');
+  assert.equal(env.context.handleGetOTConfig().data.OT_Base_Number, 9000);
+});

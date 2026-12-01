@@ -2299,3 +2299,8 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Code Review aprobado; diff cotejado con respaldo, solo test/documentación.
 - Confirmado: categoría __proto__ agrega propiedad heredada a objetos de respuesta; no es propiedad propia. La exposición depende de permisos de escritura de Configuracion, aún no auditados.
 - No se modificó backend. Gate 0/F-33 continúa bloqueado.
+
+
+## Implementación — F33-OTCONFIG-13/14
+- Tests para getter OT sin filtro de Estado y para actualización de primera fila duplicada cuyo valor sigue eclipsado por la segunda fila.
+- Respaldo test: blob 982f59af5bbc8ecc27a34a37bd555cc5f84f462c. CI/Review pendientes; sin cambios productivos.

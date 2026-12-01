@@ -412,3 +412,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## F33-CONFIG-12 — prototype pollution caracterizado (2026-12-01)
 - CI run 46703300184: 46/46 PASS; Code Review aprobado. Categoría __proto__ agrega propiedad heredada a respuesta. No se ha auditado acceso de escritura ni se modificó producción.
+
+
+## F33-OTCONFIG-13/14 — duplicados OT (2026-12-01)
+- Tests mock añadidos para filtro de estado ausente y actualización solo de la primera fila duplicada. CI/Review pendientes.

@@ -2251,3 +2251,13 @@ F33-CONFIG-12 — RESULTADO CI Y CODE REVIEW: PROTOTYPE POLLUTION (2026-12-01)
 - Clasificación: defecto de integridad del objeto / prototype pollution condicionado a que contenido no confiable pueda llegar a Configuracion. No se ha probado quién puede modificar la hoja ni se declara explotación remota.
 - Recomendación técnica para etapa de corrección autorizada: construir diccionarios con Object.create(null) o validar/rechazar categorías/keys especiales, y comprobar serialización/compatibilidad; no aplicar parche antes de resolver Gate 0/F-33.
 ================================================================================
+
+
+================================================================================
+F33-OTCONFIG-13/14 — AUDITORÍA DE CONFIGURACIÓN OT DUPLICADA (2026-12-01)
+================================================================================
+- handleGetOTConfig recorre todas las filas Configuracion y asigna cada coincidencia sin comprobar Estado; duplicados posteriores sobrescriben los valores previos, incluso si están Inactivo.
+- handleUpdateOTConfig busca la primera fila coincidente y actualiza únicamente esa fila; con duplicados, una fila posterior mantiene el valor viejo y el getter continúa devolviendo ese valor posterior.
+- Tests añadidos: (1) valor OT_Base_Number Inactivo posterior sobrescribe el valor Activo; (2) updateOTConfig cambia primera fila a 4000, deja segunda en 9000 y getter devuelve 9000.
+- Respaldo test: blob 982f59af5bbc8ecc27a34a37bd555cc5f84f462c. CI/Code Review pendientes. Sin cambios productivos.
+================================================================================

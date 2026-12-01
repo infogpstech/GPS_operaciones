@@ -1856,3 +1856,8 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 - CI run 46703300184, commit 40bd6e9e1bdf6cba21730de4477677b4371dcd82: SUCCESS; 46/46 PASS, 0 FAIL, 0 skipped.
 - Code Review aprobado; diff test/documentación cotejado con respaldo, sin cambios productivos.
 - Hallazgo de prototype pollution confirmado en el objeto construido. La explotabilidad remota depende de quién pueda escribir en Configuracion; no se afirma acceso externo sin revisar permisos.
+
+
+[ F33-OTCONFIG-13/14 — DUPLICADOS Y ESTADO DE CONFIGURACIÓN OT ]
+- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Tests caracterizan que getOTConfig no filtra Estado y que un duplicado posterior Inactivo prevalece; updateOTConfig modifica solo la primera fila duplicada, pero el getter devuelve el valor de la última.
+- Respaldo test: 982f59af5bbc8ecc27a34a37bd555cc5f84f462c. Sin cambios productivos.
