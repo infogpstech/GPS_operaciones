@@ -2461,3 +2461,13 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - SEC-01..14 siguen siendo diseño; no se marcarán como aceptación sin implementación real y pruebas de no-mutación.
 - GOS-RV-024 (propiedad de reservas) y correcciones H-117/H-118/H-119 dependen de ese contrato y de F-33.
 - No hay autorización para despliegues Apps Script ni acceso a Sheets/Drive reales. No inventar resultados ni avanzar con una capa de autorización simulada.
+
+
+## 2026-12-01 — Política normativa de seguridad básica y rendimiento
+- Rama: v1_work. HEAD previo verificado: db4fcd5b4f4d0dd02513afa1a06636b5db6b78b7. main protegido sin cambios: be1d051e85f2eb296171e88a5b08a6b9144b5dec.
+- Solicitud registrada literalmente en Instrucciones.txt.
+- Actualizada Instrucciones.md con política proporcional: roles/privilegios en frontend; servidores limitados a comunicación con Sheets y controles técnicos mínimos; hash sencillo para contraseñas; evitar verificaciones remotas/repetidas y mecanismos costosos; priorizar latencia y mantenimiento.
+- Revisión de impacto: GOS-RV-023/SEC-01..14 exigían sesión/actor, firma/KDF y RBAC en servidor. Estos prerrequisitos quedan reemplazados por la norma nueva para el modelo general; los hallazgos AUTH históricos se conservan como evidencia, pero no bloquean por sí solos el avance.
+- Sin cambios de código frontend/backend, endpoints, despliegues ni esquema. No se ejecutó CI; actividad documental.
+- Limitación expresada en la norma: controles frontend no resisten a quien manipule deliberadamente el navegador o invoque endpoints directamente; no se afirma lo contrario.
+- Siguiente: continuar Gate 0/F-33 por integridad de esquema y persistencia, sin convertirlo en una capa de autorización servidor ni agregar llamadas de seguridad redundantes.

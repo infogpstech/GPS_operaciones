@@ -445,3 +445,53 @@ Antes de comenzar la implementación funcional se deberá:
 La auditoría de revalidación es la primera tarea de la etapa de implementación y se aplica a todo el proyecto, no solamente a F-33. No se permite saltar directamente a nuevas funciones por existir tareas históricas marcadas como completadas. Después de esta revalidación, la implementación seguirá el orden de dependencias aprobado: F-33 como cimiento de datos y, posteriormente, las fases funcionales. Las tareas que superen la verificación podrán conservarse como conformes sin rehacerse; las que no la superen deberán convertirse en tareas correctivas.
 
 No declarar pruebas ejecutadas si no se ejecutaron, ni conformidad runtime a partir de inspección estática. La falta de acceso directo a Google Drive/Workspace no impide desarrollar código Apps Script, pruebas mock ni validaciones estáticas cuando los IDs y servicios están disponibles en el proyecto; únicamente limita las afirmaciones sobre resultados ejecutados en el entorno real.
+
+
+---
+
+# Política de seguridad básica y rendimiento GOS (2026-12-01)
+
+Esta política define el nivel de seguridad esperado para GOS. La plataforma administra información operativa y no está diseñada para custodiar información financiera crítica, secretos de Estado ni activos de alta sensibilidad. No se debe convertir su seguridad en una arquitectura desproporcionada que complique el mantenimiento o ralentice las operaciones.
+
+## 1. Principio de simplicidad
+- Aplicar seguridad básica, suficiente para el uso previsto y proporcional al tipo de información manejada.
+- No diseñar una bóveda criptográfica ni incorporar mecanismos avanzados, múltiples capas de autenticación, firmas complejas, KDF costosos, validaciones repetitivas o verificaciones remotas adicionales sin una necesidad concreta y aprobada.
+- No añadir llamadas de red cuyo único propósito sea repetir una comprobación de seguridad que pueda resolverse con el estado ya disponible en el frontend.
+- Priorizar respuestas rápidas, baja latencia, pocas consultas y operaciones directas. La seguridad no debe introducir esperas evitables ni bloquear flujos operativos normales.
+- Reutilizar mecanismos sencillos ya presentes cuando sean adecuados; cualquier mecanismo adicional deberá justificar su beneficio frente a su costo de mantenimiento y rendimiento.
+
+## 2. Responsabilidades del frontend
+- La organización de roles, privilegios, permisos, responsabilidades y visibilidad de acciones se administra en el frontend.
+- El frontend determina qué opciones presenta y qué acciones habilita según el rol y los permisos cargados desde la información operativa de GOS.
+- Las comprobaciones de interfaz deben ser locales siempre que sea posible; no realizar una llamada al servidor por cada cambio de pantalla, botón o comprobación de permiso.
+- No duplicar en los servidores el organizador de roles ni crear endpoints de autorización, validación de sesión o validación de usuario que no hayan sido solicitados expresamente.
+- Esta política acepta el modelo de confianza operativa elegido para GOS. Las restricciones visuales del frontend organizan el uso normal de la plataforma, pero no constituyen una barrera contra una persona que manipule deliberadamente el navegador o invoque directamente un endpoint. No documentar ni presentar el control de interfaz como protección criptográfica o como garantía contra un atacante.
+
+## 3. Responsabilidades de los servidores
+- Los servidores GOS funcionan como una capa ligera de comunicación con Google Sheets: reciben solicitudes del frontend, ejecutan la lectura o escritura solicitada y devuelven el resultado.
+- No deben gestionar sesiones, autenticar usuarios, validar roles, recalcular privilegios ni ejecutar verificaciones de autorización en cada solicitud.
+- No añadir middleware de seguridad, consultas de identidad, firmas de payload, tokens adicionales, rondas de handshake ni controles redundantes que aumenten la latencia sin una necesidad aprobada.
+- Se permiten comprobaciones técnicas mínimas necesarias para que la operación de lectura/escritura sea válida y no corrompa la hoja: estructura del payload, tipos/formato imprescindibles, existencia de la hoja o rango y manejo normal de errores. Estas comprobaciones de integridad de datos no deben transformarse en un sistema de autenticación o autorización.
+- Mantener los handlers simples, con pocas operaciones, respuestas directas y sin trabajo innecesario antes de acceder a Sheets.
+
+## 4. Contraseñas y hash
+- El servicio dedicado a contraseñas debe implementar únicamente la protección básica necesaria para el funcionamiento previsto.
+- Un hash sencillo es el nivel solicitado para este proyecto; no añadir una bóveda de credenciales, firmas complejas, KDF deliberadamente costosos ni rondas adicionales de verificación sin una necesidad real y una aprobación expresa.
+- Evitar exponer o registrar contraseñas en texto claro. No guardar contraseñas en logs, auditorías, checkpoints ni mensajes de error.
+- Documentar con claridad las limitaciones del mecanismo elegido: un hash simple no equivale a una protección de alta seguridad ni evita por sí solo ataques de diccionario si se obtiene la hoja o el hash.
+- No agregar llamadas de validación al servidor en cada acción de la aplicación. El flujo de contraseña se limita al momento en que la función de acceso o cambio de contraseña lo requiera.
+
+## 5. Código de servidor y despliegue
+- El código de servidor de producción se administra y resguarda fuera del repositorio público de frontend conforme al proceso de despliegue del proyecto. El repositorio no debe utilizarse como motivo para construir capas de autenticación adicionales dentro de cada handler.
+- La separación y el resguardo del código de servidor no eliminan la necesidad de mantener endpoints simples y datos coherentes; tampoco deben describirse como garantía absoluta de seguridad.
+- No publicar secretos, contraseñas, hashes de credenciales ni identificadores privados en documentación o registros.
+
+## 6. Criterio de aceptación
+Una implementación de seguridad para GOS se considera adecuada cuando:
+1. La interfaz organiza correctamente los roles y las acciones visibles.
+2. El flujo básico de contraseña utiliza hash y no expone texto claro.
+3. Los servidores se limitan a comunicación con Sheets y comprobaciones técnicas mínimas de integridad.
+4. No se introducen verificaciones redundantes, llamadas remotas adicionales ni esperas evitables.
+5. La solución es fácil de mantener y su nivel de protección se describe honestamente, sin atribuirle resistencia frente a manipulación deliberada del cliente.
+
+Esta política reemplaza cualquier interpretación previa que exija una capa avanzada de sesión/actor, firmas, KDF costosos, RBAC ejecutado en servidor o validaciones de identidad repetidas como prerrequisito general de GOS. Los requisitos funcionales de roles y privilegios permanecen, pero su organización corresponde al frontend según esta decisión del proyecto. La integridad estructural de Sheets y la prevención de corrupción accidental siguen siendo responsabilidades técnicas válidas y no deben confundirse con autorización de usuarios.

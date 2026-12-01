@@ -530,3 +530,12 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## Próximo bloqueo
 - GOS-RV-023: falta contrato de sesión/actor, PoC de firma/KDF compatible, matriz RBAC y guard real importable/testable. No simular aceptación ni modificar producción hasta resolverlo.
+
+
+## 2026-12-01 — Preferencia normativa del usuario sobre seguridad GOS
+- Seguridad proporcional a datos operativos, sin arquitectura criptográfica avanzada.
+- Roles, privilegios y responsabilidades organizados en frontend.
+- Servidores limitados a comunicación con Sheets; evitar autenticación, sesión, autorización por servidor y verificaciones repetidas.
+- Hash sencillo para contraseñas; no agregar mecanismos costosos o llamadas que aumenten latencia sin necesidad aprobada.
+- Priorizar respuestas rápidas, pocas llamadas y mantenimiento sencillo. Mantener controles técnicos mínimos de integridad de datos.
+- Esta preferencia se incorporó a Instrucciones.md; no debe copiarse como regla/comentario en el frontend.

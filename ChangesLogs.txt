@@ -1367,3 +1367,8 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - CI 46710691538: 56/56 PASS; test de columnas reordenadas aprobado.
 - Code Review aprobado contra respaldo 6a6416793e346420585f0e35393e6f7935c8ad37; cambio test-only, sin backend.
 - H-119 caracterizado; corrección depende de F-33/SchemaRegistry.
+
+## [2026-12-01] — Norma de seguridad básica y rendimiento GOS
+- Instrucciones.md actualizada: control de roles en frontend; backend ligero de comunicación Sheets; hash básico; sin validaciones de sesión/usuario/roles en cada llamada; minimizar latencia.
+- GOS-RV-023/SEC-01..14 reencuadrados: sesión/actor, firma/KDF y RBAC servidor dejan de ser prerrequisitos generales. Hallazgos históricos conservados como evidencia.
+- No se modificó código ni se ejecutó CI; revisión documental y diff.

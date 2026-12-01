@@ -1950,3 +1950,16 @@ GOS-DATA-22 — CARACTERIZACIÓN DE DUPLICADO OT CON COLUMNAS REORDENADAS (2026-
 - El test de columnas reordenadas pasó como prueba 43.
 - Code Review aprobado tras comparar contra respaldo 6a6416793e346420585f0e35393e6f7935c8ad37; solo test y registros, sin cambios productivos.
 - H-119 confirmado en mock; corrección de SchemaRegistry/consumidores posicionales sigue pendiente de F-33.
+
+
+================================================================================
+DECISIÓN NORMATIVA — SEGURIDAD BÁSICA Y RENDIMIENTO (2026-12-01)
+================================================================================
+- [NORMA ACTUALIZADA] Instrucciones.md define ahora seguridad proporcional al riesgo operativo de GOS.
+- Roles, privilegios, responsabilidades y visibilidad de acciones: organizados en frontend, sin llamadas de autorización por cada acción.
+- Servidores: capa ligera de comunicación con Google Sheets; no validar sesión, usuario ni roles en cada solicitud. Se permiten únicamente comprobaciones técnicas mínimas de estructura/tipos para evitar errores o corrupción accidental.
+- Contraseñas: hash sencillo como protección básica; no añadir KDF costosos, firmas complejas, tokens adicionales ni validaciones redundantes. No registrar contraseñas en texto claro.
+- Prioridad explícita: baja latencia, pocas llamadas, respuestas rápidas y mantenimiento sencillo.
+- Se reemplaza el alcance de GOS-RV-023/SEC-01..14 que exigía sesión/actor, firma/KDF y RBAC de servidor como prerrequisito general. Los hallazgos AUTH históricos se conservan como observaciones de comportamiento, no como tareas bloqueantes de autorización servidor.
+- No se modificó código. Esta decisión no certifica resistencia contra manipulación deliberada del frontend; el control de interfaz organiza el uso normal.
+================================================================================

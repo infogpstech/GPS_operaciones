@@ -2511,3 +2511,23 @@ GOS-DATA-22 — RESULTADO CI Y CODE REVIEW (2026-12-01)
 - Code Review aprobado para alcance test-only. H-119 confirmado: el índice físico fijo hace que no se detecte la OT existente y el append posicional desalineé campos.
 - Corrección productiva bloqueada por F-33/SchemaRegistry y migración de consumidores. Gate 0 continúa abierto.
 ================================================================================
+
+================================================================================
+AUDITORÍA — POLÍTICA DE SEGURIDAD BÁSICA Y LATENCIA GOS (2026-12-01)
+================================================================================
+Solicitud: ajustar el nivel de seguridad de GOS en la única fuente normativa vigente, sin registrar esta regla como lógica ni comentario del frontend.
+Interpretación:
+- Seguridad proporcional al carácter operativo de los datos; hash básico para contraseñas, sin convertir el sistema en una bóveda.
+- Roles, privilegios, responsabilidades y visibilidad de acciones organizados en frontend.
+- Servidores ligeros dedicados a recibir solicitudes y comunicar con Google Sheets; no validar sesión, usuario ni roles en cada petición.
+- Evitar llamadas extra, validaciones repetidas y mecanismos costosos que aumenten los tiempos de respuesta.
+- Se mantienen únicamente comprobaciones técnicas mínimas para evitar errores y corrupción accidental de datos. Se documenta honestamente que los controles frontend pueden ser manipulados por un usuario técnico; no se presentan como seguridad fuerte.
+Auditoría documental:
+- Archivo normativo: Instrucciones.md, al final del documento, sin alterar el bloque inicial obligatorio.
+- Conflicto identificado: GOS-RV-023 y SEC-01..14 exigían contrato sesión/actor, firma/KDF y RBAC de servidor como prerrequisitos generales. Esos criterios contradicen la decisión actual y quedan reemplazados para el modelo general de GOS.
+- Se conservan los hallazgos históricos de endpoints que aceptan payloads sin identidad como evidencia del comportamiento; dejan de ser bloqueantes por ausencia de sesión/actor en el servidor bajo la política actual. No se declaran corregidos ni seguros frente a manipulación deliberada.
+- Las comprobaciones de integridad de esquema, tipos, estructura, IDs y consistencia de datos siguen siendo necesarias para proteger Sheets, pero no deben incluir autenticación/autorización ni llamadas redundantes.
+- Alcance de esta actividad: documentación normativa y trazabilidad; no se modifica frontend, backend, endpoints, despliegue ni mecanismo de hash.
+- Comparación: el cambio propuesto es aditivo en Instrucciones.md y de registro en los documentos de seguimiento. Se conserva íntegro el contenido previo.
+- Pruebas: verificación documental/diff; no requiere CI funcional porque no se modifica código. Code Review documental pendiente de confirmación posterior al commit.
+================================================================================
