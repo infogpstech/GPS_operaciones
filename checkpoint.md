@@ -2493,3 +2493,13 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Se amplía el test estático para revisar los 21 archivos frontend/versionados inspeccionados y exigir que las doce acciones estén en el expediente de auditoría.
 - No se cambió código productivo ni se consultaron/modificaron Sheets, Drive o deployments. Gate 0/F-33 permanece BLOQUEADO.
 - Siguiente paso: auditar archiveOldOrders en harness aislado (fallo de append/copia parcial/reintento), sin modificar backend productivo; luego continuar con BackupManager y updateStatistics.
+
+
+## GOS-DATA-23 — archivado de órdenes, caracterización añadida
+- HEAD de partida: 37124f6be02c545b9b1228f030192496591d600d en v1_work; main permanece en be1d051e85f2eb296171e88a5b08a6b9144b5dec.
+- H-120: archiveOldOrders copia todas las órdenes elegibles y luego elimina origen sin verificar cada append.
+- Se añadieron dos pruebas runtime mock: fallo en segundo append + retry; fallo en segundo delete + retry. Ambas esperan demostrar copias duplicadas y estado parcial.
+- Solo se modificó tests/gos/runtime-characterization.test.js; el handler productivo y recursos reales permanecen intactos.
+- CI, comparación contra respaldo y Code Review pendientes de esta caracterización.
+- Se corrigió en el expediente anterior la descripción del alcance: 21 archivos frontend y un wrapper de servicio adicional (22 archivos JS/HTML en total).
+- Siguiente: ejecutar npm test por GitHub Actions, revisar logs/diff; si confirma H-120, continuar con GOS-DATA-24 BackupManager (cobertura/fallos parciales).

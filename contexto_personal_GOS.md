@@ -554,3 +554,9 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Siete acciones escriben datos/Drive; getAgendaConfig puede ejecutar bootstrap; tres lecturas pueden crear hojas faltantes por FindOrCreate; getTechnicalConsultation calcula desde payload y no consulta CATALOG.
 - Priorizar integridad de archiveOldOrders, BackupManager, updateStatistics y separación query/command. No retirar acciones hasta verificar consumidores externos.
 - La política vigente descarta autenticación/sesión/RBAC de servidor como prerrequisito; no reintroducir esos criterios al diseñar pruebas. Centrarse en esquema, propiedad de escritura, payload técnico, idempotencia, recuperación y latencia.
+
+
+## GOS-DATA-23 — archivado de órdenes (2026-12-01)
+- H-120: archiveOldOrders no es atómico; fallo al copiar deja archivo parcial y retry duplica copias; fallo al borrar deja origen/archivo desalineados y retry vuelve a duplicar.
+- Añadidas dos pruebas runtime mock test-only; no se ha corregido el handler ni se han modificado datos reales.
+- Siguiente: CI y Code Review; luego auditar BackupManager con el mismo criterio de integridad/recuperación.

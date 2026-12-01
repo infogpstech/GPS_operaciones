@@ -7,9 +7,9 @@
 ## 1. Método y alcance
 
 - Se extrajeron las 50 acciones del `switch (request.action)` de `services/gos/gos-core.js`.
-- Se buscaron los 12 nombres previamente identificados en 22 archivos JavaScript/HTML: interfaz principal, portal, motores de negocio, utilidades y módulos heredados.
+- Se buscaron los 12 nombres previamente identificados en 21 archivos frontend y un wrapper de servicio adicional (22 archivos JavaScript/HTML en total): interfaz principal, portal, motores de negocio, utilidades y módulos heredados.
 - Se inspeccionaron los handlers y auxiliares relevantes en `services/gos/gos-core.js`.
-- No se encontraron referencias literales a estas doce acciones en los 22 archivos frontend revisados ni llamadas directas `routeAction('GOS_CORE', acción)`.
+- No se encontraron referencias literales a estas doce acciones en los 21 archivos frontend revisados y un wrapper de servicio adicional (22 archivos JS/HTML en total) ni llamadas directas `routeAction('GOS_CORE', acción)`.
 - Esto demuestra ausencia de consumidor literal en el código revisado, no ausencia de clientes externos, llamadas dinámicas, integraciones no versionadas o deployments Apps Script.
 
 ## 2. Acciones sin consumidor literal localizado

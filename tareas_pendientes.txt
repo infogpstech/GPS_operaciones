@@ -1995,3 +1995,15 @@ F-33-API-01 — CIERRE DE BÚSQUEDA ESTÁTICA DE ACCIONES SIN CONSUMIDOR (2026-1
 - Prioridad de integridad para siguiente ciclo: archiveOldOrders (copia/borrado no atómico), generateBackup (10/28 recursos y fallos parciales absorbidos), updateStatistics (reintentos duplican conteos), getAgendaConfig (bootstrap indirecto), y accesos físicos de updateOTConfig/deleteTechnicianSignature.
 - Estado general: Gate 0/F-33 BLOQUEADO; sin cambios productivos ni acceso a Sheets/Drive/deployments reales.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-23 — ARCHIVADO NO ATÓMICO DE ÓRDENES (2026-12-01)
+================================================================================
+- [CARACTERIZACIÓN TEST-ONLY IMPLEMENTADA; CI/REVIEW PENDIENTES] H-120: archiveOldOrders copia las órdenes Finalizadas con más de 30 días y después elimina las filas de origen sin comprobar que todas las copias se hayan completado.
+- Riesgo A: si falla un append intermedio, quedan copias parciales en Ordenes_Archivo y todas las órdenes originales permanecen; el reintento vuelve a copiar las ya archivadas y genera duplicados.
+- Riesgo B: si falla un delete intermedio, el archivo contiene todas las copias, pero permanecen órdenes originales; el reintento vuelve a copiar esas filas y genera duplicados.
+- Se añadieron dos pruebas runtime con mocks: fallo del segundo append y fallo del segundo delete, incluyendo reintento y comprobación de filas duplicadas.
+- Alcance: solo caracterización del comportamiento actual; no modificar handler, esquema ni datos reales.
+- Correctivo futuro bajo F-33: clave/ID estable de archivo, verificación de copia, estado de operación/idempotencia y eliminación del origen únicamente tras confirmar persistencia completa; definir recuperación ante fallos.
+================================================================================

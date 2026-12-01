@@ -657,3 +657,88 @@ test('data integrity characterization: handleCreateOT misses an existing OT when
   assert.equal(workOrders.rows[2][1], 'OI-REORDER');
   assert.equal(workOrders.rows[2][2], 'Recepción');
 });
+
+
+test('data integrity characterization: archiveOldOrders leaves a partial archive copy when append fails and duplicates it on retry', () => {
+  const env = createAppsScriptEnvironment(core);
+  const orders = env.gos.insertSheet('Ordenes');
+  orders.appendRow(['ID', 'Fecha', 'Estado']);
+  orders.appendRow(['OI-ARCHIVE-1', '2020-01-01', 'Finalizada']);
+  orders.appendRow(['OI-ARCHIVE-2', '2020-01-02', 'Finalizada']);
+
+  const archive = env.gos.insertSheet('Ordenes_Archivo');
+  archive.appendRow(['ID', 'Fecha', 'Estado']);
+  const appendOriginal = archive.appendRow.bind(archive);
+  let appendCalls = 0;
+  archive.appendRow = (row) => {
+    appendCalls++;
+    if (appendCalls === 2) throw new Error('synthetic archive append failure');
+    return appendOriginal(row);
+  };
+
+  const request = {
+    postData: {
+      contents: JSON.stringify({ action: 'archiveOldOrders', payload: {} })
+    }
+  };
+  const first = JSON.parse(env.context.doPost(request).getContent());
+
+  assert.equal(first.status, 'error');
+  assert.equal(orders.getLastRow(), 3);
+  assert.equal(archive.getLastRow(), 2);
+
+  const retry = JSON.parse(env.context.doPost(request).getContent());
+  assert.equal(retry.status, 'success');
+  assert.equal(orders.getLastRow(), 1);
+  assert.deepEqual(archive.rows.slice(1).map((row) => row[0]), [
+    'OI-ARCHIVE-1',
+    'OI-ARCHIVE-1',
+    'OI-ARCHIVE-2'
+  ]);
+  assert.equal(env.lockState.acquired, 2);
+  assert.equal(env.lockState.released, 2);
+});
+
+test('data integrity characterization: archiveOldOrders can leave source and archive inconsistent when deletion fails', () => {
+  const env = createAppsScriptEnvironment(core);
+  const orders = env.gos.insertSheet('Ordenes');
+  orders.appendRow(['ID', 'Fecha', 'Estado']);
+  orders.appendRow(['OI-DELETE-1', '2020-01-01', 'Finalizada']);
+  orders.appendRow(['OI-DELETE-2', '2020-01-02', 'Finalizada']);
+
+  const archive = env.gos.insertSheet('Ordenes_Archivo');
+  archive.appendRow(['ID', 'Fecha', 'Estado']);
+  const deleteOriginal = orders.deleteRow.bind(orders);
+  let deleteCalls = 0;
+  orders.deleteRow = (row) => {
+    deleteCalls++;
+    if (deleteCalls === 2) throw new Error('synthetic source delete failure');
+    return deleteOriginal(row);
+  };
+
+  const request = {
+    postData: {
+      contents: JSON.stringify({ action: 'archiveOldOrders', payload: {} })
+    }
+  };
+  const first = JSON.parse(env.context.doPost(request).getContent());
+
+  assert.equal(first.status, 'error');
+  assert.equal(orders.getLastRow(), 2);
+  assert.equal(archive.getLastRow(), 3);
+  assert.deepEqual(archive.rows.slice(1).map((row) => row[0]), [
+    'OI-DELETE-1',
+    'OI-DELETE-2'
+  ]);
+
+  const retry = JSON.parse(env.context.doPost(request).getContent());
+  assert.equal(retry.status, 'success');
+  assert.equal(orders.getLastRow(), 1);
+  assert.deepEqual(archive.rows.slice(1).map((row) => row[0]), [
+    'OI-DELETE-1',
+    'OI-DELETE-2',
+    'OI-DELETE-1'
+  ]);
+  assert.equal(env.lockState.acquired, 2);
+  assert.equal(env.lockState.released, 2);
+});

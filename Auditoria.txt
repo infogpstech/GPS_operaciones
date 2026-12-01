@@ -2597,3 +2597,43 @@ Cambios previstos:
 - Actualización de tareas, checkpoint, contexto y changelog.
 - Sin cambios productivos; CI pendiente de ejecución automática al publicar commit.
 ================================================================================
+
+
+================================================================================
+AUDITORÍA — GOS-DATA-23 / ARCHIVADO NO ATÓMICO DE ÓRDENES (2026-12-01)
+================================================================================
+Solicitud de continuidad: «continua».
+Hallazgo H-120 — services/gos/gos-core.js, función handleArchiveOldOrders:
+- Selecciona filas Finalizadas con Fecha superior a 30 días.
+- Agrega todas las filas elegibles a Ordenes_Archivo.
+- Después recorre los datos originales en orden inverso y elimina cada fila elegible.
+- No comprueba el resultado de cada append, no verifica que la copia coincida, no evita duplicados previos en el archivo y no conserva una marca de migración/idempotencia.
+
+Escenario A — fallo de copia:
+- Si el segundo append falla, el primero puede haber persistido.
+- La función sale por excepción antes del ciclo de borrado; todas las filas fuente permanecen.
+- Un reintento vuelve a copiar todas las filas y duplica la primera copia.
+
+Escenario B — fallo de borrado:
+- Todas las filas pueden estar copiadas, pero un delete intermedio puede fallar después de eliminar una parte del origen.
+- El estado queda dividido entre archivo y origen.
+- Un reintento vuelve a copiar las filas aún presentes y duplica las que ya estaban en el archivo.
+
+Dependencias:
+- Ordenes.ID/Fecha/Estado y Ordenes_Archivo.
+- findOrCreateSheet/getHeaderMap, appendRow/deleteRow, LockService global del deployment.
+- La estructura actual de Ordenes_Archivo no tiene contrato canónico completo ni clave de deduplicación verificada.
+
+Pruebas añadidas:
+- Test 1 inyecta fallo en el segundo append y verifica fuente intacta, archivo parcial y duplicación tras reintento.
+- Test 2 inyecta fallo en el segundo delete y verifica archivo completo, fuente parcial y duplicación tras reintento.
+- Los fallos se inyectan en FakeSheet; no se llama Apps Script real ni Google Sheets.
+
+Riesgos y alcance:
+- Posible pérdida lógica de trazabilidad, filas duplicadas y reportes inconsistentes.
+- LockService evita concurrencia simultánea dentro del mismo deployment, pero no convierte la secuencia multioperación en transacción ni hace idempotente el retry.
+- No modificar producción antes de definir F-33: ID, clave única, estado de archivado, verificación, recuperación y contrato de columnas.
+- No se altera el alcance hacia autorización de usuarios/roles en servidor; el problema es integridad de persistencia.
+
+Dictamen: H-120 debe quedar caracterizado por CI antes de continuar. La corrección productiva permanece bloqueada por F-33/SchemaRegistry y no se ha aplicado.
+================================================================================
