@@ -434,3 +434,15 @@
 - La prueba ejecuta handleGetVehicleHistory real con una OI y dos recepciones sintéticas; verifica que el handler solo devuelve las fotos de la última recepción. DATA-49 queda confirmado en runtime mock.
 - Commits: b28448059e09bd75ddf6e86a7d71b5ef85de2097 y 8f5763b7b02ce2fd5b3b7c68e25182b0f13cbc10. CI pendiente.
 - No se modifica producción ni se define aún el contrato de respuesta multi-recepción. Gate 0/F-33 bloqueado.
+
+
+## GOS-DATA-52 — cierre CI (2026-12-01)
+- CI 46763624595 SUCCESS: 133/133 PASS, 0 FAIL. DATA-52 runtime case 45 PASS.
+- Revisión manual confirma prueba aislada de handleGetVehicleHistory con datos sintéticos, sin producción ni mocks compartidos.
+- H-RECEPTION-HISTORY confirmado en runtime mock; contrato multi-recepción y corrección productiva pendientes Gate 0/F-33.
+
+## GOS-DATA-53 — concordancia OI/OT al guardar recepción
+- Añadidos tests/gos/data53-reception-ot-mismatch-runtime.test.js y auditoria_concordancia_recepcion_OT_GOS_DATA53_2026-12-01.md.
+- La prueba ejecuta handleSaveVehicleReception real: combina orderId de una OI con otId de otra y verifica que la OI indicada y la OT ajena resultan actualizadas. Confirma falta de validación de OT.OI_ID.
+- Commits: 2a6c22ad8aa567b492a73b941b4a3ed421f300f6 y a89d821275bc3984e513101dcf4fc1a5a345013e. CI pendiente.
+- Solo caracterización runtime mock. Sin cambios productivos, datos reales ni despliegue. Gate 0/F-33 bloqueado.
