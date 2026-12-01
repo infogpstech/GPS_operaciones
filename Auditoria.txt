@@ -1331,3 +1331,38 @@ Dictamen: H-61/H-66 y GOS-RV-040/GOS-RV-045 continúan abiertos/críticos según
 - No se implementó código, no se modificó esquema, no se accedió a Apps Script/Sheets/Drive y no se ejecutaron pruebas automatizadas, móviles o de navegador.
 - Próxima actividad: completar protocolo documental y matriz integral de consumidores/roles/acciones antes de decidir cierre de Gate 0.
 ================================================================================
+
+
+================================================================================
+AMPLIACIÓN DE INVENTARIO — CONSUMIDORES DE ESTADO, AGENDA Y AUTOMATISMOS (2026-11-30)
+================================================================================
+Alcance: continuación de GOS-G0-CONT-01. Revisión estática de renderAgendaModule, renderOrdersModule, renderDashboardModule, panel de técnico, checkAndUpdateJobDelays, handleReassignNextJob y handleGetTechnicianMetrics. Sin cambios de código ni pruebas runtime.
+
+### Mapa adicional de consumidores
+
+| Área | Archivo / función | Comportamiento observado | Riesgo / dependencia |
+|---|---|---|---|
+| Agenda | main.js / renderAgendaModule | Lee getOrders y filtra sector, borradores, reservas, estados terminales y cupos extraordinarios en frontend. | No hay aislamiento por sector en el handler getOrders; fecha local y toISOString se mezclan en cálculos de día. |
+| Órdenes | main.js / renderOrdersModule | Lee todas las OI; filtra por sector sólo para técnicos en navegador; expone acciones En camino, Finalizar, autorizar y cancelar. | La UI no sustituye RBAC backend; acción Finalizar puede saltar entrega. |
+| Dashboard | main.js / renderDashboardModule | Filtra sector en cliente; para roles de poder permite Todos. Cuenta Instalación completada y Finalizada dentro de la misma métrica Completadas. | El payload ya contiene todas las órdenes; se mezclan fin de ejecución técnica y cierre administrativo. |
+| Panel técnico | main.js / renderDashboardModule y bindDashboardEvents | Determina activeOrder desde la lista local de órdenes no finalizadas/canceladas/expiradas; usa estados para mostrar controles de tránsito, recepción, instalación, pruebas y entrega. | No valida desde backend que la orden activa pertenezca al técnico autenticado; el estado local habilita geocerca. |
+| Notificaciones | main.js / updateNotifications y notifyChange | Reconsulta getOrders, genera avisos derivados de estado y registra notificaciones al cambiar estado. | Recalcula desde un conjunto no filtrado en backend; potencial duplicación y notificación sin deduplicación. |
+| Retrasos | gos-core.js / checkAndUpdateJobDelays | getOrders invoca este proceso; al exceder duración estimada cambia OI a Trabajo retrasado, agrega Historial_Estados y Notificaciones. | Una consulta provoca escritura y transición; usa primer evento de inicio encontrado en historial y fallback a fecha/hora planificada. |
+| Reasignación | gos-core.js / handleReassignNextJob | Selecciona siguiente orden del mismo técnico/día y puede cambiar técnico; registra historial con estado anterior/nuevo ambos Asignada. | Selección por primer registro y comparaciones textuales de hora; no hay clave idempotente ni actor/permiso propio en handler. |
+| Métricas | gos-core.js / handleLogPerformance, handleGetTechnicianMetrics | Log_Rendimiento agrega por orden; getTechnicianMetrics agrega duración, tipo, vehículo, ubicación, retraso y puntualidad. | Sin deduplicación visible por OI/OT/hito; los estados Instalación completada y Finalizada pueden disparar escritura repetida. |
+| Horas extra | gos-core.js / handleGetOvertimeReport | Lee Historial_Estados por índices fijos, elige primer inicio y último cierre según recorrido físico y calcula por fechas locales. | Depende del orden de filas, semántica de estado y timezone; identidad/sector del solicitante viene de payload. |
+
+### Hallazgos específicos
+- renderDashboardModule contabiliza Instalación completada y Finalizada bajo una misma cifra; la métrica debe separarse en ejecución técnica completada y entrega/cierre administrativo.
+- renderAgendaModule y renderOrdersModule aplican filtro sectorial en cliente; el backend handleGetOrders devuelve el conjunto general. La protección de datos debe resolverse en backend/contrato del servicio.
+- checkAndUpdateJobDelays cambia el estado actual a Trabajo retrasado dentro de getOrders, por lo que GET tiene efectos laterales. La consulta puede ser invocada por dashboard, agenda, órdenes y notificaciones.
+- handleReassignNextJob modifica Técnico Asignado y escribe un evento de historial con estado anterior/nuevo igual; no identifica un evento específico de reasignación en el esquema actual.
+- handleGetTechnicianMetrics agrega filas de Log_Rendimiento; las métricas pueden contar registros duplicados si la transición que invoca handleLogPerformance se reintenta.
+
+### Dictamen y trazabilidad
+- Mantener GOS-G0-CONT-01 y GOS-G0-CONT-04 abiertos.
+- Relacionar con H-46/H-62/H-63/H-87/H-93/H-94/H-97 y GOS-RV-037/065/069/071/072/075.
+- No crear hallazgos/tareas duplicados; completar la matriz existente con estas funciones y pruebas.
+- Gate 0 permanece ABIERTO; F-33 continúa como prerrequisito.
+- Pruebas no ejecutadas: navegador, móvil, Apps Script, Spreadsheet, concurrencia y zona horaria real.
+================================================================================
