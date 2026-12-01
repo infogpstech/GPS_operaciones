@@ -1601,3 +1601,10 @@ Las versiones previas íntegras se conservan como blobs Git en el HEAD padre c63
 - Extracción estática literal de gos-core.js: 24 nombres de tablas referenciadas por findOrCreateSheet; 17 declaraciones en initializeSystem; 11 referencias no declaradas directamente allí. El conteo no incluye llamadas dinámicas ni otros archivos y no se considera inventario exhaustivo.
 - Se registró discrepancia en Auditoria.txt, tareas_pendientes.txt, ChangesLogs.txt y matriz de trazabilidad.
 - Siguiente fase: rastrear llamadas dinámicas y hojas fuera de gos-core.js, escrituras/lecturas/relaciones por tabla y seeds; completar esquema consolidado antes de tests de inicialización.
+
+
+## Continuidad — conciliación CRUD/persistencia F-33 (2026-12-01)
+- Se revalidaron patrones CRUD en gos-core.js y se registraron riesgos de wrappers sin validación central, archive/delete, IDs de usuario basados en longitud, fuente externa Users, OT/reception parcial, logs/metrics y semillas.
+- Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md`, catálogo parcial que clasifica 26 recursos/tablas observados, operaciones y criterios pendientes. Se referenció en auditoría, tareas, changelog, contexto y matriz.
+- No se modifica código funcional; sin pruebas runtime, sin writes de Google resources y sin deployment.
+- Próxima fase: rastrear handlers/acciones de API y accesos en archivos adicionales, completar relaciones/consumidores y clasificar mutaciones/idempotencia; Gate 0 permanece bloqueado.
