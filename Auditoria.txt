@@ -595,3 +595,11 @@ AUDITORÍA GOS-DATA-43 — SIMULACIÓN DE MIGRACIÓN REVERSIBLE (2026-12-01)
 Se cambió a una simulación aislada ejecutable mediante Node test runner (incluida por el glob tests/gos/*.test.js de npm test). El test implementa resolver referencias únicas, marcar duplicados como ambiguos y referencias ausentes como unresolved, guardar snapshot y generar salida separada sin mutar origen. Rollback se verifica desde el snapshot.
 No caracteriza aún handlers productivos ni garantiza runtime Apps Script; es una prueba del patrón de migración segura. No toca Sheets, Drive, credentials, bootstrap, seeds ni deployments. CI debe validar ejecución; se corregirán fallos de implementación/expectativa sin rebajar assertions.
 ================================================================================
+
+
+================================================================================
+AUDITORÍA GOS-DATA-44 — CARDINALIDAD Y DEPENDENCIAS (2026-12-01)
+================================================================================
+Lectura estática identificó riesgos: getOTDetails puede devolver la primera OT por OI_ID; recepción inserta evento, actualiza estado y opcionalmente OT; historial VIN cruza fotos por OrdenID y el mapa sobrescribe posibles recepciones múltiples; sector/username se resuelve mediante texto con fallback; actualización y eliminación afectan registros relacionados y fuente GPSPedia. Se añadieron tests sintéticos de cardinalidad, link inconsistente, colecciones de recepciones y username normalizado.
+Estas pruebas describen riesgos y contratos potenciales, no certifican handlers ni runtime. No se impone UNIQUE, FK, migración o cambios de seguridad sin revisión/aprobación. CI pendiente.
+================================================================================
