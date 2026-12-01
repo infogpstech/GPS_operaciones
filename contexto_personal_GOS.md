@@ -368,3 +368,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## F33-SEED-06 — idempotencia seeds completas (2026-12-01)
 - Test mock añadido para verificar que segunda inicialización conserva siete catálogos completos sin duplicar filas. CI/Review pendientes.
+
+
+## F33-SEED-06 — verificado (2026-12-01)
+- CI run 46700988947: 40/40 PASS; Code Review aprobado. Repetir bootstrap no duplica catálogos completos, pero no repara catálogos parciales.

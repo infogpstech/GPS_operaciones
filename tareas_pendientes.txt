@@ -1818,4 +1818,6 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 
 
 [ F33-SEED-06 — IDEMPOTENCIA DE CATÁLOGOS COMPLETOS ]
-- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Test verifica que dos inicializaciones consecutivas no duplican seeds cuando los siete catálogos están completos. Se contrasta con F33-REC-04: un catálogo parcialmente sembrado sí queda incompleto tras reintento.
+- [IMPLEMENTADA — CI/REVIEW APROBADOS] Test verifica que dos inicializaciones consecutivas no duplican seeds cuando los siete catálogos están completos.
+- CI run 46700988947, commit 38f0e5d8d508df5a151994e0ae6dff4208b5aa7d: SUCCESS; 40/40 PASS, 0 FAIL, 0 skipped.
+- Code Review aprobado: diff solo test/documentación. Contraste importante: seeds completas no duplican, pero las parciales tampoco se completan en reintento (F33-REC-04).

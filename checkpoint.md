@@ -2234,4 +2234,12 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 
 ## Implementación — F33-SEED-06 idempotencia de catálogos completos
 - Test compara siete catálogos antes/después de una segunda inicialización; verifica que no se agregan filas duplicadas cuando ya están completos.
-- Respaldo del test: blob 68e77400241593d1f18f484561cc6311ea08ea6a. CI/Review pendientes. Se mantiene hallazgo de seeds parciales incompletas.
+- Respaldo del test: blob 68e77400241593d1f18f484561cc6311ea08ea6a.
+- CI run 46700988947: SUCCESS, 40/40 PASS, 0 FAIL, 0 skipped.
+- Code Review aprobado, test-only. Se mantiene hallazgo de seeds parciales incompletas.
+
+
+## Resultado y Code Review — F33-SEED-06 catálogos completos
+- CI run 46700988947, commit 38f0e5d8d508df5a151994e0ae6dff4208b5aa7d: SUCCESS, 40/40 PASS, 0 FAIL, 0 skipped.
+- Dos inicializaciones mantienen estables los siete catálogos completos, sin filas duplicadas.
+- Code Review aprobado; solo test/documentación. La prueba no resuelve el caso de seed parcial (F33-REC-04) ni los datos demostrativos (F33-SEED-05).
