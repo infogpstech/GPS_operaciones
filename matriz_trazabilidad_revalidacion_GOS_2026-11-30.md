@@ -316,3 +316,7 @@ Se añade la referencia `matriz_pruebas_F33_Gate0_2026-12-01.md`, que desglosa e
 
 ## Adenda — bootstrap y consumidores F-33 (2026-12-01)
 Revalidación estática documenta initializeSystem parcial, creación de hojas dispersa, seeds distribuidas, getHeaderMap sin detección de colisiones/encabezados vacíos, getNextId sin comprobación final de unicidad, bootstrap condicionado a Configuración vacía y consumidores posicionales de usuarios externos. Vincular con F-33 y GOS-RV-040/045; requisitos/tests pendientes, no duplicar tareas ni cerrar gate.
+
+
+## Gate 0 — conciliación preliminar del inventario de tablas (2026-12-01)
+Extracción estática de llamadas literales a `findOrCreateSheet` en `services/gos/gos-core.js`: 24 nombres únicos referenciados. `initializeSystem()` declara 17 tablas. La lista de referencia literal contiene 11 tablas que no están declaradas directamente en `initializeSystem()` (Clientes, Configuracion, Estadisticas, Historial_Estados, Log_Rendimiento, Notificaciones, Ordenes, Ordenes_Archivo, Reporte_Horas_Extras, Tecnicos, Usuarios); otras tablas declaradas por inicializador no se identifican por llamadas directas en este conteo. Es un conteo estático de patrones, no un inventario exhaustivo: llamadas dinámicas, funciones externas y hojas de otros archivos aún deben incluirse. Registrar como discrepancia F-33, no como 28 tablas confirmadas ni esquema completo.
