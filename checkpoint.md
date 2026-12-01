@@ -768,3 +768,13 @@
 - Test añadido: tests/gos/data75-get-ot-details-selector-or-runtime.test.js. Prueba selectores contradictorios y OI compartida mediante handler doPost real.
 - Assertions: ambas respuestas success; se devuelve OT-75-A por selector OT aunque el OI pedido sea distinto; para OI ambigua se devuelve primera fila OT-75-C; dos locks liberados.
 - Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.
+
+
+## GOS-DATA-75 — cierre y siguiente tarea (2026-12-01)
+- CI 46770779396 SUCCESS: 156/156 PASS, 0 FAIL, 0 skipped; DATA-75 test 68 PASS.
+- Code Review aprobado. getOTDetails real acepta selectores contradictorios por OR y devuelve primera coincidencia; OI compartida también devuelve primera OT. Sin cambios productivos.
+- DATA-75 valida en runtime el hallazgo contractual previo DATA-49; Gate 0/F-33 y Beta pendientes.
+
+## GOS-DATA-76 — auditoría inicial
+- getOTDetails usa findOrCreateSheet sin encabezados; una consulta con recurso ausente crea hoja vacía y luego devuelve error.
+- Expediente: auditoria_lectura_crea_hoja_getOTDetails_GOS_DATA76_2026-12-01.md. Siguiente: test runtime con Spreadsheet vacío.

@@ -449,3 +449,11 @@
 - Test: tests/gos/data75-get-ot-details-selector-or-runtime.test.js. Ejecuta doPost getOTDetails con selectores otId/oiId contradictorios y con OI_ID compartido por dos OT.
 - Comprueba que responde success con la primera OT que coincide con cualquiera de los selectores, sin detectar contradicción/ambigüedad; locks liberados.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-75 — cierre validado (2026-12-01)
+- CI 46770779396: 156/156 PASS; DATA-75 test 68 PASS. Code Review aprobado.
+- Confirmado selector OR y primera coincidencia en getOTDetails real; sin cambios productivos.
+
+## GOS-DATA-76 — siguiente auditoría
+- Caracterizar creación de hoja vacía por la acción getOTDetails cuando Ordenes_Trabajo no existe.

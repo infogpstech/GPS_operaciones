@@ -1456,3 +1456,39 @@ Test-only; sin cambios de producción/mocks compartidos, sin recursos reales ni 
 - Test: tests/gos/data75-get-ot-details-selector-or-runtime.test.js. Ejecuta doPost getOTDetails con selectores otId/oiId contradictorios y con OI_ID compartido por dos OT.
 - Comprueba que responde success con la primera OT que coincide con cualquiera de los selectores, sin detectar contradicción/ambigüedad; locks liberados.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-75 — cierre CI y Code Review (2026-12-01)
+- Commit de prueba: 45a419022b71c688283efd9c1e254bc8de02d813.
+- CI GOS static audit 46770779396 SUCCESS: 156/156 PASS, 0 FAIL, 0 skipped. DATA-75 aparece como test 68 PASS.
+- Code Review manual: APROBADO. El handler real devuelve success con la primera fila que coincide por cualquiera de los selectores; selectores contradictorios devuelven OT-75-A aunque el OI solicitado sea OI-75-B; OI compartida devuelve primera fila sin ambigüedad. Sin cambios productivos/mocks.
+- DATA-75 valida en runtime el hallazgo sintético DATA-49. No se modifica contrato ni se determina cardinalidad aprobada. Gate 0/F-33 y Beta pendientes.
+
+
+# Auditoría GOS-DATA-76 — lectura getOTDetails crea hoja ausente (2026-12-01)
+
+## 1. Objetivo
+Validar si la acción nominalmente de lectura getOTDetails crea una hoja Ordenes_Trabajo cuando el recurso no existe.
+
+## 2. Evidencia estática
+- handleGetOTDetails llama findOrCreateSheet("Ordenes_Trabajo") sin distinguir lectura de comando.
+- findOrCreateSheet inserta una hoja nueva cuando no existe; al no recibir encabezados, la crea vacía.
+- El handler continúa la consulta y devuelve error por no encontrar OT, pero el efecto de creación permanece.
+- DATA-35 ya caracterizó creación de hojas por Database.getTableValues/getColHeaders; DATA-76 cubre la ruta directa de getOTDetails.
+
+## 3. Diseño
+- Iniciar FakeSpreadsheet sin hoja Ordenes_Trabajo.
+- Ejecutar doPost getOTDetails con un selector sintético.
+- Comprobar respuesta error y existencia posterior de una hoja vacía sin encabezados ni filas; comprobar lock liberado.
+- No reparar ni borrar la hoja dentro de la prueba; observar el efecto.
+
+## 4. Restricciones
+Test-only; sin cambios productivos/mocks compartidos, recursos reales ni Beta. No alterar la política read-only ni implementar SchemaRegistry. Gate 0/F-33 bloqueado.
+
+## 5. Criterios
+1. Estado inicial sin hoja.
+2. Invocación real de doPost.
+3. Hoja creada y respuesta verificadas.
+4. CI PASS, diff limitado y Code Review aprobado.
+
+**Estado:** AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.
