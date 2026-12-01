@@ -278,3 +278,10 @@
 
 ## [2026-12-01] — corrección DATA-48 desde salida CI
 - Hallado workflow real GOS static audit. CI reportó dos errores de implementación en helper de DATA-48; corregida forma de retorno manteniendo assertions. Commit 35f4c7011d81f3399145df5ee72e5a87d1d9b871.
+
+
+## [2026-12-01] — GOS-DATA-51
+- Añadidas dos pruebas runtime mock de handleCreateOT que reproducen colisiones automáticas por contador atrasado y base no numérica. Se documenta hallazgo confirmado; sin cambios productivos ni datos reales. CI pendiente.
+
+## [2026-12-01] — verificación DATA-48
+- CI 46763024233 SUCCESS tras corregir la forma de retorno del helper sectorial. Las assertions originales permanecieron intactas.
