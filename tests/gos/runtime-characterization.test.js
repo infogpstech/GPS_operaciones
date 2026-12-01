@@ -1141,7 +1141,15 @@ test('data integrity characterization: getUsersList omits users when legacy User
 
   const response = env.context.handleGetUsersList({ requestorUsername: 'admin' });
   assert.equal(response.status, 'success');
-  assert.deepEqual(response.data, []);
+  assert.deepEqual(response.data, [{
+    id: 'alice',
+    nombre_usuario: '1',
+    privilegios: 'Tecnico',
+    telefono: '',
+    correo_electronico: '',
+    nombre_completo: 'Alice',
+    sector: 'Norte'
+  }]);
 });
 
 test('data integrity characterization: changePassword cannot locate a user when legacy Users columns are reordered', () => {

@@ -2290,3 +2290,15 @@ GOS-DATA-29 — AMPLIACIÓN DE H-126
 GOS-DATA-29 — COBERTURA COMPLEMENTARIA H-126
 - Se añadieron dos pruebas de getUsersList y changePassword; la cobertura de caracterización incluye los siete handlers de usuarios/credenciales y el vínculo sectorial.
 - Estado: ampliación test-only; CI/Code Review pendientes.
+
+
+
+================================================================================
+GOS-DATA-29 — CORRECCIÓN DE EXPECTATIVA DE PRUEBA (2026-12-01)
+================================================================================
+- CI 46728567441: FAILURE, 75/76 PASS. La única falla fue una expectativa incorrecta en el test getUsersList: el handler no devuelve una lista vacía; devuelve un registro mal mapeado (id='alice', nombre_usuario='1') al reordenar Username/ID.
+- El resultado del harness evidencia que los campos se interpretan por índice físico. Se corrige únicamente la expectativa para comprobar el objeto incorrectamente mapeado, no el handler.
+- Reauditoría del bloque: getUsersList usa row[1] como Username, row[0] como ID, row[3] como privilegios y row[4..6] como atributos. El caso sintético refleja exactamente esa lectura.
+- Respaldo previo del runtime test: 784037f39f0847fbd7eb005d578a81b7fc127215.
+- Repetir CI, comparación manual y Code Review. No cambiar producción ni ampliar alcance.
+================================================================================

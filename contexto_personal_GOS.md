@@ -44,3 +44,9 @@
 ## GOS-DATA-29 — cobertura complementaria
 - Se añadieron tests de getUsersList y changePassword con columnas Users reordenadas; total siete casos nuevos para H-126.
 - Sin cambios productivos ni acceso a datos reales. Backup runtime test: 12e410082f6909cd7f1b9a705def6b137a9d5495.
+
+
+
+## GOS-DATA-29 — ajuste tras CI
+- El test getUsersList esperaba [] pero el handler devuelve un objeto con ID y username intercambiados. Corregida la expectativa para caracterizar el comportamiento real.
+- CI anterior: 75/76; respaldo runtime test previo: 784037f39f0847fbd7eb005d578a81b7fc127215. Sin cambios productivos.

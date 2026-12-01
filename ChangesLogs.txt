@@ -41,3 +41,9 @@
 ## [2026-12-01] — GOS-DATA-29 / cobertura complementaria H-126
 - Dos pruebas mock adicionales: getUsersList y changePassword con encabezados Users reordenados.
 - Total de siete pruebas nuevas en la caracterización; CI/Review de esta ampliación pendientes.
+
+
+
+## [2026-12-01] — GOS-DATA-29 / ajuste de test
+- CI 46728567441: 75/76; una expectativa de getUsersList no coincidía con el objeto mal mapeado real.
+- Corregida solo la expectativa; sin cambios productivos. Repetir CI y Code Review.

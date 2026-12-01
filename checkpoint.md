@@ -59,3 +59,11 @@
 - Se añadieron dos casos mock para completar handlers restantes: getUsersList omite usuarios con encabezados reordenados y changePassword no localiza al usuario.
 - Respaldo previo runtime test: 12e410082f6909cd7f1b9a705def6b137a9d5495.
 - CI y revisión de esta ampliación pendientes; sin cambios productivos.
+
+
+
+## GOS-DATA-29 — corrección de expectativa tras CI (2026-12-01)
+- CI 46728567441 falló 75/76 por expectativa incorrecta en getUsersList; el resultado real es un objeto con ID/username intercambiados, no un array vacío.
+- Reauditado el bloque handler y corregido solo el assert para representar el resultado observado.
+- Respaldo previo runtime test: 784037f39f0847fbd7eb005d578a81b7fc127215.
+- Nuevo commit de corrección pendiente de CI/Review. H-126 sigue abierto hasta validación.
