@@ -877,3 +877,17 @@ Se verificó el HEAD remoto y diferencia con main (369 commits adelante, 0 atrá
 - Commits de esta actividad: 56cb7fe (contexto), 247381a (checkpoint), 5506ecb (auditoría), 47e287f (checkpoint), d27bbc1 (tareas), 99a5fba (checkpoint), c763bae (solicitud), 86efcaa (checkpoint).
 - Siguiente paso: completar protocolo de lectura documental y matriz integral de consumidores/roles/acciones antes de cerrar Gate 0/F-33.
 ================================================================================
+
+
+================================================================================
+2026-11-30 — AMPLIACIÓN DE CONSUMIDORES Y RBAC (H-103)
+================================================================================
+- Se amplió el mapa de consumidores OI/OT con Agenda, Órdenes, Dashboard, panel técnico, notificaciones, retrasos, reasignación, horas extra y métricas.
+- Se documentó H-103 CRÍTICO por falta de autenticación central, escalamiento de roles, modificación de sector y cambio de contraseña sin currentPassword.
+- Se añadió GOS-RV-081 a tareas_pendientes.txt, bloqueada por F-33/Gate 0.
+- Se actualizó contexto_personal_GOS.md con el nuevo estado y siguiente paso.
+- Instrucciones.md fue leído completamente (448 líneas); el resto del protocolo documental sigue pendiente de completar.
+- Commits: 0574510 (auditoría consumidores), 2c1eb65 (checkpoint), a4796dc (H-103), ee51945 (checkpoint), 2253ead (GOS-RV-081), d15148d (checkpoint), 679a7b4 (contexto), 2fc6f81 (checkpoint).
+- No se modificó código funcional, esquema ni datos reales. Sin pruebas runtime ni despliegue.
+- Siguiente paso: completar lectura documental secuencial y revalidar todas las tareas históricas y el inventario RBAC/acciones antes de cualquier implementación.
+================================================================================
