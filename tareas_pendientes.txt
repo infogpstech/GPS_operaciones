@@ -2938,3 +2938,18 @@ GOS-DATA-55 — OT INEXISTENTE EN RECEPCIÓN
 - Auditoría: auditoria_recepcion_OT_inexistente_GOS_DATA55_2026-12-01.md (0730d9cb73354c2cba40eb03c98679f5c2534841).
 - El ID OT explícito no encontrado se ignora; la recepción se guarda y se informa success. CI pendiente.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-55 — CIERRE CI
+================================================================================
+- CI 46764196357 SUCCESS: 136/136 PASS, 0 FAIL. Caso runtime DATA-55 aprobado.
+================================================================================
+
+================================================================================
+GOS-DATA-56 — OI DUPLICADA EN RECEPCIÓN
+================================================================================
+- Test: tests/gos/data56-reception-duplicate-order-runtime.test.js (ade9e82ae10c973ce7368dd4edcac611aaafb49d).
+- Auditoría: auditoria_recepcion_OI_duplicada_GOS_DATA56_2026-12-01.md (64d9174bdd3eb6cd629e6f6fe52461bf4729a2e9).
+- El handler actualiza solo primera coincidencia para ID OI duplicado. CI pendiente; no cambia producción.
+================================================================================
