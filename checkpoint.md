@@ -2040,3 +2040,10 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Auditoría de doPost: waitLock ocurre antes del dispatcher; si falla, lockAcquired permanece false y no se invoca releaseLock. finally captura errores de releaseLock y los envía a console.error.
 - Siguiente cambio autorizado y acotado: inyección de fallos en el mock y dos pruebas de caracterización; no se modifica código productivo.
 - Gate 0/F-33 sigue bloqueado; ninguna prueba mock equivale a validación de Apps Script real.
+
+
+## Implementación — GOS-RV-025 fallos controlados de LockService
+- Implementación en harness: mock configurable para fallo de waitLock/releaseLock y dos tests runtime añadidos.
+- Archivos limitados a tests/gos/mocks/apps-script.js y tests/gos/runtime-characterization.test.js.
+- Comparación previa: archivos originales respaldados en blobs daa256034f9664098d2a00518cdecc1b966f3163 y 75747dc57d87bb80d26b967d367bc7bc8f837088; cambios revisados por sustitución exacta y adición al final del archivo de pruebas.
+- CI/Code Review pendientes; no afirmar aceptación hasta revisar ambos.

@@ -287,3 +287,8 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - CI inicial falló porque el test asumía error; se observó success en fixture incompleta y se corrigió la prueba para caracterizar, sin ocultar el comportamiento.
 - CI confirmatorio 46694430738: 25/25 PASS.
 - Revisión del cambio: test-only, sin handler productivo. Se mantiene el hallazgo de validación pendiente bajo F-33.
+
+
+## GOS-RV-025 — fallos controlados de LockService (2026-12-01)
+- Se amplió el mock para inyectar errores de adquisición y liberación; se añadieron dos tests.
+- Cambios limitados al harness; CI/Code Review pendientes. No valida Apps Script real.

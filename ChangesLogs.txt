@@ -1135,3 +1135,8 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 ## [2026-12-01] — GOS-RV-026 CI confirmatorio
 - Run 46694430738, commit c60d0a194f4189974bfd462e759131513ab77136: SUCCESS, 25/25 PASS.
 - Test corregido caracteriza success de lockSlot con fixture incompleta y liberación del lock; no implica validación funcional.
+
+
+## [2026-12-01] — GOS-RV-025 fallos controlados de LockService
+- El mock del harness admite fallos sintéticos en waitLock y releaseLock; dos tests verifican no despacho/liberación prematura y registro del fallo de liberación.
+- Solo tests/mocks; no se modificó backend Apps Script. CI y Code Review pendientes.

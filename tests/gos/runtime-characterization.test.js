@@ -137,3 +137,30 @@ test('runtime characterization: lockSlot empty fixture returns success and relea
   assert.equal(env.lockState.acquired, 1);
   assert.equal(env.lockState.released, 1);
 });
+
+test('runtime characterization: doPost stops dispatch when ScriptLock acquisition fails', () => {
+  const env = createAppsScriptEnvironment(core, { lockWaitError: 'synthetic lock timeout' });
+  const request = { postData: { contents: JSON.stringify({ action: 'lockSlot', payload: { date: '2026-12-02', slot: '08:00', username: 'synthetic-user' } }) } };
+  const output = env.context.doPost(request);
+  const response = JSON.parse(output.getContent());
+  assert.equal(response.status, 'error');
+  assert.equal(response.message, 'synthetic lock timeout');
+  assert.equal(env.lockState.waitAttempts, 1);
+  assert.equal(env.lockState.acquired, 0);
+  assert.equal(env.lockState.releaseAttempts, 0);
+  assert.equal(env.lockState.released, 0);
+  assert.equal(env.gos.getSheetByName('Ordenes'), null);
+});
+
+test('runtime characterization: doPost logs ScriptLock release failure without replacing handler response', () => {
+  const env = createAppsScriptEnvironment(core, { lockReleaseError: 'synthetic release failure' });
+  const request = { postData: { contents: JSON.stringify({ action: 'lockSlot', payload: { date: '2026-12-02', slot: '08:00', username: 'synthetic-user' } }) } };
+  const output = env.context.doPost(request);
+  const response = JSON.parse(output.getContent());
+  assert.equal(response.status, 'success');
+  assert.equal(env.lockState.waitAttempts, 1);
+  assert.equal(env.lockState.acquired, 1);
+  assert.equal(env.lockState.releaseAttempts, 1);
+  assert.equal(env.lockState.released, 0);
+  assert.ok(env.logs.some((entry) => entry[0] === 'error' && String(entry[1]).includes('Error al liberar LockService:')));
+});

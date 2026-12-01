@@ -151,7 +151,7 @@ class FakeTextOutput {
   getContent() { return this.content; }
 }
 
-function createAppsScriptEnvironment(source) {
+function createAppsScriptEnvironment(source, options = {}) {
   const gos = new FakeSpreadsheet();
   const users = new FakeSpreadsheet();
   const rootFolder = new FakeFolder('root');
@@ -160,7 +160,7 @@ function createAppsScriptEnvironment(source) {
     GPSPEDIA_SPREADSHEET_ID: 'LEGACY_USERS_TEST',
     ROOT_FOLDER_ID: 'DRIVE_TEST'
   };
-  const lockState = { acquired: 0, released: 0 };
+  const lockState = { waitAttempts: 0, acquired: 0, releaseAttempts: 0, released: 0 };
   const logs = [];
 
   const context = {
@@ -178,8 +178,16 @@ function createAppsScriptEnvironment(source) {
     },
     LockService: {
       getScriptLock: () => ({
-        waitLock: () => { lockState.acquired++; },
-        releaseLock: () => { lockState.released++; }
+        waitLock: () => {
+          lockState.waitAttempts++;
+          if (options.lockWaitError) throw new Error(String(options.lockWaitError));
+          lockState.acquired++;
+        },
+        releaseLock: () => {
+          lockState.releaseAttempts++;
+          if (options.lockReleaseError) throw new Error(String(options.lockReleaseError));
+          lockState.released++;
+        }
       })
     },
     ContentService: {

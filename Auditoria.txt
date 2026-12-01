@@ -1901,3 +1901,13 @@ GOS-RV-025 — HALLAZGO COMPLEMENTARIO: FALLOS DE LOCKSERVICE (2026-12-01)
 - Respaldo: contenido íntegro de ambos archivos preservado por los blobs actuales y el commit base 09397131b850d60250e1f0425b055b4cfc408f31; blobs: 9b00f08fedc1a057c3e99985a3b375414be5444b y 2e7144113c3277d6e40276f4111974b356597c7a. Comparar contra esos blobs antes de cerrar.
 - Criterio esperado: fallo de adquisición devuelve error, no despacha ni libera; fallo de liberación queda registrado, sin alterar la respuesta original; pruebas previas permanecen estables.
 ================================================================================
+
+
+================================================================================
+GOS-RV-025 — IMPLEMENTACIÓN DE CARACTERIZACIÓN DE FALLOS LOCKSERVICE (2026-12-01)
+================================================================================
+- Modificados únicamente tests/gos/mocks/apps-script.js y tests/gos/runtime-characterization.test.js.
+- El mock separa waitAttempts/acquired y releaseAttempts/released; permite inyectar excepciones en waitLock y releaseLock.
+- Añadidas pruebas: fallo de adquisición devuelve error, no ejecuta lockSlot ni libera; fallo de liberación queda en console.error y no sustituye la respuesta del handler.
+- Pendiente ejecutar CI y revisar diff completo. No se tocó services/gos/gos-core.js.
+================================================================================

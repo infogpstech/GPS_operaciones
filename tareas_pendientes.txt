@@ -1739,6 +1739,8 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 
 
 [ GOS-RV-025 — EXTENSIÓN: FALLOS CONTROLADOS DE LOCKSERVICE (2026-12-01) ]
+- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Harness permite inyectar fallos controlados de waitLock/releaseLock y añade dos pruebas de caracterización. No modifica el backend productivo; el resultado CI y Code Review se registrarán después de la ejecución.
+
 - [EN IMPLEMENTACIÓN] Ampliar createAppsScriptEnvironment con opciones de fallo controlado para waitLock y releaseLock, separando intentos de adquisiciones/liberaciones exitosas.
 - Añadir pruebas: timeout de adquisición debe devolver error, no ejecutar lockSlot ni liberar un lock no adquirido; fallo de release debe quedar en logs sin reemplazar la respuesta del handler.
 - Archivos: tests/gos/mocks/apps-script.js y tests/gos/runtime-characterization.test.js. No modificar código productivo.
