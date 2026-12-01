@@ -2019,3 +2019,7 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 
 ## Registro de commit — GOS-RV-026 (contexto_personal_GOS.md)
 - Registro actualizado en `contexto_personal_GOS.md`; commit d5407b8ccc8815375464a72fdcfd65af7c71c2b6. Resultado confirmatorio CI run 46694430738: 25/25 PASS; se mantiene caracterización, no aceptación funcional.
+
+
+## Registro de commit — GOS-RV-026 (ChangesLogs.txt)
+- Registro actualizado en `ChangesLogs.txt`; commit 9195041fff0acc42b36b4f64ec02b6f201601ec4. Resultado confirmatorio CI run 46694430738: 25/25 PASS; se mantiene caracterización, no aceptación funcional.
