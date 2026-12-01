@@ -939,3 +939,9 @@
 
 ## GOS-DATA-87 — siguiente auditoría
 - checkAndExpireDrafts elimina locks LOCK_TS con más de 5 minutos; lockSlot bloquea reserva vigente en mismo horario/sector. Siguiente: test runtime de expirado y vigente.
+
+
+## GOS-DATA-87 — prueba runtime añadida (2026-12-01)
+- Test añadido: tests/gos/data87-lock-expiry-and-active-collision-runtime.test.js. Usa LOCK_TS relativo a Date.now(): caso -10 min y caso actual.
+- Assertions: expirado se elimina/reemplaza; vigente del mismo sector/horario devuelve error sin duplicar; historial auxiliar y locks comprobados.
+- Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.

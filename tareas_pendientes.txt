@@ -3719,3 +3719,9 @@ Estado: AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.
 Expediente: auditoria_expiracion_locks_cupo_GOS_DATA87_2026-12-01.md.
 checkAndExpireDrafts elimina LOCK_TS con más de 5 minutos; handleLockSlot bloquea otra reserva activa mismo horario/sector. Caracterizar ambos escenarios con tiempos relativos. Test-only.
 ================================================================================
+
+
+## GOS-DATA-87 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data87-lock-expiry-and-active-collision-runtime.test.js. Ejecuta lockSlot con lock expirado (LOCK_TS -10 min) y con lock vigente.
+- Comprueba que el expirado se elimina y se crea lock nuevo; el vigente del mismo sector/horario bloquea segundo lock. Historial auxiliar, respuestas y locks verificados.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.

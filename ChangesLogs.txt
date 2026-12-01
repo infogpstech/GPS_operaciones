@@ -606,3 +606,7 @@
 
 [2026-12-01] — cierre GOS-DATA-86 / inicio DATA-87
 - CI 46774297053 SUCCESS, 164/164 PASS. Confirmado desbloqueo cross-sector; nueva prueba de expiración y bloqueo de locks.
+
+
+[2026-12-01] — GOS-DATA-87 caracterización runtime
+- Añadida prueba de expiración LOCK_TS >5 min y bloqueo de lock vigente en mismo sector/horario. Sin cambios productivos; CI pendiente.

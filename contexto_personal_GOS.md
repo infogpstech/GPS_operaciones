@@ -593,3 +593,9 @@
 
 ## GOS-DATA-87 — siguiente
 - Caracterizar expiración de 5 minutos y rechazo de reserva duplicada activa para mismo sector/horario.
+
+
+## GOS-DATA-87 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data87-lock-expiry-and-active-collision-runtime.test.js. Ejecuta lockSlot con lock expirado (LOCK_TS -10 min) y con lock vigente.
+- Comprueba que el expirado se elimina y se crea lock nuevo; el vigente del mismo sector/horario bloquea segundo lock. Historial auxiliar, respuestas y locks verificados.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.
