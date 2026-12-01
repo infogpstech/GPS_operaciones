@@ -1495,3 +1495,14 @@ Dependencia: cierre de inventario F-33 y pruebas aisladas; no iniciar implementa
 - [PENDIENTE] Contrato de errores estructurados y clasificación de reintentos/idempotencia en routeAction.
 - [BLOQUEANTE] Planificar transición de GOS_CORE monolítico a los ocho servicios independientes definidos en arquitectura_servicios_GOS.md, con propietario de datos y contratos interservicio.
 - [PENDIENTE] Crear pruebas de contrato con routeActionMock y backend simulado, sin endpoints/Sheets/Drive productivos.
+
+
+[ BLOQUEOS DE AUTENTICACIÓN Y PORTAL — F-33/GATE 0 (2026-12-01) ]
+- [BLOQUEANTE] Sustituir AUTH/login por autenticación propia GOS; eliminar dependencias AUTH/USERS/WRITE/FEEDBACK de GPSpedia.
+- [BLOQUEANTE] Establecer sesión GOS validable en backend y actor confiable; no confiar en AppState/localStorage ni username/rol/sector del payload.
+- [BLOQUEANTE] Token portal aleatorio con expiración, revocación/rotación, alcance OI/OT y protección de intentos; eliminar fallback tok_<id>.
+- [BLOQUEANTE] Unificar contrato identificador OI/OT del portal; no confundir el parámetro ot con ID de OI.
+- [BLOQUEANTE] Mitigar XSS en Interfaces/HTML/portal.html: reemplazar interpolación de datos en innerHTML por DOM APIs/textContent y validar imágenes permitidas.
+- [BLOQUEANTE] Minimizar datos de portal; retirar firmaDigital del payload si no es requerida.
+- [BLOQUEANTE] Migrar hashes SHA-256/texto plano a KDF adaptativa con salt; cambio de contraseña debe exigir autenticación actual o flujo administrativo autorizado.
+- [PENDIENTE] Pruebas mock negativas para sesión, token, XSS, OI/OT cruzadas, imagen no permitida y cambio de contraseña no autorizado.
