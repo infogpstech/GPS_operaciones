@@ -508,3 +508,14 @@ GOS-DATA-37 — CIERRE TRAS CI Y CODE REVIEW (2026-12-01)
 - H-134 queda CARACTERIZADO. No se corrigió producción porque el destino oficial debe confirmarse; no se accedió a Script Properties ni Drive real.
 - Sin Beta ni despliegue Apps Script.
 ================================================================================
+
+
+================================================================================
+AUDITORÍA GOS-DATA-38 — RUTAS Y CONSUMIDORES DE SERVICIOS (2026-12-01)
+================================================================================
+Solicitud: «Continua».
+Se verificó la separación entre Utilidades/api-config.js (frontend GOS) y Legacy/gpspedia/api-config.js (PWA heredada). main.js tiene 62 routeAction: 60 GOS_CORE, una AUTH/login y una CATALOG/getCatalogData. El código Legacy consume AUTH/login/validateSession, CATALOG, WRITE, USERS, FEEDBACK, UTILITIES y LEGACY desde su router propio.
+H-136: las claves heredadas no son huérfanas globales; pertenecen a una aplicación separada. No eliminarlas ni modificar Legacy durante migración GOS.
+Contrato objetivo: GOS_AUTH para login/verificación/cambio de contraseña; GOS_ADMIN para perfiles/CRUD/sectores; CATALOG read-only; GOS_CORE conserva temporalmente demás acciones. No se añadieron endpoints ni se verificaron deployments reales.
+Dictamen: GOS-DATA-38 auditoría/contrato completados, migración pendiente Gate 0/F-33.
+================================================================================

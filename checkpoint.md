@@ -266,3 +266,12 @@
 - H-134 confirmado en las dos rutas. La corrección no se aplica porque falta confirmar el ID/raíz oficial autorizado; no se inspeccionó Google runtime.
 - Sin Beta ni despliegue Apps Script. GOS-DATA-37 queda CARACTERIZADA Y VALIDADA EN MOCKS.
 - Próximo: GOS-DATA-38 — contrato de migración AUTH/login a GOS-Auth y limpieza legacy, condicionado a inventario de consumidores.
+
+
+## GOS-DATA-38 — auditoría de rutas de servicios completada (2026-12-01)
+- Expediente: auditoria_rutas_servicios_GOS_DATA38_2026-12-01.md.
+- main.js: 62 routeAction (60 GOS_CORE, una AUTH/login, una CATALOG/getCatalogData).
+- Legacy/gpspedia usa api-config independiente y mantiene consumidores en AUTH/CATALOG/WRITE/USERS/FEEDBACK/UTILITIES/LEGACY. No eliminar servicios globalmente ni modificar Legacy como parte de GOS.
+- Contrato objetivo: GOS_AUTH para login/credenciales; GOS_ADMIN para perfiles/CRUD/sectores; CATALOG read-only; GOS_CORE conserva acciones restantes durante migración.
+- No se modificaron endpoints ni código; deployments GOS_AUTH/GOS_ADMIN no verificados/creados. Gate 0/F-33 sigue abierto.
+- H-136 registrado: separar las rutas GOS y Legacy en tareas de migración.

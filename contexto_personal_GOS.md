@@ -191,3 +191,10 @@
 - Code Review aprobado. Backup previo runtime test e71d37ae5c718e08efa8c854137c990e5c5e8d56.
 - H-134 caracterizado, no corregido. Falta confirmar la raíz oficial antes de modificar producción; no hubo acceso a Drive real.
 - Siguiente: GOS-DATA-38, contrato de migración AUTH/login a GOS-Auth y retirada legacy controlada.
+
+
+## GOS-DATA-38 — rutas GOS y Legacy
+- main.js usa 60 acciones GOS_CORE, una AUTH/login y una CATALOG/getCatalogData.
+- Legacy/gpspedia usa un api-config separado y sigue consumiendo AUTH, CATALOG, WRITE, USERS, FEEDBACK, UTILITIES y LEGACY.
+- No eliminar servicios heredados globalmente ni modificar la PWA Legacy en tareas GOS.
+- GOS debe migrar login a GOS_AUTH y CRUD/perfil a GOS_ADMIN; CATALOG sigue read-only. No se crearon endpoints ni se cambiaron rutas.

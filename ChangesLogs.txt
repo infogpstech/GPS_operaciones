@@ -184,3 +184,10 @@
 - CI 46741474298: 87/87 PASS. Pages 46741471844: build/deploy SUCCESS.
 - Code Review aprobado; backup previo runtime test e71d37ae5c718e08efa8c854137c990e5c5e8d56.
 - Sin cambios productivos ni mocks. H-134 caracterizado; raíz oficial real pendiente de confirmación.
+
+
+## [2026-12-01] — GOS-DATA-38 rutas de servicios
+- Nuevo expediente auditoria_rutas_servicios_GOS_DATA38_2026-12-01.md.
+- Se confirmó que GOS main usa AUTH/login y CATALOG/getCatalogData además de GOS_CORE; la PWA Legacy tiene su propio router y sigue usando servicios heredados.
+- H-136: no eliminar globalmente AUTH/WRITE/USERS/FEEDBACK ni tocar Legacy al migrar GOS.
+- Contrato objetivo GOS_AUTH/GOS_ADMIN/CATALOG; endpoints no modificados.

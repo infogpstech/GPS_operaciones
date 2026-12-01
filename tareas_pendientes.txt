@@ -2686,3 +2686,15 @@ GOS-DATA-37 — CIERRE DE CARACTERIZACIÓN (2026-12-01)
 - Sin pruebas Beta ni despliegue Apps Script.
 - Siguiente: GOS-DATA-38 — revisar contrato de enrutamiento AUTH/login a GOS-Auth y retirada gradual de servicios legacy, sin cambiar endpoints hasta verificar consumidores.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-38 — RUTAS DE SERVICIOS Y MIGRACIÓN AUTH/USERS (2026-12-01)
+================================================================================
+Estado: AUDITORÍA Y CONTRATO COMPLETADOS; ENDPOINTS SIN CAMBIOS.
+- main.js: 62 routeAction (60 GOS_CORE, 1 AUTH/login, 1 CATALOG/getCatalogData).
+- Utilidades/api-config.js declara AUTH/CATALOG/WRITE/USERS/FEEDBACK/GOS_CORE; GOS no usa literalmente WRITE/USERS/FEEDBACK en main.js.
+- Legacy/gpspedia tiene su propio api-config y consumidores reales en el código para AUTH, CATALOG, WRITE, USERS, FEEDBACK, UTILITIES y LEGACY. No retirar estos servicios globalmente ni modificar la PWA Legacy en tareas GOS.
+- GOS debe migrar AUTH/login a GOS_AUTH y CRUD/perfil a GOS_ADMIN; CATALOG permanece read-only. No se configuran endpoints hasta verificar deployments.
+- Expediente: auditoria_rutas_servicios_GOS_DATA38_2026-12-01.md.
+================================================================================
