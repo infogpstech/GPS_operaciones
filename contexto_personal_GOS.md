@@ -82,3 +82,10 @@
 ## GOS-DATA-31 — H-128
 - checkAndUpdateJobDelays se invoca desde handleGetOrders; se añadieron dos pruebas con FixedDate para demostrar falso retraso por historial reordenado y comportamiento canónico.
 - Sin cambios productivos ni acceso a datos reales. Respaldo runtime test: 4e7c86fc113bba4229ac291810bca7c573e09f72.
+
+
+
+## GOS-DATA-31 — cierre H-128 (2026-12-01)
+- CI 46730193697: 80/80 PASS; Pages 46730190331 SUCCESS. Code Review aprobado.
+- Dos pruebas mock con FixedDate demuestran falso retraso por historial reordenado y comportamiento correcto con esquema canónico.
+- Próxima tarea GOS-DATA-32: inventario de efectos secundarios en handlers de consulta y separación query/command.

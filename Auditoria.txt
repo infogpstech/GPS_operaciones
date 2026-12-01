@@ -264,3 +264,44 @@ GOS-DATA-31 — INVESTIGACIÓN ESPECÍFICA Y PRUEBAS H-128 (2026-12-01)
 - Se añaden dos pruebas pareadas: historial reordenado activa falsamente Trabajo retrasado y crea Notificaciones; historial canónico reconoce el evento y no altera el estado.
 - El test no certifica triggers instalables, periodicidad ni comportamiento del deployment Apps Script. No se accede a datos reales.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-31 — CIERRE DE CARACTERIZACIÓN H-128 (2026-12-01)
+================================================================================
+- Commit de pruebas: 00025a0c5eb2680bfa30a8e54e031a03a854cb04. Respaldo previo runtime test: 4e7c86fc113bba4229ac291810bca7c573e09f72.
+- Diff revisado: dos pruebas nuevas y documentación; no se modificó services/gos/gos-core.js ni el harness compartido.
+- CI GOS static audit 46730193697: SUCCESS, 80/80 PASS, 0 FAIL, 0 skipped.
+- GitHub Pages build/deploy 46730190331: SUCCESS.
+- Code Review manual: APROBADO. El reloj FixedDate es local al contexto VM. El par de pruebas demuestra que el evento real 18:30 no se reconoce cuando los encabezados están reordenados y el fallback 08:00 provoca estado Trabajo retrasado y notificación; con encabezados canónicos no ocurre.
+- H-128 queda CARACTERIZADO Y VALIDADO LOCALMENTE, no corregido. No se desplegó Apps Script ni se accedió a hojas reales.
+================================================================================
+
+
+================================================================================
+GOS-DATA-32 — INVENTARIO DE EFECTOS SECUNDARIOS EN ACCIONES DE CONSULTA (2026-12-01)
+================================================================================
+Estado: SIGUIENTE ACTIVIDAD PRIORIZADA; AUDITORÍA DE INVOCADORES Y CONTRATOS PENDIENTE.
+Prioridad: ALTA — F-33, separar query/command y asignar ownership antes de SchemaRegistry.
+
+Alcance inicial basado en la matriz F-33:
+- getOrders ejecuta expiración de borradores y comprobación de retrasos/notificaciones antes de devolver órdenes.
+- getAgendaConfig puede ejecutar initializeSystem cuando falta Configuracion.
+- getOvertimeReport calcula y persiste filas en Reporte_Horas_Extras.
+- getOrCreateOrderFolder crea o recupera carpetas de Drive.
+
+Objetivo:
+Auditar los handlers, invocadores frontend, recursos afectados, idempotencia y errores parciales; distinguir consultas puras de comandos y proponer contratos separados sin cambiar aún el API ni ejecutar acciones reales.
+
+Restricciones:
+- Gate 0/F-33 sigue abierto; no modificar handlers ni despliegues.
+- No crear carpetas ni inicializar Sheets/Drive reales; usar mocks aislados.
+- No renombrar acciones ni cambiar ServiceRouter hasta que ownership y contratos estén aprobados.
+- No asumir que el prefijo get implica una operación de solo lectura.
+
+Criterios:
+1. Matriz handler → invocador → lecturas/escrituras → side-effects → idempotencia → errores parciales.
+2. Identificar llamadas de UI, consumidor externo potencial y acciones sin consumidor localizado.
+3. Probar con mocks los side-effects principales y el comportamiento de reintentos.
+4. Code Review, comparación con respaldo y CI aprobados antes de cerrar.
+================================================================================

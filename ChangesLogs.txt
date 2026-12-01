@@ -81,3 +81,10 @@
 ## [2026-12-01] — GOS-DATA-31 / H-128
 - Investigación de invocador y dos pruebas mock con tiempo controlado para el uso de Historial_Estados en checkAndUpdateJobDelays.
 - Se caracteriza falso retraso y escritura de notificación ante columnas reordenadas. Sin cambios productivos; CI/Review pendientes.
+
+
+
+## [2026-12-01] — GOS-DATA-31 cerrado / H-128
+- CI 46730193697: 80/80 PASS; GitHub Pages 46730190331: SUCCESS.
+- Code Review aprobado; dos pruebas mock pareadas para checkAndUpdateJobDelays. Sin cambios productivos.
+- Siguiente: GOS-DATA-32, separar consultas puras de acciones con efectos secundarios conforme F-33.

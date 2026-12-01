@@ -105,3 +105,10 @@
 - Dos pruebas pareadas con reloj VM fijo: historial reordenado provoca falso retraso por fallback a hora programada; historial canónico reconoce el evento real y no marca retraso.
 - Respaldo previo runtime test: 4e7c86fc113bba4229ac291810bca7c573e09f72.
 - CI/Code Review pendientes; sin cambios productivos ni datos reales.
+
+
+## GOS-DATA-31 — H-128 cerrado (2026-12-01)
+- CI 46730193697: 80/80 PASS, 0 FAIL, 0 skipped. GitHub Pages build/deploy 46730190331: SUCCESS.
+- Code Review y comparación aprobados. Dos pruebas mock pareadas caracterizan fallback de fecha programada y falso retraso por Historial_Estados reordenada.
+- No se modificó producción ni se desplegó Apps Script. H-128 caracterizado, no corregido.
+- Siguiente prioridad F-33: GOS-DATA-32, inventario y caracterización de efectos secundarios en acciones de consulta (getOrders, getAgendaConfig, getOvertimeReport, getOrCreateOrderFolder).
