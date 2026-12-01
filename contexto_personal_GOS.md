@@ -136,3 +136,10 @@
 - Las tareas históricas de autenticación de servidor, sesión firmada, RBAC en backend y KDF costoso están supersedidas por la política normativa vigente. No añadir esas capas.
 - Correctivos: GOS-DATA-35 read-only; GOS-DATA-36 Users/Credenciales; GOS-DATA-37 destino Drive; GOS-DATA-38 route AUTH/servicios legacy; GOS-DATA-39 etiqueta de prueba.
 - No se modificó código ni se ejecutó Google runtime/Beta.
+
+
+## GOS-DATA-35 — caracterización pendiente
+- H-132: Database.getTableValues y getColHeaders usan findOrCreateSheet, creando hojas ausentes durante lectura.
+- Tarea: dos pruebas mock, sin cambios productivos ni mocks compartidos.
+- Backup runtime test: 4669674615aaf0bd5d8722bae6fd470eede7b496.
+- Diseño futuro: lector read-only que devuelva RESOURCE_NOT_FOUND y nunca cree hojas; implementación bloqueada por F-33.

@@ -185,3 +185,12 @@
 - Sin cambios de código, tests ni configuración; no Google runtime, no Beta, no despliegue.
 - Documentos actualizados: Auditoria.txt, tareas_pendientes.txt, Instrucciones.txt, ChangesLogs.txt, contexto_personal_GOS.md y arquitectura_estructura_GOS.md.
 - Próximo: GOS-DATA-35 — diseñar y caracterizar un acceso read-only que no cree hojas, sin implementar todavía antes de cerrar sus contratos F-33.
+
+
+## GOS-DATA-35 — auditoría y respaldo previo
+- Tarea: caracterizar Database.getTableValues y Database.getColHeaders que crean hojas desde lecturas.
+- Expediente: auditoria_database_read_wrappers_GOS_DATA35_2026-12-01.md.
+- Evidencia: ambos métodos delegan en findOrCreateSheet en services/gos/gos-core.js.
+- Respaldo íntegro del runtime test antes de editar: blob 4669674615aaf0bd5d8722bae6fd470eede7b496 (1,358 líneas).
+- Alcance: dos pruebas runtime mock; sin cambios productivos ni mocks compartidos. CI se activa por tests/gos/**.
+- Gate 0/F-33 sigue abierto; el wrapper read-only futuro no se implementa en esta caracterización.

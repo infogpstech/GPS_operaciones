@@ -101,3 +101,10 @@ Continua
 - Se aclaró que tareas históricas que exigen middleware/sesión/RBAC de servidor/KDF costoso están supersedidas por la política vigente del 2026-12-01.
 - Sin cambios de código, tests, configuración, datos reales ni despliegue Apps Script.
 ================================================================================
+
+
+================================================================================
+SOLICITUD DE CONTINUIDAD — GOS-DATA-35 (2026-12-01)
+================================================================================
+Continua
+================================================================================

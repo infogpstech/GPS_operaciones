@@ -2587,3 +2587,23 @@ Restricciones cumplidas:
 Sin cambios de código/configuración/tests, sin accesos a Google, sin recursos reales, sin pruebas Beta ni despliegue Apps Script. main intacta.
 Expediente: auditoria_fronteras_persistencia_servicios_GOS_DATA34_2026-12-01.md
 ================================================================================
+
+
+================================================================================
+GOS-DATA-35 — CARACTERIZAR DATABASE READ WRAPPERS QUE CREAN HOJAS (2026-12-01)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; CARACTERIZACIÓN TEST-ONLY PENDIENTE DE CI.
+Hallazgo H-132 / GOS-DATA-34:
+- Database.getTableValues y Database.getColHeaders llaman findOrCreateSheet. Leer una tabla ausente crea una pestaña vacía y no distingue recurso inexistente de tabla sin filas.
+Objetivo:
+- Añadir dos pruebas mock que caractericen el efecto actual de ambos métodos.
+Restricciones:
+- No modificar gos-core.js, Database, handlers, frontend, mocks compartidos ni configuración.
+- No crear hojas reales ni desplegar Apps Script.
+Criterios:
+1. getTableValues crea la hoja inexistente y devuelve rango vacío.
+2. getColHeaders crea la hoja inexistente y devuelve mapa vacío.
+3. CI, comparación íntegra con respaldo y Code Review aprobados.
+4. Mantener correctivo productivo pendiente F-33; no implementar aún el wrapper read-only.
+Expediente: auditoria_database_read_wrappers_GOS_DATA35_2026-12-01.md
+================================================================================

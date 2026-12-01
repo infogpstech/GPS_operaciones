@@ -424,3 +424,14 @@ Se derivan GOS-DATA-35 a GOS-DATA-39 con criterios en el expediente de auditorí
 
 Dictamen: GOS-DATA-34 completada como auditoría estática. Sin cambios productivos, sin escrituras reales, sin pruebas Beta ni despliegue.
 ================================================================================
+
+
+================================================================================
+AUDITORÍA GOS-DATA-35 — DATABASE READ WRAPPERS (2026-12-01)
+================================================================================
+Solicitud recibida: «Continua».
+H-132: Database.getTableValues y getColHeaders delegan en findOrCreateSheet, por lo que una lectura puede crear una hoja inexistente. La ausencia de recurso se confunde con un recurso vacío.
+Se registró GOS-DATA-35 para añadir dos pruebas runtime mock, una por método, sin modificar producción ni mocks compartidos. El respaldo íntegro de tests/gos/runtime-characterization.test.js es el blob 4669674615aaf0bd5d8722bae6fd470eede7b496.
+Diseño futuro: acceso read-only con getSheetByName, RESOURCE_NOT_FOUND y validación de esquema; FindOrCreate queda reservado a comandos de inicialización. No se implementa aún por dependencia F-33.
+Sin acceso a Sheets/Drive reales, sin pruebas Beta y sin despliegue.
+================================================================================

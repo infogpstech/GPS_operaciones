@@ -1,0 +1,51 @@
+# GOS-DATA-35 — Caracterización de lecturas que crean hojas
+
+**Fecha:** 2026-12-01  
+**Estado:** AUDITORÍA Y DISEÑO DE PRUEBAS COMPLETADOS; caracterización test-only pendiente de CI.  
+**Dependencia:** H-132 / GOS-DATA-34, F-33/Gate 0.
+
+## Solicitud
+«Continua».
+
+## Problema y evidencia estática
+En `services/gos/gos-core.js`, el wrapper `Database` delega:
+- `getTableValues(tableName)` → `findOrCreateSheet(tableName)` → `getDataRange().getValues()`.
+- `getColHeaders(tableName)` → `findOrCreateSheet(tableName)` → `getHeaderMap(sheet)`.
+
+`findOrCreateSheet` inserta una pestaña cuando no existe. Por tanto, ambos métodos de lectura pueden mutar el Spreadsheet y transformar un recurso ausente en una hoja vacía. La respuesta no distingue “tabla inexistente” de “tabla existente sin registros”.
+
+Los métodos `appendRow`, `updateCell` y `deleteRow` también usan FindOrCreate. Esos métodos son mutadores y deberán continuar bajo contratos de comando; el problema específico de esta tarea son los métodos que se presentan como lecturas.
+
+## Alcance
+- Añadir pruebas runtime mock para caracterizar el comportamiento actual de `Database.getTableValues` y `Database.getColHeaders` con nombres de hojas inexistentes.
+- Confirmar que la primera llamada crea la hoja y devuelve una estructura vacía.
+- No cambiar `gos-core.js`, `Database`, handlers, API, frontend, mocks compartidos ni configuración.
+- No ejecutar Sheets/Drive reales ni desplegar Apps Script.
+
+## Diseño futuro, no implementación
+La futura interfaz read-only debe:
+1. Obtener la hoja existente con `getSheetByName` sin llamar FindOrCreate.
+2. Devolver un error estructurado `RESOURCE_NOT_FOUND` si no existe.
+3. Validar el esquema existente y devolver `SCHEMA_INVALID` cuando los encabezados no cumplan el contrato.
+4. No crear ni reparar pestañas desde rutas QUERY.
+5. Reservar FindOrCreate/SchemaInitializer a comandos de inicialización controlados.
+
+No se define todavía el contrato de error final ni se cambia el wrapper. Debe aprobarse junto al SchemaRegistry F-33.
+
+## Respaldo y verificación
+- Archivo a ampliar: `tests/gos/runtime-characterization.test.js`.
+- Respaldo íntegro previo en Git: blob `4669674615aaf0bd5d8722bae6fd470eede7b496` (1,358 líneas).
+- Mocks compartidos: `tests/gos/mocks/apps-script.js`, sin modificación prevista.
+- Workflow `gos-static-audit` se activa por cambios en `tests/gos/**`; la CI deberá ejecutarse después del commit de pruebas.
+- Comparación manual deberá confirmar únicamente dos pruebas nuevas y documentación; sin cambios productivos.
+
+## Criterios de aceptación
+1. Prueba demuestra que `getTableValues` crea una pestaña ausente.
+2. Prueba demuestra que `getColHeaders` crea una pestaña ausente.
+3. Ambas pruebas comprueban el valor devuelto y la existencia posterior de la hoja.
+4. CI completa sin fallos; comparar el archivo contra el blob de respaldo y revisar el diff.
+5. Code Review manual aprobado.
+6. La tarea queda caracterizada, no corregida; la sustitución del wrapper permanece bloqueada por F-33.
+
+## Dictamen inicial
+H-132 queda listo para caracterización test-only. La corrección productiva no se inicia hasta completar el contrato QUERY read-only y el SchemaRegistry.
