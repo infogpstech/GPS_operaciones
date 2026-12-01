@@ -2953,3 +2953,18 @@ GOS-DATA-56 — OI DUPLICADA EN RECEPCIÓN
 - Auditoría: auditoria_recepcion_OI_duplicada_GOS_DATA56_2026-12-01.md (64d9174bdd3eb6cd629e6f6fe52461bf4729a2e9).
 - El handler actualiza solo primera coincidencia para ID OI duplicado. CI pendiente; no cambia producción.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-56 — CIERRE CI
+================================================================================
+- CI 46764316557 SUCCESS: 137/137 PASS, 0 FAIL. Confirmado comportamiento con OI duplicada.
+================================================================================
+
+================================================================================
+GOS-DATA-57 — OT DUPLICADA EN RECEPCIÓN
+================================================================================
+- Test: tests/gos/data57-reception-duplicate-ot-runtime.test.js (2fb37ee4a3972b3706c2043a8fe9db6988510f1f).
+- Auditoría: auditoria_recepcion_OT_duplicada_GOS_DATA57_2026-12-01.md (2eac9687bcf1de264a6c2c95f90b32bbb715d283).
+- ID OT duplicado hace que solo primera fila se actualice. CI pendiente; sin cambios productivos.
+================================================================================
