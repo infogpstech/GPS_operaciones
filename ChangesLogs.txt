@@ -903,3 +903,6 @@ Se verificó el HEAD remoto y diferencia con main (369 commits adelante, 0 atrá
 - Commit b46692ca78adea80bdb2e0507b0611b5ce73aeae (Auditoria); commit 4df79aa830428c9c820c50e1ede0371e6c61b634 (checkpoint).
 - Siguiente: completar la revalidación histórica y de consumidores, manteniendo Gate 0 abierto.
 ================================================================================
+
+
+2026-12-01 — Continuación Gate 0: revalidación estática de Agenda/fecha/capacidad/automatismos. Confirmado en código: renderAgendaModule deriva fecha inicial de UTC; reservas usan parseo local sin política explícita; capacidad devuelve fallback de 4 en escenarios sin datos; asignación y reajuste dependen de sectores/estados. Hallazgos existentes revalidados, sin ticket duplicado, sin cambios funcionales ni pruebas runtime. Próximo paso: cotejar restantes consumidores históricos y su evidencia contra matriz de trazabilidad.
