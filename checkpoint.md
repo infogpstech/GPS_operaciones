@@ -1612,3 +1612,14 @@ Las versiones previas íntegras se conservan como blobs Git en el HEAD padre c63
 
 ## Verificación de estado de rama (2026-12-01, tras conciliación CRUD)
 Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` sin modificación. Esta comparación confirma la relación de ramas, no certifica funcionalidad ni despliegue.
+
+
+## Continuidad — trazabilidad de operaciones y persistencia F-33 (2026-12-01)
+- Se releyó Instrucciones.md completo; se revisaron README.MD y arquitectura_estructura_GOS.md y se contrastó checkpoint. La lectura de todos los documentos obligatorios debe completarse/registrarse individualmente en la siguiente fase si la salida previa quedó truncada en la inspección del conector.
+- Estado Git comprobado: main...v1_work = 479 commits ahead, 0 behind; base/main = be1d051e85f2eb296171e88a5b08a6b9144b5dec. main permanece intacta.
+- Revisado estáticamente el inicio de services/gos/gos-core.js y handlers visibles de órdenes, estado, historial de vehículo, consulta técnica, configuración y asignación.
+- Creado trazabilidad_operaciones_persistencia_F33_2026-12-01.md. Ampliados Auditoria.txt y tareas_pendientes.txt.
+- Hallazgos: DAO CRUD sin validación central; FindOrCreate no reconcilia hojas existentes; getters con efectos laterales; seeds operativos; Historial_Estados sin ID visible; relaciones por nombre; BackupManager tolera fallos por tabla y puede reportar éxito parcial; consulta técnica simulada.
+- Alcance estático parcial. No se revisó aún el dispatcher completo ni todos los handlers/archivos. No se modificó código funcional; no hubo pruebas runtime ni acceso/escritura a Sheets/Drive.
+- Gate 0 / F-33 sigue BLOQUEADO.
+- Siguiente paso: inspeccionar dispatcher y mapear todas las acciones API a handlers; después continuar con recepción OI/OT, archivado, usuarios, notificaciones, métricas, Drive, firmas y consumidores frontend; actualizar la matriz de relaciones y el catálogo sin duplicar tickets.
