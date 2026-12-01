@@ -981,3 +981,10 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Añadido auditoria_autenticacion_portal_cliente_F33_2026-12-01.md.
 - Confirmado AUTH/login heredado activo, ausencia de contexto de sesión GOS en routeAction, token portal sin expiración visible y fallback determinista, ambigüedad OI/OT, exposición de firmaDigital, XSS por innerHTML, fuentes de imagen sin validación, hash SHA-256/texto plano y cambio de contraseña sin currentPassword obligatorio.
 - Registrados bloqueos en Auditoria.txt y tareas_pendientes.txt. Sin cambios funcionales ni pruebas runtime.
+
+
+[2026-12-01] Inventario preliminar de sinks XSS en frontend
+- Añadido inventario_sinks_innerHTML_XSS_GOS_2026-12-01.md.
+- Localizadas 106 asignaciones innerHTML en main.js; clasificadas como superficie de revisión, sin asumir vulnerabilidad de todas.
+- Registrados candidatos dinámicos y requisitos de DOM APIs, validación de URL y pruebas XSS.
+- Sin cambios funcionales ni pruebas de navegador.
