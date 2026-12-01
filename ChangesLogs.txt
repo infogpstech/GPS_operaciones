@@ -555,3 +555,7 @@
 
 [2026-12-01] — inicio GOS-DATA-80
 - Auditoría identifica cinco consultas que crean hojas o devuelven defaults; se prepara prueba runtime.
+
+
+[2026-12-01] — GOS-DATA-80 caracterización runtime
+- Añadida prueba de cinco consultas que crean hojas/headers o devuelven valores por defecto. Sin cambios productivos; CI pendiente.

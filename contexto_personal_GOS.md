@@ -513,3 +513,9 @@
 
 ## GOS-DATA-80 — siguiente auditoría
 - Caracterizar cinco consultas restantes: clientes, sector, técnicos por división, métricas y configuración OT.
+
+
+## GOS-DATA-80 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data80-read-handlers-create-sheets-defaults-runtime.test.js. Cubre getClients, getUserSector, getDivisionTechniciansCount, getTechnicianMetrics y getOTConfig.
+- Verifica hojas/esquemas, listas vacías, fallback de sector, count=4, métricas vacías, defaults OT y locks.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.

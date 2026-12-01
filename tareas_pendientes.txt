@@ -3583,3 +3583,9 @@ Restricciones: test-only; sin producción/mocks compartidos/recursos reales/Beta
 Criterios: cinco escenarios reproducibles, CI PASS y Code Review aprobado.
 Expediente: auditoria_consultas_clientes_sector_metricas_config_GOS_DATA80_2026-12-01.md.
 ================================================================================
+
+
+## GOS-DATA-80 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data80-read-handlers-create-sheets-defaults-runtime.test.js. Cubre getClients, getUserSector, getDivisionTechniciansCount, getTechnicianMetrics y getOTConfig.
+- Verifica hojas/esquemas, listas vacías, fallback de sector, count=4, métricas vacías, defaults OT y locks.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.

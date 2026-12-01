@@ -842,3 +842,9 @@
 ## GOS-DATA-80 — auditoría inicial
 - getClients/getUserSector/getDivisionTechniciansCount/getTechnicianMetrics/getOTConfig también crean hojas ausentes y/o devuelven defaults al consultar.
 - Expediente: auditoria_consultas_clientes_sector_metricas_config_GOS_DATA80_2026-12-01.md. Siguiente: cinco pruebas runtime aisladas.
+
+
+## GOS-DATA-80 — prueba runtime añadida (2026-12-01)
+- Test añadido: tests/gos/data80-read-handlers-create-sheets-defaults-runtime.test.js. Cubre cinco acciones de lectura en Spreadsheet vacío.
+- Assertions: Clientes/Usuarios_Sectores/Tecnicos/Configuracion con headers; Tecnicos/Log_Rendimiento vacías en escenarios respectivos; defaults de sector/count/config y listas/métricas vacías; locks liberados.
+- Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.
