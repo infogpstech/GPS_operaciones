@@ -1868,3 +1868,12 @@ GOS-RV-024 — CARACTERIZACIÓN DE LIBERACIÓN DE RESERVAS (2026-12-01)
 ================================================================================
 H-106: handleUnlockSlot recibe únicamente fecha y cupo, y elimina filas LOCK coincidentes en estado Reservando sin comprobar actor, propietario o sector. El riesgo se caracteriza con un test runtime sintético que verifica el comportamiento actual; no es prueba de autorización válida ni de aceptación. La corrección depende del contrato de identidad y propiedad de reservas. No se modificó código productivo ni se accedió a recursos reales.
 ================================================================================
+
+
+================================================================================
+GOS-RV-025 — CARACTERIZACIÓN DEL CICLO DE LOCKSERVICE (2026-12-01)
+================================================================================
+- Añadida prueba runtime sintética en tests/gos/runtime-characterization.test.js para acción no soportada: respuesta error, lock adquirido y lock liberado.
+- CI run 46694084482 sobre commit c4bc0177689bd61f84a99463796149b93b2ae986: SUCCESS; 24/24 PASS.
+- Revisión del diff: solo agrega caracterización al harness; no altera código productivo ni valida el comportamiento en Apps Script real.
+- Gate 0 permanece BLOQUEADO; prueba Beta no ejecutada.
