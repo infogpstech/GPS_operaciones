@@ -2240,3 +2240,14 @@ F33-CONFIG-12 — AUDITORÍA DE CATEGORÍA ESPECIAL __proto__ (2026-12-01)
 - Si CI confirma el comportamiento, registrar riesgo de prototype pollution desde Configuracion. No cambiar backend durante caracterización.
 - Respaldo test: blob 7aa1671b90275866f07bbec792b1c851cdc09f8b. CI/Code Review pendientes.
 ================================================================================
+
+
+================================================================================
+F33-CONFIG-12 — RESULTADO CI Y CODE REVIEW: PROTOTYPE POLLUTION (2026-12-01)
+================================================================================
+- CI run 46703300184: SUCCESS, 46/46 PASS, 0 FAIL, 0 skipped; logs revisados.
+- Code Review aprobado: diff cotejado con blob de respaldo, solo test y documentación; sin cambios productivos.
+- Hallazgo confirmado en lógica: una fila con categoría `__proto__` escribe una propiedad en el prototipo compartido de los objetos de configuración. La propiedad aparece heredada en la categoría `Sistema`, y Object.hasOwn confirma que no es propia.
+- Clasificación: defecto de integridad del objeto / prototype pollution condicionado a que contenido no confiable pueda llegar a Configuracion. No se ha probado quién puede modificar la hoja ni se declara explotación remota.
+- Recomendación técnica para etapa de corrección autorizada: construir diccionarios con Object.create(null) o validar/rechazar categorías/keys especiales, y comprobar serialización/compatibilidad; no aplicar parche antes de resolver Gate 0/F-33.
+================================================================================

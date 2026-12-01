@@ -408,3 +408,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## F33-CONFIG-12 — categoría especial __proto__ (2026-12-01)
 - Test mock añadido para detectar mutación de prototipo por nombre de categoría especial. CI/Review pendientes.
+
+
+## F33-CONFIG-12 — prototype pollution caracterizado (2026-12-01)
+- CI run 46703300184: 46/46 PASS; Code Review aprobado. Categoría __proto__ agrega propiedad heredada a respuesta. No se ha auditado acceso de escritura ni se modificó producción.

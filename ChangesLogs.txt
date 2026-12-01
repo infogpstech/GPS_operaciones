@@ -1259,3 +1259,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## [2026-12-01] — F33-CONFIG-12 categoría especial
 - Añadido test de categoría __proto__ para comprobar propiedades heredadas en la respuesta de configuración. CI pendiente.
+
+
+## [2026-12-01] — F33-CONFIG-12 prototype pollution caracterizado
+- CI run 46703300184: 46/46 PASS. Code Review aprobado. Test-only; se confirma mutación del prototipo del objeto de configuración. Alcance remoto condicionado a permisos de escritura de la hoja.

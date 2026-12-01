@@ -1852,6 +1852,7 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 
 
 [ F33-CONFIG-12 — CATEGORÍA ESPECIAL __proto__ ]
-- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Test aislado verifica si una fila con categoría __proto__ agrega propiedades heredadas a los objetos de configuración devueltos.
-- Riesgo potencial: mutación de prototipo por nombres de categoría de la hoja; clasificar severidad tras CI.
-- Respaldo test: 7aa1671b90275866f07bbec792b1c851cdc09f8b. Solo mock.
+- [IMPLEMENTADA — CI/REVIEW APROBADOS] Test confirma que una fila con categoría __proto__ agrega una propiedad heredada a todas las categorías del objeto de respuesta.
+- CI run 46703300184, commit 40bd6e9e1bdf6cba21730de4477677b4371dcd82: SUCCESS; 46/46 PASS, 0 FAIL, 0 skipped.
+- Code Review aprobado; diff test/documentación cotejado con respaldo, sin cambios productivos.
+- Hallazgo de prototype pollution confirmado en el objeto construido. La explotabilidad remota depende de quién pueda escribir en Configuracion; no se afirma acceso externo sin revisar permisos.
