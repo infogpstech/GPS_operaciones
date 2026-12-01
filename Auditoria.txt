@@ -1366,3 +1366,60 @@ Alcance: continuación de GOS-G0-CONT-01. Revisión estática de renderAgendaMod
 - Gate 0 permanece ABIERTO; F-33 continúa como prerrequisito.
 - Pruebas no ejecutadas: navegador, móvil, Apps Script, Spreadsheet, concurrencia y zona horaria real.
 ================================================================================
+
+
+================================================================================
+HALLAZGO H-103 — ESCALAMIENTO DE PRIVILEGIOS Y CAMBIO DE PERFIL SIN AUTORIZACIÓN ROBUSTA (2026-11-30)
+================================================================================
+Prioridad: CRÍTICA.
+Archivos: main.js (RBAC y setupAuthListeners), Utilidades/api-config.js (routeAction), services/gos/gos-core.js (doPost, handleUpdateUserSector, handleUpdateUser, handleCreateUser, handleChangePassword, handleUpdateTechnicianLocation y otros handlers).
+Tarea relacionada: GOS-RV-045 / GOS-RV-040. Nueva tarea de remediación: GOS-RV-081.
+
+### Evidencia
+1. Identidad y sesión:
+- main.js:setupAuthListeners usa AUTH/login; AppState.setUser conserva el objeto de usuario y SESSION_KEY usa localStorage.
+- init() restaura el objeto de localStorage y muestra la vista principal sin validar firma, integridad ni vigencia.
+- Utilidades/api-config.js:routeAction envía {action,payload} al endpoint GOS_CORE sin adjuntar token, firma ni contexto autenticado verificable.
+- services/gos/gos-core.js:doPost parsea el payload y ejecuta el switch de acciones sin una puerta central de autenticación/autorización. Las reglas de rol de algunos handlers no compensan la ausencia de identidad confiable.
+
+2. Escalamiento por creación/edición de usuarios:
+- handleCreateUser permite a un Jefe crear usuario en su sector, pero no restringe el valor de privilegios asignado. El handler permite asignar roles privilegiados arbitrarios si el solicitante falsificado se resuelve como Jefe.
+- handleUpdateUser aplica la misma comprobación general y permite a un Jefe modificar privilegios sin una lista de roles permitidos ni una regla que impida otorgar Desarrollador/Administrador.
+- La comprobación requestorUsername procede del payload y getUserRole consulta la hoja Users externa; no demuestra que la llamada venga de ese usuario.
+- RBAC.isJefe del frontend incluye jefe de tienda, mientras los arrays isJefe de varios handlers backend no lo incluyen. Las políticas frontend/backend no son equivalentes.
+- RBAC.isAsesor incluye supervisor; backend de usuarios clasifica solo Jefe/Desarrollador y no refleja de forma uniforme los mismos roles.
+- RBAC.isTech reconoce tecnico_exterior, pero algunas vistas de panel técnico usan listas distintas y no lo incluyen.
+
+3. Cambio de sector propio y directo:
+- handleUpdateUser permite a un usuario no administrador actualizar su propio registro cuando requestorUsername coincide con username. El flujo actual permite enviar sector y después llama handleUpdateUserSector.
+- handleUpdateUserSector no realiza autorización propia ni verifica actor, rol, sector de destino o permiso de administración. La acción updateUserSector está expuesta en doPost.
+- handleGetUserSector devuelve San Pedro Sula como fallback cuando no encuentra usuario/relación, lo que puede convertir identidades inexistentes en un sector aparentemente válido.
+
+4. Cambio de contraseña:
+- handleChangePassword exige username y newPassword, pero currentPassword es opcional. Si no se envía, permite cambiar la contraseña del usuario indicado sin demostrar conocimiento de la contraseña actual ni identidad autenticada.
+- La acción changePassword está expuesta en doPost; no se observa una validación de actor autenticado en el router.
+- handleVerifyPassword permite verificar credenciales por username/password sin un contexto de sesión; además la verificación hereda el fallback de texto plano de verifyPassword.
+
+5. Otras acciones mutadoras expuestas:
+- updateOrderStatus, updateTechnicianLocation, updateUserSector, createUser/updateUser/deleteUser, createOT, saveOTDetails, saveVehicleReception y otras mutaciones se enrutan desde doPost sin validación central de identidad.
+- La validación aislada dentro de algunos handlers usa campos de payload controlables por cliente y no puede considerarse RBAC backend confiable.
+
+### Riesgos
+- Elevación de usuario a Desarrollador/Administrador por creación o edición de perfil.
+- Cambio de sector propio y posible acceso a datos de otra división.
+- Restablecimiento de contraseña de otro usuario sin autenticación cuando se omite currentPassword.
+- Mutaciones arbitrarias mediante invocación directa del endpoint, independientemente de botones/menús ocultos en frontend.
+- Divergencia de políticas por nombres/alias de roles entre frontend y backend.
+
+### Criterios de aceptación para GOS-RV-081
+- Identidad del actor verificable en el límite de entrada de cada deployment; nunca confiar en requestorUsername/rol/sector recibidos sin integridad.
+- Matriz canónica de roles y alias compartida entre UI y servicios; cada acción declara rol, alcance sectorial y precondiciones.
+- Jefes no pueden otorgar roles superiores a su ámbito; sólo roles autorizados por política central.
+- Un usuario sólo puede cambiar su propia contraseña tras verificar credencial actual o flujo de recuperación aprobado; la operación no admite omisión silenciosa.
+- Los usuarios no pueden modificar su propio sector, rol ni privilegios; sólo actor autorizado mediante acción administrativa.
+- Handlers sensibles aplican autorización en servidor; ocultar botones no es control de acceso.
+- Pruebas directas de endpoint: actor falsificado, privilegio superior, cambio de sector, cambio de contraseña ajena, usuario inexistente, alias de roles y cruce de sectores.
+- Migración de credenciales a GOS-Auth y perfiles a GOS-Admin tras F-33; no escribir ni leer Users de GPSpedia en la arquitectura final.
+
+Dictamen: H-103 CRÍTICO / ABIERTO. Se relaciona con H-61/H-66 y GOS-RV-040/GOS-RV-045, pero agrega escenarios concretos de escalamiento de privilegios, sector y contraseña que requieren pruebas propias. No se implementó corrección; Gate 0/F-33 permanece abierto.
+================================================================================
