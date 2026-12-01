@@ -550,3 +550,26 @@ test('security characterization: saveVehicleReception records a reception for a 
   assert.equal(env.lockState.acquired, 1);
   assert.equal(env.lockState.released, 1);
 });
+
+test('data integrity characterization: saveVehicleReception creates duplicate records for repeated submissions', () => {
+  const env = createAppsScriptEnvironment(core);
+  const request = {
+    postData: {
+      contents: JSON.stringify({
+        action: 'saveVehicleReception',
+        payload: { orderId: 'ORDER-REPEAT', tecnico: 'Technician A' }
+      })
+    }
+  };
+
+  const first = JSON.parse(env.context.doPost(request).getContent());
+  const second = JSON.parse(env.context.doPost(request).getContent());
+  const receptions = env.gos.getSheetByName('RecepcionVehiculos');
+
+  assert.equal(first.status, 'success');
+  assert.equal(second.status, 'success');
+  assert.notEqual(first.id, second.id);
+  assert.equal(receptions.getLastRow(), 3);
+  assert.equal(receptions.rows[1][1], 'ORDER-REPEAT');
+  assert.equal(receptions.rows[2][1], 'ORDER-REPEAT');
+});

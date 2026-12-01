@@ -452,3 +452,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## GOS-DATA-18 — verificado (2026-12-01)
 - CI run 46705304088: 52/52 PASS; Code Review aprobado. Recepción huérfana con orden inexistente/técnico no registrado caracterizada en mock.
+
+
+## GOS-DATA-19 — idempotencia de recepción (2026-12-01)
+- Test mock añadido: dos solicitudes idénticas crean dos registros distintos. CI/Review pendientes.

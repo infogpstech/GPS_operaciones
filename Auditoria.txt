@@ -2353,3 +2353,13 @@ GOS-DATA-18 — RESULTADO CI Y CODE REVIEW (2026-12-01)
 - Confirmado en mock: orderId inexistente y técnico no registrado producen respuesta success y fila en RecepcionVehiculos; el resultado de handleUpdateOrderStatus no impide la confirmación.
 - Hallazgo de integridad/atribución; acceso externo depende del deployment, no revisado.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-19 — AUDITORÍA DE IDEMPOTENCIA DE saveVehicleReception (2026-12-01)
+================================================================================
+- handleSaveVehicleReception siempre genera un nuevo REC mediante getNextId y agrega una fila; no consulta si ya existe una recepción para orderId/otId.
+- Test sintético envía dos veces la misma acción/payload; ambas respuestas son success, IDs distintos y dos filas con el mismo orderId.
+- Hallazgo: la operación no es idempotente; reintentos de red/doble envío pueden duplicar evidencias de recepción.
+- Respaldo test: blob 361175c77992b7a657982b84ed541f332ec55eb2. CI/Code Review pendientes. Sin cambios productivos.
+================================================================================

@@ -1886,3 +1886,8 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 - [IMPLEMENTADA — CI/REVIEW APROBADOS] Test confirma que saveVehicleReception devuelve success y crea recepción con orderId inexistente y técnico no registrado.
 - CI run 46705304088, commit eb085f86e08b88e8c387c4309a14570e1d3b0e6f: SUCCESS; 52/52 PASS, 0 FAIL, 0 skipped.
 - Code Review aprobado; diff cotejado con respaldo, solo test/documentación. Sin cambios productivos.
+
+
+[ GOS-DATA-19 — IDEMPOTENCIA DE RECEPCIÓN ]
+- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Test envía dos veces la misma recepción para una orden; ambas llamadas responden success y crean IDs/filas distintos para el mismo orderId.
+- Riesgo: reintentos de red o doble toque generan registros de recepción duplicados. Respaldo test: 361175c77992b7a657982b84ed541f332ec55eb2.
