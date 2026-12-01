@@ -1362,3 +1362,8 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 ## [2026-12-01] — GOS-DATA-22 test de índice físico OI_ID
 - Añadida caracterización de columna reordenada: el handler no detecta la OT existente y agrega otra fila con datos desalineados.
 - Alcance test-only; CI/Review pendientes. Backend intacto.
+
+## [2026-12-01] — GOS-DATA-22 verificado
+- CI 46710691538: 56/56 PASS; test de columnas reordenadas aprobado.
+- Code Review aprobado contra respaldo 6a6416793e346420585f0e35393e6f7935c8ad37; cambio test-only, sin backend.
+- H-119 caracterizado; corrección depende de F-33/SchemaRegistry.

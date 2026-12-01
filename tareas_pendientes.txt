@@ -1932,7 +1932,7 @@ GOS-DATA-21 — CARACTERIZACIÓN DE ID MANUAL OT DUPLICADO (2026-12-01)
 ================================================================================
 GOS-DATA-22 — CARACTERIZACIÓN DE DUPLICADO OT CON COLUMNAS REORDENADAS (2026-12-01)
 ================================================================================
-- [AUDITORÍA COMPLETADA — TEST PENDIENTE] H-119: handleCreateOT detecta OT existente leyendo otData[i][1] en vez de usar el índice de OI_ID de getHeaderMap.
+- [CARACTERIZACIÓN IMPLEMENTADA — CI/REVIEW APROBADOS; CORRECTIVO PENDIENTE] H-119: handleCreateOT detecta OT existente leyendo otData[i][1] en vez de usar el índice de OI_ID de getHeaderMap.
 - Si Ordenes_Trabajo conserva una estructura válida pero con columnas reordenadas (por ejemplo ID, Estado, OI_ID), la comparación consulta Estado, no OI_ID, y no reconoce la OT existente.
 - El appendRow posterior también escribe valores en orden físico fijo, por lo que el esquema reordenado puede recibir datos en columnas incorrectas.
 - Alcance inmediato: test runtime con hoja Ordenes_Trabajo preexistente y columnas reordenadas; no modificar backend ni esquema F-33.
@@ -1944,3 +1944,9 @@ GOS-DATA-22 — CARACTERIZACIÓN DE DUPLICADO OT CON COLUMNAS REORDENADAS (2026-
 - Añadida prueba mock con encabezados Ordenes_Trabajo ID/Estado/OI_ID.
 - El test verifica que la OT existente no se detecta, se crea OT-1001 adicional y los valores quedan desplazados por la escritura posicional.
 - Solo test/documentación; CI/Review pendientes.
+
+## GOS-DATA-22 — resultado CI y Code Review (2026-12-01)
+- CI run 46710691538, commit 66caa2adf1606ba0270775a94ddf6f8ff64a1f2e: SUCCESS, 56/56 PASS, 0 FAIL, 0 skipped.
+- El test de columnas reordenadas pasó como prueba 43.
+- Code Review aprobado tras comparar contra respaldo 6a6416793e346420585f0e35393e6f7935c8ad37; solo test y registros, sin cambios productivos.
+- H-119 confirmado en mock; corrección de SchemaRegistry/consumidores posicionales sigue pendiente de F-33.

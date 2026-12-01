@@ -522,3 +522,11 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 ## GOS-DATA-22 — test añadido (2026-12-01)
 - Test mock caracteriza que el índice físico 1 se usa como OI_ID aunque las columnas se reordenen; se crea OT duplicada y se desalinean datos.
 - CI/Review pendientes; backend intacto.
+
+
+## GOS-DATA-22 — validado (2026-12-01)
+- CI 46710691538: 56/56 PASS. Code Review y comparación contra respaldo aprobados; test-only.
+- H-119 confirmado: el handler usa índice físico para OI_ID; el reordenamiento permite una segunda OT y desplaza valores. Corrección bloqueada por F-33.
+
+## Próximo bloqueo
+- GOS-RV-023: falta contrato de sesión/actor, PoC de firma/KDF compatible, matriz RBAC y guard real importable/testable. No simular aceptación ni modificar producción hasta resolverlo.

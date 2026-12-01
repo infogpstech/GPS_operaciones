@@ -2500,3 +2500,14 @@ GOS-DATA-22 — IMPLEMENTACIÓN DE CARACTERIZACIÓN (2026-12-01)
 - Respaldo previo: blob del test en commit anterior (HEAD antes de este cambio).
 - CI y Code Review pendientes. Backend y recursos reales no modificados.
 ================================================================================
+
+================================================================================
+GOS-DATA-22 — RESULTADO CI Y CODE REVIEW (2026-12-01)
+================================================================================
+- Commit de test: 66caa2adf1606ba0270775a94ddf6f8ff64a1f2e.
+- Respaldo previo: tests/gos/runtime-characterization.test.js blob 6a6416793e346420585f0e35393e6f7935c8ad37.
+- Diff revisado manualmente: test de caracterización y documentación; sin cambios en services/gos/gos-core.js.
+- CI run 46710691538: SUCCESS, 56/56 PASS, 0 FAIL, 0 skipped. El test de columnas reordenadas pasó como caso 43.
+- Code Review aprobado para alcance test-only. H-119 confirmado: el índice físico fijo hace que no se detecte la OT existente y el append posicional desalineé campos.
+- Corrección productiva bloqueada por F-33/SchemaRegistry y migración de consumidores. Gate 0 continúa abierto.
+================================================================================

@@ -2447,3 +2447,17 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Verifica que handleCreateOT no encuentra la OT existente, crea OT-1001 y escribe campos en posiciones incompatibles con los encabezados.
 - Cambio exclusivo en tests/gos/runtime-characterization.test.js; sin cambios de producción ni recursos reales.
 - Estado: CI/Code Review pendientes. Siguiente: validar workflow, revisar diff y registrar resultado.
+
+
+## GOS-DATA-22 — cierre de caracterización (2026-12-01)
+- CI run 46710691538, commit 66caa2adf1606ba0270775a94ddf6f8ff64a1f2e: SUCCESS, 56/56 PASS, 0 FAIL, 0 skipped.
+- El log confirma que el test "handleCreateOT misses an existing OT when OI_ID column is reordered" pasó como prueba 43.
+- Code Review y comparación aprobados: test-only contra respaldo 6a6416793e346420585f0e35393e6f7935c8ad37; sin cambios productivos.
+- H-119 confirmado: el handler usa índice físico fijo y puede insertar una OT adicional y desalinear campos ante columnas reordenadas.
+- Correctivo bloqueado por F-33/SchemaRegistry y migración de consumidores; no se cambió backend.
+
+## Próxima prioridad — GOS-RV-023 / Gate 0
+- El siguiente bloqueo prioritario es el contrato real de sesión/actor, PoC de firma/KDF compatible con Apps Script, matriz RBAC rol-sector-acción y capa de autorización importable/testable.
+- SEC-01..14 siguen siendo diseño; no se marcarán como aceptación sin implementación real y pruebas de no-mutación.
+- GOS-RV-024 (propiedad de reservas) y correcciones H-117/H-118/H-119 dependen de ese contrato y de F-33.
+- No hay autorización para despliegues Apps Script ni acceso a Sheets/Drive reales. No inventar resultados ni avanzar con una capa de autorización simulada.
