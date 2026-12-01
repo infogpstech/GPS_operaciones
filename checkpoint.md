@@ -1553,3 +1553,12 @@ Las versiones previas íntegras se conservan como blobs Git en el HEAD padre c63
 - Actualizados Auditoria.txt, tareas_pendientes.txt, ChangesLogs.txt y contexto_personal_GOS.md; checkpoint siguiente commit.
 - No código ni runtime. Gate 0/F-33 abiertos.
 - Próximo: caché/sesión, sector, ubicación y restantes consumidores.
+
+
+### Revalidación Gate 0 — sector/cache/session/geolocalización (2026-12-01)
+- Revisión de renderOrdersModule, renderAgendaModule, IndexedDB/cache, localStorage y setupGeolocation/checkArrivalStatus.
+- Hallazgos: dataset general con filtrado UI; caché no aislada por sesión/sector verificada; sesión local restaurada sin validación; watchPosition antes de sesión y contexto de orden/lifecycle local; transición GPS debe depender de FSM y autorización server-side.
+- Asociado a GOS-RV-009/034/040/045/081/F-40, H-103; no duplicados.
+- Actualizados Auditoria.txt, tareas_pendientes.txt, ChangesLogs.txt y contexto_personal_GOS.md; checkpoint siguiente commit.
+- No código funcional ni runtime. Gate 0/F-33 abiertos.
+- Próximo: inventario restante de consumidores, estados, notificaciones/observabilidad y consolidación Gate 0.
