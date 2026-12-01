@@ -2423,3 +2423,12 @@ H-117 — handleCreateOT:
 - Prueba propuesta: crear OI y OT sintéticas existentes, configurar contador base, invocar handleCreateOT repetidamente con VIN correcto; confirmar respuesta OT existente y que OT_Base_Number avanza en cada intento.
 - Criterio: test reproducible, suite CI PASS, diff test-only revisado contra respaldo y checkpoint actualizado.
 ================================================================================
+
+================================================================================
+GOS-DATA-20 — IMPLEMENTACIÓN DE CARACTERIZACIÓN (2026-12-01)
+================================================================================
+- Añadido test runtime que crea OI/OT sintéticas, invoca handleCreateOT dos veces y comprueba que ambas llamadas devuelven la OT existente, mientras OT_Base_Number avanza de 1000 a 1002 sin insertar otra fila.
+- Cambio limitado a tests/gos/runtime-characterization.test.js.
+- Respaldo previo: blob 42dd7d18ccbd2ec3847a40bb1d3d2e784a32e305.
+- CI y Code Review pendientes. Backend y datos reales no modificados.
+================================================================================

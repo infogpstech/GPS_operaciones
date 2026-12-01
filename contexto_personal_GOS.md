@@ -489,3 +489,8 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Detectado H-117 en handleCreateOT: el contador OT se incrementa antes de buscar OT existente por OI_ID. Reintentos devuelven OT existente, pero consumen números.
 - Registrado alcance test-only; sin cambios productivos. Respaldo runtime test: 42dd7d18ccbd2ec3847a40bb1d3d2e784a32e305.
 - Próximo paso: caracterizar el comportamiento con mock aislado, CI y Code Review.
+
+## GOS-DATA-20 — test añadido (2026-12-01)
+- Test sintético caracteriza que handleCreateOT incrementa el contador aunque recupere una OT ya existente.
+- Dos llamadas devuelven OT-1001 y dejan el contador en 1002 sin crear otra fila.
+- Solo se modificó el archivo de pruebas; respaldo 42dd7d18ccbd2ec3847a40bb1d3d2e784a32e305. CI/Review pendientes.

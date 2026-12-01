@@ -2402,3 +2402,11 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Alcance autorizado: caracterización en mocks; no tocar backend ni Spreadsheet/Drive real.
 - Respaldo previo del test: tests/gos/runtime-characterization.test.js blob 42dd7d18ccbd2ec3847a40bb1d3d2e784a32e305.
 - Siguiente paso exacto: añadir el test sintético de reintento OT, ejecutar CI, revisar diff y actualizar los registros/checkpoint en el commit de cierre.
+
+
+## GOS-DATA-20 — test añadido, validación pendiente (2026-12-01)
+- Añadido test runtime sintético para el reintento de handleCreateOT cuando ya existe una OT vinculada a la OI.
+- El test verifica retorno de OT-1001 en ambas llamadas, contador 1000→1001→1002 y ausencia de filas OT adicionales.
+- Cambio exclusivo en tests/gos/runtime-characterization.test.js; respaldo previo blob 42dd7d18ccbd2ec3847a40bb1d3d2e784a32e305.
+- No se modificó services/gos/gos-core.js ni se accedió a Sheets/Drive reales.
+- Estado: CI y Code Review pendientes. Siguiente paso: validar workflow, revisar el diff contra respaldo y actualizar checkpoint de cierre.

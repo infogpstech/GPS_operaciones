@@ -1332,3 +1332,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 ## [2026-12-01] — GOS-DATA-20 auditoría previa
 - H-117: handleCreateOT incrementa OT_Base_Number antes de comprobar OT existente por OI_ID; reintentos pueden consumir números sin crear otra OT.
 - Registrado alcance test-only para caracterización; backend y datos reales fuera del alcance.
+
+## [2026-12-01] — GOS-DATA-20 test de reintento OT
+- Añadida caracterización mock: dos llamadas para una OI con OT existente devuelven la misma OT, pero el contador aumenta dos veces.
+- Solo tests; CI y Code Review pendientes. Backend sin cambios.

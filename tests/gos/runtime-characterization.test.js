@@ -573,3 +573,30 @@ test('data integrity characterization: saveVehicleReception creates duplicate re
   assert.equal(receptions.rows[1][1], 'ORDER-REPEAT');
   assert.equal(receptions.rows[2][1], 'ORDER-REPEAT');
 });
+
+
+test('data integrity characterization: handleCreateOT consumes OT counter when returning an existing OT', () => {
+  const env = createAppsScriptEnvironment(core);
+  const orders = env.context.findOrCreateSheet('Ordenes', ['ID', 'VIN']);
+  orders.appendRow(['OI-RETRY', 'VIN-123']);
+
+  const config = env.context.findOrCreateSheet('Configuracion', ['Categoría', 'Clave', 'Valor', 'Estado']);
+  config.appendRow(['Sistema', 'OT_Auto_Numeration', 'active', 'Activo']);
+  config.appendRow(['Sistema', 'OT_Generation_Method', 'automatic', 'Activo']);
+  config.appendRow(['Sistema', 'OT_Base_Number', 1000, 'Activo']);
+
+  const workOrders = env.context.findOrCreateSheet('Ordenes_Trabajo', ['ID', 'OI_ID', 'Estado']);
+  workOrders.appendRow(['OT-1001', 'OI-RETRY', 'Recepción']);
+
+  const first = env.context.handleCreateOT({ oiId: 'OI-RETRY', enteredVin: 'VIN-123' });
+  const counterAfterFirst = config.rows[3][2];
+  const second = env.context.handleCreateOT({ oiId: 'OI-RETRY', enteredVin: 'VIN-123' });
+
+  assert.equal(first.status, 'success');
+  assert.equal(first.otId, 'OT-1001');
+  assert.equal(second.status, 'success');
+  assert.equal(second.otId, 'OT-1001');
+  assert.equal(counterAfterFirst, 1001);
+  assert.equal(config.rows[3][2], 1002);
+  assert.equal(workOrders.getLastRow(), 2);
+});

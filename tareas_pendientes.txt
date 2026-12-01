@@ -1905,3 +1905,9 @@ GOS-DATA-20 — CARACTERIZACIÓN DE CONSUMO DEL CONTADOR EN REINTENTO DE OT (202
 - Criterio: reproducir dos llamadas consecutivas para una OI con OT existente; verificar retorno de la OT existente y avance innecesario del contador. Ejecutar CI, revisar diff y comparar contra respaldo.
 - Correctivo futuro: idempotencia, unicidad de ID y orden de validaciones bajo el contrato F-33/FSM; no corregir antes de cerrar esquema/propiedad/consistencia multi-hoja.
 ================================================================================
+
+## GOS-DATA-20 — implementación de test (2026-12-01)
+- Añadida prueba runtime sintética para dos reintentos de handleCreateOT sobre una OI que ya tiene OT.
+- La prueba espera recuperar la misma OT y documenta el incremento del contador de 1000 a 1001 y luego 1002 sin crear filas adicionales.
+- Respaldo previo: runtime-characterization.test.js blob 42dd7d18ccbd2ec3847a40bb1d3d2e784a32e305.
+- CI/Code Review pendientes; no se modificó código productivo.
