@@ -492,3 +492,10 @@
 - Auditoría: auditoria_recepcion_OT_duplicada_GOS_DATA57_2026-12-01.md (2eac9687bcf1de264a6c2c95f90b32bbb715d283).
 - handleSaveVehicleReception actualiza solo la primera OT cuando el ID está duplicado; el segundo registro queda intacto. CI pendiente.
 - Solo harness y datos sintéticos. Gate 0/F-33 bloqueado.
+## GOS-DATA-58 — validación de campos obligatorios con espacios (2026-12-01)
+- Commit de prueba: 739313ffd342d08726e63adb8c90b4d73c20f497.
+- Expediente: auditoria_recepcion_campos_obligatorios_espacios_GOS_DATA58_2026-12-01.md; commit 7cd1458a8ed9681f5ef3a8b0fb055329b403fbe4.
+- Hallazgo: `handleSaveVehicleReception` solo comprueba truthiness; cadenas de espacios en orderId y tecnico pasan y se guardan. La OI de control no cambia.
+- CI GOS static audit 46765094969 SUCCESS; job static-audit SUCCESS. Se añade un test; total esperado 139/139 (verificado en ejecución npm test del workflow).
+- Solo test y documentación. Sin cambios productivos, mocks, Sheets/Drive reales, despliegue ni Beta. Gate 0/F-33 continúa bloqueado.
+- Siguiente: DATA-59 — revisar otros campos obligatorios y estructuras de recepción para valores nulos/no serializables y tipos inesperados, sin modificar producción.
