@@ -1168,3 +1168,49 @@ test('data integrity characterization: changePassword cannot locate a user when 
   assert.equal(response.message, 'Usuario no encontrado');
   assert.equal(users.rows[1][2], 'synthetic-old-hash');
 });
+
+
+test('data integrity characterization: getOvertimeReport misses matching events when Historial_Estados columns are reordered', () => {
+  const env = createAppsScriptEnvironment(core);
+  const orders = env.gos.insertSheet('Ordenes');
+  orders.appendRow(['ID', 'Fecha', 'Hora', 'Técnico Asignado', 'Sector']);
+  orders.appendRow(['OI-1', '2026-12-01', '08:00', 'Tech A', 'Norte']);
+
+  const history = env.gos.insertSheet('Historial_Estados');
+  history.appendRow(['OrdenID', 'Fecha', 'Hora', 'Estado Anterior', 'Estado Nuevo', 'Usuario', 'Observaciones']);
+  history.appendRow(['OI-1', '2026-12-01', '18:00', 'Pendiente', 'Instalando', 'Tech A', '']);
+  history.appendRow(['OI-1', '2026-12-01', '19:00', 'Instalando', 'Finalizada', 'Tech A', '']);
+
+  env.context.getUserRole = () => 'desarrollador';
+  env.context.handleGetUserSector = () => ({ status: 'success', sector: 'Norte' });
+
+  const response = env.context.handleGetOvertimeReport({ monthStr: '2026-12', requestorUsername: 'admin' });
+  assert.equal(response.status, 'success');
+  assert.equal(response.data.length, 0);
+});
+
+test('data integrity characterization: getOvertimeReport appends a duplicate when Reporte_Horas_Extras columns are reordered', () => {
+  const env = createAppsScriptEnvironment(core);
+  const orders = env.gos.insertSheet('Ordenes');
+  orders.appendRow(['ID', 'Fecha', 'Hora', 'Técnico Asignado', 'Sector']);
+  orders.appendRow(['OI-1', '2026-12-01', '08:00', 'Tech A', 'Norte']);
+
+  const history = env.gos.insertSheet('Historial_Estados');
+  history.appendRow(['Fecha', 'Hora', 'OrdenID', 'Estado Anterior', 'Estado Nuevo', 'Usuario', 'Observaciones']);
+  history.appendRow(['2026-12-01', '18:00', 'OI-1', 'Pendiente', 'Instalando', 'Tech A', '']);
+  history.appendRow(['2026-12-01', '19:00', 'OI-1', 'Instalando', 'Finalizada', 'Tech A', '']);
+
+  const report = env.gos.insertSheet('Reporte_Horas_Extras');
+  report.appendRow(['Técnico', 'Mes', 'Horas Extras', 'Fecha Generación']);
+  report.appendRow(['Tech A', '2026-12', 1, '2026-12-01']);
+
+  env.context.getUserRole = () => 'desarrollador';
+  env.context.handleGetUserSector = () => ({ status: 'success', sector: 'Norte' });
+
+  const response = env.context.handleGetOvertimeReport({ monthStr: '2026-12', requestorUsername: 'admin' });
+  assert.equal(response.status, 'success');
+  assert.equal(response.data.length, 1);
+  assert.equal(report.getLastRow(), 3);
+  assert.equal(report.rows[2][0], '2026-12');
+  assert.equal(report.rows[2][1], 'Tech A');
+});

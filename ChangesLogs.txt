@@ -61,3 +61,9 @@
 - Code Review aprobado; siete tests mock cubren handlers de usuario/credenciales y relación sectorial. Sin cambios productivos.
 - H-126 caracterizado; corrección de fuente Users y migración Auth/Admin permanecen pendientes F-33/GOS-RV-045.
 - Siguiente auditoría: GOS-DATA-30 (Historial_Estados / Reporte_Horas_Extras).
+
+
+
+## [2026-12-01] — GOS-DATA-30 / H-127
+- Investigación y dos pruebas mock para accesos posicionales en Historial_Estados y Reporte_Horas_Extras.
+- Se caracteriza la consulta con efecto secundario y posible duplicación/desplazamiento. Sin cambios productivos; CI/Review pendientes.

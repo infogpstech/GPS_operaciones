@@ -63,3 +63,9 @@
 - CI final 46728975816: 76/76 PASS; GitHub Pages 46728972961 SUCCESS. Code Review aprobado.
 - Siete pruebas nuevas caracterizan handlers Users/credenciales y Usuarios_Sectores. Sin cambios productivos ni datos reales.
 - H-126 validado localmente, no corregido. Próxima tarea: GOS-DATA-30 sobre índices físicos en Historial_Estados y Reporte_Horas_Extras.
+
+
+
+## GOS-DATA-30 — H-127
+- Dos pruebas mock añadidas: Historial_Estados reordenada impide asociar eventos; Reporte_Horas_Extras reordenada permite duplicar el periodo y desplaza campos.
+- El handler consulta y escribe durante la misma acción. Sin cambios productivos. Respaldo runtime test: 935acabdd7791fcafbe81b8fc543e73be2e41e2a.

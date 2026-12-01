@@ -2355,3 +2355,22 @@ Criterios de aceptación de la caracterización:
 3. Inspección de consumidores adicionales del historial y documentación de dependencias.
 4. CI, comparación contra respaldo y Code Review aprobados; sin cambios productivos.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-30 — INVESTIGACIÓN ESPECÍFICA Y PRUEBAS H-127 (2026-12-01)
+================================================================================
+Investigación de services/gos/gos-core.js:
+- handleGetOvertimeReport usa encabezados para Ordenes (ID, Técnico Asignado, Sector), pero consume Historial_Estados por índices 2/0/1/4 tras quitar la fila de encabezado.
+- El esquema pasado a findOrCreateSheet y usado por escritores del historial es [Fecha, Hora, OrdenID, Estado Anterior, Estado Nuevo, Usuario, Observaciones]. Los índices usados corresponden a ese orden, pero no se resuelven por encabezado.
+- La función agrega el reporte en Reporte_Horas_Extras con [Mes, Técnico, Horas Extras, Fecha Generación] y detecta existencia comparando siempre rData[j][0]. No utiliza un mapa de encabezados.
+- El handler produce un efecto de escritura durante una acción de consulta; si la hoja de reporte está reordenada, puede duplicar el mes o guardar valores bajo encabezados semánticamente distintos.
+- Los escritores de Historial_Estados en updateOrderStatus, handleLunchAndRescheduling, checkAndExpireDrafts y reassignNextJob usan appendRow en orden canónico; checkAndUpdateJobDelays lee row[2] para OrdenID y debe incluirse en la auditoría de consumidores. Este test cubre solo el consumidor de horas extras; no certifica los demás.
+- parseDateTime/splitRangeByDays/getOverlapInHours permiten fixture determinista: 2026-12-01 18:00 a 19:00 representa una hora extra de día laborable bajo las reglas actuales del handler. No se modifican dichas reglas.
+
+Pruebas mock añadidas:
+1. Historial_Estados con OrdenID en columna 1 provoca que el handler use la hora como clave de orden y no encuentre la orden asociada.
+2. Reporte_Horas_Extras con Técnico en la primera columna hace que el detector de mes no encuentre el periodo existente y añada una fila con campos desplazados.
+
+Alcance test-only; no cambiar cálculo de horas, FSM, timezone, producción ni datos reales. CI/Code Review pendientes.
+================================================================================

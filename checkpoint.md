@@ -82,3 +82,11 @@
 - Los dos CI fallidos intermedios se debieron a expectativa errónea de lista vacía y a deepEqual entre contextos VM/Node; ambos quedaron corregidos y documentados.
 - No se modificó producción ni se desplegó Apps Script. H-126 queda caracterizado, no corregido.
 - Siguiente: GOS-DATA-30 — Historial_Estados y Reporte_Horas_Extras: accesos posicionales y escritura secundaria desde getOvertimeReport.
+
+
+
+## GOS-DATA-30 — H-127, caracterización añadida
+- Investigación específica de Historial_Estados, Reporte_Horas_Extras y consumidores de eventos realizada.
+- Dos pruebas mock: historial reordenado pierde asociación de eventos; reporte reordenado no detecta el mes y añade fila duplicada/desplazada.
+- Respaldo previo runtime test: 935acabdd7791fcafbe81b8fc543e73be2e41e2a.
+- Sin cambios productivos ni acceso a datos reales. CI/Code Review pendientes.
