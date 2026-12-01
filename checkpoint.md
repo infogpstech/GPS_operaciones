@@ -452,3 +452,10 @@
 - CI 46763752121 SUCCESS: 134/134 PASS, 0 FAIL. DATA-53 runtime case 46 PASS.
 - Code review manual del nuevo test: harness aislado, dos OIs y una OT sintéticas; no modifica producción ni mocks compartidos.
 - H-RECEPTION-LINK confirmado en runtime mock. Corrección productiva sigue bloqueada por Gate 0/F-33.
+
+
+## GOS-DATA-54 — recepción para OI inexistente
+- Test runtime añadido: tests/gos/data54-reception-missing-order-runtime.test.js (71b347f11dc238de3d276151abfb4934ae7a7ca4).
+- Expediente: auditoria_recepcion_OI_inexistente_GOS_DATA54_2026-12-01.md (5d77b205e464b14f37f04f24b434c85f59a32047).
+- El handler persiste recepción con orderId inexistente, ignora el error de handleUpdateOrderStatus y devuelve success. La prueba confirma el registro huérfano en harness aislado.
+- Solo caracterización; sin producción ni datos reales. CI pendiente. Gate 0/F-33 bloqueado.
