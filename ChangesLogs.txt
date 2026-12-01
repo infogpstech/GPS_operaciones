@@ -915,3 +915,6 @@ Se verificó el HEAD remoto y diferencia con main (369 commits adelante, 0 atrá
 
 
 2026-12-01 — Gate 0: revalidación recepción y OI/OT. saveVehicleReception susceptible de duplicación y sincronización parcial; createOT consume contador antes de deduplicar, IDs manuales no validados; saveOTDetails no allowlist contextual; getOTDetails sin proyección sector/actor visible. Vinculado a FSM/idempotencia/RBAC tareas existentes, no duplicados. Sin cambios funcionales/runtime.
+
+
+2026-12-01 — Gate 0: revalidación de filtros sectoriales, IndexedDB, sesión y geolocalización. Órdenes y Agenda reciben dataset amplio, filtros client-side; caché por usuario/sector no verificado; sesión local restaurada; watchPosition antes de autenticación, ubicación y automatismos dependen de payload/state local. Vinculado a GOS-RV-009/034/040/045/081/F-40. Sin duplicación, cambios funcionales ni runtime.
