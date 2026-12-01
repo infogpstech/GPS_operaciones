@@ -2077,3 +2077,14 @@ F33-REC-03/04 — AUDITORÍA DE ENCABEZADOS EXISTENTES Y SEEDS PARCIALES (2026-1
 - Code Review manual aprobado: el diff del commit contiene únicamente los dos tests nuevos y las actualizaciones documentales; el archivo productivo services/gos/gos-core.js no cambia.
 - Hallazgo bloqueante de diseño: estado success no certifica esquema ni catálogo completo. No modificar backend en esta fase.
 ================================================================================
+
+
+================================================================================
+F33-REC-05/06 — AUDITORÍA DE getNextId: ESQUEMA E ÍNDICES DUPLICADOS (2026-12-01)
+================================================================================
+- getNextId (gos-core.js 286-315) deriva claveIdx/valorIdx de getHeaderMap sin validar que existan las columnas Clave y Valor. En headers incompatibles, los índices resultan NaN y no se localiza el contador; cada llamada puede insertar una fila con valor 1 y devolver el mismo ID.
+- Si hay varias filas Counter_<prefix>, el bucle toma la primera y no detecta duplicados; la restricción de unicidad de la clave no se aplica.
+- Riesgo: IDs repetidos o divergencia del contador. Dependencias: findOrCreateSheet, getHeaderMap, Configuracion, getNextId y lock global.
+- Alcance: dos pruebas mock para reproducir ambos casos. No corregir implementación ni asumir que lock evita duplicados preexistentes.
+- Respaldo: HEAD 8da123343334a0e75baac8a033a39516e45a97a0; conservar blob original del test antes del cambio.
+================================================================================

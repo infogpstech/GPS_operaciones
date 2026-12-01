@@ -5747,3 +5747,10 @@ CONTINUIDAD AUTORIZADA — PRUEBAS DE REPARACIÓN DE ESQUEMA Y SEEDS (2026-12-01
 ================================================================================
 Caracterizar con pruebas mock si initializeSystem repara encabezados de hojas preexistentes y si reintentos completan catálogos parcialmente sembrados. Registrar hallazgos y limitaciones; no cambiar backend mientras F-33/Gate 0 bloqueados.
 ================================================================================
+
+
+================================================================================
+CONTINUIDAD AUTORIZADA — CARACTERIZACIÓN DE CONTADORES E ÍNDICES F-33 (2026-12-01)
+================================================================================
+Probar getNextId ante esquema Configuracion incompatible y claves Counter duplicadas. Registrar duplicación potencial de IDs y comportamiento first-match. Solo tests mock; no modificar lógica ni datos reales antes de cerrar el contrato F-33.
+================================================================================

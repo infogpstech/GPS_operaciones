@@ -1791,3 +1791,8 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 - [IMPLEMENTADA — CI/REVIEW APROBADOS] Dos pruebas caracterizan que initializeSystem conserva encabezados incorrectos y que el reintento omite SEC003-SEC005 tras fallo al insertar SEC003.
 - CI run 46699370928, commit 3559200ac29cecf6720bc91ac26d08c1686d1b12: SUCCESS; 34/34 PASS, 0 FAIL, 0 skipped.
 - Diff revisado: solo dos pruebas y documentación; sin cambios productivos. Riesgo de éxito aparente con esquema/semillas incompletos permanece como bloqueo F-33.
+
+
+[ F33-REC-05/06 — CONTADORES E ÍNDICES DE CONFIGURACION ]
+- [EN IMPLEMENTACIÓN] Caracterizar getNextId con headers incompatibles y claves Counter duplicadas. Riesgo de devolver IDs repetidos y no imponer unicidad de claves.
+- Solo tests mock; resolver contrato PK/UK, esquema y migración antes de cualquier corrección funcional.

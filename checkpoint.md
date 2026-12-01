@@ -2181,3 +2181,9 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Pruebas confirmaron: encabezados legacy permanecen sin validar aunque initializeSystem responda success; el reintento no completa semillas SEC003-SEC005 después del fallo parcial.
 - Code Review: diff solo agrega pruebas y actualiza documentación; no cambia gos-core.js.
 - Limitación: comportamiento caracterizado en FakeSpreadsheet; no es validación real de Sheets. Gate 0/F-33 permanece bloqueado.
+
+
+## Siguiente prueba F33-REC-05/06 — contadores getNextId
+- HEAD de entrada: 8da123343334a0e75baac8a033a39516e45a97a0.
+- getNextId no valida que getHeaderMap contenga Clave/Valor y solo usa la primera coincidencia de Counter_<prefix>. Se probarán headers incompatibles y claves duplicadas.
+- Solo caracterización mock, sin cambios funcionales ni escrituras reales.
