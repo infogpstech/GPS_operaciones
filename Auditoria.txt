@@ -92,3 +92,25 @@ Criterios de aceptación de la caracterización:
 4. Se documentan los consumidores frontend y las acciones sin consumidor localizado, sin asumir que no existen clientes externos.
 5. CI pasa; diff comparado contra respaldo; Code Review sin observaciones bloqueantes.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-29 — INVESTIGACIÓN Y CARACTERIZACIÓN H-126 (2026-12-01)
+================================================================================
+Investigación específica realizada sobre services/gos/gos-core.js (bloque RBAC/USUARIOS, líneas aproximadas 1430-1675) y tests/gos/mocks/apps-script.js:
+- getGpsPediaUsersSheet abre el Spreadsheet externo mediante GPSPEDIA_SPREADSHEET_ID y obtiene la pestaña Users; el harness lo aísla como env.users y rechaza cualquier destino no declarado.
+- getUserRole y handleGetUsersList leen Username/Role/ID y atributos mediante índices fijos. handleCreateUser también busca username por índice 1, deriva newId = data.length y añade una fila posicional de ocho campos.
+- handleUpdateUser localiza ID en data[i][0] y escribe Username/Password/Role/Phone/Email/FullName en columnas físicas 2..7, no por encabezado.
+- handleDeleteUser localiza username por data[i][1]; al desactivar Usuarios_Sectores compara data[i][0] y escribe columna 3. En cambio, handleGetUserSector y handleUpdateUserSector sí usan getHeaderMap. La inconsistencia puede dejar una relación sectorial Activa después de eliminar al usuario.
+- handleVerifyPassword y handleChangePassword leen Username/Password por índices fijos 1/2.
+- La matriz F-33 y GOS-RV-045 ya documentan que la fuente externa Users debe migrarse a separación GOS-Admin (perfil/roles) y GOS-Auth (credenciales); no crear un sistema paralelo ni implementar la migración en esta tarea.
+- No se ha comprobado el deployment real ni la hoja externa. Toda evidencia siguiente es de harness mock, no de Sheets real.
+
+Diseño de caracterización:
+1. Reordenar encabezados Users y comprobar fallo de getUserRole.
+2. Reordenar encabezados Users y comprobar que verifyPassword no encuentra la cuenta.
+3. Reordenar Role/Password y comprobar que updateUser escribe valores en columnas semánticamente incorrectas.
+4. Reordenar Usuarios_Sectores y comprobar que deleteUser no desactiva la relación aunque elimine el usuario externo.
+
+Decisión: continuar test-only para documentar los defectos y mantener Gate 0/F-33 bloqueado; no modificar handlers, endpoints, credenciales, hojas reales ni servicios de GPSpedia. Pruebas nuevas usan datos sintéticos y el mock de SpreadsheetApp.
+================================================================================

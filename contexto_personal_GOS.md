@@ -24,3 +24,11 @@
 - Respaldo de test previo: 759f8c79f4065c72c574b7293843052325acf7f4.
 - HEAD de sesión: 60202cc4fe798927c0a5dc0fc059fe3ae688365d; main no modificada.
 - Próxima tarea: GOS-DATA-29, caracterización de dependencia externa Users y accesos posicionales en CRUD/credenciales/Usuarios_Sectores; respetar GOS-RV-045, F-33 y Gate 0.
+
+
+
+## GOS-DATA-29 — H-126 (2026-12-01)
+- Investigación específica: Users se obtiene desde Spreadsheet externo; handlers de usuario y contraseña usan índices fijos; deleteUser usa índices fijos para Usuarios_Sectores pese a que los helpers de sector usan encabezados.
+- Cuatro pruebas mock añadidas para getUserRole, verifyPassword, updateUser y deleteUser ante encabezados reordenados.
+- No se modificó producción ni datos reales. Backup runtime test previo: f7b0b9ca4dc8b6bd113db143377fe323a7c9248c.
+- Estado: CI/Review pendientes.

@@ -22,3 +22,10 @@
 - Revisión manual aprobada; tres pruebas mock caracterizan getOTConfig y get/save de firmas ante columnas reordenadas.
 - Sin cambios productivos, despliegues Apps Script ni acceso a datos reales. H-125 caracterizado; correctivo F-33 pendiente.
 - Siguiente: auditoría GOS-DATA-29 sobre fuente externa Users y dependencias posicionales.
+
+
+
+## [2026-12-01] — GOS-DATA-29 / H-126 (caracterización en curso)
+- Investigación de dependencia Users externa y accesos posicionales de CRUD/credenciales/Usuarios_Sectores.
+- Cuatro pruebas mock sintéticas añadidas; sin cambios productivos ni acceso a Sheets/Drive reales.
+- CI/Code Review pendientes.

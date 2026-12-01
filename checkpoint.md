@@ -38,3 +38,10 @@
 - README.md (minúsculas) no existe; el archivo real es README.MD. Se leyó el archivo existente completo.
 - Árbol remoto y HEAD de v1_work contrastados con GitHub; main permanece intacta.
 - GOS-DATA-29 queda documentada como siguiente actividad de auditoría/caracterización; no se afirma implementada.
+
+
+## GOS-DATA-29 — H-126, caracterización test-only añadida
+- Investigación específica de Users externo, CRUD, credenciales y Usuarios_Sectores completada sobre el código y harness mock.
+- Se agregaron cuatro pruebas sintéticas: getUserRole/verifyPassword ante headers reordenados; updateUser con Role/Password reordenados; deleteUser con Usuarios_Sectores reordenada.
+- No se modificó producción, endpoints ni datos reales. Backup previo de runtime test: f7b0b9ca4dc8b6bd113db143377fe323a7c9248c.
+- Estado: CI y Code Review pendientes. Próximo: ejecutar npm test por GitHub Actions, revisar el diff contra el respaldo y cerrar H-126 si no hay observaciones.

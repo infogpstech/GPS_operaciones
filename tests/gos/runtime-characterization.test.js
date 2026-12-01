@@ -1029,3 +1029,73 @@ test('data integrity characterization: getTechnicianSignature returns null for a
   assert.equal(env.lockState.acquired, 1);
   assert.equal(env.lockState.released, 1);
 });
+
+
+test('data integrity characterization: getUserRole cannot resolve a user when legacy Users columns are reordered', () => {
+  const env = createAppsScriptEnvironment(core);
+  const users = env.users.insertSheet('Users');
+  users.appendRow(['Username', 'ID', 'Password', 'Role', 'Phone', 'Email', 'FullName', 'Reserved']);
+  users.appendRow(['alice', 1, 'synthetic-hash', 'Jefe', '', '', 'Alice', '']);
+
+  assert.equal(env.context.getUserRole('alice'), '');
+});
+
+test('data integrity characterization: verifyPassword cannot find a user when legacy Users columns are reordered', () => {
+  const env = createAppsScriptEnvironment(core);
+  const users = env.users.insertSheet('Users');
+  users.appendRow(['Username', 'ID', 'Role', 'Password', 'Phone', 'Email', 'FullName', 'Reserved']);
+  users.appendRow(['alice', 1, 'Tecnico', 'synthetic-secret', '', '', 'Alice', '']);
+
+  const response = env.context.handleVerifyPassword({ username: 'alice', password: 'synthetic-secret' });
+  assert.equal(response.status, 'error');
+  assert.equal(response.message, 'Contraseña incorrecta');
+});
+
+test('data integrity characterization: updateUser writes password and role into wrong columns when Users headers are reordered', () => {
+  const env = createAppsScriptEnvironment(core);
+  const users = env.users.insertSheet('Users');
+  users.appendRow(['ID', 'Username', 'Role', 'Password', 'Phone', 'Email', 'FullName', 'Reserved']);
+  users.appendRow([7, 'alice', 'Jefe', 'old-hash', '', '', 'Alice', '']);
+
+  env.context.getUserRole = () => 'desarrollador';
+  env.context.handleGetUserSector = () => ({ status: 'success', sector: 'Norte' });
+  env.context.handleUpdateUserSector = () => ({ status: 'success' });
+
+  const response = env.context.handleUpdateUser({
+    requestorUsername: 'admin',
+    id: 7,
+    username: 'alice',
+    password: 'synthetic-new-password',
+    privilegios: 'Tecnico',
+    telefono: '555',
+    correo_electronico: 'alice@example.invalid',
+    nombre_completo: 'Alice Example',
+    sector: 'Norte'
+  });
+
+  assert.equal(response.status, 'success');
+  assert.notEqual(users.rows[1][2], 'Jefe');
+  assert.equal(users.rows[1][3], 'Tecnico');
+  assert.notEqual(users.rows[1][3], 'old-hash');
+});
+
+test('data integrity characterization: deleteUser leaves an active sector relation when Usuarios_Sectores columns are reordered', () => {
+  const env = createAppsScriptEnvironment(core);
+  const users = env.users.insertSheet('Users');
+  users.appendRow(['ID', 'Username', 'Password', 'Role', 'Phone', 'Email', 'FullName', 'Reserved']);
+  users.appendRow([1, 'admin', 'synthetic-admin-hash', 'Desarrollador', '', '', 'Admin', '']);
+  users.appendRow([2, 'alice', 'synthetic-user-hash', 'Tecnico', '', '', 'Alice', '']);
+
+  const sectors = env.gos.insertSheet('Usuarios_Sectores');
+  sectors.appendRow(['Sector', 'Estado', 'Usuario']);
+  sectors.appendRow(['Norte', 'Activo', 'alice']);
+
+  env.context.getUserRole = () => 'desarrollador';
+  env.context.handleGetUserSector = () => ({ status: 'success', sector: 'Norte' });
+
+  const response = env.context.handleDeleteUser({ requestorUsername: 'admin', username: 'alice' });
+
+  assert.equal(response.status, 'success');
+  assert.equal(users.getLastRow(), 2);
+  assert.deepEqual(sectors.rows[1], ['Norte', 'Activo', 'alice']);
+});
