@@ -278,3 +278,8 @@
 ## GOS-DATA-63 — corrección de prueba tras CI
 - CI 46767475100 falló 143/144 por mock incompleto: el override de getRange no conservaba getValues y provocaba fallo en getHeaderMap antes del setValue OT.
 - Corregido el test para preservar FakeRange y sustituir solo setValue. No se modifica producción ni se reducen assertions.
+
+
+## GOS-DATA-64 — auditoría pendiente de prueba
+- Riesgo de escritura parcial: OT puede conservar Fotos nuevo y campos Danos/CalidadCheck/Estado antiguos si falla una escritura posterior dentro del bloque de recepción.
+- Próxima caracterización tras cerrar DATA-63; test-only.

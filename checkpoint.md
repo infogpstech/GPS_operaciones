@@ -573,3 +573,8 @@
 - CI inicial 46767475100 FAILURE: 143/144 PASS; solo falló la aserción del mensaje de diagnóstico.
 - Causa raíz del test: se sustituyó getRange con un objeto sin getValues, por lo que getHeaderMap falló antes de ejecutar la escritura OT simulada.
 - Ajuste test-only: mantener FakeRange y reemplazar únicamente setValue. Se conservan todas las assertions de resultado y efectos. Nuevo CI pendiente.
+
+
+## GOS-DATA-64 — auditoría inicial
+- El bloque OT realiza cuatro setValue secuenciales dentro de un try/catch sin compensación. DATA-63 prueba fallo de la primera escritura; DATA-64 cubrirá fallo de la segunda después de que Fotos haya cambiado.
+- Expediente: auditoria_escritura_parcial_OT_recepcion_GOS_DATA64_2026-12-01.md. No implementar hasta cerrar ciclo DATA-63 (CI, revisión y Code Review).

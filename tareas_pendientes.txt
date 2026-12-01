@@ -3077,3 +3077,20 @@ Expediente: auditoria_fallo_actualizacion_OT_recepcion_GOS_DATA63_2026-12-01.md.
 - Causa: el test reemplazó getRange por un objeto que no implementaba getValues; getHeaderMap falló antes de llegar al setValue de OT. El error observado era del doble de prueba, no del handler.
 - Corrección: conservar FakeRange y sus métodos de lectura, sustituyendo únicamente setValue para inyectar el fallo en la escritura OT. Assertions originales permanecen; no se debilita el escenario.
 - Repetir CI y Code Review sobre el nuevo commit.
+
+
+================================================================================
+GOS-DATA-64 — AUDITORÍA INICIAL Y CONVERSIÓN A TAREA (2026-12-01)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; CARACTERIZACIÓN RUNTIME PENDIENTE.
+
+Hallazgo preliminar H-RECEPTION-OT-PARTIAL-WRITE:
+- Las actualizaciones Fotos, Danos, CalidadCheck y Estado de OT son escrituras secuenciales dentro de un try/catch, sin rollback.
+- Si falla la segunda o una posterior, los campos escritos previamente permanecen y los restantes quedan antiguos; el catch oculta el fallo al flujo superior.
+- DATA-63 caracteriza fallo en la primera escritura; DATA-64 caracteriza estado mixto tras permitir Fotos y fallar Danos.
+
+Objetivo: comprobar en harness aislado la persistencia parcial por columna, respuesta API, recepción, OI, historial, Auditoria, diagnóstico y liberación del lock.
+Restricciones: test-only; no modificar producción/mocks compartidos; no usar servicios reales ni Beta.
+Criterios: inyección en segunda escritura, valores parciales comprobados, CI PASS y Code Review aprobado.
+Expediente: auditoria_escritura_parcial_OT_recepcion_GOS_DATA64_2026-12-01.md.
+================================================================================

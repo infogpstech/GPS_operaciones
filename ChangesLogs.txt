@@ -371,3 +371,7 @@
 
 [2026-12-01] — corrección DATA-63 tras CI
 - CI 46767475100: 143/144 PASS; fallo localizado en la instrumentación del test, que eliminaba getValues al sustituir getRange. Se mantiene FakeRange y se sobreescribe solo setValue. Sin cambios productivos ni reducción de assertions.
+
+
+[2026-12-01] — auditoría inicial GOS-DATA-64
+- Identificada ausencia de rollback entre las cuatro escrituras OT del handler de recepción. Se documenta escenario de fallo en segunda escritura tras actualizar Fotos; prueba pendiente después del cierre DATA-63.
