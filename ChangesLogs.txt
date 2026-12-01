@@ -533,3 +533,7 @@
 
 [2026-12-01] — inicio GOS-DATA-78
 - Auditoría identifica cuatro lecturas adicionales que crean hojas ausentes; se prepara prueba runtime.
+
+
+[2026-12-01] — GOS-DATA-78 caracterización runtime
+- Añadida prueba de cuatro consultas que crean hojas ausentes, algunas vacías y otras con encabezados. Sin cambios productivos; CI pendiente.

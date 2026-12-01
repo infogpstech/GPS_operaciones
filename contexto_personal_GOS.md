@@ -485,3 +485,9 @@
 
 ## GOS-DATA-78 — siguiente auditoría
 - Caracterizar creación de hojas por getTechnicians, getSavedLocations, getUnavailability y getTechnicianSignature.
+
+
+## GOS-DATA-78 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data78-remaining-read-actions-create-sheets-runtime.test.js. Ejecuta getTechnicians, getSavedLocations, getUnavailability y getTechnicianSignature en entornos vacíos separados.
+- Comprueba Tecnicos/UbicacionesGuardadas vacías sin headers; Indisponibilidad/Firmas_Tecnicos con headers; respuestas y locks.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.

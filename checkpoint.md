@@ -810,3 +810,9 @@
 ## GOS-DATA-78 — auditoría inicial
 - Otras consultas también crean recursos: getTechnicians/getSavedLocations sin encabezados; getUnavailability/getTechnicianSignature con encabezados.
 - Expediente: auditoria_consultas_crean_hojas_restantes_GOS_DATA78_2026-12-01.md. Siguiente: pruebas runtime aisladas de cuatro acciones.
+
+
+## GOS-DATA-78 — prueba runtime añadida (2026-12-01)
+- Test añadido: tests/gos/data78-remaining-read-actions-create-sheets-runtime.test.js. Cubre cuatro acciones con recursos ausentes.
+- Assertions: Tecnicos/UbicacionesGuardadas vacías sin encabezados; Indisponibilidad/Firmas_Tecnicos con encabezados; respuestas success y cada lock liberado.
+- Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.
