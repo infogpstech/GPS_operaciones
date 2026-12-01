@@ -1750,6 +1750,7 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 
 
 [ GOS-RV-051 — CARACTERIZACIÓN DE EXENCIÓN LOCKSERVICE (2026-12-01) ]
+- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Test de getTechnicalConsultation verifica la respuesta para categoría Moto y que no se adquiere ni libera ScriptLock. Respaldo test: 83aa5eca4dad127d2bf3819e37e3f585427cd011.
 - [EN IMPLEMENTACIÓN] Añadir prueba mock para getTechnicalConsultation: confirmar cálculo de respuesta y cero llamadas waitLock/releaseLock, según exclusión explícita actual en doPost.
 - Restricción: no ampliar la lista de acciones exentas ni modificar handlers; cada excepción futura requiere auditoría de pureza y efectos laterales.
 - Aceptación: CI, Code Review, comparación con respaldo y checkpoint. No equivale a prueba de latencia/concurrencia real.

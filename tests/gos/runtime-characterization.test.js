@@ -190,3 +190,25 @@ test('runtime characterization: doPost does not attempt ScriptLock release when 
   assert.equal(env.lockState.released, 0);
 });
 
+test('runtime characterization: getTechnicalConsultation bypasses ScriptLock', () => {
+  const env = createAppsScriptEnvironment(core);
+  const request = {
+    postData: {
+      contents: JSON.stringify({
+        action: 'getTechnicalConsultation',
+        payload: { categoria: 'Moto', marca: 'Marca de prueba', modelo: 'Modelo de prueba', detallesTecnicos: '' }
+      })
+    }
+  };
+  const output = env.context.doPost(request);
+  const response = JSON.parse(output.getContent());
+  assert.equal(response.status, 'success');
+  assert.equal(response.data.apagadoRemoto, 'Sí');
+  assert.equal(response.data.microfono, 'Sí');
+  assert.equal(response.data.apertura, 'No');
+  assert.equal(response.data.botonPanico, 'No');
+  assert.equal(env.lockState.waitAttempts, 0);
+  assert.equal(env.lockState.acquired, 0);
+  assert.equal(env.lockState.releaseAttempts, 0);
+  assert.equal(env.lockState.released, 0);
+});

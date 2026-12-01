@@ -1946,3 +1946,12 @@ GOS-RV-051 — HALLAZGO DE COBERTURA: EXENCIÓN getTechnicalConsultation (2026-1
 - Alcance: añadir test que confirme respuesta esperada y cero intentos/adquisiciones/liberaciones de lock para getTechnicalConsultation. No cambiar código productivo ni otras acciones.
 - Respaldo: HEAD e746c9892647991031c8b55a1ea6d38504cd0f9f; conservar blob original del test antes de modificar.
 ================================================================================
+
+
+================================================================================
+GOS-RV-051 — TEST DE EXENCIÓN getTechnicalConsultation (2026-12-01)
+================================================================================
+- Añadida prueba mock que valida la respuesta de handleGetTechnicalConsultation para categoría Moto y confirma cero intentos/adquisiciones/liberaciones de ScriptLock.
+- El handler permanece sin cambios; no se amplía la lista de acciones exentas.
+- Respaldo del archivo de test: blob 83aa5eca4dad127d2bf3819e37e3f585427cd011. CI y Code Review pendientes.
+================================================================================

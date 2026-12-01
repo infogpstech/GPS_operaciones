@@ -2084,3 +2084,9 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - HEAD de entrada: e746c9892647991031c8b55a1ea6d38504cd0f9f.
 - Auditoría de handleGetTechnicalConsultation: cálculo en memoria sin persistencia visible; doPost la excluye expresamente de waitLock.
 - Prueba prevista: verificar datos de respuesta y contadores lock en cero; no ampliar exclusiones.
+
+
+## Implementación — GOS-RV-051 exención de LockService
+- Añadido test para getTechnicalConsultation: respuesta de categoría Moto y contadores de LockService en cero.
+- Respaldo del test: blob 83aa5eca4dad127d2bf3819e37e3f585427cd011; cambio limitado a un bloque al final del archivo.
+- CI/Code Review pendientes; no se modificó código productivo.
