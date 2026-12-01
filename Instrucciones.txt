@@ -5568,3 +5568,48 @@ Interpretación y alcance:
 - Mantener CATALOG exclusivamente read-only y no crear endpoints/campos supuestos.
 - Registrar como H-102/GOS-RV-080, con dependencia de cierre Gate 0, F-33 y certificación del contrato CATALOG/GOS-RV-078. No implementar todavía.
 ================================================================================
+
+
+================================================================================
+CONTINUIDAD DE DESARROLLO — GOS (2026-11-30)
+================================================================================
+Solicitud original del usuario:
+
+CONTINUIDAD DE DESARROLLO — GOS
+
+@GitHub
+
+Repositorio: "infogpstech/GPS_operaciones"
+Rama de trabajo: "v1_work"
+Rama base protegida: "main" (NO MODIFICAR).
+
+Instrucciones obligatorias
+
+1. Lee completamente "Instrucciones.md". Es la única fuente normativa vigente del proyecto y debes cumplirla estrictamente.
+2. Lee "README.md" y "tareas_pendientes.txt" para comprender la arquitectura y las condiciones particulares del proyecto.
+3. Lee completamente "tareas_pendientes.txt" para recuperar el estado y el punto exacto donde terminó la sesión anterior.
+4. Consulta el registro de tareas pendientes ("tareas_pendientes.txt" o equivalente), auditorías y lista de pruebas Beta para identificar las actividades por realizar.
+
+Crea un archivo para tu contexto personal en donde registrarlas avances, el trabajo que hiciste y cuál es tu siguiente paso. 
+
+También debes registrar ese checkpoint en cada commit que hagas. 
+
+Continuidad y ejecución
+
+Verifica el estado real de GitHub y contrástalo con el checkpoint. Después, continúa inmediatamente desde la tarea y el paso exacto donde quedó el trabajo anterior.
+
+Si esa tarea ya está completada, continúa con la siguiente pendiente según su prioridad y dependencias.
+
+Trabaja directamente en el repositorio y exclusivamente en la rama de trabajo. No reinicies tareas, no te limites a elaborar planes ni te detengas ante el primer obstáculo: busca alternativas, resuelve los problemas y ejecuta las pruebas disponibles.
+
+Al terminar cada actividad, actualiza los registros y "checkpoint.md" para conservar la continuidad.
+
+Al finalizar, informa los cambios realizados, pruebas y resultados, commits, pendientes y el siguiente paso de trabajo.
+
+Registro de ejecución:
+- Se verificó v1_work frente a main y se mantuvo main intacta.
+- Se creó contexto_personal_GOS.md.
+- Se documentó la revalidación estática OI/OT, geolocalización, usuarios y efectos laterales en Auditoria.txt.
+- Se añadieron subtareas vinculadas a GOS-RV-/H- existentes en tareas_pendientes.txt.
+- La lectura documental completa y el cierre de Gate 0 continúan pendientes; no se declara finalizada la auditoría ni se implementó código funcional.
+================================================================================
