@@ -676,3 +676,12 @@ GOS-DATA-50 — IDENTIFICADORES DE ORDEN DE TRABAJO (2026-12-01)
 - Test sintético cubre ID manual duplicado/disponible/vacío, colisión por contador desfasado y base numérica malformada.
 - No se modifica producción ni datos reales; CI sin verificación. Gate 0/F-33 permanece bloqueado.
 ================================================================================
+
+
+================================================================================
+CORRECCIÓN CI DATA-48 — 2026-12-01
+================================================================================
+- Se encontró workflow ejecutable GOS static audit (Node 22, npm test), contrario a la suposición previa de ausencia de runner.
+- Las ejecuciones del commit DATA-48 fallaron en dos casos por error de forma de retorno del helper: devolvía string ('ambiguous'/'missing') en vez de objeto {status: ...}. Las assertions estaban correctas.
+- Se corrigió solo el helper; no se cambiaron ni eliminaron assertions. Commit 35f4c7011d81f3399145df5ee72e5a87d1d9b871. CI de corrección pendiente de consulta.
+================================================================================
