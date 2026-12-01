@@ -1751,3 +1751,9 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 ## Registro de commit — ChangesLogs (2026-12-01)
 - Añadido el resumen de clasificación XSS, conciliación del mapa API y archivos documentales actualizados a `ChangesLogs.txt`. Commit: `19acd9aae86f4d049a142884915e6673f1835de4`.
 - No se ejecutaron pruebas funcionales ni despliegues. Checkpoint actualizado tras el commit.
+
+
+## Registro de commit — rastreo de consumidores API (2026-12-01)
+- Se amplió `auditoria_clasificacion_sinks_XSS_GOS_2026-12-01.md` con búsqueda en módulos de negocio, portal, helpers y despachadores. Commit: `726d767be293d6a3cdea52aa7d5a53004048cf44`.
+- Las doce acciones sin llamada literal en main.js tampoco tienen consumidor frontend localizado en los archivos revisados; no se declaran huérfanas hasta revisar triggers, clientes externos y llamadas backend internas.
+- Se mantiene la prohibición de retirar/modificar acciones sin trazabilidad. Checkpoint actualizado tras el commit.
