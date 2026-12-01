@@ -1145,4 +1145,4 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## [2026-12-01] — GOS-RV-025 excepciones internas y parseo
 - Dos pruebas nuevas caracterizan liberación del lock ante excepción de handler y ausencia de liberación cuando falla JSON.parse antes de adquirirlo.
-- Solo tests; CI/Code Review pendientes.
+- CI run 46696064235: SUCCESS, 29/29 PASS, 0 FAIL, 0 skipped. Code Review aprobado para alcance test-only; sin cambios productivos.

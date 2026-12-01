@@ -295,4 +295,4 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 
 ## GOS-RV-025 — excepciones internas y parseo (2026-12-01)
-- Añadidos dos tests de ciclo LockService para excepción de handler y error de parseo previo a adquisición. CI/Code Review pendientes; sin cambios productivos.
+- Añadidos dos tests de ciclo LockService para excepción de handler y error de parseo previo a adquisición. CI run 46696064235: 29/29 PASS; Code Review aprobado para alcance test-only. Sin cambios productivos ni validación Apps Script real.

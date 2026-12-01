@@ -2068,4 +2068,13 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 ## Implementación — excepciones internas y parseo GOS-RV-025
 - Se añadieron dos tests al archivo tests/gos/runtime-characterization.test.js.
 - Respaldo exacto del archivo previo: blob 87cab78af5a81d099a870ca2c2d6cbf1d5e24007; el cambio consiste exclusivamente en dos bloques test añadidos al final.
-- CI/Code Review pendientes; no se modificó mock ni backend productivo.
+- CI run 46696064235: SUCCESS, 29/29 PASS, 0 FAIL, 0 skipped; logs revisados.
+- Code Review manual aprobado para alcance test-only; diff cotejado con blob de respaldo, sin cambios fuera de alcance.
+- No se modificó mock ni backend productivo; no valida Apps Script real.
+
+
+## Resultado y Code Review — excepciones internas y parseo GOS-RV-025
+- CI run 46696064235, commit 8b9ff2becb0e234c6076a40a8bc0fe8f334d2908: SUCCESS, 29/29 PASS, 0 FAIL, 0 skipped.
+- Los tests demuestran que la excepción del handler atraviesa finally y libera el lock mock; el error de parseo ocurre antes de adquirirlo y no intenta liberar.
+- Code Review aprobado para el alcance de pruebas; respaldo revisado y sin modificaciones productivas.
+- Continuar con los siguientes escenarios independientes de Gate 0/F-33; pruebas Beta permanecen pendientes.

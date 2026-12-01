@@ -1739,7 +1739,10 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 
 
 [ GOS-RV-025 — EXTENSIÓN: FALLOS CONTROLADOS DE LOCKSERVICE (2026-12-01) ]
-- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Dos pruebas añadidas: excepción de lockSlot sin payload después de adquirir el lock y JSON malformado antes de adquirirlo. Verificar suite y revisar diff.
+- [IMPLEMENTADA — CI/REVIEW MOCK APROBADOS] Dos pruebas caracterizan excepción de handler tras adquirir el lock y error JSON previo a adquisición.
+- CI run 46696064235, commit 8b9ff2becb0e234c6076a40a8bc0fe8f334d2908: SUCCESS; 29/29 PASS, 0 FAIL, 0 skipped.
+- Code Review del diff aprobado para alcance test-only; comparación con respaldo confirma que solo se agregaron los dos tests previstos y no hubo cambios productivos.
+- No acredita LockService real ni concurrencia Apps Script.
 - [IMPLEMENTADA — CI/REVIEW MOCK APROBADOS] El mock permite inyectar fallos de waitLock/releaseLock y se añadieron dos pruebas de caracterización.
 - CI run 46695593059, commit ce96fa5f6b901aa1ed02b09ff62a51acdc975054: SUCCESS; 27/27 PASS, 0 FAIL, 0 skipped.
 - Code Review del diff: aprobado para alcance exclusivo de tests/mocks; solo se modificaron los dos archivos previstos y los registros documentales. La comparación confirma que no se tocó services/gos/gos-core.js.
