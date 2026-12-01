@@ -1544,3 +1544,12 @@ Las versiones previas íntegras se conservan como blobs Git en el HEAD padre c63
 - Actualizados Auditoria.txt, tareas_pendientes.txt, ChangesLogs.txt y contexto_personal_GOS.md. Checkpoint se registra en siguiente commit.
 - No cambios funcionales ni runtime tests; Gate 0/F-33 abiertos.
 - Próximo: recepción, caché/sector y restantes consumidores.
+
+
+### Revalidación Gate 0 — Recepción/OI/OT (2026-12-01)
+- Revisados handleSaveVehicleReception, handleCreateOT, handleSaveOTDetails y handleGetOTDetails.
+- Riesgos: recepción repetible, payload confiado, sincronización parcial OI/OT, contador OT consumido antes de deduplicar, ID manual, updates sin allowlist contextual, lectura OT sin proyección sector/actor.
+- Vinculado a FSM, idempotencia, RBAC y tareas existentes, sin duplicación.
+- Actualizados Auditoria.txt, tareas_pendientes.txt, ChangesLogs.txt y contexto_personal_GOS.md; checkpoint siguiente commit.
+- No código ni runtime. Gate 0/F-33 abiertos.
+- Próximo: caché/sesión, sector, ubicación y restantes consumidores.
