@@ -281,3 +281,9 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - CI run 46694084482: 24/24 PASS.
 - Diff revisado y acotado a harness. No se ejecutó Apps Script ni se valida runtime real.
 - Próximo: ampliar escenarios de excepción y avanzar reconciliación de Gate 0, no comenzar cambios productivos mientras F-33 y contratos de identidad sigan bloqueados.
+
+
+## GOS-RV-026 — lockSlot fixture (2026-12-01)
+- CI inicial falló porque el test asumía error; se observó success en fixture incompleta y se corrigió la prueba para caracterizar, sin ocultar el comportamiento.
+- CI confirmatorio 46694430738: 25/25 PASS.
+- Revisión del cambio: test-only, sin handler productivo. Se mantiene el hallazgo de validación pendiente bajo F-33.
