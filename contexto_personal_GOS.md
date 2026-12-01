@@ -274,3 +274,10 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Preparados mocks en memoria para SpreadsheetApp, DriveApp, LockService, PropertiesService, Utilities y ContentService.
 - Añadidas nueve pruebas runtime de caracterización para bootstrap, encabezados, IDs, OT, contraseñas y backup.
 - No usan cuentas reales, endpoints ni Google Sheets/Drive. Resultado pendiente del workflow.
+
+
+## GOS-RV-025 — ciclo de lock y CI (2026-12-01)
+- Añadida prueba sintética de doPost con acción no soportada, que verifica respuesta error y adquisición/liberación del ScriptLock en mock.
+- CI run 46694084482: 24/24 PASS.
+- Diff revisado y acotado a harness. No se ejecutó Apps Script ni se valida runtime real.
+- Próximo: ampliar escenarios de excepción y avanzar reconciliación de Gate 0, no comenzar cambios productivos mientras F-33 y contratos de identidad sigan bloqueados.
