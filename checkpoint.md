@@ -1857,3 +1857,11 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Documentadas 7 categorías de seeds y la dependencia del bootstrap respecto a Configuracion vacía.
 - Añadidas pruebas F33-COMP-01..05 y F33-SEED-03..04.
 - Sin cambios funcionales ni tests ejecutados. Siguiente: ownership de tablas por dominio, esquema GOS de usuarios y plan reversible; completar revisión de semillas y referencias dinámicas. Gate 0/F-33 sigue bloqueado.
+
+
+## Registro de commit — índices físicos y semillas F-33 (2026-12-01)
+- Commit documental: `61ad1aa690cb6a251aab8573989ef48b7e43969b`.
+- Mensaje: `docs(gos): audit positional indexes and seed compatibility`.
+- Archivos: `inventario_indices_seeds_compatibilidad_GOS_2026-12-01.md`, matriz de pruebas F-33, Auditoria.txt, tareas_pendientes.txt, ChangesLogs.txt, plan y contexto.
+- Revisión documental del diff completada; no se modificó código funcional.
+- Comparación posterior: 556 commits ahead / 0 behind; main permanece intacta.
