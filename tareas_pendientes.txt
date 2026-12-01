@@ -2118,7 +2118,7 @@ Restricciones:
 ================================================================================
 GOS-DATA-26 — GETAGENDACONFIG EJECUTA BOOTSTRAP INDIRECTO (2026-12-01)
 ================================================================================
-Estado: CARACTERIZACIÓN TEST-ONLY AÑADIDA; CI INICIAL DETECTÓ EXPECTATIVA DE CONTEO INCORRECTA, CORREGIDA EN ESTE COMMIT.
+Estado: CARACTERIZACIÓN TEST-ONLY VALIDADA; CI 64/64 PASS; CODE REVIEW APROBADO.
 Hallazgo H-123:
 - getAgendaConfig delega en handleGetSystemConfig.
 - handleGetSystemConfig llama findOrCreateSheet("Configuracion", ...). Si la hoja no existe, la crea con encabezados; al quedar solo el encabezado (getLastRow() === 1), agrega ocho parámetros iniciales y llama initializeSystem().
@@ -2127,7 +2127,7 @@ Hallazgo H-123:
 - La respuesta getAgendaConfig puede devolver success con valores fallback (turnos 08:00/10:00/13:00/15:00 y cantidadTecnicos 4), aunque no existan parámetros específicos HoraTurno/CantidadTecnicos.
 
 Pruebas añadidas:
-1. Invocar getAgendaConfig por doPost con Spreadsheet vacío; verificar creación de 17 hojas, ocho filas de configuración, seeds de tablas y repetición sin duplicación.
+1. Invocar getAgendaConfig por doPost con Spreadsheet vacío; verificar creación de 18 hojas en total (Configuracion + 17 de initializeSystem), ocho filas de configuración, seeds de tablas y repetición sin duplicación.
 2. Invocar getAgendaConfig con Configuracion ya poblada y faltantes de sistema; verificar que no inicializa hojas faltantes y usa el valor de turno configurado.
 
 Riesgo/decisión:
@@ -2138,3 +2138,15 @@ Riesgo/decisión:
 
 
 CI inicial 46726014971: FAILURE, 63/64 PASS. La única falla fue una expectativa incorrecta del test: getAgendaConfig crea primero Configuracion y luego initializeSystem crea las otras 17 hojas, total 18. El comportamiento productivo observado coincide con el código; se corrige únicamente la expectativa de prueba a 18.
+
+================================================================================
+GOS-DATA-26 — RESULTADO CI Y CODE REVIEW (2026-12-01)
+================================================================================
+- Commit de pruebas/carácterización: 602d4a047fd49bc8dbf5b6a0770694681dc051c4.
+- Respaldo previo de tests/gos/runtime-characterization.test.js: blob c1d118f7ac3a7ea5904d3dfb0936a98d23c1ef84.
+- Diff revisado: se añadieron exactamente dos pruebas al final del archivo; sin modificaciones al core ni a los mocks.
+- CI run 46726179752: SUCCESS, 64/64 PASS, 0 FAIL, 0 skipped. Tests 50 y 51 verifican bootstrap de 18 hojas y ausencia de bootstrap cuando Configuracion ya está poblada.
+- El primer CI (46726014971) falló solo por expectativa de 17 hojas; se corrigió a 18 porque Configuracion se crea antes de initializeSystem (17 hojas adicionales). El segundo CI pasa completo.
+- Code Review aprobado para caracterización test-only; H-123 confirmado en mocks. GitHub Pages run 46726177295: SUCCESS. No se ejecutó despliegue Apps Script ni se accedió a Sheets reales.
+- GOS-DATA-26 queda CARACTERIZADA, no corregida. Correctivo pendiente F-33: separar consulta e inicialización controlada, con manifiesto/versión de esquema e idempotencia.
+================================================================================
