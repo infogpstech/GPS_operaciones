@@ -1517,3 +1517,12 @@ Las versiones previas íntegras se conservan como blobs Git en el HEAD padre c63
 - Commit 3b67ae460aa7864de7c83d7ffc3c172c94aeeda1: contexto_personal_GOS.md — actualizar continuidad y estado.
 - Commit b4bc22035ca0f4fa75f19aa6b8a64b5264a28cbb: ChangesLogs.txt — registrar actividad.
 - Rama: v1_work; sin cambios funcionales ni pruebas runtime.
+
+
+### Continuidad de auditoría — revalidación Agenda/capacidad (2026-12-01)
+- Inspección estática adicional en v1_work de renderAgendaModule, handleGetDivisionTechniciansCount, handleAutoAssignTechnical y handleLunchAndRescheduling.
+- Evidencia: fecha inicial de Agenda deriva de toISOString() (UTC); reserva/expiración usa parseo local sin política uniforme; capacidad presenta fallback de cuatro en escenarios sin registros; reprogramación y asignación requieren pruebas de idempotencia y elegibilidad.
+- Hallazgos asociados a GOS-RV-007/008/030/032/036/065, revalidados sin duplicación.
+- Auditoria.txt, tareas_pendientes.txt, ChangesLogs.txt y contexto_personal_GOS.md actualizados; este checkpoint se registra en commit siguiente.
+- No se modificó código funcional, datos ni recursos Google; no se ejecutaron pruebas runtime.
+- Gate 0 abierto; F-33 bloqueado. Próximo paso: continuar la revalidación de consumidores históricos restantes contra evidencia y pruebas.
