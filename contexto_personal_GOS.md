@@ -429,3 +429,9 @@
 
 ## GOS-DATA-74 — siguiente auditoría
 - Caracterizar cambio directo de Estado OT sin historial ni sincronización de OI por saveOTDetails.
+
+
+## GOS-DATA-74 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data74-save-ot-details-state-bypass-runtime.test.js. Envía Estado=Finalizada por saveOTDetails.
+- Comprueba API success, OT Finalizada, OI aún Pendiente, Historial_Estados ausente y lock liberado.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.

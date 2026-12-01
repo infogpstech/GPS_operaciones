@@ -746,3 +746,9 @@
 ## GOS-DATA-74 — auditoría inicial
 - saveOTDetails permite cambiar Estado OT directamente sin pasar por updateOrderStatus, generar Historial_Estados ni sincronizar Estado OI.
 - Expediente: auditoria_cambio_estado_OT_saveOTDetails_GOS_DATA74_2026-12-01.md. Siguiente: test runtime de cambio de Estado y efectos asociados.
+
+
+## GOS-DATA-74 — prueba runtime añadida (2026-12-01)
+- Test añadido: tests/gos/data74-save-ot-details-state-bypass-runtime.test.js. Cambia Estado OT a Finalizada vía saveOTDetails.
+- Assertions: API success, Estado OT modificado, Estado OI sin cambio, Historial_Estados no creado y lock liberado.
+- Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.

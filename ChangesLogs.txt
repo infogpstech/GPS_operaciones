@@ -489,3 +489,7 @@
 
 [2026-12-01] — inicio GOS-DATA-74
 - Auditoría detecta que saveOTDetails admite Estado y evita el flujo updateOrderStatus; se caracteriza divergencia OI/OT e historial.
+
+
+[2026-12-01] — GOS-DATA-74 caracterización runtime
+- Añadida prueba que confirma cambio directo de Estado OT por saveOTDetails sin sincronizar OI ni crear Historial_Estados. Sin cambios productivos; CI pendiente.

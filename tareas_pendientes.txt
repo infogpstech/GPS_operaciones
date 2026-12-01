@@ -3407,3 +3407,9 @@ Restricciones: test-only; sin producción/mocks compartidos/recursos reales/Beta
 Criterios: cambio y efectos reproducibles, CI PASS y Code Review aprobado.
 Expediente: auditoria_cambio_estado_OT_saveOTDetails_GOS_DATA74_2026-12-01.md.
 ================================================================================
+
+
+## GOS-DATA-74 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data74-save-ot-details-state-bypass-runtime.test.js. Envía Estado=Finalizada por saveOTDetails.
+- Comprueba API success, OT Finalizada, OI aún Pendiente, Historial_Estados ausente y lock liberado.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.
