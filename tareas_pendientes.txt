@@ -1506,3 +1506,11 @@ Dependencia: cierre de inventario F-33 y pruebas aisladas; no iniciar implementa
 - [BLOQUEANTE] Minimizar datos de portal; retirar firmaDigital del payload si no es requerida.
 - [BLOQUEANTE] Migrar hashes SHA-256/texto plano a KDF adaptativa con salt; cambio de contraseña debe exigir autenticación actual o flujo administrativo autorizado.
 - [PENDIENTE] Pruebas mock negativas para sesión, token, XSS, OI/OT cruzadas, imagen no permitida y cambio de contraseña no autorizado.
+
+
+[ SEGURIDAD FRONTEND — INVENTARIO XSS (2026-12-01) ]
+- [BLOQUEANTE] Clasificar los 106 sinks innerHTML de main.js por origen de datos, contexto y escape; separar los que contienen datos externos de plantillas constantes.
+- [BLOQUEANTE] Sustituir inserciones de datos no confiables por textContent/createTextNode/DOM APIs; no interpolar contenido backend en HTML.
+- [BLOQUEANTE] Validar href/src con allowlist de esquemas y orígenes; restringir fotos a MIME/data:image permitido o URLs de Drive autorizadas.
+- [PENDIENTE] Normalizar mensajes de error y renderizarlos como texto.
+- [PENDIENTE] Crear pruebas XSS para clientes, ubicaciones, vehículos, órdenes, notificaciones, historial, portal y errores.
