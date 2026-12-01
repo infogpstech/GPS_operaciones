@@ -2490,3 +2490,13 @@ H-119 — handleCreateOT:
 - Alcance autorizado: test mock para caracterizar la regresión ante columnas reordenadas. No modificar backend ni datos reales.
 - Criterio: demostrar que una OT existente no se detecta y se inserta una segunda; CI, Code Review y comparación contra respaldo.
 ================================================================================
+
+================================================================================
+GOS-DATA-22 — IMPLEMENTACIÓN DE CARACTERIZACIÓN (2026-12-01)
+================================================================================
+- Añadido test runtime con Ordenes_Trabajo preexistente y encabezados reordenados ID/Estado/OI_ID.
+- La OT existente para OI-REORDER no es reconocida porque handleCreateOT compara otData[i][1]; se crea OT-1001 adicional y appendRow coloca valores según orden físico fijo, desalineando Estado/OI_ID.
+- Cambio limitado a tests/gos/runtime-characterization.test.js.
+- Respaldo previo: blob del test en commit anterior (HEAD antes de este cambio).
+- CI y Code Review pendientes. Backend y recursos reales no modificados.
+================================================================================

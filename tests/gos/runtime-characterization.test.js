@@ -629,3 +629,31 @@ test('data integrity characterization: handleCreateOT allows a manual OT ID alre
     'OT-MANUAL-777'
   ]);
 });
+
+
+test('data integrity characterization: handleCreateOT misses an existing OT when OI_ID column is reordered', () => {
+  const env = createAppsScriptEnvironment(core);
+  const orders = env.context.findOrCreateSheet('Ordenes', ['ID', 'VIN', 'Estado']);
+  orders.appendRow(['OI-REORDER', 'VIN-REORDER', 'Pendiente']);
+
+  const config = env.context.findOrCreateSheet('Configuracion', ['Categoría', 'Clave', 'Valor', 'Estado']);
+  config.appendRow(['Sistema', 'OT_Auto_Numeration', 'active', 'Activo']);
+  config.appendRow(['Sistema', 'OT_Generation_Method', 'automatic', 'Activo']);
+  config.appendRow(['Sistema', 'OT_Base_Number', 1000, 'Activo']);
+
+  const workOrders = env.gos.insertSheet('Ordenes_Trabajo');
+  workOrders.appendRow(['ID', 'Estado', 'OI_ID']);
+  workOrders.appendRow(['OT-EXISTING', 'Recepción', 'OI-REORDER']);
+
+  const result = env.context.handleCreateOT({
+    oiId: 'OI-REORDER',
+    enteredVin: 'VIN-REORDER'
+  });
+
+  assert.equal(result.status, 'success');
+  assert.equal(result.otId, 'OT-1001');
+  assert.equal(workOrders.getLastRow(), 3);
+  assert.equal(workOrders.rows[1][2], 'OI-REORDER');
+  assert.equal(workOrders.rows[2][1], 'OI-REORDER');
+  assert.equal(workOrders.rows[2][2], 'Recepción');
+});

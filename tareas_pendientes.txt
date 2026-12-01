@@ -1939,3 +1939,8 @@ GOS-DATA-22 — CARACTERIZACIÓN DE DUPLICADO OT CON COLUMNAS REORDENADAS (2026-
 - Criterio: reproducir que el handler crea una OT adicional pese a existir otra para la misma OI; ejecutar CI, revisar diff y comparar contra respaldo.
 - Correctivo futuro: acceso por nombres canónicos/SchemaRegistry y migración de consumidores posicionales; depende de F-33.
 ================================================================================
+
+## GOS-DATA-22 — test añadido (2026-12-01)
+- Añadida prueba mock con encabezados Ordenes_Trabajo ID/Estado/OI_ID.
+- El test verifica que la OT existente no se detecta, se crea OT-1001 adicional y los valores quedan desplazados por la escritura posicional.
+- Solo test/documentación; CI/Review pendientes.

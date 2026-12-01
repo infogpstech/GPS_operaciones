@@ -1358,3 +1358,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 ## [2026-12-01] — GOS-DATA-22 auditoría previa
 - H-119: handleCreateOT usa índice físico 1 en Ordenes_Trabajo para comparar OI_ID y no detecta duplicados cuando se reordenan columnas.
 - Registrado test-only para caracterizar el fallo de compatibilidad; backend intacto.
+
+## [2026-12-01] — GOS-DATA-22 test de índice físico OI_ID
+- Añadida caracterización de columna reordenada: el handler no detecta la OT existente y agrega otra fila con datos desalineados.
+- Alcance test-only; CI/Review pendientes. Backend intacto.

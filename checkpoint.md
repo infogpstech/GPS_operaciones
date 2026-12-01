@@ -2440,3 +2440,10 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - H-119: handleCreateOT busca OT existente usando índice físico fijo otData[i][1] en lugar del índice de columna OI_ID; reordenar columnas evita detectar la OT y puede provocar otra inserción/desalineación.
 - Registrado test de caracterización con columnas ID/Estado/OI_ID. No modificar backend ni esquema.
 - Siguiente: añadir prueba, ejecutar CI, revisar diff y actualizar checkpoint.
+
+
+## GOS-DATA-22 — test añadido, validación pendiente (2026-12-01)
+- Test runtime sintético agregado para Ordenes_Trabajo con encabezados reordenados ID/Estado/OI_ID.
+- Verifica que handleCreateOT no encuentra la OT existente, crea OT-1001 y escribe campos en posiciones incompatibles con los encabezados.
+- Cambio exclusivo en tests/gos/runtime-characterization.test.js; sin cambios de producción ni recursos reales.
+- Estado: CI/Code Review pendientes. Siguiente: validar workflow, revisar diff y registrar resultado.
