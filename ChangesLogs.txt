@@ -590,3 +590,7 @@
 
 [2026-12-01] — cierre GOS-DATA-84 / inicio DATA-85
 - CI 46773788524 SUCCESS, 162/162 PASS. lockSlot crea Usuarios vacía y aplica fallback San Pedro Sula. Nueva auditoría de comandos slot sin esquema Ordenes.
+
+
+[2026-12-01] — GOS-DATA-85 caracterización runtime
+- Añadida prueba de lockSlot/unlockSlot sin esquema Ordenes: ambos responden success aunque no exista estructura válida; lockSlot añade fila vacía. Sin cambios productivos; CI pendiente.

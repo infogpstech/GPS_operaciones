@@ -911,3 +911,9 @@
 
 ## GOS-DATA-85 — siguiente auditoría
 - lockSlot/unlockSlot crean Ordenes sin encabezados si falta y no validan esquema mínimo; se caracterizará comportamiento real de ambos comandos.
+
+
+## GOS-DATA-85 — prueba runtime añadida (2026-12-01)
+- Test añadido: tests/gos/data85-slot-commands-without-orders-schema-runtime.test.js. Ejecuta lockSlot y unlockSlot sin hoja Ordenes ni headers.
+- Assertions: lockSlot responde success pero crea solo fila vacía (0 columnas) y Usuarios; unlockSlot responde success sin filas; ambos locks liberados.
+- Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.

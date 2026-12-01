@@ -567,3 +567,9 @@
 
 ## GOS-DATA-85 — siguiente
 - Caracterizar lockSlot/unlockSlot con hoja Ordenes ausente/sin headers; no cambiar producción.
+
+
+## GOS-DATA-85 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data85-slot-commands-without-orders-schema-runtime.test.js. Ejecuta lockSlot y unlockSlot con Spreadsheet vacío.
+- Comprueba lockSlot success con Ordenes que contiene una fila vacía sin columnas y hoja Usuarios creada; unlockSlot success con Ordenes vacía sin filas. Locks liberados.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.

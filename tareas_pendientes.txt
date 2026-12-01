@@ -3681,3 +3681,9 @@ Estado: AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.
 Expediente: auditoria_lock_unlock_slot_sin_esquema_GOS_DATA85_2026-12-01.md.
 Ambos comandos usan findOrCreateSheet("Ordenes") sin headers. Caracterizar lockSlot/unlockSlot en Spreadsheet vacío y verificar si existe lock reconocible. Test-only; sin producción/mocks compartidos/Beta.
 ================================================================================
+
+
+## GOS-DATA-85 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data85-slot-commands-without-orders-schema-runtime.test.js. Ejecuta lockSlot y unlockSlot con Spreadsheet vacío.
+- Comprueba lockSlot success con Ordenes que contiene una fila vacía sin columnas y hoja Usuarios creada; unlockSlot success con Ordenes vacía sin filas. Locks liberados.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.
