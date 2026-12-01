@@ -1299,3 +1299,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## [2026-12-01] — GOS-DATA-18 recepción huérfana
 - Añadido test para recepción con orden inexistente y técnico autodeclarado. CI pendiente; sin cambios productivos.
+
+
+## [2026-12-01] — GOS-DATA-18 verificado
+- CI run 46705304088: SUCCESS, 52/52 PASS. Code Review aprobado; se confirma recepción huérfana en mock. Sin cambios productivos.

@@ -2343,3 +2343,13 @@ GOS-DATA-18 — AUDITORÍA DE saveVehicleReception SIN VALIDAR ORDEN (2026-12-01
 - Hallazgo de integridad y atribución operativa. La exposición externa depende del deployment, aún no auditado.
 - Respaldo test: blob af1b60efad447a3b2dab665355ba2b1f1c4739f0. CI/Code Review pendientes. Sin cambios productivos.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-18 — RESULTADO CI Y CODE REVIEW (2026-12-01)
+================================================================================
+- CI run 46705304088: SUCCESS, 52/52 PASS, 0 FAIL, 0 skipped; logs revisados.
+- Code Review aprobado: diff cotejado con respaldo, solo test/documentación; sin cambios productivos.
+- Confirmado en mock: orderId inexistente y técnico no registrado producen respuesta success y fila en RecepcionVehiculos; el resultado de handleUpdateOrderStatus no impide la confirmación.
+- Hallazgo de integridad/atribución; acceso externo depende del deployment, no revisado.
+================================================================================

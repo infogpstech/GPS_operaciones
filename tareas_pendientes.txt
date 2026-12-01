@@ -1883,5 +1883,6 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 
 
 [ GOS-DATA-18 — RECEPCIÓN SIN VALIDAR ORDEN NI TÉCNICO ]
-- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Test envía saveVehicleReception con orderId inexistente y técnico no registrado; el endpoint devuelve success y crea fila de recepción.
-- Riesgo: evidencia operativa huérfana/no vinculada a una orden existente, con identidad de técnico autodeclarada. Respaldo test: af1b60efad447a3b2dab665355ba2b1f1c4739f0.
+- [IMPLEMENTADA — CI/REVIEW APROBADOS] Test confirma que saveVehicleReception devuelve success y crea recepción con orderId inexistente y técnico no registrado.
+- CI run 46705304088, commit eb085f86e08b88e8c387c4309a14570e1d3b0e6f: SUCCESS; 52/52 PASS, 0 FAIL, 0 skipped.
+- Code Review aprobado; diff cotejado con respaldo, solo test/documentación. Sin cambios productivos.

@@ -448,3 +448,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## GOS-DATA-18 — recepción huérfana (2026-12-01)
 - Test mock añadido para saveVehicleReception sin validación de existencia de orden/técnico. CI/Review pendientes.
+
+
+## GOS-DATA-18 — verificado (2026-12-01)
+- CI run 46705304088: 52/52 PASS; Code Review aprobado. Recepción huérfana con orden inexistente/técnico no registrado caracterizada en mock.
