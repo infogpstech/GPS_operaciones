@@ -1865,3 +1865,10 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Archivos: `inventario_indices_seeds_compatibilidad_GOS_2026-12-01.md`, matriz de pruebas F-33, Auditoria.txt, tareas_pendientes.txt, ChangesLogs.txt, plan y contexto.
 - Revisión documental del diff completada; no se modificó código funcional.
 - Comparación posterior: 556 commits ahead / 0 behind; main permanece intacta.
+
+
+## Continuidad F-33 — propiedad única de tablas por servicio (2026-12-01)
+- Creada matriz_propiedad_tablas_servicios_GOS_F33_2026-12-01.md con propietario propuesto para 28 tablas y cuatro entidades nuevas candidatas.
+- Actualizada arquitectura_servicios_GOS.md con el modelo de propiedad única y comandos entre dominios.
+- Se separa Users/perfil GOS-Admin de Credenciales/GOS-Auth; Reception solicita mutaciones OT a Orders; Dispatch solicita asignaciones a Orders; Scheduler administra Reservas; Reports escribe solo agregados; Files administra archivos; Admin posee registros centrales.
+- Sin cambios funcionales ni pruebas mock/runtime. Próximo: completar definición de entidades nuevas y contratos de comandos, migración de usuarios, idempotencia/compensaciones; después harness. Gate 0/F-33 sigue bloqueado.

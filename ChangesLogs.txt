@@ -1060,3 +1060,10 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Mapeados accesos físicos a Users externo, Historial_Estados, Ordenes_Trabajo, Tecnicos, Configuracion, Firmas_Tecnicos, Reporte_Horas_Extras y Usuarios_Sectores.
 - Documentadas seeds de demostración y condición parcial de bootstrap.
 - Añadidas siete pruebas de compatibilidad/semillas a matriz F-33. Sin cambios funcionales ni ejecución de pruebas.
+
+
+## [2026-12-01] — Propiedad única de datos por servicio
+- Creada matriz_propiedad_tablas_servicios_GOS_F33_2026-12-01.md.
+- Asignado propietario propuesto a las 28 tablas y detectadas cuatro entidades nuevas.
+- Definidas reglas para evitar escrituras cruzadas entre ocho deployments y separar Auth/Admin/Orders/Scheduler/Dispatch/Reception/Files/Reports.
+- Sin cambios funcionales ni pruebas runtime.

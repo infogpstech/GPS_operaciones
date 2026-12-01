@@ -425,3 +425,12 @@ Esta interpretación resuelve la contradicción entre "no revalidar sesión entr
 - Migración no destructiva y controlada; preservar IDs/relaciones/sectores. No cortar AUTH heredado ni bloquear cuentas hasta probar login de cuentas de prueba y completar el plan de transición.
 - No registrar contraseñas, hashes, salts, tokens ni payloads de credenciales en Logs/Auditoria.
 
+
+
+## 13. Propiedad única de tablas por servicio — propuesta F-33 (2026-12-01)
+
+La matriz completa de propietarios, entidades nuevas, comandos entre dominios y reglas de coordinación está en matriz_propiedad_tablas_servicios_GOS_F33_2026-12-01.md.
+
+Regla: cada tabla tiene un único deployment escritor. GOS-Reception solicita cambios de OT a GOS-Orders; GOS-Dispatch solicita asignaciones a GOS-Orders; GOS-Scheduler administra reservas fuera de Ordenes; GOS-Reports solo escribe sus agregados; GOS-Files administra binarios/metadatos; GOS-Auth administra credenciales y GOS-Admin perfiles/roles/sectores. Auditoría, logs y notificaciones centrales quedan bajo un único escritor GOS-Admin.
+
+La propuesta identifica entidades nuevas Credenciales, Archivos, Reservas y Eventos de recepción/checklist. La propiedad se debe traducir a SchemaRegistry y contratos versionados; no se implementa antes de Gate 0/F-33.

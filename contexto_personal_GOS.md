@@ -238,3 +238,10 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Las seeds de Usuarios_Sectores son demostrativas; Configuracion controla el disparo del bootstrap.
 - Pruebas F33-COMP-01..05 y F33-SEED-03..04 agregadas, aún sin ejecutar.
 - Próximo: ownership por dominio, esquema de usuario GOS y plan reversible; después harness. F-33 permanece bloqueado.
+
+
+## Continuidad — propiedad de tablas GOS (2026-12-01)
+- Creada matriz_propiedad_tablas_servicios_GOS_F33_2026-12-01.md; propuesta de ownership único para 28 tablas y cuatro entidades nuevas.
+- Actualizada arquitectura_servicios_GOS.md con reglas de comandos y escritura propietaria.
+- Pendiente: contratos de servicios, esquema de Credenciales/Archivos/Reservas, migración de Users externo, manejo de fallos y pruebas de coordinación.
+- No se modificó código funcional. Gate 0/F-33 permanece bloqueado.

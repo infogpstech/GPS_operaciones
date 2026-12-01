@@ -1757,3 +1757,24 @@ Seeds detectadas: 5 sectores, 3 relaciones usuario-sector demo, 6 tipos de traba
 
 La matriz de pruebas F-33 incorpora F33-COMP-01..05 y F33-SEED-03..04. No se ejecutaron pruebas. Gate 0/F-33 permanece bloqueado.
 ================================================================================
+
+
+================================================================================
+F-33 — PROPIEDAD ÚNICA DE TABLAS Y COORDINACIÓN DE OCHO SERVICIOS (2026-12-01)
+================================================================================
+Creada matriz_propiedad_tablas_servicios_GOS_F33_2026-12-01.md.
+
+Se propone propietario único por las 28 tablas existentes:
+- GOS-Admin: usuarios/perfiles, roles, permisos, sectores, catálogos, configuración global, auditoría, logs y notificaciones centrales.
+- GOS-Auth: entidad nueva Credenciales; Admin mantiene perfil/roles/sectores.
+- GOS-Orders: OI, OT, historial de estados, archivo y clientes.
+- GOS-Scheduler: turnos, indisponibilidad y entidad nueva Reservas.
+- GOS-Dispatch: técnicos, ubicaciones guardadas e historial de viajes.
+- GOS-Reception: recepción y firmas; solicita a Orders las mutaciones OT.
+- GOS-Files: binarios Drive y entidad nueva Archivos.
+- GOS-Reports: estadísticas, rendimiento y horas extra.
+
+Reglas clave: Reception no escribe OT; Dispatch no escribe OI; Scheduler no crea locks dentro de Ordenes; Reports solo escribe sus agregados; ocho deployments no escriben una misma tabla central. Credenciales separadas de perfil, contadores locales por deployment y comandos idempotentes entre dominios.
+
+Estado: propuesta estática de ownership; no implementada ni aprobada por pruebas. Gate 0/F-33 permanece bloqueado.
+================================================================================

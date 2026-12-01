@@ -641,3 +641,13 @@ Antes de declarar el esquema listo:
 - Eliminar seeds de usuarios-sector demo y validar catálogos contra requisitos.
 - Hacer bootstrap independiente del contenido actual de Configuracion, con versionado e idempotencia.
 - Probar hojas parciales, contadores, IDs y seeds en harness mock.
+
+
+## F-33 — Ownership y coordinación de ocho deployments (2026-12-01)
+- Aplicar la matriz de propiedad única antes de SchemaRegistry.
+- Cada deployment escribe solo tablas de su propiedad; los demás solicitan comandos al propietario.
+- Separar perfiles de usuario (GOS-Admin) de credenciales (GOS-Auth).
+- Migrar reservas desde filas temporales de Ordenes a Reservas (GOS-Scheduler).
+- Mover binarios y metadatos a GOS-Files; Reception/Orders coordinan por comandos.
+- Centralizar Auditoria/Logs/Notificaciones bajo un único escritor o definir partición segura antes de implementar.
+- Probar fallos parciales, reintentos, idempotencia y recuperación entre deployments en mocks.

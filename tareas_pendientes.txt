@@ -1646,3 +1646,14 @@ Bloqueos:
 - Seeds de Usuarios_Sectores son demostrativas y no deben poblar usuarios reales.
 - Bootstrap debe ejecutar aunque Configuracion tenga datos, sin duplicar seeds.
 No se ejecutaron pruebas ni cambios funcionales. Gate 0/F-33 sigue BLOQUEADO.
+
+
+================================================================================
+F-33 — MATRIZ DE PROPIEDAD ÚNICA POR SERVICIO (2026-12-01)
+================================================================================
+Creada matriz_propiedad_tablas_servicios_GOS_F33_2026-12-01.md.
+
+La matriz propone propietario único para las 28 tablas y cuatro entidades nuevas candidatas (Credenciales, Archivos, Reservas, Eventos de recepción/checklist). Vincula responsabilidades con ocho deployments independientes y define comandos entre dominios para impedir escrituras cruzadas.
+
+Pendiente: traducir ownership a SchemaRegistry/contratos; definir columnas/keys de entidades nuevas; migración reversible Users externo; estrategia de errores y compensaciones; mocks de ocho deployments.
+No se modifica código ni se marcan tareas como implementadas. Gate 0/F-33 sigue BLOQUEADO.
