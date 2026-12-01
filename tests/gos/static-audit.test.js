@@ -1,0 +1,85 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.resolve(__dirname, '../..');
+const read = (relativePath) => fs.readFileSync(path.join(root, relativePath), 'utf8');
+const core = read('services/gos/gos-core.js');
+const main = read('main.js');
+const api = read('Utilidades/api-config.js');
+const portal = read('Interfaces/HTML/portal.html');
+
+test('baseline: doPost dispatcher has 50 unique actions', () => {
+  const start = core.indexOf('function doPost(e)');
+  assert.notEqual(start, -1, 'doPost must exist');
+  const dispatcher = core.slice(start);
+  const actions = [...dispatcher.matchAll(/case\s+['"]([^'"]+)['"]\s*:/g)].map((m) => m[1]);
+  assert.equal(actions.length, 50);
+  assert.equal(new Set(actions).size, 50);
+});
+
+test('baseline: initializer declares 17 tables', () => {
+  const start = core.indexOf('function initializeSystem()');
+  const end = core.indexOf('function getHeaderMap', start);
+  assert.ok(start >= 0 && end > start);
+  const initializer = core.slice(start, end);
+  const names = [...initializer.matchAll(/sheet:\s*"([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(names.length, 17);
+  assert.equal(new Set(names).size, 17);
+});
+
+test('baseline: literal sheet calls reconcile to 28 resources', () => {
+  const initStart = core.indexOf('function initializeSystem()');
+  const initEnd = core.indexOf('function getHeaderMap', initStart);
+  const initializer = core.slice(initStart, initEnd);
+  const initialized = new Set([...initializer.matchAll(/sheet:\s*"([^"]+)"/g)].map((m) => m[1]));
+  const called = new Set([...core.matchAll(/findOrCreateSheet\(\s*"([^"]+)"/g)].map((m) => m[1]));
+  assert.equal(called.size, 24);
+  assert.equal([...initialized].filter((name) => called.has(name)).length, 13);
+  assert.equal(new Set([...initialized, ...called]).size, 28);
+});
+
+test('baseline: main.js has 106 innerHTML assignment sinks to classify', () => {
+  const sinks = [...main.matchAll(/\.innerHTML\s*(?:\+?=)/g)];
+  assert.equal(sinks.length, 106);
+});
+
+test('baseline: twelve backend actions have no direct frontend routeAction caller', () => {
+  const actions = [
+    'updateOTConfig', 'deleteTechnicianSignature', 'getOTDetails', 'getSavedSignatures',
+    'getTechnicalConsultation', 'getSpecialTravelHistory', 'generateBackup',
+    'initializeSystem', 'getAgendaConfig', 'updateStatistics', 'archiveOldOrders',
+    'updateUserSector'
+  ];
+  for (const action of actions) {
+    const pattern = new RegExp("routeAction\\(\\s*['\"]GOS_CORE['\"]\\s*,\\s*['\"]" + action + "['\"]");
+    assert.equal(pattern.test(main) || pattern.test(portal), false, action + ' unexpectedly has a direct UI caller; update the inventory');
+  }
+});
+
+test('baseline risk marker: routeAction currently sends only action and payload', () => {
+  assert.match(api, /body:\s*JSON\.stringify\(\{\s*action,\s*payload\s*\}\)/);
+  assert.doesNotMatch(api, /sessionContext|signedContext|authContext/);
+});
+
+test('baseline risk marker: GOS core still opens the external Users sheet', () => {
+  assert.match(core, /SpreadsheetApp\.openById\(GPSPEDIA_SPREADSHEET_ID\)\.getSheetByName\("Users"\)/);
+});
+
+test('baseline risk marker: local Usuarios is accessed without declared headers', () => {
+  assert.match(core, /findOrCreateSheet\("Usuarios"\)/);
+  assert.doesNotMatch(core, /findOrCreateSheet\("Usuarios",\s*\[/);
+});
+
+test('baseline risk marker: changePassword permits omission of currentPassword', () => {
+  assert.match(core, /if\s*\(currentPassword\s*&&\s*!verifyPassword\(currentPassword/);
+});
+
+test('baseline risk marker: verifyPassword accepts a plaintext fallback', () => {
+  assert.match(core, /inputPassword\.toString\(\)\s*===\s*storedPassword\.toString\(\)/);
+});
+
+test('baseline: no installable Apps Script trigger declaration is versioned in GOS core', () => {
+  assert.doesNotMatch(core, /ScriptApp\.newTrigger|newTrigger\s*\(|timeBased\s*\(/);
+});

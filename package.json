@@ -1,0 +1,9 @@
+{
+  "name": "gps-operaciones-gos-audit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static audit and local contract checks for GOS; never deploys Apps Script.",
+  "scripts": {
+    "test": "node --test tests/gos/*.test.js"
+  }
+}

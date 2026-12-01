@@ -1,0 +1,46 @@
+name: GOS static audit
+
+on:
+  push:
+    branches:
+      - v1_work
+    paths:
+      - 'services/gos/**'
+      - 'main.js'
+      - 'Utilidades/api-config.js'
+      - 'Interfaces/HTML/portal.html'
+      - 'tests/gos/**'
+      - 'package.json'
+      - '.github/workflows/gos-static-audit.yml'
+  pull_request:
+    branches:
+      - v1_work
+    paths:
+      - 'services/gos/**'
+      - 'main.js'
+      - 'Utilidades/api-config.js'
+      - 'Interfaces/HTML/portal.html'
+      - 'tests/gos/**'
+      - 'package.json'
+      - '.github/workflows/gos-static-audit.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gos-static-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout working branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run static audit tests
+        run: npm test

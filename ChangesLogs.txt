@@ -1073,3 +1073,9 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Creado plan_migracion_usuarios_GOS_AUTH_ADMIN_2026-12-01.md.
 - Documentada separación de perfiles/credenciales, schema objetivo, sesión firmada y migración reversible desde Users externo.
 - Añadidas pruebas F33-AUTH-01..09. Sin acceso a cuentas reales, código funcional ni despliegues.
+
+
+## [2026-12-01] — Harness estático inicial
+- Añadidos package.json, tests/gos/static-audit.test.js, tests/gos/README.md y .github/workflows/gos-static-audit.yml.
+- Harness Node 22 sin dependencias; 12 pruebas de caracterización estática. Sin despliegues ni accesos a recursos Google.
+- Ejecución pendiente de resultado de GitHub Actions.

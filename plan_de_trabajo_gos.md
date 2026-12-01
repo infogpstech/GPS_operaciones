@@ -659,3 +659,7 @@ Antes de declarar el esquema listo:
 3. Implementar migrador read-only desde exportación restringida; no escribir en GPSpedia.
 4. Probar duplicados, roles, sectores, hashes legacy, plaintext/reset, cuentas inactivas, sesiones falsificadas y rollback.
 5. Cambiar ServiceRouter solo tras pruebas y Code Review; eliminar dependencias AUTH/USERS/WRITE/FEEDBACK de GPSpedia.
+
+
+## GOS-RV-021 — Harness local (2026-12-01)
+Se añadió un harness Node 22 sin dependencias y un workflow de pruebas estáticas en v1_work. Primero validar su ejecución y resultados; después ampliar mocks de Apps Script (SpreadsheetApp, LockService, DriveApp, PropertiesService y ContentService). Ninguna prueba del harness puede llamar servicios reales ni desplegar.

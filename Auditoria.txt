@@ -1795,3 +1795,13 @@ Hallazgos de continuidad:
 - No se ejecutaron pruebas, no se accedió a Users externo, no se modificó el endpoint AUTH ni se desplegó.
 GOS-RV-040/GOS-RV-045 y Gate 0/F-33 permanecen bloqueados.
 ================================================================================
+
+
+================================================================================
+HARNESS LOCAL — PRIMERA ETAPA GOS-RV-021 (2026-12-01)
+================================================================================
+Se prepara un harness Node sin dependencias para caracterización estática:
+- 12 verificaciones de conteo/contratos y marcadores de riesgos conocidos.
+- Workflow de GitHub Actions limitado a Node 22 y npm test en v1_work.
+- No llama endpoints, no accede a Apps Script/Sheets/Drive y no despliega.
+La ejecución queda pendiente de que GitHub Actions procese el commit. No se marca como prueba aprobada hasta revisar logs.

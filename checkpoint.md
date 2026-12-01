@@ -1897,3 +1897,10 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Archivos: plan de migración de usuarios/credenciales, arquitectura de servicios, matriz F-33, Auditoria, tareas, ChangesLogs, plan, contexto y checkpoint.
 - Revisión documental: solo contratos/planes y pruebas; sin modificación funcional ni lectura/escritura de cuentas reales.
 - Próximo paso: preparar harness aislado para verificar KDF/firma y migración; aún no seleccionar algoritmo ni hacer cutover sin PoC Apps Script.
+
+
+## Continuidad — harness de pruebas GOS-RV-021 (2026-12-01)
+- Preparado package.json con npm test, tests/gos/static-audit.test.js (12 pruebas), tests/gos/README.md y workflow .github/workflows/gos-static-audit.yml.
+- El harness usa Node 22 y no tiene dependencias externas, endpoints, Apps Script, Sheets/Drive ni despliegues.
+- Las pruebas son caracterización estática de la línea base; los marcadores de riesgo no certifican seguridad.
+- Ejecución pendiente de verificar en GitHub Actions; no declarar PASS hasta leer el resultado.

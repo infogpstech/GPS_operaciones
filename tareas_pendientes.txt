@@ -1673,3 +1673,14 @@ Se documentó:
 - KDF/firma necesitan prueba de rendimiento/compatibilidad Apps Script antes de implementación.
 Se añadieron F33-AUTH-01..09 a matriz. No se migraron usuarios ni se modificó código. Las tareas siguen BLOQUEADAS.
 ================================================================================
+
+
+================================================================================
+GOS-RV-021 — HARNESS LOCAL DE AUDITORÍA ESTÁTICA (2026-12-01)
+================================================================================
+Preparado el primer harness sin dependencias:
+- package.json: script npm test con Node test runner.
+- tests/gos/static-audit.test.js: 12 pruebas de caracterización del dispatcher, conteo 17/24/13/28, sinks, acciones sin consumidor UI y riesgos de identidad/esquema.
+- tests/gos/README.md: alcance y límites.
+- .github/workflows/gos-static-audit.yml: ejecuta únicamente pruebas estáticas con Node 22; no despliega Apps Script ni accede a Sheets/Drive.
+Estado: archivos preparados; aún no se declara PASS hasta obtener resultado de ejecución. Las pruebas Beta de despliegue permanecen separadas en pruebas_beta.md.

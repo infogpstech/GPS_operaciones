@@ -254,3 +254,10 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Frontend actual guarda user en localStorage sin contexto firmado; routeAction envía action/payload solamente.
 - KDF y mecanismo de firma requieren PoC Apps Script. F33-AUTH-01..09 añadidas, no ejecutadas.
 - Próximo: completar revisión de ownership/contratos, preparar mocks de Auth/Users y migración, no tocar cuentas reales hasta Gate 0.
+
+
+## Continuidad — harness GOS (2026-12-01)
+- Se preparó un harness Node 22 de caracterización estática: package.json, 12 tests, README y workflow de GitHub Actions en v1_work.
+- No hay dependencias npm ni llamadas a Google; las pruebas Beta de despliegue permanecen separadas.
+- El checkout local no pudo obtenerse por resolución DNS de github.com; se usa GitHub Actions como alternativa para ejecutar el harness tras el push.
+- Próximo: revisar ejecución y logs, corregir harness sin debilitar pruebas; luego ampliar mocks de SpreadsheetApp/LockService/DriveApp.
