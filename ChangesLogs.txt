@@ -1119,3 +1119,9 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 ## GOS-RV-024 — 2026-12-01
 - Caracterizado H-106: unlockSlot elimina reservas por fecha/slot sin verificar actor/propietario.
 - Añadido test runtime de riesgo sintético y documentación; sin código productivo ni recursos reales.
+
+
+## [2026-12-01] — GOS-RV-025 LockService en harness
+- Se añadió caracterización de doPost para acción no soportada, verificando lock adquirido y liberado.
+- CI run 46694084482: 24/24 PASS.
+- Sin cambios productivos, endpoints ni recursos Google reales.
