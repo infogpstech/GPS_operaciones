@@ -1482,3 +1482,11 @@ Las versiones previas íntegras se conservan como blobs Git en el HEAD padre c63
 - Rama: v1_work.
 - Archivo: tareas_pendientes.txt.
 - Alcance: crear GOS-RV-081 para remediar autenticación central, escalamiento de privilegios, cambio de sector, cambio de contraseña y autorización backend. Bloqueada por F-33/Gate 0; sin cambios funcionales.
+
+
+### Registro de commit — actualización de contexto personal H-103
+- Commit: 679a7b4b8979f609554e79ba6f1e0bb378e1d7a6.
+- Mensaje: docs(gos): update personal context with RBAC audit.
+- Rama: v1_work.
+- Archivo: contexto_personal_GOS.md.
+- Alcance: actualizar el estado de auditoría, H-103/GOS-RV-081, consumidores y lectura normativa completada. Sin cambios funcionales.
