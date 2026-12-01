@@ -1746,3 +1746,8 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 ## Registro de commit — solicitud original de continuidad (2026-12-01)
 - Añadida a `Instrucciones.txt` la solicitud original de continuidad de esta sesión, conservando su redacción. Commit: `fdc5610dd1c518281106c55d12a52930c19e7425`.
 - Se conserva `Instrucciones.md` como única fuente normativa vigente. Checkpoint actualizado tras el registro.
+
+
+## Registro de commit — ChangesLogs (2026-12-01)
+- Añadido el resumen de clasificación XSS, conciliación del mapa API y archivos documentales actualizados a `ChangesLogs.txt`. Commit: `19acd9aae86f4d049a142884915e6673f1835de4`.
+- No se ejecutaron pruebas funcionales ni despliegues. Checkpoint actualizado tras el commit.
