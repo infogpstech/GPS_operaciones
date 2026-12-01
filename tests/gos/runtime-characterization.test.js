@@ -1264,3 +1264,94 @@ test('data integrity characterization: checkAndUpdateJobDelays uses the recorded
   assert.equal(orders.rows[1][5], 'Instalando');
   assert.equal(env.gos.getSheetByName('Notificaciones'), null);
 });
+
+
+test('query characterization: getOrders expires an overdue draft and retry does not append a second history event', () => {
+  const env = createAppsScriptEnvironment(core);
+  class FixedDate extends Date {
+    constructor(...args) {
+      if (args.length === 0) super('2026-12-01T11:00:00Z');
+      else super(...args);
+    }
+  }
+  env.context.Date = FixedDate;
+  const orders = env.gos.insertSheet('Ordenes');
+  orders.appendRow(['ID', 'Fecha', 'Hora', 'Estado', 'Observaciones', 'Tipo Trabajo', 'Técnico Asignado']);
+  orders.appendRow(['OI-DRAFT-1', '2026-12-01', '08:00', 'Borrador', '', 'Instalación', 'Tech A']);
+
+  const request = { postData: { contents: JSON.stringify({ action: 'getOrders', payload: {} }) } };
+  const first = JSON.parse(env.context.doPost(request).getContent());
+  assert.equal(first.status, 'success');
+  assert.equal(orders.rows[1][3], 'Expirada');
+  const history = env.gos.getSheetByName('Historial_Estados');
+  assert.equal(history.getLastRow(), 2);
+
+  const second = JSON.parse(env.context.doPost(request).getContent());
+  assert.equal(second.status, 'success');
+  assert.equal(history.getLastRow(), 2);
+  assert.equal(env.lockState.acquired, 2);
+  assert.equal(env.lockState.released, 2);
+});
+
+test('query characterization: getOvertimeReport persists a monthly result once across repeated requests', () => {
+  const env = createAppsScriptEnvironment(core);
+  env.context.getUserRole = () => 'desarrollador';
+  env.context.handleGetUserSector = () => ({ status: 'success', sector: 'Norte' });
+
+  const orders = env.gos.insertSheet('Ordenes');
+  orders.appendRow(['ID', 'Fecha', 'Hora', 'Técnico Asignado', 'Sector']);
+  orders.appendRow(['OI-OT-1', '2026-12-01', '08:00', 'Tech A', 'Norte']);
+
+  const history = env.gos.insertSheet('Historial_Estados');
+  history.appendRow(['Fecha', 'Hora', 'OrdenID', 'Estado Anterior', 'Estado Nuevo', 'Usuario', 'Observaciones']);
+  history.appendRow(['2026-12-01', '18:00', 'OI-OT-1', 'Pendiente', 'Instalando', 'Tech A', '']);
+  history.appendRow(['2026-12-01', '19:00', 'OI-OT-1', 'Instalando', 'Finalizada', 'Tech A', '']);
+
+  const request = { postData: { contents: JSON.stringify({
+    action: 'getOvertimeReport',
+    payload: { monthStr: '2026-12', requestorUsername: 'admin' }
+  }) } };
+  const first = JSON.parse(env.context.doPost(request).getContent());
+  assert.equal(first.status, 'success');
+  assert.equal(first.data.length, 1);
+  const report = env.gos.getSheetByName('Reporte_Horas_Extras');
+  assert.equal(report.getLastRow(), 2);
+
+  const second = JSON.parse(env.context.doPost(request).getContent());
+  assert.equal(second.status, 'success');
+  assert.equal(second.data.length, 1);
+  assert.equal(report.getLastRow(), 2);
+  assert.equal(env.lockState.acquired, 2);
+  assert.equal(env.lockState.released, 2);
+});
+
+test('query characterization: getOrCreateOrderFolder reuses the folder tree but writes an audit entry on each request', () => {
+  const env = createAppsScriptEnvironment(core);
+  const config = env.gos.insertSheet('Configuracion');
+  config.appendRow(['Categoría', 'Clave', 'Valor', 'Estado']);
+  config.appendRow(['Sistema', 'RootFolderId', 'DRIVE_TEST', 'Activo']);
+
+  const request = { postData: { contents: JSON.stringify({
+    action: 'getOrCreateOrderFolder',
+    payload: { orderId: 'OI-DRIVE-1', cliente: 'Cliente de prueba' }
+  }) } };
+  const first = JSON.parse(env.context.doPost(request).getContent());
+  const second = JSON.parse(env.context.doPost(request).getContent());
+  assert.equal(first.status, 'success');
+  assert.equal(second.status, 'success');
+  assert.equal(env.rootFolder.folders.length, 1);
+
+  const yearFolder = env.rootFolder.folders[0];
+  assert.equal(yearFolder.folders.length, 1);
+  const monthFolder = yearFolder.folders[0];
+  assert.equal(monthFolder.folders.length, 1);
+  const orderFolder = monthFolder.folders[0];
+  assert.deepEqual(orderFolder.folders.map((folder) => folder.name).sort(), [
+    'Documentación', 'Evidencias', 'Fotografías', 'PDF'
+  ]);
+
+  const audit = env.gos.getSheetByName('Auditoria');
+  assert.equal(audit.getLastRow(), 3);
+  assert.equal(env.lockState.acquired, 2);
+  assert.equal(env.lockState.released, 2);
+});

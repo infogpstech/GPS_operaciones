@@ -305,3 +305,39 @@ Criterios:
 3. Probar con mocks los side-effects principales y el comportamiento de reintentos.
 4. Code Review, comparación con respaldo y CI aprobados antes de cerrar.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-32 — INVESTIGACIÓN, MATRIZ Y CARACTERIZACIÓN (2026-12-01)
+================================================================================
+- Auditoría específica guardada en auditoria_efectos_secundarios_consultas_GOS_DATA32_2026-12-01.md.
+- Se rastrearon consumidores: 13 llamadas getOrders, una getOvertimeReport, una getOrCreateOrderFolder y ninguna llamada directa getAgendaConfig en main.js (acción de compatibilidad en router).
+- Se documentaron lecturas/escrituras, mantenimiento, creación de Drive, idempotencia, manejo de errores parciales y bloqueo global de doPost.
+- Se añadieron tres pruebas mock para getOrders, getOvertimeReport y getOrCreateOrderFolder; se reutilizan dos pruebas existentes para getAgendaConfig.
+- Alcance test-only y documentación; sin cambios a gos-core.js/main.js, sin datos reales y sin despliegue Apps Script. Backup íntegro del runtime test: 0a5c425ccfec325b38ab2910100a572727955632.
+- CI/Code Review pendientes al registrar este checkpoint.
+================================================================================
+
+
+================================================================================
+GOS-DATA-33 — DISEÑO DE CONTRATOS QUERY/COMMAND PARA CUATRO ACCIONES (2026-12-01)
+================================================================================
+Estado: PENDIENTE DE INVESTIGACIÓN Y DISEÑO; NO IMPLEMENTAR.
+Prioridad: ALTA dentro de F-33, después de completar GOS-DATA-32.
+
+Objetivo:
+Diseñar contratos compatibles para separar lectura de mantenimiento en getOrders, getAgendaConfig, getOvertimeReport y getOrCreateOrderFolder. Definir comandos explícitos para expiración de borradores/retrasos, bootstrap de catálogos, persistencia de reportes y creación de carpetas; especificar respuesta, idempotencia, reintentos, errores parciales y consumidores.
+
+Restricciones:
+- No cambiar todavía nombres de acciones, router, frontend ni handlers productivos.
+- No retirar las acciones históricas hasta demostrar consumidores y estrategia de compatibilidad.
+- No introducir una capa compleja ni nuevas llamadas redundantes; respetar la política de seguridad/rendimiento vigente.
+- F-33/Gate 0 y propiedad de tablas siguen siendo prerrequisitos para cualquier migración de persistencia.
+
+Criterios de aceptación:
+1. Diagrama de flujo actual/propuesto por acción.
+2. Contratos de request/response y política de errores/reintentos.
+3. Matriz de compatibilidad de consumidores frontend y posibles clientes externos.
+4. Evaluación de concurrencia e idempotencia de comandos.
+5. Decisión documentada sobre el comportamiento legacy y orden de migración.
+================================================================================

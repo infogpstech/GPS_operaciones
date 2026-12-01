@@ -89,3 +89,12 @@
 - CI 46730193697: 80/80 PASS; Pages 46730190331 SUCCESS. Code Review aprobado.
 - Dos pruebas mock con FixedDate demuestran falso retraso por historial reordenado y comportamiento correcto con esquema canónico.
 - Próxima tarea GOS-DATA-32: inventario de efectos secundarios en handlers de consulta y separación query/command.
+
+
+
+## GOS-DATA-32 — auditoría de consultas con efectos secundarios
+- Matriz creada en auditoria_efectos_secundarios_consultas_GOS_DATA32_2026-12-01.md.
+- 13 consumidores getOrders, uno getOvertimeReport, uno getOrCreateOrderFolder; getAgendaConfig sin consumidor directo en main.js.
+- Tres pruebas mock nuevas cubren expiración/idempotencia, persistencia mensual/idempotencia y reutilización de carpeta con auditoría repetida.
+- Respaldo test previo: 0a5c425ccfec325b38ab2910100a572727955632. Sin cambios productivos. CI/Review pendientes.
+- Siguiente: GOS-DATA-33 diseño query/command.

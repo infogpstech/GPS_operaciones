@@ -112,3 +112,13 @@
 - Code Review y comparación aprobados. Dos pruebas mock pareadas caracterizan fallback de fecha programada y falso retraso por Historial_Estados reordenada.
 - No se modificó producción ni se desplegó Apps Script. H-128 caracterizado, no corregido.
 - Siguiente prioridad F-33: GOS-DATA-32, inventario y caracterización de efectos secundarios en acciones de consulta (getOrders, getAgendaConfig, getOvertimeReport, getOrCreateOrderFolder).
+
+
+
+## GOS-DATA-32 — línea base, investigación y pruebas añadidas (2026-12-01)
+- HEAD verificado antes de cambios: ec2ffe8b0648c786edc3428e2cd85ebacca49c46; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec (sin modificar).
+- Respaldo íntegro previo de tests/gos/runtime-characterization.test.js: 0a5c425ccfec325b38ab2910100a572727955632. Harness mocks no modificado.
+- Tres pruebas nuevas caracterizan los efectos de getOrders, getOvertimeReport y getOrCreateOrderFolder; getAgendaConfig reutiliza dos pruebas existentes.
+- Matriz de 4 acciones y 15 consumidores frontend/ausencia de consumidor en auditoria_efectos_secundarios_consultas_GOS_DATA32_2026-12-01.md.
+- Sin cambios productivos, datos reales, pruebas Beta ni despliegue Apps Script. CI/Code Review pendientes.
+- Siguiente: GOS-DATA-33 — diseño de contratos query/command y compatibilidad, sin implementación todavía.

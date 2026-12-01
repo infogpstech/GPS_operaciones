@@ -88,3 +88,11 @@
 - CI 46730193697: 80/80 PASS; GitHub Pages 46730190331: SUCCESS.
 - Code Review aprobado; dos pruebas mock pareadas para checkAndUpdateJobDelays. Sin cambios productivos.
 - Siguiente: GOS-DATA-32, separar consultas puras de acciones con efectos secundarios conforme F-33.
+
+
+
+## [2026-12-01] — GOS-DATA-32 / efectos secundarios en consultas
+- Investigación de cuatro handlers y matriz de consumidores, recursos, side-effects, idempotencia, errores parciales y ScriptLock.
+- Tres pruebas mock nuevas; dos pruebas existentes para bootstrap getAgendaConfig reutilizadas.
+- Solo pruebas y documentación; sin cambios productivos ni despliegues. CI/Review pendientes.
+- Próxima tarea GOS-DATA-33: diseño de contratos query/command.
