@@ -53,3 +53,14 @@ El mismo patrón de innerHTML debe auditarse en el resto de main.js, pero este d
 
 ## Estado
 Hallazgos estáticos y bloqueantes; no se modificó código, no se llamaron endpoints, no se hicieron escrituras ni despliegues. Gate 0/F-33 permanece BLOQUEADO.
+
+
+---
+
+## Addendum normativo — login interno y portal público (2026-12-01)
+
+La política vigente sustituye las recomendaciones de sesión GOS firmada, validación de contexto en cada petición, middleware, KDF costosa y autorización RBAC en servidor para usuarios internos. El login interno debe migrar a GOS-Auth propio con hash sencillo; perfiles/roles/sectores pertenecen a GOS-Admin y la UI administra la visibilidad de acciones. No se debe introducir sesión criptográfica ni validaciones remotas repetidas.
+
+La política de seguridad básica no resuelve automáticamente el portal público. El token del portal es un enlace de acceso limitado a una orden, no una sesión interna; su contrato, minimización de datos y prevención XSS siguen pendientes de su propia revisión y no deben confundirse con RBAC de empleados.
+
+Las tareas históricas de sesión firmada/KDF/RBAC backend quedan SUPERSEDIDAS. La migración de Users externo, el token del portal y los defectos XSS/datos devueltos permanecen como asuntos independientes.

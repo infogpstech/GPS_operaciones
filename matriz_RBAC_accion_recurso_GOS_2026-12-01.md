@@ -125,3 +125,19 @@ Se contrastaron los puntos abiertos de la matriz con las solicitudes históricas
 - Los ocho puntos dejan de estar "sin decisión" a nivel de política preliminar: cinco se derivan directamente de solicitudes históricas y tres se resuelven mediante denegación por defecto donde no existe autorización explícita.
 - Los límites de campo, etapa, estado y alcance siguen sujetos a la FSM y al esquema F-33; esta reconciliación no sustituye esos contratos ni autoriza implementar permisos en handlers.
 - La matriz permanece PRELIMINAR/BLOQUEADA hasta validar la cobertura requisito por requisito y ejecutar pruebas negativas locales.
+
+
+---
+
+## Addendum normativo — matriz funcional de interfaz, no RBAC de servidor (2026-12-01)
+
+La política vigente de `Instrucciones.md` reemplaza los principios de enforcement de las secciones 1, 4, 5 y 7 que exigían sesión firmada, denegación por defecto en servidor, verificación de claims, autorización sectorial backend y pruebas de suplantación como requisito general.
+
+- Esta matriz se conserva como guía de roles funcionales, responsabilidades, visibilidad y habilitación de opciones en el frontend.
+- Los servidores no validan sesiones, firmas, roles, privilegios, actor ni autorización sectorial por acción.
+- El frontend organiza las acciones según roles y permisos cargados. AppState/localStorage es para la interfaz y no constituye protección criptográfica.
+- El backend conserva validaciones técnicas mínimas para evitar corrupción: payload, tipos, campos imprescindibles, IDs únicos, relaciones válidas y existencia de recursos.
+- Los ocho puntos de requisitos históricos y sus límites funcionales permanecen como guía para la UI; no autorizan añadir middleware o RBAC a los handlers.
+- Los requisitos del token del portal público son independientes y se revisan en su contrato específico; no equivalen a sesiones internas.
+
+Estado: matriz funcional PRELIMINAR para frontend; cualquier texto histórico que indique “el backend aplica el alcance” queda supersedido por la política vigente.

@@ -103,3 +103,15 @@ Las secuencias de IDs deben generarse dentro del servicio propietario, usando un
 ## 8. Dictamen
 
 Esta matriz establece una propuesta de propietario único para las 28 tablas actuales y cuatro entidades nuevas candidatas. No significa que los ocho servicios existan ni que los contratos estén aprobados/implementados. Gate 0/F-33 sigue bloqueado hasta completar esquema, ownership, pruebas mock, Code Review y comparación con respaldos.
+
+
+---
+
+## Addendum de propiedad de Usuarios y Credenciales según política vigente (2026-12-01)
+
+- GOS-Admin mantiene propiedad de Usuarios, Roles, Permisos, Sectores y Usuarios_Sectores.
+- GOS-Auth mantiene propiedad de Credenciales y se limita a login/verificación/cambio de contraseña con hash sencillo.
+- No se crea entidad de Sesiones ni se emiten claims/contextos firmados; las secciones de propiedad de sesión/contexto quedan supersedidas.
+- No se asigna a servicios consumidores verificación de sesión ni autorización de rol/sector. La UI administra permisos funcionales.
+- FKs, IDs estables, unicidad de username y consistencia de sector continúan como reglas de integridad de datos.
+- La dependencia Users externa debe migrarse a GOS; no se habilita escritura GOS en GPSpedia. La fuente legacy se conserva intacta hasta completar el corte y rollback.

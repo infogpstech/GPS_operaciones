@@ -156,3 +156,11 @@
 - CI final 46739438126: 85/85 PASS. Pages 46739435199: build/deploy SUCCESS.
 - Code Review y comparación manual aprobados. Backup original runtime test 4669674615aaf0bd5d8722bae6fd470eede7b496; backup pre-corrección b59ff346aaf00afc0ab5d58df8073f0288de351f.
 - Solo tests y documentación; sin cambios productivos ni mocks. H-132 caracterizado, correctivo pendiente F-33.
+
+
+## [2026-12-01] — GOS-DATA-36 reconciliación de usuarios
+- Nuevo expediente reconciliacion_usuarios_seguridad_simple_GOS_DATA36_2026-12-01.md.
+- Se alineó el plan de migración, investigación RBAC, matriz funcional y auditorías con la política simple de Instrucciones.md.
+- Se eliminaron del diseño objetivo sesiones firmadas, middleware, RBAC backend, KDF costosa y validaciones remotas repetidas.
+- GOS-Auth mantiene propiedad de credenciales/hash sencillo; GOS-Admin perfiles/roles/sectores; frontend administra visibilidad.
+- Migración Users externa pendiente; no se exportaron datos ni se hicieron cambios de código.

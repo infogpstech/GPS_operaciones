@@ -230,3 +230,12 @@
 - GOS-Auth verifica/cambia contraseña con hash sencillo; GOS-Admin posee perfil/roles/sectores; frontend administra visibilidad; sin validaciones remotas repetidas.
 - Migración Users externo no ejecutada; no se exportaron datos ni se hicieron escrituras reales.
 - F-33 sigue abierto. Siguiente: caracterizar con mocks la fuente externa/local de usuarios y fallbacks de sector antes de implementar migración.
+
+
+## GOS-DATA-36 — reconciliación documental completada (2026-12-01)
+- Addenda incorporadas en plan_migracion_usuarios, investigacion_RBAC, matriz_RBAC, auditoría de autorización/portal y matriz de propiedad.
+- Las decisiones históricas de sesión firmada, middleware, RBAC en backend, KDF costosa y bloqueo avanzado quedan supersedidas por Instrucciones.md vigente.
+- Propiedad propuesta: GOS-Auth administra credenciales/hash sencillo; GOS-Admin perfiles/roles/permisos/sectores; frontend organiza visibilidad. No hay sesión/token interno firmado.
+- La migración desde Users externo no se ejecutó; no se exportaron datos ni se modificó código.
+- Code Review manual documental: addenda aditivas, conservan texto histórico y no contradicen la norma vigente. GOS-DATA-36 queda DISEÑO RECONCILIADO; Gate 0/F-33 sigue abierto.
+- Próximo: GOS-DATA-37 — validar y diseñar destino Drive estructural no redirigible desde Configuracion operativa.

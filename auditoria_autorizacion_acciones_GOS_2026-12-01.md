@@ -75,3 +75,14 @@
 - Comparación contra respaldos: no aplica a código funcional en esta etapa.
 - Pruebas Beta: no ejecutadas; registrar los casos de despliegue en `pruebas_beta.md` cuando exista implementación candidata y entorno aislado.
 - Gate 0/F-33: BLOQUEADO.
+
+
+---
+
+## Addendum normativo — alcance de los hallazgos (2026-12-01)
+
+La política vigente de `Instrucciones.md` reemplaza las recomendaciones históricas de implementar middleware, sesión firmada, actor confiable, RBAC y autorización sectorial en servidor. H-109 y las recomendaciones equivalentes de H-110 a H-116 no deben convertirse en una capa de autenticación/autorización de backend.
+
+Se conservan como observaciones de integridad y funcionamiento únicamente los problemas corregibles sin contradecir la política: payload incompleto, tipos/campos inválidos, IDs/relaciones inconsistentes, escrituras parciales, estados operativos incoherentes y datos de sector ausentes o incorrectos. La UI es responsable de roles, privilegios y visibilidad. No presentar el modelo de frontend como barrera frente a invocación directa.
+
+Los registros originales se mantienen por trazabilidad; sus recomendaciones de seguridad de servidor quedan SUPERSEDIDAS POR POLÍTICA VIGENTE 2026-12-01.

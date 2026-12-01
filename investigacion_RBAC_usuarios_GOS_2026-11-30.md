@@ -60,3 +60,19 @@ Esta política interpreta VEINTEAVO como prohibición de revalidación remota/re
 
 ## 7. Dictamen
 GOS-RV-040 queda resuelto a nivel de política: no hay autenticación repetida entre servicios, pero sí verificación local de contexto en el límite público. El mecanismo criptográfico queda pendiente de prueba. GOS-RV-045 sigue crítico: la implementación actual depende de GPSpedia, tiene contraseñas incompatibles y no saladas, y no tiene una migración propia. Gate 0/F-33 bloquean la implementación y el corte.
+
+
+---
+
+## Addendum de vigencia — política simple GOS (2026-12-01)
+
+La política de seguridad básica de `Instrucciones.md` sustituye las decisiones anteriores de esta investigación que exigían contexto firmado, sesiones, middleware, autorización en servidor, KDF con salt obligatorio y bloqueo avanzado.
+
+- GOS-Auth se limita a verificar y cambiar contraseñas con el hash sencillo solicitado; no emite sesión/token/contexto firmado.
+- GOS-Admin es propietario de perfil, rol, permisos y sector. El frontend administra la visibilidad y disponibilidad de acciones.
+- Los servidores no autentican sesiones ni autorizan por rol/sector en cada petición. Las comprobaciones permitidas son técnicas y de integridad de datos.
+- AppState/localStorage es estado de interfaz, no sesión validada. No añadir introspecciones remotas ni middleware.
+- Migración desde Users externo, propiedad GOS e IDs/relaciones estables siguen pendientes. CATALOG permanece read-only.
+- SHA-256 simple tiene limitaciones conocidas; no guardar texto claro ni presentarlo como seguridad avanzada. No añadir KDF costosa.
+
+Las recomendaciones históricas de las secciones 3, 4 y 6 que contradigan estos puntos quedan SUPERSEDIDAS; se conservan como antecedente, no como tareas de implementación.

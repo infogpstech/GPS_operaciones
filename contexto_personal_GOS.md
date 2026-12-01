@@ -164,3 +164,10 @@
 - Code Review y comparación manual aprobados. Sin cambios productivos ni mocks compartidos.
 - H-132 caracterizado; lector read-only sigue pendiente F-33.
 - Siguiente: GOS-DATA-36, Usuarios/Credenciales y migración reversible.
+
+
+## GOS-DATA-36 — reconciliación normativa de Usuarios/Credenciales (2026-12-01)
+- Plan de migración previo exigía KDF, salt, sesión firmada y RBAC backend; estas decisiones se marcaron supersedidas por Instrucciones.md vigente.
+- GOS-Auth se limita a hash sencillo SHA-256/login/cambio; GOS-Admin posee perfiles, roles, permisos, sectores y relaciones; frontend organiza visibilidad.
+- No crear sesión firmada, middleware ni autorización de roles en handlers.
+- Migración Users externo, IDs estables y relación Usuarios_Sectores siguen pendientes; no se ejecutaron operaciones reales.
