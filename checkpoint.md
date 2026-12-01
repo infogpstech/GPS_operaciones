@@ -2011,3 +2011,7 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 
 ## Registro de commit — GOS-RV-026 (Auditoria.txt)
 - Registro actualizado en `Auditoria.txt`; commit a3d63ad9f99c320e64a658286affbce63ee5a851. Resultado confirmatorio CI run 46694430738: 25/25 PASS; se mantiene caracterización, no aceptación funcional.
+
+
+## Registro de commit — GOS-RV-026 (tareas_pendientes.txt)
+- Registro actualizado en `tareas_pendientes.txt`; commit 8c24190bc186c69cc55e2164275a894a4b5a17bc. Resultado confirmatorio CI run 46694430738: 25/25 PASS; se mantiene caracterización, no aceptación funcional.
