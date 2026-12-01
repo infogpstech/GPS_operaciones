@@ -570,3 +570,20 @@ Se relacionaron encabezados actuales, estado de ID, propietario propuesto y hand
 Se confirma que 16 tablas declaran ID, pero Log_Rendimiento reutiliza OI ID y Ordenes_Archivo hereda ID; 12 carecen de ID propio o headers verificables. No hay tipos/nullability/unique/FK/cardinalidad aprobados.
 Dictamen: GOS-DATA-41 inventario provisional completado; SchemaRegistry y Gate 0/F-33 siguen bloqueados.
 ================================================================================
+
+
+================================================================================
+AUDITORÍA — GOS-DATA-42 (2026-12-01)
+================================================================================
+Solicitud: continuidad automática, resolver obstáculos y avanzar con pruebas y registros.
+
+Cambio de estrategia: se utiliza GitHub API para recuperar documentación y actualizar la rama v1_work; la ejecución local Node/npm y Google runtime no están disponibles en esta sesión. Se limita esta etapa a un expediente de contratos candidatos sin tocar producción.
+
+Hallazgo: DATA-41 consolidó tablas, pero aún carece de contratos aprobados de identidad, claves y relaciones. DATA-42 propone candidaturas de IDs, claves, relaciones y riesgos, documentando no-aprobaciones y gates. El documento no se basa en lectura de hojas reales.
+
+Archivo: propuesta_identidad_relaciones_GOS_DATA42_2026-12-01.md.
+Alcance: tablas actuales y cuatro entidades candidatas; contratos provisionales, riesgos de duplicidad, referencias textuales, compatibilidad, campos serializados y requisitos de migración reversible.
+Restricciones: no inicializar, migrar, crear seeds, aprobar UNIQUE/FK, consultar/alterar Sheets/Drive ni desplegar Apps Script. No exponer IDs ni URLs de recursos privados.
+
+Resultado: expediente documental creado y registrado en tareas_pendientes.txt y checkpoint.md. Sin ejecución de pruebas en esta sesión; Code Review técnico y mock caracterización permanecen pendientes. Próxima tarea DATA-43: pruebas mock para resolución de IDs/relaciones y propuesta de migración reversible por dominios.
+================================================================================
