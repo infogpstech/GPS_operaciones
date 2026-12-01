@@ -5892,3 +5892,10 @@ CIERRE DE CARACTERIZACIÓN — GOS-DATA-25 (2026-12-01)
 ================================================================================
 CI run 46724900446 SUCCESS, 62/62 PASS. Code Review aprobado y diff comparado con respaldo. H-122 confirmado en mocks; no se corrigió producción. Continuar con GOS-DATA-26 getAgendaConfig.
 ================================================================================
+
+
+================================================================================
+NUEVA SOLICITUD ORIGINAL — GOS (2026-12-01)
+================================================================================
+Agregar una tarea de revisión porque la plataforma pide acceso a la ubicación cada vez que se cambia de pestaña; el permiso concedido debe mantenerse guardado en caché local para evitar volver a pedirlo al regresar a la página y que no sea revocado cada vez.
+================================================================================

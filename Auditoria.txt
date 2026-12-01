@@ -2735,3 +2735,21 @@ GOS-DATA-25 — RESULTADO CI / CODE REVIEW (2026-12-01)
 - Limitación: la prueba confirma comportamiento actual, no decide si Zona/Servicio deben ser dimensiones funcionales. No hay consumidor externo verificado.
 - Dictamen: GOS-DATA-25 CARACTERIZADA; correctivo productivo pendiente de contrato Estadisticas/SchemaRegistry. Sin cambios de backend ni datos reales.
 ================================================================================
+
+
+================================================================================
+AUDITORÍA DE REQUISITO — GOS-UX-GPS-02 / PERMISO REPETIDO AL CAMBIAR DE PESTAÑA (2026-12-01)
+================================================================================
+Solicitud: al regresar a una pestaña/vista, la plataforma solicita nuevamente acceso a la ubicación; se pide conservar el permiso concedido en caché local para no repetir solicitudes.
+
+Clasificación:
+- Nueva tarea UX/rendimiento, relacionada con GOS-G0-CONT-03 y F-40 (ciclo de vida GPS), sin duplicar su alcance de captura contextual y seguimiento.
+- No se ha verificado aún si el prompt repetido proviene de llamadas getCurrentPosition repetidas, reinicialización de setupGeolocation/watchPosition, cambio de origen, o configuración/perfil del navegador. Requiere inspección de código y reproducción.
+- Distinción técnica: el permiso real de geolocalización lo conserva y administra el navegador por origen; una aplicación web no puede persistir una concesión propia ni impedir que el usuario la revoque. La caché de aplicación puede conservar temporalmente la última coordenada válida y sus metadatos, no una autorización falsa.
+- API Permissions puede exponer granted/prompt/denied donde tenga soporte; la consulta debe ser local, sin endpoint adicional. Compatibilidad debe comprobarse en navegadores móviles y escritorio.
+- Recomendación para la revisión: un controlador GPS único a nivel de aplicación, no solicitar en cada cambio de vista, reutilizar una coordenada reciente y válida bajo TTL/precisión, y respetar logout/cambio de usuario/revocación. No conservar ubicación indefinidamente.
+
+Pruebas requeridas: cambio reiterado de vistas, retorno, recarga, offline, granted/prompt/denied, revocación, TTL/precisión, logout y cambio de usuario. La revisión no debe alterar la semántica de F-40 ni añadir llamadas de servidor.
+
+Estado: tarea registrada; no se inspeccionó ni modificó código funcional en este commit.
+================================================================================

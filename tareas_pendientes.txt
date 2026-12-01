@@ -2067,3 +2067,49 @@ GOS-DATA-25 — RESULTADO CI Y CODE REVIEW (2026-12-01)
 - Code Review aprobado: se verificó el cálculo de promedio, incremento por retry y fusión de zona/servicio bajo la clave actual.
 - H-122 confirmado en harness. No se corrige producción porque falta acordar si Zona/Servicio son dimensiones y cuál es el evento único; GOS-DATA-25 queda CARACTERIZADA, correctivo pendiente F-33.
 ================================================================================
+
+
+================================================================================
+GOS-UX-GPS-02 — REVISAR PERMISO Y CACHÉ LOCAL DE GEOLOCALIZACIÓN (2026-12-01)
+================================================================================
+Estado: PENDIENTE DE INVESTIGACIÓN Y PRUEBAS.
+Prioridad: UX / rendimiento; coordinar con GOS-G0-CONT-03 (F-40) sin duplicar ni sustituir sus reglas de ciclo de vida GPS.
+
+Problema reportado:
+- Al cambiar de pestaña/vista y regresar a la página, la plataforma vuelve a solicitar acceso a la ubicación.
+- Se solicita que una autorización ya concedida se reutilice durante la navegación normal y que no se vuelva a pedir en cada cambio de pestaña.
+
+Objetivo:
+- Evitar nuevas solicitudes de geolocalización al cambiar entre pestañas/vistas de la SPA.
+- Mantener en caché local la última ubicación válida y su metadato (timestamp y precisión), reutilizándola mientras esté dentro de una vigencia definida.
+- Consultar el estado del permiso cuando la API Permissions esté disponible y solicitar geolocalización únicamente cuando sea necesaria, con contexto claro y sin repetir prompts en cada render, foco o cambio de pestaña.
+- Mantener un solo ciclo de observación GPS, administrado por el lifecycle global y por las reglas de GOS-G0-CONT-03; no iniciar varios watchPosition por cada vista.
+
+Aclaración técnica obligatoria:
+- El permiso concedido no puede guardarse ni renovarse desde localStorage/IndexedDB: el permiso real lo administra el navegador por origen y el usuario puede revocarlo desde sus controles.
+- La caché local debe guardar únicamente la última ubicación válida y metadatos mínimos, no fingir que el permiso sigue concedido.
+- Si el navegador indica prompt/denied, o la API Permissions no está disponible, manejarlo de forma compatible y solicitar permiso solo en el flujo apropiado; nunca intentar eludir una denegación ni abrir prompts repetitivos.
+- El permiso concedido normalmente debe persistir por decisión del navegador; si vuelve a aparecer un prompt, investigar cambios de origen, contexto, perfil, navegador, modo privado, expiración o llamadas redundantes.
+
+Alcance de investigación:
+- Revisar setupGeolocation, watchPosition, llamadas getCurrentPosition, eventos visibilitychange/focus/pageshow, navegación entre módulos y cualquier reinicialización por pestaña.
+- Determinar si el cambio de vista destruye/recrea el controlador GPS o vuelve a solicitar getCurrentPosition.
+- Revisar soporte y limitaciones de navigator.permissions.query({name:'geolocation'}) en los navegadores objetivo.
+- Definir TTL de la ubicación cacheada, umbral de precisión, comportamiento offline y cuándo actualizarla.
+- Asegurar que una caché de ubicación no se reutilice después de logout, cambio de usuario o revocación/denegación; borrar o invalidar el dato según el lifecycle de GOS-G0-CONT-03.
+- No almacenar coordenadas indefinidamente. Documentar retención mínima, uso contextual y forma de invalidar la caché.
+
+Criterios de aceptación:
+1. Cambiar entre pestañas/vistas y regresar no dispara otro prompt cuando el navegador ya mantiene el permiso concedido.
+2. El estado del permiso se consulta localmente cuando la API lo soporta; no se añade llamada al servidor ni comprobación remota.
+3. Se reutiliza una ubicación cacheada solo si cumple TTL/precisión y corresponde al mismo contexto de usuario/sesión.
+4. Se evita iniciar watchers duplicados; se conserva el lifecycle GPS y el cierre definidos en GOS-G0-CONT-03.
+5. Si el usuario revoca el permiso, el navegador lo deniega o la API no está disponible, la plataforma maneja el caso sin bucles ni prompts repetitivos y permite continuar con las funciones que no requieren GPS.
+6. Pruebas de cambio repetido de pestañas, regreso a la vista, recarga, navegación offline, permiso granted/prompt/denied, revocación, expiración de caché, logout y cambio de usuario.
+7. No se guardan ni simulan concesiones de permiso; solo se cachean coordenadas y metadatos mínimos con expiración.
+
+Restricciones:
+- No agregar servicios externos, llamadas backend, polling, temporizadores agresivos ni librerías pesadas.
+- No modificar producción hasta revisar el flujo actual y coordinarlo con F-40/GOS-G0-CONT-03.
+- No confundir la caché de coordenadas con el permiso de navegador ni prometer que la aplicación puede impedir que el usuario revoque el permiso.
+================================================================================

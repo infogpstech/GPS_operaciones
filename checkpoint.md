@@ -2550,3 +2550,12 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - H-122 confirmado en harness; la política funcional de agrupación sigue pendiente. La acción no tiene consumidor frontend literal ni llamada interna adicional localizada.
 - GitHub Pages run 46724896478 pendiente al momento de este checkpoint; no se ejecutó despliegue Apps Script.
 - Siguiente tarea: GOS-DATA-26 — auditar getAgendaConfig y su llamada indirecta a getSystemConfig, caracterizando el bootstrap/escrituras de hojas que pueden ejecutarse durante una consulta.
+
+
+## GOS-UX-GPS-02 — revisión pendiente de permiso y caché local de ubicación
+- Solicitud registrada: evitar que el cambio de pestaña/vista vuelva a solicitar acceso a geolocalización.
+- Aclaración: el permiso real lo almacena/administra el navegador; la aplicación no puede guardarlo ni impedir su revocación. La caché local debe guardar temporalmente la última coordenada válida, timestamp y precisión, no una concesión ficticia.
+- Revisar setupGeolocation, getCurrentPosition/watchPosition, lifecycle de vistas y eventos focus/visibilitychange/pageshow; evitar prompts y watchers repetidos.
+- Coordinar con GOS-G0-CONT-03/F-40; respetar TTL, precisión, logout, cambio de usuario, revocación y fallback.
+- Tarea añadida a tareas_pendientes.txt y auditoría. Este commit es documental; no se modificó código funcional ni se ejecutaron pruebas.
+- Continuación técnica general: GOS-DATA-26, auditoría de getAgendaConfig/bootstrap indirecto.

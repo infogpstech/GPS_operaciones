@@ -1418,3 +1418,9 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - CI 46724900446: SUCCESS, 62/62 PASS; tests 48/49 validan retry y mezcla de dimensiones.
 - Code Review aprobado tras comparar runtime test con respaldo 0dd9d118f4a3552f9b0db0001d9995c0b5f59651.
 - H-122 confirmado en mocks; sin cambios productivos. Siguiente: GOS-DATA-26 getAgendaConfig.
+
+
+## [2026-12-01] — GOS-UX-GPS-02
+- Registrada tarea de revisión del prompt de ubicación repetido al cambiar de pestaña/vista.
+- Alcance: revisar lifecycle GPS, permisos del navegador, caché temporal de coordenadas, TTL/precisión, logout/cambio de usuario/revocación y watchers duplicados.
+- Se aclaró que la app no puede guardar/renovar el permiso del navegador; solo puede reutilizar temporalmente la última ubicación válida. Sin cambios funcionales.

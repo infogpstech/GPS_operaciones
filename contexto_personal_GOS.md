@@ -590,3 +590,10 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - CI 46724900446: 62/62 PASS. Tests 48/49 confirman duplicación por retry y fusión de zona/servicio.
 - Code Review y comparación contra respaldo 0dd9d118f4a3552f9b0db0001d9995c0b5f59651 aprobados; sin cambios productivos.
 - H-122 queda caracterizada, no corregida. Continuar con GOS-DATA-26 getAgendaConfig/bootstrap indirecto.
+
+
+## GOS-UX-GPS-02 — permiso de geolocalización (2026-12-01)
+- Se solicita evitar prompts de ubicación cada vez que se cambia de pestaña/vista.
+- El permiso lo gestiona el navegador y no puede persistirse desde la app; reutilizar localmente la última coordenada válida con TTL/precisión y consultar Permissions API si está soportada.
+- Evitar llamadas repetidas getCurrentPosition y watchers duplicados; coordinar con GOS-G0-CONT-03/F-40, invalidar caché al logout/cambio de usuario/revocación.
+- La tarea está registrada; falta inspección/reproducción y pruebas, sin cambios funcionales.
