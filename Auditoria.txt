@@ -1444,3 +1444,17 @@ Se revisaron de nuevo los expedientes de preparación F-33, auditoría integral 
 - No se ejecutaron pruebas runtime Google, navegador, mocks automatizados o despliegues.
 - Próxima actividad: completar inventario de requisitos históricos/expedientes específicos y consumidores, incluyendo revisión de discrepancias y pruebas estáticas de los motores/handlers asociados; mantener F-33 como bloqueado hasta que Gate 0 cierre.
 ================================================================================
+
+
+================================================================================
+REVALIDACIÓN GATE 0 — AGENDA, FECHAS, CAPACIDAD Y EFECTOS LATERALES (2026-12-01)
+================================================================================
+Pasada estática adicional de los consumidores y reglas de agenda en main.js y services/gos/gos-core.js:
+- renderAgendaModule inicializa renderedDateStr mediante toISOString().split('T')[0], que representa UTC; debe reconciliarse con fecha operativa local y pruebas de cambio de día/zona.
+- El flujo de reservas usa parseo de fecha/hora en formato local y la lógica de expiración de cupos construye Date a partir de la fecha/hora sin una política de zona explícita; se mantiene la brecha UTC/local, sin declarar un defecto runtime probado.
+- handleGetDivisionTechniciansCount devuelve capacidad fallback de cuatro técnicos si la hoja está vacía y fallback cuatro si no hay fecha; la lista real por sector también puede quedar en fallback cuando no hay registros. Esto puede presentar capacidad ficticia, ya registrado en GOS-RV-007/008/030/032/036; no se crea ticket duplicado.
+- handleAutoAssignTechnical y handleLunchAndRescheduling mantienen escrituras/configuración y reprogramación acopladas al monolito. La revisión confirma dependencia de sectores, calendario y eventos de estado; requiere prueba de idempotencia, elegibilidad y zona horaria.
+- getOrders continúa ejecutando expiración de borradores y actualización de retrasos como efectos laterales de consulta, ya registrados en GOS-RV-065 y subtareas de continuidad.
+
+Clasificación: hallazgos existentes revalidados, no se crean duplicados. Inspección estática solamente; no prueba navegador/Apps Script, ni certifica datos de runtime. Gate 0 continúa abierto; F-33 no liberado.
+================================================================================
