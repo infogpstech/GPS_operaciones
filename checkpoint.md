@@ -2259,3 +2259,8 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - CI run 46701677962, commit ee5c457cbdf7eb0407c90f710201d7a58cedcf2b: SUCCESS, 42/42 PASS, 0 FAIL, 0 skipped.
 - Code Review aprobado; diff contra respaldo confirma un test y documentación, sin cambios productivos.
 - Riesgo: estado parcial persistente y respuesta success sin reparar; caracterizado en mock, no probado en Sheets real.
+
+
+## Implementación — F33-CONFIG-09/10
+- Tests añadidos para valor duplicado con primer valor vacío y para exclusión de filas inactivas.
+- Respaldo test: blob e1b16b59331cde90456e21c042a2f2e92b8f29cd. CI/Code Review pendientes; sin cambios productivos.

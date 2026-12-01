@@ -384,3 +384,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## F33-SEED-08 — verificado (2026-12-01)
 - CI run 46701677962: 42/42 PASS; Code Review aprobado tras revisar diff y respaldo. Solo test/documentación, sin cambios productivos.
+
+
+## F33-CONFIG-09/10 — valores duplicados y estado (2026-12-01)
+- Tests mock añadidos para comportamiento de claves duplicadas con valor vacío y filtro de filas inactivas. CI/Review pendientes.

@@ -381,3 +381,28 @@ test('runtime characterization: getSystemConfig does not retry bootstrap after c
   assert.equal(env.gos.getSheetByName('Prioridades'), null);
   assert.equal(env.gos.getSheetByName('Sectores'), null);
 });
+
+test('runtime characterization: getSystemConfig overwrites a falsy first duplicate value', () => {
+  const env = createAppsScriptEnvironment(core);
+  const config = env.gos.insertSheet('Configuracion');
+  config.appendRow(['Categoría', 'Clave', 'Valor', 'Estado']);
+  config.appendRow(['Sistema', 'MultiValue', '', 'Activo']);
+  config.appendRow(['Sistema', 'MultiValue', 'second', 'Activo']);
+
+  const result = env.context.handleGetSystemConfig();
+  assert.equal(result.status, 'success');
+  assert.equal(result.data.Sistema.MultiValue, 'second');
+});
+
+test('runtime characterization: getSystemConfig excludes inactive configuration rows', () => {
+  const env = createAppsScriptEnvironment(core);
+  const config = env.gos.insertSheet('Configuracion');
+  config.appendRow(['Categoría', 'Clave', 'Valor', 'Estado']);
+  config.appendRow(['Sistema', 'EnabledValue', 'visible', 'Activo']);
+  config.appendRow(['Sistema', 'DisabledValue', 'hidden', 'Inactivo']);
+
+  const result = env.context.handleGetSystemConfig();
+  assert.equal(result.status, 'success');
+  assert.equal(result.data.Sistema.EnabledValue, 'visible');
+  assert.equal(Object.hasOwn(result.data.Sistema, 'DisabledValue'), false);
+});
