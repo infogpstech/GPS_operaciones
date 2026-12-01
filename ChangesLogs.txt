@@ -118,3 +118,15 @@
 - Se documentó que los triggers instalables reales y clientes externos no están verificados; no se creó ningún trigger ni se retiró ninguna acción.
 - Solo documentación. Sin cambios en handlers, frontend, router, mocks o pruebas; sin datos reales ni despliegue Apps Script.
 - GOS-DATA-33 queda DISEÑO COMPLETADO; implementación bloqueada por Gate 0/F-33.
+
+
+## [2026-12-01] — GOS-DATA-34 auditoría de fronteras de persistencia
+- Nuevo expediente auditoria_fronteras_persistencia_servicios_GOS_DATA34_2026-12-01.md.
+- Se rastrearon accesos directos Sheets/Drive y llamadas routeAction; GOS_CORE concentra persistencia operativa actual.
+- H-132: Database read methods usan FindOrCreate y pueden crear hojas.
+- H-133: Users externo y Usuarios local sin esquema crean una fuente inconsistente.
+- H-134: RootFolderId de Configuracion puede redirigir la creación de carpetas.
+- H-135: API config conserva servicios GPSpedia heredados; main usa GOS_CORE, AUTH/login y CATALOG/getCatalogData.
+- CATALOG/Legacy se clasifican fuera del SchemaRegistry GOS.
+- Se marcaron como supersedidos los bloqueos históricos de autenticación avanzada de servidor que contradicen Instrucciones.md vigente.
+- Solo documentación; sin pruebas nuevas, sin cambios productivos y sin despliegue Apps Script.

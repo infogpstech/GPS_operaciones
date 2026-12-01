@@ -124,3 +124,15 @@
 - Se diseñaron claves idempotentes, tratamiento de fallos parciales, locks solo en comandos, propiedad única por servicio y transición por adaptadores.
 - Sin cambios de código, pruebas, mocks, datos reales ni despliegues. Gate 0/F-33 sigue bloqueando implementación.
 - Siguiente: continuar el cierre de Gate 0/F-33 y verificar triggers/clientes externos antes de migrar.
+
+
+## GOS-DATA-34 — fronteras de persistencia y servicios (2026-12-01)
+- GOS_CORE en services/gos/gos-core.js es el backend GOS actual que concentra accesos directos a Sheets/Drive; el resto del frontend inspeccionado usa routeAction.
+- H-132: Database.getTableValues/getColHeaders invocan findOrCreateSheet y pueden crear hojas en lectura.
+- H-133: GOS aún consulta Users externo de GPSpedia y lockSlot intenta leer Usuarios local sin encabezados; falta fuente única GOS.
+- H-134: handleGetOrCreateOrderFolder permite override de RootFolderId desde Configuracion; la norma exige raíz estructural no redirigible.
+- H-135: api-config conserva servicios AUTH/WRITE/USERS/FEEDBACK; main.js llama AUTH/login una vez, CATALOG/getCatalogData una vez y GOS_CORE 60 veces.
+- CATALOG y Legacy no se incorporan al SchemaRegistry GOS. Su código de persistencia pertenece a servicios externos/heredados.
+- Las tareas históricas de autenticación de servidor, sesión firmada, RBAC en backend y KDF costoso están supersedidas por la política normativa vigente. No añadir esas capas.
+- Correctivos: GOS-DATA-35 read-only; GOS-DATA-36 Users/Credenciales; GOS-DATA-37 destino Drive; GOS-DATA-38 route AUTH/servicios legacy; GOS-DATA-39 etiqueta de prueba.
+- No se modificó código ni se ejecutó Google runtime/Beta.

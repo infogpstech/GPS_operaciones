@@ -169,3 +169,19 @@
 - Revisión manual final: los documentos se limitan a diseño y trazabilidad; no hay cambios de producción, frontend, router, tests, mocks ni configuración de despliegue.
 - No se ejecutó CI nueva porque el workflow `gos-static-audit` solo se activa por cambios en código, tests, package o workflow; los cambios de esta tarea son exclusivamente documentación. No se declara una prueba que no se ejecutó.
 - Próxima puerta: Gate 0/F-33. No iniciar migración QUERY/COMMAND hasta completar esquema, IDs, relaciones, seeds, ownership, coordinación y pruebas aisladas.
+
+
+## GOS-DATA-34 — auditoría de fronteras de persistencia completada (2026-12-01)
+
+- HEAD real de partida: 8c220cdbfe9234ee79cdba784889dafeeffa2f8c en `v1_work`; `main`: `be1d051e85f2eb296171e88a5b08a6b9144b5dec`. Comparación previa: 700 commits adelante, 0 detrás.
+- Expediente: `auditoria_fronteras_persistencia_servicios_GOS_DATA34_2026-12-01.md`.
+- H-132: Database.getTableValues/getColHeaders usan FindOrCreate; lecturas pueden crear pestañas.
+- H-133: Usuarios se consulta desde Users externo y desde Usuarios local sin esquema.
+- H-134: RootFolderId de Configuracion puede prevalecer sobre la raíz estructural de Drive; destino real no comprobado.
+- H-135: api-config conserva servicios heredados; main.js tiene 62 routeAction: 60 GOS_CORE, 1 AUTH/login, 1 CATALOG/getCatalogData.
+- CATALOG y Legacy se excluyen del esquema GOS. No se inspeccionaron deployments reales.
+- Se identificó contradicción en static-audit.test.js: etiqueta como riesgo la ausencia de sesión validada, aunque Instrucciones.md vigente la acepta. Saneamiento test-only GOS-DATA-39 pendiente.
+- Los requisitos antiguos de sesión firmada/middleware/RBAC/KDF costoso quedan supersedidos por la política vigente; no son bloqueos de F-33. Migración de Users y separación de servicios siguen pendientes.
+- Sin cambios de código, tests ni configuración; no Google runtime, no Beta, no despliegue.
+- Documentos actualizados: Auditoria.txt, tareas_pendientes.txt, Instrucciones.txt, ChangesLogs.txt, contexto_personal_GOS.md y arquitectura_estructura_GOS.md.
+- Próximo: GOS-DATA-35 — diseñar y caracterizar un acceso read-only que no cree hojas, sin implementar todavía antes de cerrar sus contratos F-33.

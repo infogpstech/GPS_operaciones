@@ -401,3 +401,26 @@ Verificación:
 
 Dictamen: GOS-DATA-33 DISEÑO COMPLETADO. IMPLEMENTACIÓN BLOQUEADA POR GATE 0/F-33.
 ================================================================================
+
+
+================================================================================
+AUDITORÍA GOS-DATA-34 — FRONTERAS DE PERSISTENCIA Y SERVICIOS (2026-12-01)
+================================================================================
+Solicitud recibida: «Continua».
+Se contrastó HEAD de v1_work y main. v1_work partió de 8c220cdbfe9234ee79cdba784889dafeeffa2f8c; main se mantuvo en be1d051e85f2eb296171e88a5b08a6b9144b5dec. El árbol contiene 136 entradas.
+
+Cobertura estática: se inspeccionaron los archivos activos main.js, Utilidades/api-config.js, Utilidades/helpers.js, Motores de negocio/*, services/gos/gos-core.js, services/gos/despachador.js, Interfaces/HTML/portal.html, index.html, portal.html, migracion.html, service-worker.js; además services/GPSpedia/catalog.js y módulos Legacy relevantes. No se inspeccionaron deployments reales.
+
+Hallazgos:
+1. H-132 — Database.getTableValues/getColHeaders delegan en findOrCreateSheet. Lecturas nominales pueden crear hojas; la capa genérica no valida contratos F-33.
+2. H-133 — getGpsPediaUsersSheet usa Users externo; lockSlot lee Usuarios local sin headers y espera Nombre_Usuario/Sector. Fuente de identidad inconsistente.
+3. H-134 — handleGetOrCreateOrderFolder prioriza RootFolderId desde Configuracion sobre CONFIG.ROOT_FOLDER_ID. La norma exige raíz estructural confiable. No se comprobó el valor efectivo de Script Properties ni Drive.
+4. H-135 — API config conserva servicios AUTH/CATALOG/WRITE/USERS/FEEDBACK/GOS_CORE. main.js: 62 routeAction (60 GOS_CORE, 1 AUTH/login, 1 CATALOG/getCatalogData); no hay llamadas literales a WRITE/USERS/FEEDBACK en main.js.
+5. CATALOG y Legacy tienen código de persistencia propio, pero se excluyen del esquema GOS. GOS consume CATALOG exclusivamente en modo lectura; no se declara que deployments Legacy estén activos.
+6. Los requisitos históricos de sesión firmada, middleware, RBAC de servidor, KDF costoso y validación remota repetida contradicen la política vigente de Instrucciones.md. Deben marcarse supersedidos, no ejecutarse ni bloquear F-33. La integridad estructural de datos sigue siendo obligatoria.
+7. tests/gos/static-audit.test.js denomina “baseline risk marker” a la ausencia de sesión validada en doPost, aunque la política actual lo acepta. Renombrar el caso en GOS-DATA-39 sin cambiar comportamiento productivo.
+
+Se derivan GOS-DATA-35 a GOS-DATA-39 con criterios en el expediente de auditoría. No se duplican los hallazgos previos H-131 ni GOS-RV-045; H-132 amplía la propiedad del wrapper Database.
+
+Dictamen: GOS-DATA-34 completada como auditoría estática. Sin cambios productivos, sin escrituras reales, sin pruebas Beta ni despliegue.
+================================================================================

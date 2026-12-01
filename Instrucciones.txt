@@ -86,3 +86,18 @@ Continua
 - No se modificaron handlers, frontend, router, pruebas ni mocks. Sin acceso a datos reales ni despliegue Apps Script.
 - Implementación pendiente de Gate 0/F-33 y verificación de triggers/clientes externos.
 ================================================================================
+
+
+================================================================================
+SOLICITUD DE CONTINUIDAD — GOS-DATA-34 (2026-12-01)
+================================================================================
+Continua
+================================================================================
+
+## Cierre de GOS-DATA-34
+- Expediente: auditoria_fronteras_persistencia_servicios_GOS_DATA34_2026-12-01.md.
+- Auditoría estática de fronteras Sheets/Drive, Database wrapper, rutas API, Users externo, destino Drive y código Legacy/CATALOG.
+- H-132 a H-135 registrados; correctivos GOS-DATA-35 a GOS-DATA-39 añadidos.
+- Se aclaró que tareas históricas que exigen middleware/sesión/RBAC de servidor/KDF costoso están supersedidas por la política vigente del 2026-12-01.
+- Sin cambios de código, tests, configuración, datos reales ni despliegue Apps Script.
+================================================================================

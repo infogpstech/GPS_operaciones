@@ -240,3 +240,16 @@ El detalle de columnas, relaciones candidatas, defectos de IDs, inicialización,
 **Conciliación:** 17 tablas en initializeSystem + 24 nombres literales de findOrCreateSheet, con 13 nombres compartidos = 28 nombres distintos en la unión. 4 tablas del inicializador se procesan por el bucle dinámico y 11 tablas usadas por llamadas literales no aparecen en el inicializador.
 
 **Estado:** inventario estático actualizado; contrato F-33 y verificación runtime continúan pendientes.
+
+
+## 14. Revalidación de fronteras de persistencia — GOS-DATA-34 (2026-12-01)
+
+- El backend GOS actual con acceso directo a Sheets/Drive está concentrado en `services/gos/gos-core.js`; `services/gos/despachador.js`, los motores y el frontend inspeccionados no abren directamente recursos Google.
+- El portal operativo usa `routeAction` hacia GOS_CORE.
+- La capa Database de gos-core no es read-only: `getTableValues` y `getColHeaders` llaman `findOrCreateSheet`; pueden crear pestañas desde una lectura.
+- GOS aún usa la hoja externa Users para cuentas y tiene un acceso local a Usuarios sin encabezados en lockSlot. No se debe incorporar ninguna de estas fuentes al esquema final sin contrato y migración aprobados.
+- `Utilidades/api-config.js` conserva servicios heredados. En `main.js` se localizaron 60 llamadas GOS_CORE, una AUTH/login y una CATALOG/getCatalogData. CATALOG es la única integración GPSpedia permitida y debe ser read-only desde GOS.
+- `services/GPSpedia/catalog.js` y `Legacy/*` tienen persistencia propia; se excluyen del SchemaRegistry GOS y no se deben modificar como parte de migraciones GOS.
+- `handleGetOrCreateOrderFolder` puede tomar RootFolderId de Configuracion operativa. La raíz Drive debe ser estructural y no redirigible por parámetros operativos; la configuración efectiva no se verificó.
+- Los deployments externos/Legacy no se inspeccionaron; la presencia de código versionado no demuestra que estén activos.
+- H-132 a H-135 y correctivos GOS-DATA-35..39 quedan registrados en el expediente de auditoría y tareas pendientes.

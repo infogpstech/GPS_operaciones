@@ -2557,3 +2557,33 @@ Siguiente paso:
 - No implementar los contratos todavía.
 - Continuar con el cierre de Gate 0/F-33: SchemaRegistry, IDs, relaciones, seeds aprobadas, ownership, coordinación entre servicios, triggers reales y pruebas contractuales aisladas.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-34 — AUDITORÍA DE FRONTERAS DE PERSISTENCIA Y SERVICIOS (2026-12-01)
+================================================================================
+Estado: AUDITORÍA ESTÁTICA COMPLETADA; CORRECTIVOS REGISTRADOS.
+Prioridad: ALTA — Gate 0/F-33, antes de SchemaRegistry y migraciones.
+
+Objetivo:
+Rastrear accesos a Sheets/Drive fuera de gos-core.js, distinguir backend GOS de CATALOG/Legacy, comprobar rutas frontend/API y conciliar tareas históricas de seguridad con la política vigente.
+
+Hallazgos:
+- H-132: Database.getTableValues y getColHeaders llaman findOrCreateSheet; las lecturas pueden crear hojas. Los wrappers mutadores tampoco validan esquema, IDs, relaciones ni idempotencia.
+- H-133: GOS mantiene dependencia de Users externo de GPSpedia, mientras lockSlot intenta leer una hoja local Usuarios sin esquema. No existe fuente única GOS.
+- H-134: handleGetOrCreateOrderFolder permite que RootFolderId de Configuracion operativa prevalezca sobre la raíz estructural; destino real/Script Properties no verificados.
+- H-135: Utilidades/api-config.js conserva AUTH, WRITE, USERS y FEEDBACK además de CATALOG/GOS_CORE. main.js realiza 62 llamadas routeAction: 60 GOS_CORE, 1 AUTH/login y 1 CATALOG/getCatalogData.
+- services/GPSpedia/catalog.js y Legacy/* tienen persistencia propia, pero no forman parte del esquema GOS; no confundirlos con writers de GOS.
+- Los requisitos históricos de middleware, sesión firmada, RBAC de servidor, KDF costoso y validaciones remotas repetidas quedan SUPERSEDIDOS POR POLÍTICA VIGENTE 2026-12-01. No borrar historial ni implementarlos como bloqueos.
+
+Correctivos derivados:
+- GOS-DATA-35: repositorio read-only sin FindOrCreate.
+- GOS-DATA-36: Usuarios/Credenciales GOS y migración reversible desde Users externo.
+- GOS-DATA-37: destino Drive estructural no redirigible desde Configuracion operativa.
+- GOS-DATA-38: migración AUTH/login a GOS-Auth y retirada gradual de servicios heredados.
+- GOS-DATA-39: corregir la etiqueta de la prueba estática de sesión para alinearla con la política vigente.
+
+Restricciones cumplidas:
+Sin cambios de código/configuración/tests, sin accesos a Google, sin recursos reales, sin pruebas Beta ni despliegue Apps Script. main intacta.
+Expediente: auditoria_fronteras_persistencia_servicios_GOS_DATA34_2026-12-01.md
+================================================================================
