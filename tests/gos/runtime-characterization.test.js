@@ -1214,3 +1214,53 @@ test('data integrity characterization: getOvertimeReport appends a duplicate whe
   assert.equal(report.rows[2][0], '2026-12');
   assert.equal(report.rows[2][1], 'Tech A');
 });
+
+
+test('data integrity characterization: checkAndUpdateJobDelays uses the scheduled-time fallback when history columns are reordered', () => {
+  const env = createAppsScriptEnvironment(core);
+  class FixedDate extends Date {
+    constructor(...args) {
+      if (args.length === 0) super('2026-12-01T19:00:00Z');
+      else super(...args);
+    }
+  }
+  env.context.Date = FixedDate;
+
+  const orders = env.gos.insertSheet('Ordenes');
+  orders.appendRow(['ID', 'Fecha', 'Hora', 'Tipo Trabajo', 'Observaciones', 'Estado', 'Técnico Asignado']);
+  orders.appendRow(['OI-1', '2026-12-01', '08:00', 'Instalación', '', 'Instalando', 'Tech A']);
+
+  const history = env.gos.insertSheet('Historial_Estados');
+  history.appendRow(['Estado Nuevo', 'Fecha', 'Hora', 'OrdenID', 'Estado Anterior', 'Usuario', 'Observaciones']);
+  history.appendRow(['Instalando', '2026-12-01', '18:30', 'OI-1', 'Pendiente', 'Tech A', '']);
+
+  env.context.checkAndUpdateJobDelays();
+
+  assert.equal(orders.rows[1][5], 'Trabajo retrasado');
+  const notifications = env.gos.getSheetByName('Notificaciones');
+  assert.equal(notifications.getLastRow(), 2);
+});
+
+test('data integrity characterization: checkAndUpdateJobDelays uses the recorded start event when history columns are canonical', () => {
+  const env = createAppsScriptEnvironment(core);
+  class FixedDate extends Date {
+    constructor(...args) {
+      if (args.length === 0) super('2026-12-01T19:00:00Z');
+      else super(...args);
+    }
+  }
+  env.context.Date = FixedDate;
+
+  const orders = env.gos.insertSheet('Ordenes');
+  orders.appendRow(['ID', 'Fecha', 'Hora', 'Tipo Trabajo', 'Observaciones', 'Estado', 'Técnico Asignado']);
+  orders.appendRow(['OI-1', '2026-12-01', '08:00', 'Instalación', '', 'Instalando', 'Tech A']);
+
+  const history = env.gos.insertSheet('Historial_Estados');
+  history.appendRow(['Fecha', 'Hora', 'OrdenID', 'Estado Anterior', 'Estado Nuevo', 'Usuario', 'Observaciones']);
+  history.appendRow(['2026-12-01', '18:30', 'OI-1', 'Pendiente', 'Instalando', 'Tech A', '']);
+
+  env.context.checkAndUpdateJobDelays();
+
+  assert.equal(orders.rows[1][5], 'Instalando');
+  assert.equal(env.gos.getSheetByName('Notificaciones'), null);
+});

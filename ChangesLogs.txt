@@ -75,3 +75,9 @@
 - Code Review aprobado; dos pruebas mock de Historial_Estados y Reporte_Horas_Extras. Sin cambios productivos.
 - H-127 caracterizado; correctivo F-33/query-command pendiente.
 - Siguiente auditoría: GOS-DATA-31 (checkAndUpdateJobDelays).
+
+
+
+## [2026-12-01] — GOS-DATA-31 / H-128
+- Investigación de invocador y dos pruebas mock con tiempo controlado para el uso de Historial_Estados en checkAndUpdateJobDelays.
+- Se caracteriza falso retraso y escritura de notificación ante columnas reordenadas. Sin cambios productivos; CI/Review pendientes.

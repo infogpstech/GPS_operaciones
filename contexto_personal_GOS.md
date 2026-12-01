@@ -76,3 +76,9 @@
 - CI 46729634298: 78/78 PASS; Pages 46729630085 SUCCESS. Code Review aprobado.
 - Dos pruebas mock caracterizan Historial_Estados y Reporte_Horas_Extras con encabezados reordenados. Sin cambios productivos ni datos reales.
 - Próxima tarea GOS-DATA-31: checkAndUpdateJobDelays, lectura posicional del historial y efectos secundarios.
+
+
+
+## GOS-DATA-31 — H-128
+- checkAndUpdateJobDelays se invoca desde handleGetOrders; se añadieron dos pruebas con FixedDate para demostrar falso retraso por historial reordenado y comportamiento canónico.
+- Sin cambios productivos ni acceso a datos reales. Respaldo runtime test: 4e7c86fc113bba4229ac291810bca7c573e09f72.

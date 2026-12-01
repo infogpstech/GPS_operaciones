@@ -97,3 +97,11 @@
 - Code Review y comparación aprobados. Dos pruebas mock confirman errores por columnas reordenadas en Historial_Estados y Reporte_Horas_Extras.
 - Sin cambios productivos, despliegue Apps Script ni acceso a datos reales. H-127 caracterizado, no corregido.
 - Siguiente: GOS-DATA-31 — checkAndUpdateJobDelays y su lectura posicional del historial, fallback de inicio y efectos sobre Ordenes/Notificaciones.
+
+
+
+## GOS-DATA-31 — H-128, caracterización test-only añadida
+- Se rastreó checkAndUpdateJobDelays hasta su único invocador literal: handleGetOrders; la consulta puede escribir estado, historial y notificaciones.
+- Dos pruebas pareadas con reloj VM fijo: historial reordenado provoca falso retraso por fallback a hora programada; historial canónico reconoce el evento real y no marca retraso.
+- Respaldo previo runtime test: 4e7c86fc113bba4229ac291810bca7c573e09f72.
+- CI/Code Review pendientes; sin cambios productivos ni datos reales.

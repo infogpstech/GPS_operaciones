@@ -2415,3 +2415,15 @@ Criterios de aceptación:
 3. Inventario de invocadores y efectos secundarios relacionados.
 4. CI, comparación con respaldo y Code Review aprobados.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-31 — INVESTIGACIÓN ESPECÍFICA Y PRUEBAS H-128 (2026-12-01)
+================================================================================
+- Se rastreó el único invocador literal de checkAndUpdateJobDelays: handleGetOrders (services/gos/gos-core.js, alrededor de línea 555). Por tanto, la lectura getOrders ejecuta mantenimiento de retrasos antes de devolver los datos y puede escribir en Ordenes, Historial_Estados y Notificaciones.
+- El handler consulta Historial_Estados con índices fijos 2/4/0/1 para OrdenID/Estado Nuevo/Fecha/Hora. Si no encuentra evento de inicio, usa Fecha/Hora programadas de Ordenes como fallback.
+- Con fecha/hora programada 08:00, evento real 18:30 y evaluación controlada a las 19:00, una instalación de 120 minutos no debería exceder el tiempo si se reconoce el evento real (30 minutos). Al reordenar historial, el handler no reconoce el ID y usa 08:00, marcando retraso por 660 minutos.
+- Se utiliza FixedDate solo dentro del contexto VM de las pruebas para hacer determinista el tiempo; no se modifica la implementación de producción ni el reloj del entorno.
+- Se añaden dos pruebas pareadas: historial reordenado activa falsamente Trabajo retrasado y crea Notificaciones; historial canónico reconoce el evento y no altera el estado.
+- El test no certifica triggers instalables, periodicidad ni comportamiento del deployment Apps Script. No se accede a datos reales.
+================================================================================
