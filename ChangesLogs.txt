@@ -238,3 +238,8 @@
 - Auditoría estática de relaciones OI/OT/Recepción/Historial y Usuario/Sector.
 - Test mock de cardinalidad, inconsistencias, VIN y duplicidad normalizada.
 - No cambios productivos ni operaciones Google reales; Gate 0/F-33 sigue bloqueado.
+
+
+## [2026-12-01] — GOS-DATA-45 matriz mock
+- Matriz de aceptación pre-gate y test de selector contradictorio/ambiguo.
+- Sin cambio productivo, datos reales, bootstrap o deployment. CI pendiente.
