@@ -1434,3 +1434,11 @@ Las versiones previas íntegras se conservan como blobs Git en el HEAD padre c63
 - Archivo: Auditoria.txt.
 - Alcance: documentar evidencia estática de F-40, consumidores OI/OT, firma/entrega, recepción, creación OT, LockService, reprogramación, métricas, lecturas con efectos y RBAC/usuarios. Sin cambios funcionales.
 - Code review documental: se conservaron hallazgos previos y referencias H-/GOS-RV- existentes para evitar duplicados; se corrigió la interpretación del lock global en doPost.
+
+
+### Registro de commit — subtareas de continuidad Gate 0
+- Commit: d27bbc18b428b2866d65ed3f79cfe4041c2b1a93.
+- Mensaje: docs(gos): register Gate 0 continuation tasks.
+- Rama: v1_work.
+- Archivo: tareas_pendientes.txt.
+- Alcance: desglosar inventario de consumidores OI/OT, matriz RBAC/usuarios, diseño contextual F-40 e idempotencia/efectos laterales. Son subtareas vinculadas a GOS-RV-/H- existentes, no duplicados ni cierres.
