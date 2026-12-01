@@ -2567,3 +2567,10 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Si Configuracion ya tiene datos, omite initializeSystem aunque falten otras hojas; el resultado puede usar defaults de turnos y cantidad de técnicos.
 - Se añaden dos pruebas runtime por doPost: workbook vacío con bootstrap/retry idempotente; Configuracion poblada con sistema incompleto y sin bootstrap.
 - Cambios test-only y documentación de tarea; sin cambios en backend productivo ni datos reales. CI/Review pendientes.
+
+
+## GOS-DATA-26 — corrección de expectativa de prueba
+- CI inicial 46726014971: 63/64 PASS; una falla por expectativa de 17 hojas.
+- La consulta crea Configuracion antes de invocar initializeSystem, que añade otras 17; el total correcto es 18.
+- Se corrigen solo las dos expectativas del test nuevo (primera consulta y reintento); test standalone initializeSystem conserva su expectativa previa de 17.
+- Reejecutar CI; no hay cambios en código productivo.

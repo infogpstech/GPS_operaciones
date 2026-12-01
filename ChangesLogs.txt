@@ -1429,3 +1429,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 ## [2026-12-01] — GOS-DATA-26 / H-123 getAgendaConfig
 - Añadidas dos pruebas runtime mock para bootstrap condicional al consultar agenda y comportamiento con Configuracion ya poblada.
 - Se registra la tarea F-33 para separar lectura e inicialización controlada. Sin cambios productivos.
+
+
+## [2026-12-01] — GOS-DATA-26 ajuste test
+- CI inicial 46726014971: 63/64; expectativa corregida de 17 a 18 hojas por la creación previa de Configuracion. Sin cambios productivos.

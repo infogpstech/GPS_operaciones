@@ -2774,3 +2774,9 @@ Riesgo: una acción nombrada como consulta tiene efectos de escritura condiciona
 Alcance: solo caracterización mock. No se modificó handleGetAgendaConfig, handleGetSystemConfig, initializeSystem ni datos reales.
 Correctivo pendiente F-33: separar lectura e inicialización controlada, versionar esquema, asegurar idempotencia y validar consumidores antes de retirar compatibilidad.
 ================================================================================
+
+
+GOS-DATA-26 — corrección de prueba:
+- CI 46726014971 falló únicamente porque el test nuevo esperaba 17 hojas.
+- Revisión del flujo confirma 18: Configuracion creada por handleGetSystemConfig + 17 hojas de initializeSystem.
+- Se actualiza expectativa de ambas comprobaciones del test nuevo; el código productivo no cambia.

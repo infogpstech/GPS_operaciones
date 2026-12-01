@@ -880,7 +880,7 @@ test('data integrity characterization: getAgendaConfig initializes the system as
   assert.equal(first.status, 'success');
   assert.deepEqual(first.data.turnos, ['08:00', '10:00', '13:00', '15:00']);
   assert.equal(first.data.cantidadTecnicos, 4);
-  assert.equal(env.gos.getSheets().length, 17);
+  assert.equal(env.gos.getSheets().length, 18);
   assert.equal(env.gos.getSheetByName('Configuracion').getLastRow(), 9);
   assert.equal(env.gos.getSheetByName('Sectores').getLastRow(), 6);
   assert.equal(env.gos.getSheetByName('Usuarios_Sectores').getLastRow(), 4);
@@ -889,7 +889,7 @@ test('data integrity characterization: getAgendaConfig initializes the system as
 
   const second = JSON.parse(env.context.doPost(request).getContent());
   assert.equal(second.status, 'success');
-  assert.equal(env.gos.getSheets().length, 17);
+  assert.equal(env.gos.getSheets().length, 18);
   assert.equal(env.gos.getSheetByName('Configuracion').getLastRow(), 9);
   assert.equal(env.gos.getSheetByName('Sectores').getLastRow(), 6);
   assert.equal(env.lockState.acquired, 2);
