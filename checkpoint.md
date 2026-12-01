@@ -1725,3 +1725,8 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - No se modificó código funcional; no se ejecutaron pruebas de navegador/mocks, endpoints, Apps Script ni despliegues.
 - Gate 0/F-33 permanece BLOQUEADO.
 - Próximo paso: completar clasificación de consumidores API en archivos restantes y conciliar los hallazgos de XSS con las tareas GOS-RV-004/GOS-RV-084 existentes; preparar pruebas locales negativas y continuar revalidación histórica.
+
+
+## Registro de commit — contexto personal GOS (2026-12-01)
+- Actualizado `contexto_personal_GOS.md` con la continuidad de esta sesión y el siguiente paso; commit de contexto: `eb0f8a4e55402108937bde124f3d71d1cd2b99f8`.
+- El registro se incorpora al checkpoint inmediatamente después del commit de contexto. Sin cambios funcionales ni pruebas runtime.
