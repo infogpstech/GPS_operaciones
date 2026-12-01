@@ -2343,3 +2343,8 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - CI run 46704956241, commit a9b238db0c16bda49ff715080fc3ed9c895529e3: SUCCESS, 51/51 PASS, 0 FAIL, 0 skipped.
 - Code Review aprobado; diff cotejado con respaldo, solo test/documentación.
 - updateUserSector modifica asignación sin requestor/token; exposición del deployment no comprobada. Sin cambios productivos.
+
+
+## Implementación — GOS-DATA-18
+- Test de caracterización confirma que saveVehicleReception responde success y crea recepción para orderId inexistente y técnico no registrado.
+- Respaldo test: blob af1b60efad447a3b2dab665355ba2b1f1c4739f0. CI/Review pendientes; sin cambios productivos.

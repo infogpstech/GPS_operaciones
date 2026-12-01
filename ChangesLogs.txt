@@ -1295,3 +1295,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## [2026-12-01] — GOS-AUTH-17 verificado
 - CI run 46704956241: SUCCESS, 51/51 PASS. Code Review aprobado; se confirma escritura de sector sin identidad en handler. Sin cambios productivos.
+
+
+## [2026-12-01] — GOS-DATA-18 recepción huérfana
+- Añadido test para recepción con orden inexistente y técnico autodeclarado. CI pendiente; sin cambios productivos.

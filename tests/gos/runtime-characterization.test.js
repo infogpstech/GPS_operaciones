@@ -528,3 +528,25 @@ test('security characterization: doPost updates a user sector without requestor 
   assert.equal(env.lockState.acquired, 1);
   assert.equal(env.lockState.released, 1);
 });
+
+test('security characterization: saveVehicleReception records a reception for a nonexistent order', () => {
+  const env = createAppsScriptEnvironment(core);
+  const request = {
+    postData: {
+      contents: JSON.stringify({
+        action: 'saveVehicleReception',
+        payload: { orderId: 'ORDER-NOT-FOUND', tecnico: 'Unverified Technician' }
+      })
+    }
+  };
+  const output = env.context.doPost(request);
+  const response = JSON.parse(output.getContent());
+  const receptions = env.gos.getSheetByName('RecepcionVehiculos');
+
+  assert.equal(response.status, 'success');
+  assert.equal(receptions.getLastRow(), 2);
+  assert.equal(receptions.rows[1][1], 'ORDER-NOT-FOUND');
+  assert.equal(receptions.rows[1][2], 'Unverified Technician');
+  assert.equal(env.lockState.acquired, 1);
+  assert.equal(env.lockState.released, 1);
+});

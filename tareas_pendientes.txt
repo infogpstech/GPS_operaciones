@@ -1880,3 +1880,8 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 - [IMPLEMENTADA — CI/REVIEW APROBADOS] Test confirma que doPost(updateUserSector) modifica la relación con solo username/sector, sin requestor/token/sesión.
 - CI run 46704956241, commit a9b238db0c16bda49ff715080fc3ed9c895529e3: SUCCESS; 51/51 PASS, 0 FAIL, 0 skipped.
 - Code Review aprobado; diff cotejado con respaldo, solo test/documentación. Acceso externo del deployment no verificado.
+
+
+[ GOS-DATA-18 — RECEPCIÓN SIN VALIDAR ORDEN NI TÉCNICO ]
+- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Test envía saveVehicleReception con orderId inexistente y técnico no registrado; el endpoint devuelve success y crea fila de recepción.
+- Riesgo: evidencia operativa huérfana/no vinculada a una orden existente, con identidad de técnico autodeclarada. Respaldo test: af1b60efad447a3b2dab665355ba2b1f1c4739f0.

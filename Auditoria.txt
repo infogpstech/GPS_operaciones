@@ -2332,3 +2332,14 @@ GOS-AUTH-17 — RESULTADO CI Y CODE REVIEW (2026-12-01)
 - Confirmado: doPost(updateUserSector) permite cambiar la relación sectorial enviando solo username y sector; el handler no exige identidad ni autorización.
 - Impacto externo depende del acceso del deployment, aún no verificado.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-18 — AUDITORÍA DE saveVehicleReception SIN VALIDAR ORDEN (2026-12-01)
+================================================================================
+- handleSaveVehicleReception valida únicamente presencia de orderId y tecnico. No confirma que exista la orden ni que el técnico esté registrado/asignado.
+- Inserta RecepcionVehiculos antes de comprobar resultado de handleUpdateOrderStatus; el resultado de actualización se ignora.
+- Test sintético invoca doPost con orderId='ORDER-NOT-FOUND' y tecnico='Unverified Technician'; responde success y crea una fila huérfana de recepción.
+- Hallazgo de integridad y atribución operativa. La exposición externa depende del deployment, aún no auditado.
+- Respaldo test: blob af1b60efad447a3b2dab665355ba2b1f1c4739f0. CI/Code Review pendientes. Sin cambios productivos.
+================================================================================
