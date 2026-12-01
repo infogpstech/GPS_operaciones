@@ -648,3 +648,12 @@ GOS-DATA-47 — CONTRATO SINTÉTICO DE VÍNCULOS RECEPCIÓN (2026-12-01)
 - Se conserva la distinción entre VIN duplicado y resolución por identificador; el modelo no intenta deducir relaciones por VIN.
 - No invoca handlers ni runtime de Apps Script; no modifica producción ni datos. CI pendiente/no verificada.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-48 — REVISIÓN DE USUARIOS/SECTORES (2026-12-01)
+================================================================================
+- Lectura estática de v1_work: handleGetUserSector usa primer registro activo por username normalizado; fallback Tecnicos y sector por defecto. handleUpdateUserSector actualiza primera coincidencia o agrega fila. handleDeleteUser compara Usuario en columna posicional 2 y actualiza estado por posiciones físicas.
+- Test mock: usernames duplicados normalizados (ambigüedad), sector inactivo, username vacío y caracterización de posiciones esperadas de columnas en delete.
+- Hallazgos estáticos, no runtime; no modifica código productivo, datos reales ni deployment. CI pendiente.
+================================================================================
