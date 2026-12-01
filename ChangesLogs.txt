@@ -423,3 +423,7 @@
 
 [2026-12-01] — inicio GOS-DATA-68
 - Auditoría detecta contador OT reservado antes de appendRow; se caracterizará fallo de inserción con contador consumido y OT ausente.
+
+
+[2026-12-01] — GOS-DATA-68 caracterización runtime
+- Añadida prueba de fallo appendRow OT tras reservar contador automático. API devuelve error, contador queda incrementado, no se crea OT y OI no cambia. Sin cambios productivos; CI pendiente.

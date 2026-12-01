@@ -345,3 +345,9 @@
 
 ## GOS-DATA-68 — siguiente auditoría
 - Caracterizar consumo del contador OT si falla appendRow en Ordenes_Trabajo antes de insertar la OT.
+
+
+## GOS-DATA-68 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data68-create-ot-append-failure-runtime.test.js. Inyecta fallo solo en appendRow de Ordenes_Trabajo después de reservar el ID automático.
+- Comprueba respuesta error, hoja OT sin fila de datos, contador incrementado, OI sin cambio, historial ausente y lock liberado.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.

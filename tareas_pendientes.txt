@@ -3226,3 +3226,9 @@ Restricciones: test-only; sin producción/mocks compartidos/recursos reales/Beta
 Criterios: inyección localizada, efectos separados, CI PASS y Code Review aprobado.
 Expediente: auditoria_fallo_append_OT_GOS_DATA68_2026-12-01.md.
 ================================================================================
+
+
+## GOS-DATA-68 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data68-create-ot-append-failure-runtime.test.js. Inyecta fallo solo en appendRow de Ordenes_Trabajo después de reservar el ID automático.
+- Comprueba respuesta error, hoja OT sin fila de datos, contador incrementado, OI sin cambio, historial ausente y lock liberado.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.

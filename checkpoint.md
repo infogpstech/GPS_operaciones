@@ -650,3 +650,9 @@
 ## GOS-DATA-68 — auditoría inicial
 - handleCreateOT incrementa contador antes de appendRow OT. Si falla el append, API error, OT ausente, OI sin cambio y contador consumido.
 - Expediente: auditoria_fallo_append_OT_GOS_DATA68_2026-12-01.md. Siguiente: test runtime con fallo localizado en appendRow OT.
+
+
+## GOS-DATA-68 — prueba runtime añadida (2026-12-01)
+- Test añadido: tests/gos/data68-create-ot-append-failure-runtime.test.js. Falla únicamente appendRow OT después de actualizar Counter_OT.
+- Assertions: respuesta error, OT solo con encabezado, contador 1001, OI Pendiente, historial ausente y LockService liberado.
+- Solo test nuevo y registros; sin cambios productivos ni mocks compartidos. CI pendiente.
