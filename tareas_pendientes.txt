@@ -2822,3 +2822,12 @@ DATA-43 — ENDURECIMIENTO DEL RESOLVER SINTÉTICO (2026-12-01)
 - Añadidos estados explícitos para referencias vacías, target sin ID, kind desconocido y snapshot malformado; se mantiene la resolución única/ambigua/no resuelta y el test de inmutabilidad.
 - CI no confirmada; no se afirma PASS.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-47 — PRUEBAS MOCK DE VÍNCULOS (2026-12-01)
+================================================================================
+- Commit 27af8b47dfe6e8e5358a2bdca09821a64fb9b826 añade tests/gos/data47-reception-link-contract.test.js.
+- Se modelan enlaces consistentes, OT inexistente, enlace contradictorio, OT opcional, OI faltante y duplicados en ID OI/OT.
+- No se afirma ejecución de tests. Sin acceso Sheets/Drive real, cambios de handlers o deployments.
+================================================================================
