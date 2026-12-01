@@ -508,3 +508,12 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 ## GOS-DATA-21 — test añadido (2026-12-01)
 - Test mock caracteriza la colisión de manualOtId entre OI diferentes: handleCreateOT agrega una segunda fila con el mismo ID OT.
 - CI/Review pendientes; no se modificó backend.
+
+
+## GOS-DATA-21 — validado (2026-12-01)
+- CI 46710274508: 55/55 PASS. Code Review y comparación aprobados; solo test de caracterización.
+- H-118 confirmado: manualOtId no se valida contra IDs ya usados en otras OI. Corrección F-33/FSM pendiente.
+
+## GOS-DATA-22 — auditoría (2026-12-01)
+- H-119: handleCreateOT compara OI_ID por índice físico 1; con columnas reordenadas no detecta la OT existente y puede insertar otra fila mal alineada.
+- Siguiente: test-only en mock, CI y revisión.

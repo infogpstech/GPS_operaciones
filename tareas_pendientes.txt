@@ -1916,7 +1916,7 @@ GOS-DATA-20 — CARACTERIZACIÓN DE CONSUMO DEL CONTADOR EN REINTENTO DE OT (202
 ================================================================================
 GOS-DATA-21 — CARACTERIZACIÓN DE ID MANUAL OT DUPLICADO (2026-12-01)
 ================================================================================
-- [AUDITORÍA COMPLETADA — TEST PENDIENTE] H-118: handleCreateOT no verifica unicidad de manualOtId antes de insertar una nueva OT.
+- [CARACTERIZACIÓN IMPLEMENTADA — CI/REVIEW APROBADOS; CORRECTIVO PENDIENTE] H-118: handleCreateOT no verifica unicidad de manualOtId antes de insertar una nueva OT.
 - Si el sistema está en modo manual y el ID proporcionado ya pertenece a otra OI, la búsqueda previa solo compara OI_ID; puede insertar una segunda fila con el mismo ID OT.
 - Alcance inmediato: test runtime con dos OI sintéticas y un ID OT manual ya existente. No modificar backend ni esquema F-33.
 - Dependencias: handleCreateOT, Ordenes (ID/VIN/Estado), Configuracion (OT_Auto_Numeration/OT_Generation_Method), Ordenes_Trabajo (ID/OI_ID), harness Apps Script.
@@ -1928,3 +1928,14 @@ GOS-DATA-21 — CARACTERIZACIÓN DE ID MANUAL OT DUPLICADO (2026-12-01)
 - Test runtime sintético crea dos OI, configura generación manual y demuestra que una segunda OI puede insertar un manualOtId ya utilizado por otra OT.
 - Se espera respuesta success y dos filas con ID OT-MANUAL-777.
 - Cambio test-only; CI/Code Review pendientes.
+
+================================================================================
+GOS-DATA-22 — CARACTERIZACIÓN DE DUPLICADO OT CON COLUMNAS REORDENADAS (2026-12-01)
+================================================================================
+- [AUDITORÍA COMPLETADA — TEST PENDIENTE] H-119: handleCreateOT detecta OT existente leyendo otData[i][1] en vez de usar el índice de OI_ID de getHeaderMap.
+- Si Ordenes_Trabajo conserva una estructura válida pero con columnas reordenadas (por ejemplo ID, Estado, OI_ID), la comparación consulta Estado, no OI_ID, y no reconoce la OT existente.
+- El appendRow posterior también escribe valores en orden físico fijo, por lo que el esquema reordenado puede recibir datos en columnas incorrectas.
+- Alcance inmediato: test runtime con hoja Ordenes_Trabajo preexistente y columnas reordenadas; no modificar backend ni esquema F-33.
+- Criterio: reproducir que el handler crea una OT adicional pese a existir otra para la misma OI; ejecutar CI, revisar diff y comparar contra respaldo.
+- Correctivo futuro: acceso por nombres canónicos/SchemaRegistry y migración de consumidores posicionales; depende de F-33.
+================================================================================

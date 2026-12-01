@@ -2466,3 +2466,27 @@ GOS-DATA-21 — IMPLEMENTACIÓN DE CARACTERIZACIÓN (2026-12-01)
 - Respaldo previo: blob del test en commit anterior (HEAD antes de este cambio).
 - CI y Code Review pendientes. Backend y recursos reales no modificados.
 ================================================================================
+
+================================================================================
+GOS-DATA-21 — RESULTADO CI Y CODE REVIEW (2026-12-01)
+================================================================================
+- Commit de test: d241a4c6c37bfd0ba73047ed799550c90f732157.
+- Respaldo previo: tests/gos/runtime-characterization.test.js blob 4b4309f41995a08a2aaacc1c106d0e1dfb7fbd61.
+- Diff revisado manualmente: un test sintético adicional y registros; sin cambios en services/gos/gos-core.js.
+- CI run 46710274508: SUCCESS, 55/55 PASS, 0 FAIL, 0 skipped; logs revisados. El caso de colisión manual pasa.
+- Code Review aprobado para caracterización test-only. H-118 confirmado en mock: se crean dos filas con el mismo ID OT para OI distintas.
+- Corrección de unicidad sigue pendiente de F-33/FSM; no se declara aceptable el comportamiento.
+================================================================================
+
+================================================================================
+GOS-DATA-22 — AUDITORÍA DE DUPLICADO OT CON COLUMNAS REORDENADAS (2026-12-01)
+================================================================================
+H-119 — handleCreateOT:
+- Archivo: services/gos/gos-core.js, función handleCreateOT.
+- El mapa oiHeaderMap se usa para localizar ID/VIN de Ordenes, pero la búsqueda de OT existente usa otData[i][1] en lugar de consultar la columna identificada como OI_ID.
+- findOrCreateSheet devuelve una hoja existente sin normalizar/reparar encabezados. Si Ordenes_Trabajo tiene encabezados reordenados, el índice físico 1 puede corresponder a Estado u otro campo.
+- La búsqueda de duplicado falla aunque exista una OT para la OI; luego appendRow escribe el registro en orden posicional fijo, pudiendo desalinear ID/OI_ID/Estado respecto de los encabezados.
+- Dependencias: Ordenes_Trabajo, getHeaderMap, findOrCreateSheet, Configuracion y handleUpdateOrderStatus.
+- Alcance autorizado: test mock para caracterizar la regresión ante columnas reordenadas. No modificar backend ni datos reales.
+- Criterio: demostrar que una OT existente no se detecta y se inserta una segunda; CI, Code Review y comparación contra respaldo.
+================================================================================

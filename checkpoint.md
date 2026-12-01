@@ -2429,3 +2429,14 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - El caso comprueba que la segunda llamada responde success y deja dos filas con ID OT-MANUAL-777.
 - Cambio exclusivo en tests/gos/runtime-characterization.test.js; sin cambios en services/gos/gos-core.js ni recursos reales.
 - Estado: CI/Code Review pendientes. Siguiente: verificar workflow, revisar diff y registrar resultado.
+
+
+## GOS-DATA-21 — cierre de caracterización (2026-12-01)
+- CI run 46710274508, commit d241a4c6c37bfd0ba73047ed799550c90f732157: SUCCESS, 55/55 PASS, 0 FAIL, 0 skipped.
+- Code Review y comparación aprobados: test-only contra respaldo 4b4309f41995a08a2aaacc1c106d0e1dfb7fbd61; sin cambios productivos.
+- H-118 confirmado: manualOtId repetido entre OI distintas produce ID OT duplicado. Corrección pendiente F-33/FSM.
+
+## GOS-DATA-22 — auditoría inicial (2026-12-01)
+- H-119: handleCreateOT busca OT existente usando índice físico fijo otData[i][1] en lugar del índice de columna OI_ID; reordenar columnas evita detectar la OT y puede provocar otra inserción/desalineación.
+- Registrado test de caracterización con columnas ID/Estado/OI_ID. No modificar backend ni esquema.
+- Siguiente: añadir prueba, ejecutar CI, revisar diff y actualizar checkpoint.
