@@ -1442,3 +1442,11 @@ Las versiones previas íntegras se conservan como blobs Git en el HEAD padre c63
 - Rama: v1_work.
 - Archivo: tareas_pendientes.txt.
 - Alcance: desglosar inventario de consumidores OI/OT, matriz RBAC/usuarios, diseño contextual F-40 e idempotencia/efectos laterales. Son subtareas vinculadas a GOS-RV-/H- existentes, no duplicados ni cierres.
+
+
+### Registro de commit — solicitud de continuidad
+- Commit: c763bae6662d8337575a71c6cef918fa71e27355.
+- Mensaje: docs(gos): register continuity session request.
+- Rama: v1_work.
+- Archivo: Instrucciones.txt.
+- Alcance: conservar la solicitud original de continuidad y registrar el alcance ejecutado y los bloqueos pendientes. Sin cambios funcionales.
