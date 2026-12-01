@@ -1585,3 +1585,26 @@ Actualización de tareas existentes (sin tickets duplicados):
 - GOS-RV-087/081: las doce acciones sin consumidor UI siguen expuestas en doPost; no asumir que son inaccesibles por no tener botón.
 - Gate 0/F-33 sigue BLOQUEADO. No se ejecutaron triggers, endpoints, Apps Script ni pruebas Beta.
 ================================================================================
+
+
+================================================================================
+F-33 — CONCILIACIÓN DEL INVENTARIO DE TABLAS Y COLUMNAS (2026-12-01)
+================================================================================
+Creado `inventario_esquema_tablas_columnas_GOS_F33_2026-12-01.md` y actualizado `arquitectura_estructura_GOS.md`.
+
+Corrección de conteo:
+- `initializeSystem()`: 17 definiciones.
+- Llamadas literales `findOrCreateSheet("...")`: 24 nombres únicos.
+- Intersección: 13; cuatro definiciones del inicializador se procesan mediante el bucle dinámico; once nombres literales no están declarados en initializeSystem.
+- Unión consolidada: 28 tablas/recursos, no 24. Es inventario estático, no prueba de pestañas reales.
+
+Brechas confirmadas:
+- 12 tablas no declaran ID propio o no tienen encabezados verificables; Log_Rendimiento reutiliza el ID de OI como ID de evento.
+- Usuarios local se crea sin encabezados pero lockSlot espera Nombre_Usuario/Sector; CRUD de cuentas sigue leyendo/escribiendo Users externo.
+- Ordenes_Archivo se crea sin encabezados y copia/elimina filas sin recuperación; Clientes, Notificaciones, Historial_Estados, Firmas_Tecnicos, Auditoria, Logs, Estadisticas, Reporte_Horas_Extras y Usuarios_Sectores carecen de ID propio.
+- 28 esquemas carecen de contrato de tipos, obligatoriedad, claves únicas, FK, retención y ownership.
+- BackupManager cubre 10 de 28 tablas y puede devolver éxito con fallos parciales.
+- Relaciones OI/OT/recepción/historial/técnicos/sectores/usuarios se almacenan principalmente por texto; no hay integridad referencial declarada.
+
+No se modifica código funcional ni se ejecutan inicializadores, mocks o recursos reales. GOS-RV-005/F-33 permanece BLOQUEADO.
+================================================================================

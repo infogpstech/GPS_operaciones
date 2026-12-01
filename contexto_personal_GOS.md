@@ -209,3 +209,11 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Node 22/npm 10 están disponibles; no existe checkout local/harness en el entorno, por lo que no se ejecutó suite. Los nueve casos Beta permanecen PENDIENTES.
 - No se modificó código funcional ni se llamaron endpoints, Apps Script, Sheets/Drive o triggers.
 - Siguiente paso: cerrar conciliación histórica de tareas/solicitudes; terminar matriz handler->tablas/columnas/efectos/relaciones; diseñar harness aislado (GOS-RV-021) y completar los casos Beta antes de cualquier deployment.
+
+
+## Continuidad F-33 — inventario estático consolidado (2026-12-01)
+- Se actualizó `arquitectura_estructura_GOS.md` para reflejar el árbol real de 115 entradas y el inventario estático de 28 tablas.
+- Se creó `inventario_esquema_tablas_columnas_GOS_F33_2026-12-01.md` con encabezados, conteo, IDs, relaciones candidatas y riesgos.
+- Se corrigió la interpretación: 17 definiciones de initializeSystem + 24 nombres de llamadas literales, con 13 coincidencias, unión 28; cuatro tablas pasan por el bucle dinámico y once no están en initializeSystem.
+- Pendiente: completar mapa handler/columna/efecto, índices posicionales y seeds; no se ha definido SchemaRegistry ni ejecutado tests.
+- Gate 0/F-33 permanece bloqueado.

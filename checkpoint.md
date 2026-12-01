@@ -1810,3 +1810,12 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Archivos: `auditoria_infraestructura_apps_script_triggers_GOS_2026-12-01.md`, `Auditoria.txt`, `tareas_pendientes.txt`, `ChangesLogs.txt`, `Instrucciones.txt`, `contexto_personal_GOS.md`, `matriz_RBAC_accion_recurso_GOS_2026-12-01.md` y este checkpoint.
 - Code Review documental: se revisó el diff; solo agrega evidencia, concilia permisos históricos y actualiza continuidad. No modifica código funcional ni configuración de servicios.
 - Se actualizó la referencia de rama a 549 commits ahead / 0 behind; main no se modificó.
+
+
+## Continuidad F-33 — inventario de esquema y relaciones (2026-12-01)
+- Revisión estática completa de los nombres de tabla y encabezados encontrados en `gos-core.js`.
+- Conteo corregido: 17 definiciones initializeSystem + 24 nombres literales de findOrCreateSheet; 13 coincidentes; unión 28. Once nombres adicionales fuera del inicializador; cuatro definiciones solo aparecen en el bucle dinámico.
+- Creado `inventario_esquema_tablas_columnas_GOS_F33_2026-12-01.md`; actualizada `arquitectura_estructura_GOS.md` con árbol real de 115 entradas y tabla de 28 recursos.
+- Identificados 12 esquemas sin ID propio/encabezados verificables; Usuarios local sin esquema; Ordenes_Archivo sin encabezados; Log_Rendimiento ID reutilizado; relaciones por texto; BackupManager 10/28.
+- Sin cambios funcionales, sin pruebas mock, sin Apps Script, Sheets/Drive ni despliegues.
+- Siguiente paso: completar la matriz handler->tabla->columna->efecto y rastrear todos los índices físicos/semillas; definir ownership, claves y relaciones aprobadas antes de diseñar SchemaRegistry. Gate 0/F-33 sigue BLOQUEADO.

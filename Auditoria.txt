@@ -1690,3 +1690,16 @@ Se creó `auditoria_infraestructura_apps_script_triggers_GOS_2026-12-01.md`.
 - Vinculado a GOS-RV-021, GOS-RV-077, GOS-RV-079 y GOS-RV-081/087; no se crean tickets duplicados.
 - Gate 0/F-33 permanece BLOQUEADO.
 ================================================================================
+
+
+================================================================================
+F-33 — INVENTARIO CONSOLIDADO DE TABLAS, COLUMNAS Y RELACIONES (2026-12-01)
+================================================================================
+Se creó `inventario_esquema_tablas_columnas_GOS_F33_2026-12-01.md` y se actualizó `arquitectura_estructura_GOS.md`.
+
+La extracción estática correcta distingue 17 tablas declaradas en initializeSystem, 24 nombres únicos en llamadas literales findOrCreateSheet, 13 coincidencias, 4 tablas del inicializador procesadas solo por bucle dinámico y 11 tablas referenciadas por llamadas que no están declaradas en el inicializador. La unión es de **28 tablas/recursos**. Esto corrige la lectura anterior de 24 como total combinado.
+
+El inventario identifica encabezados exactos y cuenta columnas, tablas sin encabezados (Usuarios, Ordenes_Archivo), tablas sin ID propio, Log_Rendimiento con ID reutilizado de OI, relaciones candidatas por texto, ausencia de tipos/constraints/SchemaRegistry, local Usuarios inconsistente, seeds de demostración y BackupManager limitado a 10/28 tablas con éxito parcial posible.
+
+El Spreadsheet no fue inspeccionado en runtime; los 28 son nombres de código, no hojas reales verificadas. No se ejecutó código Apps Script, inicializador, mocks ni escrituras. Gate 0/F-33 continúa BLOQUEADO.
+================================================================================

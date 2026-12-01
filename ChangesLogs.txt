@@ -1033,3 +1033,11 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Doce acciones dispatcher sin consumidor frontend localizado; varias son mutadoras y deben seguir protegidas.
 - Los nueve casos Beta permanecen pendientes; Node/npm están disponibles, pero no hay checkout local/harness.
 - Actualizados tareas, auditoría, matriz RBAC, contexto y checkpoint. Sin código funcional ni pruebas runtime.
+
+
+## [2026-12-01] — Inventario consolidado F-33 (28 tablas)
+- Creado `inventario_esquema_tablas_columnas_GOS_F33_2026-12-01.md`.
+- Corregida la aritmética del inventario: 17 initializeSystem, 24 nombres literales, 13 coincidencias, unión 28; 11 nombres no están declarados en initializeSystem y 4 se procesan solo por el bucle.
+- Actualizada `arquitectura_estructura_GOS.md` con árbol de 115 entradas y conteo estático de tablas.
+- Hallazgos: IDs faltantes/reutilizados, Usuarios sin esquema, Ordenes_Archivo sin encabezados, relaciones por texto, seeds de demostración, BackupManager 10/28.
+- Sin cambios funcionales ni pruebas runtime. F-33 sigue bloqueado.

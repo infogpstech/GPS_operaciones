@@ -602,3 +602,21 @@ Se amplía GOS-RV-046/067/069/071/072/073:
 - Corrección H-94: doPost sí serializa acciones con ScriptLock en el deployment actual. No hay idempotency key; handleCreateOT consume contador antes de revisar OT existente y no valida unicidad de IDs manuales. El lock actual no se comparte entre deployments.
 - Geocerca cambia estado a Instalación completada sin snapshot estructurado del evento.
 La matriz FSM existente es propuesta; falta aprobar estados/transiciones por tipo de trabajo y alinear todos los consumidores antes de implementar.
+
+
+## Revalidación F-33 — inventario de esquema antes de SchemaRegistry (2026-12-01)
+
+Nueva evidencia de preparación:
+- El inventario de código consolida 28 tablas/recursos, con 17 definiciones en initializeSystem y 11 tablas adicionales usadas fuera del inicializador.
+- Doce tablas no tienen ID propio o esquema verificable; la tabla Usuarios local no tiene headers y Ordenes_Archivo se crea sin encabezados.
+- Relaciones candidatas se guardan por nombre/texto; falta declarar FK/cardinalidad y migrar consumidores.
+- BackupManager incluye solo 10 de 28 tablas y puede dar éxito parcial.
+- No hay harness/SchemaRegistry/MigrationRegistry; no ejecutar bootstrap real.
+
+Secuencia F-33 actualizada:
+1. Completar matriz handler -> tabla -> columnas -> efectos secundarios, incluidos índices físicos y seeds.
+2. Aprobar identidad GOS/propiedad de usuarios y resolver Usuarios local vs Users externo.
+3. Definir contrato ID/UK/FK/nullable/ownership/retención y política de archivo.
+4. Declarar SchemaRegistry y migraciones; después construir mocks y validar bootstrap desde Spreadsheet vacío.
+5. Completar BackupManager, checksum/restauración y pruebas aisladas.
+6. Solo tras Code Review, comparación manual con respaldo y aprobación Gate 0, registrar pruebas Beta y validar deployments aislados.

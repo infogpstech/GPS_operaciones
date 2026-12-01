@@ -8,7 +8,19 @@ Registrar aquí el árbol real de directorios y archivos de la aplicación, agru
 
 | Ruta / archivo | Tipo / responsabilidad | Consumidores / dependencias | Estado |
 |---|---|---|---|
-| Pendiente de inventario | Documentar cada elemento del árbol real | Por verificar | No auditado |
+| Raíz: `index.html`, `main.js`, `manifest.json`, `service-worker.js` | Entrada PWA, UI principal y ciclo de caché | Interfaces, recursos, API router | Código presente; sin prueba runtime |
+| Raíz: `portal.html`, `migracion.html` | Redirección/compatibilidad de portal y página de migración | `Interfaces/HTML/portal.html`, backend GOS | Revisar rutas y alcance; migración no es flujo certificado |
+| `Interfaces/HTML/portal.html` | Portal público cliente | `GOS_CORE.getClientPortalData` | Operativo en código; riesgos XSS/privacidad documentados |
+| `Interfaces/vistas/style.css` | Estilos centrales | `index.html`, módulos | Presente; revisar duplicados/backups |
+| `Utilidades/api-config.js`, `Utilidades/helpers.js` | Enrutamiento HTTP, utilidades y almacenamiento local | `main.js`, módulos | Presentes; API router aún declara servicios heredados |
+| `Motores de negocio/` | agenda, autenticacion, busqueda, consultas, despachador, planificacion, reportes, sincronizacion | `main.js`, utilidades | Varios módulos son stubs; despachador/consultas sí tienen lógica |
+| `services/gos/` | `gos-core.js`, `despachador.js` y respaldos `.bkp` | Apps Script GOS monolítico | No es la topología final de ocho deployments |
+| `services/GPSpedia/catalog.js` | Fuente CATALOG/GPSpedia incluida | No se localizó importación frontend directa; deployment/consumidor externo no verificado | No eliminar hasta verificar consumidores/deployments |
+| `Legacy/` | auth, catalog, feedback, users, write, gpspedia y proyecto imagen | Material heredado y manifest de imagen | No confundir con servicios GOS; revisar referencias antes de retirar |
+| `Recursos/` | logos e iconos GOS/PWA SVG/PNG | manifest, index, UI | Presente |
+| Documentación raíz | README, Instrucciones, tareas, auditorías, matrices, investigaciones, plan, checkpoint, diario, pruebas Beta | Proceso de desarrollo | Inventario documental; mantener referencias coherentes |
+| Ausencias verificadas en árbol | `tests/`, `package.json`, `.clasp.json`, `.github/workflows/`, `appsscript.json` GOS | Harness y despliegue reproducible | Pendiente GOS-RV-021/GOS-RV-079 |
+| Respaldos versionados | `index.html.bkp`, `manifest.json.bkp`, `service-worker.js.bkp`, `Motores de negocio/despachador.js.bkp`, `services/gos/despachador.js.bkp` | Comparación y recuperación | No borrar hasta verificar consumidores y respaldo alternativo |
 
 ### Criterios de organización
 - Interfaces y estilos visuales separados de lógica de negocio y servicios.
@@ -23,7 +35,34 @@ Inventariar la hoja real utilizada por GOS, incluyendo cada pestaña (hoja), su 
 
 | Hoja (nombre exacto) | N.º columnas | Finalidad | Estado |
 |---|---:|---|---|
-| Pendiente de inspección | — | Inventario verificado de pestañas | No auditado |
+| Roles | 4 | Catálogo de roles | Estático en código; sin ID runtime |
+| Estados | 4 | Catálogo de estados | Estático en código |
+| Prioridades | 4 | Catálogo de prioridades | Estático en código |
+| TiposTrabajo | 4 | Tipos y duración base | Estático en código |
+| Servicios | 3 | Catálogo de servicios | Estático en código |
+| Turnos | 3 | Catálogo de turnos | Estático en código |
+| Permisos | 5 | Permisos por rol/módulo/acción | Estático en código; seeds no declaradas |
+| Auditoria | 6 | Eventos de auditoría | Sin ID propio |
+| Logs | 6 | Errores/logs | Sin ID propio |
+| Sectores | 3 | Divisiones operativas | Estático en código |
+| Usuarios_Sectores | 3 | Relación usuario-sector | Sin ID; valores texto |
+| RecepcionVehiculos | 10 | Recepción y evidencias | Estático en código; binarios/JSON por revisar |
+| UbicacionesGuardadas | 7 | Ubicaciones de instalación | Estático en código |
+| Indisponibilidad | 8 | Ausencias y disponibilidad | Estático en código |
+| Ordenes_Trabajo | 25 | Ejecución OT vinculada a OI | FK OI_ID no declarada |
+| Firmas_Tecnicos | 2 | Firma guardada por técnico | Sin ID; técnico por nombre |
+| Historial_Viajes_Especiales | 6 | Rotación de viajes | Estático en código |
+| Configuracion | 4 | Parámetros y contadores | Clave natural sin unicidad declarada |
+| Ordenes | 31 | Orden de instalación/agenda | Estático en código |
+| Historial_Estados | 7 | Eventos de transición | Sin ID de evento |
+| Tecnicos | 6 | Técnicos y ubicación | Estático en código |
+| Estadisticas | 9 | Agregados de desempeño | Sin ID |
+| Ordenes_Archivo | ND | Archivo de órdenes | Sin encabezados explícitos |
+| Notificaciones | 5 | Notificaciones operativas | Sin ID/deduplicación |
+| Clientes | 8 | Directorio de clientes | Sin ID |
+| Reporte_Horas_Extras | 4 | Cierre mensual de horas | Sin ID/versionado |
+| Usuarios | ND | Consulta local usada por lockSlot | Sin encabezados declarados |
+| Log_Rendimiento | 13 | Mediciones por orden/técnico | ID reutiliza OI; no ID evento |
 
 ### Plantilla de definición por hoja
 
@@ -190,3 +229,14 @@ La definición de dominios y sus responsabilidades se documenta en `arquitectura
 - Estado actual del monolito GOS_CORE y migración por fases.
 
 La topología aprobada exige ocho servicios GOS independientes, cada uno con su propio deployment de Apps Script y configuración. No se afirma que ya estén desplegados. El frontend centralizará las URLs en un único ServiceRouter; CATALOG será una integración externa read-only y no un noveno servicio. La independencia física no se pospone: la integridad se protege asignando un único servicio escritor por entidad y definiendo idempotencia/compensaciones para operaciones entre dominios, porque ScriptLock no se comparte entre proyectos. Gate 0, F-33 y GOS-RV-040/045 son dependencias previas a habilitar operaciones productivas.
+
+
+## 13. Revalidación del árbol y esquema estático (2026-12-01)
+
+La inspección del árbol Git completo en `v1_work` encontró 115 entradas. La tabla de la sección 1 agrupa la estructura real; la sección 2 enumera las 28 tablas/recurso deducidas del código. Ninguna de estas tablas se considera verificada en Google Sheets porque no se ejecutó ni consultó el Spreadsheet real.
+
+El detalle de columnas, relaciones candidatas, defectos de IDs, inicialización, consumidores y pruebas se encuentra en `inventario_esquema_tablas_columnas_GOS_F33_2026-12-01.md`.
+
+**Conciliación:** 17 tablas en initializeSystem + 24 nombres literales de findOrCreateSheet, con 13 nombres compartidos = 28 nombres distintos en la unión. 4 tablas del inicializador se procesan por el bucle dinámico y 11 tablas usadas por llamadas literales no aparecen en el inicializador.
+
+**Estado:** inventario estático actualizado; contrato F-33 y verificación runtime continúan pendientes.
