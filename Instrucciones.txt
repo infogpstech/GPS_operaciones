@@ -5672,3 +5672,13 @@ Interpretación:
 - Mantener `v1_work` como rama de trabajo y `main` sin modificaciones.
 - Resolver los pendientes por dependencias; si un bloqueo de herramienta aparece, buscar alternativa segura sin reducir controles.
 ================================================================================
+
+
+================================================================================
+NORMA — AUTORIZACIÓN DE CONTINUIDAD CON PUBLICACIÓN AUTOMÁTICA GITHUB PAGES (2026-12-01)
+================================================================================
+El usuario autoriza expresamente continuar realizando cambios y commits exclusivamente en la rama de trabajo autorizada, aunque cada push/commit provoque la publicación automática de GitHub Pages. El despliegue de Pages no constituye un bloqueo; el usuario lo utiliza para verificar cambios funcionales.
+- Mantener intacta la rama protegida main y trabajar únicamente en v1_work.
+- Esta autorización cubre la publicación automática de GitHub Pages asociada a los cambios de la rama; no autoriza despliegues de Apps Script, acceso/escritura a datos reales ni otras operaciones de producción, que siguen sujetas a sus controles y autorizaciones.
+- Continuar el flujo normativo, respaldos, pruebas, Code Review, comparación y registros/checkpoint en cada commit.
+================================================================================

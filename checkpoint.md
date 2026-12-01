@@ -1918,3 +1918,10 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Añadido tests/gos/runtime-characterization.test.js con nueve pruebas: initializeSystem/idempotencia, reparación de headers, duplicados, bootstrap parcial, colisión de IDs, saveOTDetails libre, changePassword sin current, verifyPassword plaintext y BackupManager 10/28.
 - Las pruebas caracterizan comportamiento actual y defectos; no son aceptación funcional. Sin endpoints ni recursos Google.
 - Próximo: ejecutar workflow, corregir errores del mock sin ocultar fallos; luego añadir pruebas de RBAC, FSM, idempotencia OI/OT y portal.
+
+
+## Norma registrada — publicación automática de GitHub Pages (2026-12-01)
+- El usuario autorizó continuar commits/cambios exclusivamente en v1_work aunque Pages publique automáticamente; usa Pages para verificar cambios funcionales.
+- Pages deja de ser un bloqueo para esta rama.
+- main intacta. La autorización no permite despliegues Apps Script ni acceso/escritura en datos reales.
+- Siguiente: continuar las actividades Gate 0 y harness pendientes; validar 21/21 en Actions y avanzar a pruebas de aceptación mock, sin declarar certificación.

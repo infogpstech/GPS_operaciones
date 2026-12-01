@@ -1828,3 +1828,10 @@ Se añadieron:
 - tests/gos/runtime-characterization.test.js: nueve pruebas aisladas de inicialización, encabezados parciales/duplicados, bootstrap, colisión de ID, escritura OT libre, cambio de contraseña sin actual, fallback plaintext y cobertura de backup.
 Los tests usan únicamente memoria local y datos sintéticos. El resultado de ejecución está pendiente. Los casos que confirman defectos son caracterización de línea base, no criterios de aceptación.
 ================================================================================
+
+
+## H-104 — Autorización explícita de publicación automática de GitHub Pages (2026-12-01)
+- **Solicitud:** el usuario autorizó continuar los cambios/commits en la rama autorizada aunque se publique automáticamente Pages; indica que usa Pages para verificar funcionalidad.
+- **Interpretación/control:** eliminar el bloqueo previo específico de Pages para commits en v1_work. No implica autorización para Apps Script, recursos Google reales, ni otros despliegues.
+- **Restricción:** main permanece intacta; continuar cumplimiento de procedimiento, backups, pruebas, review y checkpoint.
+- **Estado:** autorización registrada; el próximo commit documental incorporará esta norma.

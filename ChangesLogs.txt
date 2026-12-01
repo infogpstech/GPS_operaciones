@@ -1091,3 +1091,9 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Añadidos mocks de SpreadsheetApp/DriveApp/LockService/PropertiesService/Utilities/ContentService.
 - Añadidas nueve pruebas runtime de caracterización; solo datos sintéticos, sin endpoints ni recursos Google.
 - Pendiente resultado de GitHub Actions.
+
+
+## [2026-12-01] — Autorización de continuidad pese a GitHub Pages
+- Usuario autorizó commits en v1_work pese a la publicación automática de Pages; utiliza ese despliegue para verificar cambios funcionales.
+- Se elimina el bloqueo previo de Pages, limitado a la rama de trabajo autorizada.
+- No amplía autorización a despliegues Apps Script ni a datos/servicios reales.
