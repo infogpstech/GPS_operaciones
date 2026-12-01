@@ -446,3 +446,9 @@
 - La prueba ejecuta handleSaveVehicleReception real: combina orderId de una OI con otId de otra y verifica que la OI indicada y la OT ajena resultan actualizadas. Confirma falta de validación de OT.OI_ID.
 - Commits: 2a6c22ad8aa567b492a73b941b4a3ed421f300f6 y a89d821275bc3984e513101dcf4fc1a5a345013e. CI pendiente.
 - Solo caracterización runtime mock. Sin cambios productivos, datos reales ni despliegue. Gate 0/F-33 bloqueado.
+
+
+## GOS-DATA-53 — cierre CI (2026-12-01)
+- CI 46763752121 SUCCESS: 134/134 PASS, 0 FAIL. DATA-53 runtime case 46 PASS.
+- Code review manual del nuevo test: harness aislado, dos OIs y una OT sintéticas; no modifica producción ni mocks compartidos.
+- H-RECEPTION-LINK confirmado en runtime mock. Corrección productiva sigue bloqueada por Gate 0/F-33.
