@@ -1826,3 +1826,11 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Añadidos casos F33-SCH-10..14, F33-REL-01..03, F33-BKP-04, F33-SEED-02 y F33-API-01..02 a `matriz_pruebas_F33_Gate0_2026-12-01.md`.
 - Actualizados Auditoria.txt, tareas_pendientes.txt, ChangesLogs.txt y contexto_personal_GOS.md.
 - Todos los casos permanecen pendientes de ejecución. Sin cambios funcionales, mocks, Apps Script, Sheets/Drive ni despliegues.
+
+
+## Registro de commit — ampliación de matriz de pruebas F-33 (2026-12-01)
+- Commit documental: `2ca45b1cc3d6fdc979e027a9ac07ceaebba81a29`.
+- Mensaje: `docs(gos): extend F33 schema and relation test matrix`.
+- Archivos: `arquitectura_estructura_GOS.md`, `matriz_pruebas_F33_Gate0_2026-12-01.md`, `Auditoria.txt`, `tareas_pendientes.txt`, `ChangesLogs.txt`, `contexto_personal_GOS.md` y este checkpoint.
+- Revisión del diff: únicamente documentación/matriz de pruebas; sin cambios funcionales.
+- Comparación posterior: 552 commits ahead / 0 behind; `main` intacta.
