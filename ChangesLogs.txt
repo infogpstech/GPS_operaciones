@@ -208,3 +208,9 @@
 - Dos tests de static-audit renombrados a baseline policy conformance; sin cambios en aserciones.
 - CI 46742695563: 87/87 PASS. Pages 46742692573: build SUCCESS; deploy pendiente al cierre.
 - Code Review aprobado. Backup previo: 1e1cb93802d8346a02695bb1b2ec92aab721ee94.
+
+
+## [2026-12-01] — GOS-DATA-40 revalidación Gate 0
+- Matriz Gate 0/F-33 actualizada con DATA-34..39 y cinco criterios nuevos.
+- Casos AUTH de KDF, sesión firmada, RBAC backend y localStorage autenticado marcados supersedidos por política vigente.
+- Gate 0 permanece bloqueado; solo documentación.

@@ -216,3 +216,10 @@
 - CI 46742695563: 87/87 PASS. Pages 46742692573: build SUCCESS; deploy estaba en curso.
 - Code Review aprobado; backup previo 1e1cb93802d8346a02695bb1b2ec92aab721ee94.
 - Sin cambios funcionales ni de seguridad del servidor.
+
+
+## GOS-DATA-40 — revalidación Gate 0/F-33
+- Se actualizaron matriz_pruebas_F33_Gate0 y expediente de revalidación con DATA-34..39.
+- KDF/salt obligatorio, sesión firmada, RBAC backend y localStorage como sesión quedan supersedidos.
+- Gate 0 sigue bloqueado por esquema, IDs/FKs, seeds, read-only, usuarios, raíz Drive, BackupManager, locks, triggers, deployments y pruebas runtime aisladas.
+- Siguiente: GOS-DATA-41, inventario canónico de tablas/columnas/IDs/relaciones por handler.
