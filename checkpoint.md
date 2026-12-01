@@ -1973,3 +1973,8 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Logs revisados directamente; el test pasó. Esto caracteriza el mock y flujo doPost, no valida lock en Apps Script real.
 - Revisión manual del diff: test añadido únicamente al archivo runtime-characterization.test.js; no altera código productivo. Comparación con respaldo lógico (contenido previo obtenido de GitHub) confirma que el agregado está acotado.
 - No certifica Gate 0 ni seguridad funcional; pruebas Beta siguen pendientes.
+
+
+## Registro de commit — GOS-RV-025 (2026-12-01)
+- Se actualizó `Auditoria.txt` para registrar el test sintético de ciclo LockService y resultado CI 24/24 PASS. Commit documental: 396f45dbb7a1b660b5b64edfb3b0d3e919bdad52.
+- Sin cambios productivos ni acceso a Apps Script/Google real. `main` permanece protegida e intacta.
