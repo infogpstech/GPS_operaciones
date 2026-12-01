@@ -271,3 +271,9 @@ Registro: continuar la revisión runtime de cardinalidad y consistencia entre re
 - Caracterización añadida para orderId y tecnico con espacios en blanco en handleSaveVehicleReception.
 - Test: tests/gos/data58-reception-whitespace-required-fields-runtime.test.js. CI 46765094969 SUCCESS.
 - Mantener Gate 0/F-33: no corregir handlers productivos ni realizar operaciones reales. Continuar automáticamente con DATA-59 y actualizar checkpoint, tareas, auditoría y changelog. Beta solo después de completar todas las tareas de implementación.
+
+
+## Continuidad GOS-DATA-59 (2026-12-01)
+- BigInt en datos de recepción provoca fallo JSON.stringify después de reservar ID REC; contador incrementado sin fila persistida.
+- Test 0dd3a9c74b00892219b103cde66eb5d477b0faae; auditoría 513776b08ccfa76ae51b873bdfea75a058bc8d04; CI 46765234748 SUCCESS, 140/140.
+- Continuar automáticamente con DATA-60. Mantener Gate 0/F-33 y no realizar escrituras reales ni Beta hasta completar implementación.
