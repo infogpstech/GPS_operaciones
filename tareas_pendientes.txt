@@ -2794,3 +2794,12 @@ GOS-DATA-45 — MATRIZ Y TEST SELECTOR (2026-12-01)
 - Test selector: tests/gos/data45-selector-contract.test.js; conflicto OT/OI y ambigüedad explicitados.
 - No se ejecutó runtime ni migración. Próximo: resolver evidencia de CI/test runner y ampliar fixtures integrales aisladas, luego revisar dominios restantes sin liberar Gate 0.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-46 — REVISIÓN DEL MODELO DE SELECTORES (2026-12-01)
+================================================================================
+- Commit f4ddc198d7c1cd9e74b08bb60d5106329c88ade1 añadió tests/gos/data46-selector-model-review.test.js.
+- Casos modelados: OT exacto + OI consistente aun con OI compartido por múltiples OTs; conflicto entre selectores; lookup OI ambiguo; lookup OI único; selectores ausentes; OT ID duplicado.
+- No se ha afirmado ejecución exitosa. Se continúa buscando evidencia CI y revisando fixtures sin reducir cobertura.
+================================================================================
