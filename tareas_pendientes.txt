@@ -2849,3 +2849,11 @@ GOS-DATA-49 — CONSULTA OT / HISTORIAL
 - Hallazgos: handleGetOTDetails selecciona primer registro que cumpla OT u OI; handleGetVehicleHistory sobrescribe las fotos previas al repetir OrdenID.
 - Casos sintéticos cubren selector exacto, OI ambiguo, contradicción, ID duplicado y varias recepciones. CI pendiente.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-50 — COLISIONES DE ID OT
+================================================================================
+- Commit ce0c870e805790b2a3272daab88c1878c13c2470 añade tests/gos/data50-ot-identifier-collision-contract.test.js.
+- Se caracteriza la falta de chequeo de duplicado manual y colisión potencial del contador automático desfasado frente a filas existentes. No se implementa cambio productivo; CI pendiente.
+================================================================================
