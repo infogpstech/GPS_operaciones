@@ -22,3 +22,19 @@
 - Code Review aprobado; diff añade solo tres pruebas, sin cambios productivos ni mocks.
 - GitHub Pages run 46727125443: SUCCESS. Sin despliegue Apps Script ni acceso a hojas reales.
 - H-125 caracterizado, no corregido. Siguiente: GOS-DATA-29 — revisar los otros handlers de configuración que acceden a Configuracion por índices físicos y sus interacciones con getHeaderMap/SchemaRegistry.
+
+
+## GOS-DATA-28 — H-125 cerrado como caracterización validada (2026-12-01)
+- HEAD remoto verificado al inicio: 60202cc4fe798927c0a5dc0fc059fe3ae688365d (v1_work); main: be1d051e85f2eb296171e88a5b08a6b9144b5dec, sin cambios.
+- Tres pruebas mock añadidas para getOTConfig, saveTechnicianSignature y getTechnicianSignature con encabezados reordenados.
+- Respaldo test previo: 759f8c79f4065c72c574b7293843052325acf7f4. Diff revisado: solo tests y documentación, sin cambios productivos.
+- CI GOS static audit 46727128523 SUCCESS (npm test completado); GitHub Pages build/deploy 46727125443 SUCCESS.
+- Code Review test-only aprobado. No hubo despliegue Apps Script ni acceso a datos reales.
+- H-125 queda CARACTERIZADA Y VALIDADA LOCALMENTE; el defecto productivo continúa pendiente F-33.
+- Siguiente: GOS-DATA-29 — auditar y caracterizar dependencia de la hoja externa Users, accesos posicionales de usuarios/credenciales y relación Usuarios_Sectores. No modificar producción; Gate 0/F-33 continúa abierto.
+
+## Continuidad documental de esta sesión
+- Leídos Instrucciones.md completo, README.MD completo, checkpoint.md, plan_de_trabajo_gos.md, tareas_pendientes.txt completo, Auditoria.txt, Instrucciones.txt, arquitectura_estructura_GOS.md, ChangesLogs.txt, pruebas_beta.md y documentos de matriz F-33 pertinentes.
+- README.md (minúsculas) no existe; el archivo real es README.MD. Se leyó el archivo existente completo.
+- Árbol remoto y HEAD de v1_work contrastados con GitHub; main permanece intacta.
+- GOS-DATA-29 queda documentada como siguiente actividad de auditoría/caracterización; no se afirma implementada.

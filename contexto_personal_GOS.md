@@ -16,3 +16,11 @@
 - CI 46727128523: 69/69 PASS. Tests 54-56 confirman getOTConfig devuelve defaults, saveTechnicianSignature escribe campos invertidos y getTechnicianSignature no encuentra una firma con columnas reordenadas.
 - Code Review y comparación contra respaldo 759f8c79f4065c72c574b7293843052325acf7f4 aprobados; sin cambios productivos.
 - GitHub Pages 46727125443: SUCCESS. H-125 caracterizada; continuar con GOS-DATA-29 revisión de otros handlers de Configuracion.
+
+
+## GOS-DATA-28 — cierre y continuidad (2026-12-01)
+- H-125 validado como caracterización test-only; CI GOS static audit 46727128523 SUCCESS y GitHub Pages build/deploy 46727125443 SUCCESS.
+- Revisión manual aprobada: tres tests nuevos cubren getOTConfig, saveTechnicianSignature y getTechnicianSignature con columnas reordenadas. Sin cambios productivos.
+- Respaldo de test previo: 759f8c79f4065c72c574b7293843052325acf7f4.
+- HEAD de sesión: 60202cc4fe798927c0a5dc0fc059fe3ae688365d; main no modificada.
+- Próxima tarea: GOS-DATA-29, caracterización de dependencia externa Users y accesos posicionales en CRUD/credenciales/Usuarios_Sectores; respetar GOS-RV-045, F-33 y Gate 0.

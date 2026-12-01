@@ -2213,3 +2213,47 @@ GOS-DATA-28 — RESULTADO CI Y CODE REVIEW (2026-12-01)
 - GitHub Pages run 46727125443: SUCCESS. No se desplegó Apps Script ni se modificaron hojas reales.
 - GOS-DATA-28 queda CARACTERIZADA, no corregida. Correctivo F-33 pendiente: mapeo por encabezados/SchemaRegistry y migración reversible para OT y Firmas_Tecnicos.
 ================================================================================
+
+
+================================================================================
+CIERRE GOS-DATA-28 — H-125 (2026-12-01)
+================================================================================
+- HEAD verificado al iniciar: 60202cc4fe798927c0a5dc0fc059fe3ae688365d; padre de la caracterización: 3784a514530e651cf9f00b70d25de69e2c9b13a8.
+- Respaldo del archivo tests/gos/runtime-characterization.test.js antes de la tarea: blob 759f8c79f4065c72c574b7293843052325acf7f4.
+- Comparación del commit: solo se agregaron tres pruebas al final de tests/gos/runtime-characterization.test.js y registros en Auditoria.txt, ChangesLogs.txt, checkpoint.md, contexto_personal_GOS.md y tareas_pendientes.txt. No se modificó services/gos/gos-core.js ni el harness compartido.
+- Revisión manual del diff: las tres pruebas reproducen respectivamente el fallback incorrecto de getOTConfig, el append con campos de firma intercambiados y el null falso de getTechnicianSignature bajo encabezados reordenados. Las expectativas coinciden con los handlers inspeccionados.
+- GitHub Actions GOS static audit run 46727128523: SUCCESS; paso npm test completado. Build y despliegue GitHub Pages run 46727125443: SUCCESS. La evidencia disponible no expone el total de tests en el resumen de jobs; no se atribuye un conteo no visible.
+- Code Review del alcance test-only: APROBADO, sin observaciones que requieran cambios. No se desplegó Apps Script ni se accedió a Sheets/Drive reales.
+- H-125 confirmado en harness; GOS-DATA-28 queda CARACTERIZADA Y VALIDADA LOCALMENTE, no corregida en producción. Correctivo sigue pendiente F-33.
+================================================================================
+
+================================================================================
+GOS-DATA-29 — AUDITORÍA DE USUARIOS GOS / DEPENDENCIA LEGACY Y COLUMNAS POSICIONALES (2026-12-01)
+================================================================================
+Estado: AUDITORÍA INICIAL Y CONVERSIÓN A TAREA; IMPLEMENTACIÓN TEST-ONLY PENDIENTE.
+Prioridad: ALTA dentro de F-33/Gate 0; no habilita cambios productivos.
+
+Hallazgo preliminar H-126 (requiere completar caracterización):
+- getGpsPediaUsersSheet abre la hoja "Users" mediante GPSPEDIA_SPREADSHEET_ID, en lugar de una fuente propia de GOS. Esto contradice la independencia operativa y la separación Auth/Admin registradas en README.MD, arquitectura_servicios_GOS.md y GOS-RV-045.
+- handleGetUsersList/getUserRole/handleCreateUser/handleUpdateUser/handleDeleteUser/handleVerifyPassword/handleChangePassword dependen de posiciones fijas para ID, Username, Password, Role, Phone, Email y FullName.
+- handleCreateUser deriva el nuevo ID de data.length y escribe una fila posicional de ocho campos; no usa un ID estable independiente de filas.
+- handleDeleteUser localiza Usuarios_Sectores por la primera columna y actualiza la tercera; la compatibilidad depende del orden físico de columnas.
+- Las operaciones mezclan datos de perfil, credenciales y sector entre la hoja externa Users y Usuarios_Sectores. El ownership aprobado asigna perfiles/roles a GOS-Admin, credenciales a GOS-Auth y relaciones sectoriales a su esquema propio.
+
+Objetivo:
+Caracterizar con mocks los accesos posicionales y la dependencia externa actual, sin escribir en recursos reales ni cambiar handlers. Identificar consumidores, acciones y límites para una migración reversible alineada con GOS-RV-040/GOS-RV-045 y F-33.
+
+Restricciones:
+- No modificar código productivo ni endpoints heredados.
+- No acceder ni escribir en Sheets/Drive reales.
+- No exponer identificadores externos, credenciales, hashes ni datos personales en registros.
+- No convertir las pruebas de caracterización en aceptación funcional.
+- No implementar migración de usuarios hasta completar Gate 0, definir SchemaRegistry y aprobar contratos Auth/Admin.
+
+Criterios de aceptación de la caracterización:
+1. Mocks reproducen el origen externo Users y demuestran qué acciones lo consumen.
+2. Pruebas identifican al menos los accesos posicionales de rol/username/ID/credenciales y las columnas de Usuarios_Sectores.
+3. Se confirma si un reordenamiento de columnas provoca lecturas, escrituras o eliminaciones incorrectas.
+4. Se documentan los consumidores frontend y las acciones sin consumidor localizado, sin asumir que no existen clientes externos.
+5. CI pasa; diff comparado contra respaldo; Code Review sin observaciones bloqueantes.
+================================================================================

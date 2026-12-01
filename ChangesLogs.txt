@@ -15,3 +15,10 @@
 - CI 46727128523: SUCCESS, 69/69 PASS; tests 54-56 confirman los problemas de getOTConfig/save/get firma con columnas reordenadas.
 - Code Review aprobado y diff cotejado con respaldo 759f8c79f4065c72c574b7293843052325acf7f4.
 - GitHub Pages 46727125443: SUCCESS. H-125 caracterizado; sin cambios productivos.
+
+
+## [2026-12-01] — GOS-DATA-28 validado / H-125
+- CI GOS static audit 46727128523: SUCCESS (npm test); GitHub Pages build/deploy 46727125443: SUCCESS.
+- Revisión manual aprobada; tres pruebas mock caracterizan getOTConfig y get/save de firmas ante columnas reordenadas.
+- Sin cambios productivos, despliegues Apps Script ni acceso a datos reales. H-125 caracterizado; correctivo F-33 pendiente.
+- Siguiente: auditoría GOS-DATA-29 sobre fuente externa Users y dependencias posicionales.
