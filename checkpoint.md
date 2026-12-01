@@ -331,3 +331,5 @@
 - Restricciones: no Google Sheets/Drive real, no deployments, no seeds/bootstrap; no cambios de producción hasta contratos y gates.
 - Siguiente: crear expediente DATA-42 con propuesta conservadora y matriz de incertidumbres, registrarlo en tareas/auditoría/changelog e intentar CI documental/estática si la acción disponible puede verificarse.
 - No hay pruebas ejecutadas en esta sesión todavía.
+
+- Expediente DATA-42 creado: propuesta_identidad_relaciones_GOS_DATA42_2026-12-01.md (commit 0e5427b7ab47ef3dca297a2eb92e87fdaffee35c). Contiene candidaturas de ID/keys/relaciones, incertidumbres, criterios y puerta propuesta; no aprueba esquema ni migración.
