@@ -1563,3 +1563,7 @@ Extracción estática de llamadas literales a `findOrCreateSheet` en `services/g
 
 ## Conciliación de operaciones CRUD y persistencia — 2026-12-01
 La relectura de gos-core.js (con patrones de operaciones Sheets) confirma riesgos para contrato F-33: wrapper de persistencia (`appendRow`, `setValue`, `deleteRow`) no garantiza validación de esquema/actor/idempotencia; archivo de órdenes archiva y elimina filas de la hoja original (`Ordenes_Archivo` + deleteRow) sin evidencia estática de transacción o reconciliación; el flujo de creación de usuario usa IDs derivados de cantidad de filas y escribe en hoja Users externa a GPSPEDIA_SPREADSHEET_ID; la eliminación de usuario borra registro y desactiva relación usuario-sector, con dependencias por revisar; cliente y OT/reception escriben JSON o campos de forma dispersa; registro de log/auditoría crea hojas según uso. Estas operaciones requieren inventario de mutaciones, clave idempotente, política de archive/delete y recuperación, revisión de relaciones y migración de fuente Users. Hallazgos estáticos, no pruebas ni cambios funcionales.
+
+
+## Referencia de catálogo CRUD F-33 (2026-12-01)
+Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parcial de persistencia, operaciones observadas, riesgos CRUD, discrepancias de inicializador y conciliación pendiente. No es esquema definitivo ni prueba; se requiere recorrer API/handlers y archivos restantes.
