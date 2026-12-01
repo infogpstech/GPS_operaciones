@@ -112,3 +112,10 @@ Archivos inspeccionados: `main.js` y `services/gos/gos-core.js`.
 - Se documentó precisión de estos bloqueos en Auditoria.txt; no se generó ticket duplicado.
 - Commit b46692ca78adea80bdb2e0507b0611b5ce73aeae (auditoría) y 4df79aa830428c9c820c50e1ede0371e6c61b634 (checkpoint).
 - Próximo: continuar Gate 0 con revalidación histórica y consumidores, pruebas disponibles y tareas vinculadas; F-33 sigue bloqueado.
+
+
+## Continuidad Gate 0 — Agenda y capacidad (2026-12-01)
+- Revalidación estática de fecha inicial de Agenda, parseo local de reserva, capacidad fallback y reprogramación/asignación.
+- Confirma riesgos de zona horaria, capacidad ficticia e idempotencia ya vinculados a GOS-RV-007/008/030/032/036/065.
+- No duplicar tickets; no cambios funcionales ni pruebas runtime.
+- Próximo paso: continuar cotejo de consumidores históricos y evidencia, manteniendo Gate 0 abierto.
