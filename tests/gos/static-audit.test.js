@@ -116,3 +116,20 @@ test('baseline risk guard: only getTechnicalConsultation is excluded from Script
   const exclusions = [...doPost.matchAll(/request\.action\s*!==/g)];
   assert.equal(exclusions.length, 1, 'review every additional action excluded from the global lock');
 });
+
+
+const data42ContractDraft = read('propuesta_identidad_relaciones_GOS_DATA42_2026-12-01.md');
+test('documentation contract: DATA-42 draft lists every inventoried GOS resource and preserves approval gates', () => {
+  const resources = [
+    'Roles', 'Estados', 'Prioridades', 'TiposTrabajo', 'Servicios', 'Turnos', 'Permisos',
+    'Auditoria', 'Logs', 'Sectores', 'Usuarios_Sectores', 'RecepcionVehiculos',
+    'UbicacionesGuardadas', 'Indisponibilidad', 'Ordenes_Trabajo', 'Firmas_Tecnicos',
+    'Historial_Viajes_Especiales', 'Configuracion', 'Ordenes', 'Historial_Estados',
+    'Tecnicos', 'Estadisticas', 'Ordenes_Archivo', 'Notificaciones', 'Clientes',
+    'Reporte_Horas_Extras', 'Usuarios local GOS', 'Log_Rendimiento'
+  ];
+  for (const resource of resources) assert.ok(data42ContractDraft.includes(resource), resource + ' must be included in the DATA-42 draft');
+  for (const gate of ['NO APROBADA', 'NO IMPLEMENTADA', 'no se consultó Spreadsheet', 'no se ejecuta bootstrap']) {
+    assert.ok(data42ContractDraft.includes(gate), gate + ' must remain explicit');
+  }
+});
