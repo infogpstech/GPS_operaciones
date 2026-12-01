@@ -499,3 +499,12 @@
 - CI GOS static audit 46765094969 SUCCESS; job static-audit SUCCESS. Se añade un test; total esperado 139/139 (verificado en ejecución npm test del workflow).
 - Solo test y documentación. Sin cambios productivos, mocks, Sheets/Drive reales, despliegue ni Beta. Gate 0/F-33 continúa bloqueado.
 - Siguiente: DATA-59 — revisar otros campos obligatorios y estructuras de recepción para valores nulos/no serializables y tipos inesperados, sin modificar producción.
+
+
+## GOS-DATA-59 — serialización fallida y efecto parcial (2026-12-01)
+- Test: 0dd3a9c74b00892219b103cde66eb5d477b0faae; expediente: 513776b08ccfa76ae51b873bdfea75a058bc8d04.
+- Se reproduce BigInt en clienteInfo: getNextId("REC") incrementa Counter_REC antes de JSON.stringify; la serialización lanza, no se añade recepción y el contador queda consumido.
+- CI 46765234748 SUCCESS: 140/140 PASS, 0 FAIL; job static-audit SUCCESS.
+- DATA-58 quedó incluida en el mismo baseline de 140 pruebas; su CI 46765094969 SUCCESS.
+- Solo test/documentación; sin cambios productivos ni acceso a servicios reales. Gate 0/F-33 bloqueado.
+- Siguiente: DATA-60 — caracterizar qué ocurre si falla la escritura appendRow después de serializar, para delimitar la ventana de efectos parciales de la recepción.
