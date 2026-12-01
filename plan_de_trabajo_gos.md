@@ -667,3 +667,7 @@ Se añadió un harness Node 22 sin dependencias y un workflow de pruebas estáti
 
 ## GOS-RV-021 — Resultado inicial de harness
 GitHub Actions ejecutó 11/11 pruebas estáticas con éxito en commit 934d8b407879d401bd5f4469fece6cdad92a822b. Se amplía a 12 pruebas y se actualizan actions a v5; el nuevo commit debe volver a pasar. No se considera que estas pruebas implementen ni validen seguridad funcional.
+
+
+## GOS-RV-021 — Mocks Apps Script
+Añadir/ejecutar tests aislados con mocks de SpreadsheetApp, DriveApp, LockService, PropertiesService, Utilities y ContentService. Priorizar bootstrap parcial, headers, IDs, OT, auth, backup y efectos secundarios. Los tests de caracterización de defectos no se cuentan como aceptación ni como implementación.

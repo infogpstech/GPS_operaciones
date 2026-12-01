@@ -268,3 +268,9 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Node local disponible, pero git clone local falló por DNS; se usó GitHub Actions como alternativa y se obtuvo resultado verificable.
 - Harness ampliado a 12 pruebas; actions checkout/setup-node actualizadas a v5, pendiente confirmación del siguiente run.
 - Ninguna prueba accede a Apps Script, Sheets o Drive.
+
+
+## Continuidad — harness mock Apps Script (2026-12-01)
+- Preparados mocks en memoria para SpreadsheetApp, DriveApp, LockService, PropertiesService, Utilities y ContentService.
+- Añadidas nueve pruebas runtime de caracterización para bootstrap, encabezados, IDs, OT, contraseñas y backup.
+- No usan cuentas reales, endpoints ni Google Sheets/Drive. Resultado pendiente del workflow.

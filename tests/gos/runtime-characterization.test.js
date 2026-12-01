@@ -1,0 +1,99 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { createAppsScriptEnvironment } = require('./mocks/apps-script');
+
+const root = path.resolve(__dirname, '../..');
+const core = fs.readFileSync(path.join(root, 'services/gos/gos-core.js'), 'utf8');
+
+test('runtime characterization: initializeSystem creates 17 sheets and seeds idempotently', () => {
+  const env = createAppsScriptEnvironment(core);
+  const first = env.context.initializeSystem();
+  assert.equal(first.status, 'success');
+  assert.equal(env.gos.getSheets().length, 17);
+  const before = Object.fromEntries(env.gos.getSheets().map((sheet) => [sheet.name, sheet.getLastRow()]));
+  const second = env.context.initializeSystem();
+  assert.equal(second.status, 'success');
+  const after = Object.fromEntries(env.gos.getSheets().map((sheet) => [sheet.name, sheet.getLastRow()]));
+  assert.deepEqual(after, before);
+  assert.equal(env.gos.getSheetByName('Sectores').getLastRow(), 6);
+  assert.equal(env.gos.getSheetByName('Usuarios_Sectores').getLastRow(), 4);
+  assert.equal(env.gos.getSheetByName('TiposTrabajo').getLastRow(), 7);
+});
+
+test('runtime characterization: existing incomplete sheet is not repaired by findOrCreateSheet', () => {
+  const env = createAppsScriptEnvironment(core);
+  const sheet = env.gos.insertSheet('Estados');
+  sheet.appendRow(['ID', 'Nombre']);
+  env.context.findOrCreateSheet('Estados', ['ID', 'Nombre', 'Color', 'Estado']);
+  assert.deepEqual(sheet.rows[0], ['ID', 'Nombre']);
+});
+
+test('runtime characterization: duplicate headers silently map to the last column', () => {
+  const env = createAppsScriptEnvironment(core);
+  const sheet = env.gos.insertSheet('DuplicateHeaders');
+  sheet.appendRow(['ID', 'ID', 'Nombre']);
+  const map = env.context.getHeaderMap(sheet);
+  assert.equal(map.ID, 2);
+});
+
+test('runtime characterization: populated Configuracion skips missing system tables', () => {
+  const env = createAppsScriptEnvironment(core);
+  const config = env.context.findOrCreateSheet('Configuracion', ['Categoría', 'Clave', 'Valor', 'Estado']);
+  config.appendRow(['Sistema', 'RootFolderId', 'DRIVE_TEST', 'Activo']);
+  const result = env.context.handleGetSystemConfig();
+  assert.equal(result.status, 'success');
+  assert.equal(env.gos.getSheetByName('Sectores'), null);
+});
+
+test('runtime characterization: getNextId does not check collisions in target entities', () => {
+  const env = createAppsScriptEnvironment(core);
+  const config = env.context.findOrCreateSheet('Configuracion', ['Categoría', 'Clave', 'Valor', 'Estado']);
+  config.appendRow(['Sistema', 'Counter_TST', 0, 'Activo']);
+  const target = env.context.findOrCreateSheet('TestIds', ['ID']);
+  const year = new Date().getFullYear();
+  target.appendRow(['TST-' + year + '-000001']);
+  const generated = env.context.getNextId('TST');
+  assert.equal(generated, target.rows[1][0]);
+});
+
+test('runtime characterization: saveOTDetails accepts any existing OT header', () => {
+  const env = createAppsScriptEnvironment(core);
+  const sheet = env.context.findOrCreateSheet('Ordenes_Trabajo', ['ID', 'OI_ID', 'Estado', 'Info_Interna']);
+  sheet.appendRow(['OT-1', 'OI-1', 'Recepción', '']);
+  const result = env.context.handleSaveOTDetails({
+    otId: 'OT-1',
+    updates: { Info_Interna: 'dato interno', Estado: 'Finalizada' }
+  });
+  assert.equal(result.status, 'success');
+  assert.equal(sheet.rows[1][3], 'dato interno');
+  assert.equal(sheet.rows[1][2], 'Finalizada');
+});
+
+test('runtime characterization: changePassword accepts no currentPassword', () => {
+  const env = createAppsScriptEnvironment(core);
+  const users = env.users.insertSheet('Users');
+  users.appendRow(['ID', 'Username', 'Password', 'Role', 'Phone', 'Email', 'FullName', 'Reserved']);
+  users.appendRow([1, 'alice', 'legacy-hash', 'Tecnico', '', '', 'Alice', '']);
+  const result = env.context.handleChangePassword({ username: 'alice', newPassword: 'new-password' });
+  assert.equal(result.status, 'success');
+  assert.notEqual(users.rows[1][2], 'legacy-hash');
+});
+
+test('runtime characterization: verifyPassword accepts a plaintext stored value', () => {
+  const env = createAppsScriptEnvironment(core);
+  assert.equal(env.context.verifyPassword('plain-secret', 'plain-secret'), true);
+});
+
+test('runtime characterization: BackupManager writes only ten of the 28 inventoried resources', () => {
+  const env = createAppsScriptEnvironment(core);
+  const request = { postData: { contents: JSON.stringify({ action: 'generateBackup', payload: {} }) } };
+  const output = env.context.doPost(request);
+  const response = JSON.parse(output.getContent());
+  assert.equal(response.status, 'success');
+  const backupFolder = env.rootFolder.getFoldersByName('Backups').next();
+  assert.equal(backupFolder.files.length, 1);
+  const backup = JSON.parse(backupFolder.files[0].content);
+  assert.equal(Object.keys(backup.data).length, 10);
+});

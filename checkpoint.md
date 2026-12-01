@@ -1911,3 +1911,10 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Job static-audit: 11/11 PASS, 0 FAIL; Node 22.23.5/npm 10.9.9; pruebas ~46 ms.
 - Se amplía el harness a 12 pruebas (nuevo marcador de ausencia de validación central del dispatcher) y se actualizan actions checkout/setup-node a v5 por aviso de runtime Node20.
 - La ejecución es estática y no certifica Apps Script/Sheets/Drive ni comportamiento runtime. Nuevo run pendiente.
+
+
+## Continuidad — harness mock Apps Script (2026-12-01)
+- Añadido tests/gos/mocks/apps-script.js con implementaciones falsas en memoria para SpreadsheetApp, DriveApp, LockService, PropertiesService, Utilities y ContentService.
+- Añadido tests/gos/runtime-characterization.test.js con nueve pruebas: initializeSystem/idempotencia, reparación de headers, duplicados, bootstrap parcial, colisión de IDs, saveOTDetails libre, changePassword sin current, verifyPassword plaintext y BackupManager 10/28.
+- Las pruebas caracterizan comportamiento actual y defectos; no son aceptación funcional. Sin endpoints ni recursos Google.
+- Próximo: ejecutar workflow, corregir errores del mock sin ocultar fallos; luego añadir pruebas de RBAC, FSM, idempotencia OI/OT y portal.

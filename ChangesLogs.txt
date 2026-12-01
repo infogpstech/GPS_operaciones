@@ -1085,3 +1085,9 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - GitHub Actions run 46656125220: SUCCESS, 11/11 pruebas estáticas PASS.
 - Se añadió test 12 de ausencia de validación central y se actualizaron checkout/setup-node a v5; pendiente nuevo run.
 - No se ejecutó Apps Script ni se accedió a recursos Google.
+
+
+## [2026-12-01] — Harness mock de Apps Script
+- Añadidos mocks de SpreadsheetApp/DriveApp/LockService/PropertiesService/Utilities/ContentService.
+- Añadidas nueve pruebas runtime de caracterización; solo datos sintéticos, sin endpoints ni recursos Google.
+- Pendiente resultado de GitHub Actions.

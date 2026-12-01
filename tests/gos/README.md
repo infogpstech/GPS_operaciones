@@ -22,3 +22,7 @@ Las pruebas que requieren despliegue Apps Script se documentan y ejecutan por se
 
 ## Resultado inicial
 El primer run de GitHub Actions ejecutó 11 pruebas y aprobó 11/11. Se añadió una prueba de caracterización del dispatcher sin validación central, por lo que el total del harness pasa a 12. Debe revisarse el siguiente run antes de declarar el nuevo commit aprobado.
+
+
+## Mocks runtime
+El mock de Apps Script está en mocks/apps-script.js y las pruebas de caracterización en runtime-characterization.test.js. Todos los datos son sintéticos y las APIs de Google se sustituyen por objetos en memoria. Estas pruebas no certifican el comportamiento real de Apps Script.

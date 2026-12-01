@@ -1818,3 +1818,13 @@ GitHub Actions run 46656125220 sobre commit 934d8b407879d401bd5f4469fece6cdad92a
 Se añadió una prueba 12 para el dispatcher sin validación central y se actualizaron actions a v5 para evitar el aviso de runtime Node20. La nueva versión requiere un run de confirmación.
 No se desplegó Apps Script ni se accedió a Sheets/Drive.
 ================================================================================
+
+
+================================================================================
+HARNESS MOCK DE APPS SCRIPT — SEGUNDA FASE (2026-12-01)
+================================================================================
+Se añadieron:
+- tests/gos/mocks/apps-script.js: fake SpreadsheetApp/Spreadsheet/Sheet/Range, PropertiesService, LockService, DriveApp, Utilities y ContentService.
+- tests/gos/runtime-characterization.test.js: nueve pruebas aisladas de inicialización, encabezados parciales/duplicados, bootstrap, colisión de ID, escritura OT libre, cambio de contraseña sin actual, fallback plaintext y cobertura de backup.
+Los tests usan únicamente memoria local y datos sintéticos. El resultado de ejecución está pendiente. Los casos que confirman defectos son caracterización de línea base, no criterios de aceptación.
+================================================================================

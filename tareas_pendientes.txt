@@ -1691,3 +1691,7 @@ Estado: archivos preparados; aún no se declara PASS hasta obtener resultado de 
 - Job static-audit: 11/11 PASS, 0 FAIL, Node 22.23.5/npm 10.9.9, duración aproximada 46 ms.
 - La ejecución confirma solo los conteos/contratos estáticos; no valida comportamiento runtime ni seguridad funcional.
 - Se amplía a 12 pruebas con marcador de ausencia de validación central antes del dispatcher y se actualizan actions/checkout y setup-node a v5 por aviso de runtime Node20.
+
+
+## GOS-RV-021 — segunda fase de harness mock (2026-12-01)
+Se prepara mock local de SpreadsheetApp, LockService, DriveApp, PropertiesService, Utilities y ContentService más nueve pruebas runtime de caracterización. No accede a recursos Google. Su ejecución queda pendiente del workflow; los casos caracterizan defectos existentes, no los aprueban.
