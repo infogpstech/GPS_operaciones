@@ -320,3 +320,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## GOS-RV-051 — timeout waitLock verificado (2026-12-01)
 - CI run 46697689148: 31/31 PASS; Code Review aprobado tras comparación con respaldo. Solo mock/tests, sin validación de concurrencia real.
+
+
+## F33-REC-01/02 — bootstrap parcial (2026-12-01)
+- Test mock añadido para fallo de creación de hoja y reintento. Caracteriza recuperación parcial observada, no atomicidad. CI/Code Review pendientes.

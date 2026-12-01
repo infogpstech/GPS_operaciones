@@ -215,3 +215,21 @@ test('runtime characterization: getTechnicalConsultation bypasses ScriptLock', (
   assert.equal(env.lockState.releaseAttempts, 0);
   assert.equal(env.lockState.released, 0);
 });
+
+test('runtime characterization: initializeSystem leaves a partial bootstrap after a sheet creation failure', () => {
+  const env = createAppsScriptEnvironment(core);
+  const originalInsertSheet = env.gos.insertSheet.bind(env.gos);
+  env.gos.insertSheet = (name) => {
+    if (name === 'Prioridades') throw new Error('synthetic sheet creation failure');
+    return originalInsertSheet(name);
+  };
+
+  assert.throws(() => env.context.initializeSystem(), /synthetic sheet creation failure/);
+  assert.deepEqual(env.gos.getSheets().map((sheet) => sheet.name), ['Roles', 'Estados']);
+
+  env.gos.insertSheet = originalInsertSheet;
+  const retry = env.context.initializeSystem();
+  assert.equal(retry.status, 'success');
+  assert.equal(env.gos.getSheets().length, 17);
+  assert.equal(new Set(env.gos.getSheets().map((sheet) => sheet.name)).size, 17);
+});

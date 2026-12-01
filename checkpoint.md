@@ -2153,3 +2153,9 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - HEAD de entrada: d5011614fea0e1c37b8f995e8db228e2c214b2c7.
 - initializeSystem crea 17 hojas en secuencia y no tiene rollback/catch; el fallo intermedio deja las anteriores creadas. Se auditará mediante error sintético de insertSheet y reintento.
 - Solo caracterización mock; F-33 permanece bloqueado.
+
+
+## Implementación — F33-REC-01/02 bootstrap parcial
+- Añadido test runtime que inyecta fallo al crear Prioridades, verifica las dos hojas previas y reintenta hasta completar 17 hojas únicas.
+- Respaldo del test: blob 5d14eb4c4ea78510a1d0c062770d2a12ba32d0b3; cambio limitado a un test al final.
+- CI/Code Review pendientes. No es prueba de bootstrap transaccional ni valida Sheets real.

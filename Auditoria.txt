@@ -2052,3 +2052,13 @@ F33-REC-01/02 — AUDITORÍA DE BOOTSTRAP PARCIAL Y REINTENTO (2026-12-01)
 - Alcance: prueba aislada inyectando error temporal en insertSheet, verificar excepción y hojas previas, retirar el fallo y reintentar; comprobar que termina con 17 hojas sin duplicar nombres.
 - No modificar código productivo ni presentar el comportamiento actual como conforme. Respaldo: HEAD d5011614fea0e1c37b8f995e8db228e2c214b2c7; guardar blob original del test.
 ================================================================================
+
+
+================================================================================
+F33-REC-01/02 — TEST DE FALLO PARCIAL Y REINTENTO DE BOOTSTRAP (2026-12-01)
+================================================================================
+- Añadida prueba que reemplaza temporalmente FakeSpreadsheet.insertSheet para fallar al crear Prioridades.
+- Verifica que initializeSystem lanza error y deja Roles/Estados creadas; tras restaurar insertSheet, reintentar completa 17 hojas sin nombres duplicados.
+- El test caracteriza estado parcial y reanudación observada; no demuestra atomicidad, restauración de seeds ni integridad completa.
+- Respaldo del test: blob 5d14eb4c4ea78510a1d0c062770d2a12ba32d0b3. CI/Code Review pendientes.
+================================================================================

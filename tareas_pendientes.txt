@@ -1779,6 +1779,7 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 
 
 [ F33-REC-01/02 — CARACTERIZACIÓN DE BOOTSTRAP PARCIAL ]
+- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Test provoca fallo sintético al crear Prioridades, verifica persistencia parcial de Roles/Estados y reintento con 17 hojas únicas. Respaldo test: 5d14eb4c4ea78510a1d0c062770d2a12ba32d0b3.
 - [EN IMPLEMENTACIÓN] Probar fallo sintético durante creación de hojas en initializeSystem; verificar estado parcial y resultado de reintento tras retirar el fallo.
 - Objetivo: evidenciar si el bootstrap deja un estado reconocible y si findOrCreateSheet permite continuar sin duplicar hojas.
 - Restricción: test-only; no modificar initializeSystem ni afirmar atomicidad/recuperación segura hasta resolver esquema y semillas.
