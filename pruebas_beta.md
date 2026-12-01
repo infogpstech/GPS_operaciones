@@ -1,0 +1,50 @@
+# Registro de pruebas Beta — GPS Operations Suite (GOS)
+
+Este documento concentra exclusivamente las pruebas que requieren desplegar servicios de Google Apps Script o validar su integración desplegada. Las pruebas locales, unitarias, estáticas y con mocks se registran en los documentos de auditoría/tareas correspondientes.
+
+## Reglas
+- Registrar aquí cada prueba de despliegue antes de ejecutarla.
+- No usar datos operativos reales: emplear proyecto, Spreadsheet y Drive de prueba aislados, salvo autorización expresa y plan de reversión aprobado.
+- Identificar servicio y deployment por nombre/versión sin copiar URLs, IDs de hojas ni IDs de carpetas de Google Drive.
+- Una tarea con pruebas locales aprobadas, comparación con respaldo aprobada y Code Review aprobado puede marcarse como **IMPLEMENTADA (validación local)**. Si necesita despliegue, conservar además el estado **BETA PENDIENTE** hasta completar su caso aquí.
+- Registrar evidencia reproducible, resultado real, incidencias y decisión de aprobación/rechazo.
+- Un fallo de GitHub Actions, GitHub CLI, CLI o Node.js no autoriza omitir controles: buscar alternativas seguras y documentar cualquier bloqueo residual.
+
+## Plantilla de caso Beta
+| Campo | Registro |
+|---|---|
+| ID | BETA-GOS-XXX |
+| Fecha | AAAA-MM-DD |
+| Tarea / hallazgo | Referencia a tarea y auditoría |
+| Servicio Apps Script | Nombre del servicio |
+| Versión / commit | SHA o versión desplegada |
+| Entorno | Proyecto y datos aislados de prueba |
+| Objetivo | Qué contrato o flujo se valida |
+| Precondiciones | Configuración, permisos y estado inicial |
+| Datos de prueba | Datos sintéticos; nunca secretos ni IDs externos |
+| Procedimiento | Pasos reproducibles |
+| Resultado esperado | Comportamiento y controles esperados |
+| Resultado real | Completar después de ejecutar |
+| Evidencia | Logs saneados, capturas o resultado automatizado |
+| Estado | PENDIENTE / APROBADA / RECHAZADA / BLOQUEADA |
+| Observaciones y reversión | Incidencias, limpieza y recuperación |
+
+## Casos pendientes de planificación — Gate 0 / F-33
+
+Estos casos se registran como pendientes de diseño detallado y ejecución. No representan despliegues realizados ni pruebas aprobadas.
+
+| ID | Alcance | Servicio(s) Apps Script | Objetivo principal | Estado |
+|---|---|---|---|---|
+| BETA-GOS-001 | Contrato de entrada y autenticación GOS | GOS-Auth y servicios consumidores | Validar sesión, actor de servidor, roles y rechazo de identidad manipulada | PENDIENTE — Gate 0 |
+| BETA-GOS-002 | Persistencia y esquema F-33 | Servicio propietario de persistencia | Validar esquema, encabezados, IDs, relaciones, inicialización idempotente y ausencia de hojas duplicadas | PENDIENTE — Gate 0 |
+| BETA-GOS-003 | OI/OT y recepción | GOS-Orders / GOS-Reception | Validar creación, recepción, duplicados, idempotencia, fallos parciales y compensación | PENDIENTE — Gate 0 |
+| BETA-GOS-004 | Agenda y bloqueos | GOS-Scheduler / GOS-Dispatch | Validar concurrencia, propiedad de reservas, sector y rotación | PENDIENTE — Gate 0 |
+| BETA-GOS-005 | Archivos, Drive y respaldos | GOS-Files | Validar destino aislado, permisos, backup íntegro, restauración y recuperación | PENDIENTE — Gate 0 |
+| BETA-GOS-006 | Portal QR | GOS-Orders / GOS-Files (según propiedad final) | Validar token aleatorio, alcance de una orden, caducidad, revocación, enumeración, privacidad y XSS | PENDIENTE — Gate 0 |
+| BETA-GOS-007 | Reportes y métricas | GOS-Reports | Validar filtros sectoriales, agregaciones, consistencia e idempotencia | PENDIENTE — Gate 0 |
+| BETA-GOS-008 | Integración CATALOG read-only | Adaptador GOS-ReadOnly | Validar contrato real, minimización de campos, errores y ausencia de escrituras en GPSpedia | PENDIENTE — Gate 0 |
+| BETA-GOS-009 | Integración entre los ocho servicios | Ocho servicios GOS | Validar contratos, límites de confianza, coordinación de escrituras y fallos entre deployments | PENDIENTE — Gate 0 |
+
+## Historial de ejecución
+
+No se han ejecutado pruebas Beta ni despliegues registrados en esta fecha. Gate 0 permanece bloqueado; los casos anteriores son planificación, no evidencia de aprobación.
