@@ -1567,3 +1567,12 @@ La relectura de gos-core.js (con patrones de operaciones Sheets) confirma riesgo
 
 ## Referencia de catálogo CRUD F-33 (2026-12-01)
 Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parcial de persistencia, operaciones observadas, riesgos CRUD, discrepancias de inicializador y conciliación pendiente. No es esquema definitivo ni prueba; se requiere recorrer API/handlers y archivos restantes.
+
+
+================================================================================
+AMPLIACIÓN DE AUDITORÍA F-33 — TRAZABILIDAD DE OPERACIONES (2026-12-01)
+================================================================================
+Se creó trazabilidad_operaciones_persistencia_F33_2026-12-01.md con el mapa estático parcial de Database, FindOrCreate, initializeSystem, getHeaderMap, getNextId, BackupManager y handlers de órdenes, estados, historial, configuración y asignación.
+Hallazgos nuevos: Database no centraliza validación/relaciones/idempotencia; FindOrCreate no reconcilia hojas existentes; getters con efectos laterales; semillas de datos operativos; Historial_Estados sin ID propio visible; relaciones por nombres visibles; BackupManager puede devolver éxito con respaldo parcial; configuración mezcla contadores y rotación; consulta técnica simulada.
+Alcance parcial: falta dispatcher completo, resto de handlers y consumidores frontend/servicios. No se modificó código funcional ni se ejecutaron pruebas o escrituras reales. F-33/Gate 0 continúa BLOQUEADO.
+================================================================================
