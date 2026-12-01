@@ -2029,3 +2029,7 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Run 46694430738, commit `c60d0a194f4189974bfd462e759131513ab77136`: SUCCESS; 25/25 PASS, 0 FAIL, 0 skipped.
 - Logs del job revisados; test corregido pasa y caracteriza success en fixture incompleta y release de ScriptLock.
 - Sin código productivo. El hallazgo no autoriza handler ni esquema; sigue pendiente F-33/actor/propiedad.
+
+
+## Registro de commit — CI confirmatorio RV-026
+- ChangesLogs actualizado con resultado CI 25/25 PASS. Commit: f77b7557e76115728920d868f1b7fdd978f4557c.
