@@ -255,3 +255,14 @@
 - Backup previo íntegro: e71d37ae5c718e08efa8c854137c990e5c5e8d56.
 - No se modificó gos-core.js ni mocks compartidos. CI activada por tests/gos/**; revisión pendiente.
 - Sin uso de Drive real ni despliegue Apps Script.
+
+
+## GOS-DATA-37 — caracterización completada (2026-12-01)
+- Commit de pruebas: 484e87be9be22df3863b7d00ae9724b7af11fc92.
+- CI 46741474298: SUCCESS, 87/87 PASS, 0 FAIL, 0 skipped.
+- Pages 46741471844: SUCCESS (build, deploy y report-build-status).
+- Backup íntegro previo runtime test: e71d37ae5c718e08efa8c854137c990e5c5e8d56.
+- Code Review manual aprobado: dos pruebas nuevas verifican los overrides sintéticos; sin cambios productivos ni mocks.
+- H-134 confirmado en las dos rutas. La corrección no se aplica porque falta confirmar el ID/raíz oficial autorizado; no se inspeccionó Google runtime.
+- Sin Beta ni despliegue Apps Script. GOS-DATA-37 queda CARACTERIZADA Y VALIDADA EN MOCKS.
+- Próximo: GOS-DATA-38 — contrato de migración AUTH/login a GOS-Auth y limpieza legacy, condicionado a inventario de consumidores.

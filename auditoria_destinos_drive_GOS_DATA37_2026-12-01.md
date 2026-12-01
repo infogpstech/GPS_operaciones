@@ -50,3 +50,13 @@ No se modifica el código productivo en esta tarea porque el valor oficial no ha
 ## 6. Dictamen inicial
 
 H-134 se amplía: no solo la creación de carpetas de órdenes acepta `RootFolderId` operativo; el destino de respaldos también acepta overrides desde Script Properties. GOS-DATA-37 caracteriza ambas rutas. La corrección queda pendiente de confirmar el destino oficial y cerrar Gate 0/F-33.
+
+
+## Cierre y validación (2026-12-01)
+- Commit de pruebas: 484e87be9be22df3863b7d00ae9724b7af11fc92.
+- CI 46741474298: SUCCESS, 87/87 PASS, 0 FAIL, 0 skipped.
+- GitHub Pages 46741471844: build, deploy y report-build-status SUCCESS.
+- Code Review manual APROBADO: las dos pruebas agregadas capturan el ID que solicita cada ruta; no se modificaron `gos-core.js` ni mocks compartidos.
+- Backup íntegro previo: e71d37ae5c718e08efa8c854137c990e5c5e8d56.
+- H-134 queda caracterizado en mocks. No se corrige producción hasta que el propietario confirme el destino oficial; no se consultó Script Properties ni Drive real.
+- No se ejecutaron pruebas Beta ni despliegue Apps Script.

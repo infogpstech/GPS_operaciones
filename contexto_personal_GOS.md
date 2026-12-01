@@ -183,3 +183,11 @@
 - Dos pruebas mock verifican que BackupStorageDestination y getOrCreateOrderFolder aceptan overrides de destino Drive.
 - Backup previo runtime test: e71d37ae5c718e08efa8c854137c990e5c5e8d56.
 - CI y Code Review pendientes; sin cambios de producción ni mocks compartidos.
+
+
+## GOS-DATA-37 — cierre
+- Dos pruebas mock confirman que BackupStorageDestination y getOrCreateOrderFolder aceptan overrides de destino Drive.
+- CI 46741474298: 87/87 PASS; Pages 46741471844 build/deploy SUCCESS.
+- Code Review aprobado. Backup previo runtime test e71d37ae5c718e08efa8c854137c990e5c5e8d56.
+- H-134 caracterizado, no corregido. Falta confirmar la raíz oficial antes de modificar producción; no hubo acceso a Drive real.
+- Siguiente: GOS-DATA-38, contrato de migración AUTH/login a GOS-Auth y retirada legacy controlada.

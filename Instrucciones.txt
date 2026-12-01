@@ -136,3 +136,10 @@ SOLICITUD DE CONTINUIDAD — GOS-DATA-37 (2026-12-01)
 ================================================================================
 Continua
 ================================================================================
+
+
+## Cierre de GOS-DATA-37
+- Dos pruebas mock confirmaron que BackupStorageDestination.save acepta ROOT_FOLDER_ID de Script Properties y getOrCreateOrderFolder acepta RootFolderId de Configuracion.
+- CI 46741474298: 87/87 PASS. Pages 46741471844: build/deploy SUCCESS. Code Review manual aprobado.
+- Backup previo runtime test: e71d37ae5c718e08efa8c854137c990e5c5e8d56.
+- No se modificó código productivo ni mocks. El destino real no se verificó; corrección pendiente hasta confirmar raíz oficial GOS.

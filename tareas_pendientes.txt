@@ -2671,3 +2671,18 @@ GOS-DATA-37 — PRUEBAS TEST-ONLY AÑADIDAS (2026-12-01)
 - Dos pruebas runtime mock añadidas: BackupStorageDestination.save utiliza el override sintético ROOT_FOLDER_ID de Script Properties; getOrCreateOrderFolder prioriza el RootFolderId de Configuracion sobre la raíz estructural.
 - Backup previo: e71d37ae5c718e08efa8c854137c990e5c5e8d56. No se modificaron gos-core.js ni mocks compartidos.
 - Estado: CI y Code Review pendientes; no cerrar hasta verificar ambos.
+
+
+================================================================================
+GOS-DATA-37 — CIERRE DE CARACTERIZACIÓN (2026-12-01)
+================================================================================
+- Commit de pruebas: 484e87be9be22df3863b7d00ae9724b7af11fc92.
+- CI 46741474298: SUCCESS, 87/87 PASS, 0 FAIL, 0 skipped.
+- GitHub Pages 46741471844: SUCCESS; build, deploy y report-build-status aprobados.
+- Code Review manual APROBADO: dos pruebas nuevas registran el ID solicitado por cada ruta; no se modificó gos-core.js ni mocks compartidos.
+- Backup íntegro previo del runtime test: e71d37ae5c718e08efa8c854137c990e5c5e8d56.
+- GOS-DATA-37 queda CARACTERIZADA Y VALIDADA EN MOCKS. H-134 confirmado para Script Properties y Configuracion.
+- No se corrigió el destino real: falta confirmar cuál es la raíz oficial autorizada; no inspeccionamos Script Properties ni Drive real. La corrección productiva sigue bloqueada.
+- Sin pruebas Beta ni despliegue Apps Script.
+- Siguiente: GOS-DATA-38 — revisar contrato de enrutamiento AUTH/login a GOS-Auth y retirada gradual de servicios legacy, sin cambiar endpoints hasta verificar consumidores.
+================================================================================

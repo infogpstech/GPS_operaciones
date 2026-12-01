@@ -494,3 +494,17 @@ GOS-DATA-37 — CARACTERIZACIÓN MOCK AÑADIDA (2026-12-01)
 - Test 2 demuestra que getOrCreateOrderFolder toma RootFolderId desde Configuracion, incluso cuando existe otra raíz estructural.
 - Backup íntegro previo: e71d37ae5c718e08efa8c854137c990e5c5e8d56. Sin cambios productivos ni mocks compartidos.
 - CI/Code Review pendientes. No se verificó ni utilizó Drive real.
+
+
+================================================================================
+GOS-DATA-37 — CIERRE TRAS CI Y CODE REVIEW (2026-12-01)
+================================================================================
+- Prueba 1: BackupStorageDestination.save usa el override sintético ROOT_FOLDER_ID de Script Properties.
+- Prueba 2: getOrCreateOrderFolder prioriza RootFolderId de Configuracion sobre la raíz estructural.
+- CI 46741474298: SUCCESS, 87/87 PASS, 0 FAIL, 0 skipped.
+- Pages 46741471844: build, deploy y report-build-status SUCCESS.
+- Backup runtime test previo: e71d37ae5c718e08efa8c854137c990e5c5e8d56.
+- Code Review manual aprobado: dos pruebas nuevas, sin cambios en gos-core.js ni mocks compartidos.
+- H-134 queda CARACTERIZADO. No se corrigió producción porque el destino oficial debe confirmarse; no se accedió a Script Properties ni Drive real.
+- Sin Beta ni despliegue Apps Script.
+================================================================================
