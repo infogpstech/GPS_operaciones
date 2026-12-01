@@ -1772,5 +1772,7 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 
 
 [ GOS-RV-051 — VERIFICACIÓN DEL TIMEOUT DE LOCKSERVICE (2026-12-01) ]
-- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Mock registra waitTimeouts; pruebas verifican 10000 ms en acción protegida y cero llamadas para getTechnicalConsultation. Respaldo: ccacd51cf180118c54926814fe0a38eb3aee3390, 23eef7392261b487247b7453ae7cd5e663d67cab.
+- [IMPLEMENTADA — CI/REVIEW MOCK APROBADOS] Mock registra waitTimeouts; pruebas verifican 10000 ms en acción protegida y cero llamadas para getTechnicalConsultation.
+- CI run 46697689148, commit 90305c97bddb003b61e886e4fc65e11e50063453: SUCCESS; 31/31 PASS, 0 FAIL, 0 skipped.
+- Code Review aprobado; diff cotejado con respaldo, limitado al mock y aserciones. No mide tiempo real ni concurrencia.
 - Alcance de caracterización del contrato; no es prueba de latencia/concurrencia real. No modificar backend.

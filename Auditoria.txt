@@ -2030,3 +2030,13 @@ GOS-RV-051 — IMPLEMENTACIÓN DE REGISTRO DE TIMEOUT waitLock (2026-12-01)
 - Archivos: tests/gos/mocks/apps-script.js y tests/gos/runtime-characterization.test.js. Sin cambios productivos.
 - Respaldos: ccacd51cf180118c54926814fe0a38eb3aee3390 y 23eef7392261b487247b7453ae7cd5e663d67cab. CI/Code Review pendientes.
 ================================================================================
+
+
+================================================================================
+GOS-RV-051 — RESULTADO CI Y CODE REVIEW DEL TIMEOUT waitLock (2026-12-01)
+================================================================================
+- CI run 46697689148: SUCCESS, 31/31 PASS, 0 FAIL, 0 skipped; logs revisados.
+- Code Review manual aprobado: el mock registra el argumento y las aserciones cubren 10000 ms para ruta protegida y cero invocaciones para getTechnicalConsultation.
+- Diff cotejado con blobs de respaldo; sin cambios productivos ni alteración de la política de lock.
+- No es medición de espera real, estrés ni concurrencia de Apps Script.
+================================================================================

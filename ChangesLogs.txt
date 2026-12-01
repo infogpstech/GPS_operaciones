@@ -1167,3 +1167,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## [2026-12-01] — GOS-RV-051 timeout waitLock
 - Mock registra el argumento waitLock; pruebas verifican 10000 ms para lockSlot y cero invocaciones para getTechnicalConsultation. CI/Code Review pendientes.
+
+
+## [2026-12-01] — GOS-RV-051 verificación timeout waitLock
+- CI run 46697689148: SUCCESS, 31/31 PASS. Code Review aprobado para mock/tests; no valida tiempo real ni concurrencia.
