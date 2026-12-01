@@ -126,3 +126,14 @@ test('runtime characterization: doPost acquires and releases ScriptLock for unsu
   assert.equal(env.lockState.acquired, 1);
   assert.equal(env.lockState.released, 1);
 });
+
+
+test('runtime characterization: doPost releases ScriptLock when handler throws', () => {
+  const env = createAppsScriptEnvironment(core);
+  const request = { postData: { contents: JSON.stringify({ action: 'lockSlot', payload: { date: '2026-12-02', slot: '08:00', username: 'synthetic-user' } }) } };
+  const output = env.context.doPost(request);
+  const response = JSON.parse(output.getContent());
+  assert.equal(response.status, 'error');
+  assert.equal(env.lockState.acquired, 1);
+  assert.equal(env.lockState.released, 1);
+});
