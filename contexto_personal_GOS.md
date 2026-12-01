@@ -273,3 +273,8 @@
 - Test: tests/gos/data63-reception-ot-update-failure-runtime.test.js. Ejecuta doPost real y provoca fallo localizado en setValue de Ordenes_Trabajo.
 - Comprueba respuesta success, recepción y OI persistidas, OT sin cambios, historial y Auditoria registrados, diagnóstico y liberación del lock.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-63 — corrección de prueba tras CI
+- CI 46767475100 falló 143/144 por mock incompleto: el override de getRange no conservaba getValues y provocaba fallo en getHeaderMap antes del setValue OT.
+- Corregido el test para preservar FakeRange y sustituir solo setValue. No se modifica producción ni se reducen assertions.

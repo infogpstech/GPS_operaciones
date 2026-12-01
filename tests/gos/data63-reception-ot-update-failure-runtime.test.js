@@ -16,11 +16,14 @@ test('DATA-63 runtime: reception API succeeds although OT detail update fails af
     'ID', 'OI_ID', 'Fotos', 'Danos', 'CalidadCheck', 'Estado'
   ]);
   ots.appendRow(['OT-63', 'OI-63', 'fotos anteriores', 'danos anteriores', 'check anterior', 'Pendiente']);
-  ots.getRange = () => ({
-    setValue() {
+  const originalGetRange = ots.getRange.bind(ots);
+  ots.getRange = (...args) => {
+    const range = originalGetRange(...args);
+    range.setValue = () => {
       throw new Error('simulated OT detail update failure');
-    }
-  });
+    };
+    return range;
+  };
 
   const request = {
     postData: {

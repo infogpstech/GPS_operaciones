@@ -23,3 +23,9 @@ Test-only. No modificar gos-core.js, mocks compartidos, endpoints, esquema ni se
 3. CI PASS, diff limitado y Code Review aprobado.
 
 **Estado:** AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.
+
+## DATA-63 — revisión de CI y corrección de test (2026-12-01)
+- CI inicial 46767475100: FAILURE, 143/144 PASS. Falló solo la aserción del diagnóstico, no las aserciones de persistencia/respuesta.
+- Causa: el test reemplazó getRange por un objeto que no implementaba getValues; getHeaderMap falló antes de llegar al setValue de OT. El error observado era del doble de prueba, no del handler.
+- Corrección: conservar FakeRange y sus métodos de lectura, sustituyendo únicamente setValue para inyectar el fallo en la escritura OT. Assertions originales permanecen; no se debilita el escenario.
+- Repetir CI y Code Review sobre el nuevo commit.

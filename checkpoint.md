@@ -567,3 +567,9 @@
 - Test añadido: tests/gos/data63-reception-ot-update-failure-runtime.test.js. Inyecta fallo únicamente en setValue de OT durante doPost.
 - Assertions separan respuesta, recepción, estado OI, datos OT intactos, historial y Auditoria presentes, diagnóstico y LockService liberado.
 - Solo test nuevo y registros; core productivo/mocks compartidos intactos. CI pendiente; siguiente: verificar CI, revisar diff y Code Review.
+
+
+## GOS-DATA-63 — corrección guiada por CI (2026-12-01)
+- CI inicial 46767475100 FAILURE: 143/144 PASS; solo falló la aserción del mensaje de diagnóstico.
+- Causa raíz del test: se sustituyó getRange con un objeto sin getValues, por lo que getHeaderMap falló antes de ejecutar la escritura OT simulada.
+- Ajuste test-only: mantener FakeRange y reemplazar únicamente setValue. Se conservan todas las assertions de resultado y efectos. Nuevo CI pendiente.

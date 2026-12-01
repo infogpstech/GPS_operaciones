@@ -3070,3 +3070,10 @@ Expediente: auditoria_fallo_actualizacion_OT_recepcion_GOS_DATA63_2026-12-01.md.
 - Test: tests/gos/data63-reception-ot-update-failure-runtime.test.js. Ejecuta doPost real y provoca fallo localizado en setValue de Ordenes_Trabajo.
 - Comprueba respuesta success, recepción y OI persistidas, OT sin cambios, historial y Auditoria registrados, diagnóstico y liberación del lock.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## DATA-63 — revisión de CI y corrección de test (2026-12-01)
+- CI inicial 46767475100: FAILURE, 143/144 PASS. Falló solo la aserción del diagnóstico, no las aserciones de persistencia/respuesta.
+- Causa: el test reemplazó getRange por un objeto que no implementaba getValues; getHeaderMap falló antes de llegar al setValue de OT. El error observado era del doble de prueba, no del handler.
+- Corrección: conservar FakeRange y sus métodos de lectura, sustituyendo únicamente setValue para inyectar el fallo en la escritura OT. Assertions originales permanecen; no se debilita el escenario.
+- Repetir CI y Code Review sobre el nuevo commit.
