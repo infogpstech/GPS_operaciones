@@ -209,3 +209,15 @@
 - Reauditoría confirmó error de acceso del test, no de producción. Se cambia la invocación a vm.runInContext y se mantiene intacto el mock.
 - Respaldo previo a la corrección: blob b59ff346aaf00afc0ab5d58df8073f0288de351f.
 - Nueva CI y revisión manual pendientes.
+
+
+## GOS-DATA-35 — cerrada, caracterización validada (2026-12-01)
+- Commit inicial de pruebas: 8b7cbb1474ecb95843de8eaa59b2b5e34d82f83c. CI 46739189754 falló 83/85 por acceso incorrecto al binding léxico Database desde env.context.
+- Commit de corrección: 6d5e1c1cecc3d84dc88eb51ceb473b43a9d88b84; import de node:vm y llamadas vm.runInContext. Sin cambios de producción ni mocks.
+- CI final 46739438126: SUCCESS, 85/85 PASS, 0 FAIL, 0 skipped.
+- GitHub Pages 46739435199: SUCCESS (build, deploy y report-build-status).
+- Backup original de runtime test: 4669674615aaf0bd5d8722bae6fd470eede7b496; backup antes de corrección: b59ff346aaf00afc0ab5d58df8073f0288de351f.
+- Code Review manual y comparación aprobados: solo dos pruebas nuevas y acceso correcto al VM; gos-core.js/mocks intactos.
+- H-132 queda CARACTERIZADO Y VALIDADO LOCALMENTE, no corregido. Database read-only permanece pendiente F-33.
+- No hubo pruebas Beta, conexión a Google ni despliegue Apps Script.
+- Próximo: GOS-DATA-36 — contrato/migración reversible de Usuarios y Credenciales GOS.

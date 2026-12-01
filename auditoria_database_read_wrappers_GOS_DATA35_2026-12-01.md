@@ -56,3 +56,13 @@ H-132 queda listo para caracterización test-only. La corrección productiva no 
 - Causa: Database es una declaración const en el contexto VM; sus bindings léxicos se evalúan dentro del contexto y no aparecen como propiedades del objeto global.
 - Corrección de prueba: importar node:vm y ejecutar cada método mediante vm.runInContext. No cambiar mocks compartidos ni código productivo.
 - Respaldo íntegro antes de corregir: b59ff346aaf00afc0ab5d58df8073f0288de351f. La tarea permanece abierta hasta CI exitosa y Code Review.
+
+
+## Cierre y validación (2026-12-01)
+- Commit inicial de pruebas: 8b7cbb1474ecb95843de8eaa59b2b5e34d82f83c; CI 46739189754: 83/85 PASS. Los fallos correspondían a acceder a `Database` mediante `env.context.Database`, aunque está declarada como `const` léxica en el VM.
+- Corrección: commit 6d5e1c1cecc3d84dc88eb51ceb473b43a9d88b84; se importó `node:vm` y se llamó mediante `vm.runInContext`.
+- CI final 46739438126: SUCCESS, 85/85 PASS, 0 FAIL, 0 skipped.
+- GitHub Pages 46739435199: build, deploy y report-build-status SUCCESS.
+- Code Review manual APROBADO: comparación con el blob original confirma dos pruebas nuevas; el único ajuste adicional es el acceso correcto al binding léxico. No se modificaron gos-core.js ni mocks compartidos.
+- H-132 queda CARACTERIZADO Y VALIDADO LOCALMENTE, no corregido. El acceso read-only sin creación de hojas sigue siendo correctivo pendiente F-33.
+- No se ejecutaron pruebas Beta ni despliegue Apps Script.

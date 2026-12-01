@@ -108,3 +108,11 @@ SOLICITUD DE CONTINUIDAD — GOS-DATA-35 (2026-12-01)
 ================================================================================
 Continua
 ================================================================================
+
+
+## Cierre de GOS-DATA-35
+- Se caracterizaron con dos pruebas mock Database.getTableValues y Database.getColHeaders, confirmando que ambas crean hojas inexistentes durante lectura.
+- Primer CI falló por acceso del test a Database como propiedad del contexto VM; corregido con vm.runInContext.
+- CI final 46739438126: 85/85 PASS. Pages 46739435199: build/deploy SUCCESS. Code Review y comparación manual aprobados.
+- Solo tests y documentación; sin cambios productivos ni mocks compartidos, sin datos reales ni despliegue Apps Script.
+- El correctivo read-only continúa pendiente F-33. Siguiente: GOS-DATA-36, contrato y migración reversible de Usuarios/Credenciales.

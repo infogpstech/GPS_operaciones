@@ -2620,3 +2620,18 @@ GOS-DATA-35 — CORRECCIÓN TRAS CI INICIAL (2026-12-01)
 - El defecto está en el acceso de prueba, no en el comportamiento caracterizado. Se reaudita el código y se cambia la invocación a vm.runInContext('Database....', env.context), sin modificar el mock ni producción.
 - Respaldo del archivo antes de esta corrección: blob b59ff346aaf00afc0ab5d58df8073f0288de351f.
 - Repetir CI, comparación manual y Code Review completos.
+
+
+================================================================================
+GOS-DATA-35 — CIERRE DE CARACTERIZACIÓN (2026-12-01)
+================================================================================
+- Commit inicial de pruebas: 8b7cbb1474ecb95843de8eaa59b2b5e34d82f83c. CI 46739189754: FAILURE, 83/85 PASS; los dos fallos fueron por acceso incorrecto a Database como propiedad del contexto VM.
+- Corrección de prueba: 6d5e1c1cecc3d84dc88eb51ceb473b43a9d88b84. Se importó node:vm y se invocaron los bindings léxicos mediante vm.runInContext; sin cambios a producción ni mocks.
+- CI final 46739438126: SUCCESS, 85/85 PASS, 0 FAIL, 0 skipped.
+- GitHub Pages 46739435199: SUCCESS; build, deploy y report-build-status aprobados.
+- Code Review manual APROBADO: diff contra el backup original contiene únicamente las dos pruebas de caracterización y el acceso VM correcto; sin cambios en gos-core.js ni mocks compartidos.
+- Backup íntegro previo de runtime-characterization.test.js: 4669674615aaf0bd5d8722bae6fd470eede7b496. Backup antes de corregir el test: b59ff346aaf00afc0ab5d58df8073f0288de351f.
+- GOS-DATA-35 queda CARACTERIZADA Y VALIDADA LOCALMENTE. H-132 confirmado en mocks; correctivo productivo (lector read-only sin FindOrCreate) continúa pendiente de F-33.
+- Sin pruebas Beta, acceso a Google real ni despliegue Apps Script.
+- Siguiente: GOS-DATA-36 — contrato y migración reversible de Usuarios/Credenciales GOS, sin redirigir escrituras ni tocar GPSpedia.
+================================================================================

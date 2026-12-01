@@ -148,3 +148,11 @@
 - CI 46739189754 falló solo en los dos tests nuevos: Database es binding léxico const y no propiedad env.context.
 - Se corrige el acceso usando node:vm / vm.runInContext; sin cambios de producción ni mocks.
 - Backup del test antes de la corrección: b59ff346aaf00afc0ab5d58df8073f0288de351f. CI/Review pendientes.
+
+
+## [2026-12-01] — Cierre GOS-DATA-35
+- Dos pruebas runtime mock caracterizan que Database.getTableValues y Database.getColHeaders crean hojas durante lectura.
+- CI inicial 46739189754: 83/85; fallo por acceso incorrecto a binding léxico Database. Corregido con vm.runInContext.
+- CI final 46739438126: 85/85 PASS. Pages 46739435199: build/deploy SUCCESS.
+- Code Review y comparación manual aprobados. Backup original runtime test 4669674615aaf0bd5d8722bae6fd470eede7b496; backup pre-corrección b59ff346aaf00afc0ab5d58df8073f0288de351f.
+- Solo tests y documentación; sin cambios productivos ni mocks. H-132 caracterizado, correctivo pendiente F-33.

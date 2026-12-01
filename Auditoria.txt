@@ -448,3 +448,19 @@ GOS-DATA-35 — REAUDITORÍA TRAS CI FALLIDA (2026-12-01)
 - Revisión del diff confirma que el alcance sigue limitado a dos pruebas nuevas. El mock y el código productivo no se modificaron.
 - Corrección de prueba: importar node:vm y ejecutar la expresión Database.getTableValues/getColHeaders mediante vm.runInContext sobre el mismo contexto. Se conserva la verificación de creación y retorno vacío.
 - Backup íntegro del runtime test antes de corregir: b59ff346aaf00afc0ab5d58df8073f0288de351f. Repetir CI y Code Review; no cerrar hasta resultado exitoso.
+
+
+================================================================================
+GOS-DATA-35 — CIERRE TRAS CI Y CODE REVIEW (2026-12-01)
+================================================================================
+- Se añadieron dos pruebas runtime mock en tests/gos/runtime-characterization.test.js.
+- Test 1: Database.getTableValues crea una hoja inexistente y devuelve el rango vacío del mock.
+- Test 2: Database.getColHeaders crea una hoja inexistente y devuelve un mapa vacío.
+- CI inicial 46739189754 falló 83/85 por usar env.context.Database; la declaración const es un binding léxico del VM. Se corrigió el test con node:vm / vm.runInContext, sin cambiar mocks ni producción.
+- CI final 46739438126: SUCCESS, 85/85 PASS, 0 FAIL, 0 skipped.
+- Pages 46739435199: build/deploy/report-build-status SUCCESS.
+- Backup original del runtime test: 4669674615aaf0bd5d8722bae6fd470eede7b496. Backup previo a la corrección: b59ff346aaf00afc0ab5d58df8073f0288de351f.
+- Code Review manual aprobado: los cambios son dos pruebas nuevas y el acceso correcto a los bindings del VM; gos-core.js y mocks compartidos no cambian.
+- Dictamen: GOS-DATA-35 CARACTERIZADA Y VALIDADA LOCALMENTE. No corrige el wrapper productivo; H-132 sigue pendiente F-33.
+- Sin acceso real a Sheets/Drive, sin Beta y sin despliegue Apps Script.
+================================================================================

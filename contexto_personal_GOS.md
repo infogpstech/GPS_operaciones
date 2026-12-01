@@ -155,3 +155,12 @@
 - CI inicial 46739189754: 83/85 PASS; ambos tests fallaron porque Database es const léxica del VM, no propiedad env.context.
 - Corrección test-only: usar vm.runInContext para invocar Database en su contexto original.
 - Backup antes de la corrección: b59ff346aaf00afc0ab5d58df8073f0288de351f. Esperar CI nueva y revisión.
+
+
+## GOS-DATA-35 — cierre validado
+- Dos pruebas mock confirman que Database.getTableValues y getColHeaders crean hojas inexistentes al leer.
+- CI final 46739438126: 85/85 PASS; Pages 46739435199 build/deploy SUCCESS.
+- El primer CI (83/85) falló porque Database es binding léxico VM; corregido usando vm.runInContext.
+- Code Review y comparación manual aprobados. Sin cambios productivos ni mocks compartidos.
+- H-132 caracterizado; lector read-only sigue pendiente F-33.
+- Siguiente: GOS-DATA-36, Usuarios/Credenciales y migración reversible.
