@@ -1877,5 +1877,6 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 
 
 [ GOS-AUTH-17 — CAMBIO DE SECTOR SIN IDENTIDAD ]
-- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Test envía doPost(updateUserSector) con username/sector solamente; no exige requestorUsername, token ni sesión y modifica la relación de sector.
-- Hallazgo de escritura directa sin autorización en handleUpdateUserSector. Respaldo test: b1e050092de6dfcbe1cd447333f766823f0439a1. No se ha comprobado exposición del deployment.
+- [IMPLEMENTADA — CI/REVIEW APROBADOS] Test confirma que doPost(updateUserSector) modifica la relación con solo username/sector, sin requestor/token/sesión.
+- CI run 46704956241, commit a9b238db0c16bda49ff715080fc3ed9c895529e3: SUCCESS; 51/51 PASS, 0 FAIL, 0 skipped.
+- Code Review aprobado; diff cotejado con respaldo, solo test/documentación. Acceso externo del deployment no verificado.

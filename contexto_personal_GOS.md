@@ -440,3 +440,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## GOS-AUTH-17 — updateUserSector sin identidad (2026-12-01)
 - Test mock añadido: cambio de sector mediante doPost sin identidad/token. CI/Review pendientes; deployment no verificado.
+
+
+## GOS-AUTH-17 — verificado (2026-12-01)
+- CI run 46704956241: 51/51 PASS; Code Review aprobado. updateUserSector escribe sin requestor/token; deployment externo no auditado.
