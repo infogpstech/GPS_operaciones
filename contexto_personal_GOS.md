@@ -404,3 +404,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## F33-CONFIG-11 / GOS-RV-053 — verificado (2026-12-01)
 - CI run 46702806440: 45/45 PASS. Comparación cross-realm corregida; Code Review aprobado. Solo test/documentación.
+
+
+## F33-CONFIG-12 — categoría especial __proto__ (2026-12-01)
+- Test mock añadido para detectar mutación de prototipo por nombre de categoría especial. CI/Review pendientes.

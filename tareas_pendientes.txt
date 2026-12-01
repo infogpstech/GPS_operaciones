@@ -1849,3 +1849,9 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 [ GOS-RV-053 — CORRECCIÓN DE ASERCIÓN CROSS-REALM ]
 - CI inicial run 46702601456 falló 44/45 porque deepStrictEqual comparó un arreglo del VM con uno del test runner; contenido/orden reales coincidían. Se normaliza mediante Array.from sin cambiar el comportamiento probado.
 - Respaldo test: dbb93b4f110df402f580466b2e23cbbe873bb25e. Repetir CI y review.
+
+
+[ F33-CONFIG-12 — CATEGORÍA ESPECIAL __proto__ ]
+- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Test aislado verifica si una fila con categoría __proto__ agrega propiedades heredadas a los objetos de configuración devueltos.
+- Riesgo potencial: mutación de prototipo por nombres de categoría de la hoja; clasificar severidad tras CI.
+- Respaldo test: 7aa1671b90275866f07bbec792b1c851cdc09f8b. Solo mock.

@@ -422,3 +422,17 @@ test('runtime characterization: getSystemConfig groups repeated truthy values in
   assert.equal(result.status, 'success');
   assert.deepEqual(Array.from(result.data.Agenda.Turno), ['08:00', '10:00', '13:00']);
 });
+
+test('runtime characterization: getSystemConfig category __proto__ mutates returned object prototype', () => {
+  const env = createAppsScriptEnvironment(core);
+  const config = env.gos.insertSheet('Configuracion');
+  config.appendRow(['Categoría', 'Clave', 'Valor', 'Estado']);
+  config.appendRow(['Sistema', 'Visible', 'yes', 'Activo']);
+  config.appendRow(['__proto__', 'InjectedFlag', 'inherited', 'Activo']);
+
+  const result = env.context.handleGetSystemConfig();
+  assert.equal(result.status, 'success');
+  assert.equal(result.data.Sistema.Visible, 'yes');
+  assert.equal(result.data.Sistema.InjectedFlag, 'inherited');
+  assert.equal(Object.hasOwn(result.data.Sistema, 'InjectedFlag'), false);
+});

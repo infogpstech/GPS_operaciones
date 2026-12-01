@@ -2230,3 +2230,13 @@ F33-CONFIG-11 / GOS-RV-053 — RESULTADO CI Y CODE REVIEW (2026-12-01)
 - Code Review aprobado: diff cotejado con respaldo, solo normalización de aserción y documentación. Sin cambios productivos.
 - Comportamiento positivo de agrupación repetida queda caracterizado; no se resuelve pérdida de primer valor falsy.
 ================================================================================
+
+
+================================================================================
+F33-CONFIG-12 — AUDITORÍA DE CATEGORÍA ESPECIAL __proto__ (2026-12-01)
+================================================================================
+- handleGetSystemConfig inicializa config como objeto ordinario y usa nombres de categoría directamente como propiedades. La categoría __proto__ referencia el prototipo en lugar de crear propiedad propia.
+- Test aislado agrega una fila regular y otra con categoría __proto__; comprueba si una clave se vuelve accesible heredada en otras categorías, sin ser propiedad propia.
+- Si CI confirma el comportamiento, registrar riesgo de prototype pollution desde Configuracion. No cambiar backend durante caracterización.
+- Respaldo test: blob 7aa1671b90275866f07bbec792b1c851cdc09f8b. CI/Code Review pendientes.
+================================================================================

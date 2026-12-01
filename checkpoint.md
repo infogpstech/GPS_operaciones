@@ -2287,3 +2287,8 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - CI previo 46702601456 falló 44/45 por comparación cross-realm; se corrigió con Array.from y se repitió correctamente.
 - Code Review aprobado; diff cotejado con respaldo, solo test/documentación.
 - F-33/Gate 0 sigue bloqueado; la prueba es mock y no autoriza cambio productivo.
+
+
+## Implementación — F33-CONFIG-12
+- Test mock aislado para categoría __proto__, orientado a detectar propiedades heredadas/mutación de prototipo en la respuesta.
+- Respaldo test: blob 7aa1671b90275866f07bbec792b1c851cdc09f8b. CI/Review pendientes; sin cambios productivos.
