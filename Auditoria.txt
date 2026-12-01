@@ -1714,3 +1714,13 @@ Consolidar resultados de las caracterizaciones DATA-61 a DATA-80 en la matriz de
 - Expediente creado: paquete_decisiones_contrato_GOS_DATA82_2026-12-01.md.
 - Reúne 15 decisiones abiertas de OI/OT/recepción, firmas, idempotencia, updates, lecturas, ownership, roles de interfaz, portal, triggers y migración. Cada recomendación queda marcada como preliminar/no aprobada.
 - No se modifica producción ni se aplican decisiones por inferencia. Próximo: SchemaRegistry preliminar sin escrituras reales.
+
+
+## GOS-DATA-82 — cierre del paquete de decisiones (2026-12-01)
+- Paquete de 15 decisiones contractuales documentado como propuesta no aprobada. Roles/visibilidad se mantienen en frontend; no backend RBAC.
+
+## GOS-DATA-83 — SchemaRegistry preliminar (2026-12-01)
+- Creado schema_registry_preliminar_GOS_F33_2026-12-01.md con 28 tablas actuales y 4 entidades candidatas.
+- Headers observados separados de candidatos PK/FK/UK; tipos/nullability/retención y esquema live permanecen pendientes.
+- Users sigue externo y no se accedió ni modificó. No se crean tablas ni seeds.
+- Siguiente: revisión de integridad contra catálogo/matriz y completar columnas dinámicas/índices posicionales.

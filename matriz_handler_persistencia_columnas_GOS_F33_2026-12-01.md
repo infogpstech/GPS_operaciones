@@ -142,3 +142,9 @@ Las siguientes caracterizaciones se ejecutaron mediante doPost/handlers reales e
 ## 9. Alcance del Gate 0/F-33
 
 La evidencia DATA-61 a DATA-80 reduce incertidumbre, pero **no libera Gate 0/F-33**. Continúan pendientes la aprobación del contrato de 28 tablas, tipos/IDs/UK/FK, campos sensibles, propietarios, operaciones permitidas, visibilidad/roles de interfaz según la política vigente, triggers y estrategia reversible de migración. No iniciar cambios productivos ni Beta hasta satisfacer esos criterios.
+
+
+## Addendum — SchemaRegistry preliminar DATA-83 (2026-12-01)
+- Ver schema_registry_preliminar_GOS_F33_2026-12-01.md para 28 tablas y 4 entidades candidatas.
+- El registro distingue encabezados observados de candidatos PK/FK/UK; no certifica tipos/nullability/retención ni headers live.
+- No se implementa ownership, constraints, bootstrap ni migración en esta etapa.

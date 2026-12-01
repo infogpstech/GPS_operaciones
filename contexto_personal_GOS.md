@@ -540,3 +540,9 @@
 - Paquete DATA-82 recoge 15 decisiones contractuales OT/recepción y dependencias; todas propuestas/no aprobadas.
 - Instrucciones vigentes: roles y visibilidad en frontend; no añadir RBAC/middleware/sesiones firmadas al backend.
 - Gate 0/F-33 bloqueado; siguiente DATA-83 SchemaRegistry preliminar 28 tablas, solo documentación.
+
+
+## GOS-DATA-82/83 — decisiones y SchemaRegistry
+- DATA-82 documenta 15 decisiones contractuales preliminares; ninguna aprobada.
+- DATA-83 crea borrador SchemaRegistry con 28 tablas actuales y 4 entidades candidatas. Tipos, constraints, retención y esquema live siguen pendientes.
+- No se modificó producción ni se accedió a datos externos; roles/visibilidad en frontend según normativa.

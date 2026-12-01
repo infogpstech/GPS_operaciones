@@ -1,0 +1,65 @@
+# GOS-DATA-83 — SchemaRegistry preliminar F-33 (2026-12-01)
+
+**Estado: BORRADOR NO APROBADO.** Inventario estático; no valida hojas live ni autoriza migración, escrituras, seeds o cambios productivos.
+
+## Convenciones
+- Headers: columnas observadas en código; signo ? indica esquema incompleto/dinámico/externo.
+- PK/FK: candidatos únicamente; no son constraints aprobadas ni se ha verificado unicidad.
+- Tipos, nullability, defaults y retención: pendientes de revisión campo por campo.
+- Owner: propuesta de la matriz de propiedad única, no despliegue ya implementado.
+- Roles y visibilidad se organizan en frontend según Instrucciones.md; no se incorpora RBAC/middleware/sesión de servidor.
+
+## Registro de 28 tablas actuales
+
+| Tabla | Owner propuesto | Headers / columnas observadas | PK/FK candidatos | Sensibilidad / observaciones |
+|---|---|---|---|---|
+| Ordenes | GOS-Orders | ID, Fecha, Hora, Cliente, Contacto, Teléfono, Dirección, Coordenadas, Link Maps, Marca, Modelo, VIN, Motor, Año, Placa, Servicio, Inventario, Tipo Trabajo, Prioridad, Técnico Asignado, Estado, Observaciones, Sector, Vendedor, Color, Fecha Instalacion, Token, Clasificación Vehículo, Firma Digital, Contacto Nombre, Contacto Teléfono | PK ID | 31 columnas; contacto, teléfono, dirección, coordenadas, VIN, token y firma sensibles. |
+| Ordenes_Trabajo | GOS-Orders | ID, OI_ID, Estado, Firma_Tecnico, Firma_Cliente_Recepcion, Firma_Cliente_Entrega, FechaHora_Recepcion, FechaHora_Inicio, FechaHora_Pruebas, FechaHora_Fin, FechaHora_Abandono, FechaHora_Entrega, IMEI, SIM, Info_Interna, Datos_Prog, Funcionalidades, Segundo_GPS, Segundo_GPS_Info, Tipo_Apagado_Remoto, Otras_Funcionalidades, Fotos, Danos, CalidadCheck, Observaciones | PK ID; FK candidata OI_ID→Ordenes.ID | 25 columnas; IMEI/SIM, notas, programación, fotos, daños y firmas sensibles. DATA-73/74 muestra mutación de ID/OI_ID/Estado por saveOTDetails. |
+| RecepcionVehiculos | GOS-Reception | ID, OrdenID, Tecnico, FechaHora, Sector, ClienteInfo, VehiculoInfo, Fotos, Danos, CalidadCheck | PK ID; FK candidata OrdenID→Ordenes.ID | 10 columnas; ClienteInfo/VehiculoInfo/fotos/daños sensibles. No contiene OT_ID. |
+| Historial_Estados | GOS-Orders | Fecha, Hora, OrdenID, Estado Anterior, Estado Nuevo, Usuario, Observaciones | FK candidata OrdenID→Ordenes.ID; sin PK observado | 7 columnas; falta ID de evento/idempotency key. |
+| Historial_Viajes_Especiales | GOS-Dispatch | ID, Fecha, Técnico, Tipo Viaje, Destino, OrdenID | PK candidata ID; FK OrdenID→Ordenes.ID según evento | Destino/técnico son datos operativos. |
+| Tecnicos | GOS-Dispatch | ID, Nombre, Lat, Lng, UltimaAct, Sector | PK candidata ID; Sector→Sectores.Nombre textual | Ubicación/timestamp sensibles; FK no aplicada. |
+| Usuarios_Sectores | GOS-Admin | Usuario, Sector, Estado | Sin PK; candidatos Usuario→Users.username y Sector→Sectores.Nombre | Identidad textual; IDs estables/cardinalidad no definidos. |
+| Users (externa GPSpedia) | GOS-Admin (propuesta futura) | A: ID, B: username, C: password hash, D: privilegios, E: teléfono, F: correo, G: nombre completo, H: vacío/desconocido | A data.length-derived; B username | Recurso externo; headers reales/H no verificados. No leer/exportar/escribir sin autorización. |
+| Configuracion | GOS-Admin | Categoría, Clave, Valor, Estado | Sin PK; Clave candidata única | Mezcla parámetros y contadores; valor depende de clave. |
+| Sectores | GOS-Admin | ID, Nombre, Estado | PK candidata ID; Nombre candidata única | Seeds demostrativos; no aplicar en producción. |
+| Roles | GOS-Admin | ID, Nombre, Nivel, Estado | PK candidata ID; Nombre candidata única | Catálogo funcional de interfaz; no autorización backend. |
+| Permisos | GOS-Admin | ID, Rol, Módulo, Acción, Estado | PK candidata ID; Rol→Roles.Nombre | Permisos de UI; alcance/campos pendientes. |
+| Estados | GOS-Admin | ID, Nombre, Color, Estado | PK candidata ID; Nombre candidata única | FSM/transiciones no aprobadas. |
+| Prioridades | GOS-Admin | ID, Nombre, Color, Estado | PK candidata ID; Nombre candidata única | Seed/unicidad pendientes. |
+| TiposTrabajo | GOS-Admin | ID, Nombre, Duración (min), Estado | PK candidata ID; Nombre candidata única | Reglas por tipo pendientes. |
+| Servicios | GOS-Admin | ID, Nombre, Estado | PK candidata ID; Nombre candidata única | Catálogo. |
+| Turnos | GOS-Scheduler | ID, Hora, Estado | PK candidata ID; Hora candidata única | Propiedad Scheduler propuesta. |
+| UbicacionesGuardadas | GOS-Dispatch | ID, Nombre, Dirección, Coordenadas, División, Usos, Historial | PK candidata ID; División→Sectores.Nombre | Dirección/coordenadas/historial sensibles. |
+| Indisponibilidad | GOS-Scheduler | ID, Técnico, Fecha Inicio, Fecha Fin, Es Parcial, Hora Retorno, División, Estado | PK candidata ID; Técnico→Tecnicos.Nombre; División→Sectores.Nombre | Fechas/sector/técnico; tipos y solapes pendientes. |
+| Firmas_Tecnicos | GOS-Reception | Tecnico, Firma | Sin PK; Tecnico candidato único | Firma sensible; procedencia/retención pendientes. |
+| Clientes | GOS-Orders | Nombre, Empresa, Teléfono, Correo, RTN, Dirección, Observaciones, Fecha Registro | Sin PK observado; RTN candidato no aprobado | Teléfono/correo/RTN/dirección/observaciones sensibles. |
+| Estadisticas | GOS-Reports | Marca, Modelo, Técnico, Tipo Trabajo, Cantidad, Promedio, Última Act, Zona, Servicio | Clave compuesta candidata Marca+Modelo+Técnico+Tipo Trabajo | Agregados; idempotencia no garantizada. |
+| Log_Rendimiento | GOS-Reports | ID, Técnico, Fecha, Hora Programada, Hora Recepción, Hora Fin, Duración Minutos, Tipo Trabajo, Vehículo Rango, Ubicación Tipo, Servicio Tipo, Retraso, Puntualidad | ID usa actualmente OI_ID en handleLogPerformance | Eventos duplicables; técnico/horarios son datos operativos. |
+| Notificaciones | GOS-Admin | Fecha, Destinatario, Tipo, Mensaje, Estado | Sin PK/idempotency key observados | Destinatario/mensaje pueden contener datos personales. |
+| Reporte_Horas_Extras | GOS-Reports | Mes, Técnico, Horas Extras, Fecha Generación | Mes+Técnico candidato | El handler puede insertar durante consulta; versionado pendiente. |
+| Ordenes_Archivo | GOS-Orders | Copia de las 31 columnas de Ordenes; encabezados propios no observados | ID copiado de Ordenes | Append y delete separados; rollback/retención pendientes. |
+| Auditoria | GOS-Admin | Fecha, Usuario, Módulo, Acción, Resultado, Detalles | Sin PK/event ID observado | Detalles pueden contener PII; logger absorbe fallos. |
+| Logs | GOS-Admin | Fecha, Usuario, Módulo, Nivel, Mensaje, Stack | Sin PK/event ID observado | Mensaje/stack pueden contener PII; redacción/retención pendientes. |
+
+## Entidades candidatas fuera de las 28 actuales
+
+| Entidad | Owner propuesto | Estado |
+|---|---|---|
+| Credenciales | GOS-Auth | Candidata; solo si se aprueba migración Users. SHA-256 simple según política; sin sesiones/claims. |
+| Archivos | GOS-Files | Candidata; metadatos Drive; no crear sin contrato/destino aprobado. |
+| Reservas | GOS-Scheduler | Candidata; reemplazo de locks temporales en Ordenes; requiere contrato. |
+| EventosRecepcion | GOS-Reception | Candidata; normalización opcional; no crear sin aprobación. |
+
+## Bloqueos para convertir este borrador en contrato
+1. Verificar headers y posiciones físicas en snapshot aislado autorizado; no asumir que código coincide con Sheets live.
+2. Definir tipo, formato, nullability, default y validación por columna.
+3. Aprobar PK/UK/FK y cardinalidad OI↔OT; no imponer UNIQUE por inferencia.
+4. Aprobar owner único y comandos permitidos; los servicios propuestos no se consideran implementados.
+5. Definir sensibilidad, retención, redacción y proyecciones del portal.
+6. Reconciliar Users externo A:H sin exportar credenciales ni escribir en GPSpedia.
+7. Definir IDs/idempotency keys para Historial_Estados, RecepcionVehiculos, Notificaciones y Log_Rendimiento.
+8. Confirmar triggers/topología Apps Script live con autorización.
+9. Mantener las cuatro entidades candidatas fuera del esquema hasta aprobación.
+
+**Dictamen:** 28 tablas inventariadas; campos y claves son evidencia/candidatos, no contrato. Gate 0/F-33 permanece BLOQUEADO.

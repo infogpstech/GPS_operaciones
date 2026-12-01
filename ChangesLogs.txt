@@ -574,3 +574,7 @@
 
 [2026-12-01] — GOS-DATA-81/82
 - Matriz F-33 consolidada con DATA-61 a DATA-80 (20 tests; CI 161/161). Creado paquete de 15 decisiones contractuales preliminares; no se aplican cambios productivos. Roles/visibilidad permanecen en frontend según política vigente.
+
+
+[2026-12-01] — GOS-DATA-82/83
+- Paquete de decisiones contractuales preliminares y SchemaRegistry borrador (28 tablas + 4 entidades candidatas) creados. No se aplican decisiones ni se modifican recursos reales.

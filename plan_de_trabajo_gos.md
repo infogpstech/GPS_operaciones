@@ -685,3 +685,10 @@ Añadir/ejecutar tests aislados con mocks de SpreadsheetApp, DriveApp, LockServi
 - Paquete de 15 decisiones contractuales preliminares creado; ninguna se considera aprobada ni autoriza modificar handlers/esquema.
 - Roles/visibilidad se organizan en frontend; no añadir RBAC de servidor, middleware ni sesiones avanzadas.
 - Próximo: SchemaRegistry preliminar de 28 tablas, documentación solamente; Gate 0/F-33 sigue bloqueado.
+
+
+## Actualización 2026-12-01 — DATA-82/83
+- DATA-82: paquete de 15 decisiones contractuales preliminares; no aprobadas.
+- DATA-83: SchemaRegistry preliminar con 28 tablas actuales y 4 entidades candidatas. Campos no verificados permanecen marcados como pendientes.
+- No se exportan datos reales, no se escribe en CATALOG/GPSpedia, no se crean tablas/seeds y no se modifica producción.
+- Siguiente: revisar integridad del SchemaRegistry contra catálogo/matriz y completar columnas dinámicas/posicionales.

@@ -876,3 +876,13 @@
 - Documento paquete_decisiones_contrato_GOS_DATA82_2026-12-01.md con 15 decisiones propuestas y recomendaciones no aprobadas.
 - Ninguna decisión aplicada a handlers/esquema; Gate 0/F-33 sigue bloqueado.
 - Siguiente: DATA-83, SchemaRegistry preliminar de 28 tablas en documentación, sin acceso a Google ni migración.
+
+
+## GOS-DATA-82 — paquete de decisiones completado
+- paquete_decisiones_contrato_GOS_DATA82_2026-12-01.md contiene 15 decisiones preliminares no aprobadas. Sin cambios productivos.
+
+## GOS-DATA-83 — SchemaRegistry preliminar creado
+- Archivo: schema_registry_preliminar_GOS_F33_2026-12-01.md.
+- 28 tablas actuales + 4 entidades candidatas. Headers observados separados de supuestos; PK/FK/UK, tipos, nullability y retención no están aprobados.
+- Users permanece externo; no se exportaron ni modificaron datos. No se aplican seeds ni se crean hojas.
+- Siguiente: revisión de integridad contra catálogo/matriz, completar columnas dinámicas/posicionales y registrar discrepancias.
