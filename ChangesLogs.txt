@@ -1396,3 +1396,8 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - CI 46723600952: SUCCESS, 58/58 PASS; pruebas 44 y 45 confirman los dos escenarios de fallo/reintento.
 - Code Review aprobado tras comparar runtime test con respaldo a75bc6d5ce9f37f63ef3e3c5b0729f863c48470e.
 - H-120 confirmado solo en mock; sin cambios productivos. Siguiente: GOS-DATA-24 BackupManager.
+
+
+## [2026-12-01] — GOS-DATA-24 / H-121 BackupManager
+- Añadidas dos pruebas mock: omisión de tabla por error de lectura con respuesta success y lista fija de diez recursos.
+- Sin cambios productivos ni acceso a Drive/Sheets reales. CI/Review pendientes.

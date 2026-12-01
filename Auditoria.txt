@@ -2650,3 +2650,31 @@ GOS-DATA-23 — RESULTADO CI / CODE REVIEW (2026-12-01)
 - Limitación: harness Node/mocks, no demuestra comportamiento de Sheets real ni concurrencia de deployments Apps Script.
 - Dictamen: caracterización IMPLEMENTADA (validación local); correctivo productivo BLOQUEADO por F-33/SchemaRegistry. No se modificaron handlers ni datos reales.
 ================================================================================
+
+
+================================================================================
+AUDITORÍA — GOS-DATA-24 / BACKUP PARCIAL CON RESPUESTA SUCCESS (2026-12-01)
+================================================================================
+Solicitud de continuidad: «continua».
+Hallazgo H-121 — services/gos/gos-core.js, BackupManager.generateBackup:
+- sheetsToBackup contiene diez nombres fijos: Ordenes, Clientes, Configuracion, Sectores, Usuarios_Sectores, RecepcionVehiculos, UbicacionesGuardadas, Indisponibilidad, Ordenes_Trabajo e Historial_Viajes_Especiales.
+- El inventario F-33 contiene 28 recursos; 18 quedan fuera de esta lista.
+- El ciclo captura errores por tabla, escribe warning en consola y continúa. No añade estado de omisión al manifiesto ni cambia el resultado global.
+- Si BackupStorageDestination.save escribe el archivo, generateBackup registra Auditoria y devuelve success aunque una o más tablas hayan fallado.
+- Database.getTableValues utiliza findOrCreateSheet; si falta una hoja, puede crearla vacía y devolver una lectura aparentemente válida, sin distinguir recurso inexistente de tabla vacía.
+
+Pruebas añadidas:
+1. Crear Ordenes y Clientes sintéticos; inyectar error de lectura en Clientes; invocar generateBackup por doPost; comprobar status success, archivo Drive mock, ausencia de Clientes en el JSON y warning registrado.
+2. Extraer la lista sheetsToBackup y comprobar que conserva exactamente diez recursos.
+
+Riesgos:
+- Respaldo incompleto presentado como exitoso; falsa confianza en recuperación.
+- Recursos fuera de lista nunca se respaldan aunque existan en esquema.
+- Hojas faltantes pueden crearse vacías y ocultar ausencia de datos.
+- No se prueba todavía restauración, checksum ni integridad de binarios.
+
+Alcance:
+- Solo pruebas de caracterización con mocks. No modificar BackupManager, Apps Script real, Drive o Sheets.
+- Correctivo productivo depende de F-33: manifiesto de 28 recursos y archivos, cobertura/exclusiones aprobadas, reporte explícito de omisiones, verificación del archivo y prueba de restauración aislada.
+- No agregar validación de sesión/usuario/rol en servidor; el problema auditado es completitud e integridad del respaldo.
+================================================================================

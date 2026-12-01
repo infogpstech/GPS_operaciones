@@ -2513,3 +2513,11 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - H-120 confirmado: archiveOldOrders no ofrece recuperación/idempotencia frente a fallo parcial.
 - GitHub Pages asociado a este commit: build/deployment SUCCESS; no se ejecutó despliegue Apps Script.
 - Siguiente tarea: GOS-DATA-24 — auditar BackupManager, su cobertura 10/28, errores por hoja absorbidos y resultado success con backup parcial; caracterizar fallo/reintento en mocks sin cambiar producción.
+
+
+## GOS-DATA-24 — BackupManager, caracterización añadida
+- HEAD de partida: 67b2f658286086a52af846b3d0f93d81420c3e5c en v1_work.
+- H-121: BackupManager respalda una lista fija de 10 recursos frente a los 28 del inventario F-33; los errores individuales se registran como warning y el método puede devolver success con el archivo incompleto.
+- Se añadieron dos pruebas runtime: fallo de lectura de Clientes que aun produce archivo y respuesta success; lista estática exacta de diez recursos.
+- Solo se modificó tests/gos/runtime-characterization.test.js; no se tocó BackupManager, Drive real ni Sheets.
+- CI/Code Review pendientes. Siguiente: ejecutar npm test y revisar el archivo/diff; si se confirma, continuar con GOS-DATA-25 updateStatistics/idempotencia.

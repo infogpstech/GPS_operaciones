@@ -566,3 +566,9 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - CI 46723600952: 58/58 PASS. Los tests 44 y 45 confirman duplicados tras fallo de append y fallo de delete en archiveOldOrders.
 - Code Review y comparación contra respaldo a75bc6d5ce9f37f63ef3e3c5b0729f863c48470e aprobados; solo dos tests nuevos, sin cambios productivos.
 - GOS-DATA-23 queda caracterizada, no corregida. Continuar con GOS-DATA-24 BackupManager.
+
+
+## GOS-DATA-24 — BackupManager (2026-12-01)
+- H-121: el respaldo solo enumera 10 recursos y puede responder success tras omitir una tabla cuyo getDataRange falla; los recursos ausentes pueden ser creados vacíos por FindOrCreate.
+- Añadidas dos pruebas mock test-only: archivo parcial con success y lista fija de diez recursos.
+- No modificar producción hasta definir manifiesto de cobertura F-33, manejo de errores y restauración.

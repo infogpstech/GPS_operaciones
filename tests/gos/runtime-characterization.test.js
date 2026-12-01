@@ -742,3 +742,53 @@ test('data integrity characterization: archiveOldOrders can leave source and arc
   assert.equal(env.lockState.acquired, 2);
   assert.equal(env.lockState.released, 2);
 });
+
+
+test('data integrity characterization: BackupManager reports success after omitting a table whose read fails', () => {
+  const env = createAppsScriptEnvironment(core);
+  const orders = env.gos.insertSheet('Ordenes');
+  orders.appendRow(['ID', 'Fecha', 'Estado']);
+  orders.appendRow(['OI-BACKUP-1', '2026-01-01', 'Finalizada']);
+
+  const clients = env.gos.insertSheet('Clientes');
+  clients.appendRow(['ID', 'Nombre']);
+  clients.appendRow(['CLI-1', 'Cliente de prueba']);
+  clients.getDataRange = () => {
+    throw new Error('synthetic Clientes read failure');
+  };
+
+  const request = {
+    postData: {
+      contents: JSON.stringify({ action: 'generateBackup', payload: {} })
+    }
+  };
+  const response = JSON.parse(env.context.doPost(request).getContent());
+  const backupFolder = env.rootFolder.folders.find((folder) => folder.name === 'Backups');
+  assert.equal(response.status, 'success');
+  assert.ok(backupFolder);
+  assert.equal(backupFolder.files.length, 1);
+
+  const backup = JSON.parse(backupFolder.files[0].content);
+  assert.equal(backup.data.Ordenes[1][0], 'OI-BACKUP-1');
+  assert.equal(Object.hasOwn(backup.data, 'Clientes'), false);
+  assert.equal(env.logs.some((entry) => entry[0] === 'warn' && String(entry[1]).includes('Clientes')), true);
+  assert.equal(env.lockState.acquired, 1);
+  assert.equal(env.lockState.released, 1);
+});
+
+test('data integrity characterization: BackupManager is statically limited to ten named resources', () => {
+  const start = core.indexOf('const BackupManager');
+  const end = core.indexOf('const Database', start);
+  assert.ok(start >= 0 && end > start);
+  const manager = core.slice(start, end);
+  const listStart = manager.indexOf('const sheetsToBackup = [');
+  const listEnd = manager.indexOf('];', listStart);
+  assert.ok(listStart >= 0 && listEnd > listStart);
+  const names = [...manager.slice(listStart, listEnd).matchAll(/"([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(names, [
+    'Ordenes', 'Clientes', 'Configuracion', 'Sectores', 'Usuarios_Sectores',
+    'RecepcionVehiculos', 'UbicacionesGuardadas', 'Indisponibilidad',
+    'Ordenes_Trabajo', 'Historial_Viajes_Especiales'
+  ]);
+  assert.equal(names.length, 10);
+});

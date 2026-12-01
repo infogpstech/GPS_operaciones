@@ -2019,3 +2019,15 @@ GOS-DATA-23 — RESULTADO CI Y CODE REVIEW (2026-12-01)
 - Code Review aprobado: se revisaron ambos escenarios, los estados de filas y los reintentos; H-120 queda confirmado en el harness mock.
 - No valida Apps Script/Sheets reales ni resuelve la corrección productiva. GOS-DATA-23 queda CARACTERIZADA; el correctivo sigue pendiente F-33.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-24 — BACKUP PARCIAL CON RESPUESTA SUCCESS (2026-12-01)
+================================================================================
+- [CARACTERIZACIÓN TEST-ONLY IMPLEMENTADA; CI/REVIEW PENDIENTES] H-121: BackupManager.generateBackup utiliza una lista fija de 10 recursos frente al inventario F-33 de 28; además captura errores individuales de lectura, omite la tabla y continúa.
+- Si una lectura de tabla falla pero la escritura del archivo Drive funciona, el método registra warning y devuelve status success aunque el respaldo no incluya esa tabla.
+- Database.getTableValues llama FindOrCreate: una tabla inexistente puede crearse vacía y respaldarse como vacía, sin distinguir "sin datos" de "recurso ausente".
+- Se añaden pruebas mock: fallo sintético de lectura de Clientes con success y archivo parcial; verificación estática de la lista fija de 10 recursos.
+- Alcance test-only; no modificar BackupManager ni realizar escrituras reales.
+- Correctivo F-33 pendiente: catálogo de recursos completo y versionado, manifiesto de cobertura por ejecución, fallo global ante omisiones no autorizadas, verificación de lectura/archivo y restauración aislada.
+================================================================================
