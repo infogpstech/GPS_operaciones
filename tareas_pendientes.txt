@@ -1533,3 +1533,15 @@ Dependencia: cierre de inventario F-33 y pruebas aisladas; no iniciar implementa
 - [PENDIENTE] Corregir/validar algoritmo getOptimalTechnicianForJob: score calculado no se usa para elegir; fallback puede asignar técnico no elegible.
 - [PENDIENTE] Revisar ConsultasEngine: distinguir ausencia de dato de una capacidad confirmada como “No”.
 Dependencia: cierre de Gate 0, matriz RBAC y sesión GOS; pruebas mock previas a toda prueba Beta de Apps Script.
+
+
+[ AUTORIZACIÓN POR ACCIÓN — AUDITORÍA 2026-12-01 ]
+- [BLOQUEANTE] H-109/GOS-RV-087: introducir guard central antes del dispatcher doPost; sesión GOS validada, actor/rol/división derivados en servidor, deny-by-default.
+- [CRÍTICA/BLOQUEANTE] H-110/GOS-RV-088: corregir cambio de contraseña: no permitir omitir credencial actual en cambio propio; separar restablecimiento administrativo autorizado.
+- [BLOQUEANTE] H-111/GOS-RV-089: allowlist de campos y FSM en saveOTDetails; alcance por sector y permisos en getOTDetails.
+- [BLOQUEANTE] H-112/GOS-RV-090: validar actor, técnico, división y propiedad para conteo, indisponibilidad y lock/unlock de agenda.
+- [ALTA] H-113/GOS-RV-091: aplicar ownership y permisos para guardar, consultar y borrar firmas.
+- [ALTA] H-114/GOS-RV-092: filtrar métricas, historial de viajes e indisponibilidad por rol/división.
+- [ALTA] H-115/GOS-RV-093: derivar división de ubicaciones desde sesión; no aceptar división arbitraria en payload.
+- [ALTA/BLOQUEANTE] H-116/GOS-RV-094: proteger reasignación de técnico y cambios de configuración con RBAC/FSM y elegibilidad.
+- [PENDIENTE] Crear pruebas mock negativas por cada acción: sin sesión, sesión expirada, actor/rol/división falsificados, usuario de otro sector, propiedad ajena y campos no permitidos.
