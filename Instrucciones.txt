@@ -5613,3 +5613,12 @@ Registro de ejecución:
 - Se añadieron subtareas vinculadas a GOS-RV-/H- existentes en tareas_pendientes.txt.
 - La lectura documental completa y el cierre de Gate 0 continúan pendientes; no se declara finalizada la auditoría ni se implementó código funcional.
 ================================================================================
+
+
+================================================================================
+NORMA DE PRUEBAS BETA Y TRATAMIENTO DE BLOQUEOS DE HERRAMIENTAS (2026-12-01)
+================================================================================
+- Toda prueba que requiera desplegar uno o varios servicios de Google Apps Script debe registrarse en `pruebas_beta.md`, indicando servicio, versión/commit, objetivo, precondiciones, datos de prueba, procedimiento, resultado esperado, resultado real, evidencias, riesgos y estado. No ejecutar despliegues ni pruebas contra datos reales sin autorización y salvaguardas documentadas.
+- Una tarea podrá marcarse como IMPLEMENTADA cuando haya superado las pruebas locales aplicables, Code Review sin observaciones bloqueantes y comparación manual contra el respaldo íntegro, sin diferencias ajenas al alcance. Si requiere una prueba de despliegue Apps Script, se registrará además en `pruebas_beta.md` y se distinguirá claramente entre implementación validada localmente y certificación Beta pendiente. No declarar certificación de despliegue hasta ejecutar y aprobar esa prueba.
+- Los bloqueos causados por GitHub Actions, GitHub CLI, CLI, Node.js o herramientas equivalentes no detienen por sí solos una tarea. Se debe diagnosticar el impedimento y buscar métodos alternos seguros (API de GitHub, herramientas disponibles, ejecución local aislada, mocks, revisión manual u otros mecanismos reproducibles). No debilitar controles, pruebas, seguridad, integridad ni calidad para sortear el bloqueo. Si no existe alternativa segura, documentar el impedimento concreto, intentos, impacto y siguiente vía de resolución; continuar con las partes independientes.
+================================================================================
