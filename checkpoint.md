@@ -2078,3 +2078,9 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Los tests demuestran que la excepción del handler atraviesa finally y libera el lock mock; el error de parseo ocurre antes de adquirirlo y no intenta liberar.
 - Code Review aprobado para el alcance de pruebas; respaldo revisado y sin modificaciones productivas.
 - Continuar con los siguientes escenarios independientes de Gate 0/F-33; pruebas Beta permanecen pendientes.
+
+
+## Siguiente subcaso — GOS-RV-051 exención de lock (2026-12-01)
+- HEAD de entrada: e746c9892647991031c8b55a1ea6d38504cd0f9f.
+- Auditoría de handleGetTechnicalConsultation: cálculo en memoria sin persistencia visible; doPost la excluye expresamente de waitLock.
+- Prueba prevista: verificar datos de respuesta y contadores lock en cero; no ampliar exclusiones.

@@ -1934,3 +1934,15 @@ GOS-RV-025 — IMPLEMENTACIÓN DE EXCEPCIONES DEL HANDLER Y PARSEO (2026-12-01)
 - Solo se modificó tests/gos/runtime-characterization.test.js; no se cambió el mock ni services/gos/gos-core.js.
 - Respaldo del test: blob 87cab78af5a81d099a870ca2c2d6cbf1d5e24007. CI y Code Review pendientes.
 ================================================================================
+
+
+================================================================================
+GOS-RV-051 — HALLAZGO DE COBERTURA: EXENCIÓN getTechnicalConsultation (2026-12-01)
+================================================================================
+- Archivo: services/gos/gos-core.js, doPost y handleGetTechnicalConsultation; prueba en tests/gos/runtime-characterization.test.js.
+- Estado: doPost excluye explícitamente getTechnicalConsultation de waitLock; el handler recibe datos y calcula cuatro indicadores en memoria sin acceso visible a Spreadsheet/Drive.
+- Dependencias: JSON.parse -> excepción explícita del lock para esta acción -> handleGetTechnicalConsultation -> respuesta ContentService.
+- Riesgo: futuras modificaciones podrían añadir efectos laterales a la consulta sin actualizar la política de lock; ampliar exclusiones por analogía sería inseguro sin auditar cada handler.
+- Alcance: añadir test que confirme respuesta esperada y cero intentos/adquisiciones/liberaciones de lock para getTechnicalConsultation. No cambiar código productivo ni otras acciones.
+- Respaldo: HEAD e746c9892647991031c8b55a1ea6d38504cd0f9f; conservar blob original del test antes de modificar.
+================================================================================

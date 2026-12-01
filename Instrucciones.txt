@@ -5705,3 +5705,10 @@ CONTINUIDAD AUTORIZADA — EXCEPCIONES DEL HANDLER Y PARSEO (2026-12-01)
 ================================================================================
 Se continúa GOS-RV-025 sin detener el flujo: caracterizar en el harness que una excepción de handler posterior a adquirir ScriptLock activa finally y libera el lock, y que un error de parseo previo a la adquisición no intenta liberarlo. Alcance exclusivo de tests/mocks; no cambiar código productivo.
 ================================================================================
+
+
+================================================================================
+CONTINUIDAD AUTORIZADA — CONSULTA TÉCNICA SIN LOCK (2026-12-01)
+================================================================================
+Continuar la caracterización del alcance de LockService verificando que getTechnicalConsultation, única acción explícitamente excluida de waitLock en doPost, conserva su respuesta y no adquiere/libera lock. Solo prueba mock; no modificar handler ni ampliar exclusiones.
+================================================================================

@@ -1747,3 +1747,9 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 - CI run 46695593059, commit ce96fa5f6b901aa1ed02b09ff62a51acdc975054: SUCCESS; 27/27 PASS, 0 FAIL, 0 skipped.
 - Code Review del diff: aprobado para alcance exclusivo de tests/mocks; solo se modificaron los dos archivos previstos y los registros documentales. La comparación confirma que no se tocó services/gos/gos-core.js.
 - [PENDIENTE — NO FUNCIONAL] La prueba mock no valida LockService real, concurrencia Apps Script ni resuelve los bloqueos de F-33/identidad/propiedad.
+
+
+[ GOS-RV-051 — CARACTERIZACIÓN DE EXENCIÓN LOCKSERVICE (2026-12-01) ]
+- [EN IMPLEMENTACIÓN] Añadir prueba mock para getTechnicalConsultation: confirmar cálculo de respuesta y cero llamadas waitLock/releaseLock, según exclusión explícita actual en doPost.
+- Restricción: no ampliar la lista de acciones exentas ni modificar handlers; cada excepción futura requiere auditoría de pureza y efectos laterales.
+- Aceptación: CI, Code Review, comparación con respaldo y checkpoint. No equivale a prueba de latencia/concurrencia real.
