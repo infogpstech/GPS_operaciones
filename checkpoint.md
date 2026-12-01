@@ -1579,3 +1579,12 @@ Las versiones previas íntegras se conservan como blobs Git en el HEAD padre c63
 - Auditoria.txt, tareas_pendientes.txt, ChangesLogs.txt, contexto_personal_GOS.md y matriz actualizados; checkpoint se registra en commit siguiente.
 - No código funcional, no recursos Google ni tests runtime.
 - Próximo: completar protocolo documental secuencial y cotejo de historial/Beta, requisitos, contratos y pruebas antes de habilitar F-33.
+
+
+## Continuidad — matriz de pruebas F-33 Gate 0 (2026-12-01)
+- Se verificó comparación de `v1_work` con `main`: 448 commits ahead, 0 behind; base `main` continúa en el commit registrado como base. No se modificó `main`.
+- Se recuperaron y cotejaron checkpoint, normativa, README, tareas, auditoría, plan, arquitectura F-33, matriz de trazabilidad y FSM; se revisó la continuidad del Gate 0.
+- Creada `matriz_pruebas_F33_Gate0_2026-12-01.md`, con paquetes de pruebas aisladas para SchemaRegistry, encabezados, ID, relaciones, idempotencia, consumidores posicionales, estilos/filtros, bootstrap/seeds, Drive, BackupManager, locks, recuperación e integridad.
+- Se registró el avance en Auditoria.txt, tareas_pendientes.txt, ChangesLogs.txt, contexto_personal_GOS.md y matriz_trazabilidad_revalidacion_GOS_2026-11-30.md.
+- **Estado:** documental/estático; no se modificó código funcional, no se ejecutaron tests, no se efectuaron writes reales de Google Sheets/Drive ni despliegues. F-33/Gate 0 continúa bloqueado.
+- **Siguiente paso:** cerrar inventario y contratos de F-33, localizar y reconciliar cada consumidor posicional y cada seed/configuración, y construir harness de mocks con pruebas de idempotencia, recuperación, relaciones y backups. Continuar auditoría sin avanzar a escritura real.
