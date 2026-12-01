@@ -94,3 +94,13 @@ Archivos inspeccionados: `main.js` y `services/gos/gos-core.js`.
 - Comparación de `1f089e1` contra `v1_work`: identical.
 - Inspección estática de funciones y flujos en `main.js` y `services/gos/gos-core.js`.
 - No se ejecutaron pruebas unitarias, navegador, Apps Script, Spreadsheet, Drive ni despliegues.
+
+
+## Ampliación posterior — consumidores y RBAC (2026-11-30)
+- Se completó otra pasada estática sobre Agenda, Órdenes, Dashboard, panel técnico, notificaciones, retrasos, reasignación, horas extra y métricas.
+- Se verificó que getOrders ejecuta checkAndExpireDrafts y checkAndUpdateJobDelays; el dashboard mezcla Instalación completada y Finalizada en el mismo indicador de completadas.
+- Se verificó que agenda/órdenes filtran sectores en frontend y el handler getOrders devuelve el conjunto sin filtro de actor/sector.
+- Se creó H-103 CRÍTICO y GOS-RV-081: doPost no autentica centralmente; los payloads pueden falsificar requestorUsername; un Jefe puede asignar roles sin allowlist; un usuario puede intentar cambiar su propio sector; changePassword permite omitir currentPassword; handlers mutadores son invocables directamente.
+- Commits añadidos: 0574510 (mapa de consumidores), 2c1eb65 (checkpoint), a4796dc (H-103), ee51945 (checkpoint), 2253ead (GOS-RV-081), d15148d (checkpoint).
+- Se leyó completamente Instrucciones.md (448 líneas). El resto del protocolo documental debe completarse de forma secuencial: README.MD, checkpoint, plan, tareas, Auditoria, Instrucciones.txt, arquitectura, ChangesLogs y expedientes específicos. No afirmar que la auditoría documental inicial está cerrada hasta completar esa lectura.
+- Siguiente paso: continuar el protocolo documental desde README.MD y luego cerrar inventario de RBAC/acciones y consumidores; revisar específicamente GOS-RV-081/H-103, F-33 y las tareas históricas relacionadas. No iniciar código funcional.
