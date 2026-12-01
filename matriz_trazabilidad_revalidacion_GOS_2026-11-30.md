@@ -312,3 +312,7 @@ Inspección estática; no constituye conformidad runtime. Los hallazgos están v
 
 ## Adenda — matriz de pruebas previa a F-33 (2026-12-01)
 Se añade la referencia `matriz_pruebas_F33_Gate0_2026-12-01.md`, que desglosa escenarios de aceptación para esquema, encabezados, ID, relaciones, idempotencia, consumidores posicionales, estilos/filtros, bootstrap, Drive, backups/restauración, locks y recuperación. Es una lista de pruebas pendientes, no resultados. El gate sigue bloqueado hasta completar contratos, pruebas aisladas y autorizadas runtime, integridad, respaldo y code review.
+
+
+## Adenda — bootstrap y consumidores F-33 (2026-12-01)
+Revalidación estática documenta initializeSystem parcial, creación de hojas dispersa, seeds distribuidas, getHeaderMap sin detección de colisiones/encabezados vacíos, getNextId sin comprobación final de unicidad, bootstrap condicionado a Configuración vacía y consumidores posicionales de usuarios externos. Vincular con F-33 y GOS-RV-040/045; requisitos/tests pendientes, no duplicar tareas ni cerrar gate.
