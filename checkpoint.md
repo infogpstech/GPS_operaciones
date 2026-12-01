@@ -2262,5 +2262,5 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 
 
 ## Implementación — F33-CONFIG-09/10
-- Tests añadidos para valor duplicado con primer valor vacío y para exclusión de filas inactivas.
+- Tests añadidos para valores duplicados con primer valor vacío/cero y para exclusión de filas inactivas.
 - Respaldo test: blob e1b16b59331cde90456e21c042a2f2e92b8f29cd. CI/Code Review pendientes; sin cambios productivos.

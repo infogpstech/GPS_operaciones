@@ -1238,4 +1238,4 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 
 ## [2026-12-01] — F33-CONFIG-09/10 valores duplicados y estado
-- Añadidas pruebas para primer valor vacío en clave duplicada y filtro de parámetros Inactivo. CI pendiente; test-only.
+- Añadidas pruebas para primer valor vacío/cero en clave duplicada y filtro de parámetros Inactivo. CI pendiente; test-only.

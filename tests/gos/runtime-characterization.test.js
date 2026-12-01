@@ -388,10 +388,13 @@ test('runtime characterization: getSystemConfig overwrites a falsy first duplica
   config.appendRow(['Categoría', 'Clave', 'Valor', 'Estado']);
   config.appendRow(['Sistema', 'MultiValue', '', 'Activo']);
   config.appendRow(['Sistema', 'MultiValue', 'second', 'Activo']);
+  config.appendRow(['Sistema', 'ZeroValue', 0, 'Activo']);
+  config.appendRow(['Sistema', 'ZeroValue', 2, 'Activo']);
 
   const result = env.context.handleGetSystemConfig();
   assert.equal(result.status, 'success');
   assert.equal(result.data.Sistema.MultiValue, 'second');
+  assert.equal(result.data.Sistema.ZeroValue, 2);
 });
 
 test('runtime characterization: getSystemConfig excludes inactive configuration rows', () => {
