@@ -1458,3 +1458,19 @@ Pasada estática adicional de los consumidores y reglas de agenda en main.js y s
 
 Clasificación: hallazgos existentes revalidados, no se crean duplicados. Inspección estática solamente; no prueba navegador/Apps Script, ni certifica datos de runtime. Gate 0 continúa abierto; F-33 no liberado.
 ================================================================================
+
+
+================================================================================
+GATE 0 — REVALIDACIÓN REPORTES, DESEMPEÑO Y HORAS EXTRA (2026-12-01)
+================================================================================
+Inspección estática de main.js y services/gos/gos-core.js; revalidación vinculada a GOS-RV-023/031/049/050/040/045 y tareas FSM/idempotencia:
+1) handleGenerateReport filtra periodo, pero no sector/actor en backend visible; renderReportsModule envía únicamente type. Autorización y filtros no pueden depender de la UI.
+2) handleGetOvertimeReport acepta requestorUsername del payload y consulta rol/sector con esa identidad, sin identidad confiable verificada por handler; refuerza H-103/GOS-RV-081.
+3) Eventos: inicio y fin seleccionados por recorrido del arreglo, sin ordenar/validar duplicados/terminales; atribuye eventos usando técnico/sector actuales de Ordenes, lo cual puede distorsionar historial tras reasignación.
+4) Periodo mensual definido por mes de inicio; falta criterio sobre intervalos que cruzan meses.
+5) getOverlapInHours usa fecha base ISO/UTC y límites con parseo local; posible desajuste temporal.
+6) Persistencia Reporte_Horas_Extras: existencia de cualquier fila del mes impide guardar reporte nuevo completo; no compara mes/técnico ni versión. Error de escritura se captura y no necesariamente afecta respuesta success.
+7) getTechnicianMetrics agrega Log_Rendimiento sin filtro visible de sector/periodo; logs dependen de finalización y pueden duplicarse por reintentos.
+8) renderMetricasTab/renderDesempenoTab filtran sector en frontend; no equivalen a autorización backend. Desempeño consume métricas potencialmente globales.
+Clasificación: evidencia estática ligada a tareas existentes; sin duplicados ni implementación. Sin pruebas runtime ni recursos Google. Gate 0/F-33 abierto.
+================================================================================
