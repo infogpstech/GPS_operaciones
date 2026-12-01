@@ -285,3 +285,10 @@
 
 ## [2026-12-01] — verificación DATA-48
 - CI 46763024233 SUCCESS tras corregir la forma de retorno del helper sectorial. Las assertions originales permanecieron intactas.
+
+
+## [2026-12-01] — cierre GOS-DATA-51
+- CI 46763463393 SUCCESS, 132/132 PASS. Colisiones de ID OT por contador atrasado y base inválida confirmadas en runtime mock; sin cambio productivo.
+
+## [2026-12-01] — GOS-DATA-52
+- Añadida prueba runtime para confirmar pérdida de fotos de recepciones anteriores en handleGetVehicleHistory. Hallazgo DATA-49 validado contra handler real en harness aislado; CI pendiente.
