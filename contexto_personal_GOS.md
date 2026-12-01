@@ -420,3 +420,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## F33-OTCONFIG-13/14 — verificado (2026-12-01)
 - CI run 46703683660: 48/48 PASS; Code Review aprobado. Getter OT ignora Estado y updateOTConfig cambia solo la primera fila duplicada; sin cambios productivos.
+
+
+## GOS-AUTH-15 — updateOTConfig sin identidad (2026-12-01)
+- Test mock añadido para ruta de escritura sin usuario/token. Pendiente CI/Review; exposición externa no confirmada.

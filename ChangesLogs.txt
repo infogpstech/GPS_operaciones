@@ -1271,3 +1271,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## [2026-12-01] — F33-OTCONFIG-13/14 verificado
 - CI run 46703683660: SUCCESS, 48/48 PASS. Code Review aprobado; test-only, se confirman inconsistencias en lectura/actualización de duplicados OT.
+
+
+## [2026-12-01] — GOS-AUTH-15 endpoint updateOTConfig
+- Test de seguridad caracteriza escritura vía doPost sin credenciales de identidad; CI pendiente, sin cambios productivos.

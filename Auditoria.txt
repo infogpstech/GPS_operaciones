@@ -2271,3 +2271,13 @@ F33-OTCONFIG-13/14 — RESULTADO CI Y CODE REVIEW (2026-12-01)
 - Confirmado: el getter OT ignora Estado y el último duplicado gana; el actualizador solo modifica la primera coincidencia, por lo que puede informar success sin cambiar el valor efectivo leído por el getter.
 - Caracterización mock, no aceptación funcional. F-33/Gate 0 permanece bloqueado.
 ================================================================================
+
+
+================================================================================
+GOS-AUTH-15 — AUDITORÍA DE updateOTConfig SIN CREDENCIALES (2026-12-01)
+================================================================================
+- doPost despacha updateOTConfig directamente a handleUpdateOTConfig; no se observa verificación de identidad/token/rol antes del switch.
+- Test sintético envía únicamente action y payload.baseNumber, sin username, requestor, token o sesión; el handler devuelve success, persiste OT_Base_Number y el lock se libera.
+- Hallazgo: la ruta no exige identidad/autorización en la capa doPost examinada. La posibilidad de invocación externa depende de configuración del despliegue y barreras fuera del código revisado; no se declara explotación pública sin comprobarlas.
+- Respaldo test: blob 52c4fff5ba2f318be176809a1d1ece70355ecc63. CI/Code Review pendientes. Sin cambios productivos.
+================================================================================

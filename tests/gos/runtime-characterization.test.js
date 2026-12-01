@@ -462,3 +462,23 @@ test('runtime characterization: updateOTConfig changes only the first duplicate 
   assert.equal(config.rows[2][2], '9000');
   assert.equal(env.context.handleGetOTConfig().data.OT_Base_Number, 9000);
 });
+
+test('security characterization: doPost accepts updateOTConfig without identity or session credentials', () => {
+  const env = createAppsScriptEnvironment(core);
+  const config = env.gos.insertSheet('Configuracion');
+  config.appendRow(['Categoría', 'Clave', 'Valor', 'Estado']);
+
+  const request = {
+    postData: {
+      contents: JSON.stringify({ action: 'updateOTConfig', payload: { baseNumber: 4321 } })
+    }
+  };
+  const output = env.context.doPost(request);
+  const response = JSON.parse(output.getContent());
+
+  assert.equal(response.status, 'success');
+  assert.equal(config.rows[1][1], 'OT_Base_Number');
+  assert.equal(config.rows[1][2], '4321');
+  assert.equal(env.lockState.acquired, 1);
+  assert.equal(env.lockState.released, 1);
+});

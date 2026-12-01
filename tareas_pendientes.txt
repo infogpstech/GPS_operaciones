@@ -1862,3 +1862,8 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 - [IMPLEMENTADA — CI/REVIEW APROBADOS] Tests confirman que getOTConfig permite que un duplicado posterior Inactivo prevalezca; updateOTConfig cambia solo la primera fila y el getter sigue leyendo la última.
 - CI run 46703683660, commit b67f20b7bf856953fdb41d1fa98b222f0b3ea97d: SUCCESS; 48/48 PASS, 0 FAIL, 0 skipped.
 - Code Review aprobado; diff cotejado con respaldo, solo tests/documentación. Sin cambios productivos.
+
+
+[ GOS-AUTH-15 — ESCRITURA DE CONFIGURACIÓN OT SIN IDENTIDAD ]
+- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Test de seguridad llama doPost con updateOTConfig sin usuario, token ni sesión; el endpoint responde success y persiste baseNumber.
+- Hallazgo de autenticación/autoridad; no afirmar exposición pública explotable hasta revisar despliegue y controles externos. Respaldo test: 52c4fff5ba2f318be176809a1d1ece70355ecc63.
