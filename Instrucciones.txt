@@ -1,7 +1,7 @@
 
 
 ================================================================================
-CIERRE DE CARACTERIZACIÓN — GOS-DATA-26 (2026-12-01)
+CIERRE DE CARACTERIZACIÓN — GOS-DATA-27 (2026-12-01)
 ================================================================================
-CI 46726179752 SUCCESS, 64/64 PASS. Code Review aprobado; diff solo añade dos tests. H-123 confirmado en mocks: getAgendaConfig ejecuta bootstrap condicional. GitHub Pages 46726177295 SUCCESS. No se modificó producción ni se desplegó Apps Script. Continuar con GOS-DATA-27 (updateOTConfig/deleteTechnicianSignature).
+CI 46726691165 SUCCESS, 66/66 PASS. Code Review aprobado; diff solo añade dos pruebas. H-124 confirmado en mocks: updateOTConfig y deleteTechnicianSignature dependen de índices físicos. GitHub Pages 46726688820 SUCCESS. No se modificó producción ni se desplegó Apps Script. Continuar GOS-DATA-28 (getOTConfig y Firmas_Tecnicos).
 ================================================================================

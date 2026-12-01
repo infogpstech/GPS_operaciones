@@ -1,36 +1,13 @@
 
 
 ================================================================================
-GOS-DATA-26 — RESULTADO CI Y CODE REVIEW (2026-12-01)
+GOS-DATA-27 — RESULTADO CI Y CODE REVIEW (2026-12-01)
 ================================================================================
-- Commit de pruebas/carácterización: 602d4a047fd49bc8dbf5b6a0770694681dc051c4.
-- Respaldo previo de tests/gos/runtime-characterization.test.js: blob c1d118f7ac3a7ea5904d3dfb0936a98d23c1ef84.
-- Diff revisado: se añadieron exactamente dos pruebas al final del archivo; sin modificaciones al core ni a los mocks.
-- CI run 46726179752: SUCCESS, 64/64 PASS, 0 FAIL, 0 skipped. Tests 50 y 51 verifican bootstrap de 18 hojas y ausencia de bootstrap cuando Configuracion ya está poblada.
-- El primer CI (46726014971) falló solo por expectativa de 17 hojas; se corrigió a 18 porque Configuracion se crea antes de initializeSystem (17 hojas adicionales). El segundo CI pasa completo.
-- Code Review aprobado para caracterización test-only; H-123 confirmado en mocks. GitHub Pages run 46726177295: SUCCESS. No se ejecutó despliegue Apps Script ni se accedió a Sheets reales.
-- GOS-DATA-26 queda CARACTERIZADA, no corregida. Correctivo pendiente F-33: separar consulta e inicialización controlada, con manifiesto/versión de esquema e idempotencia.
-================================================================================
-
-
-================================================================================
-AUDITORÍA — GOS-DATA-27 / ÍNDICES FÍSICOS EN CONFIGURACIÓN OT Y FIRMAS (2026-12-01)
-================================================================================
-Hallazgo H-124 — services/gos/gos-core.js:
-- handleUpdateOTConfig lee data[i][1] como Clave y escribe siempre en columna 3. No utiliza getHeaderMap. Con encabezados [Categoría, Valor, Clave, Estado], no reconoce la clave existente y agrega una nueva fila [Sistema, Clave, Valor, Activo], dejando el valor previo sin modificar.
-- handleDeleteTechnicianSignature lee data[i][0] como nombre del técnico. Con encabezados [Firma, Tecnico], compara el contenido de firma contra el nombre y devuelve "No se encontró firma", dejando la fila intacta.
-- handleSaveTechnicianSignature y handleGetTechnicianSignature también usan índices físicos 0 y 1, por lo que la misma alteración de encabezados puede escribir/leer columnas equivocadas.
-- No se ha probado todavía el comportamiento con encabezados duplicados, columnas faltantes ni la política de eliminación de varias firmas del mismo técnico.
-
-Pruebas añadidas:
-1. Configuracion con encabezados reordenados; doPost(updateOTConfig) responde success pero no actualiza el valor existente y anexa una segunda fila para OT_Base_Number.
-2. Firmas_Tecnicos con Firma antes de Tecnico; doPost(deleteTechnicianSignature) devuelve error y conserva la fila.
-
-Riesgo:
-- Duplicidad de configuración y divergencia entre el valor que lee getOTConfig y el valor recién anexado.
-- Firmas huérfanas o imposibilidad de borrar/actualizar registros cuando el orden de columnas cambia.
-- Los resultados dependen del orden físico de columnas en lugar del esquema identificado por encabezados.
-
-Correctivo F-33: utilizar mapeo de encabezados/SchemaRegistry, verificar columnas obligatorias, escribir por nombre y preservar el orden real al anexar. No agregar validación de sesión/rol en servidor.
-Alcance: pruebas mock test-only, sin cambios en handlers ni hojas reales.
+- Commit de pruebas: ea27abc60cdb46270e07a09233edc3d417ecaf55.
+- Respaldo previo de tests/gos/runtime-characterization.test.js: blob 2e9f29b80da4b7f530c27fef0996d2a5bcb54a82.
+- Diff revisado: se añadieron exactamente dos pruebas al final del runtime test; no se modificó gos-core.js ni el mock compartido.
+- CI run 46726691165: SUCCESS, 66/66 PASS, 0 FAIL, 0 skipped. Tests 52 y 53 confirman duplicación de clave OT y fallo de borrado de firma con columnas reordenadas.
+- Code Review aprobado para alcance test-only; H-124 confirmado en harness mock.
+- GitHub Pages run 46726688820: SUCCESS. No se desplegó Apps Script ni se modificaron hojas reales.
+- GOS-DATA-27 queda CARACTERIZADA, no corregida. Correctivo pendiente F-33: resolver columnas por encabezado/SchemaRegistry para updateOTConfig y operaciones de firmas.
 ================================================================================

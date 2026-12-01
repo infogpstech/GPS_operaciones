@@ -1,16 +1,9 @@
 
 
-## GOS-DATA-26 — cierre de caracterización (2026-12-01)
-- Commit de pruebas: 602d4a047fd49bc8dbf5b6a0770694681dc051c4; respaldo previo del runtime test: c1d118f7ac3a7ea5904d3dfb0936a98d23c1ef84.
-- CI 46726179752: SUCCESS, 64/64 PASS, 0 FAIL, 0 skipped. Tests 50/51 validan bootstrap de 18 hojas cuando Configuracion falta y omisión de bootstrap cuando Configuracion ya contiene datos.
-- Primer CI 46726014971: 63/64 por expectativa incorrecta; corregida de 17 a 18 hojas. Revisión de diff confirmó solo dos tests añadidos; no se modificó core ni mocks.
-- Code Review aprobado. GitHub Pages run 46726177295: SUCCESS. No hubo despliegue Apps Script ni acceso a recursos reales.
-- H-123 confirmado en harness mock; GOS-DATA-26 queda CARACTERIZADA, no corregida.
-- Siguiente: GOS-DATA-27 — inspeccionar updateOTConfig y deleteTechnicianSignature, especialmente índices físicos, encabezados y coherencia de escrituras, con pruebas mock test-only.
-
-
-## GOS-DATA-27 — updateOTConfig / firmas, caracterización añadida
-- HEAD de partida: 284d4f9b1dce432f69c928ba5d6b8bf106d0d615; rama v1_work.
-- H-124: updateOTConfig busca Clave en índice físico 1 y escribe columna 3; deleteTechnicianSignature compara siempre la primera columna. Save/get de firmas también asumen posiciones 0/1.
-- Se añaden dos pruebas runtime mock por doPost con encabezados reordenados: duplicación de OT_Base_Number y firma que no se elimina por buscar en columna incorrecta.
-- Solo test y documentación; sin cambios productivos ni datos reales. CI/Review pendientes.
+## GOS-DATA-27 — cierre de caracterización (2026-12-01)
+- Commit de pruebas: ea27abc60cdb46270e07a09233edc3d417ecaf55; respaldo previo runtime test: 2e9f29b80da4b7f530c27fef0996d2a5bcb54a82.
+- CI 46726691165: SUCCESS, 66/66 PASS, 0 FAIL, 0 skipped. Tests 52/53 confirman el comportamiento de updateOTConfig y deleteTechnicianSignature con columnas reordenadas.
+- Code Review aprobado; diff solo añade dos tests, sin cambios a gos-core.js ni mocks.
+- GitHub Pages run 46726688820: SUCCESS. No se ejecutó despliegue Apps Script ni se accedió a hojas reales.
+- H-124 queda caracterizada, no corregida; correctivo por SchemaRegistry pendiente F-33.
+- Siguiente: GOS-DATA-28 — revisar getOTConfig y el resto del contrato de Firmas_Tecnicos (get/save/delete) para identificar lecturas/escrituras inconsistentes ante encabezados faltantes, duplicados o reordenados.
