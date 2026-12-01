@@ -227,3 +227,8 @@
 - Registrada continuidad en checkpoint, tareas pendientes, Auditoria.txt e Instrucciones.txt.
 - Sin producción, Sheets/Drive reales, bootstrap, seeds o deployments. Pruebas mock y Code Review pendientes.
 - Próxima etapa: DATA-43 caracterización mock de IDs/relaciones y migración reversible.
+
+
+## [2026-12-01] — GOS-DATA-43 simulación reversible
+- Nuevo expediente de simulación y prueba aislada Node test-runner para resolución única, ambiguos/no-resueltos, no mutación y rollback.
+- Sin cambios productivos ni Google runtime real. CI pendiente.
