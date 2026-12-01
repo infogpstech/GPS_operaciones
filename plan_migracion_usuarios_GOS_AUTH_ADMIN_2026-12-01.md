@@ -162,3 +162,22 @@ Todos los comandos mutadores requieren contexto verificado, permiso, alcance, va
 ## 8. Dictamen
 
 La separación de propiedad GOS-Auth/GOS-Admin y el plan de migración quedan documentados. No se exportaron ni migraron usuarios reales. La KDF, firma, expiración y cutover deben demostrarse con harness y pruebas aisladas. **GOS-RV-040/GOS-RV-045 y Gate 0/F-33 siguen bloqueados para implementación funcional.**
+
+
+---
+
+## Addendum normativo — simplificación de autenticación y migración (2026-12-01)
+
+Este addendum prevalece sobre las secciones anteriores que contradigan `Instrucciones.md` vigente.
+
+1. Se elimina del diseño objetivo sesión/contexto firmado, claims, sessionId, audience, expiración/revocación distribuida, middleware y verificación local en cada deployment.
+2. GOS-Auth se limita a login/verificación/cambio de contraseña con hash sencillo SHA-256 conforme a la política; no KDF costosa, salt obligatorio, bloqueo avanzado ni rondas adicionales. Documentar la limitación del hash y no guardar texto claro.
+3. GOS-Admin mantiene perfiles, roles, permisos, sectores y Usuarios_Sectores. El frontend organiza visibilidad/acciones. Los handlers no autorizan por rol/sector ni confían en requestorUsername como actor.
+4. Credenciales se reduce a ID, UsuarioID, PasswordHash, HashVersion, Estado y Fecha_Cambio. No incluir sesiones, tokens, claims, KDFVersion, contador de intentos ni BloqueadoHasta.
+5. Usuarios y Usuarios_Sectores conservan IDs estables/FKs. lockSlot deja de usar Usuarios local sin esquema y no asigna sector por defecto cuando falte relación.
+6. Login devuelve perfil mínimo compatible con result.user; AppState/localStorage es estado de interfaz, no sesión validada. No repetir llamadas de autenticación.
+7. El cambio propio exige currentPassword y newPassword. No se incorpora autorización de rol en el servidor.
+8. La migración sin escritura, staging aislado, IDs estables, comparación, rollback y no dual-write permanecen vigentes. No exportar/migrar datos reales sin autorización.
+9. El token del portal público es un enlace de alcance limitado, no una sesión interna; sigue bajo su auditoría específica.
+
+El expediente `reconciliacion_usuarios_seguridad_simple_GOS_DATA36_2026-12-01.md` contiene el contrato actualizado.

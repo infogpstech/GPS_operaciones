@@ -464,3 +464,15 @@ GOS-DATA-35 — CIERRE TRAS CI Y CODE REVIEW (2026-12-01)
 - Dictamen: GOS-DATA-35 CARACTERIZADA Y VALIDADA LOCALMENTE. No corrige el wrapper productivo; H-132 sigue pendiente F-33.
 - Sin acceso real a Sheets/Drive, sin Beta y sin despliegue Apps Script.
 ================================================================================
+
+
+================================================================================
+AUDITORÍA GOS-DATA-36 — POLÍTICA DE USUARIOS Y CREDENCIALES (2026-12-01)
+================================================================================
+Solicitud: «Continua».
+Se detectó que el plan de migración, investigación RBAC y matrices conservaban decisiones incompatibles con Instrucciones.md vigente: KDF costosa, salt obligatorio, sesión firmada, middleware y autorización RBAC en servidor.
+Se reconcilió el diseño: GOS-Auth solo administra contraseña/hash sencillo; GOS-Admin posee perfiles/roles/permisos/sectores; frontend organiza permisos/visibilidad; backend realiza validaciones técnicas mínimas de integridad. No hay sesión interna firmada ni autorización por rol/sector en handlers.
+Se conserva migración reversible desde Users externo, separación Usuarios/Credenciales y FKs estables. El acceso local Usuarios sin esquema y fallbacks de sector deben corregirse en implementación futura; no se exportaron datos reales.
+El token del portal público se mantiene como asunto separado, no como sesión interna.
+Dictamen: GOS-DATA-36 DISEÑO RECONCILIADO. Implementación/migración real bloqueadas por Gate 0/F-33.
+================================================================================

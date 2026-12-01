@@ -116,3 +116,16 @@ Continua
 - CI final 46739438126: 85/85 PASS. Pages 46739435199: build/deploy SUCCESS. Code Review y comparación manual aprobados.
 - Solo tests y documentación; sin cambios productivos ni mocks compartidos, sin datos reales ni despliegue Apps Script.
 - El correctivo read-only continúa pendiente F-33. Siguiente: GOS-DATA-36, contrato y migración reversible de Usuarios/Credenciales.
+
+
+================================================================================
+SOLICITUD DE CONTINUIDAD — GOS-DATA-36 (2026-12-01)
+================================================================================
+Continua
+================================================================================
+
+## Cierre de diseño GOS-DATA-36
+- Reconciliados plan de usuarios, investigación RBAC, matriz de roles y auditorías con la política simple vigente.
+- Sin sesión firmada, middleware, RBAC de servidor ni KDF costosa; GOS-Auth gestiona hash sencillo, GOS-Admin perfiles y el frontend organiza permisos.
+- Migración de Users externo sigue pendiente; no se exportaron ni modificaron datos reales.
+- Expediente: reconciliacion_usuarios_seguridad_simple_GOS_DATA36_2026-12-01.md.

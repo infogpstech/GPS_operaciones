@@ -2635,3 +2635,18 @@ GOS-DATA-35 — CIERRE DE CARACTERIZACIÓN (2026-12-01)
 - Sin pruebas Beta, acceso a Google real ni despliegue Apps Script.
 - Siguiente: GOS-DATA-36 — contrato y migración reversible de Usuarios/Credenciales GOS, sin redirigir escrituras ni tocar GPSpedia.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-36 — RECONCILIAR MIGRACIÓN DE USUARIOS CON POLÍTICA SIMPLE (2026-12-01)
+================================================================================
+Estado: DISEÑO RECONCILIADO; MIGRACIÓN REAL E IMPLEMENTACIÓN PENDIENTES DE F-33.
+- Se corrigieron las decisiones heredadas que exigían sesiones firmadas, middleware, RBAC de servidor, KDF costosa, salt obligatorio y bloqueos avanzados.
+- GOS-Auth gestiona login/verificación/cambio con hash sencillo; GOS-Admin posee perfiles/roles/sectores; el frontend organiza visibilidad y acciones.
+- Usuarios/Credenciales/Usuarios_Sectores se diseñan con IDs estables y FKs. No se migra ni exporta información real.
+- Se documentan las fuentes actuales: Users externo, Usuarios local sin esquema y Usuarios_Sectores por texto; no se mantiene fallback de sector.
+- El login nuevo conserva temporalmente result.user para compatibilidad frontend, sin token/sesión firmada.
+- El cambio propio exige currentPassword; no se implementa autorización de rol en servidor.
+- Portal público queda fuera de este cambio: token de enlace y XSS requieren tratamiento específico.
+Expediente: reconciliacion_usuarios_seguridad_simple_GOS_DATA36_2026-12-01.md
+================================================================================

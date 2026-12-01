@@ -221,3 +221,12 @@
 - H-132 queda CARACTERIZADO Y VALIDADO LOCALMENTE, no corregido. Database read-only permanece pendiente F-33.
 - No hubo pruebas Beta, conexión a Google ni despliegue Apps Script.
 - Próximo: GOS-DATA-36 — contrato/migración reversible de Usuarios y Credenciales GOS.
+
+
+## GOS-DATA-36 — diseño de Usuarios/Credenciales reconciliado (2026-12-01)
+- HEAD de partida: e6a7f3755991ead6439519e6d4a41aa4739d73e0; main permanece en be1d051e85f2eb296171e88a5b08a6b9144b5dec.
+- Expediente: reconciliacion_usuarios_seguridad_simple_GOS_DATA36_2026-12-01.md.
+- Se actualizó el plan de migración de usuarios para eliminar sesiones firmadas, middleware, RBAC de servidor, KDF costosa y bloqueos avanzados.
+- GOS-Auth verifica/cambia contraseña con hash sencillo; GOS-Admin posee perfil/roles/sectores; frontend administra visibilidad; sin validaciones remotas repetidas.
+- Migración Users externo no ejecutada; no se exportaron datos ni se hicieron escrituras reales.
+- F-33 sigue abierto. Siguiente: caracterizar con mocks la fuente externa/local de usuarios y fallbacks de sector antes de implementar migración.
