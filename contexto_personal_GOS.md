@@ -392,3 +392,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## F33-CONFIG-09/10 — verificado (2026-12-01)
 - CI run 46702273135: 44/44 PASS; Code Review aprobado. Solo mock/tests; valores falsy duplicados y filtro de estado caracterizados.
+
+
+## F33-CONFIG-11 — agrupación positiva (2026-12-01)
+- Test mock añadido para arreglo de valores repetidos y orden de filas. CI/Review pendientes.

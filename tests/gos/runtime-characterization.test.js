@@ -409,3 +409,16 @@ test('runtime characterization: getSystemConfig excludes inactive configuration 
   assert.equal(result.data.Sistema.EnabledValue, 'visible');
   assert.equal(Object.hasOwn(result.data.Sistema, 'DisabledValue'), false);
 });
+
+test('runtime characterization: getSystemConfig groups repeated truthy values in row order', () => {
+  const env = createAppsScriptEnvironment(core);
+  const config = env.gos.insertSheet('Configuracion');
+  config.appendRow(['Categoría', 'Clave', 'Valor', 'Estado']);
+  config.appendRow(['Agenda', 'Turno', '08:00', 'Activo']);
+  config.appendRow(['Agenda', 'Turno', '10:00', 'Activo']);
+  config.appendRow(['Agenda', 'Turno', '13:00', 'Activo']);
+
+  const result = env.context.handleGetSystemConfig();
+  assert.equal(result.status, 'success');
+  assert.deepEqual(result.data.Agenda.Turno, ['08:00', '10:00', '13:00']);
+});

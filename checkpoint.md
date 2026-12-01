@@ -2270,3 +2270,8 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - CI run 46702273135, commit e3a99e3fb511d54beef47cc415a2a5181d0a1fe7: SUCCESS, 44/44 PASS, 0 FAIL, 0 skipped.
 - Code Review aprobado; diff de fixture y documentación cotejado con respaldo. Sin cambios productivos.
 - Riesgo de pérdida de primer valor falsy en claves repetidas queda caracterizado; filas Inactivo se filtran. Solo mock.
+
+
+## Implementación — F33-CONFIG-11
+- Test positivo verifica agrupación de tres valores repetidos en arreglo y orden de filas.
+- Respaldo test: blob 96bffe2ef0f8b5a17397848a3d02bcff797674bd. CI/Code Review pendientes; solo test.

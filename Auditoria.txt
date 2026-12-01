@@ -2199,3 +2199,13 @@ F33-CONFIG-09/10 — RESULTADO CI Y CODE REVIEW (2026-12-01)
 - La agrupación de duplicados funciona cuando el primer valor es truthy, pero sobrescribe el primer valor falsy. Filas Inactivo no se exponen.
 - Caracterización mock; no valida sincronización real ni contrato de configuración aprobado.
 ================================================================================
+
+
+================================================================================
+F33-CONFIG-11 — AUDITORÍA DE AGRUPACIÓN POSITIVA DE VALORES (2026-12-01)
+================================================================================
+- Se añade caso positivo de handleGetSystemConfig con tres filas activas de la clave Agenda/Turno.
+- El resultado esperado es un arreglo con 08:00, 10:00 y 13:00 en orden de aparición.
+- Este caso delimita el comportamiento normal y contrasta con F33-CONFIG-09: la agrupación funciona si el primer valor es truthy; vacío/cero se sobrescriben.
+- Respaldo test: blob 96bffe2ef0f8b5a17397848a3d02bcff797674bd. CI/Code Review pendientes. Sin cambios productivos.
+================================================================================

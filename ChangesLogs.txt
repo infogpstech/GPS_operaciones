@@ -1243,3 +1243,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## [2026-12-01] — F33-CONFIG-09/10 verificado
 - CI run 46702273135: SUCCESS, 44/44 PASS. Code Review aprobado; se amplió test a vacío/cero y se confirmó filtro Inactivo. Sin cambios productivos.
+
+
+## [2026-12-01] — F33-CONFIG-11 agrupación positiva
+- Añadida prueba de múltiples valores repetidos no vacíos y preservación de orden. CI pendiente; sin cambios productivos.
