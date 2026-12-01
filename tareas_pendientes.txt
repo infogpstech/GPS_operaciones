@@ -3006,3 +3006,30 @@ GOS-DATA-61 — CARACTERIZACIÓN RUNTIME AÑADIDA (2026-12-01)
 - El test usa doPost real en harness Apps Script aislado; inyecta error exclusivamente en appendRow de Auditoria.
 - Verifica respuesta success/ID, fila persistida, cambio de estado OI, ausencia de auditoría, diagnóstico y liberación de LockService.
 - No se modifican handlers productivos ni mocks compartidos. CI pendiente; no declarar cierre hasta evidencia.
+
+
+## GOS-DATA-61 — cierre CI y Code Review (2026-12-01)
+- Commit de auditoría: b21f854f277fb9869fb386e6678c8cb68d88b0b4. Commit de prueba: a68db69bfdd71bba866b3426e6099187ac0a41e3.
+- GitHub Actions GOS static audit run 46766921745: SUCCESS; job static-audit SUCCESS; 142/142 PASS, 0 FAIL, 0 skipped. El log confirma explícitamente DATA-61 runtime como test 54 PASS.
+- Code Review manual del diff: APROBADO. El commit añade un solo test nuevo y registros; no modifica gos-core.js ni mocks compartidos. Las assertions verifican respuesta JSON, persistencia, estado OI, ausencia de fila Auditoria, diagnóstico y liberación del lock.
+- Comparación GitHub entre commits: exactamente seis rutas modificadas/añadidas en el commit de test: Auditoria.txt, ChangesLogs.txt, checkpoint.md, contexto_personal_GOS.md, tareas_pendientes.txt y el test DATA-61. No hay cambios productivos.
+- H-RECEPTION-AUDIT-LOSS confirmado en harness: la API devuelve success y la recepción/estado OI quedan guardados aunque falle el appendRow del registro Auditoria; el fallo se captura en console.error. No se certifica comportamiento en Apps Script desplegado.
+- DATA-61: CARACTERIZADA Y VALIDADA EN CI, NO CORREGIDA EN PRODUCCIÓN. Gate 0/F-33 continúa bloqueado; Beta no ejecutada.
+
+
+================================================================================
+GOS-DATA-62 — AUDITORÍA INICIAL Y CONVERSIÓN A TAREA (2026-12-01)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; CARACTERIZACIÓN RUNTIME PENDIENTE.
+Prioridad: ALTA dentro de consistencia de recepción/historial; no libera Gate 0/F-33.
+
+Hallazgo preliminar H-RECEPTION-HISTORY-LOSS:
+- handleUpdateOrderStatus actualiza el Estado de la OI y después intenta appendRow en Historial_Estados dentro de try/catch.
+- Si la escritura del historial falla, la excepción se absorbe y la función devuelve success; handleSaveVehicleReception no puede distinguir la transición con historial completo de la transición sin evento histórico.
+- DATA-61 ya cubre la hoja Auditoria; DATA-62 aísla el fallo de Historial_Estados.
+
+Objetivo: caracterizar mediante doPost real en harness aislado el fallo de appendRow en Historial_Estados y comprobar respuesta, recepción, estado OI, ausencia de historial, registro Auditoria final, diagnóstico y liberación del lock.
+Restricciones: test-only; sin cambios productivos, mocks compartidos, servicios reales ni Beta.
+Criterios: fallo localizado, efectos comprobados por separado, CI PASS, diff y Code Review aprobados.
+Expediente: auditoria_fallo_historial_recepcion_GOS_DATA62_2026-12-01.md.
+================================================================================

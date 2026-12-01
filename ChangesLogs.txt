@@ -345,3 +345,10 @@
 
 [2026-12-01] — GOS-DATA-61 caracterización runtime
 - Añadida prueba doPost para fallo de appendRow en Auditoria tras persistencia de recepción. Comprueba respuesta success, fila y estado OI persistidos, ausencia del evento de auditoría y captura del error. Sin cambios productivos ni mocks compartidos; CI pendiente.
+
+
+[2026-12-01] — cierre GOS-DATA-61
+- CI 46766921745 SUCCESS, 142/142 PASS. Test DATA-61 confirmó respuesta success con recepción/estado OI persistidos pese a fallo de appendRow en Auditoria. Code Review/diff aprobados; sin cambios productivos.
+
+[2026-12-01] — inicio GOS-DATA-62
+- Auditoría detecta que handleUpdateOrderStatus absorbe fallos de appendRow en Historial_Estados después de cambiar estado OI. Se planifica caracterización test-only separada de DATA-61.

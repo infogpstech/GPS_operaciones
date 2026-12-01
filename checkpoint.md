@@ -533,3 +533,14 @@
 - Test añadido: tests/gos/data61-reception-audit-failure-runtime.test.js. Ejecuta doPost y handler reales en VM aislada con fallo localizado en appendRow de Auditoria.
 - Assertions: respuesta JSON success, ID corresponde a fila, recepción guardada, OI actualizada, auditoría sin fila, error de logging registrado y LockService liberado.
 - Solo test nuevo y documentación; core productivo y mocks compartidos intactos. CI pendiente; siguiente: verificar CI, revisar diff/Code Review y cerrar DATA-61 con evidencia real.
+
+
+## GOS-DATA-61 — cierre y siguiente tarea (2026-12-01)
+- CI 46766921745 SUCCESS: 142/142 PASS, 0 FAIL, 0 skipped; test DATA-61 identificado explícitamente como test 54 PASS.
+- Code Review manual y comparación del diff: APROBADOS; solo test nuevo y registros; producción/mocks compartidos intactos.
+- Hallazgo confirmado en harness: si appendRow de Auditoria falla tras guardar recepción, doPost devuelve success, la fila y estado OI quedan guardados y el evento de auditoría falta; error queda en console.error. No es validación de deployment real.
+- DATA-61 cerrada como CARACTERIZADA/VALIDADA EN CI, no corregida en producción. Gate 0/F-33 sigue bloqueado; Beta pendiente.
+
+## GOS-DATA-62 — auditoría inicial
+- Se detectó en handleUpdateOrderStatus un segundo límite de logging: actualiza estado OI y absorbe fallos de appendRow en Historial_Estados; el flujo de recepción continúa y puede responder success sin historial de transición.
+- Expediente: auditoria_fallo_historial_recepcion_GOS_DATA62_2026-12-01.md. Siguiente: test doPost con fallo localizado en Historial_Estados, verificar efectos independientes y ejecutar CI.

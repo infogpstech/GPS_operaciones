@@ -243,3 +243,12 @@
 - Prueba runtime ejecuta doPost y fuerza appendRow de Auditoria a fallar después de persistir recepción.
 - Verifica que API devuelve success aunque el evento de auditoría no se guarda; recepción y estado OI sí quedan persistidos; el error aparece en console.error y LockService se libera.
 - Test-only, sin cambios de producción ni servicios reales. CI pendiente.
+
+
+## GOS-DATA-61 — cierre validado (2026-12-01)
+- CI 46766921745: 142/142 PASS; test 54 DATA-61 PASS. Code Review y diff aprobados.
+- Confirmado: error de escritura Auditoria no revierte recepción/estado OI y no cambia respuesta success; error queda en diagnóstico. Test-only, no deployment real.
+
+## GOS-DATA-62 — siguiente auditoría
+- Revisar el manejo de error en Historial_Estados al actualizar estado de recepción; el catch interno puede ocultar la pérdida del evento histórico.
+- Caracterizar en doPost aislado; no tocar producción ni mocks compartidos.

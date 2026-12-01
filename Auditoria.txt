@@ -860,3 +860,42 @@ Blobs originales de los registros que se ampliarán: Instrucciones.txt a590aa92a
 - Test: tests/gos/data61-reception-audit-failure-runtime.test.js. Ejecuta doPost real en VM aislada y provoca fallo solo en appendRow de Auditoria.
 - Aserciones independientes: API success e ID; recepción persistida; OI pasa a Vehículo recibido; auditoría ausente; error capturado en console.error; lock adquirido/liberado.
 - Sin modificación de services/gos/gos-core.js ni mocks compartidos. CI pendiente; comparación y Code Review pendientes.
+
+
+## GOS-DATA-61 — cierre CI y Code Review (2026-12-01)
+- Commit de auditoría: b21f854f277fb9869fb386e6678c8cb68d88b0b4. Commit de prueba: a68db69bfdd71bba866b3426e6099187ac0a41e3.
+- GitHub Actions GOS static audit run 46766921745: SUCCESS; job static-audit SUCCESS; 142/142 PASS, 0 FAIL, 0 skipped. El log confirma explícitamente DATA-61 runtime como test 54 PASS.
+- Code Review manual del diff: APROBADO. El commit añade un solo test nuevo y registros; no modifica gos-core.js ni mocks compartidos. Las assertions verifican respuesta JSON, persistencia, estado OI, ausencia de fila Auditoria, diagnóstico y liberación del lock.
+- Comparación GitHub entre commits: exactamente seis rutas modificadas/añadidas en el commit de test: Auditoria.txt, ChangesLogs.txt, checkpoint.md, contexto_personal_GOS.md, tareas_pendientes.txt y el test DATA-61. No hay cambios productivos.
+- H-RECEPTION-AUDIT-LOSS confirmado en harness: la API devuelve success y la recepción/estado OI quedan guardados aunque falle el appendRow del registro Auditoria; el fallo se captura en console.error. No se certifica comportamiento en Apps Script desplegado.
+- DATA-61: CARACTERIZADA Y VALIDADA EN CI, NO CORREGIDA EN PRODUCCIÓN. Gate 0/F-33 continúa bloqueado; Beta no ejecutada.
+
+
+# Auditoría GOS-DATA-62 — fallo del historial de transición en recepción (2026-12-01)
+
+## 1. Objetivo y alcance
+Caracterizar qué sucede si falla la escritura de Historial_Estados durante la transición de una OI a "Vehículo recibido" dentro de handleSaveVehicleReception. Esta tarea sigue a DATA-61 y mantiene alcance test-only.
+
+## 2. Evidencia estática
+- services/gos/gos-core.js: handleSaveVehicleReception inserta la recepción y llama handleUpdateOrderStatus.
+- handleUpdateOrderStatus actualiza primero la celda Estado de Ordenes; después intenta appendRow en Historial_Estados dentro de try/catch propio. Si appendRow falla, captura el error y continúa devolviendo status success.
+- handleSaveVehicleReception no recibe señal de que la fila de historial haya faltado; después registra el evento Auditoria y devuelve success.
+- doPost serializa el success del handler.
+- DATA-61 ya cubrió fallo de appendRow en Auditoria; DATA-62 debe aislar exclusivamente Historial_Estados para no duplicar el escenario anterior.
+
+## 3. Diseño de prueba
+- Invocar doPost con acción saveVehicleReception y una OI sintética.
+- Inyectar excepción solo en appendRow de Historial_Estados; permitir las demás escrituras.
+- Verificar response success, fila RecepcionVehiculos, Estado de OI, ausencia de fila Historial_Estados, evento Auditoria de éxito, diagnóstico console.error y liberación del lock.
+- Mantener el test independiente y sin cambios a los mocks compartidos.
+
+## 4. Restricciones
+No modificar services/gos/gos-core.js, no alterar el comportamiento de logging, no usar Sheets/Drive reales, no desplegar Apps Script y no ejecutar Beta. Gate 0/F-33 permanece bloqueado. No convertir esta caracterización en aceptación funcional.
+
+## 5. Criterios de aceptación
+1. Fallo localizado únicamente en Historial_Estados.
+2. Comprobar respuesta API y cada efecto persistido por separado.
+3. Comprobar que el evento Auditoria final sí se escribe, distinguiéndolo del historial de transición fallido.
+4. CI, diff y Code Review sin regresiones ni reducción de assertions.
+
+**Estado:** AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.

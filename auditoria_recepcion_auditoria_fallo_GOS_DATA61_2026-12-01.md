@@ -18,7 +18,7 @@ Alcance de esta fase: caracterización runtime mediante el handler real y el pun
 3. handleUpdateOrderStatus actualiza la OI y registra Historial_Estados dentro de su propio try/catch; no proporciona al handler de recepción un resultado de error cuando falla la escritura del historial.
 4. doPost convierte la respuesta del handler a JSON; su catch solo recibe excepciones que escapen del handler.
 5. Consecuencia a comprobar: un fallo aislado de appendRow en Auditoria después de persistir la recepción puede quedar oculto y doPost responder success. El registro operativo de recepción y el cambio de estado pueden estar completados aunque falte la evidencia de auditoría.
-6. La política vigente permite logging best-effort en funciones existentes, pero la prueba debe limitarse a caracterizar el comportamiento; no asumir que el diseño es aceptable ni cambiarlo en DATA-61.
+6. La implementación existente trata el registro como best-effort al absorber excepciones. La prueba caracteriza este comportamiento; no asume que el diseño sea aceptable ni lo cambia en DATA-61.
 
 ## 4. Diseño de prueba
 - Ejecutar doPost con acción saveVehicleReception y payload sintético.
