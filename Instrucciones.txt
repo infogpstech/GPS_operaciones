@@ -70,3 +70,19 @@ CI inicial 46731605698: 82/83 pruebas. Se corrigió el assert de filas de Audito
 
 ## Cierre de GOS-DATA-32
 CI 46731898477 SUCCESS (83/83). GitHub Pages build/deploy 46731894793 SUCCESS. Code Review manual y comparación contra respaldo aprobados. Sin cambios productivos ni pruebas Beta. Siguiente tarea: GOS-DATA-33, diseño de contratos query/command.
+
+
+================================================================================
+SOLICITUD DE CONTINUIDAD — GOS-DATA-33 (2026-12-01)
+================================================================================
+Continua
+================================================================================
+
+
+## Cierre de GOS-DATA-33 — diseño QUERY/COMMAND
+- Expediente: diseno_contratos_query_command_GOS_DATA33_2026-12-01.md.
+- Se completó el diseño de contratos para consultas puras, comandos, errores, idempotencia, reintentos, concurrencia y compatibilidad legacy.
+- Se registran H-130 (expiración también invocada por lockSlot) y H-131 (FindOrCreate crea hojas desde rutas de lectura).
+- No se modificaron handlers, frontend, router, pruebas ni mocks. Sin acceso a datos reales ni despliegue Apps Script.
+- Implementación pendiente de Gate 0/F-33 y verificación de triggers/clientes externos.
+================================================================================
