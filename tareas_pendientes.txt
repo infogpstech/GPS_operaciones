@@ -1377,3 +1377,10 @@ Confirmaciones:
 
 Próximo: revalidar requisitos históricos y consumidores por archivo/función, recopilar evidencia/tests estáticos, convertir diferencias en tareas no duplicadas y completar Gate 0. No habilitar F-33 ni escritura real.
 ================================================================================
+
+
+================================================================================
+CONTINUACIÓN AUDITORÍA GATE 0 — AGENDA Y ZONA HORARIA (2026-12-01)
+================================================================================
+Revalidación estática de renderAgendaModule, handleGetDivisionTechniciansCount, handleAutoAssignTechnical y handleLunchAndRescheduling. Confirma riesgos ya asociados a GOS-RV-007/008/030/032/036/065: fecha de agenda derivada de UTC, parseo de reservas local sin política uniforme, capacidad fallback que puede aparentar personal disponible, y efectos de planificación/reprogramación que necesitan idempotencia y pruebas. Se mantiene como evidencia adicional, sin ticket duplicado ni cierre de tareas. No se ejecutaron pruebas runtime.
+================================================================================
