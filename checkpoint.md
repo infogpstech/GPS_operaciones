@@ -1956,3 +1956,12 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Se añadió marcador runtime de caracterización sintético; no es aceptación ni modifica código productivo.
 - Pendiente: definir propiedad/actor con contrato de identidad y corregir el handler; comprobar no-mutación de reservas ajenas.
 - Próximo: ejecutar CI del harness actualizado, revisión y comparación contra respaldo.
+
+
+## Continuidad de sesión — GOS-RV-025 / caracterización de LockService (2026-12-01)
+- Se recuperó y verificó la rama autorizada `v1_work`; comparación actual con `main`: 569 commits ahead, 0 behind; `main` permanece en `be1d051e85f2eb296171e88a5b08a6b9144b5dec`.
+- La lectura normativa de `Instrucciones.md` se realizó en los fragmentos disponibles: procedimiento obligatorio, protocolo documental, investigación por implementación, F-33, respaldos GOS separados de CATALOG y revalidación histórica. La lectura completa de todos los documentos base sigue pendiente de reconciliación, no se afirma terminada.
+- Se añadió una caracterización en `tests/gos/runtime-characterization.test.js`: al enviar una acción sintética no soportada a doPost, el harness verifica respuesta de error y conteo de adquisición/liberación de ScriptLock.
+- Commit del test: `c4bc0177689bd61f84a99463796149b93b2ae986`. En este commit inicial el checkpoint no quedó incluido; se corrige inmediatamente con este commit documental de continuidad. No se considera aprobada hasta ejecutar CI.
+- No se ejecutó Apps Script ni se accedió a recursos reales. No se ha podido ejecutar npm test localmente en este entorno; debe verificarse CI por método alterno.
+- Próximo: documentar GOS-RV-025 en auditoría/tareas/contexto, verificar CI, revisión y comparación de alcance; continuar ampliando mocks independientes sin falsear aceptación ni Gate 0.
