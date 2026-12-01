@@ -2785,3 +2785,12 @@ GOS-DATA-44 — REVISIÓN DE CARDINALIDAD Y MOCK (2026-12-01)
 - Test sintético tests/gos/data44-cardinality-characterization.test.js: cardinalidad OI-OT, referencias cruzadas recepción, múltiples recepciones/VIN y duplicados username normalizado.
 - No aplica constraints ni migra datos. Requiere contrato cardinalidad y Code Review; Gate 0/F-33 permanece pendiente.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-45 — MATRIZ Y TEST SELECTOR (2026-12-01)
+================================================================================
+- Matriz de aceptación mock: matriz_aceptacion_mock_GOS_DATA45_2026-12-01.md.
+- Test selector: tests/gos/data45-selector-contract.test.js; conflicto OT/OI y ambigüedad explicitados.
+- No se ejecutó runtime ni migración. Próximo: resolver evidencia de CI/test runner y ampliar fixtures integrales aisladas, luego revisar dominios restantes sin liberar Gate 0.
+================================================================================
