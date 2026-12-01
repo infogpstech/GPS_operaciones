@@ -487,3 +487,10 @@ Se registró caracterización test-only de ambos caminos. No se verificó el val
 Backup de tests/gos/runtime-characterization.test.js: e71d37ae5c718e08efa8c854137c990e5c5e8d56.
 Sin cambios productivos, sin acceso Google real ni despliegue.
 ================================================================================
+
+
+GOS-DATA-37 — CARACTERIZACIÓN MOCK AÑADIDA (2026-12-01)
+- Test 1 demuestra que BackupStorageDestination.save toma el ID de ROOT_FOLDER_ID desde Script Properties.
+- Test 2 demuestra que getOrCreateOrderFolder toma RootFolderId desde Configuracion, incluso cuando existe otra raíz estructural.
+- Backup íntegro previo: e71d37ae5c718e08efa8c854137c990e5c5e8d56. Sin cambios productivos ni mocks compartidos.
+- CI/Code Review pendientes. No se verificó ni utilizó Drive real.

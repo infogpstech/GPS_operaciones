@@ -171,3 +171,9 @@
 - Se amplía H-134: override de Script Properties y RootFolderId de Configuracion pueden redirigir operaciones.
 - Se prevén dos pruebas mock test-only. Backup runtime test: e71d37ae5c718e08efa8c854137c990e5c5e8d56.
 - Sin cambios productivos ni operaciones Drive reales.
+
+
+## [2026-12-01] — GOS-DATA-37 pruebas mock añadidas
+- Dos pruebas runtime caracterizan los overrides de raíz Drive desde Script Properties y Configuracion.
+- Backup previo de runtime-characterization.test.js: e71d37ae5c718e08efa8c854137c990e5c5e8d56.
+- Sin cambios productivos ni mocks; CI/Review pendientes.

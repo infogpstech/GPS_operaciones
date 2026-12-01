@@ -2665,3 +2665,9 @@ Correctivo futuro: una raíz GOS estructural única, explícitamente autorizada;
 Respaldo runtime test: e71d37ae5c718e08efa8c854137c990e5c5e8d56.
 Expediente: auditoria_destinos_drive_GOS_DATA37_2026-12-01.md
 ================================================================================
+
+
+GOS-DATA-37 — PRUEBAS TEST-ONLY AÑADIDAS (2026-12-01)
+- Dos pruebas runtime mock añadidas: BackupStorageDestination.save utiliza el override sintético ROOT_FOLDER_ID de Script Properties; getOrCreateOrderFolder prioriza el RootFolderId de Configuracion sobre la raíz estructural.
+- Backup previo: e71d37ae5c718e08efa8c854137c990e5c5e8d56. No se modificaron gos-core.js ni mocks compartidos.
+- Estado: CI y Code Review pendientes; no cerrar hasta verificar ambos.

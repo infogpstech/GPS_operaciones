@@ -177,3 +177,9 @@
 - H-134 ampliado: CONFIG.ROOT_FOLDER_ID admite override de Script Properties y se usa para respaldos; handleGetOrCreateOrderFolder prioriza RootFolderId de Configuracion.
 - La raíz oficial debe ser estructural y no redirigible por parámetros operativos/overrides desconocidos; CATALOG nunca es fallback.
 - Dos pruebas mock planificadas; backup runtime test e71d37ae5c718e08efa8c854137c990e5c5e8d56. No cambiar código hasta confirmar destino oficial.
+
+
+## GOS-DATA-37 — pruebas añadidas
+- Dos pruebas mock verifican que BackupStorageDestination y getOrCreateOrderFolder aceptan overrides de destino Drive.
+- Backup previo runtime test: e71d37ae5c718e08efa8c854137c990e5c5e8d56.
+- CI y Code Review pendientes; sin cambios de producción ni mocks compartidos.

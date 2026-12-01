@@ -248,3 +248,10 @@
 - Respaldo íntegro previo de runtime-characterization.test.js: e71d37ae5c718e08efa8c854137c990e5c5e8d56.
 - Alcance previsto: dos pruebas mock de redirección, sin cambios productivos ni mocks compartidos. CI pendiente.
 - No se verificó Drive real ni el valor efectivo de Script Properties; no cambiar destino hasta confirmar raíz oficial.
+
+
+## GOS-DATA-37 — dos pruebas mock añadidas
+- Se agregaron dos pruebas al final de tests/gos/runtime-characterization.test.js para los overrides de Script Properties y Configuracion.
+- Backup previo íntegro: e71d37ae5c718e08efa8c854137c990e5c5e8d56.
+- No se modificó gos-core.js ni mocks compartidos. CI activada por tests/gos/**; revisión pendiente.
+- Sin uso de Drive real ni despliegue Apps Script.

@@ -1382,3 +1382,43 @@ test('runtime characterization: Database.getColHeaders creates a missing sheet d
   assert.equal(created.getLastRow(), 0);
   assert.equal(Object.keys(headers).length, 0);
 });
+
+
+test('runtime characterization: BackupStorageDestination accepts ROOT_FOLDER_ID Script Properties override', () => {
+  const env = createAppsScriptEnvironment(core);
+  env.properties.ROOT_FOLDER_ID = 'UNAPPROVED_DRIVE_DESTINATION';
+  let requestedFolderId = null;
+  env.context.DriveApp.getFolderById = (folderId) => {
+    requestedFolderId = folderId;
+    return env.rootFolder;
+  };
+
+  const saved = vm.runInContext("BackupStorageDestination.save('backup-test.json', '{}')", env.context);
+
+  assert.equal(saved, true);
+  assert.equal(requestedFolderId, 'UNAPPROVED_DRIVE_DESTINATION');
+  assert.equal(env.rootFolder.folders.length, 1);
+  assert.equal(env.rootFolder.folders[0].name, 'Backups');
+});
+
+test('runtime characterization: getOrCreateOrderFolder prefers operational RootFolderId over structural root', () => {
+  const env = createAppsScriptEnvironment(core);
+  const config = env.gos.insertSheet('Configuracion');
+  config.appendRow(['Categoría', 'Clave', 'Valor', 'Estado']);
+  config.appendRow(['Sistema', 'RootFolderId', 'UNAPPROVED_CONFIG_DESTINATION', 'Activo']);
+  let requestedFolderId = null;
+  env.context.DriveApp.getFolderById = (folderId) => {
+    requestedFolderId = folderId;
+    return env.rootFolder;
+  };
+
+  const request = { postData: { contents: JSON.stringify({
+    action: 'getOrCreateOrderFolder',
+    payload: { orderId: 'OI-ROOT-TEST', cliente: 'Cliente de prueba' }
+  }) } };
+  const result = JSON.parse(env.context.doPost(request).getContent());
+
+  assert.equal(result.status, 'success');
+  assert.equal(requestedFolderId, 'UNAPPROVED_CONFIG_DESTINATION');
+  assert.equal(env.rootFolder.folders.length, 1);
+});
