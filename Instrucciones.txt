@@ -265,3 +265,9 @@ SOLICITUD DE CONTINUIDAD — GOS-DATA-57 (2026-12-01)
 Continua
 ================================================================================
 Registro: continuar la revisión runtime de cardinalidad y consistencia entre recepciones, OI y OT; corregir fallos de pruebas sin debilitar assertions. No tocar producción mientras Gate 0/F-33 siga bloqueado.
+
+
+## Continuidad GOS-DATA-58 (2026-12-01)
+- Caracterización añadida para orderId y tecnico con espacios en blanco en handleSaveVehicleReception.
+- Test: tests/gos/data58-reception-whitespace-required-fields-runtime.test.js. CI 46765094969 SUCCESS.
+- Mantener Gate 0/F-33: no corregir handlers productivos ni realizar operaciones reales. Continuar automáticamente con DATA-59 y actualizar checkpoint, tareas, auditoría y changelog. Beta solo después de completar todas las tareas de implementación.
