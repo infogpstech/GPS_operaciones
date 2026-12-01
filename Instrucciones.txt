@@ -5754,3 +5754,10 @@ CONTINUIDAD AUTORIZADA — CARACTERIZACIÓN DE CONTADORES E ÍNDICES F-33 (2026-
 ================================================================================
 Probar getNextId ante esquema Configuracion incompatible y claves Counter duplicadas. Registrar duplicación potencial de IDs y comportamiento first-match. Solo tests mock; no modificar lógica ni datos reales antes de cerrar el contrato F-33.
 ================================================================================
+
+
+================================================================================
+CONTINUIDAD AUTORIZADA — VALIDACIÓN DE ENCABEZADOS F-33 (2026-12-01)
+================================================================================
+Caracterizar encabezados duplicados y celdas no textuales en getHeaderMap. Registrar la ambigüedad y el fallo potencial. Mantener cambios test-only mientras F-33/Gate 0 estén bloqueados.
+================================================================================

@@ -2200,3 +2200,8 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Tests confirman repetición de identificadores con encabezados Configuracion incompatibles y falta de detección de Counter duplicados.
 - Code Review aprobado; diff solo tests/documentación. No hay corrección funcional y no se autoriza producción.
 - F-33 permanece bloqueado hasta definir esquema, PK/UK, migración y política de recuperación.
+
+
+## Implementación — F33-REC-07/08 headers duplicados/no textuales
+- Tests caracterizan que getHeaderMap conserva el último índice ante nombres repetidos y falla con celdas no textuales.
+- Respaldo del test: blob 764a58bd3c576b875cfcfde254dc26b920cfeb4f. CI/Code Review pendientes; no se modifica backend.

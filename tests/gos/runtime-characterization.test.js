@@ -299,3 +299,19 @@ test('runtime characterization: getNextId updates only the first duplicate count
   assert.match(nextId, new RegExp('^TEST-' + new Date().getFullYear() + '-000005$'));
   assert.deepEqual(config.rows.slice(1).map((row) => row[2]), [5, 9]);
 });
+
+test('runtime characterization: getHeaderMap resolves duplicate column names to the last occurrence', () => {
+  const env = createAppsScriptEnvironment(core);
+  const sheet = env.gos.insertSheet('DuplicateHeaders');
+  sheet.appendRow(['ID', 'Estado', 'Estado']);
+  const headerMap = env.context.getHeaderMap(sheet);
+  assert.equal(headerMap.ID, 1);
+  assert.equal(headerMap.Estado, 3);
+});
+
+test('runtime characterization: getHeaderMap throws when a header cell is not a string', () => {
+  const env = createAppsScriptEnvironment(core);
+  const sheet = env.gos.insertSheet('NonStringHeader');
+  sheet.appendRow(['ID', null, 'Estado']);
+  assert.throws(() => env.context.getHeaderMap(sheet), /trim/);
+});

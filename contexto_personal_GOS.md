@@ -344,3 +344,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## F33-REC-05/06 — contadores verificados (2026-12-01)
 - CI run 46699810388: 36/36 PASS; Code Review aprobado. Caracterización mock de esquema inválido y claves Counter duplicadas, sin cambios productivos.
+
+
+## F33-REC-07/08 — getHeaderMap (2026-12-01)
+- Tests caracterizan resolución last-wins de encabezados duplicados y excepción ante celdas no textuales. CI/Review pendientes, sin cambios productivos.

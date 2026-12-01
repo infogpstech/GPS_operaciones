@@ -1797,3 +1797,8 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 - [IMPLEMENTADA — CI/REVIEW APROBADOS] Tests reproducen IDs repetidos cuando faltan encabezados Clave/Valor y el uso exclusivo de la primera fila ante Counter_TEST duplicados.
 - CI run 46699810388, commit eaffd36a3eed83daeff4bd079605194f900d93c6: SUCCESS; 36/36 PASS, 0 FAIL, 0 skipped.
 - Code Review aprobado: diff limitado a dos tests y documentación; sin cambios productivos. La unicidad de contadores sigue siendo bloqueo F-33.
+
+
+[ F33-REC-07/08 — DUPLICIDAD Y TIPO DE ENCABEZADOS ]
+- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Tests caracterizan que getHeaderMap resuelve nombres repetidos usando la última columna y lanza excepción si una celda de encabezado no es string (trim).
+- Riesgo: columnas ambiguas o celdas de encabezado vacías/no textuales pueden cambiar el índice efectivo o abortar el handler.

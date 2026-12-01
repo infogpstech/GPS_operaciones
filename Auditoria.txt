@@ -2099,3 +2099,12 @@ F33-REC-05/06 — TESTS DE ESQUEMA Y DUPLICIDAD DE CONTADORES (2026-12-01)
 - CI run 46699810388: SUCCESS, 36/36 PASS, 0 FAIL, 0 skipped; logs revisados.
 - Code Review manual aprobado: diff cotejado con respaldo; dos pruebas runtime y documentación, sin modificación de gos-core.js.
 ================================================================================
+
+
+================================================================================
+F33-REC-07/08 — AUDITORÍA DE ENCABEZADOS DUPLICADOS Y NO TEXTUALES (2026-12-01)
+================================================================================
+- getHeaderMap (gos-core.js 272-280) itera los headers y asigna map[header.trim()] = index + 1. Un nombre duplicado sobrescribe la posición anterior; el último índice prevalece sin advertencia.
+- header.trim() presupone que toda celda es string; null/número produce excepción y puede abortar operaciones que construyen el mapa.
+- Tests añadidos para ambos comportamientos. Respaldo del test: blob 764a58bd3c576b875cfcfde254dc26b920cfeb4f. CI/Code Review pendientes. Solo mock.
+================================================================================
