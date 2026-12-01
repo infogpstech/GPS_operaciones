@@ -298,3 +298,12 @@
 - Code Review aprobado: solo se cambiaron dos nombres de test; aserciones e implementación intactas.
 - Se eliminaron etiquetas engañosas que llamaban “riesgo” a comportamientos exigidos por la política vigente. GOS-DATA-39 CERRADA.
 - Próximo paso: consolidar Gate 0/F-33, priorizando los correctivos ya caracterizados y sin abrir despliegues reales.
+
+
+## GOS-DATA-40 — revalidación Gate 0/F-33 completada (2026-12-01)
+- Expediente: revalidacion_gate0_F33_GOS_DATA40_2026-12-01.md.
+- Matriz actualizada con DATA-34..39 y criterios F33-SCH-14, F33-DRV-06, F33-API-03, F33-USR-01 y F33-SEC-01.
+- F33-AUTH-04/05/06/08 supersedidos por política vigente; F33-AUTH-03 ajustado a hash sencillo sin plaintext.
+- Gate 0/F-33 sigue bloqueado: SchemaRegistry, IDs/FKs, seeds, Database read-only, migración Usuarios, raíz Drive oficial, BackupManager/restore, locks, triggers, deployments y runtime aislado.
+- Sin cambios de código ni operaciones Google reales.
+- Siguiente: GOS-DATA-41 — inventario canónico de tablas/columnas/IDs/relaciones por handler.

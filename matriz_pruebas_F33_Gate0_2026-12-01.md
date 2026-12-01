@@ -109,3 +109,32 @@ Clasificación estática observada:
 - Cálculo sin persistencia en el handler: `getTechnicalConsultation`; la implementación actual deriva capacidades del payload y no consulta CATALOG.
 
 **Pendiente:** verificar consumidores/deployments externos y resolver contratos/propietarios antes de retirar o migrar cualquier acción. Gate 0/F-33 sigue BLOQUEADO.
+
+
+---
+
+## Revalidación Gate 0/F-33 — DATA-34 a DATA-39 (2026-12-01)
+
+### Casos AUTH supersedidos por política vigente
+F33-AUTH-04 (KDF/salt obligatorio), F33-AUTH-05 (sesión firmada/claims), F33-AUTH-06 (RBAC backend) y F33-AUTH-08 (localStorage como sesión de servidor) quedan **SUPERSEDIDOS POR POLÍTICA VIGENTE 2026-12-01**. No implementarlos ni mantenerlos como bloqueos.
+
+F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; las cuentas heredadas en texto plano/desconocidas requieren cambio de contraseña antes del corte. Retirar fallback plaintext tras migración. F33-AUTH-01, 02, 07 y 09 permanecen válidos.
+
+### Criterios nuevos
+| ID | Subsistema | Caso | Resultado esperado | Bloqueo |
+|---|---|---|---|---|
+| F33-SCH-14 | Database read-only | getTableValues/getColHeaders en hoja inexistente | No crear hoja; devolver RESOURCE_NOT_FOUND/SCHEMA_INVALID | Sí |
+| F33-DRV-06 | Raíz Drive | BackupStorageDestination y creación de carpeta | Raíz oficial estructural; ignorar RootFolderId operativo y overrides no aprobados | Sí |
+| F33-API-03 | ServiceRouter | Separación GOS/Legacy | GOS_AUTH login, GOS_ADMIN CRUD, CATALOG read-only; Legacy conserva router | Sí |
+| F33-USR-01 | Usuarios | Users externo + Usuarios local + Usuarios_Sectores | Una fuente GOS con IDs/FKs y migración reversible | Sí |
+| F33-SEC-01 | Harness | Ausencia de sesión/middleware | Etiquetar como conformidad de política | No — D39 completado |
+
+### Evidencia
+- DATA-34: fronteras Sheets/Drive y rutas API auditadas; sin Google runtime.
+- DATA-35: dos pruebas mock confirmaron creación de hojas desde Database read wrappers; CI 85/85.
+- DATA-36: diseño de usuarios reconciliado; sin migración real.
+- DATA-37: dos pruebas mock confirmaron overrides Drive; CI 87/87; raíz oficial sin verificar.
+- DATA-38: routers GOS/Legacy diferenciados; endpoints intactos.
+- DATA-39: dos títulos de test corregidos; CI 87/87.
+
+**Gate 0/F-33 sigue BLOQUEADO.** Ver `revalidacion_gate0_F33_GOS_DATA40_2026-12-01.md`.

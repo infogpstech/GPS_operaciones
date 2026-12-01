@@ -548,3 +548,14 @@ GOS-DATA-39 — CIERRE TRAS CI Y CODE REVIEW (2026-12-01)
 - Code Review manual aprobado: diff limitado a dos nombres de prueba, sin cambios funcionales.
 - Dictamen: GOS-DATA-39 CERRADA. No se implementó sesión ni middleware.
 ================================================================================
+
+
+================================================================================
+AUDITORÍA GOS-DATA-40 — REVALIDACIÓN GATE 0/F-33 (2026-12-01)
+================================================================================
+Solicitud: «Continua».
+Se actualizó matriz_pruebas_F33_Gate0 con los resultados DATA-34 a DATA-39. Se marcaron como supersedidos F33-AUTH-04 (KDF/salt), F33-AUTH-05 (sesión firmada), F33-AUTH-06 (RBAC backend) y F33-AUTH-08 (localStorage como sesión autenticada), por contradicción con Instrucciones.md vigente. F33-AUTH-03 se ajusta a hash sencillo sin plaintext.
+Se añadieron F33-SCH-14, F33-DRV-06, F33-API-03, F33-USR-01 y F33-SEC-01.
+Gate 0/F-33 continúa bloqueado por SchemaRegistry/IDs/FKs, seeds, read-only Database, usuarios, raíz Drive, BackupManager/restore, locks, triggers, deployments y pruebas runtime aisladas.
+Dictamen: revalidación documental completada; no se liberan implementaciones ni operaciones reales.
+================================================================================

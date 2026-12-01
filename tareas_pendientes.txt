@@ -2728,3 +2728,15 @@ GOS-DATA-39 — CIERRE TEST-ONLY (2026-12-01)
 - Backup íntegro previo: 1e1cb93802d8346a02695bb1b2ec92aab721ee94.
 - GOS-DATA-39 queda CERRADA. Las dos pruebas ahora identifican conformidad con la política vigente; los demás risk markers se conservan porque describen defectos reales.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-40 — REVALIDACIÓN DE GATE 0/F-33 (2026-12-01)
+================================================================================
+Estado: REVALIDACIÓN DOCUMENTAL COMPLETADA; GATE 0/F-33 SIGUE BLOQUEADO.
+- Matriz actualizada con resultados DATA-34..39.
+- F33-AUTH-04/05/06/08 supersedidos por política vigente; F33-AUTH-03 ajustado a hash sencillo sin plaintext.
+- Nuevos criterios F33-SCH-14, F33-DRV-06, F33-API-03, F33-USR-01 y F33-SEC-01.
+- Persisten bloqueos: SchemaRegistry, IDs/FKs, seeds, Database read-only, migración Usuarios, raíz Drive, BackupManager/restore, locks, triggers, deployments y runtime aislado.
+Expediente: revalidacion_gate0_F33_GOS_DATA40_2026-12-01.md
+================================================================================
