@@ -1463,3 +1463,14 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - [PENDIENTE] Resolver si semillas de sectores/usuarios/tipos/estados/prioridades/servicios/turnos son catálogos oficiales o datos de demostración.
 - [PENDIENTE] Definir criterio de backup íntegro: fallo de una tabla debe impedir marcar el respaldo como completo; agregar verificación de restauración/checksum en el plan de pruebas.
 Dependencia: cierre de inventario F-33 y pruebas aisladas; no iniciar implementación funcional hasta superar Gate 0.
+
+
+[ F-33 / GATE 0 — INVENTARIO API Y HANDLERS (2026-12-01) ]
+- [PENDIENTE] Definir contratos, permisos, validación de payload y actor confiable para cada acción del switch doPost.
+- [PENDIENTE] Diseñar idempotencia/compensación para createOT, recepción, cierre/cambio de estado, archiveOldOrders, reassignNextJob y reajustes derivados.
+- [PENDIENTE] Separar lecturas de comandos: getOrders, getSystemConfig y getOvertimeReport contienen o disparan escrituras.
+- [PENDIENTE] Definir migración reversible de usuarios desde Users externo a persistencia propia GOS; no conectar AUTH/USERS de GPSpedia como dependencia operativa.
+- [PENDIENTE] Completar trazabilidad de relaciones e IDs para Ordenes/OT/Recepcion/Historial/Firmas/Notificaciones/Técnicos/Usuarios/Sectores/Indisponibilidad.
+- [PENDIENTE] Auditar autorización y exposición de getClientPortalData y demás acciones públicas; no asumir que el dispatcher equivale a control de acceso.
+- [PENDIENTE] Verificar restauración y atomicidad del archivado; no aceptar éxito si copia o borrado quedan a medias.
+- [PENDIENTE] Trazar frontend -> acciones API y acciones no utilizadas; detectar solicitudes del frontend sin handler y handlers sin consumidor.
