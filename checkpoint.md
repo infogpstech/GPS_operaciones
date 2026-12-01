@@ -666,3 +666,9 @@
 ## GOS-DATA-69 — auditoría inicial
 - handleSaveOTDetails realiza setValue secuenciales sin rollback; un fallo posterior puede dejar campos anteriores persistidos aunque doPost responda error.
 - Expediente: auditoria_escritura_parcial_saveOTDetails_GOS_DATA69_2026-12-01.md. Siguiente: test con fallo en segunda escritura y verificación de estado parcial.
+
+
+## GOS-DATA-69 — prueba runtime añadida (2026-12-01)
+- Test añadido: tests/gos/data69-save-ot-details-partial-write-runtime.test.js. La segunda escritura (Danos) falla; Fotos ya se ha escrito.
+- Assertions: API error, estado parcial exacto Fotos nuevo/Danos y Observaciones anteriores, LockService liberado.
+- Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.

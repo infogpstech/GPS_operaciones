@@ -359,3 +359,9 @@
 
 ## GOS-DATA-69 — siguiente auditoría
 - Caracterizar escrituras parciales en handleSaveOTDetails cuando falla una de varias actualizaciones de campos.
+
+
+## GOS-DATA-69 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data69-save-ot-details-partial-write-runtime.test.js. Permite escribir Fotos y falla solo al escribir Danos.
+- Comprueba respuesta error, Fotos nuevo, Danos/Observaciones antiguos y liberación del lock.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.

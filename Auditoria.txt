@@ -1199,3 +1199,9 @@ Test-only; no modificar producción/mocks compartidos, no usar Sheets reales, no
 3. CI PASS, diff limitado y Code Review aprobado.
 
 **Estado:** AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.
+
+
+## GOS-DATA-69 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data69-save-ot-details-partial-write-runtime.test.js. Permite escribir Fotos y falla solo al escribir Danos.
+- Comprueba respuesta error, Fotos nuevo, Danos/Observaciones antiguos y liberación del lock.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.

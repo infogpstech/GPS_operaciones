@@ -434,3 +434,7 @@
 
 [2026-12-01] — inicio GOS-DATA-69
 - Auditoría detecta escritura secuencial sin rollback en saveOTDetails; se caracteriza fallo en segunda actualización.
+
+
+[2026-12-01] — GOS-DATA-69 caracterización runtime
+- Añadida prueba de fallo en segunda escritura de saveOTDetails: Fotos persiste, Danos/Observaciones permanecen anteriores y API responde error. Sin cambios productivos; CI pendiente.

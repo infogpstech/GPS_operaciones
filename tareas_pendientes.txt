@@ -3256,3 +3256,9 @@ Restricciones: test-only, sin producción/mocks compartidos/recursos reales/Beta
 Criterios: inyección localizada, estado parcial comprobado, CI PASS y Code Review aprobado.
 Expediente: auditoria_escritura_parcial_saveOTDetails_GOS_DATA69_2026-12-01.md.
 ================================================================================
+
+
+## GOS-DATA-69 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data69-save-ot-details-partial-write-runtime.test.js. Permite escribir Fotos y falla solo al escribir Danos.
+- Comprueba respuesta error, Fotos nuevo, Danos/Observaciones antiguos y liberación del lock.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.
