@@ -136,3 +136,21 @@
 - Dos commits de la tarea: 58c8074da589c9a1801f028a1ec5fe1e8e340177 (caracterización) y 04d2ea4ea8dd67ed24fda0e2aaae6602f33c501b (ajuste de assert 3→2 tras CI).
 - Solo tests/documentación; sin cambios productivos, mocks, datos reales, Beta ni despliegue Apps Script. H-129 / GOS-DATA-32 caracterizada, no corregida.
 - Siguiente: GOS-DATA-33 — diseñar contratos query/command, compatibilidad legacy, reintentos y errores parciales para las cuatro acciones auditadas. No implementar aún.
+
+
+---
+
+## GOS-DATA-33 — diseño QUERY/COMMAND completado (2026-12-01)
+
+**Estado:** DISEÑO DOCUMENTADO; implementación bloqueada por Gate 0/F-33.
+
+- Línea base: continuidad desde `fbeb69b833f88fe38b4c5ab5e0994ae2ef5e84a2`; rama protegida `main` en `be1d051e85f2eb296171e88a5b08a6b9144b5dec`. La comparación GitHub informa `v1_work` 692 commits adelante y cero detrás. No se modificó `main`.
+- GitHub Pages run `46732214102`: build, report-build-status y deploy SUCCESS.
+- Documentación base y expedientes GOS-DATA-32/F-33 leídos conforme al protocolo de `Instrucciones.md`; el nombre real del README es `README.MD`.
+- Nuevo expediente: `diseno_contratos_query_command_GOS_DATA33_2026-12-01.md`, commit `fb87034bbe3928056445d861227290214408198b`.
+- Contratos propuestos: `listOrders`, `expireDrafts`, `evaluateJobDelays`, `readAgendaConfig`, `initializeSystem`, `calculateOvertimeReport`, `persistOvertimeReport` y `ensureOrderFolder`. Los nombres son diseño, no acciones implementadas.
+- Compatibilidad: conservar adaptadores legacy hasta verificar consumidores externos; no retirar ni renombrar acciones en esta tarea.
+- Hallazgos adicionales: H-130, `checkAndExpireDrafts` también se invoca desde `handleLockSlot`; H-131, las rutas de lectura pueden crear hojas mediante `findOrCreateSheet`. Se añaden al registro de auditoría.
+- Triggers instalables reales no inspeccionados; no se creó ninguno. No se ejecutaron pruebas runtime/Beta, no se accedió a Sheets/Drive reales ni se desplegó Apps Script.
+- Código productivo, frontend, router y tests permanecen sin cambios. La tarea es documental; revisión manual del diseño pendiente de cierre final.
+- Siguiente paso: cerrar Gate 0/F-33 (SchemaRegistry, IDs, relaciones, seeds, ownership, triggers y pruebas contractuales) antes de implementar los nuevos contratos.
