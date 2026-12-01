@@ -1824,3 +1824,37 @@ Test-only; no modificar handlers/mocks compartidos; sin recursos reales ni Beta.
 - Test: tests/gos/data86-unlockslot-cross-sector-runtime.test.js. Prepara dos locks del mismo horario en sectores/usuarios distintos y una OI real.
 - Comprueba unlockSlot success y eliminación de ambos locks sin filtrar por usuario/sector; OI real permanece y lock liberado.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-86 — cierre CI y Code Review (2026-12-01)
+- Commit de prueba: 426f08dc681144236db99b466e862da2994aea8a.
+- CI GOS static audit 46774297053 SUCCESS: 164/164 PASS, 0 FAIL, 0 skipped. DATA-86 aparece como test 76 PASS.
+- Code Review manual: APROBADO. unlockSlot elimina ambos locks de igual fecha/hora aunque pertenezcan a sectores/usuarios distintos; conserva la OI real y libera lock. Sin cambios productivos/mocks.
+- H-UNLOCKSLOT-CROSS-SECTOR confirmado en harness. DATA-86 CARACTERIZADA/VALIDADA EN CI; no se introduce autorización backend. Gate 0/F-33 y Beta pendientes.
+
+
+# Auditoría GOS-DATA-87 — expiración de locks y bloqueo de cupo (2026-12-01)
+
+## 1. Objetivo
+Caracterizar la expiración de locks temporales a los cinco minutos y la prevención de un segundo lock activo para el mismo horario/sector.
+
+## 2. Evidencia estática
+- checkAndExpireDrafts inspecciona filas con Estado reservando y Observaciones que comienzan LOCK_TS:.
+- Calcula expiración en LOCK_TS + 5 minutos y elimina la fila si now > lockExp.
+- handleLockSlot llama checkAndExpireDrafts antes de buscar colisiones; luego compara Fecha/Hora/Sector y bloquea si Estado no es cancelada/expirada.
+- Los locks expirados se eliminan sin evento Historial_Estados específico; los locks activos producen error de cupo ocupado.
+
+## 3. Diseño
+- Caso expirado: insertar lock con LOCK_TS relativo a Date.now()-10min y volver a reservar el mismo horario/sector; verificar eliminación del anterior y creación del nuevo.
+- Caso vigente: insertar lock con LOCK_TS actual y volver a reservar mismo horario/sector; verificar error y que la fila original permanece sin duplicado.
+- Verificar respuesta, filas, historial auxiliar y liberación de locks.
+
+## 4. Restricciones
+Test-only; sin cambios productivos/mocks compartidos, servicios reales ni Beta. No cambiar duración de 5 minutos ni política de expiración sin contrato. Gate 0/F-33 bloqueado.
+
+## 5. Criterios
+1. Ambos escenarios reproducibles con tiempos relativos.
+2. Expiración y colisión comprobadas por separado.
+3. CI PASS, diff limitado y Code Review aprobado.
+
+**Estado:** AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.

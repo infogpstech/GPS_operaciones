@@ -602,3 +602,7 @@
 
 [2026-12-01] — GOS-DATA-86 caracterización runtime
 - Añadida prueba que confirma unlockSlot elimina locks de otros sectores/usuarios con la misma fecha/hora, conservando OI real. Sin cambios productivos; CI pendiente.
+
+
+[2026-12-01] — cierre GOS-DATA-86 / inicio DATA-87
+- CI 46774297053 SUCCESS, 164/164 PASS. Confirmado desbloqueo cross-sector; nueva prueba de expiración y bloqueo de locks.

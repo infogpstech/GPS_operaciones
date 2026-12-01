@@ -3706,3 +3706,16 @@ unlockSlot filtra por fecha/hora/ID LOCK y estado, no por usuario ni sector, aun
 - Test: tests/gos/data86-unlockslot-cross-sector-runtime.test.js. Prepara dos locks del mismo horario en sectores/usuarios distintos y una OI real.
 - Comprueba unlockSlot success y eliminación de ambos locks sin filtrar por usuario/sector; OI real permanece y lock liberado.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+================================================================================
+GOS-DATA-86 — CIERRE CI (2026-12-01)
+================================================================================
+CI 46774297053 SUCCESS: 164/164 PASS, 0 FAIL, 0 skipped. DATA-86 test 76 PASS. unlockSlot elimina locks de otros sectores/usuarios para misma fecha/hora; conserva OI real. Code Review aprobado; sin cambios productivos.
+
+GOS-DATA-87 — AUDITORÍA INICIAL expiración/bloqueo de locks
+================================================================================
+Estado: AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.
+Expediente: auditoria_expiracion_locks_cupo_GOS_DATA87_2026-12-01.md.
+checkAndExpireDrafts elimina LOCK_TS con más de 5 minutos; handleLockSlot bloquea otra reserva activa mismo horario/sector. Caracterizar ambos escenarios con tiempos relativos. Test-only.
+================================================================================
