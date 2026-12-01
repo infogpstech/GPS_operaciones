@@ -257,3 +257,7 @@
 
 ## [2026-12-01] — DATA-43 revisión del resolver
 - Endurecido resolver sintético contra referencias vacías, targets sin ID, tipos de relación desconocidos y snapshots incompletos. Cobertura ampliada; sin producción.
+
+
+## [2026-12-01] — DATA-47 contrato recepción
+- Añadido modelo sintético de vínculos de recepción OI/OT con escenarios de existencia, cardinalidad, contradicción y OT opcional. No cambia producción; CI no confirmada.
