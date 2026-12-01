@@ -2000,3 +2000,10 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Commit del test: `7d91db7eec385c87a77ddbba846931ffecb63467`. Resultado CI pendiente de consulta; no se marca aprobado todavía.
 - Se documentó GOS-RV-025 en Auditoria.txt, tareas_pendientes.txt, contexto_personal_GOS.md y ChangesLogs.txt; sus commits quedaron acompañados por checkpoints.
 - Próximo: obtener CI para GOS-RV-026, revisar test/fixture y continuar con pruebas negativas de mocks, sin Apps Script real.
+
+
+## GOS-RV-026 — corrección de caracterización (2026-12-01)
+- CI inicial del commit `7d91db7eec385c87a77ddbba846931ffecb63467` falló 24/25: fixture de `lockSlot` no provocó excepción y el handler respondió `success`. La prueba esperaba `error`; el supuesto de test era incorrecto, no un fallo de liberación de lock.
+- Se corrigió la expectativa y nombre de la prueba para registrar el comportamiento real observado en el mock: lockSlot con fixture vacía responde success y doPost libera ScriptLock.
+- Commit correctivo: `c60d0a194f4189974bfd462e759131513ab77136`; CI de confirmación pendiente.
+- La respuesta success con fixture incompleta queda como hallazgo de caracterización (no aprobación funcional); no se modifica código productivo.
