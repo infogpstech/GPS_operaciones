@@ -2055,3 +2055,15 @@ GOS-DATA-25 — UPDATESTATISTICS SIN IDEMPOTENCIA / CLAVE INCOMPLETA (2026-12-01
 - La acción no tiene llamada literal localizada en los 21 archivos frontend revisados y no tiene llamada interna adicional en gos-core.js; consumidores externos no verificados.
 - Alcance test-only; no modificar backend ni datos reales. Correctivo F-33: definir evento/clave de agregación y política de dimensiones; idempotencia simple y actualización coherente del resumen.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-25 — RESULTADO CI Y CODE REVIEW (2026-12-01)
+================================================================================
+- Commit de caracterización: bb9c909eb5917b1ca27cef01cd4b6bb15e3c1a8f.
+- Respaldo previo tests/gos/runtime-characterization.test.js: blob 0dd9d118f4a3552f9b0db0001d9995c0b5f59651.
+- Diff comparado: únicamente dos pruebas nuevas al final del archivo; handler y mocks compartidos sin cambios.
+- CI run 46724900446: SUCCESS, 62/62 PASS, 0 FAIL, 0 skipped. Los casos nuevos pasaron como tests 48 y 49.
+- Code Review aprobado: se verificó el cálculo de promedio, incremento por retry y fusión de zona/servicio bajo la clave actual.
+- H-122 confirmado en harness. No se corrige producción porque falta acordar si Zona/Servicio son dimensiones y cuál es el evento único; GOS-DATA-25 queda CARACTERIZADA, correctivo pendiente F-33.
+================================================================================

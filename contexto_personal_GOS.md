@@ -584,3 +584,9 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - H-122: reintentar updateStatistics incrementa Cantidad otra vez; la clave actual omite Zona y Servicio, por lo que agrega dimensiones distintas en la misma fila y conserva los valores iniciales.
 - Se añadieron dos pruebas runtime mock test-only; no modificar producción hasta definir clave de agregación e idempotencia dentro de F-33.
 - La acción no tiene consumidor frontend literal ni llamada interna adicional localizada; consumidores externos siguen sin verificar.
+
+
+## GOS-DATA-25 — validación completada (2026-12-01)
+- CI 46724900446: 62/62 PASS. Tests 48/49 confirman duplicación por retry y fusión de zona/servicio.
+- Code Review y comparación contra respaldo 0dd9d118f4a3552f9b0db0001d9995c0b5f59651 aprobados; sin cambios productivos.
+- H-122 queda caracterizada, no corregida. Continuar con GOS-DATA-26 getAgendaConfig/bootstrap indirecto.

@@ -2540,3 +2540,13 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Se añadieron dos pruebas runtime mock: reintento idéntico duplica el conteo y combinación igual con distinta Zona/Servicio se fusiona en la primera fila.
 - Solo se modifica tests/gos/runtime-characterization.test.js; no se cambia el handler ni datos reales.
 - CI/Code Review pendientes. Siguiente: npm test y revisión de diff; luego estudiar getAgendaConfig/bootstrap indirecto.
+
+
+## GOS-DATA-25 — cierre de caracterización (2026-12-01)
+- Commit: bb9c909eb5917b1ca27cef01cd4b6bb15e3c1a8f.
+- Respaldo previo runtime test: blob 0dd9d118f4a3552f9b0db0001d9995c0b5f59651; comparación confirma que solo se añadieron dos tests.
+- CI 46724900446: SUCCESS, 62/62 PASS, 0 FAIL, 0 skipped. Test 48 demuestra incremento por retry; test 49 demuestra mezcla de zona/servicio.
+- Code Review aprobado para caracterización test-only. No se modificó services/gos/gos-core.js, mock compartido ni datos.
+- H-122 confirmado en harness; la política funcional de agrupación sigue pendiente. La acción no tiene consumidor frontend literal ni llamada interna adicional localizada.
+- GitHub Pages run 46724896478 pendiente al momento de este checkpoint; no se ejecutó despliegue Apps Script.
+- Siguiente tarea: GOS-DATA-26 — auditar getAgendaConfig y su llamada indirecta a getSystemConfig, caracterizando el bootstrap/escrituras de hojas que pueden ejecutarse durante una consulta.

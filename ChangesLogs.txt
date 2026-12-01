@@ -1412,3 +1412,9 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 ## [2026-12-01] — GOS-DATA-25 / H-122 updateStatistics
 - Añadidas dos pruebas mock: reintento idéntico incrementa Cantidad y distintas Zona/Servicio se mezclan por clave incompleta.
 - Sin cambios productivos ni acceso a datos reales. CI/Review pendientes.
+
+
+## [2026-12-01] — GOS-DATA-25 validado
+- CI 46724900446: SUCCESS, 62/62 PASS; tests 48/49 validan retry y mezcla de dimensiones.
+- Code Review aprobado tras comparar runtime test con respaldo 0dd9d118f4a3552f9b0db0001d9995c0b5f59651.
+- H-122 confirmado en mocks; sin cambios productivos. Siguiente: GOS-DATA-26 getAgendaConfig.

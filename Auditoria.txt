@@ -2722,3 +2722,16 @@ Correctivo F-33 pendiente:
 
 Alcance: solo pruebas mock; sin cambios de backend productivo ni acceso a Sheets reales.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-25 — RESULTADO CI / CODE REVIEW (2026-12-01)
+================================================================================
+- Commit: bb9c909eb5917b1ca27cef01cd4b6bb15e3c1a8f.
+- Respaldo runtime test: blob 0dd9d118f4a3552f9b0db0001d9995c0b5f59651.
+- Comparación: solo dos tests añadidos; sin cambios en gos-core.js ni mocks compartidos.
+- CI run 46724900446: SUCCESS, 62/62 PASS, 0 FAIL, 0 skipped. Tests 48 y 49.
+- Code Review aprobado para alcance test-only: retry duplica Cantidad y diferentes Zona/Servicio se fusionan bajo la clave de cuatro campos; promedio 50 para los valores 40 y 60.
+- Limitación: la prueba confirma comportamiento actual, no decide si Zona/Servicio deben ser dimensiones funcionales. No hay consumidor externo verificado.
+- Dictamen: GOS-DATA-25 CARACTERIZADA; correctivo productivo pendiente de contrato Estadisticas/SchemaRegistry. Sin cambios de backend ni datos reales.
+================================================================================
