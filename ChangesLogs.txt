@@ -303,3 +303,7 @@
 
 ## [2026-12-01] — cierre GOS-DATA-53
 - CI 46763752121 SUCCESS, 134/134 PASS. Confirmada en runtime mock la falta de validación de vínculo OI/OT al guardar recepción.
+
+
+## [2026-12-01] — GOS-DATA-54
+- Añadida prueba runtime que confirma que una recepción para OI inexistente se guarda como huérfana y la API devuelve success. Sin cambios productivos; CI pendiente.
