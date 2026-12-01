@@ -385,3 +385,9 @@
 - Commit: 7e87d800b1556675331762aa07ba188c51be376c.
 - El simulador test-only ahora rechaza referencias vacías, campos clave ausentes, targets sin ID, kinds desconocidos y snapshots malformados; casos añadidos. Sin alterar cobertura previa ni producción.
 - CI no confirmada; los tests no se declaran ejecutados.
+
+
+## GOS-DATA-47 — contrato sintético de vínculos recepción (2026-12-01)
+- Commit de test: 27af8b47dfe6e8e5358a2bdca09821a64fb9b826.
+- Se añade modelo aislado para validar ID OI de recepción, ID OT opcional, existencia/unicidad y concordancia OT.OI_ID, con 6 escenarios.
+- No se ejecuta código real ni se cambian handlers, datos o deployments. CI no confirmada.
