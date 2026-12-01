@@ -1,0 +1,47 @@
+# Matriz de pruebas y contratos previos a F-33 — Gate 0 (2026-12-01)
+
+## Alcance y criterio
+Esta matriz convierte el diseño de F-33 en verificaciones aisladas reproducibles antes de habilitar inicialización real. No certifica Apps Script/Sheets/Drive en producción. Los test deben ejecutarse sobre mocks y recursos aislados, sin tocar datos reales.
+
+## Paquetes de pruebas propuestos
+
+| ID | Subsistema | Caso | Resultado esperado | Bloqueo |
+|---|---|---|---|---|
+| F33-SCH-01 | SchemaRegistry | Validar todas las definiciones antes de ejecutar escrituras | Rechazo global ante esquema incompleto/invalidado; reporte de errores | Sí |
+| F33-SCH-02 | Encabezados | Vacíos, duplicados exactos, duplicados tras normalización, orden cambiado | Normalización consistente; colisión explícita; no borrar/reordenar datos | Sí |
+| F33-SCH-03 | ID | ID ausente, duplicado, colisión, ID estable tras ordenar | ID único, estable, no ligado al número de fila | Sí |
+| F33-SCH-04 | Relaciones | FK válida, huérfana, nulable, cardinalidad incorrecta | Validación conforme al contrato; errores claros | Sí |
+| F33-SCH-05 | Idempotencia | 1ª, 2ª y 3ª ejecución | No duplicar hoja, columnas, filtro, ID, semilla ni relación; reparación no destructiva | Sí |
+| F33-SCH-06 | Compatibilidad | Consumidores con índice fijo y header-map | Enumerar y migrar/aislar cada consumidor; pruebas de regresión | Sí |
+| F33-SCH-07 | Estilo/filtro | Encabezado, filtro, rango, reparación | Estilo uniforme; filtro correcto; reparación no altera datos | Sí |
+| F33-SCH-08 | Bootstrap | CONFIGURACIÓN vacía, parcial, con entradas | Inicialización completa; defaults no duplicados; bootstrap no omitido | Sí |
+| F33-SCH-09 | Seeds | Semillas, valores ya existentes, interrupción | Seeds controladas por ID/clave; sin repetición ni sobrescritura indebida | Sí |
+| F33-DRV-01 | Drive initializer | Raíz y subcarpetas vacías | Crear jerarquía declarada dentro del destino oficial GOS | Sí |
+| F33-DRV-02 | Drive initializer | Segunda ejecución / carpetas existentes | Reutilizar carpetas; no duplicar | Sí |
+| F33-DRV-03 | Drive initializer | Destino inválido/override | Abort seguro; nunca fallback a CATALOG/otro destino | Sí |
+| F33-DRV-04 | Drive initializer | Falla intermedia y reintento | Registrar fase; reintentar sin duplicar ni ocultar error | Sí |
+| F33-DRV-05 | Drive initializer | Permisos / destino no accesible | Fallo explícito antes de writes parciales cuando sea posible | Sí |
+| F33-BKP-01 | BackupManager | Cobertura de esquema y archivos permitidos | Inventario explícito y verificable; sin recursos CATALOG | Sí |
+| F33-BKP-02 | BackupManager | Backup incompleto, checksum y restauración | Detectar incompletitud; demostrar restauración aislada | Sí |
+| F33-BKP-03 | BackupManager | Error de escritura y retry | Reporte no engañoso; recuperación trazable | Sí |
+| F33-LOCK-01 | Lock | Lock externo/timeout | No ejecutar escritura; devolver error claro | Sí |
+| F33-LOCK-02 | Lock | Excepción en proceso | Liberar lock adquirido en finally | Sí |
+| F33-LOCK-03 | Lock | Inicializador invocado desde doPost ya bloqueado | Evitar lock anidado/deadlock; contrato de lock documentado | Sí |
+| F33-LOCK-04 | Lock | Dos inicializaciones concurrentes | Una estructura final; no duplicados ni IDs/semillas duplicadas | Sí |
+| F33-REC-01 | Recuperación | Fallo tras crear parte de la estructura | Estado reconocible, reanudable; nunca éxito parcial ficticio | Sí |
+| F33-REC-02 | Recuperación | Reintento y diagnóstico | Reparar/reanudar con log; no borrar datos de usuario | Sí |
+| F33-INT-01 | Integridad | Tablas/columnas declaradas vs consumidores | 100% de contratos/consumidores identificados y mapeados | Sí |
+| F33-INT-02 | Integridad | Datos no esperados/hoja ajena | No borrar ni modificar hoja ajena; acción explícita de excepción | Sí |
+
+## Contratos aún por resolver
+- Registro completo de tablas y columnas canónicas; su procedencia y consumidores.
+- Convención única para IDs y claves únicas, con estrategia de colisión y no reutilización.
+- Relaciones, cardinalidades, nullable, acciones de borrado/archivo y reconciliación.
+- Definición de CONFIGURACIÓN y semillas, incluidas reglas que hoy viven en código.
+- Destino oficial efectivo de Drive y estrategia BackupManager/restore.
+- API de inicialización para no adquirir lock anidado con doPost.
+- Mapa de consumidores posicionales y plan de transición.
+- Contexto de bootstrap sin conexión real: mocks y tests; prueba Apps Script posterior.
+
+## Gate de liberación
+F-33 no se libera hasta que: (1) inventario y contratos estén completos; (2) todos los tests aislados pasen; (3) pruebas de rollback/restauración pasen; (4) code review y comparación con respaldo concluyan; (5) pruebas runtime en Apps Script se ejecuten con destino verificado y autorización; (6) ningún test escriba en CATALOG ni recurso ajeno. Los puntos 1–5 no se consideran satisfechos por esta matriz.
