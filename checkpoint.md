@@ -367,3 +367,9 @@
 - Matriz matriz_aceptacion_mock_GOS_DATA45_2026-12-01.md con casos/gates de aceptación.
 - Test sintético tests/gos/data45-selector-contract.test.js para selector contradictorio, ambiguo y determinista.
 - DATA-43 a DATA-45 siguen siendo documentación y caracterización aislada. CI aún sin evidencia, Gate 0/F-33 bloqueado, sin migración ni producción.
+
+
+## GOS-DATA-46 — revisión del contrato selector (2026-12-01)
+- Commit de test review: f4ddc198d7c1cd9e74b08bb60d5106329c88ade1.
+- Añadido modelo puro DATA-46: OT exacto consistente con OI de cardinalidad múltiple resuelve; selector contradictorio devuelve conflict; OI-only ambiguo no se elige; faltantes y duplicados explícitos.
+- Test contractual independiente; no invoca handlers, Apps Script, APIs ni datos reales. CI en seguimiento; se busca runner verificable y no se asume PASS.
