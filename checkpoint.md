@@ -1535,3 +1535,12 @@ Las versiones previas íntegras se conservan como blobs Git en el HEAD padre c63
 - Auditoria.txt, tareas_pendientes.txt, ChangesLogs.txt y contexto_personal_GOS.md actualizados. Checkpoint se registra en siguiente commit.
 - No código funcional ni pruebas runtime/Google resources. Gate 0/F-33 abiertos.
 - Próximo paso: Portal/QR, recepción, caché/sector y consumidores restantes.
+
+
+### Revalidación Gate 0 — Portal público/QR (2026-12-01)
+- Inspección de portal.html redirect, Interfaces/HTML/portal.html, renderDigitalReceipt y handleGetClientPortalData.
+- Riesgos: fallback tok_<ID>, servicio QR externo recibe URL con token, querystring, interpolación innerHTML, proyección de observaciones/fotos/daños/firma y controles de cache/referrer/expiración pendientes.
+- Vinculado a H-80/H-92 y tareas de seguridad/RBAC/privacidad existentes; sin duplicación.
+- Actualizados Auditoria.txt, tareas_pendientes.txt, ChangesLogs.txt y contexto_personal_GOS.md. Checkpoint se registra en siguiente commit.
+- No cambios funcionales ni runtime tests; Gate 0/F-33 abiertos.
+- Próximo: recepción, caché/sector y restantes consumidores.
