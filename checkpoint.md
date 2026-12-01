@@ -1978,3 +1978,8 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 ## Registro de commit — GOS-RV-025 (2026-12-01)
 - Se actualizó `Auditoria.txt` para registrar el test sintético de ciclo LockService y resultado CI 24/24 PASS. Commit documental: 396f45dbb7a1b660b5b64edfb3b0d3e919bdad52.
 - Sin cambios productivos ni acceso a Apps Script/Google real. `main` permanece protegida e intacta.
+
+
+## Registro de commit — GOS-RV-025 (2026-12-01)
+- Se actualizó `tareas_pendientes.txt` para registrar el test sintético de ciclo LockService y resultado CI 24/24 PASS. Commit documental: 5d927f069bf2eec6ee540bb7a2676d4151d71174.
+- Sin cambios productivos ni acceso a Apps Script/Google real. `main` permanece protegida e intacta.
