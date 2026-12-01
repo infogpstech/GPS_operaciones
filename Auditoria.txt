@@ -1540,3 +1540,10 @@ Revalidación estática de handleUpdateOrderStatus, checkAndExpireDrafts, checkA
 
 Vinculado a FSM, GOS-RV-022/023/065 y tareas de idempotencia/observabilidad, sin duplicación. No runtime.
 ================================================================================
+
+
+================================================================================
+CONSOLIDACIÓN PARCIAL DE TRAZABILIDAD GATE 0 — 2026-12-01
+================================================================================
+Se consolidan áreas revalidadas durante esta continuidad: Agenda/fechas/capacidad, reportes/métricas/horas extra, portal/QR, recepción OI/OT, cache/session/sector, geolocalización, FSM/notificaciones y efectos laterales. La tabla adenda de matriz refleja la evidencia estática y pruebas pendientes. No se declara Gate 0 cerrado: quedan revisión documental secuencial completa de esta sesión, comparación requisito por requisito de todo el historial, revisión de Beta/tests, contratos de servicios y CATALOG, arquitectura F-33 y evidencias runtime. Sin implementación funcional.
+================================================================================
