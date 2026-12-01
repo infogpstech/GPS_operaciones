@@ -49,3 +49,10 @@ No se define todavía el contrato de error final ni se cambia el wrapper. Debe a
 
 ## Dictamen inicial
 H-132 queda listo para caracterización test-only. La corrección productiva no se inicia hasta completar el contrato QUERY read-only y el SchemaRegistry.
+
+
+## Revisión tras CI inicial (2026-12-01)
+- Run 46739189754: 83/85 PASS; fallaron únicamente las dos pruebas nuevas por intentar acceder a Database como propiedad de env.context.
+- Causa: Database es una declaración const en el contexto VM; sus bindings léxicos se evalúan dentro del contexto y no aparecen como propiedades del objeto global.
+- Corrección de prueba: importar node:vm y ejecutar cada método mediante vm.runInContext. No cambiar mocks compartidos ni código productivo.
+- Respaldo íntegro antes de corregir: b59ff346aaf00afc0ab5d58df8073f0288de351f. La tarea permanece abierta hasta CI exitosa y Code Review.

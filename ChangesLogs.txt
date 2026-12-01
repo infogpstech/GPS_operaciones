@@ -142,3 +142,9 @@
 - Se agregaron dos pruebas runtime para Database.getTableValues y Database.getColHeaders, confirmando creación de hojas durante lectura.
 - Backup previo: 4669674615aaf0bd5d8722bae6fd470eede7b496. No se modificó producción ni mocks compartidos.
 - CI/Code Review pendientes.
+
+
+## [2026-12-01] — Corrección de acceso VM en GOS-DATA-35
+- CI 46739189754 falló solo en los dos tests nuevos: Database es binding léxico const y no propiedad env.context.
+- Se corrige el acceso usando node:vm / vm.runInContext; sin cambios de producción ni mocks.
+- Backup del test antes de la corrección: b59ff346aaf00afc0ab5d58df8073f0288de351f. CI/Review pendientes.

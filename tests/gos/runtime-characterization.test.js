@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const vm = require('node:vm');
 const { createAppsScriptEnvironment } = require('./mocks/apps-script');
 
 const root = path.resolve(__dirname, '../..');
@@ -1361,7 +1362,7 @@ test('runtime characterization: Database.getTableValues creates a missing sheet 
   const env = createAppsScriptEnvironment(core);
   assert.equal(env.gos.getSheetByName('ReadOnlyValuesMissing'), null);
 
-  const values = env.context.Database.getTableValues('ReadOnlyValuesMissing');
+  const values = vm.runInContext("Database.getTableValues('ReadOnlyValuesMissing')", env.context);
   const created = env.gos.getSheetByName('ReadOnlyValuesMissing');
 
   assert.ok(created);
@@ -1374,7 +1375,7 @@ test('runtime characterization: Database.getColHeaders creates a missing sheet d
   const env = createAppsScriptEnvironment(core);
   assert.equal(env.gos.getSheetByName('ReadOnlyHeadersMissing'), null);
 
-  const headers = env.context.Database.getColHeaders('ReadOnlyHeadersMissing');
+  const headers = vm.runInContext("Database.getColHeaders('ReadOnlyHeadersMissing')", env.context);
   const created = env.gos.getSheetByName('ReadOnlyHeadersMissing');
 
   assert.ok(created);

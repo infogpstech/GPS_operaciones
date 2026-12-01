@@ -149,3 +149,9 @@
 - Dos tests runtime mock caracterizan creación de pestañas ausentes desde Database.getTableValues y Database.getColHeaders.
 - Backup previo: 4669674615aaf0bd5d8722bae6fd470eede7b496.
 - CI y Code Review pendientes; sin cambios productivos ni en mocks compartidos.
+
+
+## GOS-DATA-35 — corrección de prueba
+- CI inicial 46739189754: 83/85 PASS; ambos tests fallaron porque Database es const léxica del VM, no propiedad env.context.
+- Corrección test-only: usar vm.runInContext para invocar Database en su contexto original.
+- Backup antes de la corrección: b59ff346aaf00afc0ab5d58df8073f0288de351f. Esperar CI nueva y revisión.

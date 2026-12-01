@@ -441,3 +441,10 @@ GOS-DATA-35 — PRUEBAS MOCK AÑADIDAS (2026-12-01)
 - Dos pruebas nuevas en tests/gos/runtime-characterization.test.js demuestran que Database.getTableValues y Database.getColHeaders crean hojas ausentes a través de findOrCreateSheet.
 - Backup previo exacto: 4669674615aaf0bd5d8722bae6fd470eede7b496. No se modificó gos-core.js ni mocks compartidos.
 - CI y revisión del diff pendientes. No se considera cerrada la caracterización hasta comprobar workflow y Code Review.
+
+
+GOS-DATA-35 — REAUDITORÍA TRAS CI FALLIDA (2026-12-01)
+- CI 46739189754: 83/85 PASS; los dos casos nuevos fallan por TypeError al leer env.context.Database. Database está declarada como const dentro del contexto VM y no es una propiedad global enumerada.
+- Revisión del diff confirma que el alcance sigue limitado a dos pruebas nuevas. El mock y el código productivo no se modificaron.
+- Corrección de prueba: importar node:vm y ejecutar la expresión Database.getTableValues/getColHeaders mediante vm.runInContext sobre el mismo contexto. Se conserva la verificación de creación y retorno vacío.
+- Backup íntegro del runtime test antes de corregir: b59ff346aaf00afc0ab5d58df8073f0288de351f. Repetir CI y Code Review; no cerrar hasta resultado exitoso.

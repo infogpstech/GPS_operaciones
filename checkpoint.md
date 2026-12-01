@@ -202,3 +202,10 @@
 - Ambas confirman que Database.getTableValues y getColHeaders crean una pestaña inexistente; la primera devuelve rango vacío y la segunda mapa vacío.
 - Backup previo del archivo: 4669674615aaf0bd5d8722bae6fd470eede7b496. Mocks compartidos y código productivo sin cambios.
 - Workflow CI activado por tests/gos/**; esperar resultado y revisar diff antes del cierre.
+
+
+## GOS-DATA-35 — corrección de prueba tras CI inicial
+- CI 46739189754: FAILURE, 83/85 PASS. Fallaron ambos tests nuevos porque Database es una declaración const léxica del VM y no existe como env.context.Database.
+- Reauditoría confirmó error de acceso del test, no de producción. Se cambia la invocación a vm.runInContext y se mantiene intacto el mock.
+- Respaldo previo a la corrección: blob b59ff346aaf00afc0ab5d58df8073f0288de351f.
+- Nueva CI y revisión manual pendientes.
