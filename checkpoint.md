@@ -1474,3 +1474,11 @@ Las versiones previas íntegras se conservan como blobs Git en el HEAD padre c63
 - Rama: v1_work.
 - Archivo: Auditoria.txt.
 - Alcance: documentar escalamiento de privilegios por alta/edición de roles, cambio de sector, cambio de contraseña sin currentPassword y ausencia de identidad verificable en doPost. Hallazgo H-103 crítico relacionado con GOS-RV-045; sin cambios funcionales.
+
+
+### Registro de commit — tarea crítica GOS-RV-081
+- Commit: 2253eada2efa1df645275e85e2b99de4e069835d.
+- Mensaje: docs(gos): add critical RBAC remediation task.
+- Rama: v1_work.
+- Archivo: tareas_pendientes.txt.
+- Alcance: crear GOS-RV-081 para remediar autenticación central, escalamiento de privilegios, cambio de sector, cambio de contraseña y autorización backend. Bloqueada por F-33/Gate 0; sin cambios funcionales.
