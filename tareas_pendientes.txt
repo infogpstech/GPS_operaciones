@@ -1384,3 +1384,10 @@ CONTINUACIÓN AUDITORÍA GATE 0 — AGENDA Y ZONA HORARIA (2026-12-01)
 ================================================================================
 Revalidación estática de renderAgendaModule, handleGetDivisionTechniciansCount, handleAutoAssignTechnical y handleLunchAndRescheduling. Confirma riesgos ya asociados a GOS-RV-007/008/030/032/036/065: fecha de agenda derivada de UTC, parseo de reservas local sin política uniforme, capacidad fallback que puede aparentar personal disponible, y efectos de planificación/reprogramación que necesitan idempotencia y pruebas. Se mantiene como evidencia adicional, sin ticket duplicado ni cierre de tareas. No se ejecutaron pruebas runtime.
 ================================================================================
+
+
+================================================================================
+CONTINUACIÓN GATE 0 — REPORTES, DESEMPEÑO Y HORAS EXTRA (2026-12-01)
+================================================================================
+Revalidación estática de handleGenerateReport, renderMetricasTab/renderDesempenoTab, handleGetTechnicianMetrics y handleGetOvertimeReport. Confirmada ausencia visible de filtro sector/actor en handlers; horas extra recibe requestorUsername no confiable, depende de recorrido de eventos sin orden/validación, atribuye historial mediante asignación actual, mezcla UTC/local y guardado mensual con control de existencia demasiado amplio que puede omitir actualización completa. Errores de guardado capturados pueden ocultar divergencia. Vinculado a GOS-RV-023/031/049/050/040/045/081 y FSM/idempotencia, sin duplicar tickets. Pruebas de sector, suplantación, eventos, intervalos y persistencia pendientes. Sin tests runtime.
+================================================================================
