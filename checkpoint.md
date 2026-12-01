@@ -2007,3 +2007,7 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Se corrigió la expectativa y nombre de la prueba para registrar el comportamiento real observado en el mock: lockSlot con fixture vacía responde success y doPost libera ScriptLock.
 - Commit correctivo: `c60d0a194f4189974bfd462e759131513ab77136`; CI de confirmación pendiente.
 - La respuesta success con fixture incompleta queda como hallazgo de caracterización (no aprobación funcional); no se modifica código productivo.
+
+
+## Registro de commit — GOS-RV-026 (Auditoria.txt)
+- Registro actualizado en `Auditoria.txt`; commit a3d63ad9f99c320e64a658286affbce63ee5a851. Resultado confirmatorio CI run 46694430738: 25/25 PASS; se mantiene caracterización, no aceptación funcional.
