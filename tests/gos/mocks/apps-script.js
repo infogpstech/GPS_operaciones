@@ -171,8 +171,9 @@ function createAppsScriptEnvironment(source) {
     },
     SpreadsheetApp: {
       openById: (id) => {
+        if (id === properties.SPREADSHEET_ID) return gos;
         if (id === properties.GPSPEDIA_SPREADSHEET_ID) return users;
-        return gos;
+        throw new Error('Unexpected Spreadsheet destination: ' + String(id));
       }
     },
     LockService: {

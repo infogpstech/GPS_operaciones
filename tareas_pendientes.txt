@@ -1695,3 +1695,13 @@ Estado: archivos preparados; aún no se declara PASS hasta obtener resultado de 
 
 ## GOS-RV-021 — segunda fase de harness mock (2026-12-01)
 Se prepara mock local de SpreadsheetApp, LockService, DriveApp, PropertiesService, Utilities y ContentService más nueve pruebas runtime de caracterización. No accede a recursos Google. Su ejecución queda pendiente del workflow; los casos caracterizan defectos existentes, no los aprueban.
+
+
+================================================================================
+GOS-RV-022 — Aislamiento de SpreadsheetApp.openById en harness
+================================================================================
+- [PENDIENTE DE CI/REVIEW] El mock actualmente direcciona cualquier ID desconocido al Spreadsheet GOS. Cambiarlo para permitir únicamente IDs de prueba conocidos y lanzar error para IDs desconocidos.
+- Añadir prueba runtime de rechazo para ID no configurado.
+- Verificar que los nueve casos existentes conservan su comportamiento, sumar el nuevo caso y comparar cambios contra respaldo del mock/test.
+- Alcance exclusivamente harness; no modifica código Apps Script productivo.
+================================================================================

@@ -1835,3 +1835,12 @@ Los tests usan únicamente memoria local y datos sintéticos. El resultado de ej
 - **Interpretación/control:** eliminar el bloqueo previo específico de Pages para commits en v1_work. No implica autorización para Apps Script, recursos Google reales, ni otros despliegues.
 - **Restricción:** main permanece intacta; continuar cumplimiento de procedimiento, backups, pruebas, review y checkpoint.
 - **Estado:** autorización registrada; el próximo commit documental incorporará esta norma.
+
+
+## H-105 — Aislamiento estricto de SpreadsheetApp.openById en mock (2026-12-01)
+- **Auditoría:** el mock runtime de tests/gos/mocks/apps-script.js devolvía el Spreadsheet GOS para cualquier ID que no fuera el ID legado de Users, ocultando posibles destinos inesperados y debilitando la prueba de aislamiento.
+- **Alcance:** endurecer exclusivamente el mock de test; aceptar únicamente los dos IDs sintéticos configurados y lanzar excepción ante IDs desconocidos. Añadir prueba de contrato de rechazo.
+- **Dependencias:** runtime-characterization.test.js, entorno in-memory Apps Script.
+- **Riesgo:** bajo; el cambio no modifica código productivo ni conecta recursos externos. Los IDs de prueba permanecen sintéticos.
+- **Resultado esperado:** error explícito en llamadas openById fuera de los destinos predefinidos.
+- **Estado:** documentado para implementar y verificar en CI.

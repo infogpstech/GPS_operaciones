@@ -1925,3 +1925,10 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Pages deja de ser un bloqueo para esta rama.
 - main intacta. La autorización no permite despliegues Apps Script ni acceso/escritura en datos reales.
 - Siguiente: continuar las actividades Gate 0 y harness pendientes; validar 21/21 en Actions y avanzar a pruebas de aceptación mock, sin declarar certificación.
+
+
+## Continuidad — GOS-RV-022 (2026-12-01)
+- Identificado H-105: mock openById aceptaba cualquier ID desconocido como GOS.
+- Cambio de harness planeado/implementado: whitelist de IDs sintéticos y error para IDs no autorizados, con prueba runtime de aislamiento.
+- Se mantiene código productivo intacto. Estado sujeto a CI, Code Review y comparación de respaldo.
+- Próximo: CI para suite de caracterización y endurecimiento incremental del harness; Gate 0 aún bloqueado para despliegues y recursos reales.

@@ -97,3 +97,10 @@ test('runtime characterization: BackupManager writes only ten of the 28 inventor
   const backup = JSON.parse(backupFolder.files[0].content);
   assert.equal(Object.keys(backup.data).length, 10);
 });
+
+test('runtime isolation: SpreadsheetApp.openById rejects unknown spreadsheet IDs', () => {
+  const env = createAppsScriptEnvironment(core);
+  assert.throws(() => env.context.SpreadsheetApp.openById('UNAUTHORIZED_TEST_ID'), /Unexpected Spreadsheet destination/);
+  assert.equal(env.context.SpreadsheetApp.openById('GOS_TEST'), env.gos);
+  assert.equal(env.context.SpreadsheetApp.openById('LEGACY_USERS_TEST'), env.users);
+});

@@ -5682,3 +5682,11 @@ El usuario autoriza expresamente continuar realizando cambios y commits exclusiv
 - Esta autorización cubre la publicación automática de GitHub Pages asociada a los cambios de la rama; no autoriza despliegues de Apps Script, acceso/escritura a datos reales ni otras operaciones de producción, que siguen sujetas a sus controles y autorizaciones.
 - Continuar el flujo normativo, respaldos, pruebas, Code Review, comparación y registros/checkpoint en cada commit.
 ================================================================================
+
+
+================================================================================
+CONTINUACIÓN AUTORIZADA — endurecimiento del mock de aislamiento (2026-12-01)
+================================================================================
+Solicitud original: "bien, continua con los cambios"
+Interpretación: avanzar con la siguiente mejora técnica segura de Gate 0/harness, manteniendo la auditoría, prueba, Code Review y respaldo/comparación.
+================================================================================

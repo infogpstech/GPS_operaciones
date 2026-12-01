@@ -1097,3 +1097,9 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Usuario autorizó commits en v1_work pese a la publicación automática de Pages; utiliza ese despliegue para verificar cambios funcionales.
 - Se elimina el bloqueo previo de Pages, limitado a la rama de trabajo autorizada.
 - No amplía autorización a despliegues Apps Script ni a datos/servicios reales.
+
+
+## [2026-12-01] — GOS-RV-022 aislamiento del mock de Spreadsheet
+- Auditoría H-105: openById del mock asignaba Spreadsheet GOS ante ID desconocido, reduciendo detección de destinos inesperados.
+- Cambio en tests/gos/mocks/apps-script.js: whitelisting de IDs sintéticos; ID inesperado lanza error.
+- Prueba runtime adicional verifica el rechazo. Pendiente resultado de CI, revisión y comparación manual.
