@@ -1426,3 +1426,10 @@ CONSOLIDACIÓN GATE 0 — COBERTURA REVALIDADA Y BLOQUEOS (2026-12-01)
 ================================================================================
 Se consolidan revalidaciones estáticas en matriz_trazabilidad_revalidacion_GOS_2026-11-30.md. Áreas: Agenda/capacidad/fechas, reportes/métricas/horas extra, portal/QR, recepción/OT, cache/sector/session, GPS/FSM/notificaciones. Mantener Gate 0 ABIERTO; no pasar a implementación F-33. Pendiente: protocolo de lectura documental completo en orden, inventario histórico íntegro y pruebas Beta; completar contratos/dependencias, revisión de fuentes/consumidores y plan de pruebas; runtime sólo con destino y guardrails confirmados. No cerrar tareas por evidencia estática.
 ================================================================================
+
+
+================================================================================
+CONTINUACIÓN GATE 0 — MATRIZ DE PRUEBAS F-33 (2026-12-01)
+================================================================================
+Se creó matriz_pruebas_F33_Gate0_2026-12-01.md con casos aislados y criterio de liberación. Mantener pendientes: inventario/contratos completos; mocks de schema, IDs, relaciones, bootstrap, seeds, Drive initializer, BackupManager/restore, lock y recuperación; pruebas regresivas de consumidores posicionales. No es evidencia de tests ejecutados. F-33/Gate 0 sigue ABIERTO/BLOQUEADO; no habilitar inicialización real.
+================================================================================
