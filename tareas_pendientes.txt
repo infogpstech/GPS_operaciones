@@ -1412,3 +1412,10 @@ CONTINUACIÓN GATE 0 — SECTOR, CACHÉ, SESSION Y GEOLocalización (2026-12-01)
 ================================================================================
 Revalidación estática de orders/Agenda/cache/session/geolocalización: getOrders amplio, filtrado UI; Agenda cachea dataset amplio en IndexedDB sin aislamiento sesión verificado; localStorage restaura sesión no autenticada; watchPosition se inicia en init antes de validar sesión y envía ubicación sin lifecycle/contexto robusto, automatismos basados en activeOrder local. Asociado a GOS-RV-009/034/040/045/081, F-40, H-103 y tareas existentes. Pruebas de sector, cache logout/usuario, sesión inválida, lifecycle GPS, asignación y transición FSM pendientes; no duplicados ni runtime.
 ================================================================================
+
+
+================================================================================
+CONTINUACIÓN GATE 0 — FSM, NOTIFICACIONES Y AUTOMATISMOS (2026-12-01)
+================================================================================
+Revalidación de updateOrderStatus, expiración, retrasos, reasignación, notificaciones y logs. Confirmado: transición no validada/idempotente; actor payload; log append aun en estado repetido; efectos laterales en finalización; getOrders muta; expiración elimina Reservando; delay/notificación susceptibles a concurrencia/reintentos; notificaciones no idempotentes; reassignNextJob usa comparación textual de hora y criterios incompletos; logToSheet actor fijo SISTEMA. Vinculado a FSM/GOS-RV-022/023/065, idempotencia y observabilidad, sin duplicación. Pruebas FSM, doble envío, concurrencia y recuperación pendientes. Sin runtime.
+================================================================================
