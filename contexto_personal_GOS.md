@@ -230,3 +230,11 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Creada `matriz_handler_persistencia_columnas_GOS_F33_2026-12-01.md` con 50 acciones, tablas, columnas, índices físicos y efectos indirectos.
 - Se confirmó que varias acciones GET mutan datos o recursos; CRUD de usuarios depende de GPSpedia; local Usuarios no tiene headers; getOTDetails expone columnas internas; queries generales carecen de filtro sectorial uniforme.
 - Siguiente paso: cerrar ownership y proyección de columnas por dominio/rol; rastrear índices físicos y seeds; luego diseñar harness mock. No implementación funcional hasta Gate 0.
+
+
+## Continuidad F-33 — índices físicos y semillas (2026-12-01)
+- Nuevo expediente inventario_indices_seeds_compatibilidad_GOS_2026-12-01.md registra los accesos físicos y semillas.
+- Se identificaron contratos posicionales para Users externo, Historial_Estados, Ordenes_Trabajo, Tecnicos, Configuracion, Firmas_Tecnicos, Reporte_Horas_Extras y Usuarios_Sectores; Usuarios local carece de encabezados.
+- Las seeds de Usuarios_Sectores son demostrativas; Configuracion controla el disparo del bootstrap.
+- Pruebas F33-COMP-01..05 y F33-SEED-03..04 agregadas, aún sin ejecutar.
+- Próximo: ownership por dominio, esquema de usuario GOS y plan reversible; después harness. F-33 permanece bloqueado.

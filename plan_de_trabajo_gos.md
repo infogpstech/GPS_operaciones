@@ -632,3 +632,12 @@ Prioridad inmediata:
 3. Definir proyecciones de columnas sensibles para OT, portal, usuarios, firmas y métricas.
 4. Resolver las referencias por nombre/índice fijo y el contrato de IDs/FK.
 5. Diseñar pruebas aisladas y harness; no activar recursos reales.
+
+
+## F-33 — Compatibilidad de índices y seeds (2026-12-01)
+Antes de declarar el esquema listo:
+- Migrar los accesos físicos a nombres/SchemaRegistry y probar columnas reordenadas.
+- Definir la fuente de identidad GOS; no redirigir Users externo a una hoja vacía.
+- Eliminar seeds de usuarios-sector demo y validar catálogos contra requisitos.
+- Hacer bootstrap independiente del contenido actual de Configuracion, con versionado e idempotencia.
+- Probar hojas parciales, contadores, IDs y seeds en harness mock.

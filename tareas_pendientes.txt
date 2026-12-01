@@ -1632,3 +1632,17 @@ Subtareas vinculadas:
 - Completar el inventario de columnas sensibles/proyecciones por rol/sector.
 La matriz es estática y no equivale a contrato final ni a prueba. Sin cambios funcionales ni runtime. Gate 0/F-33 sigue BLOQUEADO.
 ================================================================================
+
+
+================================================================================
+F-33 — ÍNDICES POSICIONALES Y SEEDS PENDIENTES (2026-12-01)
+================================================================================
+Creado inventario_indices_seeds_compatibilidad_GOS_2026-12-01.md; se agregaron pruebas F33-COMP-01..05 y F33-SEED-03..04 a la matriz.
+
+Bloqueos:
+- Migración de Users externo no puede hacerse sin esquema GOS y plan reversible.
+- No reordenar tablas antes de migrar consumidores físicos.
+- Usuarios local no tiene headers; no usar fallback de sector silencioso.
+- Seeds de Usuarios_Sectores son demostrativas y no deben poblar usuarios reales.
+- Bootstrap debe ejecutar aunque Configuracion tenga datos, sin duplicar seeds.
+No se ejecutaron pruebas ni cambios funcionales. Gate 0/F-33 sigue BLOQUEADO.

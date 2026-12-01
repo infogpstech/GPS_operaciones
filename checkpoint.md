@@ -1849,3 +1849,11 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Archivos: `matriz_handler_persistencia_columnas_GOS_F33_2026-12-01.md`, `inventario_api_handlers_persistencia_F33_2026-12-01.md`, `Auditoria.txt`, `tareas_pendientes.txt`, `ChangesLogs.txt`, `plan_de_trabajo_gos.md`, `contexto_personal_GOS.md` y este checkpoint.
 - Revisión documental del diff completada; sin código funcional. Se registran 50 acciones y funciones internas con side-effects.
 - La siguiente actividad es completar ownership y mapeo de índices posicionales/seeds; no iniciar implementación.
+
+
+## Continuidad F-33 — índices físicos y semillas (2026-12-01)
+- Se rastrearon índices físicos y columnas asumidas en Users externo, Historial_Estados, Ordenes_Trabajo, Tecnicos, Configuracion, Firmas_Tecnicos, Reporte_Horas_Extras y Usuarios_Sectores.
+- Creado inventario_indices_seeds_compatibilidad_GOS_2026-12-01.md.
+- Documentadas 7 categorías de seeds y la dependencia del bootstrap respecto a Configuracion vacía.
+- Añadidas pruebas F33-COMP-01..05 y F33-SEED-03..04.
+- Sin cambios funcionales ni tests ejecutados. Siguiente: ownership de tablas por dominio, esquema GOS de usuarios y plan reversible; completar revisión de semillas y referencias dinámicas. Gate 0/F-33 sigue bloqueado.

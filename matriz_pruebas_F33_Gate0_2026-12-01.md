@@ -64,3 +64,17 @@ F-33 no se libera hasta que: (1) inventario y contratos estén completos; (2) to
 | F33-API-01 | Acciones sin consumidor UI | Invocar mocks de las doce acciones sin consumidor frontend localizado | Cada acción tiene propietario, permiso y contrato; mutaciones denegadas sin actor válido | Sí |
 | F33-API-02 | Triggers | Simular trigger autorizado y ausencia de trigger | Automatismos no dependen de lecturas de usuario; ejecución programada idempotente y auditable | Sí |
 
+
+
+## Compatibilidad de índices físicos y semillas (2026-12-01)
+
+| ID | Subsistema | Caso | Resultado esperado | Bloqueo |
+|---|---|---|---|---|
+| F33-COMP-01 | Users externo | Cambiar orden/ausencia de columnas A:H | Validar contrato y migración reversible; sin índices implícitos | Sí |
+| F33-COMP-02 | Ordenes_Trabajo | Mover OI_ID de columna B | Dedupe y vínculo siguen por nombre/ID; sin OT duplicada | Sí |
+| F33-COMP-03 | Historial_Estados | Reordenar columnas A-E | Horas extra/retrasos leen campos canónicos, no posición | Sí |
+| F33-COMP-04 | Tecnicos | Reordenar Nombre/Sector | Reasignación no selecciona técnico incorrecto | Sí |
+| F33-COMP-05 | Configuracion/Firmas/Usuarios_Sectores | Reordenar Clave/Valor, Técnico/Firma y Estado | No mutar columnas equivocadas; error de esquema explícito | Sí |
+| F33-SEED-03 | Seeds | Configuracion parcialmente poblada y otras hojas ausentes | Bootstrap completa de forma idempotente sin seeds de usuarios demo | Sí |
+| F33-SEED-04 | Seeds | Repetir con catálogo parcialmente poblado | Insertar solo claves faltantes, no duplicar ni sobrescribir | Sí |
+

@@ -1735,3 +1735,25 @@ Nuevas precisiones:
 - Acciones sin consumidor UI: mutaciones administrativas siguen accesibles por doPost.
 No se ejecutaron pruebas ni cambios funcionales. Gate 0/F-33 permanece bloqueado.
 ================================================================================
+
+
+================================================================================
+F-33 — ÍNDICES FÍSICOS, CONTRATOS EXTERNOS Y SEMILLAS (2026-12-01)
+================================================================================
+Creado inventario_indices_seeds_compatibilidad_GOS_2026-12-01.md.
+
+Se localizaron accesos físicos en:
+- Users externo: A:H para ID/usuario/hash/privilegios/contacto; updates B:G.
+- Historial_Estados: A/B/C/E para fecha/hora/orden/estado nuevo.
+- Ordenes_Trabajo: B para OI_ID en dedupe.
+- Tecnicos: B/F para nombre/sector.
+- Configuracion: B/C para Clave/Valor y contador OT.
+- Firmas_Tecnicos: A/B.
+- Reporte_Horas_Extras: A para mes.
+- Usuarios_Sectores: C para estado.
+- Usuarios local: esquema inexistente; lockSlot espera Nombre_Usuario/Sector y usa fallback de división.
+
+Seeds detectadas: 5 sectores, 3 relaciones usuario-sector demo, 6 tipos de trabajo, 11 estados, 3 prioridades, 2 servicios y 4 turnos. Configuracion agrega defaults y dispara initializeSystem solo cuando está vacía. No se encontraron seeds de roles/permisos/usuarios/técnicos/clientes.
+
+La matriz de pruebas F-33 incorpora F33-COMP-01..05 y F33-SEED-03..04. No se ejecutaron pruebas. Gate 0/F-33 permanece bloqueado.
+================================================================================

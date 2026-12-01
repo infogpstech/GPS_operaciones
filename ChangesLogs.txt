@@ -1053,3 +1053,10 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Creada `matriz_handler_persistencia_columnas_GOS_F33_2026-12-01.md` con 50 acciones, tablas, columnas, índices y efectos.
 - Identificados getters con side-effects, escrituras multihoja, accesos posicionales, exposición de datos y dependencias de usuarios externas.
 - Actualizados inventario API, Auditoria, tareas, plan, contexto y checkpoint. Sin código funcional ni pruebas runtime.
+
+
+## [2026-12-01] — Índices físicos y semillas F-33
+- Creado inventario_indices_seeds_compatibilidad_GOS_2026-12-01.md.
+- Mapeados accesos físicos a Users externo, Historial_Estados, Ordenes_Trabajo, Tecnicos, Configuracion, Firmas_Tecnicos, Reporte_Horas_Extras y Usuarios_Sectores.
+- Documentadas seeds de demostración y condición parcial de bootstrap.
+- Añadidas siete pruebas de compatibilidad/semillas a matriz F-33. Sin cambios funcionales ni ejecución de pruebas.
