@@ -1802,3 +1802,11 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Node/npm disponibles; no hay checkout local ni runner, por lo que no se ejecutaron pruebas. BETA-GOS-001..009 permanecen pendientes.
 - Sin cambios funcionales, endpoints, triggers, Apps Script, Sheets/Drive ni despliegues.
 - Gate 0/F-33 sigue BLOQUEADO. Próximo paso: completar la reconciliación histórica y la matriz de persistencia/relaciones; después crear harness mock y ejecutar pruebas locales de schema, RBAC, XSS e idempotencia.
+
+
+## Registro de commit — auditoría de infraestructura Apps Script y RBAC (2026-12-01)
+- Commit documental: `62c419aa5a1900cd4a9b03500666abcd581a8036`.
+- Mensaje: `docs(gos): audit Apps Script deployment and RBAC readiness`.
+- Archivos: `auditoria_infraestructura_apps_script_triggers_GOS_2026-12-01.md`, `Auditoria.txt`, `tareas_pendientes.txt`, `ChangesLogs.txt`, `Instrucciones.txt`, `contexto_personal_GOS.md`, `matriz_RBAC_accion_recurso_GOS_2026-12-01.md` y este checkpoint.
+- Code Review documental: se revisó el diff; solo agrega evidencia, concilia permisos históricos y actualiza continuidad. No modifica código funcional ni configuración de servicios.
+- Se actualizó la referencia de rama a 549 commits ahead / 0 behind; main no se modificó.
