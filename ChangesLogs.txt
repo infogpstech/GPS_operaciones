@@ -1203,3 +1203,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## [2026-12-01] — GOS-RV-052 corrección fixture header
 - CI 46700140973 falló 37/38 porque null se normaliza a ''. Se cambia fixture a número 7, sin alterar código productivo.
+
+
+## [2026-12-01] — GOS-RV-052 headers confirmados
+- CI inicial 46700140973: 37/38 por fixture null normalizado; corregido. CI confirmatorio 46700338122: 38/38 PASS. Code Review aprobado, test-only.

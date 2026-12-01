@@ -2117,3 +2117,13 @@ GOS-RV-052 — CODE REVIEW DEL TEST NO TEXTUAL (2026-12-01)
 - El fallo es de fixture/expectativa, no evidencia de fallo de getHeaderMap para null en este mock. Se corrige el dato de prueba a número 7, que permanece no textual y hace que header.trim falle.
 - Test de headers duplicados pasó. Respaldo del test: 8f43b9c9c1d1d7c7f5d6542bb1e69f76661d02d5. Repetir CI/Review.
 ================================================================================
+
+
+================================================================================
+GOS-RV-052 — RESULTADO CI Y CODE REVIEW (2026-12-01)
+================================================================================
+- CI inicial run 46700140973: FAILURE, 37/38; null fue normalizado por FakeRange.getValues y no generó la excepción esperada.
+- Corrección: fixture no textual cambia a número 7. CI confirmatorio run 46700338122: SUCCESS, 38/38 PASS, 0 FAIL, 0 skipped; logs revisados.
+- Code Review aprobado: diff final limitado al valor del fixture y documentación; no cambia getHeaderMap ni código productivo.
+- El test confirma el comportamiento de header numérico en el mock; no caracteriza nulos reales de Google Sheets.
+================================================================================

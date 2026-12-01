@@ -1800,8 +1800,10 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 
 
 [ F33-REC-07/08 — DUPLICIDAD Y TIPO DE ENCABEZADOS ]
-- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Tests caracterizan que getHeaderMap resuelve nombres repetidos usando la última columna y lanza excepción si una celda de encabezado no es string (trim).
-- Riesgo: columnas ambiguas o celdas de encabezado vacías/no textuales pueden cambiar el índice efectivo o abortar el handler.
+- [IMPLEMENTADA — CI/REVIEW APROBADOS] Tests caracterizan que getHeaderMap resuelve nombres repetidos usando la última columna y lanza excepción si una celda de encabezado no es string.
+- CI run 46700338122, commit f43d6eae561555262466b2c2c62bbd2abd036e57: SUCCESS; 38/38 PASS, 0 FAIL, 0 skipped.
+- Code Review aprobado: fixture corregido tras fallo inicial 37/38 (null normalizado por mock); diff final solo cambia fixture y documentación. Sin cambios productivos.
+- Riesgo: columnas ambiguas o celdas no textuales pueden cambiar el índice efectivo o abortar el handler.
 
 
 [ GOS-RV-052 — CORRECCIÓN DEL TEST DE HEADER NO TEXTUAL ]

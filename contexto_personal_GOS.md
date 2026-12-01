@@ -352,3 +352,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## GOS-RV-052 — corrección fixture (2026-12-01)
 - Test de header no textual ajustado: null se normalizaba en el mock; se usa número 7. CI 46700140973: 37/38; reejecución pendiente.
+
+
+## GOS-RV-052 — headers confirmados (2026-12-01)
+- CI run 46700338122: 38/38 PASS tras corregir fixture. Code Review aprobado; se caracteriza last-wins y trim sobre número, solo mock.
