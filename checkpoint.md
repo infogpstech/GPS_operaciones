@@ -2559,3 +2559,11 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Coordinar con GOS-G0-CONT-03/F-40; respetar TTL, precisión, logout, cambio de usuario, revocación y fallback.
 - Tarea añadida a tareas_pendientes.txt y auditoría. Este commit es documental; no se modificó código funcional ni se ejecutaron pruebas.
 - Continuación técnica general: GOS-DATA-26, auditoría de getAgendaConfig/bootstrap indirecto.
+
+
+## GOS-DATA-26 — getAgendaConfig y bootstrap indirecto, caracterización añadida
+- HEAD de partida: 899de31e392af55730ef6e1cddcadb346bde60d8; rama v1_work.
+- H-123: getAgendaConfig llama handleGetSystemConfig; si Configuracion no existe/está vacía, la consulta crea la hoja, agrega ocho parámetros y ejecuta initializeSystem, que crea hasta 17 hojas y semillas.
+- Si Configuracion ya tiene datos, omite initializeSystem aunque falten otras hojas; el resultado puede usar defaults de turnos y cantidad de técnicos.
+- Se añaden dos pruebas runtime por doPost: workbook vacío con bootstrap/retry idempotente; Configuracion poblada con sistema incompleto y sin bootstrap.
+- Cambios test-only y documentación de tarea; sin cambios en backend productivo ni datos reales. CI/Review pendientes.

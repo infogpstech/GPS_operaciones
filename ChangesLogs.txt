@@ -1424,3 +1424,8 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Registrada tarea de revisión del prompt de ubicación repetido al cambiar de pestaña/vista.
 - Alcance: revisar lifecycle GPS, permisos del navegador, caché temporal de coordenadas, TTL/precisión, logout/cambio de usuario/revocación y watchers duplicados.
 - Se aclaró que la app no puede guardar/renovar el permiso del navegador; solo puede reutilizar temporalmente la última ubicación válida. Sin cambios funcionales.
+
+
+## [2026-12-01] — GOS-DATA-26 / H-123 getAgendaConfig
+- Añadidas dos pruebas runtime mock para bootstrap condicional al consultar agenda y comportamiento con Configuracion ya poblada.
+- Se registra la tarea F-33 para separar lectura e inicialización controlada. Sin cambios productivos.

@@ -597,3 +597,9 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - El permiso lo gestiona el navegador y no puede persistirse desde la app; reutilizar localmente la última coordenada válida con TTL/precisión y consultar Permissions API si está soportada.
 - Evitar llamadas repetidas getCurrentPosition y watchers duplicados; coordinar con GOS-G0-CONT-03/F-40, invalidar caché al logout/cambio de usuario/revocación.
 - La tarea está registrada; falta inspección/reproducción y pruebas, sin cambios funcionales.
+
+
+## GOS-DATA-26 — getAgendaConfig/bootstrap (2026-12-01)
+- H-123: una consulta getAgendaConfig puede crear Configuracion, agregar ocho parámetros e inicializar 17 hojas/seeds si la hoja está ausente o vacía.
+- Si Configuracion ya contiene datos, se omite la inicialización aunque falten hojas de sistema; se usan fallbacks para turnos/cantidad de técnicos.
+- Añadidas dos pruebas runtime mock test-only para ambos escenarios, sin cambiar producción.

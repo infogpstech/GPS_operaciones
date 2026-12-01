@@ -2753,3 +2753,24 @@ Pruebas requeridas: cambio reiterado de vistas, retorno, recarga, offline, grant
 
 Estado: tarea registrada; no se inspeccionó ni modificó código funcional en este commit.
 ================================================================================
+
+
+================================================================================
+AUDITORÍA — GOS-DATA-26 / GETAGENDACONFIG CON EFECTOS DE BOOTSTRAP (2026-12-01)
+================================================================================
+Hallazgo H-123 — services/gos/gos-core.js:
+- doPost despacha getAgendaConfig a handleGetAgendaConfig y adquiere LockService.
+- handleGetAgendaConfig llama handleGetSystemConfig().data.
+- handleGetSystemConfig llama findOrCreateSheet("Configuracion", encabezados). Si getLastRow() === 1, agrega ocho parámetros por appendRow y ejecuta initializeSystem().
+- initializeSystem crea 17 hojas en el esquema actual y agrega semillas a Sectores (5), Usuarios_Sectores (3), TiposTrabajo (6), Estados (11), Prioridades (3), Servicios (2) y Turnos (4).
+- Si Configuracion ya tiene datos, la inicialización no se ejecuta; no se garantiza la existencia de las demás hojas ni se reparan sus encabezados.
+- getAgendaConfig usa fallback de cuatro turnos y cantidadTecnicos=4 cuando faltan los valores Agenda/HoraTurno y Agenda/CantidadTecnicos.
+
+Pruebas runtime añadidas:
+1. Workbook vacío: getAgendaConfig crea Configuracion, agrega parámetros y genera 17 hojas con semillas; segunda consulta no duplica filas.
+2. Configuracion ya poblada: la consulta devuelve turno configurado, usa cantidadTecnicos fallback y no crea las otras 16 hojas.
+
+Riesgo: una acción nombrada como consulta tiene efectos de escritura condicionales y bootstrap de esquema; el resultado y las escrituras dependen del estado inicial de Configuracion. Esto puede provocar latencia o side effects inesperados durante carga inicial.
+Alcance: solo caracterización mock. No se modificó handleGetAgendaConfig, handleGetSystemConfig, initializeSystem ni datos reales.
+Correctivo pendiente F-33: separar lectura e inicialización controlada, versionar esquema, asegurar idempotencia y validar consumidores antes de retirar compatibilidad.
+================================================================================

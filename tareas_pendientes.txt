@@ -2113,3 +2113,25 @@ Restricciones:
 - No modificar producción hasta revisar el flujo actual y coordinarlo con F-40/GOS-G0-CONT-03.
 - No confundir la caché de coordenadas con el permiso de navegador ni prometer que la aplicación puede impedir que el usuario revoque el permiso.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-26 — GETAGENDACONFIG EJECUTA BOOTSTRAP INDIRECTO (2026-12-01)
+================================================================================
+Estado: CARACTERIZACIÓN TEST-ONLY AÑADIDA; CI Y REVISIÓN PENDIENTES.
+Hallazgo H-123:
+- getAgendaConfig delega en handleGetSystemConfig.
+- handleGetSystemConfig llama findOrCreateSheet("Configuracion", ...). Si la hoja no existe, la crea con encabezados; al quedar solo el encabezado (getLastRow() === 1), agrega ocho parámetros iniciales y llama initializeSystem().
+- initializeSystem crea hasta 17 hojas del sistema y pre-puebla Sectores, Usuarios_Sectores, TiposTrabajo, Estados, Prioridades, Servicios y Turnos.
+- Por tanto, una acción de lectura puede crear hojas y escribir filas. El comportamiento es condicional: si Configuracion ya contiene al menos una fila de datos, el bootstrap completo se omite y no se reparan hojas faltantes.
+- La respuesta getAgendaConfig puede devolver success con valores fallback (turnos 08:00/10:00/13:00/15:00 y cantidadTecnicos 4), aunque no existan parámetros específicos HoraTurno/CantidadTecnicos.
+
+Pruebas añadidas:
+1. Invocar getAgendaConfig por doPost con Spreadsheet vacío; verificar creación de 17 hojas, ocho filas de configuración, seeds de tablas y repetición sin duplicación.
+2. Invocar getAgendaConfig con Configuracion ya poblada y faltantes de sistema; verificar que no inicializa hojas faltantes y usa el valor de turno configurado.
+
+Riesgo/decisión:
+- El endpoint de consulta actúa también como inicializador de esquema y datos base. Puede producir escrituras inesperadas, aumentar latencia y hacer que el estado inicial dependa de si Configuracion ya tenía datos.
+- No retirar ni cambiar bootstrap sin verificar consumidores/deployments y acordar un flujo explícito de inicialización.
+- Correctivo F-33: separar lectura de configuración e inicialización controlada, definir manifiesto/versión de esquema y garantizar inicialización idempotente. Mantener baja latencia y no añadir autenticación/roles de servidor.
+================================================================================

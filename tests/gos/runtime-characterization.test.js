@@ -866,3 +866,53 @@ test('data integrity characterization: updateStatistics merges different zones a
   assert.equal(stats.rows[1][7], 'San Pedro Sula');
   assert.equal(stats.rows[1][8], 'GPS');
 });
+
+
+test('data integrity characterization: getAgendaConfig initializes the system as a side effect when Configuracion is absent', () => {
+  const env = createAppsScriptEnvironment(core);
+  const request = {
+    postData: {
+      contents: JSON.stringify({ action: 'getAgendaConfig', payload: {} })
+    }
+  };
+
+  const first = JSON.parse(env.context.doPost(request).getContent());
+  assert.equal(first.status, 'success');
+  assert.deepEqual(first.data.turnos, ['08:00', '10:00', '13:00', '15:00']);
+  assert.equal(first.data.cantidadTecnicos, 4);
+  assert.equal(env.gos.getSheets().length, 17);
+  assert.equal(env.gos.getSheetByName('Configuracion').getLastRow(), 9);
+  assert.equal(env.gos.getSheetByName('Sectores').getLastRow(), 6);
+  assert.equal(env.gos.getSheetByName('Usuarios_Sectores').getLastRow(), 4);
+  assert.equal(env.gos.getSheetByName('TiposTrabajo').getLastRow(), 7);
+  assert.equal(env.gos.getSheetByName('Estados').getLastRow(), 12);
+
+  const second = JSON.parse(env.context.doPost(request).getContent());
+  assert.equal(second.status, 'success');
+  assert.equal(env.gos.getSheets().length, 17);
+  assert.equal(env.gos.getSheetByName('Configuracion').getLastRow(), 9);
+  assert.equal(env.gos.getSheetByName('Sectores').getLastRow(), 6);
+  assert.equal(env.lockState.acquired, 2);
+  assert.equal(env.lockState.released, 2);
+});
+
+test('data integrity characterization: getAgendaConfig skips system bootstrap when Configuracion already contains data', () => {
+  const env = createAppsScriptEnvironment(core);
+  const config = env.gos.insertSheet('Configuracion');
+  config.appendRow(['Categoría', 'Clave', 'Valor', 'Estado']);
+  config.appendRow(['Agenda', 'HoraTurno', '09:30', 'Activo']);
+
+  const response = JSON.parse(env.context.doPost({
+    postData: {
+      contents: JSON.stringify({ action: 'getAgendaConfig', payload: {} })
+    }
+  }).getContent());
+
+  assert.equal(response.status, 'success');
+  assert.deepEqual(response.data.turnos, ['09:30']);
+  assert.equal(response.data.cantidadTecnicos, 4);
+  assert.equal(env.gos.getSheets().length, 1);
+  assert.equal(env.gos.getSheetByName('Configuracion').getLastRow(), 2);
+  assert.equal(env.lockState.acquired, 1);
+  assert.equal(env.lockState.released, 1);
+});
