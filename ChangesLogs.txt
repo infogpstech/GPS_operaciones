@@ -471,3 +471,10 @@
 
 [2026-12-01] — GOS-DATA-72 caracterización runtime
 - Añadida prueba secuencial de fallo al guardar firmas OT y éxito posterior de recepción. Confirma que el comprobante/recepción puede completarse sin firmas persistidas. Sin cambios productivos; CI pendiente.
+
+
+[2026-12-01] — cierre GOS-DATA-72
+- CI 46770013144 SUCCESS, 153/153 PASS. Confirmado flujo de recepción exitosa tras fallo al guardar firmas; sin cambios productivos.
+
+[2026-12-01] — inicio GOS-DATA-73
+- Auditoría detecta que saveOTDetails puede actualizar ID/OI_ID sin allowlist; se prepara test de integridad de identidad y referencia.

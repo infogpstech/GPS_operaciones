@@ -3352,3 +3352,28 @@ Expediente: auditoria_fallo_firma_recepcion_GOS_DATA72_2026-12-01.md.
 - Test: tests/gos/data72-reception-signature-failure-followed-by-success-runtime.test.js. Simula saveOTDetails de firmas fallido y la posterior acción saveVehicleReception que el frontend ejecuta tras capturar el error.
 - Comprueba error de firma, recepción success, firmas OT vacías, campos de recepción OT actualizados, OI/historial/Auditoria persistidos y locks liberados.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-72 — cierre CI y Code Review (2026-12-01)
+- Commit de prueba: 92bbcc16c5587c13a952c138de3f57aa1d88a130.
+- CI GOS static audit 46770013144 SUCCESS: 153/153 PASS, 0 FAIL, 0 skipped. DATA-72 aparece como test 65 PASS.
+- Code Review manual: APROBADO. La prueba reproduce fallo de saveOTDetails al guardar Firma_Tecnico y luego ejecuta saveVehicleReception, como el flujo frontend después de su catch. La recepción responde success, se guardan OI/historial/Auditoria y campos de recepción OT, pero las tres columnas de firma siguen vacías. No modifica frontend/backend/mocks compartidos.
+- H-RECEPTION-SIGNATURE-PARTIAL confirmado en harness más inspección estática de main.js. DATA-72 CARACTERIZADA/VALIDADA EN CI; no corregida. Gate 0/F-33 y Beta pendientes.
+
+
+================================================================================
+GOS-DATA-73 — AUDITORÍA INICIAL Y CONVERSIÓN A TAREA (2026-12-01)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; CARACTERIZACIÓN RUNTIME PENDIENTE.
+Prioridad: ALTA — integridad de identidad y referencias OT.
+
+Hallazgo preliminar H-SAVE-OT-IDENTITY-MUTABLE:
+- saveOTDetails acepta cualquier encabezado y no restringe actualizaciones a campos de detalle.
+- El endpoint puede modificar ID y OI_ID, aunque el consumidor frontend localizado solo envía firmas y fecha.
+- Cambiar estos campos puede romper identidad OT y vínculo con OI; se caracteriza el contrato backend sin atribuirlo al flujo UI actual.
+
+Objetivo: probar modificación de ID y OI_ID mediante saveOTDetails y verificar respuesta/fila.
+Restricciones: test-only; sin producción/mocks compartidos/recursos reales/Beta; no diseñar allowlist definitiva.
+Criterios: cambio reproducible, CI PASS y Code Review aprobado.
+Expediente: auditoria_identidad_mutable_saveOTDetails_GOS_DATA73_2026-12-01.md.
+================================================================================

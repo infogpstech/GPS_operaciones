@@ -720,3 +720,13 @@
 - Test añadido: tests/gos/data72-reception-signature-failure-followed-by-success-runtime.test.js. Primera llamada saveOTDetails falla al escribir Firma_Tecnico; segunda saveVehicleReception sigue como hace el frontend tras su catch.
 - Assertions: error de firma, recepción success, firmas vacías, fotos/estado OT actualizados, recepción/OI/historial/Auditoria guardados y dos locks liberados.
 - Solo test nuevo y registros; sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-72 — cierre y siguiente tarea (2026-12-01)
+- CI 46770013144 SUCCESS: 153/153 PASS, 0 FAIL, 0 skipped; DATA-72 test 65 PASS.
+- Code Review aprobado. El frontend captura error al guardar firmas y continúa con recepción; el backend guarda recepción/OI pero no restaura firmas OT. Sin cambios productivos.
+- DATA-72 CARACTERIZADA/VALIDADA EN CI; Gate 0/F-33 y Beta pendientes.
+
+## GOS-DATA-73 — auditoría inicial
+- saveOTDetails permite cambiar ID y OI_ID porque no aplica allowlist por operación. El consumidor UI localizado solo envía firmas, pero el endpoint admite cambios de identidad/referencia.
+- Expediente: auditoria_identidad_mutable_saveOTDetails_GOS_DATA73_2026-12-01.md. Siguiente: test runtime de cambio de ID/OI_ID.

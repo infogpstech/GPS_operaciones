@@ -1332,3 +1332,38 @@ Test-only, sin cambiar frontend, backend ni mocks compartidos; no usar datos/ser
 - Test: tests/gos/data72-reception-signature-failure-followed-by-success-runtime.test.js. Simula saveOTDetails de firmas fallido y la posterior acción saveVehicleReception que el frontend ejecuta tras capturar el error.
 - Comprueba error de firma, recepción success, firmas OT vacías, campos de recepción OT actualizados, OI/historial/Auditoria persistidos y locks liberados.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-72 — cierre CI y Code Review (2026-12-01)
+- Commit de prueba: 92bbcc16c5587c13a952c138de3f57aa1d88a130.
+- CI GOS static audit 46770013144 SUCCESS: 153/153 PASS, 0 FAIL, 0 skipped. DATA-72 aparece como test 65 PASS.
+- Code Review manual: APROBADO. La prueba reproduce fallo de saveOTDetails al guardar Firma_Tecnico y luego ejecuta saveVehicleReception, como el flujo frontend después de su catch. La recepción responde success, se guardan OI/historial/Auditoria y campos de recepción OT, pero las tres columnas de firma siguen vacías. No modifica frontend/backend/mocks compartidos.
+- H-RECEPTION-SIGNATURE-PARTIAL confirmado en harness más inspección estática de main.js. DATA-72 CARACTERIZADA/VALIDADA EN CI; no corregida. Gate 0/F-33 y Beta pendientes.
+
+
+# Auditoría GOS-DATA-73 — actualización de identificadores OI/OT mediante saveOTDetails (2026-12-01)
+
+## 1. Objetivo
+Caracterizar si el endpoint saveOTDetails permite modificar columnas de identidad y relación de la OT, además de los campos de detalle previstos por el consumidor frontend.
+
+## 2. Evidencia estática
+- services/gos/gos-core.js, handleSaveOTDetails: itera cualquier clave de updates que coincida con un encabezado de Ordenes_Trabajo y ejecuta setValue; no existe allowlist por operación.
+- Los encabezados ID y OI_ID forman parte del esquema de OT y son aceptados por la misma ruta genérica que Fotos, Danos, firmas y observaciones.
+- main.js, único consumidor localizado de saveOTDetails, envía actualmente Firma_Tecnico, Firma_Cliente_Recepcion y FechaHora_Recepcion. No se observó que el frontend actual envíe ID/OI_ID.
+- El endpoint, sin embargo, acepta payloads que cambien ID y OI_ID, lo que puede romper identidad/referencia entre OI y OT. Esta auditoría caracteriza el contrato backend; no afirma que el consumidor actual lo haga.
+
+## 3. Diseño
+- Preparar una OT sintética vinculada a OI-73.
+- Enviar updates con ID y OI_ID distintos mediante doPost saveOTDetails.
+- Verificar respuesta success y valores de identidad/referencia modificados en la fila.
+- Mantener la prueba aislada y sin cambios de producción.
+
+## 4. Restricciones
+Test-only; no introducir allowlist ni modificar frontend/backend/mocks compartidos. No usar recursos reales ni Beta. Gate 0/F-33 bloqueado.
+
+## 5. Criterios
+1. Cambios de ID/OI_ID reproducibles.
+2. Verificar respuesta y fila final.
+3. CI PASS, diff limitado y Code Review aprobado.
+
+**Estado:** AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.

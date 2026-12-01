@@ -407,3 +407,11 @@
 - Test: tests/gos/data72-reception-signature-failure-followed-by-success-runtime.test.js. Simula saveOTDetails de firmas fallido y la posterior acción saveVehicleReception que el frontend ejecuta tras capturar el error.
 - Comprueba error de firma, recepción success, firmas OT vacías, campos de recepción OT actualizados, OI/historial/Auditoria persistidos y locks liberados.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-72 — cierre validado (2026-12-01)
+- CI 46770013144: 153/153 PASS; DATA-72 test 65 PASS. Code Review aprobado.
+- Confirmado que fallo de firma previo no impide recepción success y las firmas quedan ausentes. Sin cambios productivos.
+
+## GOS-DATA-73 — siguiente auditoría
+- Caracterizar que saveOTDetails permite cambiar ID y OI_ID aunque el frontend actual solo envíe campos de firma.
