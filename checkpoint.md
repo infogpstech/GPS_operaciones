@@ -2129,3 +2129,9 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - CI anterior 46696946465 falló 30/31 por doble escape del test; se registró el hallazgo y se corrigió con reinicio del ciclo.
 - Code Review aprobado: dos regex corregidas, diff comparado con respaldo; sin cambios productivos.
 - La exclusión única de getTechnicalConsultation queda protegida estáticamente. No se ha validado concurrencia real ni se han evaluado todos los GET para exención.
+
+
+## Siguiente subcaso — timeout LockService GOS-RV-051
+- HEAD de entrada: 32f41c34465efc36976f2d7f8db5365d81f7c03c.
+- doPost usa waitLock(10000); el mock actual no registra argumentos. Se añadirá registro y aserciones para ruta protegida y consulta exenta.
+- Solo mock/tests; no se cambia backend ni se afirma concurrencia real.

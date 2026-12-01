@@ -5726,3 +5726,10 @@ CODE REVIEW — CORRECCIÓN OBLIGATORIA DEL GUARD REGEX (2026-12-01)
 ================================================================================
 La prueba GOS-RV-051 falló en CI (run 46696946465, 30/31 PASS) porque la expresión regular se escribió con doble escape literal y no reconoció la condición fuente correcta. Se reinicia el ciclo desde auditoría: corregir el patrón de test conservando el criterio estricto; no modificar el handler ni relajar el número de exclusiones. Volver a comparar con respaldo, ejecutar CI y revisar el nuevo diff.
 ================================================================================
+
+
+================================================================================
+CONTINUIDAD AUTORIZADA — VERIFICAR TIMEOUT DE LOCKSERVICE (2026-12-01)
+================================================================================
+Ampliar el mock para registrar el argumento pasado a waitLock y verificar que las acciones protegidas solicitan 10,000 ms, mientras getTechnicalConsultation continúa sin adquirir lock. No simular concurrencia real ni cambiar backend.
+================================================================================

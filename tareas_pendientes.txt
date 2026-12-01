@@ -1769,3 +1769,8 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 - [IMPLEMENTADA — CI/REVIEW APROBADOS] Corregido el doble escape del guard; la prueba verifica la condición exacta y una sola exclusión.
 - CI run 46697254994, commit bb739d0f4f81106e7b61248dd687f6bcf703ae1f: SUCCESS; 31/31 PASS, 0 FAIL, 0 skipped.
 - Code Review del diff: aprobado; solo se modificaron las dos regex registradas, sin cambios productivos. El CI previo falló por el propio test (doble escape), quedó documentado y corregido.
+
+
+[ GOS-RV-051 — VERIFICACIÓN DEL TIMEOUT DE LOCKSERVICE (2026-12-01) ]
+- [EN IMPLEMENTACIÓN] Registrar argumentos waitLock en el mock y verificar 10000 ms para lockSlot, y cero invocaciones para getTechnicalConsultation.
+- Alcance de caracterización del contrato; no es prueba de latencia/concurrencia real. No modificar backend.

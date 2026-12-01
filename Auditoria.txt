@@ -2008,3 +2008,15 @@ GOS-RV-051 — RESULTADO CI Y CODE REVIEW DEL GUARD (2026-12-01)
 - Logs revisados. Code Review manual aprobado: el test verifica el único guard de exclusión de doPost y el conteo de condiciones; diff contra respaldo limitado a dos líneas, sin cambio productivo.
 - La prueba es estática; no certifica concurrencia ni latencia real.
 ================================================================================
+
+
+================================================================================
+GOS-RV-051 — AUDITORÍA: ARGUMENTO DE TIMEOUT waitLock (2026-12-01)
+================================================================================
+- Archivo: services/gos/gos-core.js, doPost; mock tests/gos/mocks/apps-script.js; pruebas runtime.
+- Estado: doPost invoca waitLock(10000) para las acciones no exentas. El mock no conserva actualmente el argumento, por lo que las pruebas verifican adquisición/liberación, pero no el timeout configurado.
+- Dependencias: doPost -> LockService.getScriptLock -> waitLock(timeout) -> dispatcher; mock lockState.
+- Riesgo: una modificación accidental del timeout no sería detectada por el harness actual. El test no medirá espera real ni probará concurrencia.
+- Alcance: añadir waitTimeouts al mock y aserciones para acción protegida (10000) y consulta exenta (ninguna llamada). Sin cambios productivos.
+- Respaldo: HEAD 32f41c34465efc36976f2d7f8db5365d81f7c03c; conservar blobs originales de mock y test antes de modificar.
+================================================================================
