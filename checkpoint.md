@@ -1664,3 +1664,10 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Creado auditoria_autenticacion_portal_cliente_F33_2026-12-01.md; actualizados Auditoria.txt, tareas_pendientes.txt y ChangesLogs.txt.
 - Sin cambios funcionales, llamadas a endpoints, escrituras de Sheets/Drive ni despliegues. Gate 0/F-33 continúa BLOQUEADO.
 - Siguiente paso: revisar módulos y vistas restantes por exposición de datos, uso de innerHTML, actor declarado, acciones API y dependencias heredadas; luego consolidar matriz de aceptación de seguridad y contratos mock.
+
+
+## Continuidad — inventario XSS frontend (2026-12-01)
+- Búsqueda estática de main.js encontró 106 asignaciones innerHTML. El conteo incluye plantillas estáticas/estados de carga; no implica que todas sean vulnerables.
+- Candidatos dinámicos: autocompletados de ubicaciones/clientes/vehículos, historial, listados y mensajes de error. Riesgo del portal confirmado en revisión anterior.
+- Creado inventario_sinks_innerHTML_XSS_GOS_2026-12-01.md; actualizados Auditoria.txt, tareas_pendientes.txt y ChangesLogs.txt.
+- Próxima actividad: clasificar cada sink por origen/contexto y diseñar corrección con DOM APIs/allowlists y pruebas XSS mock. Sin cambios funcionales ni pruebas navegador.
