@@ -2384,3 +2384,12 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - GOS-RV-022 queda cerrada como IMPLEMENTADA (CI/mocks) y Code Review aprobado, exclusivamente test-only.
 - GOS-RV-023 sigue BLOQUEADA para aceptación ejecutable: faltan contrato real de sesión/actor, PoC de firma/KDF compatible, matriz RBAC definitiva y capa de autorización de producción importable/testable. No se fabricaron pruebas que simulen seguridad inexistente.
 - Próximo paso: continuar Gate 0/F-33 con el siguiente subcaso de caracterización seguro que no dependa de autorización no definida; mantener SEC-01..14 como diseño, no aprobación. No tocar código productivo ni despliegues hasta resolver los gates.
+
+
+## Continuidad — GOS-RV-024 (2026-12-01)
+- Tras el checkpoint de GOS-RV-022, se revisó el siguiente hallazgo de autorización H-106: handleUnlockSlot elimina reservas coincidentes por fecha/slot sin validar actor, propietario ni sector.
+- Commit de caracterización: c2a83a7b39c0795e563f21afe97dc902bbdd8c45. Respaldo del test: 524a10b72b97b69c9d5929458e99456fbf2aa8db.
+- Code Review del diff aprobado para test-only: solo test y documentación, sin cambio del backend.
+- CI 46705626032: SUCCESS, 53/53 PASS. La prueba confirma el riesgo en mock, no la aceptación de la operación.
+- Estado: caracterización terminada; corrección de unlockSlot permanece BLOQUEADA hasta definir actor/propiedad/sector y pruebas negativas de no-mutación dentro del contrato de seguridad GOS-RV-023.
+- Próximo: mantener GOS-RV-023 como bloqueo real y continuar con el siguiente caso de integridad/contrato que pueda caracterizarse sin inventar identidad ni modificar producción.

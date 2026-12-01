@@ -1323,3 +1323,8 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Commit de implementación revisado: 9b31bfe836a9998133b994445019302d819d43fa; alcance limitado a mock/test y documentación.
 - CI run 46705626032: SUCCESS, 53/53 PASS. Code Review aprobado para alcance test-only; sin cambios productivos.
 - Gate 0/F-33 sigue bloqueado; no se ejecutó Apps Script real.
+
+## [2026-12-01] — GOS-RV-024 caracterización revisada
+- Test de handleUnlockSlot comparado con respaldo 524a10b72b97b69c9d5929458e99456fbf2aa8db; diff test-only, sin backend.
+- CI 46705626032: 53/53 PASS. Code Review aprobado para caracterización.
+- H-106 confirmado en mock; la corrección sigue bloqueada por contrato de actor/propietario/sector y Gate 0.

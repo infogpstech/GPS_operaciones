@@ -477,3 +477,9 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - CI 46705626032: 53/53 PASS. Validación solo Node/mocks; no equivale a prueba de Apps Script real.
 - GOS-RV-023 queda bloqueada para aceptación ejecutable hasta definir sesión/actor, PoC firma/KDF, RBAC y guard de producción.
 - Siguiente: seguir con caracterización aislada de Gate 0/F-33 sin modificar producción ni desplegar.
+
+
+## GOS-RV-024 — seguimiento 2026-12-01
+- Caracterización del riesgo H-106 revisada contra respaldo; test runtime y documentación únicamente.
+- CI 46705626032: 53/53 PASS; Code Review aprobado para test-only.
+- unlockSlot sigue sin validar propietario/actor/sector. La prueba documenta el defecto, no lo corrige. Corrección bloqueada por GOS-RV-023/contrato de identidad.

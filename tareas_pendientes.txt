@@ -1718,13 +1718,13 @@ GOS-RV-023 — DISEÑO DE ACEPTACIÓN DE SEGURIDAD (DISEÑO / PENDIENTE)
 ================================================================================
 GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 ================================================================================
-- [CARACTERIZADO, CORRECTIVO PENDIENTE] handleUnlockSlot borra reservas por fecha/slot y estado sin validar propietario/actor/sector.
-- Test runtime añadido como marcador de riesgo en harness aislado; no equivale a aceptación.
-- Corregir tras establecer identidad/propiedad de reservas y tests negativos de no-mutación. Gate 0 continúa bloqueado.
-================================================================================
-
-
-[ GOS-RV-025 — CICLO LOCKSERVICE / HARNESS (2026-12-01) ]
+- [CARACTERIZACIÓN IMPLEMENTADA — CI/REVIEW APROBADOS; CORRECTIVO BLOQUEADO] handleUnlockSlot borra reservas por fecha/slot y estado sin validar propietario/actor/sector.
+- Test runtime de riesgo añadido en commit c2a83a7b39c0795e563f21afe97dc902bbdd8c45; verifica el comportamiento actual con fixture sintética. No representa aceptación ni autoriza conservarlo como comportamiento correcto.
+- Respaldo del test: runtime-characterization.test.js blob 524a10b72b97b69c9d5929458e99456fbf2aa8db.
+- Code Review del diff: aprobado para alcance test-only; solo se agregó el test y registros documentales. No se modificó services/gos/gos-core.js.
+- CI run 46705626032, commit 1e0b58cc686b8807e9e9ef0573bceab941439564: SUCCESS, 53/53 PASS, 0 FAIL, 0 skipped; incluye este caso.
+- Correctivo pendiente: definir actor/propietario/sector en el contrato de identidad y probar no-mutación al intentar liberar una reserva ajena. Gate 0/GOS-RV-023 sigue siendo dependencia; no modificar handler hasta resolverlo.
+================================================================================[ GOS-RV-025 — CICLO LOCKSERVICE / HARNESS (2026-12-01) ]
 - [IMPLEMENTADA — VALIDACIÓN MOCK/CI] Caracterización de acción no soportada: doPost adquiere y libera ScriptLock.
 - CI run 46694084482: 24/24 PASS, 0 FAIL, 0 skipped.
 - Alcance restringido a harness Node/mocks. No certifica Apps Script ni autorización.
