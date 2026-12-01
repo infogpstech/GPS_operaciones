@@ -639,3 +639,12 @@ REVISIÓN DATA-43 — DEFECTOS DEL SIMULADOR (2026-12-01)
 - Resolver sintético endurecido: referencias no presentes, target ID faltante, tipo de relación desconocido y snapshot inválido producen estados explícitos; se añaden pruebas para esos casos.
 - Simulación y rollback permanecen aislados, sin datos Google ni handler real. No se alteró código productivo. CI sin verificación.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-47 — CONTRATO SINTÉTICO DE VÍNCULOS RECEPCIÓN (2026-12-01)
+================================================================================
+- Fixture aislado que verifica la relación de recepción con OI y OT: enlace válido, OT inexistente, contradicción OI-OT, OT opcional, OI inexistente y IDs duplicados ambiguos.
+- Se conserva la distinción entre VIN duplicado y resolución por identificador; el modelo no intenta deducir relaciones por VIN.
+- No invoca handlers ni runtime de Apps Script; no modifica producción ni datos. CI pendiente/no verificada.
+================================================================================
