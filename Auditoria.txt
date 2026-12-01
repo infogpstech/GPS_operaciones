@@ -771,3 +771,17 @@ GOS-DATA-56 — OI DUPLICADA (2026-12-01)
 - Prueba runtime comprueba que un ID OI duplicado provoca actualización de estado solo en primera fila coincidente al registrar recepción.
 - Test aislado; CI pendiente. Gate 0/F-33 permanece bloqueado.
 ================================================================================
+
+
+================================================================================
+CI DATA-56 — RESULTADO (2026-12-01)
+================================================================================
+- Run 46764316557 SUCCESS: 137/137 PASS, 0 FAIL.
+================================================================================
+
+================================================================================
+GOS-DATA-57 — OT DUPLICADA (2026-12-01)
+================================================================================
+- Prueba runtime confirma que recepción actualiza únicamente la primera fila Ordenes_Trabajo con ID duplicado.
+- Test aislado; CI pendiente. Gate 0/F-33 permanece bloqueado.
+================================================================================
