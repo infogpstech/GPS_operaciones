@@ -1841,3 +1841,11 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Creada `matriz_handler_persistencia_columnas_GOS_F33_2026-12-01.md`; ampliados `inventario_api_handlers_persistencia_F33_2026-12-01.md`, Auditoria.txt, tareas_pendientes.txt, ChangesLogs.txt y plan.
 - Se separaron queries puras de consultas mutadoras y se identificaron las operaciones multihoja, accesos físicos y proyecciones sensibles.
 - Sin cambios funcionales, sin tests mock ni runtime. Próximo: consolidar ownership y reglas de columnas por dominio; mapear índices posicionales y seeds restantes; diseñar harness. Gate 0/F-33 sigue bloqueado.
+
+
+## Registro de commit — matriz handler/persistencia F-33 (2026-12-01)
+- Commit documental: `837961809ffab91eb5798c88af8c7664f24b2531`.
+- Mensaje: `docs(gos): map all dispatcher persistence effects`.
+- Archivos: `matriz_handler_persistencia_columnas_GOS_F33_2026-12-01.md`, `inventario_api_handlers_persistencia_F33_2026-12-01.md`, `Auditoria.txt`, `tareas_pendientes.txt`, `ChangesLogs.txt`, `plan_de_trabajo_gos.md`, `contexto_personal_GOS.md` y este checkpoint.
+- Revisión documental del diff completada; sin código funcional. Se registran 50 acciones y funciones internas con side-effects.
+- La siguiente actividad es completar ownership y mapeo de índices posicionales/seeds; no iniciar implementación.
