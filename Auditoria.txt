@@ -711,3 +711,18 @@ GOS-DATA-52 — HISTORIAL DE RECEPCIONES (2026-12-01)
 - Archivo de prueba tests/gos/data52-history-reception-runtime.test.js; expediente auditoria_historial_recepciones_runtime_GOS_DATA52_2026-12-01.md.
 - CI pendiente; no se modifica producción ni se cambia contrato. Gate 0/F-33 sigue bloqueado.
 ================================================================================
+
+
+================================================================================
+CI DATA-52 — RESULTADO (2026-12-01)
+================================================================================
+- Run 46763624595 SUCCESS: 133/133 PASS, 0 FAIL. Prueba DATA-52 incluida.
+================================================================================
+
+================================================================================
+GOS-DATA-53 — VÍNCULO RECEPCIÓN OI/OT (2026-12-01)
+================================================================================
+- Prueba runtime confirma que handleSaveVehicleReception no verifica que OT.OI_ID coincida con orderId antes de actualizar la OT. La OI solicitada y la OT ajena reciben cambios en una sola llamada.
+- Test: tests/gos/data53-reception-ot-mismatch-runtime.test.js; expediente: auditoria_concordancia_recepcion_OT_GOS_DATA53_2026-12-01.md.
+- CI pendiente; no se altera producción ni se accede a hojas reales. Gate 0/F-33 permanece bloqueado.
+================================================================================
