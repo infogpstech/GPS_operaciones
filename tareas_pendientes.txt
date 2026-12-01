@@ -3600,3 +3600,15 @@ Restricciones: solo documentación; no tocar producción, esquema ni mocks compa
 Criterios: cobertura enlazada, hallazgos/decisiones diferenciados, siguiente paso y bloqueos registrados.
 Expediente: auditoria_consolidacion_runtime_F33_GOS_DATA81_2026-12-01.md.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-81 — CONSOLIDACIÓN F-33 COMPLETADA (2026-12-01)
+================================================================================
+Estado: COMPLETADA — DOCUMENTACIÓN Y MATRIZ ACTUALIZADAS.
+- Matriz matriz_handler_persistencia_columnas_GOS_F33_2026-12-01.md ampliada con evidencia runtime DATA-61 a DATA-80.
+- 20 pruebas nuevas; último CI 46772072715: 161/161 PASS, 0 FAIL, 0 skipped.
+- Se diferencian comportamientos confirmados en harness, contratos ambiguos y decisiones pendientes; no se cambió producción.
+- Gate 0/F-33 sigue bloqueado por SchemaRegistry/contratos, RBAC/ownership, FSM, proyecciones y migración reversible.
+Siguiente tarea: DATA-82 — preparar paquete de decisiones de contrato para los campos críticos de OT/recepción antes de cualquier implementación productiva.
+================================================================================

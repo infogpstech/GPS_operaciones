@@ -527,3 +527,9 @@
 
 ## GOS-DATA-81 — siguiente paso
 - Consolidar los resultados DATA-61 a DATA-80 en matriz F-33 y dejar explícitos los límites de evidencia y decisiones pendientes.
+
+
+## GOS-DATA-81 — consolidación F-33
+- Matriz F-33 actualizada con evidencia runtime DATA-61 a DATA-80; 20 tests nuevos y CI acumulado 161/161 PASS.
+- Gate 0 sigue bloqueado: contratos/SchemaRegistry, RBAC/ownership, FSM, proyecciones, idempotencia/cardinalidad y migración reversible requieren decisiones aprobadas.
+- Siguiente: DATA-82, preparar decisiones de contrato antes de implementación productiva.

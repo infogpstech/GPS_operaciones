@@ -99,3 +99,46 @@ Se identificaron 50 acciones en el switch de `doPost`. Las 50 tienen handler o f
 ## 6. Dictamen
 
 La matriz cubre las 50 acciones del dispatcher y sus principales recursos/efectos estáticos. No equivale a contrato aprobado ni a Code Review de implementación. Quedan acciones con acceso a datos sensibles y mutaciones sin autorización central. **Gate 0/F-33 continúa BLOQUEADO; no iniciar cambios funcionales.**
+
+
+## 7. Addendum de evidencia runtime DATA-61 a DATA-80 (2026-12-01)
+
+Las siguientes caracterizaciones se ejecutaron mediante doPost/handlers reales en el harness Apps Script aislado. Cada commit de test ejecutó el workflow GOS static audit completo; no se modificó services/gos/gos-core.js ni mocks compartidos.
+
+| Tarea | Test runtime | Evidencia CI | Resultado caracterizado |
+|---|---|---:|---|
+| DATA-61 | tests/gos/data61-reception-audit-failure-runtime.test.js | 46766921745 — 142/142 | Fallo appendRow Auditoria se absorbe; recepción/OI persisten y API responde success sin evento Auditoria. |
+| DATA-62 | tests/gos/data62-reception-history-failure-runtime.test.js | 46767220990 — 143/143 | Fallo Historial_Estados se absorbe; recepción/OI/Auditoria persisten y API success. |
+| DATA-63 | tests/gos/data63-reception-ot-update-failure-runtime.test.js | 46767705443 — 144/144 | Fallo primera escritura OT se absorbe; recepción/OI/historial/Auditoria persisten, OT queda antigua y API success. |
+| DATA-64 | tests/gos/data64-reception-partial-ot-write-runtime.test.js | 46768005095 — 145/145 | Fallo segunda escritura OT deja Fotos nueva y campos posteriores antiguos; API success. |
+| DATA-65 | tests/gos/data65-identical-reception-retry-runtime.test.js | 46768301919 — 146/146 | Dos solicitudes idénticas generan dos REC; ausencia de idempotencia caracterizada, no defecto confirmado. |
+| DATA-66 | tests/gos/data66-create-ot-oi-update-failure-runtime.test.js | 46768586975 — 147/147 | Fallo al actualizar OI tras append OT: API error, OT/contador persisten, OI sin cambio. |
+| DATA-67 | tests/gos/data67-create-ot-retry-after-partial-failure-runtime.test.js | 46768824172 — 148/148 | Reintento devuelve success con OT existente sin reparar OI y consume contador adicional. |
+| DATA-68 | tests/gos/data68-create-ot-append-failure-runtime.test.js | 46769046668 — 149/149 | Fallo append OT: API error, contador consumido, OT ausente y OI sin cambio. |
+| DATA-69 | tests/gos/data69-save-ot-details-partial-write-runtime.test.js | 46769255210 — 150/150 | saveOTDetails falla en segunda escritura: primer campo persiste, posteriores no. |
+| DATA-70 | tests/gos/data70-save-ot-details-unknown-fields-runtime.test.js | 46769484448 — 151/151 | Claves desconocidas se ignoran y API success, incluso sin cambios. |
+| DATA-71 | tests/gos/data71-save-ot-details-invalid-updates-type-runtime.test.js | 46769714731 — 152/152 | Array/cadena responden success sin cambios; null responde error. |
+| DATA-72 | tests/gos/data72-reception-signature-failure-followed-by-success-runtime.test.js | 46770013144 — 153/153 | Error al guardar firmas no impide recepción success; firmas OT quedan vacías. |
+| DATA-73 | tests/gos/data73-save-ot-details-identity-mutation-runtime.test.js | 46770242127 — 154/154 | saveOTDetails puede cambiar ID y OI_ID. |
+| DATA-74 | tests/gos/data74-save-ot-details-state-bypass-runtime.test.js | 46770472698 — 155/155 | saveOTDetails cambia Estado OT sin sincronizar OI ni generar historial. |
+| DATA-75 | tests/gos/data75-get-ot-details-selector-or-runtime.test.js | 46770779396 — 156/156 | getOTDetails usa OR y primera coincidencia con selectores contradictorios/ambiguos. |
+| DATA-76 | tests/gos/data76-get-ot-details-missing-sheet-runtime.test.js | 46771032949 — 157/157 | getOTDetails crea Ordenes_Trabajo vacía y responde error si falta. |
+| DATA-77 | tests/gos/data77-read-actions-create-sheets-runtime.test.js | 46771297813 — 158/158 | getSavedSignatures/getSpecialTravelHistory crean hojas ausentes. |
+| DATA-78 | tests/gos/data78-remaining-read-actions-create-sheets-runtime.test.js | 46771555849 — 159/159 | Cuatro consultas crean hojas vacías o con encabezados. |
+| DATA-79 | tests/gos/data79-portal-history-read-create-sheets-runtime.test.js | 46771797094 — 160/160 | Portal/historial VIN crean hojas base ausentes. |
+| DATA-80 | tests/gos/data80-read-handlers-create-sheets-defaults-runtime.test.js | 46772072715 — 161/161 | Cinco consultas crean hojas/esquemas y devuelven defaults/listas vacías. |
+
+**Resumen:** 20 nuevos tests de caracterización; la suite completa llegó a 161/161 PASS, 0 FAIL, 0 skipped. Los resultados describen el harness, no una ejecución contra Spreadsheet/Drive de producción.
+
+## 8. Clasificación de hallazgos y decisiones aún abiertas
+
+- **Fallos absorbidos / respuestas engañosas:** DATA-61, DATA-62, DATA-63, DATA-64 y DATA-72. La API puede responder success con evidencia secundaria ausente o incompleta.
+- **Persistencia parcial / reintentos:** DATA-66, DATA-67, DATA-68 y DATA-69. No hay rollback general entre escrituras ni reparación completa del estado en reintentos.
+- **Contrato de updates OT:** DATA-70, DATA-71, DATA-73 y DATA-74. Se ignoran claves desconocidas, no se valida el tipo de updates, y el endpoint admite ID/OI_ID/Estado.
+- **Consultas OT:** DATA-75 y DATA-76. Selectores OR/primera coincidencia y creación de hoja en consulta fallida.
+- **Consultas con bootstrap:** DATA-77 a DATA-80. Varias acciones de lectura crean hojas vacías o con encabezados y devuelven defaults.
+- **Decisiones no aprobadas:** clave/idempotencia de recepción; cardinalidad OI↔OT; allowlist de saveOTDetails; inmutabilidad de ID/OI_ID; FSM y ownership de Estado; proyecciones por sector/rol; SchemaRegistry y migración de usuarios.
+
+## 9. Alcance del Gate 0/F-33
+
+La evidencia DATA-61 a DATA-80 reduce incertidumbre, pero **no libera Gate 0/F-33**. Continúan pendientes la aprobación del contrato de 28 tablas, tipos/IDs/UK/FK, campos sensibles, propietarios, operaciones permitidas, RBAC, triggers y estrategia reversible de migración. No iniciar cambios productivos ni Beta hasta satisfacer esos criterios.

@@ -566,3 +566,7 @@
 
 [2026-12-01] — inicio GOS-DATA-81
 - Iniciada consolidación de DATA-61 a DATA-80 en matriz F-33 para enlazar pruebas, hallazgos y decisiones pendientes.
+
+
+[2026-12-01] — GOS-DATA-81 consolidación
+- Actualizada matriz F-33 con evidencia de 20 caracterizaciones runtime DATA-61 a DATA-80. CI acumulado 161/161 PASS. Sin cambios productivos.

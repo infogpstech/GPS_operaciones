@@ -1697,3 +1697,9 @@ Consolidar resultados de las caracterizaciones DATA-61 a DATA-80 en la matriz de
 4. Diff de documentación solamente y Code Review.
 
 **Estado:** AUDITORÍA COMPLETADA; CONSOLIDACIÓN DOCUMENTAL PENDIENTE.
+
+
+## GOS-DATA-81 — consolidación runtime completada (2026-12-01)
+- Actualizada matriz F-33 con addendum DATA-61 a DATA-80: 20 tests nuevos, 20 hallazgos/escenarios, CI acumulado 161/161 PASS.
+- Separados hallazgos de harness de defectos productivos; decisiones de idempotencia, cardinalidad, allowlist, inmutabilidad, FSM y ownership siguen abiertas.
+- No se modificó código productivo ni mocks compartidos. Gate 0/F-33 continúa bloqueado.

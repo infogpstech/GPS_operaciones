@@ -671,3 +671,10 @@ GitHub Actions ejecutó 11/11 pruebas estáticas con éxito en commit 934d8b4078
 
 ## GOS-RV-021 — Mocks Apps Script
 Añadir/ejecutar tests aislados con mocks de SpreadsheetApp, DriveApp, LockService, PropertiesService, Utilities y ContentService. Priorizar bootstrap parcial, headers, IDs, OT, auth, backup y efectos secundarios. Los tests de caracterización de defectos no se cuentan como aceptación ni como implementación.
+
+
+## Actualización 2026-12-01 — evidencia runtime y continuidad
+- DATA-61 a DATA-80 caracterizadas en harness; 20 tests nuevos, CI acumulado 161/161 PASS.
+- Matriz F-33 actualizada con resultados, límites y decisiones pendientes.
+- Gate 0/F-33 sigue bloqueado; no modificar esquema/handlers productivos ni ejecutar Beta hasta aprobar SchemaRegistry, contratos, ownership/RBAC, FSM, proyecciones y migración reversible.
+- Próxima actividad: DATA-82, paquete de decisiones de contrato OT/recepción.

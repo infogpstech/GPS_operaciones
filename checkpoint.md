@@ -858,3 +858,11 @@
 ## GOS-DATA-81 — consolidación F-33
 - Se completaron caracterizaciones DATA-61 a DATA-80 con 20 tests runtime nuevos y CI acumulado 161/161.
 - Siguiente: actualizar matriz handler/persistencia y resumir evidencias, sin modificar handlers ni mocks.
+
+
+## GOS-DATA-81 — consolidación F-33 completada (2026-12-01)
+- Matriz F-33 actualizada con DATA-61 a DATA-80 y sus 20 pruebas runtime/CI. Suite completa: 161/161 PASS, 0 FAIL, 0 skipped.
+- Hallazgos clasificados: logging best-effort, persistencia parcial, reintentos, updates OT sin allowlist, consultas con efectos de esquema.
+- Decisiones aún no aprobadas: idempotencia, cardinalidad OI/OT, allowlist/inmutabilidad, FSM, ownership, proyecciones y SchemaRegistry.
+- Sin cambios productivos ni mocks. Gate 0/F-33 permanece bloqueado; Beta no ejecutada.
+- Próxima etapa: DATA-82, paquete de decisiones de contrato antes de modificar handlers/esquema.
