@@ -1,0 +1,96 @@
+# Contexto personal de continuidad — GOS
+
+Fecha de actualización: 2026-11-30
+Repositorio: `infogpstech/GPS_operaciones`
+Rama de trabajo: `v1_work`
+Rama protegida: `main` (no modificar)
+
+## Propósito
+Conservar el estado técnico verificado de la sesión, los avances, las restricciones y el siguiente paso para reanudar el trabajo sin repetir auditorías ya documentadas ni asumir que los registros históricos prueban funcionamiento.
+
+## Estado Git verificado
+- HEAD de `v1_work`: `1f089e1bbcd23c0ae1dfc45e2afea045a130cb8f`.
+- HEAD de `main`: `be1d051e85f2eb296171e88a5b08a6b9144b5dec`.
+- Comparación: 386 commits adelante y 0 detrás.
+- `v1_work` coincide con el HEAD recuperado; `main` permanece intacta.
+- El commit inmediatamente anterior a la continuidad (`1f089e1`) únicamente añadió al checkpoint el registro del commit `b1de570`; no contiene cambios funcionales.
+
+## Documentación y fuentes localizadas
+- Norma vigente: `Instrucciones.md` (448 líneas).
+- README real: `README.MD`; `README.md` no existe.
+- Estado de tareas: `tareas_pendientes.txt`.
+- Auditoría acumulada: `Auditoria.txt`.
+- Continuidad: `checkpoint.md`.
+- Plan: `plan_de_trabajo_gos.md`.
+- Arquitectura: `arquitectura_estructura_GOS.md`, `arquitectura_servicios_GOS.md`.
+- Matriz FSM: `matriz_estados_GOS_Gate0_2026-11-30.md`.
+- Matriz de trazabilidad: `matriz_trazabilidad_revalidacion_GOS_2026-11-30.md`.
+- Investigación FSM: `investigacion_referencias_FSM_2026-11-30.md`.
+- Plantilla de investigación: `plantilla_investigacion_implementacion.md`.
+- No se encontró `lista_pruebas_beta.txt` ni `pruebas_beta.txt`; el checkpoint previo también indica que no había archivo Beta independiente. Verificar el árbol completo para descartar otro nombre.
+- La lectura secuencial completa de todos los documentos base y anexos sigue siendo parte de la auditoría de esta sesión; no declarar cerrada esa etapa hasta completar el protocolo de `Instrucciones.md`.
+
+## Último estado heredado
+- Gate 0 continúa abierto.
+- F-33 es prerrequisito para cualquier cambio funcional de esquema.
+- No iniciar implementación funcional ni migraciones hasta completar la revalidación histórica, cerrar dependencias y documentar esquema, relaciones, IDs, propietarios y pruebas.
+- La última actividad del checkpoint anterior fue revalidar firmas, estados OI/OT, creación de OT, geocerca y consumidores asociados.
+- El paso pendiente era revisar automatismos y consumidores restantes de estado, conciliar firmas OI/OT para cada tipo de trabajo y continuar la revalidación de Gate 0.
+
+## Auditoría estática realizada en esta sesión
+Archivos inspeccionados: `main.js` y `services/gos/gos-core.js`.
+
+1. Geolocalización:
+   - `init()` invoca `setupGeolocation()` antes de comprobar/restaurar la sesión.
+   - `setupGeolocation()` inicia `navigator.geolocation.watchPosition()` sin conservar el watch ID ni detenerlo al cerrar sesión, cambiar de usuario o finalizar la orden.
+   - `checkArrivalStatus()` envía ubicación al backend siempre que existe usuario, incluso sin orden activa; la detección de llegada usa `AppState.activeOrder` local.
+   - La salida de un radio durante pruebas puede cambiar automáticamente el estado a `Instalación completada`; no constituye evidencia suficiente de cierre técnico.
+   - Hallazgo relacionado con F-40; no se modificó código.
+
+2. Estados y OI/OT:
+   - `markStatus()` llama directamente a `updateOrderStatus` y muestra notificación al recibir `success`.
+   - La lista general conserva un botón `Finalizar` para estados `En Camino`, `Llegó` y `Vehículo recibido`, aunque existe un formulario de entrega separado.
+   - `handleUpdateOrderStatus()` escribe el estado recibido sin validar transición, actor autenticado, rol, sector, tipo de trabajo ni precondiciones.
+   - El handler añade eventos a `Historial_Estados` sin ID de evento ni clave idempotente; el fallo de escritura del historial se captura y no invalida el cambio de estado.
+   - El mismo handler ejecuta reprogramación y registro de rendimiento al recibir `Finalizada` o `Instalación completada`, incluso si se repite la misma transición.
+   - `handleSaveVehicleReception()` crea la recepción, llama a `handleUpdateOrderStatus()` sin comprobar el resultado y puede devolver éxito aunque falle la sincronización secundaria de OT.
+   - `handleCreateOT()` incrementa el contador antes de revisar si ya existe una OT para la OI; después actualiza la OI a `Vehículo recibido` sin comprobar el resultado.
+   - `handleSaveOTDetails()` acepta cualquier clave de encabezado en `updates`; no hay lista permitida de campos ni autorización en ese handler.
+   - El formulario de entrega envía firma y fecha a `updateOrderStatus`, que persiste la firma en OI; el campo de entrega canónico propuesto está en OT.
+   - `doPost` sí usa `LockService.getScriptLock()` para las acciones salvo `getTechnicalConsultation`; este lock existe en el deployment monolítico actual y no resuelve idempotencia ni coordinación entre futuros deployments.
+
+3. Consumidores y efectos:
+   - `handleGetOrders()` ejecuta expiración de borradores y cálculo de retrasos como efectos laterales de lectura; devuelve todas las órdenes sin filtrar actor/sector en el handler.
+   - `handleLunchAndRescheduling()` puede reasignar técnicos o cambiar horarios y escribe eventos de historial con estado anterior/nuevo iguales, además de notificaciones.
+   - `handleLogPerformance()` agrega filas a `Log_Rendimiento` sin deduplicación visible por OI/OT/hito.
+   - El reporte de horas extras toma rol y sector desde `requestorUsername` recibido por payload y lee eventos por índices fijos; la trazabilidad/orden y timezone requieren corrección.
+   - El frontend mantiene filtros sectoriales y selección de orden activa; no sustituyen autorización ni aislamiento en backend.
+
+4. Usuarios:
+   - GOS_CORE mantiene acceso a la hoja `Users` del Spreadsheet GPSpedia para listado, rol, CRUD y cambio/verificación de contraseñas.
+   - El backend recibe `requestorUsername` desde el cliente para resolver rol/sector.
+   - `hashPassword()` usa SHA-256 sin salt y `verifyPassword()` acepta comparación en texto plano.
+   - Estos hallazgos ya están registrados como H-61/H-66 y GOS-RV-040/GOS-RV-045; no duplicarlos. La migración continúa bloqueada por F-33 y pruebas de autenticación.
+
+## Restricciones que deben conservarse
+- Trabajar únicamente en `v1_work`; nunca modificar `main`.
+- No iniciar implementación funcional mientras Gate 0/F-33 siga abierto.
+- No afirmar pruebas runtime de Apps Script, Google Sheets, Drive o móvil que no se hayan ejecutado.
+- GPSpedia/CATALOG permanece read-only; no modificar su código, hojas ni datos.
+- No registrar enlaces ni IDs de Google Drive/Sheets en documentación.
+- Ocho servicios GOS independientes y router central; no introducir validaciones servicio-a-servicio repetitivas.
+- No introducir seguimiento permanente ni métricas/alertas punitivas; la geolocalización debe ser contextual, transparente y ligada a una orden activa.
+- Mantener registro de auditoría, tareas, ChangesLogs y checkpoint; no borrar hallazgos históricos.
+
+## Próximo paso exacto
+1. Completar el protocolo de lectura documental de la sesión, siguiendo el orden de `Instrucciones.md`, incluyendo checkpoint, plan, tareas, auditoría, instrucciones históricas, arquitectura, ChangesLogs y expedientes aplicables.
+2. Completar el inventario de consumidores de estados OI/OT: dashboard, agenda, portal/QR, notificaciones, reportes, horas extra, métricas, geocerca, reprogramación y recepción.
+3. Completar la matriz de roles/acciones y las llamadas de lectura/escritura de usuarios.
+4. Registrar hallazgos nuevos en `Auditoria.txt` y convertirlos en tareas no duplicadas en `tareas_pendientes.txt`.
+5. Continuar el cierre de Gate 0 y F-33. Solo después preparar pruebas mock y una implementación específica con investigación, respaldo y Code Review.
+
+## Pruebas de esta sesión
+- Comparación GitHub `main...v1_work`: 386 ahead / 0 behind.
+- Comparación de `1f089e1` contra `v1_work`: identical.
+- Inspección estática de funciones y flujos en `main.js` y `services/gos/gos-core.js`.
+- No se ejecutaron pruebas unitarias, navegador, Apps Script, Spreadsheet, Drive ni despliegues.
