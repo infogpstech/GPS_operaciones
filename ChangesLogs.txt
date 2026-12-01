@@ -1003,3 +1003,9 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Registrados H-104 a H-108/GOS-RV-082 a GOS-RV-086: filtros sectoriales ausentes en handlers de listados, datos de órdenes filtrados solo en cliente, caché IndexedDB no segmentada, sesión basada en localStorage, y sinks innerHTML con datos dinámicos.
 - Detectado riesgo adicional en selector de técnico: score no determina la selección y fallback no garantiza elegibilidad.
 - Solo documentación; sin cambios funcionales ni pruebas/deployments.
+
+
+## [2026-12-01] — Auditoría de autorización por acción
+- Creado auditoria_autorizacion_acciones_GOS_2026-12-01.md.
+- Registrados H-109 a H-116/GOS-RV-087 a GOS-RV-094 para dispatcher, contraseña, OT, agenda, indisponibilidad, firmas, métricas, ubicaciones y reasignación.
+- Solo documentación; sin cambios funcionales ni ejecución de pruebas/deployments.
