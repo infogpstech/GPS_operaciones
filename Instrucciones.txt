@@ -209,3 +209,11 @@ SOLICITUD DE CONTINUIDAD — GOS-DATA-51 (2026-12-01)
 Continua
 ================================================================================
 Registro: avanzar automáticamente con la siguiente tarea de caracterización de integridad OT; ejecutar handler real solo en harness aislado, no modificar producción ni acceder a datos reales por Gate 0/F-33. Resolver fallos de CI revisando causa y preservando assertions.
+
+
+================================================================================
+SOLICITUD DE CONTINUIDAD — GOS-DATA-52 (2026-12-01)
+================================================================================
+Continua
+================================================================================
+Registro: ampliar la verificación runtime de integridad de historial con harness aislado y datos sintéticos, sin alterar producción ni usar servicios Google reales mientras Gate 0/F-33 esté bloqueado.
