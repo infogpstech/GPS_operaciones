@@ -1618,3 +1618,11 @@ INVENTARIO PRELIMINAR DE SINKS innerHTML (2026-12-01)
 ================================================================================
 Creado inventario_sinks_innerHTML_XSS_GOS_2026-12-01.md. En main.js se localizaron 106 asignaciones innerHTML; conteo incluye contenido estático y dinámico, por lo que no se declara que todas sean vulnerables. Se identificaron candidatos de datos backend en autocompletado de ubicaciones/clientes/vehículos, historial, listados y mensajes de error. Portal ya tiene riesgo confirmado. Se requiere clasificación contextual por origen, escape y tipo de atributo antes de corrección global. Sin cambios funcionales ni pruebas de navegador.
 ================================================================================
+
+
+================================================================================
+NORMA OPERATIVA REGISTRADA — PRUEBAS BETA Y CONTINUIDAD ANTE BLOQUEOS (2026-12-01)
+================================================================================
+Se incorpora la instrucción del usuario: toda prueba que requiera deployment de servicios Apps Script debe planificarse y registrarse en pruebas_beta.md. La clasificación IMPLEMENTADA requiere pruebas locales aplicables aprobadas, comparación manual contra respaldo íntegro y Code Review aprobado; cuando además exista requisito de deployment, se mantiene la distinción entre implementación validada localmente y certificación Beta pendiente. Los fallos de GitHub Actions, CLI o Node.js deben investigarse y sortearse mediante alternativas seguras, sin reducir controles ni calidad. Si no hay alternativa segura, documentar el bloqueo y continuar actividades independientes.
+Se creó pruebas_beta.md con reglas, plantilla y nueve casos de planificación vinculados a Gate 0/F-33. No se desplegó ningún servicio ni se ejecutó una prueba Beta; los casos permanecen PENDIENTES. No se alteró código funcional.
+================================================================================
