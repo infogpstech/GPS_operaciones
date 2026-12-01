@@ -657,3 +657,13 @@ GOS-DATA-48 — REVISIÓN DE USUARIOS/SECTORES (2026-12-01)
 - Test mock: usernames duplicados normalizados (ambigüedad), sector inactivo, username vacío y caracterización de posiciones esperadas de columnas en delete.
 - Hallazgos estáticos, no runtime; no modifica código productivo, datos reales ni deployment. CI pendiente.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-49 — OT DETAILS E HISTORIAL DE RECEPCIONES (2026-12-01)
+================================================================================
+- Lectura estática: handleGetOTDetails usa condición OR entre otId y oiId y retorna primera fila; no expone cardinalidad múltiple ni verifica concordancia cuando ambos selectores llegan.
+- Lectura estática: handleGetVehicleHistory asigna orderFotosMap[OrdenID] por cada recepción; múltiples filas para la misma orden dejan solo la última foto en el mapa.
+- Test sintético DATA-49 modela OT exacta, lookup OI ambiguo, contradicción, OT ID duplicado y colección de fotos de recepciones múltiples/aislamiento por orden.
+- No se cambió backend; CI no confirmada; no se toca Gate 0/F-33.
+================================================================================
