@@ -20,7 +20,7 @@
 | Historial_Viajes_Especiales | GOS-Dispatch | ID, Fecha, Técnico, Tipo Viaje, Destino, OrdenID | PK candidata ID; FK OrdenID→Ordenes.ID según evento | Destino/técnico son datos operativos. |
 | Tecnicos | GOS-Dispatch | ID, Nombre, Lat, Lng, UltimaAct, Sector | PK candidata ID; Sector→Sectores.Nombre textual | Ubicación/timestamp sensibles; FK no aplicada. |
 | Usuarios_Sectores | GOS-Admin | Usuario, Sector, Estado | Sin PK; candidatos Usuario→Users.username y Sector→Sectores.Nombre | Identidad textual; IDs estables/cardinalidad no definidos. |
-| Users (externa GPSpedia) | GOS-Admin (propuesta futura) | A: ID, B: username, C: password hash, D: privilegios, E: teléfono, F: correo, G: nombre completo, H: vacío/desconocido | A data.length-derived; B username | Recurso externo; headers reales/H no verificados. No leer/exportar/escribir sin autorización. |
+| Users (hoja GPSPEDIA externa) | GOS-Admin (propuesta futura) | A: ID, B: username, C: password hash, D: privilegios, E: teléfono, F: correo, G: nombre completo, H: vacío/desconocido | A data.length-derived; B username | Recurso externo; headers reales/H no verificados. No leer/exportar/escribir sin autorización. |
 | Configuracion | GOS-Admin | Categoría, Clave, Valor, Estado | Sin PK; Clave candidata única | Mezcla parámetros y contadores; valor depende de clave. |
 | Sectores | GOS-Admin | ID, Nombre, Estado | PK candidata ID; Nombre candidata única | Seeds demostrativos; no aplicar en producción. |
 | Roles | GOS-Admin | ID, Nombre, Nivel, Estado | PK candidata ID; Nombre candidata única | Catálogo funcional de interfaz; no autorización backend. |
@@ -63,3 +63,18 @@
 9. Mantener las cuatro entidades candidatas fuera del esquema hasta aprobación.
 
 **Dictamen:** 28 tablas inventariadas; campos y claves son evidencia/candidatos, no contrato. Gate 0/F-33 permanece BLOQUEADO.
+
+## Recursos auxiliares fuera del inventario de 28
+
+| Recurso | Evidencia | Estado |
+|---|---|---|
+| Usuarios (hoja local GOS) | handleLockSlot usa findOrCreateSheet("Usuarios") y espera Nombre_Usuario/Sector; no aparece en initializeSystem ni en el catálogo de 28 | Recurso auxiliar no registrado. DATA-84 caracteriza su creación y fallback de sector. No se incorpora al conteo de 28 hasta definir si es tabla real o residuo legacy. |
+| Hojas auxiliares dinámicas | El wrapper puede crear hojas adicionales según nombre dinámico | No inventariadas; búsqueda global en archivos/servicios restante antes de certificar el catálogo. |
+
+## Reconciliación de nombres y conteos
+
+- El registro contiene 28 tablas actuales. Los encabezados Roles y Permisos se separan, aunque el catálogo preliminar los agrupa como “Roles / Permisos”.
+- Users se conserva como hoja externa GPSPEDIA; el nombre difiere solo por etiqueta entre artefactos.
+- “Otras tablas dinámicas” del catálogo es una categoría agregada, no una tabla individual.
+- Las cuatro entidades candidatas (Credenciales, Archivos, Reservas, EventosRecepcion) se listan fuera de las 28.
+- La hoja local Usuarios se documenta como recurso auxiliar no registrado; no se confunde con Users externo.

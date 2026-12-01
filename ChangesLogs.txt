@@ -578,3 +578,7 @@
 
 [2026-12-01] — GOS-DATA-82/83
 - Paquete de decisiones contractuales preliminares y SchemaRegistry borrador (28 tablas + 4 entidades candidatas) creados. No se aplican decisiones ni se modifican recursos reales.
+
+
+[2026-12-01] — cierre GOS-DATA-83 / inicio DATA-84
+- SchemaRegistry reconciliado con catálogo/matriz: 28 tablas + 4 candidatas; recurso local Usuarios identificado como auxiliar no registrado. Nueva auditoría de lockSlot y fallback sector.

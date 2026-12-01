@@ -546,3 +546,11 @@
 - DATA-82 documenta 15 decisiones contractuales preliminares; ninguna aprobada.
 - DATA-83 crea borrador SchemaRegistry con 28 tablas actuales y 4 entidades candidatas. Tipos, constraints, retención y esquema live siguen pendientes.
 - No se modificó producción ni se accedió a datos externos; roles/visibilidad en frontend según normativa.
+
+
+## GOS-DATA-83 — SchemaRegistry revisado
+- 28 tablas actuales y 4 entidades candidatas; reconciliados nombres y recurso auxiliar local Usuarios fuera del catálogo.
+- No es contrato aprobado ni esquema live. Tipos, constraints, retención y relaciones siguen pendientes.
+
+## GOS-DATA-84 — siguiente
+- Caracterizar lockSlot creando hoja Usuarios y aplicando sector fallback cuando no existe relación de usuario.

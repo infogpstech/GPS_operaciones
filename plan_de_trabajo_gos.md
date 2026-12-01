@@ -692,3 +692,8 @@ Añadir/ejecutar tests aislados con mocks de SpreadsheetApp, DriveApp, LockServi
 - DATA-83: SchemaRegistry preliminar con 28 tablas actuales y 4 entidades candidatas. Campos no verificados permanecen marcados como pendientes.
 - No se exportan datos reales, no se escribe en CATALOG/GPSpedia, no se crean tablas/seeds y no se modifica producción.
 - Siguiente: revisar integridad del SchemaRegistry contra catálogo/matriz y completar columnas dinámicas/posicionales.
+
+
+## Actualización 2026-12-01 — DATA-83/84
+- SchemaRegistry preliminar revisado: 28 tablas actuales, 4 candidatas; Usuarios local es recurso auxiliar no registrado referenciado por lockSlot.
+- DATA-84 caracteriza el efecto de lockSlot: creación de Usuarios y fallback de sector. Sin RBAC servidor ni cambios productivos.

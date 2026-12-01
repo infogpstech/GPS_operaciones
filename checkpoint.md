@@ -886,3 +886,14 @@
 - 28 tablas actuales + 4 entidades candidatas. Headers observados separados de supuestos; PK/FK/UK, tipos, nullability y retención no están aprobados.
 - Users permanece externo; no se exportaron ni modificaron datos. No se aplican seeds ni se crean hojas.
 - Siguiente: revisión de integridad contra catálogo/matriz, completar columnas dinámicas/posicionales y registrar discrepancias.
+
+
+## GOS-DATA-83 — revisión de integridad cerrada
+- SchemaRegistry comparado contra catálogo y matriz: 28 tablas actuales; 4 entidades candidatas separadas.
+- Reconciliados nombres agrupados Roles/Permisos, etiqueta Users externo y categoría Otras tablas dinámicas.
+- Recurso local Usuarios de lockSlot detectado fuera del catálogo; se documenta como auxiliar no registrado.
+- Tipos/nullability/constraints/retención y headers live siguen sin aprobar. No se modifica producción.
+
+## GOS-DATA-84 — auditoría inicial
+- handleLockSlot crea Usuarios si falta, espera Nombre_Usuario/Sector y usa fallback San Pedro Sula cuando no encuentra usuario; luego persiste lock en Ordenes.
+- Expediente: auditoria_lockSlot_Usuarios_local_GOS_DATA84_2026-12-01.md. Siguiente: test runtime aislado.

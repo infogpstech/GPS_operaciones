@@ -3644,3 +3644,21 @@ Inventario: 28 tablas actuales y 4 entidades candidatas. Headers observados dife
 Restricciones: sin datos reales, sin CATALOG/GPSpedia, sin creación de tablas/seeds ni cambios productivos.
 Siguiente: reconciliar entradas con catálogo/matriz y completar columnas dinámicas/posicionales.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-83 — SCHEMAREGISTRY PRELIMINAR REVISADO Y CERRADO (2026-12-01)
+================================================================================
+Estado: COMPLETADA COMO INVENTARIO PRELIMINAR; NO ES CONTRATO APROBADO.
+Archivo: schema_registry_preliminar_GOS_F33_2026-12-01.md.
+- 28 tablas actuales y 4 entidades candidatas fuera del inventario.
+- Reconciliadas etiquetas Roles/Permisos, Users externo y categoría Otras tablas dinámicas.
+- Detectado recurso local Usuarios de lockSlot, separado como auxiliar no registrado.
+- Tipos/nullability/PK/FK/UK/retención y headers live siguen pendientes.
+
+GOS-DATA-84 — AUDITORÍA INICIAL lockSlot/Usuarios
+================================================================================
+Estado: AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.
+Expediente: auditoria_lockSlot_Usuarios_local_GOS_DATA84_2026-12-01.md.
+Caracterizar creación de Usuarios y fallback San Pedro Sula cuando no hay relación de usuario-sector. No cambiar producción ni añadir RBAC servidor.
+================================================================================
