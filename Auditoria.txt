@@ -797,3 +797,9 @@ GOS-DATA-57 — OT DUPLICADA (2026-12-01)
 - La asignación del ID REC ocurre antes de serializar campos; BigInt causa excepción, deja contador incrementado y no crea fila.
 - Evidencia: auditoria_serializacion_recepcion_fallo_parcial_GOS_DATA59_2026-12-01.md.
 - CI 46765234748 SUCCESS, 140/140 PASS. Hallazgo caracterizado, no corregido.
+
+
+## GOS-DATA-60 — Fallo de escritura appendRow en recepción
+- appendRow fallido después de reservar ID REC deja contador incrementado; no se guarda recepción ni se actualiza estado OI y la excepción se propaga.
+- Evidencia: auditoria_fallo_append_recepcion_GOS_DATA60_2026-12-01.md.
+- CI final 46765455502 SUCCESS, 141/141 PASS. La primera ejecución falló por una expectativa errónea sobre el número de filas de una hoja vacía; se corrigió solo el assert del test.
