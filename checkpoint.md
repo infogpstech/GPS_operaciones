@@ -1588,3 +1588,10 @@ Las versiones previas íntegras se conservan como blobs Git en el HEAD padre c63
 - Se registró el avance en Auditoria.txt, tareas_pendientes.txt, ChangesLogs.txt, contexto_personal_GOS.md y matriz_trazabilidad_revalidacion_GOS_2026-11-30.md.
 - **Estado:** documental/estático; no se modificó código funcional, no se ejecutaron tests, no se efectuaron writes reales de Google Sheets/Drive ni despliegues. F-33/Gate 0 continúa bloqueado.
 - **Siguiente paso:** cerrar inventario y contratos de F-33, localizar y reconciliar cada consumidor posicional y cada seed/configuración, y construir harness de mocks con pruebas de idempotencia, recuperación, relaciones y backups. Continuar auditoría sin avanzar a escritura real.
+
+
+## Continuidad — revalidación dirigida bootstrap F-33 (2026-12-01)
+- Revisión de `services/gos/gos-core.js`: initializeSystem parcial, creación dispersa, seeds en múltiples tablas, header map sin detectar colisiones/encabezados vacíos, contador ID sin comprobación final en destino, bootstrap condicionado a Configuración vacía y consumidores posicionales de usuarios/fuente externa.
+- Hallazgos añadidos a Auditoria.txt, tareas_pendientes.txt, ChangesLogs.txt, matriz de trazabilidad y contexto GOS; asociados a F-33 y GOS-RV-040/045 sin duplicación.
+- No se alteró código funcional ni se ejecutaron tests/runtime. F-33/Gate 0 continúa abierto.
+- Siguiente: auditar contrato/consumidores del resto de tablas (incluidas escrituras, relaciones y seeds), reconciliar con matriz F-33 y avanzar a harness aislado; no activar recursos reales.
