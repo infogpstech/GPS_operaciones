@@ -1207,3 +1207,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## [2026-12-01] — GOS-RV-052 headers confirmados
 - CI inicial 46700140973: 37/38 por fixture null normalizado; corregido. CI confirmatorio 46700338122: 38/38 PASS. Code Review aprobado, test-only.
+
+
+## [2026-12-01] — F33-SEED-05 Usuarios_Sectores
+- Test mock añadido para documentar inserción automática de tres relaciones demostrativas en hoja vacía. CI/Review pendientes; sin cambios productivos.

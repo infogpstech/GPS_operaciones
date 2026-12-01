@@ -2127,3 +2127,12 @@ GOS-RV-052 — RESULTADO CI Y CODE REVIEW (2026-12-01)
 - Code Review aprobado: diff final limitado al valor del fixture y documentación; no cambia getHeaderMap ni código productivo.
 - El test confirma el comportamiento de header numérico en el mock; no caracteriza nulos reales de Google Sheets.
 ================================================================================
+
+
+================================================================================
+F33-SEED-05 — AUDITORÍA DE SEMILLAS DEMOSTRATIVAS USUARIOS_SECTORES (2026-12-01)
+================================================================================
+- initializeSystem (gos-core.js 189-198) inserta tres relaciones predefinidas cuando Usuarios_Sectores está vacía: tecnico/San Pedro Sula, tecnico_exterior/Tegucigalpa y supervisor/La Ceiba.
+- El bootstrap no distingue entorno de prueba/producción ni verifica que existan esos usuarios; esto puede crear relaciones huérfanas o conceder asociación sectorial no respaldada por identidad real.
+- Test mock añadido para fijar el comportamiento. Respaldo del test: blob 1c016391eb3f1356997a8eec19a05294c1e5f3ae. CI/Code Review pendientes. Sin cambios productivos.
+================================================================================

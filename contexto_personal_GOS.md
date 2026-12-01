@@ -356,3 +356,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## GOS-RV-052 — headers confirmados (2026-12-01)
 - CI run 46700338122: 38/38 PASS tras corregir fixture. Code Review aprobado; se caracteriza last-wins y trim sobre número, solo mock.
+
+
+## F33-SEED-05 — Usuarios_Sectores (2026-12-01)
+- Test caracteriza inserción de tres relaciones usuario-sector demostrativas en bootstrap. CI/Review pendientes; riesgo de relaciones huérfanas/ownership.

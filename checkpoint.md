@@ -2217,3 +2217,8 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - El guard de headers duplicados confirma que prevalece el último índice; el de valor numérico confirma excepción al ejecutar trim.
 - CI previo 46700140973 falló 37/38 por fixture null normalizado a ''. Se registró y corrigió a número 7.
 - Code Review aprobado, sin cambios productivos. Gate 0/F-33 permanece bloqueado.
+
+
+## Implementación — F33-SEED-05 relaciones demostrativas
+- Test añadido: initializeSystem agrega tres mappings de usuario-sector predeterminados a hoja vacía.
+- Respaldo del test: blob 1c016391eb3f1356997a8eec19a05294c1e5f3ae. CI/Review pendientes; se trata como riesgo de contaminación de datos, no como comportamiento aceptado.

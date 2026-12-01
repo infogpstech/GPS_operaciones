@@ -315,3 +315,15 @@ test('runtime characterization: getHeaderMap throws when a header cell is not a 
   sheet.appendRow(['ID', 7, 'Estado']);
   assert.throws(() => env.context.getHeaderMap(sheet), /trim/);
 });
+
+test('runtime characterization: initializeSystem inserts demonstration user-sector mappings into an empty sheet', () => {
+  const env = createAppsScriptEnvironment(core);
+  const result = env.context.initializeSystem();
+  const mappings = env.gos.getSheetByName('Usuarios_Sectores');
+  assert.equal(result.status, 'success');
+  assert.deepEqual(mappings.rows.slice(1), [
+    ['tecnico', 'San Pedro Sula', 'Activo'],
+    ['tecnico_exterior', 'Tegucigalpa', 'Activo'],
+    ['supervisor', 'La Ceiba', 'Activo']
+  ]);
+});
