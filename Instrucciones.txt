@@ -5719,3 +5719,10 @@ CONTINUIDAD AUTORIZADA — GUARD ESTÁTICO DE EXCLUSIÓN LOCKSERVICE (2026-12-01
 ================================================================================
 Añadir una prueba estática que proteja la regla actual de doPost: únicamente getTechnicalConsultation está excluida de la adquisición global de ScriptLock. Evitar que futuras optimizaciones excluyan indiscriminadamente acciones GET sin auditar sus efectos laterales. No modificar backend ni cambiar la política existente.
 ================================================================================
+
+
+================================================================================
+CODE REVIEW — CORRECCIÓN OBLIGATORIA DEL GUARD REGEX (2026-12-01)
+================================================================================
+La prueba GOS-RV-051 falló en CI (run 46696946465, 30/31 PASS) porque la expresión regular se escribió con doble escape literal y no reconoció la condición fuente correcta. Se reinicia el ciclo desde auditoría: corregir el patrón de test conservando el criterio estricto; no modificar el handler ni relajar el número de exclusiones. Volver a comparar con respaldo, ejecutar CI y revisar el nuevo diff.
+================================================================================

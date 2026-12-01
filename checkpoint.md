@@ -2110,3 +2110,9 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Añadido test en tests/gos/static-audit.test.js para proteger la única exclusión explícita de ScriptLock.
 - Respaldo del archivo: blob a8e0d592592fa3792391b524d17ecc1d08909f94; cambio acotado a un test al final.
 - CI/Code Review pendientes; no se modifica el handler.
+
+
+## Code Review bloqueante — GOS-RV-051 regex (2026-12-01)
+- CI run 46696946465: FAILURE, 30/31 PASS; falla el guard estático por doble escape de la expresión regular.
+- El código productivo no fue modificado; la condición fuente examinada sí coincide con la política prevista.
+- Se registra observación bloqueante de prueba; debe corregirse y repetir ciclo completo, diff y CI antes de aceptar GOS-RV-051.

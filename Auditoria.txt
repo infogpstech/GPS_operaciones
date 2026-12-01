@@ -1976,3 +1976,16 @@ GOS-RV-051 — IMPLEMENTACIÓN DEL GUARD ESTÁTICO LOCKSERVICE (2026-12-01)
 - Solo se modifica tests/gos/static-audit.test.js; el backend productivo permanece intacto.
 - Respaldo del archivo: blob a8e0d592592fa3792391b524d17ecc1d08909f94. CI/Code Review pendientes.
 ================================================================================
+
+
+================================================================================
+GOS-RV-051 — HALLAZGO DE CODE REVIEW: REGEX DOBLEMENTE ESCAPADA (2026-12-01)
+================================================================================
+- Archivo: tests/gos/static-audit.test.js, prueba "only getTechnicalConsultation is excluded from ScriptLock".
+- Evidencia: CI run 46696946465 falló 30/31; el regex compilado esperaba barras invertidas literales (\\s) y no espacios del código fuente.
+- Causa: doble escape al generar el archivo; la condición real de doPost es correcta y no se modificó.
+- Riesgo: guard falso negativo/positivo; la prueba no verificaba el contrato pretendido.
+- Corrección: usar regex literal con escape simple (\s, \(), mantener el conteo exacto de una sola condición request.action !==.
+- Alcance: test estático y registros; no tocar services/gos/gos-core.js.
+- Respaldo: HEAD 7ddc2789a9bc07c2112de6c9b6d20e7710c727d5; conservar blob original del test antes de la corrección.
+================================================================================

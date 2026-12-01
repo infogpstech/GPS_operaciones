@@ -1762,3 +1762,8 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 - [EN IMPLEMENTACIÓN] Añadir test estático que exige que la única acción excluida de waitLock sea getTechnicalConsultation y evita exclusiones genéricas por método/nombre GET.
 - No modificar la condición productiva ni ampliar excepciones.
 - Aceptación: CI, Code Review y comparación con respaldo. No demuestra concurrencia real ni sustituye el inventario de efectos laterales de cada handler.
+
+
+[ GOS-RV-051 — CORRECCIÓN CODE REVIEW REGEX ]
+- [PENDIENTE] Corregir el doble escape en tests/gos/static-audit.test.js. El CI run 46696946465 falló 30/31 por el patrón de test, no por la condición productiva.
+- Reiniciar ciclo normativo: auditoría, respaldo, cambio acotado, comparación, CI y Code Review.
