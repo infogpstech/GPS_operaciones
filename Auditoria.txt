@@ -685,3 +685,13 @@ CORRECCIÓN CI DATA-48 — 2026-12-01
 - Las ejecuciones del commit DATA-48 fallaron en dos casos por error de forma de retorno del helper: devolvía string ('ambiguous'/'missing') en vez de objeto {status: ...}. Las assertions estaban correctas.
 - Se corrigió solo el helper; no se cambiaron ni eliminaron assertions. Commit 35f4c7011d81f3399145df5ee72e5a87d1d9b871. CI de corrección pendiente de consulta.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-51 — COLISIONES OT CONFIRMADAS EN HARNESS (2026-12-01)
+================================================================================
+- La revisión runtime de handleCreateOT confirma que el ID automático se genera desde Configuracion y se añade sin validar unicidad global. El chequeo posterior solo busca la misma OI.
+- Contador atrasado y base inválida que cae al fallback 1000 producen colisión real en el harness con dos OIs distintas.
+- Pruebas runtime aisladas en tests/gos/data51-ot-runtime-collision.test.js. No se alteró producción ni se accedió a datos reales.
+- Gate 0/F-33 permanece bloqueado; CI pendiente.
+================================================================================
