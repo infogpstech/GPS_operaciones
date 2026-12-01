@@ -508,3 +508,12 @@
 - DATA-58 quedó incluida en el mismo baseline de 140 pruebas; su CI 46765094969 SUCCESS.
 - Solo test/documentación; sin cambios productivos ni acceso a servicios reales. Gate 0/F-33 bloqueado.
 - Siguiente: DATA-60 — caracterizar qué ocurre si falla la escritura appendRow después de serializar, para delimitar la ventana de efectos parciales de la recepción.
+
+
+## GOS-DATA-60 — fallo de appendRow en recepción (2026-12-01)
+- Test inicial: 184252bda9233f6953ba5fd3a60d49109fb9a9a5; CI inicial 46765363623 falló por expectativa incorrecta del mock: hoja recién creada sin encabezados reporta 0 filas, no 1. No fue fallo del handler.
+- Corrección exclusiva de expectativa en test: 3736649223233b22834ec81b518cd9da8e4f47a4.
+- Expediente: auditoria_fallo_append_recepcion_GOS_DATA60_2026-12-01.md; commit c5dd27121393c7e593caf3f2f84571c35f395c17.
+- CI final 46765455502 SUCCESS: 141/141 PASS, 0 FAIL. Test confirma excepción de appendRow, contador REC consumido, sin fila ni cambio de estado OI.
+- Solo test/documentación; sin cambios productivos, mocks, datos reales ni despliegue. Gate 0/F-33 bloqueado.
+- Siguiente: DATA-61 — revisar errores en el registro de auditoría de éxito y la consistencia de la respuesta tras persistencia de recepción.
