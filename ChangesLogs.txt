@@ -243,3 +243,8 @@
 ## [2026-12-01] — GOS-DATA-45 matriz mock
 - Matriz de aceptación pre-gate y test de selector contradictorio/ambiguo.
 - Sin cambio productivo, datos reales, bootstrap o deployment. CI pendiente.
+
+
+## [2026-12-01] — GOS-DATA-46
+- Añadida revisión sintética independiente de selectores (tests/gos/data46-selector-model-review.test.js) para comprobar consistencia de OT/OI, cardinalidad y casos explícitos de error.
+- No se modifican producción ni datos reales. CI queda pendiente de verificación.
