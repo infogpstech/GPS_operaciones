@@ -358,3 +358,46 @@ Criterios de aceptación:
 - Code Review manual APROBADO: cambios limitados a tres pruebas mock y documentación; el segundo commit solo cambia el assert 3→2 tras comprobar la creación de Auditoria sin encabezados. No se modificaron handlers, frontend ni harness.
 - Comparación contra respaldo íntegro 0a5c425ccfec325b38ab2910100a572727955632: las únicas líneas de prueba añadidas son tres escenarios de caracterización; el ajuste de expectativa es el único cambio posterior en el bloque de prueba. Archivos de mocks sin cambios.
 - GOS-DATA-32 queda CARACTERIZADA Y VALIDADA LOCALMENTE. No hubo pruebas Beta, acceso a Sheets/Drive operativos ni despliegue Apps Script. Los riesgos productivos permanecen pendientes de diseño/implementación F-33.
+
+
+================================================================================
+AUDITORÍA GOS-DATA-33 — CONTRATOS QUERY/COMMAND (2026-12-01)
+================================================================================
+Alcance: diseño estático de getOrders, getAgendaConfig, getOvertimeReport y getOrCreateOrderFolder. No se modificó producción ni se ejecutaron operaciones reales.
+
+Línea base:
+- Rama de trabajo: v1_work. Rama protegida main sin cambios.
+- Expediente: diseno_contratos_query_command_GOS_DATA33_2026-12-01.md.
+- El commit de cierre documental previo fbeb69b833f88fe38b4c5ab5e0994ae2ef5e84a2 existe; Pages run 46732214102 terminó en SUCCESS en sus tres jobs.
+- Se inspeccionaron handlers, router, consumidores main.js, routeAction, mocks y documentos F-33/ownership.
+
+Hallazgos confirmados:
+1. getOrders: 13 llamadas frontend. Ejecuta expiración y evaluación de retrasos antes de devolver datos; ambas rutinas pueden escribir Ordenes/Historial_Estados y la segunda genera Notificaciones. Todas las acciones salvo getTechnicalConsultation adquieren actualmente el ScriptLock global de doPost, por lo que las consultas quedan serializadas.
+2. H-130 — segundo invocador de expiración: checkAndExpireDrafts también se llama desde handleLockSlot. Separar el mantenimiento de getOrders no debe romper la expiración previa a la reserva/bloqueo temporal. La rutina debe reutilizarse internamente sin llamada HTTP adicional ni lock anidado en el monolito; en la topología objetivo, Orders conserva la propiedad de las órdenes.
+3. getAgendaConfig: no se encontró llamada literal en main.js. Llama a handleGetSystemConfig, que puede crear Configuracion, insertar defaults y ejecutar initializeSystem, incluyendo seeds. No se conocen clientes externos.
+4. H-131 — FindOrCreate desde consultas: findOrCreateSheet crea pestañas ausentes. getOrders, handleGetSystemConfig y getOvertimeReport lo usan en rutas nominalmente de lectura; getOrCreateOrderFolder llega a handleGetSystemConfig indirectamente. Los lectores puros futuros no deberán crear hojas ni reparar estructura.
+5. getOvertimeReport: una llamada frontend. Calcula y persiste Reporte_Horas_Extras en el mismo handler; el catch de persistencia permite devolver success pese a un error de escritura. La consulta futura será de cálculo puro y la persistencia un comando separado.
+6. getOrCreateOrderFolder: una llamada desde openDrive. Es un comando que crea/recupera jerarquía Drive y registra Auditoria en cada petición. Su dependencia de handleGetSystemConfig puede disparar bootstrap. La recuperación actual no repara subcarpetas si la carpeta principal ya existe.
+7. getSystemConfig es una dependencia lateral que también puede inicializar; su separación general queda fuera de GOS-DATA-33 y requiere tarea propia.
+8. La auditoría estática de triggers no encontró definiciones temporizadas en el árbol, pero no inspeccionó triggers instalables configurados en los proyectos Apps Script reales. No se puede definir frecuencia ni asegurar automatismo.
+9. La matriz de ownership reserva Ordenes/Historial_Estados a GOS-Orders, Reporte_Horas_Extras a GOS-Reports, carpetas/metadata a GOS-Files y configuración/notificaciones centrales a GOS-Admin. No hay evidencia de que los ocho deployments ya estén creados.
+10. El inicializador actual contiene semillas demostrativas de Usuarios_Sectores. No se debe ejecutar en producción hasta que F-33 defina y valide seeds permitidas.
+
+Decisiones de diseño:
+- Separar consultas canónicas listOrders, readAgendaConfig y calculateOvertimeReport de comandos expireDrafts, evaluateJobDelays, initializeSystem, persistOvertimeReport y ensureOrderFolder.
+- Tratar getOrCreateOrderFolder como comando mal nombrado.
+- Mantener adaptadores legacy y contratos actuales hasta completar inventario de consumidores externos; no retirar acciones por falta de llamadas literales en main.js.
+- Aplicar claves idempotentes por entidad/evento/periodo, reconciliación de estados parciales y locks solo en comandos.
+- No afirmar atomicidad distribuida; se requiere definir outbox/registro durable para notificaciones Orders→Admin.
+- Consultas puras no deben usar FindOrCreate. Errores de esquema/inicialización deben ser explícitos.
+- La migración queda condicionada a Gate 0/F-33, pruebas aisladas y aprobación de ownership.
+
+Verificación:
+- Diseño documentado y revisado manualmente.
+- No se cambió gos-core.js, main.js, Utilidades/api-config.js, tests ni mocks.
+- No se ejecutaron pruebas CI nuevas para esta tarea documental; el workflow está limitado a cambios en código/tests/package/workflow y no se activa por estos documentos.
+- No se realizaron pruebas Beta, llamadas a Apps Script ni operaciones reales de Sheets/Drive.
+- main permanece intacta.
+
+Dictamen: GOS-DATA-33 DISEÑO COMPLETADO. IMPLEMENTACIÓN BLOQUEADA POR GATE 0/F-33.
+================================================================================
