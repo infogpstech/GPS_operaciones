@@ -388,3 +388,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## F33-CONFIG-09/10 — valores duplicados y estado (2026-12-01)
 - Tests mock añadidos para comportamiento de claves duplicadas con valor vacío y filtro de filas inactivas. CI/Review pendientes.
+
+
+## F33-CONFIG-09/10 — verificado (2026-12-01)
+- CI run 46702273135: 44/44 PASS; Code Review aprobado. Solo mock/tests; valores falsy duplicados y filtro de estado caracterizados.

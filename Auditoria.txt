@@ -2189,3 +2189,13 @@ F33-CONFIG-09/10 — AUDITORÍA DE VALORES DUPLICADOS Y ESTADO ACTIVO (2026-12-0
 - Tests mock añadidos para el caso de primer valor vacío seguido de `second` y para exclusión de fila `Inactivo`.
 - Respaldo test: blob e1b16b59331cde90456e21c042a2f2e92b8f29cd. CI/Code Review pendientes. Sin cambios productivos.
 ================================================================================
+
+
+================================================================================
+F33-CONFIG-09/10 — RESULTADO CI Y CODE REVIEW (2026-12-01)
+================================================================================
+- CI run 46702273135: SUCCESS, 44/44 PASS, 0 FAIL, 0 skipped; logs revisados.
+- Code Review aprobado: diff contra respaldo revisado; ampliación del fixture cubre valor vacío y cero, junto con documentación. Sin cambios productivos.
+- La agrupación de duplicados funciona cuando el primer valor es truthy, pero sobrescribe el primer valor falsy. Filas Inactivo no se exponen.
+- Caracterización mock; no valida sincronización real ni contrato de configuración aprobado.
+================================================================================

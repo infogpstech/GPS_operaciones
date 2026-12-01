@@ -1835,5 +1835,6 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 
 
 [ F33-CONFIG-09/10 — VALORES DUPLICADOS Y FILTRO DE ESTADO ]
-- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Tests fijan: una primera clave duplicada con valor vacío o numérico cero se sobrescribe por el segundo valor en vez de conservarse como arreglo; filas con Estado distinto de Activo se excluyen de la respuesta.
-- Respaldo test: e1b16b59331cde90456e21c042a2f2e92b8f29cd. Sin cambios productivos.
+- [IMPLEMENTADA — CI/REVIEW APROBADOS] Tests confirman que un primer valor vacío o cero se sobrescribe por el segundo en vez de conservarse como arreglo; filas con Estado distinto de Activo se excluyen.
+- CI run 46702273135, commit e3a99e3fb511d54beef47cc415a2a5181d0a1fe7: SUCCESS; 44/44 PASS, 0 FAIL, 0 skipped.
+- Code Review aprobado: cambio de fixture y documentación; diff cotejado con respaldo, sin cambios productivos.
