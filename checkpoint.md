@@ -397,3 +397,9 @@
 - Commit: 7f473a25bf303fcdc130dde35d6c0cce9e2c91fd.
 - Lectura estática de handlers: get sector devuelve primer registro activo por username normalizado y fallback Tecnicos/default; update sector también actualiza primera coincidencia; delete user compara columnas posicionales y modifica Usuarios_Sectores por posiciones fijas.
 - Test sintético caracteriza duplicados normalizados, registros inactivos, username vacío y dependencias posicionales. Sin cambios productivos, CI sin verificación.
+
+
+## GOS-DATA-49 — consulta OT e historial de recepciones (2026-12-01)
+- Commit test: 6807300176ce98a7252fd4cf269ccc2cd62097d3.
+- Se inspeccionaron handleGetOTDetails y handleGetVehicleHistory. El primero retorna la primera coincidencia por OT ID u OI ID (OR), lo que puede ocultar ambigüedad OI-only y no valida selectores contradictorios. El segundo construye mapa de fotos con asignación, por lo que recepciones múltiples del mismo OrdenID se sobrescriben.
+- Test sintético añadido para selectores OT/OI y conservación de múltiples recepciones. No cambia producción. CI sin confirmación.
