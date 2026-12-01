@@ -220,3 +220,10 @@
 - Nuevo expediente registro_consolidado_tablas_GOS_DATA41_2026-12-01.md.
 - Consolidación provisional de 28 tablas con columnas, estado ID, propietario propuesto y handlers; cuatro entidades nuevas candidatas.
 - Sin cambios de código ni aprobación final del SchemaRegistry.
+
+
+## [2026-12-01] — GOS-DATA-42
+- Expediente nuevo: propuesta_identidad_relaciones_GOS_DATA42_2026-12-01.md. Matriz de candidaturas de identidad, relaciones y riesgos para 28 tablas y cuatro entidades propuestas.
+- Registrada continuidad en checkpoint, tareas pendientes, Auditoria.txt e Instrucciones.txt.
+- Sin producción, Sheets/Drive reales, bootstrap, seeds o deployments. Pruebas mock y Code Review pendientes.
+- Próxima etapa: DATA-43 caracterización mock de IDs/relaciones y migración reversible.
