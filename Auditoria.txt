@@ -2060,5 +2060,7 @@ F33-REC-01/02 — TEST DE FALLO PARCIAL Y REINTENTO DE BOOTSTRAP (2026-12-01)
 - Añadida prueba que reemplaza temporalmente FakeSpreadsheet.insertSheet para fallar al crear Prioridades.
 - Verifica que initializeSystem lanza error y deja Roles/Estados creadas; tras restaurar insertSheet, reintentar completa 17 hojas sin nombres duplicados.
 - El test caracteriza estado parcial y reanudación observada; no demuestra atomicidad, restauración de seeds ni integridad completa.
-- Respaldo del test: blob 5d14eb4c4ea78510a1d0c062770d2a12ba32d0b3. CI/Code Review pendientes.
+- Respaldo del test: blob 5d14eb4c4ea78510a1d0c062770d2a12ba32d0b3.
+- CI run 46698157821: SUCCESS, 32/32 PASS, 0 FAIL, 0 skipped; logs revisados.
+- Code Review manual aprobado para alcance test-only; diff cotejado con respaldo y sin cambios productivos. El comportamiento parcial y el reintento quedan caracterizados, no aprobados como diseño transaccional.
 ================================================================================

@@ -1175,3 +1175,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## [2026-12-01] — F33-REC-01/02 bootstrap parcial
 - Test de caracterización verifica fallo intermedio de initializeSystem, estado parcial y reintento con 17 hojas únicas. CI/Code Review pendientes; sin cambios productivos.
+
+
+## [2026-12-01] — F33-REC-01/02 bootstrap parcial verificado
+- CI run 46698157821: SUCCESS, 32/32 PASS. Code Review aprobado para test-only; comportamiento parcial/reintento caracterizado, no aceptación de bootstrap productivo.

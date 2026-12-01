@@ -2158,4 +2158,12 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 ## Implementación — F33-REC-01/02 bootstrap parcial
 - Añadido test runtime que inyecta fallo al crear Prioridades, verifica las dos hojas previas y reintenta hasta completar 17 hojas únicas.
 - Respaldo del test: blob 5d14eb4c4ea78510a1d0c062770d2a12ba32d0b3; cambio limitado a un test al final.
-- CI/Code Review pendientes. No es prueba de bootstrap transaccional ni valida Sheets real.
+- CI run 46698157821: SUCCESS, 32/32 PASS, 0 FAIL, 0 skipped; logs revisados.
+- Code Review aprobado para test-only; diff cotejado con respaldo. No es prueba de bootstrap transaccional ni valida Sheets real.
+
+
+## Resultado y Code Review — F33-REC-01/02 bootstrap parcial
+- CI run 46698157821, commit 78bd39c00880b41b1c0d6bedcac407d883d1fa82: SUCCESS, 32/32 PASS, 0 FAIL, 0 skipped.
+- El test fuerza fallo en Prioridades; observa Roles/Estados persistidas y un reintento que completa 17 hojas únicas.
+- Code Review aprobado; respaldo revisado, sin cambios productivos.
+- Limitación: no acredita atomicidad, reparación de encabezados, integridad de seeds ni comportamiento real de Sheets. F-33 sigue bloqueado.
