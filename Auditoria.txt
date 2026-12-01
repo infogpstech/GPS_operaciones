@@ -1507,3 +1507,19 @@ Revalidación estática de handleSaveVehicleReception, handleCreateOT, handleSav
 
 Clasificación: evidencia revalidada vinculada a GOS-RV-026/046/047/067/069/071/072/073, H-94, RBAC y subtareas de idempotencia; sin duplicar. No cambios funcionales ni tests runtime.
 ================================================================================
+
+
+================================================================================
+GATE 0 — SECTOR, CACHÉ, SESSION Y GEOLocalización (2026-12-01)
+================================================================================
+Inspección estática de renderOrdersModule, renderAgendaModule, IndexedDB (helpers importados) y setupGeolocation/checkArrivalStatus:
+- getOrders entrega conjunto amplio; Órdenes filtra localmente sólo para perfil técnico. No se observa filtro sectorial para Jefe/Asesor en esa pantalla; exposición de órdenes ajenas depende de backend, actualmente asociado a GOS-RV-040/045/H-103.
+- Agenda obtiene y guarda todas las órdenes en IndexedDB orders; sector/date filtering ocurre en cliente. Caché puede retener datos de sectores no visibles y no se inspecciona aislamiento por sesión/usuario ni invalidación al logout/cambio de usuario.
+- renderAgendaModule restaura cached orders y luego refresca dataset amplio; la vista filtrada no garantiza aislamiento del caché.
+- AppState restaura usuario desde localStorage sin validar frescura/integridad antes de showMainView; asociado a H-103 y GOS-RV-081.
+- setupGeolocation invoca watchPosition durante init, antes de que se compruebe/establezca una sesión activa. checkArrivalStatus envía ubicación a backend con técnicoId del estado local; falta autorización contextual, lifecycle, stop/watch ID y enlace robusto a una orden asignada activa. Asociado a GOS-RV-009/034/F-40.
+- En checkArrivalStatus, automatismos usan AppState.activeOrder, que se inicializa cuando el técnico marca En Camino; no se observa reconciliación fiable tras restaurar sesión/reload, cambio de orden o logout. Además, llamada updateTechnicianLocation no await/no maneja error explícito.
+- Detección de llegada/salida automatizada usa estado/coordenadas local, y transición a Instalación completada requiere FSM, comprobación servidor e idempotencia.
+
+Clasificación: revalidación de riesgos existentes; no se crean tickets duplicados. No pruebas runtime ni acceso a IndexedDB real. Gate 0/F-33 abierto.
+================================================================================
