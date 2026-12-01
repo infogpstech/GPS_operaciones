@@ -2374,3 +2374,44 @@ Pruebas mock añadidas:
 
 Alcance test-only; no cambiar cálculo de horas, FSM, timezone, producción ni datos reales. CI/Code Review pendientes.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-30 — CIERRE DE CARACTERIZACIÓN H-127 (2026-12-01)
+================================================================================
+- Commit de pruebas: 086a19950378ee550539f8c4fa8bd10446da441a. Respaldo previo runtime test: 935acabdd7791fcafbe81b8fc543e73be2e41e2a.
+- Diff revisado: se añadieron exactamente dos pruebas al final de tests/gos/runtime-characterization.test.js y registros; no se modificó services/gos/gos-core.js ni el harness.
+- CI GOS static audit 46729634298: SUCCESS, 78/78 PASS, 0 FAIL, 0 skipped.
+- GitHub Pages build/deploy 46729630085: SUCCESS.
+- Code Review manual: APROBADO para alcance test-only. La primera prueba confirma que un historial reordenado impide asociar eventos a la orden; la segunda confirma que un reporte reordenado no detecta el mes existente y añade una fila duplicada/desplazada.
+- H-127 queda CARACTERIZADO Y VALIDADO LOCALMENTE; el defecto productivo y la separación query/command permanecen pendientes F-33. No hubo despliegue Apps Script ni acceso a Sheets/Drive reales.
+================================================================================
+
+
+================================================================================
+GOS-DATA-31 — AUDITORÍA DE CHECKANDUPDATEJOBDELAYS Y CONSUMO DE HISTORIAL (2026-12-01)
+================================================================================
+Estado: AUDITORÍA INICIAL; CARACTERIZACIÓN TEST-ONLY PENDIENTE.
+Prioridad: ALTA dentro de F-33 por dependencia de índices físicos y efectos secundarios encadenados.
+
+Hallazgo preliminar H-128:
+- checkAndUpdateJobDelays lee Historial_Estados con posiciones fijas: row[2] como OrdenID, row[4] como Estado Nuevo, row[0] como Fecha y row[1] como Hora.
+- Cuando detecta una orden en progreso, usa el primer evento coincidente para calcular la hora de inicio; si no lo encuentra, utiliza la fecha/hora programada de Ordenes como fallback.
+- Si el historial está reordenado, puede no localizar el evento de inicio, usar un fallback distinto y cambiar el estado a Trabajo retrasado incorrectamente.
+- Al detectar retraso, modifica Ordenes, añade evento en Historial_Estados y crea una notificación. Es una operación con múltiples efectos secundarios y se invoca desde otros flujos; la idempotencia y los consumidores deben auditarse.
+- Otros escritores de Historial_Estados usan appendRow con orden canónico. No se ha probado el comportamiento con historial real ni en Apps Script desplegado.
+
+Objetivo:
+Auditar consumidores y caracterizar en mocks la lectura de eventos ante encabezados reordenados, el fallback de fecha programada y los efectos de estado/notificación. Mantener el alcance test-only.
+
+Restricciones:
+- No modificar producción, FSM, reglas de duración ni política de alertas.
+- No realizar escrituras reales; fixtures de fecha/hora sintéticos y controlados.
+- No afirmar que el cronograma de Apps Script o la invocación productiva está certificado.
+
+Criterios de aceptación:
+1. Prueba que demuestre cómo cambia la detección de inicio con Historial_Estados reordenada.
+2. Prueba del estado/notificación que resulta con el fallback actual, sin cambiarlo.
+3. Inventario de invocadores y efectos secundarios relacionados.
+4. CI, comparación con respaldo y Code Review aprobados.
+================================================================================

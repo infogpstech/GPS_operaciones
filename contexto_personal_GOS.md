@@ -69,3 +69,10 @@
 ## GOS-DATA-30 — H-127
 - Dos pruebas mock añadidas: Historial_Estados reordenada impide asociar eventos; Reporte_Horas_Extras reordenada permite duplicar el periodo y desplaza campos.
 - El handler consulta y escribe durante la misma acción. Sin cambios productivos. Respaldo runtime test: 935acabdd7791fcafbe81b8fc543e73be2e41e2a.
+
+
+
+## GOS-DATA-30 — cierre H-127 (2026-12-01)
+- CI 46729634298: 78/78 PASS; Pages 46729630085 SUCCESS. Code Review aprobado.
+- Dos pruebas mock caracterizan Historial_Estados y Reporte_Horas_Extras con encabezados reordenados. Sin cambios productivos ni datos reales.
+- Próxima tarea GOS-DATA-31: checkAndUpdateJobDelays, lectura posicional del historial y efectos secundarios.

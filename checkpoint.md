@@ -90,3 +90,10 @@
 - Dos pruebas mock: historial reordenado pierde asociación de eventos; reporte reordenado no detecta el mes y añade fila duplicada/desplazada.
 - Respaldo previo runtime test: 935acabdd7791fcafbe81b8fc543e73be2e41e2a.
 - Sin cambios productivos ni acceso a datos reales. CI/Code Review pendientes.
+
+
+## GOS-DATA-30 — H-127 cerrado (2026-12-01)
+- CI 46729634298: 78/78 PASS, 0 FAIL, 0 skipped. GitHub Pages build/deploy 46729630085: SUCCESS.
+- Code Review y comparación aprobados. Dos pruebas mock confirman errores por columnas reordenadas en Historial_Estados y Reporte_Horas_Extras.
+- Sin cambios productivos, despliegue Apps Script ni acceso a datos reales. H-127 caracterizado, no corregido.
+- Siguiente: GOS-DATA-31 — checkAndUpdateJobDelays y su lectura posicional del historial, fallback de inicio y efectos sobre Ordenes/Notificaciones.

@@ -67,3 +67,11 @@
 ## [2026-12-01] — GOS-DATA-30 / H-127
 - Investigación y dos pruebas mock para accesos posicionales en Historial_Estados y Reporte_Horas_Extras.
 - Se caracteriza la consulta con efecto secundario y posible duplicación/desplazamiento. Sin cambios productivos; CI/Review pendientes.
+
+
+
+## [2026-12-01] — GOS-DATA-30 cerrado / H-127
+- CI 46729634298: 78/78 PASS; GitHub Pages 46729630085: SUCCESS.
+- Code Review aprobado; dos pruebas mock de Historial_Estados y Reporte_Horas_Extras. Sin cambios productivos.
+- H-127 caracterizado; correctivo F-33/query-command pendiente.
+- Siguiente auditoría: GOS-DATA-31 (checkAndUpdateJobDelays).
