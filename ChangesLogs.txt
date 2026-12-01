@@ -109,3 +109,12 @@
 - CI final 46731898477: 83/83 PASS; GitHub Pages build/deploy 46731894793 SUCCESS.
 - Code Review manual y comparación con respaldo aprobados. Tres tests nuevos, dos pruebas previas reutilizadas.
 - Sin cambios productivos ni pruebas Beta/deployment Apps Script. GOS-DATA-33 queda como siguiente tarea.
+
+
+## [2026-12-01] — GOS-DATA-33 diseño QUERY/COMMAND
+- Nuevo expediente `diseno_contratos_query_command_GOS_DATA33_2026-12-01.md`.
+- Se diseñaron consultas puras y comandos separados para órdenes, agenda, horas extra y carpetas Drive, con contratos request/response, errores, reintentos, idempotencia, ownership, concurrencia y compatibilidad legacy.
+- Se detectaron H-130 (checkAndExpireDrafts también se invoca desde lockSlot) y H-131 (FindOrCreate crea hojas desde rutas de lectura).
+- Se documentó que los triggers instalables reales y clientes externos no están verificados; no se creó ningún trigger ni se retiró ninguna acción.
+- Solo documentación. Sin cambios en handlers, frontend, router, mocks o pruebas; sin datos reales ni despliegue Apps Script.
+- GOS-DATA-33 queda DISEÑO COMPLETADO; implementación bloqueada por Gate 0/F-33.
