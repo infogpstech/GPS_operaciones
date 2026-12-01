@@ -3495,3 +3495,9 @@ Restricciones: test-only; sin producción/mocks compartidos/recursos reales/Beta
 Criterios: hojas/esquemas y respuestas reproducibles, CI PASS y Code Review aprobado.
 Expediente: auditoria_consultas_crean_hojas_firmas_viajes_GOS_DATA77_2026-12-01.md.
 ================================================================================
+
+
+## GOS-DATA-77 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data77-read-actions-create-sheets-runtime.test.js. Ejecuta getSavedSignatures y getSpecialTravelHistory con Spreadsheet vacío.
+- Comprueba Firmas_Tecnicos con encabezados, Tecnicos vacía sin encabezados, Historial_Viajes_Especiales con encabezados, respuestas success y locks liberados.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.

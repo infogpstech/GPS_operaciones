@@ -471,3 +471,9 @@
 
 ## GOS-DATA-77 — siguiente auditoría
 - Caracterizar creación de Firmas_Tecnicos, Tecnicos y Historial_Viajes_Especiales desde acciones de consulta.
+
+
+## GOS-DATA-77 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data77-read-actions-create-sheets-runtime.test.js. Ejecuta getSavedSignatures y getSpecialTravelHistory con Spreadsheet vacío.
+- Comprueba Firmas_Tecnicos con encabezados, Tecnicos vacía sin encabezados, Historial_Viajes_Especiales con encabezados, respuestas success y locks liberados.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.

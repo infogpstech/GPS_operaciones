@@ -522,3 +522,7 @@
 
 [2026-12-01] — inicio GOS-DATA-77
 - Auditoría identifica creación de hojas por consultas getSavedSignatures y getSpecialTravelHistory; se prepara caracterización runtime.
+
+
+[2026-12-01] — GOS-DATA-77 caracterización runtime
+- Añadida prueba de efectos de esquema en getSavedSignatures/getSpecialTravelHistory: crean hojas ausentes durante consultas. Sin cambios productivos; CI pendiente.
