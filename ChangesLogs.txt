@@ -929,3 +929,8 @@ Se verificó el HEAD remoto y diferencia con main (369 commits adelante, 0 atrá
 ## 2026-12-01 — Matriz de pruebas F-33/Gate 0
 - Creado `matriz_pruebas_F33_Gate0_2026-12-01.md` con paquete de pruebas aisladas, criterios medibles y gate de liberación.
 - Alcance documental, sin cambio de código funcional ni pruebas runtime. F-33 continúa bloqueado.
+
+
+## 2026-12-01 — Revalidación dirigida del bootstrap F-33
+- Se documentaron inconsistencias en inicialización parcial, creación dispersa, seeds, validación de encabezados, colisión de IDs, bootstrap dependiente de Configuración y consumidores posicionales de usuarios.
+- Solo auditoría estática; no se modificó código funcional.
