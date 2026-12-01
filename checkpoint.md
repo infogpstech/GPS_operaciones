@@ -481,3 +481,14 @@
 - Auditoría: auditoria_recepcion_OI_duplicada_GOS_DATA56_2026-12-01.md (64d9174bdd3eb6cd629e6f6fe52461bf4729a2e9).
 - Con dos filas OI con el mismo ID, handleSaveVehicleReception registra recepción y handleUpdateOrderStatus modifica solo la primera coincidencia. CI pendiente.
 - Caracterización test-only; sin cambios productivos ni datos reales. Gate 0/F-33 bloqueado.
+
+
+## GOS-DATA-56 — cierre CI (2026-12-01)
+- CI 46764316557 SUCCESS: 137/137 PASS, 0 FAIL. DATA-56 runtime case 49 PASS.
+- H-RECEPTION-OI-DUP confirmado en runtime mock; actualización de estado solo primera coincidencia.
+
+## GOS-DATA-57 — OT duplicada al registrar recepción
+- Test: tests/gos/data57-reception-duplicate-ot-runtime.test.js (2fb37ee4a3972b3706c2043a8fe9db6988510f1f).
+- Auditoría: auditoria_recepcion_OT_duplicada_GOS_DATA57_2026-12-01.md (2eac9687bcf1de264a6c2c95f90b32bbb715d283).
+- handleSaveVehicleReception actualiza solo la primera OT cuando el ID está duplicado; el segundo registro queda intacto. CI pendiente.
+- Solo harness y datos sintéticos. Gate 0/F-33 bloqueado.
