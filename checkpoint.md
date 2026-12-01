@@ -1425,3 +1425,12 @@ Las versiones previas íntegras se conservan como blobs Git en el HEAD padre c63
 - Rama: v1_work.
 - Archivo: contexto_personal_GOS.md.
 - Alcance: registro del estado Git verificado, hallazgos estáticos, restricciones, pruebas realizadas y siguiente paso. Sin cambios funcionales.
+
+
+### Registro de commit — ampliación de auditoría Gate 0
+- Commit: 5506ecb6ee608adf943d1854a17cfd959e9773b3.
+- Mensaje: docs(gos): extend Gate 0 consumer audit.
+- Rama: v1_work.
+- Archivo: Auditoria.txt.
+- Alcance: documentar evidencia estática de F-40, consumidores OI/OT, firma/entrega, recepción, creación OT, LockService, reprogramación, métricas, lecturas con efectos y RBAC/usuarios. Sin cambios funcionales.
+- Code review documental: se conservaron hallazgos previos y referencias H-/GOS-RV- existentes para evitar duplicados; se corrigió la interpretación del lock global en doPost.
