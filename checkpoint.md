@@ -2167,3 +2167,9 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - El test fuerza fallo en Prioridades; observa Roles/Estados persistidas y un reintento que completa 17 hojas únicas.
 - Code Review aprobado; respaldo revisado, sin cambios productivos.
 - Limitación: no acredita atomicidad, reparación de encabezados, integridad de seeds ni comportamiento real de Sheets. F-33 sigue bloqueado.
+
+
+## Implementación — F33-REC-03/04 encabezados y semillas parciales
+- Dos pruebas nuevas: cabeceras incorrectas de hoja existente no se reparan; interrupción de seeds Sectores tras SEC001/SEC002 seguida de reintento deja el catálogo incompleto aunque responda success.
+- Respaldo del test: blob 94036aad211ce35cdb0fef7597ee8e3339f67074.
+- CI/Code Review pendientes. Hallazgos solo en harness mock; F-33 sigue bloqueado.

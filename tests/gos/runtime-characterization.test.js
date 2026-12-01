@@ -233,3 +233,45 @@ test('runtime characterization: initializeSystem leaves a partial bootstrap afte
   assert.equal(env.gos.getSheets().length, 17);
   assert.equal(new Set(env.gos.getSheets().map((sheet) => sheet.name)).size, 17);
 });
+
+test('runtime characterization: initializeSystem does not repair existing malformed sheet headers', () => {
+  const env = createAppsScriptEnvironment(core);
+  const sectors = env.gos.insertSheet('Sectores');
+  sectors.appendRow(['legacy_key', 'wrong_header']);
+
+  const result = env.context.initializeSystem();
+  assert.equal(result.status, 'success');
+  assert.deepEqual(sectors.getRange(1, 1, 1, 2).getValues(), [['legacy_key', 'wrong_header']]);
+  assert.equal(sectors.getLastRow(), 6);
+});
+
+test('runtime characterization: initializeSystem retry skips incomplete sector seeds after partial append failure', () => {
+  const env = createAppsScriptEnvironment(core);
+  const originalInsertSheet = env.gos.insertSheet.bind(env.gos);
+  env.gos.insertSheet = (name) => {
+    const sheet = originalInsertSheet(name);
+    if (name === 'Sectores') {
+      const append = sheet.appendRow.bind(sheet);
+      sheet.appendRow = (row) => {
+        if (row[0] === 'SEC003') throw new Error('synthetic sector seed failure');
+        return append(row);
+      };
+    }
+    return sheet;
+  };
+
+  assert.throws(() => env.context.initializeSystem(), /synthetic sector seed failure/);
+  const sectors = env.gos.getSheetByName('Sectores');
+  assert.deepEqual(sectors.rows.slice(1), [
+    ['SEC001', 'San Pedro Sula', 'Activo'],
+    ['SEC002', 'Tegucigalpa', 'Activo']
+  ]);
+
+  env.gos.insertSheet = originalInsertSheet;
+  const retry = env.context.initializeSystem();
+  assert.equal(retry.status, 'success');
+  assert.deepEqual(sectors.rows.slice(1), [
+    ['SEC001', 'San Pedro Sula', 'Activo'],
+    ['SEC002', 'Tegucigalpa', 'Activo']
+  ]);
+});

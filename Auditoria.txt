@@ -2064,3 +2064,14 @@ F33-REC-01/02 — TEST DE FALLO PARCIAL Y REINTENTO DE BOOTSTRAP (2026-12-01)
 - CI run 46698157821: SUCCESS, 32/32 PASS, 0 FAIL, 0 skipped; logs revisados.
 - Code Review manual aprobado para alcance test-only; diff cotejado con respaldo y sin cambios productivos. El comportamiento parcial y el reintento quedan caracterizados, no aprobados como diseño transaccional.
 ================================================================================
+
+
+================================================================================
+F33-REC-03/04 — AUDITORÍA DE ENCABEZADOS EXISTENTES Y SEEDS PARCIALES (2026-12-01)
+================================================================================
+- findOrCreateSheet (gos-core.js 123-141) solo escribe headers al crear una hoja. Si ya existe, devuelve la hoja sin validar ni reparar columnas.
+- initializeSystem pre-puebla Sectores solo cuando getLastRow() <= 1. Si falla un append después de SEC001/SEC002, la hoja queda con más de una fila; un reintento omite el bloque completo y no agrega SEC003-SEC005.
+- Pruebas añadidas: (1) hoja Sectores preexistente con headers legacy conserva esos headers aunque initializeSystem responda success; (2) fallo sintético al insertar SEC003 deja dos seeds, y el reintento responde success sin completar el catálogo.
+- Respaldo del test: blob 94036aad211ce35cdb0fef7597ee8e3339f67074. CI/Code Review pendientes.
+- Hallazgo bloqueante de diseño: estado success no certifica esquema ni catálogo completo. No modificar backend en esta fase.
+================================================================================

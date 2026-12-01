@@ -1785,3 +1785,8 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 - [EN IMPLEMENTACIÓN] Probar fallo sintético durante creación de hojas en initializeSystem; verificar estado parcial y resultado de reintento tras retirar el fallo.
 - Objetivo: evidenciar si el bootstrap deja un estado reconocible y si findOrCreateSheet permite continuar sin duplicar hojas.
 - Restricción: test-only; no modificar initializeSystem ni afirmar atomicidad/recuperación segura hasta resolver esquema y semillas.
+
+
+[ F33-REC-03/04 — ENCABEZADOS EXISTENTES Y SEEDS PARCIALES ]
+- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Dos pruebas caracterizan: initializeSystem conserva encabezados incorrectos de una hoja existente; si falla la tercera semilla de Sectores, el reintento considera que la hoja ya tiene datos y no completa SEC003-SEC005.
+- Riesgo: éxito aparente con esquema/semillas incompletos. Solo mock; no modificar backend hasta aprobar contrato F-33.

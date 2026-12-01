@@ -5740,3 +5740,10 @@ CONTINUIDAD AUTORIZADA — CARACTERIZACIÓN DE BOOTSTRAP PARCIAL F-33 (2026-12-0
 ================================================================================
 Añadir una prueba mock que fuerce un fallo al crear una hoja durante initializeSystem, registre el estado parcial y verifique el resultado de un reintento tras retirar el fallo. Solo caracterización del código actual; no modificar bootstrap productivo ni declarar que el proceso sea transaccional.
 ================================================================================
+
+
+================================================================================
+CONTINUIDAD AUTORIZADA — PRUEBAS DE REPARACIÓN DE ESQUEMA Y SEEDS (2026-12-01)
+================================================================================
+Caracterizar con pruebas mock si initializeSystem repara encabezados de hojas preexistentes y si reintentos completan catálogos parcialmente sembrados. Registrar hallazgos y limitaciones; no cambiar backend mientras F-33/Gate 0 bloqueados.
+================================================================================

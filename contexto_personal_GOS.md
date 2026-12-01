@@ -328,3 +328,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## F33-REC-01/02 — bootstrap parcial verificado (2026-12-01)
 - CI run 46698157821: 32/32 PASS; Code Review aprobado. Test caracteriza fallo parcial y reintento en mock, no atomicidad ni runtime real.
+
+
+## F33-REC-03/04 — encabezados y seeds parciales (2026-12-01)
+- Tests mock añadidos para caracterizar esquema existente no validado y seeds incompletas tras fallo intermedio. Pendiente CI/Review, sin cambios productivos.
