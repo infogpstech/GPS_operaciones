@@ -363,3 +363,7 @@
 
 [2026-12-01] — inicio GOS-DATA-63
 - Auditoría detecta que el bloque OT de handleSaveVehicleReception absorbe fallos de escritura y puede dejar OT desactualizada mientras el API devuelve success. Se prepara caracterización test-only.
+
+
+[2026-12-01] — GOS-DATA-63 caracterización runtime
+- Añadida prueba doPost para fallo localizado al escribir detalles OT desde recepción. Comprueba que API responde success con recepción/OI persistidas mientras OT permanece intacta; historial y Auditoria se registran y el error se captura. Sin cambios productivos; CI pendiente.

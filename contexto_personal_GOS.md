@@ -267,3 +267,9 @@
 ## GOS-DATA-63 — siguiente auditoría
 - Caracterizar fallo en actualización de Ordenes_Trabajo durante recepción; el catch actual oculta el error y el handler devuelve success.
 - Test aislado; no tocar producción ni mocks compartidos.
+
+
+## GOS-DATA-63 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data63-reception-ot-update-failure-runtime.test.js. Ejecuta doPost real y provoca fallo localizado en setValue de Ordenes_Trabajo.
+- Comprueba respuesta success, recepción y OI persistidas, OT sin cambios, historial y Auditoria registrados, diagnóstico y liberación del lock.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.

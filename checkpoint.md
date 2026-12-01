@@ -561,3 +561,9 @@
 ## GOS-DATA-63 — auditoría inicial
 - El bloque OT opcional de handleSaveVehicleReception absorbe fallos de lectura/escritura y continúa respondiendo success. Puede dejar OT desactualizada aunque recepción y OI estén guardadas.
 - Expediente: auditoria_fallo_actualizacion_OT_recepcion_GOS_DATA63_2026-12-01.md. Siguiente: prueba doPost con fallo localizado en setValue de OT.
+
+
+## GOS-DATA-63 — prueba runtime añadida (2026-12-01)
+- Test añadido: tests/gos/data63-reception-ot-update-failure-runtime.test.js. Inyecta fallo únicamente en setValue de OT durante doPost.
+- Assertions separan respuesta, recepción, estado OI, datos OT intactos, historial y Auditoria presentes, diagnóstico y LockService liberado.
+- Solo test nuevo y registros; core productivo/mocks compartidos intactos. CI pendiente; siguiente: verificar CI, revisar diff y Code Review.
