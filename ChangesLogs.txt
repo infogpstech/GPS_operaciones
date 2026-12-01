@@ -967,3 +967,11 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Revisados doPost, recepción, createOT/saveOTDetails, archivado, deleteUser, lock/unlockSlot y BackupManager.
 - Registrados bloqueos por actor manipulable, escritura multi-hoja parcial, campos mutables sin lista blanca, archivado no atómico, liberación de cupos sin propietario y backup incompleto.
 - Sin cambios funcionales ni pruebas runtime.
+
+
+[2026-12-01] Auditoría de contratos frontend/API y arquitectura de servicios
+- Añadido auditoria_contratos_frontend_api_servicios_F33_2026-12-01.md.
+- Inventariadas 62 invocaciones routeAction y 39 pares servicio/acción únicos en main.js.
+- Registrada llamada AUTH/login en conflicto con la regla de integración CATALOG-only; configuración aún conserva endpoints heredados WRITE/USERS/FEEDBACK.
+- Confirmado desfase entre backend monolítico GOS_CORE y arquitectura objetivo de ocho servicios independientes; motores de negocio de auth/sync/reportes son stubs.
+- Sin cambios funcionales ni llamadas a endpoints.
