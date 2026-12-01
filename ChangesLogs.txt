@@ -909,3 +909,6 @@ Se verificó el HEAD remoto y diferencia con main (369 commits adelante, 0 atrá
 
 
 2026-12-01 — Gate 0: revalidación estática reportes, métricas y horas extra. Reportes/métricas sin filtro backend visible por sector/actor; horas extra usa username del payload, eventos sin ordenar/validar, atribución por técnico actual, UTC/local, persistencia mensual que omite actualización si existe cualquier registro del mes y captura errores que no impiden success. Vinculado a tareas existentes, sin duplicación, cambios funcionales ni runtime tests. Continuar Portal/QR, recepción y caché/sector.
+
+
+2026-12-01 — Gate 0: revalidación portal cliente/QR. Revisados redirect, portal UI, renderDigitalReceipt y handleGetClientPortalData. Hallazgos de token fallback predecible, QR externo que recibe URL tokenizada, interpolación innerHTML, datos/fotos/daños/firma expuestos, y controles de query/cache/referrer/expiración no verificados. Vinculados a H-80/H-92/RBAC/privacidad, no duplicados. Sin código ni runtime. Próximo: recepción y caché/sector.
