@@ -1336,3 +1336,12 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 ## [2026-12-01] — GOS-DATA-20 test de reintento OT
 - Añadida caracterización mock: dos llamadas para una OI con OT existente devuelven la misma OT, pero el contador aumenta dos veces.
 - Solo tests; CI y Code Review pendientes. Backend sin cambios.
+
+## [2026-12-01] — GOS-DATA-20 verificado
+- CI 46709772528: 54/54 PASS; test de reintento OT pasa.
+- Code Review aprobado tras comparar contra blob previo 42dd7d18ccbd2ec3847a40bb1d3d2e784a32e305; cambio test-only, sin backend.
+- H-117 queda caracterizado; corrección de idempotencia pendiente de F-33/FSM.
+
+## [2026-12-01] — GOS-DATA-21 auditoría previa
+- H-118: handleCreateOT no valida que manualOtId sea único antes de insertar una OT para otra OI.
+- Registrado test-only para demostrar colisión; no modificar backend hasta cerrar F-33/FSM.

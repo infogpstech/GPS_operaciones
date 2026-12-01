@@ -2410,3 +2410,15 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Cambio exclusivo en tests/gos/runtime-characterization.test.js; respaldo previo blob 42dd7d18ccbd2ec3847a40bb1d3d2e784a32e305.
 - No se modificó services/gos/gos-core.js ni se accedió a Sheets/Drive reales.
 - Estado: CI y Code Review pendientes. Siguiente paso: validar workflow, revisar el diff contra respaldo y actualizar checkpoint de cierre.
+
+
+## GOS-DATA-20 — cierre de caracterización (2026-12-01)
+- CI run 46709772528, commit db09bd520adaa16120d163a65ded30b58256682d: SUCCESS, 54/54 PASS, 0 FAIL, 0 skipped.
+- Log confirma que el test "handleCreateOT consumes OT counter when returning an existing OT" pasó como prueba 41.
+- Code Review y comparación aprobados: diff test-only contra respaldo 42dd7d18ccbd2ec3847a40bb1d3d2e784a32e305; no se modificó backend.
+- H-117 queda caracterizado; no es corrección funcional. Gate 0/F-33 sigue abierto.
+
+## GOS-DATA-21 — auditoría inicial (2026-12-01)
+- H-118: handleCreateOT acepta manualOtId sin comprobar si el mismo ID OT ya existe para otra OI; la búsqueda de duplicados solo coteja OI_ID.
+- Registrado test de caracterización con dos OI sintéticas; alcance exclusivo de harness, sin modificar backend.
+- Siguiente paso: añadir prueba de colisión de ID manual, ejecutar CI, revisar diff y actualizar checkpoint.

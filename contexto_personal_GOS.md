@@ -494,3 +494,12 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Test sintético caracteriza que handleCreateOT incrementa el contador aunque recupere una OT ya existente.
 - Dos llamadas devuelven OT-1001 y dejan el contador en 1002 sin crear otra fila.
 - Solo se modificó el archivo de pruebas; respaldo 42dd7d18ccbd2ec3847a40bb1d3d2e784a32e305. CI/Review pendientes.
+
+
+## GOS-DATA-20 — validado (2026-12-01)
+- CI 46709772528: 54/54 PASS. Code Review y comparación contra respaldo aprobados; solo test de caracterización.
+- H-117 confirmado: reintentos de handleCreateOT consumen contador aunque recuperen OT existente. Correctivo F-33/FSM pendiente.
+
+## GOS-DATA-21 — auditoría (2026-12-01)
+- H-118: handleCreateOT no valida colisión de manualOtId entre OI distintas. Se registró prueba mock para caracterizar duplicación de ID.
+- Siguiente: implementar test-only, CI y revisión.

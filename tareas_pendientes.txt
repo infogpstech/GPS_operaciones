@@ -1898,7 +1898,7 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 ================================================================================
 GOS-DATA-20 — CARACTERIZACIÓN DE CONSUMO DEL CONTADOR EN REINTENTO DE OT (2026-12-01)
 ================================================================================
-- [AUDITORÍA COMPLETADA — TEST PENDIENTE] H-117: handleCreateOT incrementa OT_Base_Number antes de consultar si ya existe una OT vinculada a la OI.
+- [CARACTERIZACIÓN IMPLEMENTADA — CI/REVIEW APROBADOS; CORRECTIVO PENDIENTE] H-117: handleCreateOT incrementa OT_Base_Number antes de consultar si ya existe una OT vinculada a la OI.
 - En una repetición con la misma OI/VIN, el handler devuelve la OT existente, pero el contador ya fue incrementado; el número queda consumido sin crear una nueva OT.
 - Alcance inmediato: añadir prueba de caracterización con Spreadsheet/hojas en memoria y datos sintéticos. No modificar services/gos/gos-core.js ni datos reales.
 - Dependencias: runtime-characterization.test.js, mock Apps Script, configuración OT y hoja Ordenes_Trabajo.
@@ -1911,3 +1911,15 @@ GOS-DATA-20 — CARACTERIZACIÓN DE CONSUMO DEL CONTADOR EN REINTENTO DE OT (202
 - La prueba espera recuperar la misma OT y documenta el incremento del contador de 1000 a 1001 y luego 1002 sin crear filas adicionales.
 - Respaldo previo: runtime-characterization.test.js blob 42dd7d18ccbd2ec3847a40bb1d3d2e784a32e305.
 - CI/Code Review pendientes; no se modificó código productivo.
+
+
+================================================================================
+GOS-DATA-21 — CARACTERIZACIÓN DE ID MANUAL OT DUPLICADO (2026-12-01)
+================================================================================
+- [AUDITORÍA COMPLETADA — TEST PENDIENTE] H-118: handleCreateOT no verifica unicidad de manualOtId antes de insertar una nueva OT.
+- Si el sistema está en modo manual y el ID proporcionado ya pertenece a otra OI, la búsqueda previa solo compara OI_ID; puede insertar una segunda fila con el mismo ID OT.
+- Alcance inmediato: test runtime con dos OI sintéticas y un ID OT manual ya existente. No modificar backend ni esquema F-33.
+- Dependencias: handleCreateOT, Ordenes (ID/VIN/Estado), Configuracion (OT_Auto_Numeration/OT_Generation_Method), Ordenes_Trabajo (ID/OI_ID), harness Apps Script.
+- Criterio: reproducir colisión de ID manual, ejecutar CI, revisar diff y comparar contra respaldo. La prueba documenta riesgo, no lo aprueba.
+- Correctivo futuro: clave única/contrato ID, verificación de colisión y resultado seguro; requiere F-33 y FSM.
+================================================================================

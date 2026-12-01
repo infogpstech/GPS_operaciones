@@ -2432,3 +2432,27 @@ GOS-DATA-20 — IMPLEMENTACIÓN DE CARACTERIZACIÓN (2026-12-01)
 - Respaldo previo: blob 42dd7d18ccbd2ec3847a40bb1d3d2e784a32e305.
 - CI y Code Review pendientes. Backend y datos reales no modificados.
 ================================================================================
+
+================================================================================
+GOS-DATA-20 — RESULTADO CI Y CODE REVIEW (2026-12-01)
+================================================================================
+- Commit de test: db09bd520adaa16120d163a65ded30b58256682d.
+- Respaldo: tests/gos/runtime-characterization.test.js blob 42dd7d18ccbd2ec3847a40bb1d3d2e784a32e305.
+- Diff comparado manualmente: un único test de caracterización agregado; no hay cambios en services/gos/gos-core.js ni otros archivos productivos.
+- CI run 46709772528: SUCCESS, 54/54 PASS, 0 FAIL, 0 skipped. El nuevo caso es el test 41 y pasa.
+- Code Review aprobado para alcance test-only. H-117 confirmado: el contador avanza aun cuando handleCreateOT devuelve una OT existente.
+- Correctivo de idempotencia/unicidad continúa pendiente por F-33/FSM.
+================================================================================
+
+================================================================================
+GOS-DATA-21 — AUDITORÍA DE ID MANUAL OT DUPLICADO (2026-12-01)
+================================================================================
+H-118 — handleCreateOT:
+- Archivo: services/gos/gos-core.js, función handleCreateOT.
+- Cuando OT_Auto_Numeration no está activo con generación automática, el handler acepta manualOtId y lo asigna a otId sin validar que ya exista en otra fila.
+- La comprobación posterior recorre Ordenes_Trabajo y compara únicamente la columna física 2 (OI_ID) con oiId. No verifica colisión de la columna ID.
+- Dos OI distintas pueden, por tanto, recibir el mismo ID OT manual. Riesgo de clave primaria duplicada y ambigüedad en lecturas/actualizaciones posteriores.
+- Dependencias: Configuracion, Ordenes.ID/VIN/Estado, Ordenes_Trabajo.ID/OI_ID, getHeaderMap, handleUpdateOrderStatus.
+- Alcance autorizado: caracterización en mock con dos OI sintéticas; no modificar backend ni datos reales.
+- Criterio: demostrar inserción de segunda OT con el mismo manualOtId, CI, revisión del diff y comparación contra respaldo.
+================================================================================
