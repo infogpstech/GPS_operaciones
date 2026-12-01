@@ -1125,3 +1125,8 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Se añadió caracterización de doPost para acción no soportada, verificando lock adquirido y liberado.
 - CI run 46694084482: 24/24 PASS.
 - Sin cambios productivos, endpoints ni recursos Google reales.
+
+
+## [2026-12-01] — GOS-RV-026: lockSlot characterization fixture
+- Test inicial de expectativa error falló (24/25); se corrigió a comportamiento observado success y se ejecutó CI confirmatorio 25/25 PASS.
+- Caracteriza lock release, no certifica validez/seguridad del handler. Sin código productivo ni Apps Script real.
