@@ -1,37 +1,13 @@
 
 
 ================================================================================
-GOS-DATA-27 — RESULTADO CI Y CODE REVIEW (2026-12-01)
+GOS-DATA-28 — RESULTADO CI Y CODE REVIEW (2026-12-01)
 ================================================================================
-- Commit de pruebas: ea27abc60cdb46270e07a09233edc3d417ecaf55.
-- Respaldo previo de tests/gos/runtime-characterization.test.js: blob 2e9f29b80da4b7f530c27fef0996d2a5bcb54a82.
-- Diff revisado: se añadieron exactamente dos pruebas al final del runtime test; no se modificó gos-core.js ni el mock compartido.
-- CI run 46726691165: SUCCESS, 66/66 PASS, 0 FAIL, 0 skipped. Tests 52 y 53 confirman duplicación de clave OT y fallo de borrado de firma con columnas reordenadas.
-- Code Review aprobado para alcance test-only; H-124 confirmado en harness mock.
-- GitHub Pages run 46726688820: SUCCESS. No se desplegó Apps Script ni se modificaron hojas reales.
-- GOS-DATA-27 queda CARACTERIZADA, no corregida. Correctivo pendiente F-33: resolver columnas por encabezado/SchemaRegistry para updateOTConfig y operaciones de firmas.
-================================================================================
-
-
-================================================================================
-AUDITORÍA — GOS-DATA-28 / GETOTCONFIG Y CONTRATO DE FIRMAS (2026-12-01)
-================================================================================
-Hallazgo H-125:
-- handleGetOTConfig asume Clave en data[i][1] y Valor en data[i][2]. Con encabezados [Categoría, Valor, Clave, Estado], no identifica OT_Base_Number ni OT_Generation_Method y responde con defaults (1000/automatic).
-- handleSaveTechnicianSignature compara data[i][0] con el técnico y escribe columna 2. Con [Firma, Tecnico], no encuentra la fila previa y anexa [tecnico, firma], intercambiando semánticamente los campos.
-- handleGetTechnicianSignature compara la primera columna y devuelve la segunda como firma; con el orden [Firma, Tecnico], no localiza al técnico y devuelve null aunque la fila exista.
-- En combinación con H-124, get/save/delete/update de OT y firmas no toleran reordenación de columnas.
-
-Pruebas añadidas:
-1. getOTConfig con encabezados reordenados y valores presentes devuelve defaults.
-2. saveTechnicianSignature con columnas invertidas anexa una fila con valores intercambiados.
-3. getTechnicianSignature con una firma existente devuelve null.
-
-Riesgo:
-- La interfaz puede mostrar numeración de OT por defecto en vez de la configurada.
-- Las firmas pueden duplicarse, quedar en columnas equivocadas o aparecer como inexistentes.
-- La combinación de handlers puede producir lectura y escritura inconsistentes para el mismo registro.
-
-Correctivo F-33: unificar mapeo por encabezados para los cuatro handlers de firma y ambos handlers OT; definir migración reversible y validación de columnas requeridas. Sin añadir autenticación/roles en servidor.
-Alcance: caracterización mock; no se modificó core ni datos reales.
+- Commit de pruebas: 60202cc4fe798927c0a5dc0fc059fe3ae688365d.
+- Respaldo previo de tests/gos/runtime-characterization.test.js: blob 759f8c79f4065c72c574b7293843052325acf7f4.
+- Diff revisado: exactamente tres pruebas añadidas al final del runtime test; sin cambios en core ni mocks.
+- CI run 46727128523: SUCCESS, 69/69 PASS, 0 FAIL, 0 skipped. Tests 54, 55 y 56 verifican lectura de OT por defaults, escritura de firma en columnas equivocadas y lectura null de firma existente.
+- Code Review aprobado para alcance test-only; H-125 confirmado en harness mock.
+- GitHub Pages run 46727125443: SUCCESS. No se desplegó Apps Script ni se modificaron hojas reales.
+- GOS-DATA-28 queda CARACTERIZADA, no corregida. Correctivo F-33 pendiente: mapeo por encabezados/SchemaRegistry y migración reversible para OT y Firmas_Tecnicos.
 ================================================================================
