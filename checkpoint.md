@@ -335,3 +335,5 @@
 - Expediente DATA-42 creado: propuesta_identidad_relaciones_GOS_DATA42_2026-12-01.md (commit 0e5427b7ab47ef3dca297a2eb92e87fdaffee35c). Contiene candidaturas de ID/keys/relaciones, incertidumbres, criterios y puerta propuesta; no aprueba esquema ni migración.
 
 - tareas_pendientes.txt actualizado con DATA-42 y el próximo DATA-43; commit cab7114bd1561d7dc23a727e25216068587633e4.
+
+- Auditoria.txt registra el análisis y límites de DATA-42; commit dc34abcaa9239cf6c69cae4bafa7f234250b1b02.
