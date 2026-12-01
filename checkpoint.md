@@ -1993,3 +1993,10 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 ## Registro de commit — GOS-RV-025 (2026-12-01)
 - Se actualizó `ChangesLogs.txt` para registrar el test sintético de ciclo LockService y resultado CI 24/24 PASS. Commit documental: bcce4cec4767843c7b5acf42c6262f9ba4b79188.
 - Sin cambios productivos ni acceso a Apps Script/Google real. `main` permanece protegida e intacta.
+
+
+## Continuidad — GOS-RV-026 / liberación de lock ante excepción (2026-12-01)
+- Se añadió test sintético que provoca una excepción en el handler `lockSlot` con fixtures incompletos y verifica que doPost devuelve error y libera ScriptLock.
+- Commit del test: `7d91db7eec385c87a77ddbba846931ffecb63467`. Resultado CI pendiente de consulta; no se marca aprobado todavía.
+- Se documentó GOS-RV-025 en Auditoria.txt, tareas_pendientes.txt, contexto_personal_GOS.md y ChangesLogs.txt; sus commits quedaron acompañados por checkpoints.
+- Próximo: obtener CI para GOS-RV-026, revisar test/fixture y continuar con pruebas negativas de mocks, sin Apps Script real.
