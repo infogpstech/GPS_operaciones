@@ -610,3 +610,13 @@ AUDITORÍA GOS-DATA-45 — MATRIZ Y SELECTOR (2026-12-01)
 ================================================================================
 Se incorpora matriz de casos de aceptación previos a migración y prueba sintética para selectores contradictorios y ambiguos. No representa aprobación de cardinalidad ni implementación en handlers. Suites CI/Node sin confirmación en esta sesión. No se alteran datos reales ni deployment.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-46 — REVISIÓN DEL CONTRATO DE SELECTORES (2026-12-01)
+================================================================================
+- Se revisa el riesgo de falso rechazo en el mock DATA-45 cuando OT exacto se proporciona y su OI tiene múltiples OTs legítimas.
+- DATA-46 separa la selección exacta de OT (requiere unicidad) y la validación de consistencia con OI; lookup OI-only exige unicidad.
+- Se añadieron casos de OT/OI consistente con cardinalidad múltiple, conflicto, OI ambiguo, selector ausente, OT inexistente y ID OT duplicado.
+- Esto es un modelo de contrato aislado, no valida comportamiento de handlers en ejecución. No modifica código de producción, datos ni deployments. CI todavía sin verificar.
+================================================================================
