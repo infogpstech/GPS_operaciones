@@ -253,3 +253,7 @@
 ## [2026-12-01] — Revisión correctiva DATA-45
 - Corregido helper sintético DATA-45 para evitar falso estado ambiguo en OT exacta y OI coincidente con relaciones de cardinalidad múltiple.
 - Ampliados escenarios de prueba; sin cambios productivos. CI pendiente.
+
+
+## [2026-12-01] — DATA-43 revisión del resolver
+- Endurecido resolver sintético contra referencias vacías, targets sin ID, tipos de relación desconocidos y snapshots incompletos. Cobertura ampliada; sin producción.
