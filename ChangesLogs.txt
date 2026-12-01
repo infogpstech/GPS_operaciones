@@ -1067,3 +1067,9 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Asignado propietario propuesto a las 28 tablas y detectadas cuatro entidades nuevas.
 - Definidas reglas para evitar escrituras cruzadas entre ocho deployments y separar Auth/Admin/Orders/Scheduler/Dispatch/Reception/Files/Reports.
 - Sin cambios funcionales ni pruebas runtime.
+
+
+## [2026-12-01] — Plan de migración GOS-Auth/GOS-Admin
+- Creado plan_migracion_usuarios_GOS_AUTH_ADMIN_2026-12-01.md.
+- Documentada separación de perfiles/credenciales, schema objetivo, sesión firmada y migración reversible desde Users externo.
+- Añadidas pruebas F33-AUTH-01..09. Sin acceso a cuentas reales, código funcional ni despliegues.

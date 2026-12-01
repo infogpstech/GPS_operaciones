@@ -1778,3 +1778,20 @@ Reglas clave: Reception no escribe OT; Dispatch no escribe OI; Scheduler no crea
 
 Estado: propuesta estática de ownership; no implementada ni aprobada por pruebas. Gate 0/F-33 permanece bloqueado.
 ================================================================================
+
+
+================================================================================
+MIGRACIÓN DE IDENTIDAD Y CREDENCIALES — GOS-AUTH/GOS-ADMIN (2026-12-01)
+================================================================================
+Creado plan_migracion_usuarios_GOS_AUTH_ADMIN_2026-12-01.md.
+
+Hallazgos de continuidad:
+- main.js usa AUTH/login, persiste el objeto user completo en localStorage y restaura la UI sin validación backend; routeAction solo envía action/payload.
+- El backend lee Users externo; createUser usa data.length como ID, actualiza columnas B:G, verifica SHA-256 sin salt o texto plano y changePassword acepta omitir currentPassword.
+- Usuarios_Sectores es local y textual; Usuarios local no tiene headers y lockSlot usa fallback de sector.
+- Se definió separación de propiedad: GOS-Admin maneja perfil/roles/permisos/sectores; GOS-Auth maneja credenciales/sesión.
+- Se diseñó esquema Usuarios, Credenciales, Usuarios_Sectores; plan read-only de migración y cutover reversible; no se copiaron cuentas reales.
+- Contexto firmado: Auth emite; los ocho deployments verifican localmente una vez por request, sin introspección/refresh redundantes. Firma/KDF pendientes de PoC Apps Script.
+- No se ejecutaron pruebas, no se accedió a Users externo, no se modificó el endpoint AUTH ni se desplegó.
+GOS-RV-040/GOS-RV-045 y Gate 0/F-33 permanecen bloqueados.
+================================================================================

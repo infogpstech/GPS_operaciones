@@ -1657,3 +1657,19 @@ La matriz propone propietario único para las 28 tablas y cuatro entidades nueva
 
 Pendiente: traducir ownership a SchemaRegistry/contratos; definir columnas/keys de entidades nuevas; migración reversible Users externo; estrategia de errores y compensaciones; mocks de ocho deployments.
 No se modifica código ni se marcan tareas como implementadas. Gate 0/F-33 sigue BLOQUEADO.
+
+
+================================================================================
+GOS-RV-040 / GOS-RV-045 — MIGRACIÓN DE IDENTIDAD Y CREDENCIALES (2026-12-01)
+================================================================================
+Creado plan_migracion_usuarios_GOS_AUTH_ADMIN_2026-12-01.md.
+
+Se documentó:
+- Separación GOS-Admin (perfil, rol, permiso, sector) y GOS-Auth (credenciales, bloqueo y sesión).
+- Esquema objetivo Usuarios, Credenciales y Usuarios_Sectores con IDs/FK.
+- Migración read-only desde Users externo, clasificación de hash legacy/plaintext y rollback.
+- Contexto firmado emitido por Auth y verificado localmente en cada deployment, sin introspección ni refresh.
+- routeAction actual no adjunta identidad; AppState restaura user desde localStorage sin validación.
+- KDF/firma necesitan prueba de rendimiento/compatibilidad Apps Script antes de implementación.
+Se añadieron F33-AUTH-01..09 a matriz. No se migraron usuarios ni se modificó código. Las tareas siguen BLOQUEADAS.
+================================================================================

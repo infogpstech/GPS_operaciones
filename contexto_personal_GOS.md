@@ -245,3 +245,12 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Actualizada arquitectura_servicios_GOS.md con reglas de comandos y escritura propietaria.
 - Pendiente: contratos de servicios, esquema de Credenciales/Archivos/Reservas, migración de Users externo, manejo de fallos y pruebas de coordinación.
 - No se modificó código funcional. Gate 0/F-33 permanece bloqueado.
+
+
+## Continuidad — identidad y migración de usuarios (2026-12-01)
+- Nuevo plan plan_migracion_usuarios_GOS_AUTH_ADMIN_2026-12-01.md.
+- GOS-Admin será propietario de perfiles/roles/sectores; GOS-Auth de credenciales y contexto firmado.
+- Users externo permanece solo como origen de migración read-only; no se escribe ni se elimina información GPSpedia.
+- Frontend actual guarda user en localStorage sin contexto firmado; routeAction envía action/payload solamente.
+- KDF y mecanismo de firma requieren PoC Apps Script. F33-AUTH-01..09 añadidas, no ejecutadas.
+- Próximo: completar revisión de ownership/contratos, preparar mocks de Auth/Users y migración, no tocar cuentas reales hasta Gate 0.

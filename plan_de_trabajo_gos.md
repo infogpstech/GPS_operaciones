@@ -651,3 +651,11 @@ Antes de declarar el esquema listo:
 - Mover binarios y metadatos a GOS-Files; Reception/Orders coordinan por comandos.
 - Centralizar Auditoria/Logs/Notificaciones bajo un único escritor o definir partición segura antes de implementar.
 - Probar fallos parciales, reintentos, idempotencia y recuperación entre deployments en mocks.
+
+
+## GOS-RV-040 / GOS-RV-045 — Identidad y migración de usuarios (2026-12-01)
+1. Definir schema Usuarios (Admin), Credenciales (Auth) y Usuarios_Sectores con IDs/FK.
+2. Crear PoC aislado de KDF y firma compatibles con Apps Script; medir rendimiento y verificar contexto en ocho deployments mock.
+3. Implementar migrador read-only desde exportación restringida; no escribir en GPSpedia.
+4. Probar duplicados, roles, sectores, hashes legacy, plaintext/reset, cuentas inactivas, sesiones falsificadas y rollback.
+5. Cambiar ServiceRouter solo tras pruebas y Code Review; eliminar dependencias AUTH/USERS/WRITE/FEEDBACK de GPSpedia.

@@ -434,3 +434,12 @@ La matriz completa de propietarios, entidades nuevas, comandos entre dominios y 
 Regla: cada tabla tiene un único deployment escritor. GOS-Reception solicita cambios de OT a GOS-Orders; GOS-Dispatch solicita asignaciones a GOS-Orders; GOS-Scheduler administra reservas fuera de Ordenes; GOS-Reports solo escribe sus agregados; GOS-Files administra binarios/metadatos; GOS-Auth administra credenciales y GOS-Admin perfiles/roles/sectores. Auditoría, logs y notificaciones centrales quedan bajo un único escritor GOS-Admin.
 
 La propuesta identifica entidades nuevas Credenciales, Archivos, Reservas y Eventos de recepción/checklist. La propiedad se debe traducir a SchemaRegistry y contratos versionados; no se implementa antes de Gate 0/F-33.
+
+
+## 14. Migración de identidad y separación GOS-Auth/GOS-Admin (2026-12-01)
+
+El contrato de perfiles, credenciales, sesiones y migración desde Users externo está detallado en plan_migracion_usuarios_GOS_AUTH_ADMIN_2026-12-01.md.
+
+Regla: GOS-Admin es propietario del perfil/rol/permiso/sector; GOS-Auth es propietario exclusivo de credenciales y emite el contexto firmado. El frontend no es autoridad; routeAction debe adjuntar contexto verificable. Cada deployment verifica localmente firma, expiración, audiencia y permiso sin introspección ni refresh entre servicios. La KDF y firma se deben probar con APIs reales de Apps Script antes de aprobar implementación.
+
+La migración se realiza por exportación controlada read-only, carga en entorno aislado, conciliación de cuentas, prueba de todos los roles y corte reversible. No se escribe ni se elimina información en GPSpedia. Usuarios local actual y Users externo no se redirigen directamente sin plan de migración.

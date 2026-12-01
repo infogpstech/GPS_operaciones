@@ -1880,3 +1880,12 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Archivos: `matriz_propiedad_tablas_servicios_GOS_F33_2026-12-01.md`, `arquitectura_servicios_GOS.md`, Auditoria.txt, tareas_pendientes.txt, ChangesLogs.txt, plan, contexto y checkpoint.
 - Revisión del diff: documentación y propuesta de propiedad única; no modifica código funcional ni despliegues.
 - Comparación posterior: 558 commits ahead / 0 behind; main intacta.
+
+
+## Continuidad de identidad — GOS-Auth/GOS-Admin (2026-12-01)
+- Creado plan_migracion_usuarios_GOS_AUTH_ADMIN_2026-12-01.md.
+- Verificado frontend: AUTH/login, objeto user en localStorage, restauración sin verificación y routeAction sin contexto de identidad.
+- Verificado backend: Users externo, IDs por data.length, índices A:H, SHA-256 sin salt/texto plano, currentPassword opcional; Usuarios local sin esquema.
+- Definido esquema objetivo Usuarios/Credenciales/Usuarios_Sectores y migración read-only reversible.
+- Auth emite contexto firmado; cada deployment lo verifica localmente, sin introspección/refresh redundante. KDF/firma aún requieren PoC Apps Script.
+- Añadidas pruebas F33-AUTH-01..09. No se accedió a cuentas reales ni se modificó código. Gate 0/F-33 bloqueado.

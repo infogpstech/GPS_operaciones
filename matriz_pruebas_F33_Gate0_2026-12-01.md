@@ -78,3 +78,19 @@ F-33 no se libera hasta que: (1) inventario y contratos estén completos; (2) to
 | F33-SEED-03 | Seeds | Configuracion parcialmente poblada y otras hojas ausentes | Bootstrap completa de forma idempotente sin seeds de usuarios demo | Sí |
 | F33-SEED-04 | Seeds | Repetir con catálogo parcialmente poblado | Insertar solo claves faltantes, no duplicar ni sobrescribir | Sí |
 
+
+
+## Migración de usuarios/credenciales y sesión firmada (2026-12-01)
+
+| ID | Subsistema | Caso | Resultado esperado | Bloqueo |
+|---|---|---|---|---|
+| F33-AUTH-01 | Usuarios | username duplicado tras normalización | Rechazo de carga; sin sobreescritura | Sí |
+| F33-AUTH-02 | Usuarios_Sectores | usuario sin sector/sector desconocido | Error de conciliación; no asignar división predeterminada | Sí |
+| F33-AUTH-03 | Credenciales | hash SHA-256 legacy, texto plano y formato desconocido | Rehash seguro solo tras verificación; plaintext/unknown requiere reset | Sí |
+| F33-AUTH-04 | KDF | salt individual, hash, verificación y rendimiento Apps Script | KDF versionada aprobada; nunca SHA-256 simple ni texto plano | Sí |
+| F33-AUTH-05 | Sesión | firma alterada, expirada, audience errónea o claims faltantes | Denegar localmente sin consultar GOS-Auth | Sí |
+| F33-AUTH-06 | RBAC | actor/rol/sector falsificado en payload | Ignorar autoridad del payload; permiso derivado de claims verificados | Sí |
+| F33-AUTH-07 | Migración | rollback de cuentas y perfiles | Cero pérdida; fuente GPSpedia sin escrituras | Sí |
+| F33-AUTH-08 | Frontend | localStorage manipulado/sesión expirada | No mostrar sesión como autenticada; limpiar y pedir login | Sí |
+| F33-AUTH-09 | Privacidad | logs contienen password/hash/salt/token | Ningún secreto ni credencial en auditoría/logs | Sí |
+
