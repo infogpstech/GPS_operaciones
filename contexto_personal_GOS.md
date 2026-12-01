@@ -50,3 +50,9 @@
 ## GOS-DATA-29 — ajuste tras CI
 - El test getUsersList esperaba [] pero el handler devuelve un objeto con ID y username intercambiados. Corregida la expectativa para caracterizar el comportamiento real.
 - CI anterior: 75/76; respaldo runtime test previo: 784037f39f0847fbd7eb005d578a81b7fc127215. Sin cambios productivos.
+
+
+
+## GOS-DATA-29 — normalización de comparación
+- Segundo CI detectó diferencia de prototipos VM/Node en deepEqual, no de contenido. Test normalizado a JSON y renombrado para reflejar campos mal etiquetados.
+- Respaldo runtime test previo: d54534ce7e55a7aa5dcf8304111195ca2aa1a317. Sin cambios productivos.

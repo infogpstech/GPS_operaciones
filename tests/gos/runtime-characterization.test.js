@@ -1130,7 +1130,7 @@ test('data integrity characterization: createUser can reuse an existing ID becau
 });
 
 
-test('data integrity characterization: getUsersList omits users when legacy Users columns are reordered', () => {
+test('data integrity characterization: getUsersList mislabels fields when legacy Users columns are reordered', () => {
   const env = createAppsScriptEnvironment(core);
   const users = env.users.insertSheet('Users');
   users.appendRow(['Username', 'ID', 'Password', 'Role', 'Phone', 'Email', 'FullName', 'Reserved']);
@@ -1141,7 +1141,7 @@ test('data integrity characterization: getUsersList omits users when legacy User
 
   const response = env.context.handleGetUsersList({ requestorUsername: 'admin' });
   assert.equal(response.status, 'success');
-  assert.deepEqual(response.data, [{
+  assert.deepEqual(JSON.parse(JSON.stringify(response.data)), [{
     id: 'alice',
     nombre_usuario: '1',
     privilegios: 'Tecnico',

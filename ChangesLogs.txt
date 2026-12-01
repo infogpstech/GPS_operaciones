@@ -47,3 +47,9 @@
 ## [2026-12-01] — GOS-DATA-29 / ajuste de test
 - CI 46728567441: 75/76; una expectativa de getUsersList no coincidía con el objeto mal mapeado real.
 - Corregida solo la expectativa; sin cambios productivos. Repetir CI y Code Review.
+
+
+
+## [2026-12-01] — GOS-DATA-29 / normalización de assert
+- CI 46728783694 detectó incompatibilidad de prototipos cross-context en deepEqual, con valores esperados y reales idénticos.
+- Normalizada la respuesta VM a JSON antes de comparar; sin cambios productivos. Repetir CI.

@@ -139,3 +139,14 @@ GOS-DATA-29 — CORRECCIÓN DE EXPECTATIVA DE PRUEBA (2026-12-01)
 - Respaldo previo del runtime test: 784037f39f0847fbd7eb005d578a81b7fc127215.
 - Repetir CI, comparación manual y Code Review. No cambiar producción ni ampliar alcance.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-29 — SEGUNDA CORRECCIÓN DE EXPECTATIVA (2026-12-01)
+================================================================================
+- CI 46728783694 volvió a fallar únicamente en el test getUsersList. El objeto real y el esperado tenían los mismos campos y valores, pero assert.deepEqual comparó prototipos de distintos contextos VM y rechazó la igualdad.
+- Se ajusta el test para normalizar response.data mediante JSON.parse(JSON.stringify(...)) antes de comparar; se renombra el caso para describir que los campos quedan mal etiquetados, no que la lista se omite.
+- No hay un nuevo hallazgo productivo en este fallo: el resultado funcional observado sigue siendo id='alice' y nombre_usuario='1'.
+- Respaldo previo del test: d54534ce7e55a7aa5dcf8304111195ca2aa1a317.
+- Repetir CI y Code Review completos; producción permanece intacta.
+================================================================================

@@ -67,3 +67,10 @@
 - Reauditado el bloque handler y corregido solo el assert para representar el resultado observado.
 - Respaldo previo runtime test: 784037f39f0847fbd7eb005d578a81b7fc127215.
 - Nuevo commit de corrección pendiente de CI/Review. H-126 sigue abierto hasta validación.
+
+
+
+## GOS-DATA-29 — ajuste de comparación cross-context (2026-12-01)
+- Segundo CI falló solo por deepEqual entre objeto VM y objeto Node: estructura y valores coincidían, pero los prototipos son distintos.
+- Normalizada la salida mediante JSON antes de comparar; se corrigió el nombre del test para reflejar el mapeo incorrecto.
+- Respaldo previo runtime test: d54534ce7e55a7aa5dcf8304111195ca2aa1a317. CI/Review pendientes.
