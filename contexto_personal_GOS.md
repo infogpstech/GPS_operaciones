@@ -112,3 +112,15 @@
 - Code Review y comparación contra respaldo aprobados. Tres pruebas mock nuevas para efectos secundarios de consultas; dos existentes para getAgendaConfig.
 - Commits: 58c8074da589c9a1801f028a1ec5fe1e8e340177 y 04d2ea4ea8dd67ed24fda0e2aaae6602f33c501b.
 - H-129/GOS-DATA-32 caracterizada, no corregida. Siguiente: GOS-DATA-33 diseño de contratos query/command.
+
+
+## GOS-DATA-33 — diseño QUERY/COMMAND (2026-12-01)
+- Expediente creado: `diseno_contratos_query_command_GOS_DATA33_2026-12-01.md`.
+- Se definieron contratos canónicos propuestos para `listOrders`, `expireDrafts`, `evaluateJobDelays`, `readAgendaConfig`, `initializeSystem`, `calculateOvertimeReport`, `persistOvertimeReport` y `ensureOrderFolder`.
+- Se mantiene compatibilidad legacy hasta verificar clientes externos. Ninguna acción se renombró ni retiró.
+- Hallazgo H-130: `checkAndExpireDrafts` también se ejecuta desde `handleLockSlot`; no perder ese flujo al separar mantenimiento de `getOrders`.
+- Hallazgo H-131: `findOrCreateSheet` crea pestañas ausentes, por lo que los lectores futuros deben usar acceso read-only y fallar explícitamente si falta esquema.
+- Se identificó dependencia indirecta de `getSystemConfig`/bootstrap en `getOrCreateOrderFolder`, seeds demostrativas y falta de evidencia sobre triggers instalables reales.
+- Se diseñaron claves idempotentes, tratamiento de fallos parciales, locks solo en comandos, propiedad única por servicio y transición por adaptadores.
+- Sin cambios de código, pruebas, mocks, datos reales ni despliegues. Gate 0/F-33 sigue bloqueando implementación.
+- Siguiente: continuar el cierre de Gate 0/F-33 y verificar triggers/clientes externos antes de migrar.
