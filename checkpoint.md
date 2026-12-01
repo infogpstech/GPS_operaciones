@@ -1988,3 +1988,8 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 ## Registro de commit — GOS-RV-025 (2026-12-01)
 - Se actualizó `contexto_personal_GOS.md` para registrar el test sintético de ciclo LockService y resultado CI 24/24 PASS. Commit documental: 2fe918d808cd38ded8e7d34c271c17640b4a1533.
 - Sin cambios productivos ni acceso a Apps Script/Google real. `main` permanece protegida e intacta.
+
+
+## Registro de commit — GOS-RV-025 (2026-12-01)
+- Se actualizó `ChangesLogs.txt` para registrar el test sintético de ciclo LockService y resultado CI 24/24 PASS. Commit documental: bcce4cec4767843c7b5acf42c6262f9ba4b79188.
+- Sin cambios productivos ni acceso a Apps Script/Google real. `main` permanece protegida e intacta.
