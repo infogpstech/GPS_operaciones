@@ -1279,3 +1279,55 @@ Dictamen: H-95 sigue abierto.
 ### Alcance de ejecución
 Inspección estática de main.js, services/gos/gos-core.js, matriz_estados_GOS_Gate0_2026-11-30.md y tareas existentes. Sin cambios funcionales, sin acceso a Sheets/Apps Script y sin pruebas runtime. Gate 0 continúa abierto.
 ================================================================================
+
+
+================================================================================
+CONTINUIDAD DE SESIÓN — REVALIDACIÓN DE CONSUMIDORES OI/OT Y UBICACIÓN (2026-11-30)
+================================================================================
+Alcance: continuación del Gate 0 según checkpoint vigente. Inspección estática de main.js y services/gos/gos-core.js. No se modificó código funcional ni se ejecutaron pruebas runtime.
+
+### Evidencia revalidada
+
+1. Geolocalización / F-40
+- main.js:init() invoca setupGeolocation() antes de leer/restaurar SESSION_KEY.
+- setupGeolocation() inicia navigator.geolocation.watchPosition() sin guardar el watch ID ni exponer un mecanismo de clearWatch al cerrar sesión, cambiar usuario o finalizar orden.
+- checkArrivalStatus() envía updateTechnicianLocation cuando AppState.user existe, incluso sin AppState.activeOrder. La ubicación se escribe en el backend por tecnicoId, lat y lng.
+- La detección de llegada depende de AppState.activeOrder mantenida en frontend; no se observa en esta ruta una autorización backend de orden activa/asignada al técnico.
+- Durante Haciendo pruebas, superar el umbral puede ejecutar markStatus(..., "Instalación completada") automáticamente. La distancia por sí sola no demuestra que las pruebas estén aprobadas ni que la instalación esté terminada.
+Dictamen: H-40/F-40 sigue abierto. Reutilizar el hallazgo existente; no duplicar. Requisito: ubicación contextual, permiso visible, orden activa y elegibilidad verificada, antigüedad/precisión/fuente, sin seguimiento permanente y sin bloquear el trabajo cuando GPS no esté disponible.
+
+2. Estados, entrega y autoridad backend
+- main.js:renderOrdersModule presenta la acción Finalizar para estados En Camino, Llegó y Vehículo recibido; la ruta permite llamar markStatus(..., "Finalizada") sin pasar por el formulario de entrega.
+- main.js:renderPostInstallationForm contiene checkbox y firma obligatorios en navegador, pero envía updateOrderStatus con firmaDigital y fechaInstalacion. La validación de interfaz no es una precondición backend.
+- services/gos/gos-core.js:handleUpdateOrderStatus actualiza Ordenes.Estado con el valor recibido sin validar estado anterior, transición, actor autenticado, rol, sector, tipo de trabajo, relación OI/OT ni precondiciones. También persiste Firma Digital en OI cuando se recibe.
+- El mismo handler intenta añadir Historial_Estados dentro de try/catch; un fallo del historial no revierte ni cambia el resultado success de la actualización principal. No se observa ID de evento ni clave de idempotencia.
+- Repetir un estado igual vuelve a insertar evento e invocar handleLunchAndRescheduling/handleLogPerformance para Finalizada o Instalación completada.
+Dictamen: H-89/H-91/H-93/H-96/H-97 y GOS-RV-067/069/071/074/075 permanecen abiertos. Esta inspección confirma y amplía evidencia previa; no se crean hallazgos duplicados.
+
+3. Recepción, creación OT y escritura secundaria
+- handleSaveVehicleReception agrega una fila en RecepcionVehiculos, llama handleUpdateOrderStatus sin comprobar el objeto de resultado y después intenta actualizar Ordenes_Trabajo dentro de try/catch. Si la sincronización secundaria falla, el handler continúa y puede devolver success.
+- handleCreateOT valida existencia de OI y coincidencia del VIN, pero actualiza el contador de OT antes de comprobar si ya existe una OT para la OI. Un reintento puede consumir numeración antes de recuperar la OT existente. La actualización posterior de estado de OI tampoco comprueba el resultado.
+- doPost sí adquiere LockService.getScriptLock() para las acciones excepto getTechnicalConsultation y lo libera en finally. Esto confirma serialización dentro del deployment actual, pero no proporciona idempotencia ni lock compartido entre futuros deployments.
+- handleSaveOTDetails acepta claves recibidas en updates cuando coinciden con cualquier encabezado, sin lista permitida de campos ni autorización propia.
+Dictamen: H-67/H-94 y GOS-RV-046/GOS-RV-072 continúan abiertos. Corregir la descripción histórica que afirmaba ausencia total de lock: el lock global existe en doPost del monolito actual.
+
+4. Reprogramación, métricas y lecturas con efectos
+- handleUpdateOrderStatus ejecuta handleLunchAndRescheduling y handleLogPerformance al recibir Finalizada o Instalación completada; no verifica si hubo transición real.
+- handleLunchAndRescheduling puede reasignar técnico o cambiar hora y registra eventos con estado anterior/nuevo iguales; las escrituras de historial y notificación no están ligadas a una clave idempotente.
+- handleLogPerformance agrega filas a Log_Rendimiento usando el ID de OI, sin deduplicación visible por orden/hito; las llamadas repetidas pueden duplicar el registro de rendimiento.
+- handleGetOrders invoca checkAndExpireDrafts y checkAndUpdateJobDelays antes de devolver la lista. Por tanto, la consulta de órdenes tiene efectos de escritura y su contrato no es de lectura pura.
+- handleGetOrders devuelve las filas de Ordenes sin filtrar por actor/sector en el handler. Los filtros de dashboard/agenda son frontend y no constituyen aislamiento de datos.
+Dictamen: revalidar con H-41/H-87/H-97, H-46/H-62/H-63/H-93/H-94 y tareas GOS-RV-037/065/069/072. No duplicar hallazgos previos; completar matriz de consumidores y pruebas.
+
+5. Usuarios y credenciales
+- GOS_CORE usa getGpsPediaUsersSheet() para leer y modificar la hoja Users externa; handleGetUsersList/getUserRole/CRUD/verificación/cambio de contraseña dependen de esa fuente.
+- Las decisiones de rol/sector se resuelven mediante requestorUsername suministrado en payload y getUserRole/handleGetUserSector; el handler no vincula ese nombre con un actor autenticado verificable.
+- hashPassword usa SHA-256 sin salt individual y verifyPassword acepta tanto hash como comparación en texto plano.
+Dictamen: H-61/H-66 y GOS-RV-040/GOS-RV-045 continúan abiertos/críticos según matriz. No duplicar; F-33 y pruebas de migración siguen siendo dependencias.
+
+### Clasificación de esta pasada
+- Hallazgos previos confirmados/ampliados: H-40, H-61, H-66, H-67, H-89, H-91, H-93, H-94, H-95, H-96 y H-97.
+- Estado global: Gate 0 ABIERTO. F-33 NO LIBERADO.
+- No se implementó código, no se modificó esquema, no se accedió a Apps Script/Sheets/Drive y no se ejecutaron pruebas automatizadas, móviles o de navegador.
+- Próxima actividad: completar protocolo documental y matriz integral de consumidores/roles/acciones antes de decidir cierre de Gate 0.
+================================================================================
