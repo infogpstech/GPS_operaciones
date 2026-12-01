@@ -1671,3 +1671,12 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Candidatos dinámicos: autocompletados de ubicaciones/clientes/vehículos, historial, listados y mensajes de error. Riesgo del portal confirmado en revisión anterior.
 - Creado inventario_sinks_innerHTML_XSS_GOS_2026-12-01.md; actualizados Auditoria.txt, tareas_pendientes.txt y ChangesLogs.txt.
 - Próxima actividad: clasificar cada sink por origen/contexto y diseñar corrección con DOM APIs/allowlists y pruebas XSS mock. Sin cambios funcionales ni pruebas navegador.
+
+
+
+## Continuidad — norma de pruebas Beta y resiliencia de herramientas (2026-12-01)
+- Registrada nueva norma en Instrucciones.txt: pruebas que requieren deployment Apps Script deben constar en pruebas_beta.md; estado IMPLEMENTADA exige pruebas locales aplicables, Code Review y comparación manual contra respaldo; los fallos de Actions/CLI/Node.js requieren alternativas seguras sin debilitar calidad.
+- Creado pruebas_beta.md con plantilla y nueve casos pendientes (autenticación, F-33, OI/OT, agenda, Drive/backup, portal QR, reportes, CATALOG y contratos entre servicios).
+- Actualizados Auditoria.txt y tareas_pendientes.txt. Las tareas históricas no se marcaron en bloque como implementadas; se exige revisar evidencia individual antes de cambiar estados.
+- No hubo cambios funcionales, despliegues ni pruebas Beta. Gate 0 permanece BLOQUEADO.
+- Siguiente paso: continuar auditoría de vistas y módulos restantes, clasificar fuentes de datos y sinks dinámicos, revisar filtros sectoriales y acciones con actor declarado; aplicar métodos alternos si una herramienta de GitHub/CLI/Node falla.
