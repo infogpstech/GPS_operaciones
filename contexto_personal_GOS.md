@@ -348,3 +348,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## F33-REC-07/08 — getHeaderMap (2026-12-01)
 - Tests caracterizan resolución last-wins de encabezados duplicados y excepción ante celdas no textuales. CI/Review pendientes, sin cambios productivos.
+
+
+## GOS-RV-052 — corrección fixture (2026-12-01)
+- Test de header no textual ajustado: null se normalizaba en el mock; se usa número 7. CI 46700140973: 37/38; reejecución pendiente.

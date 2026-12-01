@@ -1199,3 +1199,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## [2026-12-01] — F33-REC-07/08 getHeaderMap
 - Tests mock añadidos para nombres de columnas duplicados y headers no textuales. CI/Review pendientes.
+
+
+## [2026-12-01] — GOS-RV-052 corrección fixture header
+- CI 46700140973 falló 37/38 porque null se normaliza a ''. Se cambia fixture a número 7, sin alterar código productivo.

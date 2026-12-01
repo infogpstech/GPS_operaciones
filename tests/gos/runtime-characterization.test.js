@@ -312,6 +312,6 @@ test('runtime characterization: getHeaderMap resolves duplicate column names to 
 test('runtime characterization: getHeaderMap throws when a header cell is not a string', () => {
   const env = createAppsScriptEnvironment(core);
   const sheet = env.gos.insertSheet('NonStringHeader');
-  sheet.appendRow(['ID', null, 'Estado']);
+  sheet.appendRow(['ID', 7, 'Estado']);
   assert.throws(() => env.context.getHeaderMap(sheet), /trim/);
 });

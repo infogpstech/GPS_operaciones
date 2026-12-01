@@ -2205,3 +2205,8 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 ## Implementación — F33-REC-07/08 headers duplicados/no textuales
 - Tests caracterizan que getHeaderMap conserva el último índice ante nombres repetidos y falla con celdas no textuales.
 - Respaldo del test: blob 764a58bd3c576b875cfcfde254dc26b920cfeb4f. CI/Code Review pendientes; no se modifica backend.
+
+
+## Observación CI — GOS-RV-052 fixture no textual
+- CI run 46700140973: 37/38 PASS; fallo en test que usó null, normalizado a '' por FakeRange.getValues. Se registra y cambia a valor numérico 7 para probar trim sobre no-string.
+- Test duplicados aprobado. No se modifica backend.

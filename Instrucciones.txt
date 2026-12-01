@@ -5761,3 +5761,10 @@ CONTINUIDAD AUTORIZADA — VALIDACIÓN DE ENCABEZADOS F-33 (2026-12-01)
 ================================================================================
 Caracterizar encabezados duplicados y celdas no textuales en getHeaderMap. Registrar la ambigüedad y el fallo potencial. Mantener cambios test-only mientras F-33/Gate 0 estén bloqueados.
 ================================================================================
+
+
+================================================================================
+CODE REVIEW — FIXTURE NO TEXTUAL (2026-12-01)
+================================================================================
+Cuando FakeRange.getValues normaliza nullish a cadena vacía, no usar null para probar header no string. Usar un número u otro valor no nulo preservado por el mock. Registrar fallo inicial y reejecutar CI.
+================================================================================

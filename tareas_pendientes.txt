@@ -1802,3 +1802,8 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 [ F33-REC-07/08 — DUPLICIDAD Y TIPO DE ENCABEZADOS ]
 - [IMPLEMENTADA — PENDIENTE CI/REVIEW] Tests caracterizan que getHeaderMap resuelve nombres repetidos usando la última columna y lanza excepción si una celda de encabezado no es string (trim).
 - Riesgo: columnas ambiguas o celdas de encabezado vacías/no textuales pueden cambiar el índice efectivo o abortar el handler.
+
+
+[ GOS-RV-052 — CORRECCIÓN DEL TEST DE HEADER NO TEXTUAL ]
+- CI run 46700140973 falló 37/38: el mock FakeRange.getValues normaliza null a cadena vacía; el caso no provocaba trim error. Se cambia el fixture a número (7), preservando el objetivo de probar un header no textual. El test de encabezados duplicados pasó.
+- Respaldo test previo: 8f43b9c9c1d1d7c7f5d6542bb1e69f76661d02d5. Repetir CI y review; no tocar producción.

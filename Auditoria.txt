@@ -2108,3 +2108,12 @@ F33-REC-07/08 — AUDITORÍA DE ENCABEZADOS DUPLICADOS Y NO TEXTUALES (2026-12-0
 - header.trim() presupone que toda celda es string; null/número produce excepción y puede abortar operaciones que construyen el mapa.
 - Tests añadidos para ambos comportamientos. Respaldo del test: blob 764a58bd3c576b875cfcfde254dc26b920cfeb4f. CI/Code Review pendientes. Solo mock.
 ================================================================================
+
+
+================================================================================
+GOS-RV-052 — CODE REVIEW DEL TEST NO TEXTUAL (2026-12-01)
+================================================================================
+- CI run 46700140973: FAILURE, 37/38 PASS. El test esperaba excepción para null, pero FakeRange.getValues usa nullish coalescing y convierte null en string vacío antes de getHeaderMap.
+- El fallo es de fixture/expectativa, no evidencia de fallo de getHeaderMap para null en este mock. Se corrige el dato de prueba a número 7, que permanece no textual y hace que header.trim falle.
+- Test de headers duplicados pasó. Respaldo del test: 8f43b9c9c1d1d7c7f5d6542bb1e69f76661d02d5. Repetir CI/Review.
+================================================================================
