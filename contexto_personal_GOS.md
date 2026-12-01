@@ -166,3 +166,7 @@ Archivos inspeccionados: `main.js` y `services/gos/gos-core.js`.
 ## Continuidad GOS — 2026-12-01
 - En Gate 0 se elaboró una matriz de pruebas previa a F-33, que incluye esquema declarativo, normalización/colisiones, IDs, relaciones, idempotencia, consumidores heredados, estilo/filtros, bootstrap, seeds, inicializador de Drive, BackupManager, locks y recuperación.
 - La matriz es una planificación verificable; no equivale a pruebas ejecutadas ni habilita escrituras reales. Gate 0 permanece abierto y la rama `main` debe mantenerse intacta.
+
+
+## Continuidad Gate 0 (2026-12-01)
+Revalidación dirigida del bootstrap: registro de hojas parcial y creación dispersa; semillas distribuidas; header map sin detección de colisiones; contador ID sin comprobación de unicidad destino; bootstrap depende del estado de Configuración; usuarios consumidos por índices físicos y servicio externo. Pendiente centralizar contrato, validar seeds, migrar consumidores y tests mock.
