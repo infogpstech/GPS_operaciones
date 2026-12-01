@@ -334,3 +334,6 @@
 
 
 [2026-12-01] GOS-DATA-59: test de fallo de serialización BigInt y efecto parcial del contador REC. CI 46765234748 SUCCESS (140/140). Sin cambios productivos.
+
+
+[2026-12-01] GOS-DATA-60: caracterizado fallo de appendRow y consumo del contador REC. Ajuste posterior únicamente de expectativa del mock (hoja vacía = 0 filas). CI final 46765455502 SUCCESS (141/141). Sin cambios productivos.
