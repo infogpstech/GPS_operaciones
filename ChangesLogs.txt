@@ -988,3 +988,11 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Localizadas 106 asignaciones innerHTML en main.js; clasificadas como superficie de revisión, sin asumir vulnerabilidad de todas.
 - Registrados candidatos dinámicos y requisitos de DOM APIs, validación de URL y pruebas XSS.
 - Sin cambios funcionales ni pruebas de navegador.
+
+
+## [2026-12-01] — Norma de pruebas Beta y continuidad ante bloqueos
+- Registrada en Instrucciones.txt la obligación de documentar en pruebas_beta.md toda prueba que requiera despliegue Apps Script.
+- Creado pruebas_beta.md con plantilla, reglas de aislamiento y nueve escenarios Beta pendientes de Gate 0.
+- Definido criterio para marcar tareas IMPLEMENTADAS: pruebas locales aplicables, comparación manual contra respaldo y Code Review aprobados; deployment pendiente queda explícito como BETA PENDIENTE.
+- Incorporada regla de buscar alternativas seguras ante bloqueos de GitHub Actions, CLI o Node.js sin reducir controles.
+- Solo documentación; no se modificó código funcional ni se desplegaron servicios.
