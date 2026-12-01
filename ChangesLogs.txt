@@ -1155,3 +1155,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## [2026-12-01] — GOS-RV-051 guard estático de exclusión LockService
 - Añadido test para impedir exclusiones adicionales de request.action sin auditoría. Solo pruebas; CI/Code Review pendientes.
+
+
+## [2026-12-01] — corrección del guard regex GOS-RV-051
+- Corregido doble escape en las expresiones regulares del test estático. Se conserva criterio de una única exclusión. CI/Code Review pendientes.

@@ -1989,3 +1989,12 @@ GOS-RV-051 — HALLAZGO DE CODE REVIEW: REGEX DOBLEMENTE ESCAPADA (2026-12-01)
 - Alcance: test estático y registros; no tocar services/gos/gos-core.js.
 - Respaldo: HEAD 7ddc2789a9bc07c2112de6c9b6d20e7710c727d5; conservar blob original del test antes de la corrección.
 ================================================================================
+
+
+================================================================================
+GOS-RV-051 — CORRECCIÓN DEL GUARD REGEX (2026-12-01)
+================================================================================
+- Corregidas las dos expresiones regulares en tests/gos/static-audit.test.js: ahora usan escapes de regex simples y verifican la condición exacta más el número de exclusiones.
+- Respaldo previo del test: blob 55e8847ac8793c5b423b62762353a68243f26f87. Cambio restringido a las dos líneas observadas por Code Review.
+- CI y nuevo Code Review pendientes.
+================================================================================

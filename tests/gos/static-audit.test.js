@@ -99,7 +99,7 @@ test('baseline risk guard: only getTechnicalConsultation is excluded from Script
   const end = core.indexOf('function calculateEstimatedDuration', start);
   assert.ok(start >= 0 && end > start);
   const doPost = core.slice(start, end);
-  assert.match(doPost, /if\\s*\\(\\s*request\\.action\\s*!==\\s*'getTechnicalConsultation'\\s*\\)\\s*\\{/);
-  const exclusions = [...doPost.matchAll(/request\\.action\\s*!==/g)];
+  assert.match(doPost, /if\s*\(\s*request\.action\s*!==\s*'getTechnicalConsultation'\s*\)\s*\{/);
+  const exclusions = [...doPost.matchAll(/request\.action\s*!==/g)];
   assert.equal(exclusions.length, 1, 'review every additional action excluded from the global lock');
 });

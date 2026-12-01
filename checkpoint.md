@@ -2116,3 +2116,9 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - CI run 46696946465: FAILURE, 30/31 PASS; falla el guard estático por doble escape de la expresión regular.
 - El código productivo no fue modificado; la condición fuente examinada sí coincide con la política prevista.
 - Se registra observación bloqueante de prueba; debe corregirse y repetir ciclo completo, diff y CI antes de aceptar GOS-RV-051.
+
+
+## Corrección — guard regex GOS-RV-051
+- Se reemplazaron las dos expresiones regulares doblemente escapadas por regex literales correctamente escapadas.
+- Respaldo del archivo previo: blob 55e8847ac8793c5b423b62762353a68243f26f87; diff limitado a dos líneas.
+- CI/Code Review pendientes; el handler permanece sin cambios.

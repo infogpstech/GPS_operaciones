@@ -304,3 +304,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## GOS-RV-051 — guard estático LockService (2026-12-01)
 - Test estático añadido para fijar la única excepción getTechnicalConsultation; CI/Code Review pendientes, sin cambios productivos.
+
+
+## GOS-RV-051 — corrección regex (2026-12-01)
+- Corregidas dos líneas del guard estático tras fallo CI 30/31; nueva ejecución pendiente. Sin cambios productivos.

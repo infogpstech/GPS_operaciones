@@ -1765,5 +1765,5 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 
 
 [ GOS-RV-051 — CORRECCIÓN CODE REVIEW REGEX ]
-- [PENDIENTE] Corregir el doble escape en tests/gos/static-audit.test.js. El CI run 46696946465 falló 30/31 por el patrón de test, no por la condición productiva.
-- Reiniciar ciclo normativo: auditoría, respaldo, cambio acotado, comparación, CI y Code Review.
+- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Corregido el doble escape en tests/gos/static-audit.test.js; el patrón conserva la comprobación exacta y el conteo de una exclusión. Respaldo test: 55e8847ac8793c5b423b62762353a68243f26f87.
+- Repetir CI y Code Review; no tocar backend.
