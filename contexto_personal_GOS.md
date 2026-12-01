@@ -143,3 +143,9 @@
 - Tarea: dos pruebas mock, sin cambios productivos ni mocks compartidos.
 - Backup runtime test: 4669674615aaf0bd5d8722bae6fd470eede7b496.
 - Diseño futuro: lector read-only que devuelva RESOURCE_NOT_FOUND y nunca cree hojas; implementación bloqueada por F-33.
+
+
+## GOS-DATA-35 — pruebas añadidas
+- Dos tests runtime mock caracterizan creación de pestañas ausentes desde Database.getTableValues y Database.getColHeaders.
+- Backup previo: 4669674615aaf0bd5d8722bae6fd470eede7b496.
+- CI y Code Review pendientes; sin cambios productivos ni en mocks compartidos.

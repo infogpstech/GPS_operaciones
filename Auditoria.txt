@@ -435,3 +435,9 @@ Se registró GOS-DATA-35 para añadir dos pruebas runtime mock, una por método,
 Diseño futuro: acceso read-only con getSheetByName, RESOURCE_NOT_FOUND y validación de esquema; FindOrCreate queda reservado a comandos de inicialización. No se implementa aún por dependencia F-33.
 Sin acceso a Sheets/Drive reales, sin pruebas Beta y sin despliegue.
 ================================================================================
+
+
+GOS-DATA-35 — PRUEBAS MOCK AÑADIDAS (2026-12-01)
+- Dos pruebas nuevas en tests/gos/runtime-characterization.test.js demuestran que Database.getTableValues y Database.getColHeaders crean hojas ausentes a través de findOrCreateSheet.
+- Backup previo exacto: 4669674615aaf0bd5d8722bae6fd470eede7b496. No se modificó gos-core.js ni mocks compartidos.
+- CI y revisión del diff pendientes. No se considera cerrada la caracterización hasta comprobar workflow y Code Review.

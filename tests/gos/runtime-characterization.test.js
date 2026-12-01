@@ -1355,3 +1355,29 @@ test('query characterization: getOrCreateOrderFolder reuses the folder tree but 
   assert.equal(env.lockState.acquired, 2);
   assert.equal(env.lockState.released, 2);
 });
+
+
+test('runtime characterization: Database.getTableValues creates a missing sheet during read', () => {
+  const env = createAppsScriptEnvironment(core);
+  assert.equal(env.gos.getSheetByName('ReadOnlyValuesMissing'), null);
+
+  const values = env.context.Database.getTableValues('ReadOnlyValuesMissing');
+  const created = env.gos.getSheetByName('ReadOnlyValuesMissing');
+
+  assert.ok(created);
+  assert.equal(created.getLastRow(), 0);
+  assert.equal(values.length, 1);
+  assert.equal(values[0][0], '');
+});
+
+test('runtime characterization: Database.getColHeaders creates a missing sheet during read', () => {
+  const env = createAppsScriptEnvironment(core);
+  assert.equal(env.gos.getSheetByName('ReadOnlyHeadersMissing'), null);
+
+  const headers = env.context.Database.getColHeaders('ReadOnlyHeadersMissing');
+  const created = env.gos.getSheetByName('ReadOnlyHeadersMissing');
+
+  assert.ok(created);
+  assert.equal(created.getLastRow(), 0);
+  assert.equal(Object.keys(headers).length, 0);
+});

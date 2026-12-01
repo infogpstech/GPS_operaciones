@@ -194,3 +194,11 @@
 - Respaldo íntegro del runtime test antes de editar: blob 4669674615aaf0bd5d8722bae6fd470eede7b496 (1,358 líneas).
 - Alcance: dos pruebas runtime mock; sin cambios productivos ni mocks compartidos. CI se activa por tests/gos/**.
 - Gate 0/F-33 sigue abierto; el wrapper read-only futuro no se implementa en esta caracterización.
+
+
+## GOS-DATA-35 — pruebas test-only añadidas (2026-12-01)
+- Commit: pendiente de verificación CI.
+- Se añadieron dos pruebas runtime mock al final de tests/gos/runtime-characterization.test.js.
+- Ambas confirman que Database.getTableValues y getColHeaders crean una pestaña inexistente; la primera devuelve rango vacío y la segunda mapa vacío.
+- Backup previo del archivo: 4669674615aaf0bd5d8722bae6fd470eede7b496. Mocks compartidos y código productivo sin cambios.
+- Workflow CI activado por tests/gos/**; esperar resultado y revisar diff antes del cierre.

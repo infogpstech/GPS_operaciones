@@ -136,3 +136,9 @@
 - Auditoría y plan de pruebas para caracterizar lecturas Database que crean hojas.
 - Se conserva el blob íntegro previo de runtime-characterization.test.js para comparación.
 - Solo se prevé añadir dos pruebas mock; producción y mocks compartidos permanecen fuera del alcance.
+
+
+## [2026-12-01] — GOS-DATA-35 caracterización mock añadida
+- Se agregaron dos pruebas runtime para Database.getTableValues y Database.getColHeaders, confirmando creación de hojas durante lectura.
+- Backup previo: 4669674615aaf0bd5d8722bae6fd470eede7b496. No se modificó producción ni mocks compartidos.
+- CI/Code Review pendientes.

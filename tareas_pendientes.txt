@@ -2607,3 +2607,9 @@ Criterios:
 4. Mantener correctivo productivo pendiente F-33; no implementar aún el wrapper read-only.
 Expediente: auditoria_database_read_wrappers_GOS_DATA35_2026-12-01.md
 ================================================================================
+
+
+GOS-DATA-35 — AMPLIACIÓN TEST-ONLY (2026-12-01)
+- Se añadieron dos pruebas runtime mock: Database.getTableValues crea una hoja ausente durante lectura; Database.getColHeaders también crea una hoja ausente.
+- Backup íntegro previo: blob 4669674615aaf0bd5d8722bae6fd470eede7b496. Mocks compartidos y producción sin cambios.
+- Estado: pruebas añadidas; CI, comparación manual y Code Review pendientes. H-132 queda caracterizado solo cuando CI y revisión concluyan.
