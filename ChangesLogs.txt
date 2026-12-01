@@ -261,3 +261,8 @@
 
 ## [2026-12-01] — DATA-47 contrato recepción
 - Añadido modelo sintético de vínculos de recepción OI/OT con escenarios de existencia, cardinalidad, contradicción y OT opcional. No cambia producción; CI no confirmada.
+
+
+## [2026-12-01] — DATA-48 usuarios y sectores
+- Añadido test mock para colisiones de username normalizado, estado inactivo, entrada vacía y dependencias posicionales en usuarios/sectores.
+- Hallazgo estático sobre handlers documentado; sin cambios productivos ni CI confirmada.
