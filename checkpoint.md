@@ -1458,3 +1458,11 @@ Las versiones previas íntegras se conservan como blobs Git en el HEAD padre c63
 - Rama: v1_work.
 - Archivo: ChangesLogs.txt.
 - Alcance: registrar los documentos actualizados, hallazgos, commits, pruebas no ejecutadas y siguiente paso. Sin cambios funcionales.
+
+
+### Registro de commit — mapa de consumidores OI/OT y automatismos
+- Commit: 0574510dd7a2a8f83ba6706c6892cc9d17afc155.
+- Mensaje: docs(gos): map remaining OI OT state consumers.
+- Rama: v1_work.
+- Archivo: Auditoria.txt.
+- Alcance: ampliar inventario de Agenda, Órdenes, Dashboard, panel técnico, notificaciones, retrasos, reasignación, métricas y horas extra. Se identificaron efectos laterales en getOrders, filtros sectoriales sólo en cliente y mezcla de hitos de ejecución/cierre. Sin cambios funcionales ni pruebas runtime.
