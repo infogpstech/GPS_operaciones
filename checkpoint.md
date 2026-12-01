@@ -784,3 +784,13 @@
 - Test añadido: tests/gos/data76-get-ot-details-missing-sheet-runtime.test.js. Estado inicial sin Ordenes_Trabajo; doPost getOTDetails devuelve error y deja hoja creada vacía (0 filas, 0 columnas).
 - Assertions: ausencia previa, hoja creada, sin encabezados, respuesta y LockService liberado.
 - Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.
+
+
+## GOS-DATA-76 — cierre y siguiente tarea (2026-12-01)
+- CI 46771032949 SUCCESS: 157/157 PASS, 0 FAIL, 0 skipped; DATA-76 test 69 PASS.
+- Code Review aprobado. getOTDetails en Spreadsheet vacío crea Ordenes_Trabajo vacía y devuelve error. Sin cambios productivos.
+- DATA-76 CARACTERIZADA/VALIDADA EN CI; Gate 0/F-33/Beta pendientes.
+
+## GOS-DATA-77 — auditoría inicial
+- getSavedSignatures crea Firmas_Tecnicos con encabezados; getSpecialTravelHistory puede crear Tecnicos vacía y Historial_Viajes_Especiales con encabezados.
+- Expediente: auditoria_consultas_crean_hojas_firmas_viajes_GOS_DATA77_2026-12-01.md. Siguiente: pruebas runtime de ambas consultas.

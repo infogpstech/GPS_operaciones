@@ -463,3 +463,11 @@
 - Test: tests/gos/data76-get-ot-details-missing-sheet-runtime.test.js. Ejecuta getOTDetails con Ordenes_Trabajo ausente.
 - Comprueba respuesta error, hoja creada vacía sin encabezados/filas y lock liberado.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-76 — cierre validado (2026-12-01)
+- CI 46771032949: 157/157 PASS; DATA-76 test 69 PASS. Code Review aprobado.
+- Confirmada creación de hoja vacía por getOTDetails en lectura fallida; sin cambios productivos.
+
+## GOS-DATA-77 — siguiente auditoría
+- Caracterizar creación de Firmas_Tecnicos, Tecnicos y Historial_Viajes_Especiales desde acciones de consulta.

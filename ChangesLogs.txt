@@ -515,3 +515,10 @@
 
 [2026-12-01] — GOS-DATA-76 caracterización runtime
 - Añadida prueba que confirma que getOTDetails crea Ordenes_Trabajo vacía al consultar un recurso inexistente y devuelve error. Sin cambios productivos; CI pendiente.
+
+
+[2026-12-01] — cierre GOS-DATA-76
+- CI 46771032949 SUCCESS, 157/157 PASS. getOTDetails crea hoja vacía en lectura sin recurso. Sin cambios productivos.
+
+[2026-12-01] — inicio GOS-DATA-77
+- Auditoría identifica creación de hojas por consultas getSavedSignatures y getSpecialTravelHistory; se prepara caracterización runtime.

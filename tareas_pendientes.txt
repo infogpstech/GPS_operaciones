@@ -3471,3 +3471,27 @@ Expediente: auditoria_lectura_crea_hoja_getOTDetails_GOS_DATA76_2026-12-01.md.
 - Test: tests/gos/data76-get-ot-details-missing-sheet-runtime.test.js. Ejecuta getOTDetails con Ordenes_Trabajo ausente.
 - Comprueba respuesta error, hoja creada vacía sin encabezados/filas y lock liberado.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-76 — cierre CI y Code Review (2026-12-01)
+- Commit de prueba: 937d8c9d7b8865d4f2e2771244fb88fc65358da8.
+- CI GOS static audit 46771032949 SUCCESS: 157/157 PASS, 0 FAIL, 0 skipped. DATA-76 aparece como test 69 PASS.
+- Code Review manual: APROBADO. Con Spreadsheet vacío, getOTDetails responde error y crea Ordenes_Trabajo vacía (sin encabezados ni filas); lock liberado. Sin cambios productivos ni mocks compartidos.
+- H-GET-OT-CREATES-SHEET confirmado en runtime. DATA-76 CARACTERIZADA/VALIDADA EN CI, NO CORREGIDA EN PRODUCCIÓN. Gate 0/F-33 y Beta pendientes.
+
+
+================================================================================
+GOS-DATA-77 — AUDITORÍA INICIAL Y CONVERSIÓN A TAREA (2026-12-01)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; CARACTERIZACIÓN RUNTIME PENDIENTE.
+
+Hallazgo preliminar H-READ-CREATES-SHEETS:
+- getSavedSignatures crea Firmas_Tecnicos con encabezados al consultar si falta.
+- getSpecialTravelHistory puede crear Tecnicos sin encabezados y crear Historial_Viajes_Especiales con encabezados al calcular rotación.
+- Ambas acciones de lectura alteran el esquema cuando faltan recursos.
+
+Objetivo: comprobar ambos efectos en harness vacío y verificar respuestas/locks.
+Restricciones: test-only; sin producción/mocks compartidos/recursos reales/Beta; Gate 0/F-33 bloqueado.
+Criterios: hojas/esquemas y respuestas reproducibles, CI PASS y Code Review aprobado.
+Expediente: auditoria_consultas_crean_hojas_firmas_viajes_GOS_DATA77_2026-12-01.md.
+================================================================================
