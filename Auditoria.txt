@@ -1490,3 +1490,20 @@ Inspección estática de Interfaces/HTML/portal.html, portal.html redirect, rend
 
 Clasificación: riesgos y requisitos revalidados, ligados a tareas existentes H-80/H-92/GOS-RV-040/045 y revisión privacidad; no duplicar tickets ni implementar. Sin pruebas runtime ni acceso deployment.
 ================================================================================
+
+
+================================================================================
+GATE 0 — RECEPCIÓN VEHICULAR Y SINCRONIZACIÓN OI/OT (2026-12-01)
+================================================================================
+Revalidación estática de handleSaveVehicleReception, handleCreateOT, handleSaveOTDetails y handleGetOTDetails:
+- saveVehicleReception crea fila de recepción con ID nuevo y append sin buscar operación idempotente existente para orderId; repetición puede duplicar recepción.
+- Handler acepta técnico, sector, fotos, daños, checklist, datos cliente/vehículo y otId del payload; no verifica actor/autoridad ni vínculo entre OI y OT independientemente.
+- Cambia estado OI mediante handleUpdateOrderStatus y, si OT existe, actualiza campos OT; errores de actualización OT se capturan, pero función puede devolver success aunque sincronización parcial.
+- createOT incrementa contador/configuración antes de buscar OT existente; revisión previa confirmó verificación de duplicado por OI tras incremento. Esto puede consumir números sin crear OT; IDs manuales no se validan únicos antes de append.
+- handleSaveOTDetails acepta updates arbitrarios, limita sólo por nombres de columnas existentes y no por allowlist contextual/actor/estado; puede sobrescribir campos sensibles.
+- getOTDetails entrega objeto con todos los campos de OT sin proyección contextual ni filtro visible por actor/sector; alcance sensible.
+- Manejo de firma/datos de entrega y estados OI/OT mantiene brechas FSM ya registradas: firmas sincronizadas en campos diferentes, UI puede continuar con guardado parcial, acción Finalizar sin precondiciones.
+- La sincronización entre hojas no es transaccional; falta compensación, idempotency key y reconciliación.
+
+Clasificación: evidencia revalidada vinculada a GOS-RV-026/046/047/067/069/071/072/073, H-94, RBAC y subtareas de idempotencia; sin duplicar. No cambios funcionales ni tests runtime.
+================================================================================
