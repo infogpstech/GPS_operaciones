@@ -3725,3 +3725,16 @@ checkAndExpireDrafts elimina LOCK_TS con más de 5 minutos; handleLockSlot bloqu
 - Test: tests/gos/data87-lock-expiry-and-active-collision-runtime.test.js. Ejecuta lockSlot con lock expirado (LOCK_TS -10 min) y con lock vigente.
 - Comprueba que el expirado se elimina y se crea lock nuevo; el vigente del mismo sector/horario bloquea segundo lock. Historial auxiliar, respuestas y locks verificados.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+================================================================================
+GOS-DATA-87 — CIERRE CI (2026-12-01)
+================================================================================
+CI 46774579488 SUCCESS: 165/165 PASS, 0 FAIL, 0 skipped. DATA-87 test 77 PASS. Lock expirado se elimina/reemplaza; lock vigente mismo sector/horario bloquea duplicado. Code Review aprobado; sin cambios productivos.
+
+GOS-DATA-88 — AUDITORÍA INICIAL reservas cross-sector
+================================================================================
+Estado: AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.
+Expediente: auditoria_lockSlot_cross_sector_GOS_DATA88_2026-12-01.md.
+lockSlot compara fecha/hora/sector; misma hora en sectores distintos puede reservarse. DATA-86 demuestra unlockSlot elimina ambos. Caracterizar lockSlot con relación Usuarios válida. Test-only; sin cambios productivos.
+================================================================================

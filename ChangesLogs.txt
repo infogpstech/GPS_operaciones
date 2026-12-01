@@ -610,3 +610,7 @@
 
 [2026-12-01] — GOS-DATA-87 caracterización runtime
 - Añadida prueba de expiración LOCK_TS >5 min y bloqueo de lock vigente en mismo sector/horario. Sin cambios productivos; CI pendiente.
+
+
+[2026-12-01] — cierre GOS-DATA-87 / inicio DATA-88
+- CI 46774579488 SUCCESS, 165/165 PASS. Confirmada expiración y bloqueo mismo sector; nueva prueba de reservas cross-sector.

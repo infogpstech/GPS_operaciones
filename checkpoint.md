@@ -945,3 +945,11 @@
 - Test añadido: tests/gos/data87-lock-expiry-and-active-collision-runtime.test.js. Usa LOCK_TS relativo a Date.now(): caso -10 min y caso actual.
 - Assertions: expirado se elimina/reemplaza; vigente del mismo sector/horario devuelve error sin duplicar; historial auxiliar y locks comprobados.
 - Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.
+
+
+## GOS-DATA-87 — cierre validado
+- CI 46774579488 SUCCESS: 165/165 PASS; DATA-87 test 77 PASS.
+- Confirmada expiración de 5 min y bloqueo de lock vigente mismo sector/horario. Sin cambios productivos.
+
+## GOS-DATA-88 — siguiente auditoría
+- lockSlot compara sector y puede permitir mismo horario en sectores distintos; DATA-86 muestra que unlockSlot elimina ambos. Siguiente: test de reserva cross-sector.

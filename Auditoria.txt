@@ -1864,3 +1864,38 @@ Test-only; sin cambios productivos/mocks compartidos, servicios reales ni Beta. 
 - Test: tests/gos/data87-lock-expiry-and-active-collision-runtime.test.js. Ejecuta lockSlot con lock expirado (LOCK_TS -10 min) y con lock vigente.
 - Comprueba que el expirado se elimina y se crea lock nuevo; el vigente del mismo sector/horario bloquea segundo lock. Historial auxiliar, respuestas y locks verificados.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-87 — cierre CI y Code Review (2026-12-01)
+- Commit de prueba: 6d8683f01cc4a53d35f9fe667f61725464d6932a.
+- CI GOS static audit 46774579488 SUCCESS: 165/165 PASS, 0 FAIL, 0 skipped. DATA-87 aparece como test 77 PASS.
+- Code Review manual: APROBADO. Lock de 10 min se elimina y se reemplaza; lock actual del mismo sector/horario bloquea segundo intento. Historial auxiliar y locks comprobados. Sin cambios productivos/mocks.
+- H-LOCK-EXPIRY-5M y H-LOCK-SAME-SECTOR-CONFLICT confirmados en harness. DATA-87 CARACTERIZADA/VALIDADA EN CI. Gate 0/F-33 y Beta pendientes.
+
+
+# Auditoría GOS-DATA-88 — reservas simultáneas de mismo horario en sectores distintos (2026-12-01)
+
+## 1. Objetivo
+Caracterizar si lockSlot permite reservar el mismo horario para sectores distintos cuando Usuarios contiene una relación Nombre_Usuario/Sector válida.
+
+## 2. Evidencia estática
+- lockSlot resuelve userSector mediante la hoja Usuarios y compara Fecha/Hora/Sector para detectar conflicto.
+- Si fecha y hora coinciden pero Sector difiere, la fila existente no bloquea la nueva reserva.
+- DATA-87 confirmó bloqueo para mismo sector; DATA-86 confirmó que unlockSlot posteriormente elimina locks por fecha/hora sin sector.
+- DATA-88 verifica la mitad complementaria del contrato de reservas por sector.
+
+## 3. Diseño
+- Preparar Ordenes con lock vigente del Sector A.
+- Preparar Usuarios con user-b asignado al Sector B.
+- Ejecutar lockSlot para user-b en la misma fecha/hora.
+- Verificar success y dos locks vigentes, uno por sector; comprobar lock liberado.
+
+## 4. Restricciones
+Test-only; sin cambios productivos/mocks compartidos, sin recursos reales ni Beta. No decidir política multi-sector ni añadir autorización backend. Gate 0/F-33 bloqueado.
+
+## 5. Criterios
+1. Relación usuario-sector válida.
+2. Mismo horario en sectores diferentes aceptado y filas verificadas.
+3. CI PASS, diff limitado y Code Review aprobado.
+
+**Estado:** AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.
