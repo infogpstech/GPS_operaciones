@@ -1757,3 +1757,33 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Se amplió `auditoria_clasificacion_sinks_XSS_GOS_2026-12-01.md` con búsqueda en módulos de negocio, portal, helpers y despachadores. Commit: `726d767be293d6a3cdea52aa7d5a53004048cf44`.
 - Las doce acciones sin llamada literal en main.js tampoco tienen consumidor frontend localizado en los archivos revisados; no se declaran huérfanas hasta revisar triggers, clientes externos y llamadas backend internas.
 - Se mantiene la prohibición de retirar/modificar acciones sin trazabilidad. Checkpoint actualizado tras el commit.
+
+
+## Cierre de actividad — continuidad y auditoría XSS/API (2026-12-01)
+### Estado real de GitHub
+- HEAD de `v1_work` antes de este checkpoint: `e61954e5686499c9715ae20d82d85ff31628d6bc`.
+- Comparación con `main`: 545 commits ahead / 0 behind; base `main` = `be1d051e85f2eb296171e88a5b08a6b9144b5dec`.
+- Rama `main` no se modificó. El último commit de esta actividad actualiza únicamente documentación/checkpoint.
+
+### Documentación de inicio de sesión — control honesto
+- Leídos completos: `Instrucciones.md`, `README.MD`, `arquitectura_estructura_GOS.md`, `pruebas_beta.md`, y expedientes específicos de autorización, sinks XSS y contratos inspeccionados.
+- Revisados por secciones/últimos registros, pero todavía no completados línea por línea: historial completo de `checkpoint.md`, `plan_de_trabajo_gos.md`, `tareas_pendientes.txt`, `Auditoria.txt`, `Instrucciones.txt`, `ChangesLogs.txt` y `arquitectura_servicios_GOS.md`. La lectura histórica integral continúa como parte del Gate 0; no se declara cerrado el protocolo documental.
+
+### Trabajo realizado
+- Clasificación contextual de 106 sinks `.innerHTML` y patrón XSS del portal.
+- Recuento anterior 109 conciliado sin borrar historial.
+- Inventario de 50 acciones dispatcher, 62 llamadas routeAction y 40 pares únicos en main.js.
+- Rastreo de consumidores adicionales en portal, módulos de negocio, helpers y despachadores; doce acciones sin consumidor frontend localizado quedan pendientes de revisar contra triggers, clientes externos y llamadas backend internas.
+- Actualizados `Auditoria.txt`, `tareas_pendientes.txt`, `Instrucciones.txt`, `ChangesLogs.txt`, `contexto_personal_GOS.md` y el expediente XSS/API.
+
+### Pruebas y límites
+- Pruebas realizadas: análisis estático reproducible de asignaciones `.innerHTML`, conteo de llamadas routeAction, comparación de acciones frontend contra dispatcher y búsqueda de consumidores en archivos indicados.
+- No ejecutadas: pruebas unitarias/mocks, navegador/XSS dinámico, Apps Script, endpoints, Sheets/Drive, concurrencia real ni despliegues.
+- No se modificó código funcional. No se marca ninguna tarea funcional como IMPLEMENTADA.
+- Gate 0/F-33 permanece BLOQUEADO.
+
+### Siguiente paso exacto
+1. Completar lectura documental histórica en el orden de `Instrucciones.md`, registrando cada documento terminado.
+2. Revisar triggers/ejecuciones programadas y posibles clientes externos para las doce acciones backend sin consumidor frontend localizado; verificar también sus efectos laterales y permisos.
+3. Completar mapa frontend/API/dispatcher/handlers y reconciliarlo con matriz RBAC y tareas existentes.
+4. Preparar mocks negativos XSS y autorización después de cerrar las dependencias documentales, sin tocar servicios reales.
