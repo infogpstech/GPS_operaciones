@@ -2150,3 +2150,21 @@ GOS-DATA-26 — RESULTADO CI Y CODE REVIEW (2026-12-01)
 - Code Review aprobado para caracterización test-only; H-123 confirmado en mocks. GitHub Pages run 46726177295: SUCCESS. No se ejecutó despliegue Apps Script ni se accedió a Sheets reales.
 - GOS-DATA-26 queda CARACTERIZADA, no corregida. Correctivo pendiente F-33: separar consulta e inicialización controlada, con manifiesto/versión de esquema e idempotencia.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-27 — CONFIGURACIÓN OT Y FIRMAS DEPENDEN DE ÍNDICES FÍSICOS (2026-12-01)
+================================================================================
+Estado: CARACTERIZACIÓN TEST-ONLY AÑADIDA; CI/REVISIÓN PENDIENTES.
+Hallazgo H-124:
+- handleUpdateOTConfig busca la clave en data[i][1] y actualiza siempre la columna 3. Si Configuracion tiene encabezados reordenados, puede no encontrar la clave existente y añadir una fila duplicada en formato fijo, dejando intacto el valor anterior.
+- handleDeleteTechnicianSignature busca el técnico en data[i][0]. Si las columnas de Firmas_Tecnicos se reordenan, compara la firma con el nombre del técnico, no encuentra el registro y no lo elimina.
+- handleSaveTechnicianSignature y handleGetTechnicianSignature utilizan los mismos índices físicos 0/1, por lo que comparten el riesgo ante columnas reordenadas.
+- Se añaden dos pruebas runtime mock por doPost: updateOTConfig duplica OT_Base_Number bajo encabezados reordenados; deleteTechnicianSignature no localiza una firma cuando Firma está antes de Tecnico.
+- Alcance test-only; no modificar handlers productivos ni datos reales.
+
+Correctivo F-33:
+- Resolver índices mediante getHeaderMap/SchemaRegistry y validar encabezados requeridos antes de leer/escribir.
+- Preservar el orden real de columnas al anexar filas; no asumir posiciones físicas.
+- Caracterizar también save/get de firmas y mantener la semántica actual de eliminación de duplicados hasta acordar la política funcional.
+================================================================================

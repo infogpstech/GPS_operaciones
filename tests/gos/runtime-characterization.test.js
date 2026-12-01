@@ -916,3 +916,50 @@ test('data integrity characterization: getAgendaConfig skips system bootstrap wh
   assert.equal(env.lockState.acquired, 1);
   assert.equal(env.lockState.released, 1);
 });
+
+
+test('data integrity characterization: updateOTConfig duplicates an existing key when Configuracion columns are reordered', () => {
+  const env = createAppsScriptEnvironment(core);
+  const config = env.gos.insertSheet('Configuracion');
+  config.appendRow(['Categoría', 'Valor', 'Clave', 'Estado']);
+  config.appendRow(['Sistema', '100', 'OT_Base_Number', 'Activo']);
+
+  const response = JSON.parse(env.context.doPost({
+    postData: {
+      contents: JSON.stringify({
+        action: 'updateOTConfig',
+        payload: { baseNumber: 200 }
+      })
+    }
+  }).getContent());
+
+  assert.equal(response.status, 'success');
+  assert.equal(config.getLastRow(), 3);
+  assert.equal(config.rows[1][1], '100');
+  assert.deepEqual(config.rows[2], ['Sistema', 'OT_Base_Number', '200', 'Activo']);
+  assert.equal(env.lockState.acquired, 1);
+  assert.equal(env.lockState.released, 1);
+});
+
+test('data integrity characterization: deleteTechnicianSignature cannot locate the technician when signature columns are reordered', () => {
+  const env = createAppsScriptEnvironment(core);
+  const signatures = env.gos.insertSheet('Firmas_Tecnicos');
+  signatures.appendRow(['Firma', 'Tecnico']);
+  signatures.appendRow(['data:image/png;base64,TEST_SIGNATURE', 'Tecnico A']);
+
+  const response = JSON.parse(env.context.doPost({
+    postData: {
+      contents: JSON.stringify({
+        action: 'deleteTechnicianSignature',
+        payload: { tecnico: 'Tecnico A' }
+      })
+    }
+  }).getContent());
+
+  assert.equal(response.status, 'error');
+  assert.equal(response.message, 'No se encontró firma para el técnico');
+  assert.equal(signatures.getLastRow(), 2);
+  assert.equal(signatures.rows[1][1], 'Tecnico A');
+  assert.equal(env.lockState.acquired, 1);
+  assert.equal(env.lockState.released, 1);
+});

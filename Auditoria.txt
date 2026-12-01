@@ -11,3 +11,26 @@ GOS-DATA-26 — RESULTADO CI Y CODE REVIEW (2026-12-01)
 - Code Review aprobado para caracterización test-only; H-123 confirmado en mocks. GitHub Pages run 46726177295: SUCCESS. No se ejecutó despliegue Apps Script ni se accedió a Sheets reales.
 - GOS-DATA-26 queda CARACTERIZADA, no corregida. Correctivo pendiente F-33: separar consulta e inicialización controlada, con manifiesto/versión de esquema e idempotencia.
 ================================================================================
+
+
+================================================================================
+AUDITORÍA — GOS-DATA-27 / ÍNDICES FÍSICOS EN CONFIGURACIÓN OT Y FIRMAS (2026-12-01)
+================================================================================
+Hallazgo H-124 — services/gos/gos-core.js:
+- handleUpdateOTConfig lee data[i][1] como Clave y escribe siempre en columna 3. No utiliza getHeaderMap. Con encabezados [Categoría, Valor, Clave, Estado], no reconoce la clave existente y agrega una nueva fila [Sistema, Clave, Valor, Activo], dejando el valor previo sin modificar.
+- handleDeleteTechnicianSignature lee data[i][0] como nombre del técnico. Con encabezados [Firma, Tecnico], compara el contenido de firma contra el nombre y devuelve "No se encontró firma", dejando la fila intacta.
+- handleSaveTechnicianSignature y handleGetTechnicianSignature también usan índices físicos 0 y 1, por lo que la misma alteración de encabezados puede escribir/leer columnas equivocadas.
+- No se ha probado todavía el comportamiento con encabezados duplicados, columnas faltantes ni la política de eliminación de varias firmas del mismo técnico.
+
+Pruebas añadidas:
+1. Configuracion con encabezados reordenados; doPost(updateOTConfig) responde success pero no actualiza el valor existente y anexa una segunda fila para OT_Base_Number.
+2. Firmas_Tecnicos con Firma antes de Tecnico; doPost(deleteTechnicianSignature) devuelve error y conserva la fila.
+
+Riesgo:
+- Duplicidad de configuración y divergencia entre el valor que lee getOTConfig y el valor recién anexado.
+- Firmas huérfanas o imposibilidad de borrar/actualizar registros cuando el orden de columnas cambia.
+- Los resultados dependen del orden físico de columnas en lugar del esquema identificado por encabezados.
+
+Correctivo F-33: utilizar mapeo de encabezados/SchemaRegistry, verificar columnas obligatorias, escribir por nombre y preservar el orden real al anexar. No agregar validación de sesión/rol en servidor.
+Alcance: pruebas mock test-only, sin cambios en handlers ni hojas reales.
+================================================================================

@@ -4,3 +4,8 @@
 - CI 46726179752: SUCCESS, 64/64 PASS; tests 50 y 51 verifican ambos caminos de getAgendaConfig.
 - Code Review aprobado y diff comparado con blob c1d118f7ac3a7ea5904d3dfb0936a98d23c1ef84; sin cambios productivos.
 - GitHub Pages 46726177295: SUCCESS. H-123 caracterizado, correctivo pendiente F-33.
+
+
+## [2026-12-01] — GOS-DATA-27 / H-124
+- Añadidas dos pruebas mock para índices físicos en updateOTConfig y deleteTechnicianSignature ante encabezados reordenados.
+- Sin cambios productivos ni acceso a hojas reales. CI/Review pendientes.

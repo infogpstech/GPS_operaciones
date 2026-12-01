@@ -7,3 +7,10 @@
 - Code Review aprobado. GitHub Pages run 46726177295: SUCCESS. No hubo despliegue Apps Script ni acceso a recursos reales.
 - H-123 confirmado en harness mock; GOS-DATA-26 queda CARACTERIZADA, no corregida.
 - Siguiente: GOS-DATA-27 — inspeccionar updateOTConfig y deleteTechnicianSignature, especialmente índices físicos, encabezados y coherencia de escrituras, con pruebas mock test-only.
+
+
+## GOS-DATA-27 — updateOTConfig / firmas, caracterización añadida
+- HEAD de partida: 284d4f9b1dce432f69c928ba5d6b8bf106d0d615; rama v1_work.
+- H-124: updateOTConfig busca Clave en índice físico 1 y escribe columna 3; deleteTechnicianSignature compara siempre la primera columna. Save/get de firmas también asumen posiciones 0/1.
+- Se añaden dos pruebas runtime mock por doPost con encabezados reordenados: duplicación de OT_Base_Number y firma que no se elimina por buscar en columna incorrecta.
+- Solo test y documentación; sin cambios productivos ni datos reales. CI/Review pendientes.
