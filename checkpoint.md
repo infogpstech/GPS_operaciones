@@ -337,3 +337,5 @@
 - tareas_pendientes.txt actualizado con DATA-42 y el próximo DATA-43; commit cab7114bd1561d7dc23a727e25216068587633e4.
 
 - Auditoria.txt registra el análisis y límites de DATA-42; commit dc34abcaa9239cf6c69cae4bafa7f234250b1b02.
+
+- Instrucciones.txt registra literalmente la instrucción de continuidad DATA-42 y su interpretación de límites; commit 6a2938180ffa981750cb5c3d97d4e35d423a0c69.
