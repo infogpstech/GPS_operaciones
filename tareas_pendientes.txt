@@ -3201,3 +3201,28 @@ Expediente: auditoria_reintento_createOT_tras_fallo_GOS_DATA67_2026-12-01.md.
 - Test: tests/gos/data67-create-ot-retry-after-partial-failure-runtime.test.js. Primer createOT falla al actualizar OI tras persistir OT; segundo envío idéntico se ejecuta sin fallo inyectado.
 - Comprueba primera respuesta error, segunda success con OT existente, una sola OT, contador incrementado a 1002, OI aún Pendiente, sin historial y dos ciclos de lock.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-67 — cierre CI y Code Review (2026-12-01)
+- Commit de prueba: ab2b6ebbaa40efd21ed919950f29bb409c4d32bd.
+- CI GOS static audit 46768824172 SUCCESS: 148/148 PASS, 0 FAIL, 0 skipped. DATA-67 aparece como test 60 PASS.
+- Code Review manual: APROBADO. Dos llamadas createOT; fallo inyectado solo en primera actualización OI. La segunda devuelve success con OT-1001 existente, no actualiza OI, contador queda en 1002, solo una OT existe y ambos locks se liberan. Sin cambios productivos ni mocks compartidos.
+- H-CREATE-OT-RETRY confirmado en harness: respuesta success del reintento no repara OI Pendiente y consume un número adicional. DATA-67 CARACTERIZADA/VALIDADA EN CI, NO CORREGIDA EN PRODUCCIÓN.
+- Gate 0/F-33 y Beta siguen pendientes.
+
+
+================================================================================
+GOS-DATA-68 — AUDITORÍA INICIAL Y CONVERSIÓN A TAREA (2026-12-01)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; CARACTERIZACIÓN RUNTIME PENDIENTE.
+
+Hallazgo preliminar H-CREATE-OT-COUNTER-CONSUMED:
+- handleCreateOT incrementa el contador OT antes de appendRow en Ordenes_Trabajo.
+- Si appendRow falla, doPost devuelve error, no hay fila OT y la OI no cambia, pero el número reservado permanece consumido.
+- DATA-68 caracteriza esta frontera de persistencia; DATA-66 ya cubre el fallo posterior al insertar OT.
+
+Objetivo: reproducir fallo localizado en appendRow OT y comprobar contador, OT, OI, historial, respuesta y lock.
+Restricciones: test-only; sin producción/mocks compartidos/recursos reales/Beta; Gate 0/F-33 bloqueado.
+Criterios: inyección localizada, efectos separados, CI PASS y Code Review aprobado.
+Expediente: auditoria_fallo_append_OT_GOS_DATA68_2026-12-01.md.
+================================================================================

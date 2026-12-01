@@ -640,3 +640,13 @@
 - Test añadido: tests/gos/data67-create-ot-retry-after-partial-failure-runtime.test.js. Dos invocaciones doPost; fallo setValue OI solo en primera llamada.
 - Assertions: primera respuesta error, segunda success recuperando OT-1001, una sola OT, contador 1002, OI Pendiente, historial ausente y dos locks liberados.
 - Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.
+
+
+## GOS-DATA-67 — cierre y siguiente tarea (2026-12-01)
+- CI 46768824172 SUCCESS: 148/148 PASS, 0 FAIL, 0 skipped; DATA-67 test 60 PASS.
+- Code Review aprobado. Reintento tras fallo parcial responde success con OT existente, mantiene OI Pendiente y consume contador adicional (1002); solo una OT y dos locks correctamente liberados.
+- Hallazgo confirmado en harness; no corregido en producción. Gate 0/F-33/Beta pendientes.
+
+## GOS-DATA-68 — auditoría inicial
+- handleCreateOT incrementa contador antes de appendRow OT. Si falla el append, API error, OT ausente, OI sin cambio y contador consumido.
+- Expediente: auditoria_fallo_append_OT_GOS_DATA68_2026-12-01.md. Siguiente: test runtime con fallo localizado en appendRow OT.

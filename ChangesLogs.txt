@@ -416,3 +416,10 @@
 
 [2026-12-01] — GOS-DATA-67 caracterización runtime
 - Añadida prueba de reintento createOT tras fallo parcial. Segundo intento devuelve success con OT existente, no repara OI y consume otro número de contador. Sin cambios productivos; CI pendiente.
+
+
+[2026-12-01] — cierre GOS-DATA-67
+- CI 46768824172 SUCCESS, 148/148 PASS. Confirmado reintento createOT que retorna success sin reparar OI y consume contador adicional. Sin cambios productivos.
+
+[2026-12-01] — inicio GOS-DATA-68
+- Auditoría detecta contador OT reservado antes de appendRow; se caracterizará fallo de inserción con contador consumido y OT ausente.

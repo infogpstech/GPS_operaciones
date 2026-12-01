@@ -337,3 +337,11 @@
 - Test: tests/gos/data67-create-ot-retry-after-partial-failure-runtime.test.js. Primer createOT falla al actualizar OI tras persistir OT; segundo envío idéntico se ejecuta sin fallo inyectado.
 - Comprueba primera respuesta error, segunda success con OT existente, una sola OT, contador incrementado a 1002, OI aún Pendiente, sin historial y dos ciclos de lock.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-67 — cierre validado (2026-12-01)
+- CI 46768824172: 148/148 PASS; DATA-67 test 60 PASS. Code Review aprobado.
+- Confirmado: reintento createOT puede devolver success con OI sin actualizar y contador avanzado; no deployment real.
+
+## GOS-DATA-68 — siguiente auditoría
+- Caracterizar consumo del contador OT si falla appendRow en Ordenes_Trabajo antes de insertar la OT.
