@@ -1,6 +1,13 @@
 
 
 ================================================================================
+CIERRE DE CARACTERIZACIÓN — GOS-DATA-27 (2026-12-01)
+================================================================================
+CI 46726691165 SUCCESS, 66/66 PASS. Code Review aprobado; diff solo añade dos pruebas. H-124 confirmado en mocks: updateOTConfig y deleteTechnicianSignature dependen de índices físicos. GitHub Pages 46726688820 SUCCESS. No se modificó producción ni se desplegó Apps Script. Continuar GOS-DATA-28 (getOTConfig y Firmas_Tecnicos).
+================================================================================
+
+
+================================================================================
 CIERRE DE CARACTERIZACIÓN — GOS-DATA-28 (2026-12-01)
 ================================================================================
 CI 46727128523 SUCCESS, 69/69 PASS. Code Review aprobado; diff solo añade tres tests. H-125 confirmado en mocks: getOTConfig y operaciones de firma dependen de índices físicos. GitHub Pages 46727125443 SUCCESS. No se modificó producción ni se desplegó Apps Script. Continuar con GOS-DATA-29.
