@@ -409,3 +409,8 @@
 - Commit: ce0c870e805790b2a3272daab88c1878c13c2470.
 - Lectura estática de handleCreateOT: el ID manual se acepta sin comprobar duplicados; el automático deriva de Configuracion y no valida colisión con IDs existentes si el contador está desfasado. El handler se ejecuta bajo lock global de doPost para acciones distintas de consulta técnica, pero el lock no evita contador obsoleto ni duplicado manual.
 - Añadida caracterización sintética para duplicado manual, ID libre, valor vacío, contador desfasado y base numérica inválida. Sin cambio productivo; CI no confirmada.
+
+
+## DATA-48 — corrección guiada por CI (2026-12-01)
+- El workflow real `GOS static audit` se localizó en `.github/workflows/gos-static-audit.yml`. Runs previos mostraron 2 fallos en DATA-48 (resultado del helper devolvía string, mientras los tests consumían objeto status).
+- Corregido helper sin tocar assertions: commit 35f4c7011d81f3399145df5ee72e5a87d1d9b871. Se espera ejecución de CI del nuevo commit para confirmar.
