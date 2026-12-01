@@ -478,3 +478,7 @@
 
 [2026-12-01] — inicio GOS-DATA-73
 - Auditoría detecta que saveOTDetails puede actualizar ID/OI_ID sin allowlist; se prepara test de integridad de identidad y referencia.
+
+
+[2026-12-01] — GOS-DATA-73 caracterización runtime
+- Añadida prueba que confirma que saveOTDetails permite modificar ID y OI_ID, cambiando identidad y vínculo OT/OI. Sin cambios productivos; CI pendiente.

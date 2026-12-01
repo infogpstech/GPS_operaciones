@@ -415,3 +415,9 @@
 
 ## GOS-DATA-73 — siguiente auditoría
 - Caracterizar que saveOTDetails permite cambiar ID y OI_ID aunque el frontend actual solo envíe campos de firma.
+
+
+## GOS-DATA-73 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data73-save-ot-details-identity-mutation-runtime.test.js. Envía ID y OI_ID en updates de saveOTDetails.
+- Comprueba respuesta success y modificación de ID primario y referencia OI en la fila OT; lock liberado.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.

@@ -730,3 +730,9 @@
 ## GOS-DATA-73 — auditoría inicial
 - saveOTDetails permite cambiar ID y OI_ID porque no aplica allowlist por operación. El consumidor UI localizado solo envía firmas, pero el endpoint admite cambios de identidad/referencia.
 - Expediente: auditoria_identidad_mutable_saveOTDetails_GOS_DATA73_2026-12-01.md. Siguiente: test runtime de cambio de ID/OI_ID.
+
+
+## GOS-DATA-73 — prueba runtime añadida (2026-12-01)
+- Test añadido: tests/gos/data73-save-ot-details-identity-mutation-runtime.test.js. Cambia ID y OI_ID a través del endpoint genérico.
+- Assertions: API success, ambos campos modificados, otros detalles sin cambio y LockService liberado.
+- Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.

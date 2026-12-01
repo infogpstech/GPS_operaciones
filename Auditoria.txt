@@ -1367,3 +1367,9 @@ Test-only; no introducir allowlist ni modificar frontend/backend/mocks compartid
 3. CI PASS, diff limitado y Code Review aprobado.
 
 **Estado:** AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.
+
+
+## GOS-DATA-73 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data73-save-ot-details-identity-mutation-runtime.test.js. Envía ID y OI_ID en updates de saveOTDetails.
+- Comprueba respuesta success y modificación de ID primario y referencia OI en la fila OT; lock liberado.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.
