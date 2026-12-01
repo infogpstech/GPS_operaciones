@@ -1523,3 +1523,20 @@ Inspección estática de renderOrdersModule, renderAgendaModule, IndexedDB (help
 
 Clasificación: revalidación de riesgos existentes; no se crean tickets duplicados. No pruebas runtime ni acceso a IndexedDB real. Gate 0/F-33 abierto.
 ================================================================================
+
+
+================================================================================
+GATE 0 — FSM, NOTIFICACIONES, EXPIRACIÓN Y LOGS (2026-12-01)
+================================================================================
+Revalidación estática de handleUpdateOrderStatus, checkAndExpireDrafts, checkAndUpdateJobDelays, handleReassignNextJob, handleSendNotification y logToSheet:
+- handleUpdateOrderStatus no valida transición permitida ni precondiciones; escribe estado y append historial cada llamada, incluso si el estado no cambia. Actoría usuario se toma del payload; efectos de finalización no idempotentes.
+- Log de transición tolera fallo y devuelve success, sin reconciliación; transiciones y efectos secundarios pueden desincronizarse.
+- checkAndExpireDrafts modifica órdenes, historial y elimina filas reservando; invocado indirectamente por getOrders. Borrado de Reservando sin evento ni recuperación clara.
+- checkAndUpdateJobDelays cambia estado, append historial y Notificaciones; se ejecuta en getOrders. Evita repetición de estado en condiciones ordinarias, pero efectos duplicados posibles por carrera/reintento; inicio identificado por primer evento sin ordenar historial, con fallback agenda.
+- Notificaciones append sin ID idempotente ni gestión de entrega/confirmación; panel frontend recalcula cada 30 segundos leyendo órdenes, en memoria.
+- handleSendNotification registra pendiente sin actor/contexto ni entrega central comprobada.
+- handleReassignNextJob selecciona por comparación textual de hora, criterios de disponibilidad incompletos; actualiza asignación y registra transición Asignada→Asignada, actor Sistema, sin llave idempotente.
+- logToSheet fija actor SISTEMA, no ofrece trazabilidad completa del actor.
+
+Vinculado a FSM, GOS-RV-022/023/065 y tareas de idempotencia/observabilidad, sin duplicación. No runtime.
+================================================================================
