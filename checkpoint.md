@@ -1608,3 +1608,7 @@ Las versiones previas íntegras se conservan como blobs Git en el HEAD padre c63
 - Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md`, catálogo parcial que clasifica 26 recursos/tablas observados, operaciones y criterios pendientes. Se referenció en auditoría, tareas, changelog, contexto y matriz.
 - No se modifica código funcional; sin pruebas runtime, sin writes de Google resources y sin deployment.
 - Próxima fase: rastrear handlers/acciones de API y accesos en archivos adicionales, completar relaciones/consumidores y clasificar mutaciones/idempotencia; Gate 0 permanece bloqueado.
+
+
+## Verificación de estado de rama (2026-12-01, tras conciliación CRUD)
+Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` sin modificación. Esta comparación confirma la relación de ramas, no certifica funcionalidad ni despliegue.
