@@ -1595,3 +1595,9 @@ Las versiones previas íntegras se conservan como blobs Git en el HEAD padre c63
 - Hallazgos añadidos a Auditoria.txt, tareas_pendientes.txt, ChangesLogs.txt, matriz de trazabilidad y contexto GOS; asociados a F-33 y GOS-RV-040/045 sin duplicación.
 - No se alteró código funcional ni se ejecutaron tests/runtime. F-33/Gate 0 continúa abierto.
 - Siguiente: auditar contrato/consumidores del resto de tablas (incluidas escrituras, relaciones y seeds), reconciliar con matriz F-33 y avanzar a harness aislado; no activar recursos reales.
+
+
+## Continuidad — conciliación preliminar de tablas (2026-12-01)
+- Extracción estática literal de gos-core.js: 24 nombres de tablas referenciadas por findOrCreateSheet; 17 declaraciones en initializeSystem; 11 referencias no declaradas directamente allí. El conteo no incluye llamadas dinámicas ni otros archivos y no se considera inventario exhaustivo.
+- Se registró discrepancia en Auditoria.txt, tareas_pendientes.txt, ChangesLogs.txt y matriz de trazabilidad.
+- Siguiente fase: rastrear llamadas dinámicas y hojas fuera de gos-core.js, escrituras/lecturas/relaciones por tabla y seeds; completar esquema consolidado antes de tests de inicialización.
