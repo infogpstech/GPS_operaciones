@@ -1272,3 +1272,57 @@ GOS-RV-078: main.js consume únicamente CATALOG/getCatalogData en las llamadas i
 - GOS-RV-072/H-94: corrección de evidencia: doPost sí toma ScriptLock global para acciones de escritura del deployment actual. Sin embargo, handleCreateOT incrementa contador antes de revisar OT existente; un reintento consume número. En modo manual no se observa unicidad de manualOtId; falta idempotency key y la coordinación no se comparte entre deployments futuros.
 - GOS-RV-073/H-95: geocerca marca Instalación completada al salir del radio tras pruebas, sin snapshot estructurado de ubicación/precisión/timestamp en el evento.
 No iniciar implementación hasta cerrar Gate 0/F-33 y aprobar FSM/propietarios de datos.
+
+
+================================================================================
+SUBTAREAS DE CONTINUIDAD — CIERRE DE GATE 0 (2026-11-30)
+================================================================================
+Estas subtareas amplían GOS-RV-040/045/046/067/069/071/072/073/074/075 y H-40/H-61/H-66/H-67/H-89/H-91/H-93/H-94/H-95/H-96/H-97. No crear tickets duplicados ni marcar las tareas principales como completadas.
+
+GOS-G0-CONT-01 — Completar inventario de consumidores de estados OI/OT.
+Estado: PENDIENTE.
+Alcance: dashboard, agenda, listado/detalle de órdenes, panel técnico, portal/QR, notificaciones, reportes, horas extra, Historial_Estados, Log_Rendimiento, reprogramación de almuerzo, recepción, geocerca y acciones administrativas.
+Aceptación:
+- Cada consumidor indica archivo, función, fuente de datos, estados que lee/escribe, actor/rol, sector, efectos laterales y manejo de errores.
+- Separar estados de despacho OI y ejecución/recepción/pruebas/entrega OT.
+- Identificar estados históricos y alias; no eliminar ni renombrar sin plan de migración.
+- Reconciliar fechas/horas y zona horaria, idempotencia, historial y métricas.
+- Registrar pruebas por tipo de trabajo y escenarios alternos.
+Dependencia: Gate 0; matriz FSM; GOS-RV-069.
+
+GOS-G0-CONT-02 — Completar matriz de roles, permisos y acciones de usuarios.
+Estado: PENDIENTE / BLOQUEADO POR GOS-RV-040 Y GOS-RV-045.
+Alcance: login, restauración de sesión, perfil, sector, consulta, creación/edición/eliminación de usuarios, cambio/verificación de contraseña, reportes, órdenes, OT, agenda, asignación y endpoints directos.
+Aceptación:
+- Inventario de todas las acciones de doPost y consumidores frontend.
+- Identidad del actor y claims verificables definidos para cada deployment público; no confiar en requestorUsername/rol/sector del navegador.
+- Propietario de credenciales (GOS-Auth) separado de perfiles/roles/sectores (GOS-Admin).
+- Matriz por rol, acción, alcance sectorial, precondiciones y resultado esperado.
+- Pruebas negativas de suplantación, acceso cruzado entre sectores, escalamiento de privilegios, sesión inválida y endpoints directos.
+- No migrar ni alterar cuentas hasta completar esquema F-33 y plan reversible.
+
+GOS-G0-CONT-03 — Cerrar diseño contextual de ubicación F-40.
+Estado: PENDIENTE / BLOQUEADO POR GATE 0.
+Alcance: setupGeolocation, watchPosition, permiso, ciclo de sesión, orden activa, precisión/antigüedad, captura de eventos, checkArrivalStatus y persistencia de ubicación.
+Aceptación:
+- No iniciar observación antes de sesión y permiso explícito/contextual.
+- Asociar captura a una orden activa y técnico autorizado; no transmitir ubicación continua sin necesidad.
+- Detener watch al cerrar sesión, cambiar usuario o finalizar/cancelar orden.
+- Guardar snapshot contextual con precisión, timestamp del servidor, fuente y distancia cuando aplique.
+- GPS denegado, ausente o impreciso no bloquea el trabajo ni completa automáticamente una instalación.
+- La geocerca no es autoridad de cierre; sólo aporta evidencia o sugerencia conforme a FSM.
+- Pruebas mock de permiso, ausencia de GPS, pérdida de señal, orden no asignada, orden finalizada, falsos positivos y cambio de sesión.
+
+GOS-G0-CONT-04 — Verificar idempotencia y efectos laterales de transición.
+Estado: PENDIENTE / BLOQUEADO POR F-33 Y FSM APROBADA.
+Alcance: handleUpdateOrderStatus, handleSaveVehicleReception, handleCreateOT, handleLunchAndRescheduling, handleLogPerformance, checkAndExpireDrafts y checkAndUpdateJobDelays.
+Aceptación:
+- Distinguir lectura de consulta de comandos mutadores; getOrders no debe ocultar efectos de escritura no documentados.
+- Eventos con ID estable, actor/origen, timestamp servidor y clave idempotente.
+- Reintentos no duplican historial, recepción, OT, notificaciones, reprogramación ni métricas.
+- Los fallos parciales no devuelven success; definir compensación y reconciliación.
+- El lock global existente en doPost se conserva mientras opere el monolito; diseñar coordinación para deployments independientes.
+- Pruebas de doble envío, timeout, fallo entre hojas, concurrencia y recuperación.
+
+Nota: los hallazgos de esta sesión se registraron en Auditoria.txt. La lectura documental secuencial y el cierre integral Gate 0 continúan pendientes. No iniciar implementación funcional hasta satisfacer F-33 y dependencias de cada tarea.
+================================================================================
