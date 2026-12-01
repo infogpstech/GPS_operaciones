@@ -155,3 +155,9 @@ Archivos inspeccionados: `main.js` y `services/gos/gos-core.js`.
 - FSM sin precondiciones/idempotencia; actor payload; getOrders muta; expiración elimina Reservando; delay/notificaciones susceptibles a concurrencia; reassign hora textual; logger actor fijo.
 - Vinculado a FSM, GOS-RV-022/023/065, idempotencia/observabilidad; sin código runtime.
 - Próximo: consolidar matriz y revisar expedientes históricos y faltantes, pruebas de cobertura y Gate 0.
+
+
+## Consolidación Gate 0 — cobertura (2026-12-01)
+- Matriz trazabilidad ampliada para las áreas revalidadas de la sesión; hallazgos y tests vinculados, sin duplicar.
+- Gate 0 continúa abierto: protocolo documental completo y auditoría de todo historial/Beta aún pendientes; F-33 bloqueado.
+- Siguiente: completar lectura secuencial, cotejo histórico exhaustivo y pruebas de cobertura/contratos antes de implementación.
