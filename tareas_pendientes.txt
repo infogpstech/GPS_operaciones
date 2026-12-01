@@ -1552,3 +1552,15 @@ Dependencia: cierre de Gate 0, matriz RBAC y sesión GOS; pruebas mock previas a
 - [BLOQUEANTE] Resolver ocho puntos de permisos pendientes: edición OT por técnico/tipo; alcance del jefe; creación/cancelación OI; indisponibilidad de terceros; firmas ajenas; métricas individuales; backup/restauración; datos del portal.
 - [BLOQUEANTE] Convertir permisos atómicos al esquema F-33 (Roles/Permisos/Usuarios/Sectores/relaciones) sin inicializar tablas parciales.
 - [PENDIENTE] Construir pruebas locales de allow/deny, manipulación de claims, aislamiento sectorial, ownership, campos OT y token portal.
+
+
+================================================================================
+CONCILIACIÓN DE RECUENTO XSS Y MAPA API — 2026-12-01
+================================================================================
+- Corrección de evidencia para H-106/GOS-RV-084: el recuento estático reproducible en el HEAD auditado es 106 asignaciones `.innerHTML` en `main.js`, no 109. Se conserva el registro histórico de 109 como cifra anterior no reproducible; el expediente `auditoria_clasificacion_sinks_XSS_GOS_2026-12-01.md` contiene la clasificación por origen/contexto. No se consideran vulnerables automáticamente los 106 sinks.
+- Avance parcial de GOS-RV-004/GOS-RV-084: clasificados los grupos de reportes, catálogo, clientes/técnicos, agenda, órdenes, historial, autocomplete, administración, recepción, tickets, errores y notificaciones. Pendiente rastreo de todos los constructores/helpers y corrección funcional, con pruebas XSS locales.
+- Avance parcial de la subtarea F-33 “Trazar frontend -> acciones API”: 62 llamadas routeAction y 40 pares únicos en main.js (38 GOS_CORE, AUTH/login y CATALOG/getCatalogData); 50 acciones en el dispatcher. No hay llamada GOS_CORE literal desde main.js sin handler. Doce acciones del dispatcher no tienen llamada literal en main.js y deben rastrearse en otros consumidores antes de considerarlas huérfanas.
+- AUTH/login sigue siendo una llamada activa heredada y mantiene bloqueada la independencia completa de autenticación; no se modifica en esta fase.
+- No se ejecutaron pruebas XSS, mocks, pruebas de navegador ni runtime. No se marca GOS-RV-004/GOS-RV-084 como implementada.
+- Siguiente: localizar consumidores de las doce acciones en HTML/motores y completar el mapa de contratos, sin duplicar tareas existentes. Gate 0/F-33 permanece BLOQUEADO.
+================================================================================
