@@ -134,3 +134,10 @@ Archivos inspeccionados: `main.js` y `services/gos/gos-core.js`.
 - Riesgos: fallback token tok_<ID>, envío de URL tokenizada a servicio QR externo, interpolación innerHTML sin escape contextual visible, proyección de observaciones/fotos/daños/firma y control de cache/referrer/expiración sin verificar.
 - Asociar a H-80/H-92 y tareas RBAC/privacidad, no duplicar.
 - Próximo: recepción, caché/sector y consumidores restantes.
+
+
+## Continuidad Gate 0 — recepción y OI/OT (2026-12-01)
+- Revalidación de recepción, creación OT, actualización y consulta OT.
+- Riesgos: repetición de recepción; payload sin autorización/contexto; sincronización parcial que retorna success; contador OT adelantado; ID manual no validado; actualización sin allowlist y consulta OT sin proyección.
+- Vinculado a FSM, GOS-RV-/H- existentes, idempotencia y RBAC. Sin código ni runtime.
+- Próximo: revisar cache/session, sector, ubicaciones y restantes consumidores.
