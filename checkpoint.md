@@ -1466,3 +1466,11 @@ Las versiones previas íntegras se conservan como blobs Git en el HEAD padre c63
 - Rama: v1_work.
 - Archivo: Auditoria.txt.
 - Alcance: ampliar inventario de Agenda, Órdenes, Dashboard, panel técnico, notificaciones, retrasos, reasignación, métricas y horas extra. Se identificaron efectos laterales en getOrders, filtros sectoriales sólo en cliente y mezcla de hitos de ejecución/cierre. Sin cambios funcionales ni pruebas runtime.
+
+
+### Registro de commit — hallazgo crítico H-103 RBAC
+- Commit: a4796dcf956f2441c9b6ec4d31f17e909a32d664.
+- Mensaje: docs(gos): audit RBAC privilege escalation paths.
+- Rama: v1_work.
+- Archivo: Auditoria.txt.
+- Alcance: documentar escalamiento de privilegios por alta/edición de roles, cambio de sector, cambio de contraseña sin currentPassword y ausencia de identidad verificable en doPost. Hallazgo H-103 crítico relacionado con GOS-RV-045; sin cambios funcionales.
