@@ -2776,3 +2776,12 @@ GOS-DATA-43 — SIMULACIÓN AISLADA TEST-ONLY (2026-12-01)
 - Sin modificación de handlers/core, datos Google reales ni deployments. Contratos y Gate 0/F-33 no se aprueban.
 - CI/Review aún pendientes; si falla, revisar/ajustar causa y repetir, sin reducir assertions ni alcance.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-44 — REVISIÓN DE CARDINALIDAD Y MOCK (2026-12-01)
+================================================================================
+- Expediente auditoria_dependencias_cardinalidad_GOS_DATA44_2026-12-01.md basado en lectura estática de handlers.
+- Test sintético tests/gos/data44-cardinality-characterization.test.js: cardinalidad OI-OT, referencias cruzadas recepción, múltiples recepciones/VIN y duplicados username normalizado.
+- No aplica constraints ni migra datos. Requiere contrato cardinalidad y Code Review; Gate 0/F-33 permanece pendiente.
+================================================================================
