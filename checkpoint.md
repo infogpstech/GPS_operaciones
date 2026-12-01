@@ -422,3 +422,15 @@
 - Añadidos tests/gos/data51-ot-runtime-collision.test.js y auditoria_identificadores_OT_runtime_GOS_DATA51_2026-12-01.md. Commits: 96be8f7cc1feaef785ff877382ac8045da116c25 y 17c3df65948754491ba38453c69a38d5b8f41114.
 - Solo caracterización runtime mock; sin cambios productivos, datos reales, Google Sheets/Drive o deployments. CI DATA-51 pendiente.
 - Gate 0/F-33 continúa bloqueado. Próximo: revisar CI, corregir fallos reales sin debilitar asserts y continuar con la siguiente integridad referencial de OT/recepción.
+
+
+## GOS-DATA-51 — cierre CI (2026-12-01)
+- CI 46763463393 SUCCESS: 132/132 PASS, 0 FAIL. DATA-51 runtime cases 43 y 44 PASS.
+- Code review manual del nuevo archivo: solo usa harness Apps Script aislado y dos OIs sintéticas; no modifica producción ni mocks compartidos.
+- H-OT-UNIQUE queda CONFIRMADO EN RUNTIME MOCK; corrección sigue pendiente Gate 0/F-33.
+
+## GOS-DATA-52 — historial de fotos de recepciones en runtime
+- Se añade tests/gos/data52-history-reception-runtime.test.js y auditoria_historial_recepciones_runtime_GOS_DATA52_2026-12-01.md.
+- La prueba ejecuta handleGetVehicleHistory real con una OI y dos recepciones sintéticas; verifica que el handler solo devuelve las fotos de la última recepción. DATA-49 queda confirmado en runtime mock.
+- Commits: b28448059e09bd75ddf6e86a7d71b5ef85de2097 y 8f5763b7b02ce2fd5b3b7c68e25182b0f13cbc10. CI pendiente.
+- No se modifica producción ni se define aún el contrato de respuesta multi-recepción. Gate 0/F-33 bloqueado.
