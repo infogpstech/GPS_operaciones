@@ -921,3 +921,6 @@ Se verificó el HEAD remoto y diferencia con main (369 commits adelante, 0 atrá
 
 
 2026-12-01 — Gate 0: revalidación FSM, notificadores, expiración, delays, reassign y logs. updateOrderStatus sin FSM/idempotencia, actor payload, efectos duplicables; getOrders muta, expiración elimina reservas, delay/notificación concurrente; notificaciones sin ID idempotente; reasignación con hora textual/criterios incompletos; log actor fijo. Vinculado a tareas existentes, sin duplicados ni código/runtime.
+
+
+2026-12-01 — Consolidación parcial Gate 0: matriz de trazabilidad ampliada con áreas revalidadas (Agenda, reportes, horas extra, Portal/QR, recepción/OT, caché/sesión/sector, GPS/FSM/notificaciones). No cierre Gate 0 ni F-33; revisión histórica, documentación secuencial, Beta y runtime siguen pendientes.
