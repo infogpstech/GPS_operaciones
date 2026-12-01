@@ -1653,3 +1653,14 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Creado auditoria_contratos_frontend_api_servicios_F33_2026-12-01.md; actualizados Auditoria.txt, tareas_pendientes.txt y ChangesLogs.txt.
 - No se modificó código funcional ni se llamaron endpoints; no se usaron Sheets/Drive ni despliegues. F-33/Gate 0 sigue BLOQUEADO.
 - Siguiente etapa: revisar frontend completo por módulos/Interfaces, portal, autenticación y rutas de sesión; conciliar contratos/acciones y construir pruebas mock aisladas.
+
+
+## Continuidad — autenticación y portal del cliente F-33 (2026-12-01)
+- Inspeccionados setupAuthListeners en main.js, Interfaces/HTML/portal.html, handleCreateOrder, handleGetClientPortalData, handleVerifyPassword y handleChangePassword.
+- Confirmado AUTH/login activo; AppState.setUser recibe result.user, pero routeAction no adjunta sesión GOS verificable a llamadas GOS_CORE.
+- Token portal: UUID al crear OI; el frontend usa fallback tok_<id> si falta order.token; backend exige coincidencia exacta y no se observó expiración/revocación/rotación. Parámetro ot se resuelve como ID de OI y se cruza con OT, creando ambigüedad.
+- Portal devuelve firmaDigital y más campos de los que muestra; Interfaces/HTML/portal.html inserta datos API en innerHTML sin escape y usa fotos como src sin validar origen/formato: riesgo XSS.
+- verifyPassword admite SHA-256 y texto plano; handleChangePassword no exige currentPassword y no valida sesión GOS.
+- Creado auditoria_autenticacion_portal_cliente_F33_2026-12-01.md; actualizados Auditoria.txt, tareas_pendientes.txt y ChangesLogs.txt.
+- Sin cambios funcionales, llamadas a endpoints, escrituras de Sheets/Drive ni despliegues. Gate 0/F-33 continúa BLOQUEADO.
+- Siguiente paso: revisar módulos y vistas restantes por exposición de datos, uso de innerHTML, actor declarado, acciones API y dependencias heredadas; luego consolidar matriz de aceptación de seguridad y contratos mock.
