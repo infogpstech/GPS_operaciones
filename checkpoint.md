@@ -752,3 +752,13 @@
 - Test añadido: tests/gos/data74-save-ot-details-state-bypass-runtime.test.js. Cambia Estado OT a Finalizada vía saveOTDetails.
 - Assertions: API success, Estado OT modificado, Estado OI sin cambio, Historial_Estados no creado y lock liberado.
 - Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.
+
+
+## GOS-DATA-74 — cierre y siguiente tarea (2026-12-01)
+- CI 46770472698 SUCCESS: 155/155 PASS, 0 FAIL, 0 skipped; DATA-74 test 67 PASS.
+- Code Review aprobado. saveOTDetails puede cambiar Estado OT sin sincronizar OI ni crear historial. Se caracteriza el bypass sin definir FSM; no hay cambios productivos.
+- DATA-74 CARACTERIZADA/VALIDADA EN CI; Gate 0/F-33 y Beta pendientes.
+
+## GOS-DATA-75 — auditoría inicial
+- DATA-49 solo probó selector OR mediante helper sintético. handleGetOTDetails real puede aceptar selectores otId/oiId contradictorios y devolver primera OT; OI compartida devuelve primera fila.
+- Expediente: auditoria_selector_OT_OI_runtime_GOS_DATA75_2026-12-01.md. Siguiente: validar con doPost real.

@@ -493,3 +493,10 @@
 
 [2026-12-01] — GOS-DATA-74 caracterización runtime
 - Añadida prueba que confirma cambio directo de Estado OT por saveOTDetails sin sincronizar OI ni crear Historial_Estados. Sin cambios productivos; CI pendiente.
+
+
+[2026-12-01] — cierre GOS-DATA-74
+- CI 46770472698 SUCCESS, 155/155 PASS. Confirmado cambio de Estado OT por saveOTDetails sin OI/historial; sin cambios productivos.
+
+[2026-12-01] — inicio GOS-DATA-75
+- Auditoría plantea validar con handler real el selector OR de getOTDetails y respuestas a selectores contradictorios/ambiguos.

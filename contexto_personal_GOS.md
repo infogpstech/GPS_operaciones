@@ -435,3 +435,11 @@
 - Test: tests/gos/data74-save-ot-details-state-bypass-runtime.test.js. Envía Estado=Finalizada por saveOTDetails.
 - Comprueba API success, OT Finalizada, OI aún Pendiente, Historial_Estados ausente y lock liberado.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-74 — cierre validado (2026-12-01)
+- CI 46770472698: 155/155 PASS; DATA-74 test 67 PASS. Code Review aprobado.
+- Confirmado cambio directo de Estado OT sin sincronización OI ni historial; FSM no aprobada.
+
+## GOS-DATA-75 — siguiente auditoría
+- Validar runtime del selector OR de getOTDetails; helper sintético DATA-49 aún no ejecutaba handler real.

@@ -3413,3 +3413,26 @@ Expediente: auditoria_cambio_estado_OT_saveOTDetails_GOS_DATA74_2026-12-01.md.
 - Test: tests/gos/data74-save-ot-details-state-bypass-runtime.test.js. Envía Estado=Finalizada por saveOTDetails.
 - Comprueba API success, OT Finalizada, OI aún Pendiente, Historial_Estados ausente y lock liberado.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-74 — cierre CI y Code Review (2026-12-01)
+- Commit de prueba: 8fb7230fccd9107ceb1661c90606fcb1cfdf409c.
+- CI GOS static audit 46770472698 SUCCESS: 155/155 PASS, 0 FAIL, 0 skipped. DATA-74 aparece como test 67 PASS.
+- Code Review manual: APROBADO. saveOTDetails cambia Estado OT a Finalizada y devuelve success; Estado OI permanece Pendiente y no se crea Historial_Estados. No se modifican producción ni mocks compartidos.
+- H-SAVE-OT-STATE-BYPASS confirmado en harness; no se declara transición inválida porque la FSM aún no está aprobada. DATA-74 CARACTERIZADA/VALIDADA EN CI. Gate 0/F-33 y Beta pendientes.
+
+
+================================================================================
+GOS-DATA-75 — AUDITORÍA INICIAL Y CONVERSIÓN A TAREA (2026-12-01)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; CARACTERIZACIÓN RUNTIME PENDIENTE.
+
+Hallazgo preliminar H-OT-DETAILS-OR-SELECTOR:
+- DATA-49 caracterizó el conflicto mediante helper sintético, pero no invocó handleGetOTDetails.
+- El handler real usa OR y primera coincidencia; selectores otId/oiId contradictorios pueden devolver una OT no relacionada con el OI solicitado; OI compartida devuelve primera fila sin indicar ambigüedad.
+
+Objetivo: comprobar ambos escenarios con doPost real y datos sintéticos.
+Restricciones: test-only; sin producción/mocks compartidos/recursos reales/Beta; no cambiar cardinalidad/contrato.
+Criterios: respuestas y filas devueltas comprobadas, CI PASS y Code Review aprobado.
+Expediente: auditoria_selector_OT_OI_runtime_GOS_DATA75_2026-12-01.md.
+================================================================================
