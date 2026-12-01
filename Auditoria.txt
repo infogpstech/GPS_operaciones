@@ -1844,3 +1844,11 @@ Los tests usan únicamente memoria local y datos sintéticos. El resultado de ej
 - **Riesgo:** bajo; el cambio no modifica código productivo ni conecta recursos externos. Los IDs de prueba permanecen sintéticos.
 - **Resultado esperado:** error explícito en llamadas openById fuera de los destinos predefinidos.
 - **Estado:** documentado para implementar y verificar en CI.
+
+
+## Verificación GOS-RV-022 — CI y revisión (2026-12-01)
+- GitHub Actions run 46690174399, commit 9b31bfe836a9998133b994445019302d819d43fa: SUCCESS, 22/22 pruebas PASS, 0 fallos, 0 omitidas (12 estáticas + 10 runtime/mock).
+- La prueba nueva rechaza un ID desconocido y confirma ambos IDs sintéticos previstos.
+- Code Review manual del diff: whitelist explícita, error en destinos inesperados; sin cambio en código productivo ni APIs reales. Sin observaciones bloqueantes para el alcance de harness.
+- Comparación manual con respaldo tomado de la versión previa: solo cambios de whitelist mock, test de aislamiento y documentación de esta tarea; no se detectan diferencias ajenas al alcance.
+- Estado: IMPLEMENTADA (validación local/CI del harness). No equivale a certificación Beta ni habilita despliegues Apps Script.

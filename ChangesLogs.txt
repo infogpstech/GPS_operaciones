@@ -1103,3 +1103,9 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Auditoría H-105: openById del mock asignaba Spreadsheet GOS ante ID desconocido, reduciendo detección de destinos inesperados.
 - Cambio en tests/gos/mocks/apps-script.js: whitelisting de IDs sintéticos; ID inesperado lanza error.
 - Prueba runtime adicional verifica el rechazo. Pendiente resultado de CI, revisión y comparación manual.
+
+
+## [2026-12-01] — GOS-RV-022 validado
+- CI 46690174399: 22/22 PASS (12 static, 10 runtime/mock).
+- Code Review y comparación manual contra respaldo aprobados para el alcance del mock.
+- Implementación marcada como validación local/CI; sin certificación Apps Script.

@@ -26,3 +26,7 @@ El primer run de GitHub Actions ejecutó 11 pruebas y aprobó 11/11. Se añadió
 
 ## Mocks runtime
 El mock de Apps Script está en mocks/apps-script.js y las pruebas de caracterización en runtime-characterization.test.js. Todos los datos son sintéticos y las APIs de Google se sustituyen por objetos en memoria. Estas pruebas no certifican el comportamiento real de Apps Script.
+
+
+## Aislamiento de destinos mock
+El mock de SpreadsheetApp.openById acepta exclusivamente los IDs sintéticos configurados en el entorno. Cualquier destino inesperado lanza una excepción; el contrato se verifica en runtime-characterization.

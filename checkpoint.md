@@ -1932,3 +1932,13 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Cambio de harness planeado/implementado: whitelist de IDs sintéticos y error para IDs no autorizados, con prueba runtime de aislamiento.
 - Se mantiene código productivo intacto. Estado sujeto a CI, Code Review y comparación de respaldo.
 - Próximo: CI para suite de caracterización y endurecimiento incremental del harness; Gate 0 aún bloqueado para despliegues y recursos reales.
+
+
+## GOS-RV-022 — cerrado con validación de harness (2026-12-01)
+- Commit de cambio: 9b31bfe836a9998133b994445019302d819d43fa.
+- Mock SpreadsheetApp.openById ahora permite únicamente GOS_TEST y LEGACY_USERS_TEST; otros destinos lanzan excepción.
+- Añadida prueba de aislamiento runtime.
+- CI run 46690174399: 22/22 PASS, sin fallos.
+- Code Review y comparación manual contra respaldo: PASS para el alcance; cambios limitados al mock, prueba y registros.
+- Estado: IMPLEMENTADA (CI/local). Apps Script/Beta sigue pendiente Gate 0.
+- Próximo: añadir pruebas de aceptación negativas y positivos de seguridad en capas (sesión, actor, permisos/sector) sin alterar código productivo hasta cerrar Gate 0.
