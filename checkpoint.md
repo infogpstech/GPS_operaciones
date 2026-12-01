@@ -1623,3 +1623,12 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Alcance estático parcial. No se revisó aún el dispatcher completo ni todos los handlers/archivos. No se modificó código funcional; no hubo pruebas runtime ni acceso/escritura a Sheets/Drive.
 - Gate 0 / F-33 sigue BLOQUEADO.
 - Siguiente paso: inspeccionar dispatcher y mapear todas las acciones API a handlers; después continuar con recepción OI/OT, archivado, usuarios, notificaciones, métricas, Drive, firmas y consumidores frontend; actualizar la matriz de relaciones y el catálogo sin duplicar tickets.
+
+
+## Continuidad — inventario API/handlers F-33 (2026-12-01)
+- Nueva revisión estática de services/gos/gos-core.js: 3,325 líneas; identificadas acciones del switch doPost (aprox. líneas 2476–2525) y 49 funciones handlers/utilidades.
+- Creado inventario_api_handlers_persistencia_F33_2026-12-01.md; actualizado Auditoria.txt, tareas_pendientes.txt y ChangesLogs.txt.
+- Mapa ampliado a órdenes, OI/OT, recepción, portal, usuarios externos, técnicos, sectores, firmas, notificaciones, métricas, disponibilidad, ubicaciones, archivado y Drive.
+- Riesgos: operaciones multi-hoja sin atomicidad/compensación visible; getters con side-effects; Users externo; automatismos que modifican datos; archivado copia-y-borra; contratos de autorización/actor/idempotencia no uniformes.
+- No se modificó código funcional; no pruebas runtime ni acceso a Sheets/Drive. Gate 0/F-33 sigue BLOQUEADO.
+- Siguiente paso: revisar en detalle doPost y handlers críticos (recepción OI/OT, usuarios, archivado, notificaciones, backup/Drive); luego mapear contratos frontend/API y validar relaciones/índices físicos.
