@@ -1247,3 +1247,39 @@ Test-only; sin cambios a handlers/mocks compartidos, recursos reales ni Beta. No
 - Test: tests/gos/data70-save-ot-details-unknown-fields-runtime.test.js. Comprueba payload mixto (campo válido + clave mal escrita) y payload solo con clave desconocida.
 - Verifica que ambas llamadas responden success; el campo válido se actualiza, la clave desconocida se ignora y la segunda llamada no cambia datos.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-70 — cierre CI y Code Review (2026-12-01)
+- Commit de prueba: 91ac47ee9451e828d798094b8883bfd3d6447282.
+- CI GOS static audit 46769484448 SUCCESS: 151/151 PASS, 0 FAIL, 0 skipped. DATA-70 aparece como test 63 PASS.
+- Code Review manual: APROBADO. Payload mixto: Fotos se actualiza, DanosTypo se ignora y la API devuelve success. Payload solo desconocido: success sin modificar ninguna celda. Sin cambios productivos ni mocks compartidos.
+- H-SAVE-OT-UNKNOWN-FIELDS confirmado en harness. DATA-70 CARACTERIZADA/VALIDADA EN CI, NO CORREGIDA EN PRODUCCIÓN. Gate 0/F-33 y Beta pendientes.
+
+
+# Auditoría GOS-DATA-71 — tipos inválidos de updates en saveOTDetails (2026-12-01)
+
+## 1. Objetivo
+Caracterizar el comportamiento del campo updates cuando no es un objeto de propiedades nombradas.
+
+## 2. Evidencia estática
+- handleSaveOTDetails ejecuta Object.entries(updates) sin validar tipo/forma.
+- Para null/undefined, Object.entries lanza y doPost responde error.
+- Para arrays y cadenas, Object.entries produce índices numéricos; esos nombres no coinciden con encabezados canónicos, se ignoran y el handler devuelve success sin cambios.
+- Para otros primitivos que Object.entries acepta (p. ej. número), puede producir una lista vacía y responder success sin modificar datos.
+- DATA-70 cubre claves desconocidas dentro de un objeto; DATA-71 cubre tipos estructurales inválidos.
+
+## 3. Diseño
+- Preparar OT sintética.
+- Enviar updates como array vacío, cadena y null.
+- Verificar respuestas JSON: array/cadena pueden responder success sin cambios; null produce error controlado por doPost.
+- Verificar fila OT intacta y LockService liberado por cada llamada.
+
+## 4. Restricciones
+Test-only; no cambiar producción ni mocks compartidos; sin recursos reales ni Beta. Gate 0/F-33 bloqueado.
+
+## 5. Criterios
+1. Tres tipos reproducibles.
+2. Respuesta y datos inspeccionados por separado.
+3. CI PASS, diff limitado y Code Review aprobado.
+
+**Estado:** AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.

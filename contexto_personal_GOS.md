@@ -379,3 +379,11 @@
 - Test: tests/gos/data70-save-ot-details-unknown-fields-runtime.test.js. Comprueba payload mixto (campo válido + clave mal escrita) y payload solo con clave desconocida.
 - Verifica que ambas llamadas responden success; el campo válido se actualiza, la clave desconocida se ignora y la segunda llamada no cambia datos.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-70 — cierre validado (2026-12-01)
+- CI 46769484448: 151/151 PASS; DATA-70 test 63 PASS. Code Review aprobado.
+- Confirmado: saveOTDetails ignora claves desconocidas y devuelve success incluso sin modificar celdas. Sin cambios productivos.
+
+## GOS-DATA-71 — siguiente auditoría
+- Caracterizar tipos estructurales inválidos en updates (array, cadena, null) y respuestas dispares.

@@ -688,3 +688,13 @@
 - Test añadido: tests/gos/data70-save-ot-details-unknown-fields-runtime.test.js. Ejecuta payload mixto y payload solo con clave desconocida.
 - Assertions: ambas respuestas success; campo válido se persiste; clave desconocida no altera Danos; segunda llamada no cambia fila; dos locks liberados.
 - Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.
+
+
+## GOS-DATA-70 — cierre y siguiente tarea (2026-12-01)
+- CI 46769484448 SUCCESS: 151/151 PASS, 0 FAIL, 0 skipped; DATA-70 test 63 PASS.
+- Code Review aprobado. Claves desconocidas se ignoran silenciosamente; la API responde success incluso cuando no cambia ninguna celda. Sin cambios productivos.
+- DATA-70 CARACTERIZADA/VALIDADA EN CI; Gate 0/F-33 y Beta pendientes.
+
+## GOS-DATA-71 — auditoría inicial
+- saveOTDetails no valida tipo de updates: arrays/cadenas se convierten en claves numéricas ignoradas con success; null provoca excepción/error.
+- Expediente: auditoria_tipos_invalidos_updates_saveOTDetails_GOS_DATA71_2026-12-01.md. Siguiente: test de array, cadena y null.

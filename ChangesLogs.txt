@@ -449,3 +449,10 @@
 
 [2026-12-01] — GOS-DATA-70 caracterización runtime
 - Añadida prueba para claves desconocidas en saveOTDetails. Se ignoran silenciosamente y la API devuelve success, incluso si no hay cambios. Sin cambios productivos; CI pendiente.
+
+
+[2026-12-01] — cierre GOS-DATA-70
+- CI 46769484448 SUCCESS, 151/151 PASS. Claves desconocidas se ignoran sin error; sin cambios productivos.
+
+[2026-12-01] — inicio GOS-DATA-71
+- Auditoría detecta ausencia de validación del tipo de updates en saveOTDetails; se probarán array, cadena y null.
