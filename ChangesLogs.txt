@@ -102,3 +102,10 @@
 ## [2026-12-01] — GOS-DATA-32, ajuste de test
 - CI inicial 46731605698: 82/83; expectativa de fila de encabezado incorrecta en la prueba Drive. Corregido assert a dos filas (una por petición), sin cambios productivos.
 - Build 46731601831 SUCCESS; nueva CI pendiente.
+
+
+
+## [2026-12-01] — GOS-DATA-32 cerrada
+- CI final 46731898477: 83/83 PASS; GitHub Pages build/deploy 46731894793 SUCCESS.
+- Code Review manual y comparación con respaldo aprobados. Tres tests nuevos, dos pruebas previas reutilizadas.
+- Sin cambios productivos ni pruebas Beta/deployment Apps Script. GOS-DATA-33 queda como siguiente tarea.

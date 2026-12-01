@@ -104,3 +104,11 @@
 ## GOS-DATA-32 — ajuste de test tras CI
 - CI 46731605698 falló solo por la expectativa de 3 filas en Auditoria; la hoja no tiene encabezado, por lo que dos peticiones generan dos filas. Assert corregido 3→2.
 - Build Pages SUCCESS. Nueva CI/Review pendientes.
+
+
+
+## GOS-DATA-32 — cierre
+- CI 46731898477: 83/83 PASS; Pages build/deploy 46731894793 SUCCESS.
+- Code Review y comparación contra respaldo aprobados. Tres pruebas mock nuevas para efectos secundarios de consultas; dos existentes para getAgendaConfig.
+- Commits: 58c8074da589c9a1801f028a1ec5fe1e8e340177 y 04d2ea4ea8dd67ed24fda0e2aaae6602f33c501b.
+- H-129/GOS-DATA-32 caracterizada, no corregida. Siguiente: GOS-DATA-33 diseño de contratos query/command.

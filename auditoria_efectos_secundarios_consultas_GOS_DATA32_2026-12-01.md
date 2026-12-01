@@ -54,3 +54,13 @@ Se continúa la tarea GOS-DATA-32 registrada en `tareas_pendientes.txt`: identif
 - La inspección del código `findOrCreateSheet` (líneas 105–130) y `logToSheet` (líneas 900–915) confirma que no se agrega fila de encabezado en ese caso. El handler sí ejecuta el registro en cada solicitud.
 - Se corrige exclusivamente el assert de 3 a 2; no se modifica código productivo, mocks ni el alcance de la tarea.
 - GitHub Pages build 46731601831: SUCCESS. Nueva ejecución de CI y revisión del diff pendientes.
+
+
+
+## GOS-DATA-32 — cierre tras CI y Code Review (2026-12-01)
+- Commit de caracterización: 58c8074da589c9a1801f028a1ec5fe1e8e340177. Ajuste de expectativa: 04d2ea4ea8dd67ed24fda0e2aaae6602f33c501b.
+- CI final 46731898477: SUCCESS, 83/83 PASS, 0 FAIL, 0 skipped.
+- GitHub Pages build/deploy 46731894793: SUCCESS; despliegue de Pages confirmado por el job deploy.
+- Code Review manual APROBADO: cambios limitados a tres pruebas mock y documentación; el segundo commit solo cambia el assert 3→2 tras comprobar la creación de Auditoria sin encabezados. No se modificaron handlers, frontend ni harness.
+- Comparación contra respaldo íntegro 0a5c425ccfec325b38ab2910100a572727955632: las únicas líneas de prueba añadidas son tres escenarios de caracterización; el ajuste de expectativa es el único cambio posterior en el bloque de prueba. Archivos de mocks sin cambios.
+- GOS-DATA-32 queda CARACTERIZADA Y VALIDADA LOCALMENTE. No hubo pruebas Beta, acceso a Sheets/Drive operativos ni despliegue Apps Script. Los riesgos productivos permanecen pendientes de diseño/implementación F-33.

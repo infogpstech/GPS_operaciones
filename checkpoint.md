@@ -128,3 +128,11 @@
 - CI 46731605698: 82/83 PASS; fallo solo por esperar 3 filas en Auditoria. La hoja se crea sin encabezados, por lo que 2 peticiones generan 2 filas. Corregido assert 3→2 únicamente.
 - GitHub Pages build 46731601831: SUCCESS.
 - Sin cambios productivos ni en harness. Nueva CI y Code Review pendientes.
+
+
+## GOS-DATA-32 — cerrada (2026-12-01)
+- CI final 46731898477: 83/83 PASS, 0 FAIL, 0 skipped. GitHub Pages build/deploy 46731894793: SUCCESS.
+- Code Review manual y comparación con backup aprobados. Tres pruebas nuevas para getOrders, getOvertimeReport y getOrCreateOrderFolder; getAgendaConfig cubierto por dos pruebas existentes.
+- Dos commits de la tarea: 58c8074da589c9a1801f028a1ec5fe1e8e340177 (caracterización) y 04d2ea4ea8dd67ed24fda0e2aaae6602f33c501b (ajuste de assert 3→2 tras CI).
+- Solo tests/documentación; sin cambios productivos, mocks, datos reales, Beta ni despliegue Apps Script. H-129 / GOS-DATA-32 caracterizada, no corregida.
+- Siguiente: GOS-DATA-33 — diseñar contratos query/command, compatibilidad legacy, reintentos y errores parciales para las cuatro acciones auditadas. No implementar aún.

@@ -66,3 +66,7 @@ CORRECCIÓN DE EXPECTATIVA DE PRUEBA — GOS-DATA-32 (2026-12-01)
 ================================================================================
 CI inicial 46731605698: 82/83 pruebas. Se corrigió el assert de filas de Auditoria de 3 a 2 porque la hoja se crea sin encabezado. No se cambió código productivo ni el harness.
 ================================================================================
+
+
+## Cierre de GOS-DATA-32
+CI 46731898477 SUCCESS (83/83). GitHub Pages build/deploy 46731894793 SUCCESS. Code Review manual y comparación contra respaldo aprobados. Sin cambios productivos ni pruebas Beta. Siguiente tarea: GOS-DATA-33, diseño de contratos query/command.
