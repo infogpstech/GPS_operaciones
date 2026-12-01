@@ -361,3 +361,9 @@
 - Expediente auditoria_dependencias_cardinalidad_GOS_DATA44_2026-12-01.md registra riesgos de cardinalidad, referencias cruzadas, recepciones múltiples, VIN y usuario textual.
 - Test sintético tests/gos/data44-cardinality-characterization.test.js, sin runtime real.
 - CI no comprobado aún. Sin producción, Sheets/Drive ni deployments. Gate 0/F-33 continúa bloqueado.
+
+
+## GOS-DATA-45 — matriz de aceptación y selector mock (2026-12-01)
+- Matriz matriz_aceptacion_mock_GOS_DATA45_2026-12-01.md con casos/gates de aceptación.
+- Test sintético tests/gos/data45-selector-contract.test.js para selector contradictorio, ambiguo y determinista.
+- DATA-43 a DATA-45 siguen siendo documentación y caracterización aislada. CI aún sin evidencia, Gate 0/F-33 bloqueado, sin migración ni producción.
