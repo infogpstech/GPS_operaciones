@@ -620,3 +620,13 @@ GOS-DATA-46 — REVISIÓN DEL CONTRATO DE SELECTORES (2026-12-01)
 - Se añadieron casos de OT/OI consistente con cardinalidad múltiple, conflicto, OI ambiguo, selector ausente, OT inexistente y ID OT duplicado.
 - Esto es un modelo de contrato aislado, no valida comportamiento de handlers en ejecución. No modifica código de producción, datos ni deployments. CI todavía sin verificar.
 ================================================================================
+
+
+================================================================================
+REVISIÓN CORRECTIVA DATA-45 — 2026-12-01
+================================================================================
+- Se revisó el helper contractual de DATA-45 y se encontró falso rechazo de una OT exacta cuando su OI tenía múltiples OT enlazadas y el OI selector era consistente.
+- Se corrigió el modelo para que el selector OT exacto sea evaluado primero, con cardinalidad de ID OT y validación directa del OI de ese registro. El lookup OI-only conserva la condición de unicidad.
+- Cobertura añadida: OI compartida pero coincidente, identificador OT duplicado, selector inválido, OT no encontrado.
+- Esta corrección es test-only, no cambia backend ni corrige handlers reales. No se redujeron assertions. CI sin confirmación.
+================================================================================
