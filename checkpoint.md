@@ -391,3 +391,9 @@
 - Commit de test: 27af8b47dfe6e8e5358a2bdca09821a64fb9b826.
 - Se añade modelo aislado para validar ID OI de recepción, ID OT opcional, existencia/unicidad y concordancia OT.OI_ID, con 6 escenarios.
 - No se ejecuta código real ni se cambian handlers, datos o deployments. CI no confirmada.
+
+
+## GOS-DATA-48 — sector/usuario y dependencias posicionales (2026-12-01)
+- Commit: 7f473a25bf303fcdc130dde35d6c0cce9e2c91fd.
+- Lectura estática de handlers: get sector devuelve primer registro activo por username normalizado y fallback Tecnicos/default; update sector también actualiza primera coincidencia; delete user compara columnas posicionales y modifica Usuarios_Sectores por posiciones fijas.
+- Test sintético caracteriza duplicados normalizados, registros inactivos, username vacío y dependencias posicionales. Sin cambios productivos, CI sin verificación.
