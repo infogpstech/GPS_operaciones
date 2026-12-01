@@ -3108,3 +3108,27 @@ Expediente: auditoria_escritura_parcial_OT_recepcion_GOS_DATA64_2026-12-01.md.
 - Test: tests/gos/data64-reception-partial-ot-write-runtime.test.js. Permite la escritura Fotos y provoca fallo únicamente en la segunda escritura OT (Danos).
 - Comprueba Fotos nueva y Danos/CalidadCheck/Estado antiguos, recepción y OI persistidas, historial/Auditoria presentes, diagnóstico y lock liberado.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-64 — cierre CI y Code Review (2026-12-01)
+- Commit de prueba: 61de16b56526872155dad40dd5d90de03aa3a2d7.
+- CI GOS static audit 46768005095 SUCCESS: 145/145 PASS, 0 FAIL, 0 skipped. DATA-64 aparece como test 57 PASS.
+- Code Review manual: APROBADO. El test conserva FakeRange, permite la primera escritura Fotos y falla exactamente en la segunda Danos. Comprueba OT en estado parcial exacto, recepción/OI/historial/Auditoria persistidos, respuesta success, diagnóstico y lock liberado.
+- H-RECEPTION-OT-PARTIAL-WRITE confirmado en harness: la primera columna OT permanece modificada mientras las posteriores conservan valores previos; el handler absorbe el fallo y responde success.
+- DATA-64 CARACTERIZADA/VALIDADA EN CI, NO CORREGIDA EN PRODUCCIÓN. Gate 0/F-33 sigue bloqueado; Beta no ejecutada.
+
+
+================================================================================
+GOS-DATA-65 — AUDITORÍA INICIAL Y CONVERSIÓN A TAREA (2026-12-01)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; CARACTERIZACIÓN RUNTIME PENDIENTE.
+
+Hallazgo preliminar H-RECEPTION-RETRY-CONTRACT:
+- Cada llamada a handleSaveVehicleReception genera un nuevo ID REC y añade una fila; no hay clave de idempotencia ni deduplicación por operación.
+- Dos llamadas secuenciales con el mismo payload producen potencialmente dos recepciones. Esto no se clasifica automáticamente como defecto porque el modelo admite varias recepciones por OI y no distingue reintento de segundo evento legítimo.
+
+Objetivo: caracterizar dos envíos idénticos a doPost y documentar IDs, filas, historial, auditoría y locks; no definir política de deduplicación.
+Restricciones: test-only, sin producción/mocks compartidos/recursos reales/Beta. No asumir que duplicado es incorrecto.
+Criterios: dos envíos reproducibles, efectos separados, dictamen neutral, CI PASS y Code Review aprobado.
+Expediente: auditoria_reintento_recepcion_idempotencia_GOS_DATA65_2026-12-01.md.
+================================================================================

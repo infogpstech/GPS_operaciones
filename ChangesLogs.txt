@@ -383,3 +383,10 @@
 
 [2026-12-01] — GOS-DATA-64 caracterización runtime
 - Añadida prueba de fallo en segunda escritura OT: Fotos persiste, Danos/CalidadCheck/Estado quedan antiguos, mientras recepción/OI e historial/Auditoria avanzan y API responde success. Test-only; CI pendiente.
+
+
+[2026-12-01] — cierre GOS-DATA-64
+- CI 46768005095 SUCCESS, 145/145 PASS. Confirmada escritura parcial de OT al fallar la segunda columna; sin cambios productivos.
+
+[2026-12-01] — inicio GOS-DATA-65
+- Auditoría identifica ausencia de clave de idempotencia en saveVehicleReception. Se caracterizarán dos solicitudes idénticas sin asumir que la segunda recepción sea inválida.

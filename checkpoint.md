@@ -592,3 +592,13 @@
 - Test añadido: tests/gos/data64-reception-partial-ot-write-runtime.test.js. La instrumentación conserva FakeRange, permite setValue de Fotos y lanza en la segunda escritura Danos.
 - Assertions verifican estado mixto exacto de OT, respuesta API, recepción, estado OI, historial, Auditoria, diagnóstico y liberación de lock.
 - Solo test nuevo y registros; sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-64 — cierre validado y siguiente tarea (2026-12-01)
+- CI 46768005095 SUCCESS: 145/145 PASS, 0 FAIL, 0 skipped; DATA-64 test 57 PASS.
+- Code Review/diff aprobados. Se confirma escritura parcial: Fotos queda actualizado; Danos falla y Danos/CalidadCheck/Estado conservan valores previos. Recepción/OI/historial/Auditoria avanzan y API responde success.
+- Solo caracterización en harness; no se modificó producción. Gate 0/F-33 y Beta siguen pendientes.
+
+## GOS-DATA-65 — auditoría inicial
+- El handler crea un REC nuevo por llamada y no tiene clave de idempotencia. Dos envíos iguales pueden crear dos recepciones; no se clasifica como defecto porque múltiples recepciones por OI pueden ser válidas.
+- Expediente: auditoria_reintento_recepcion_idempotencia_GOS_DATA65_2026-12-01.md. Siguiente: prueba secuencial de dos solicitudes idénticas y dictamen neutral.

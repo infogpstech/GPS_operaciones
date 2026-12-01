@@ -295,3 +295,11 @@
 - Test: tests/gos/data64-reception-partial-ot-write-runtime.test.js. Permite la escritura Fotos y provoca fallo únicamente en la segunda escritura OT (Danos).
 - Comprueba Fotos nueva y Danos/CalidadCheck/Estado antiguos, recepción y OI persistidas, historial/Auditoria presentes, diagnóstico y lock liberado.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-64 — cierre validado (2026-12-01)
+- CI 46768005095: 145/145 PASS; DATA-64 test 57 PASS. Code Review aprobado.
+- Confirmada escritura parcial de OT: Fotos se actualiza y el fallo posterior deja campos restantes antiguos; recepción/OI y registros continúan. Sin cambios productivos.
+
+## GOS-DATA-65 — siguiente auditoría
+- Caracterizar reenvío de payload idéntico: el handler genera un REC nuevo por llamada y no aplica deduplicación. Mantener dictamen neutral porque varias recepciones por OI son posibles.
