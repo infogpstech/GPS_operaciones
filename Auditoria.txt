@@ -1474,3 +1474,19 @@ Inspección estática de main.js y services/gos/gos-core.js; revalidación vincu
 8) renderMetricasTab/renderDesempenoTab filtran sector en frontend; no equivalen a autorización backend. Desempeño consume métricas potencialmente globales.
 Clasificación: evidencia estática ligada a tareas existentes; sin duplicados ni implementación. Sin pruebas runtime ni recursos Google. Gate 0/F-33 abierto.
 ================================================================================
+
+
+================================================================================
+GATE 0 — PORTAL PÚBLICO, TOKEN, QR Y PROYECCIÓN DE DATOS (2026-12-01)
+================================================================================
+Inspección estática de Interfaces/HTML/portal.html, portal.html redirect, renderDigitalReceipt en main.js y handleGetClientPortalData en gos-core.js. Revalidación de H-80/H-92, GOS-RV-040/045 y criterios privacidad/seguridad:
+- Portal de cliente recibe ot/token por URL; handler compara token guardado en hoja. La protección depende de token secreto y no de autorización contextual adicional.
+- renderDigitalReceipt genera fallback token tok_<ID> si order.token no existe; backend rechaza tokens no almacenados. Fallback visible y predecible no es credencial segura; puede inducir QR/enlace inutilizable o riesgo si llega a persistirse.
+- QR se construye mediante servicio externo api.qrserver.com, enviando la URL portal que incluye OT y token al tercero; riesgo de exposición de token por tercero, URL/logs/referrer. Requiere generación local/servicio aprobado y revisión privacidad.
+- handleGetClientPortalData devuelve observaciones de orden, funcionalidades, fotos de recepción, daños y firma digital; revisar minimización y consentimiento. Portal renderiza propiedades mediante interpolación en innerHTML (observaciones, etiquetas, nombres, campos), sin escape contextual visible: riesgo XSS si contenido controlado por usuarios se inserta como HTML.
+- Portal expone fotos base64 y detalles de daños; controlar tamaño, límites, MIME, visibilidad y retención. La función registra consulta en Auditoria; verificar que log no contenga token/secretos.
+- token y OT en querystring pueden persistir en historial, logs, capturas y referer; revisar políticas de cache, CSP, referrer-policy, redacción y expiración/revocación.
+- Se observó redirect wrapper portal.html a Interfaces/HTML/portal.html preservando query/hash; no se verificó comportamiento de despliegue.
+
+Clasificación: riesgos y requisitos revalidados, ligados a tareas existentes H-80/H-92/GOS-RV-040/045 y revisión privacidad; no duplicar tickets ni implementar. Sin pruebas runtime ni acceso deployment.
+================================================================================
