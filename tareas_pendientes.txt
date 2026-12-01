@@ -2753,3 +2753,16 @@ Estado: INVENTARIO CONSOLIDADO PROVISIONAL COMPLETADO; SCHEMAREGISTRY PENDIENTE.
 - No se aprueban aún tipos, nullability, unique keys, FKs, cardinalidad ni retención. No implementar ni inicializar.
 Expediente: registro_consolidado_tablas_GOS_DATA41_2026-12-01.md
 ================================================================================
+
+
+================================================================================
+GOS-DATA-42 — CANDIDATURAS DE IDENTIDAD Y RELACIONES (2026-12-01)
+================================================================================
+Estado: EXPEDIENTE PROPUESTO; SIN APROBACIÓN NI IMPLEMENTACIÓN.
+- Se redactó propuesta_identidad_relaciones_GOS_DATA42_2026-12-01.md.
+- Matriz provisional para las 28 tablas y 4 entidades candidatas: identidad, relaciones, incertidumbres, compatibilidad y gates.
+- Las candidaturas no aprueban IDs, UNIQUE/FK, tipos, nullability, seeds, bootstrap ni migración.
+- No se ejecutó Google runtime ni se alteraron datos/deployments reales.
+- Pendiente: pruebas mock de duplicados/resolución de relaciones, lectura de handlers dependientes, migración reversible y Code Review.
+- Siguiente: DATA-43 caracterización mock de identidad/relaciones y migración reversible por dominios, empezando por OI-OT-Historial-Recepción y Usuarios-Sectores-Credenciales.
+================================================================================
