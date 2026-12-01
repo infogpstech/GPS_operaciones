@@ -119,3 +119,11 @@ Archivos inspeccionados: `main.js` y `services/gos/gos-core.js`.
 - Confirma riesgos de zona horaria, capacidad ficticia e idempotencia ya vinculados a GOS-RV-007/008/030/032/036/065.
 - No duplicar tickets; no cambios funcionales ni pruebas runtime.
 - Próximo paso: continuar cotejo de consumidores históricos y evidencia, manteniendo Gate 0 abierto.
+
+
+## Continuidad Gate 0 — reportes y horas extra (2026-12-01)
+- Revisados handlers y consumidores de reportes/métricas/horas extra.
+- Alcance sectorial backend no visible en reportes/métricas; H-103 reforzado por username payload en horas extra.
+- Eventos sin orden/validación, atribución por asignación actual, ambigüedad de periodo y UTC/local; persistencia mensual y errores ocultos.
+- Vincular tareas existentes; sin código ni runtime.
+- Siguiente: Portal/QR, recepción, caché/sector y demás consumidores históricos.
