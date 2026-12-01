@@ -1603,3 +1603,11 @@ Creado auditoria_contratos_frontend_api_servicios_F33_2026-12-01.md.
 Se detectaron 62 llamadas routeAction estáticas en main.js y 39 pares servicio/acción únicos. Se confirma llamada AUTH/login desde GOS aunque README.MD/arquitectura_servicios_GOS.md prohíben AUTH heredado; CATALOG es la única integración externa permitida. API_ENDPOINTS conserva además definiciones heredadas WRITE/USERS/FEEDBACK. El backend operativo sigue concentrado en doPost GOS_CORE, mientras la arquitectura objetivo establece ocho servicios/deployments independientes. Motores de negocio/autenticacion.js, sincronizacion.js y reportes.js son stubs. routeAction no adjunta identidad/contexto de actor confiable. Portal público requiere revisar token/alcance/caducidad.
 Hallazgos estáticos; no se llamaron endpoints ni se hicieron cambios funcionales. F-33/Gate 0 sigue bloqueado.
 ================================================================================
+
+
+================================================================================
+AUDITORÍA ESPECÍFICA DE AUTENTICACIÓN Y PORTAL (2026-12-01)
+================================================================================
+Creado auditoria_autenticacion_portal_cliente_F33_2026-12-01.md.
+Se confirmó AUTH/login activo desde main.js; AppState.setUser consume result.user, pero routeAction no aporta sesión GOS verificable a GOS_CORE. Token portal se genera con UUID, pero frontend usa fallback determinista tok_<id> si no recibe token; backend compara contra token almacenado, sin expiración/rotación/revocación visible. El parámetro ot se busca como ID de OI y después como OI_ID/ID en OT, con semántica confusa. El backend retorna firmaDigital y otros datos que no se requieren todos en la vista. portal.html interpola múltiples campos del backend en innerHTML sin escape y usa fotos como src sin validar esquema. verifyPassword acepta texto plano además de SHA-256; changePassword no exige currentPassword y no verifica sesión propia. Hallazgos estáticos, sin ejecución ni cambios funcionales.
+================================================================================
