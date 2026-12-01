@@ -443,3 +443,9 @@
 
 ## GOS-DATA-75 — siguiente auditoría
 - Validar runtime del selector OR de getOTDetails; helper sintético DATA-49 aún no ejecutaba handler real.
+
+
+## GOS-DATA-75 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data75-get-ot-details-selector-or-runtime.test.js. Ejecuta doPost getOTDetails con selectores otId/oiId contradictorios y con OI_ID compartido por dos OT.
+- Comprueba que responde success con la primera OT que coincide con cualquiera de los selectores, sin detectar contradicción/ambigüedad; locks liberados.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.

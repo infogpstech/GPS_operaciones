@@ -500,3 +500,7 @@
 
 [2026-12-01] — inicio GOS-DATA-75
 - Auditoría plantea validar con handler real el selector OR de getOTDetails y respuestas a selectores contradictorios/ambiguos.
+
+
+[2026-12-01] — GOS-DATA-75 caracterización runtime
+- Añadida prueba runtime de getOTDetails: selectores otId/oiId contradictorios y OI con varias OT devuelven success con primera coincidencia. Sin cambios productivos; CI pendiente.

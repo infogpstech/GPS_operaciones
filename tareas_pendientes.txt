@@ -3436,3 +3436,9 @@ Restricciones: test-only; sin producción/mocks compartidos/recursos reales/Beta
 Criterios: respuestas y filas devueltas comprobadas, CI PASS y Code Review aprobado.
 Expediente: auditoria_selector_OT_OI_runtime_GOS_DATA75_2026-12-01.md.
 ================================================================================
+
+
+## GOS-DATA-75 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data75-get-ot-details-selector-or-runtime.test.js. Ejecuta doPost getOTDetails con selectores otId/oiId contradictorios y con OI_ID compartido por dos OT.
+- Comprueba que responde success con la primera OT que coincide con cualquiera de los selectores, sin detectar contradicción/ambigüedad; locks liberados.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.

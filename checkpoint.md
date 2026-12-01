@@ -762,3 +762,9 @@
 ## GOS-DATA-75 — auditoría inicial
 - DATA-49 solo probó selector OR mediante helper sintético. handleGetOTDetails real puede aceptar selectores otId/oiId contradictorios y devolver primera OT; OI compartida devuelve primera fila.
 - Expediente: auditoria_selector_OT_OI_runtime_GOS_DATA75_2026-12-01.md. Siguiente: validar con doPost real.
+
+
+## GOS-DATA-75 — prueba runtime añadida (2026-12-01)
+- Test añadido: tests/gos/data75-get-ot-details-selector-or-runtime.test.js. Prueba selectores contradictorios y OI compartida mediante handler doPost real.
+- Assertions: ambas respuestas success; se devuelve OT-75-A por selector OT aunque el OI pedido sea distinto; para OI ambigua se devuelve primera fila OT-75-C; dos locks liberados.
+- Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.
