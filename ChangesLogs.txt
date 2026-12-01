@@ -299,3 +299,7 @@
 
 ## [2026-12-01] — GOS-DATA-53
 - Añadida prueba runtime que reproduce asociación cruzada al guardar recepción: OI y OT pueden pertenecer a órdenes distintas y el handler actualiza ambas. Sin cambios productivos; CI pendiente.
+
+
+## [2026-12-01] — cierre GOS-DATA-53
+- CI 46763752121 SUCCESS, 134/134 PASS. Confirmada en runtime mock la falta de validación de vínculo OI/OT al guardar recepción.
