@@ -1871,5 +1871,6 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 
 
 [ GOS-AUTH-16 — SUPLANTACIÓN DE requestorUsername EN deleteUser ]
-- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Test crea administrador/víctima en fixture Users y llama doPost(deleteUser) usando solo requestorUsername='admin'; sin contraseña, token ni sesión, la víctima se elimina.
-- Hallazgo confirma que la autoridad deriva del nombre declarado y del rol almacenado, no de una identidad autenticada en la petición. Respaldo test: 0bbcceb46740b59357d5357838e36c0cdc5ac3fb.
+- [IMPLEMENTADA — CI/REVIEW APROBADOS] Test confirma que doPost(deleteUser) elimina una víctima cuando el payload solo declara requestorUsername='admin', sin token/contraseña/sesión.
+- CI run 46704569537, commit 3665c0b14911bdea0dadf81a83849c51fd4d5ec6: SUCCESS; 50/50 PASS, 0 FAIL, 0 skipped.
+- Code Review aprobado; diff cotejado con respaldo, solo test/documentación. La exposición externa depende del deployment y no se ha verificado.

@@ -432,3 +432,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## GOS-AUTH-16 — suplantación requestorUsername (2026-12-01)
 - Test mock añadido: deleteUser acepta identidad autodeclarada admin sin sesión/token. CI/Review pendientes; exposición externa condicionada al deployment.
+
+
+## GOS-AUTH-16 — verificado (2026-12-01)
+- CI run 46704569537: 50/50 PASS; Code Review aprobado. Se confirma autorización por requestorUsername autodeclarado sin token/sesión; deployment externo pendiente.

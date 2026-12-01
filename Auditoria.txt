@@ -2301,3 +2301,13 @@ GOS-AUTH-16 — AUDITORÍA DE SUPLANTACIÓN DE requestorUsername EN deleteUser (
 - Hallazgo: control de autorización basado en identidad autodeclarada; permite suplantar al administrador si el endpoint es invocable por el emisor. El alcance externo depende del deployment, no verificado.
 - Respaldo test: blob 0bbcceb46740b59357d5357838e36c0cdc5ac3fb. CI/Code Review pendientes. Sin cambios productivos.
 ================================================================================
+
+
+================================================================================
+GOS-AUTH-16 — RESULTADO CI Y CODE REVIEW (2026-12-01)
+================================================================================
+- CI run 46704569537: SUCCESS, 50/50 PASS, 0 FAIL, 0 skipped; logs revisados.
+- Code Review aprobado: diff cotejado con respaldo, solo test/documentación; sin cambios productivos.
+- Confirmado: con registro de usuario admin en Users, el payload autodeclarado requestorUsername='admin' autoriza la eliminación de victim sin token/contraseña/sesión.
+- Se confirma suplantación de identidad en la capa de autorización del código. La invocabilidad por terceros depende del acceso del deployment, aún no revisado.
+================================================================================
