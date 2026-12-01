@@ -308,3 +308,7 @@ La matriz FSM de este archivo sigue siendo propuesta, no certificación. Corregi
 | Notificaciones/automatismos | mutaciones en getOrders, efectos secundarios reintentos, log actor fijo | GOS-RV-022/023/065 | concurrency, recuperación, outbox |
 
 Inspección estática; no constituye conformidad runtime. Los hallazgos están vinculados a tickets existentes, sin duplicar.
+
+
+## Adenda — matriz de pruebas previa a F-33 (2026-12-01)
+Se añade la referencia `matriz_pruebas_F33_Gate0_2026-12-01.md`, que desglosa escenarios de aceptación para esquema, encabezados, ID, relaciones, idempotencia, consumidores posicionales, estilos/filtros, bootstrap, Drive, backups/restauración, locks y recuperación. Es una lista de pruebas pendientes, no resultados. El gate sigue bloqueado hasta completar contratos, pruebas aisladas y autorizadas runtime, integridad, respaldo y code review.
