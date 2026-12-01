@@ -170,3 +170,7 @@ Archivos inspeccionados: `main.js` y `services/gos/gos-core.js`.
 
 ## Continuidad Gate 0 (2026-12-01)
 Revalidación dirigida del bootstrap: registro de hojas parcial y creación dispersa; semillas distribuidas; header map sin detección de colisiones; contador ID sin comprobación de unicidad destino; bootstrap depende del estado de Configuración; usuarios consumidos por índices físicos y servicio externo. Pendiente centralizar contrato, validar seeds, migrar consumidores y tests mock.
+
+
+## Conciliación de operaciones CRUD y persistencia — 2026-12-01
+La relectura de gos-core.js (con patrones de operaciones Sheets) confirma riesgos para contrato F-33: wrapper de persistencia (`appendRow`, `setValue`, `deleteRow`) no garantiza validación de esquema/actor/idempotencia; archivo de órdenes archiva y elimina filas de la hoja original (`Ordenes_Archivo` + deleteRow) sin evidencia estática de transacción o reconciliación; el flujo de creación de usuario usa IDs derivados de cantidad de filas y escribe en hoja Users externa a GPSPEDIA_SPREADSHEET_ID; la eliminación de usuario borra registro y desactiva relación usuario-sector, con dependencias por revisar; cliente y OT/reception escriben JSON o campos de forma dispersa; registro de log/auditoría crea hojas según uso. Estas operaciones requieren inventario de mutaciones, clave idempotente, política de archive/delete y recuperación, revisión de relaciones y migración de fuente Users. Hallazgos estáticos, no pruebas ni cambios funcionales.
