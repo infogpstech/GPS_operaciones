@@ -624,3 +624,13 @@
 - Test añadido: tests/gos/data66-create-ot-oi-update-failure-runtime.test.js. Inyecta fallo en setValue de Estado OI después de que handleCreateOT anexa OT y avanza contador.
 - Assertions separan respuesta error, OT/contador persistidos, OI sin cambio, historial ausente y LockService liberado.
 - Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.
+
+
+## GOS-DATA-66 — cierre y siguiente tarea (2026-12-01)
+- CI 46768586975 SUCCESS: 147/147 PASS, 0 FAIL, 0 skipped; DATA-66 test 59 PASS.
+- Code Review aprobado; test confirma OT y contador persistidos cuando falla setValue de Estado OI; API responde error, OI permanece Pendiente y no hay historial. Sin cambios productivos.
+- DATA-66 CARACTERIZADA/VALIDADA EN CI, no corregida. Gate 0/F-33 y Beta siguen pendientes.
+
+## GOS-DATA-67 — auditoría inicial
+- En reintento tras el fallo parcial DATA-66, handleCreateOT incrementa contador y retorna la OT existente antes de actualizar estado OI; puede responder success con OI aún Pendiente y consumir un número adicional.
+- Expediente: auditoria_reintento_createOT_tras_fallo_GOS_DATA67_2026-12-01.md. Siguiente: test de dos intentos, fallo solo en el primero.

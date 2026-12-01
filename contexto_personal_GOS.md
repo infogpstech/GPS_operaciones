@@ -323,3 +323,11 @@
 - Test: tests/gos/data66-create-ot-oi-update-failure-runtime.test.js. Ejecuta doPost createOT con OI/VIN sintéticos y falla únicamente setValue de Estado OI después de appendRow OT.
 - Comprueba API error, OT persistida, contador incrementado, OI sin cambio, ausencia de Historial_Estados y liberación del lock.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-66 — cierre validado (2026-12-01)
+- CI 46768586975: 147/147 PASS; test 59 DATA-66 PASS. Code Review aprobado.
+- Confirmado: fallo al cambiar Estado OI después de insertar OT produce respuesta error, pero OT/contador permanecen. No deployment real.
+
+## GOS-DATA-67 — siguiente auditoría
+- Caracterizar reintento tras fallo parcial: rama de OT existente puede responder success sin reparar OI y consumir contador adicional.

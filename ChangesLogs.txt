@@ -405,3 +405,10 @@
 
 [2026-12-01] — GOS-DATA-66 caracterización runtime
 - Añadida prueba de fallo en actualización de Estado OI después de crear OT. Comprueba API error con OT/contador ya persistidos y OI sin cambio. Sin cambios productivos; CI pendiente.
+
+
+[2026-12-01] — cierre GOS-DATA-66
+- CI 46768586975 SUCCESS, 147/147 PASS. Confirmado fallo parcial createOT: OT/contador persistidos, OI sin cambio y API error. Sin cambios productivos.
+
+[2026-12-01] — inicio GOS-DATA-67
+- Auditoría detecta que el reintento retorna OT existente sin reconciliar OI y consume contador adicional. Se prepara prueba test-only.

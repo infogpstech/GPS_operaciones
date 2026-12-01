@@ -3170,3 +3170,28 @@ Expediente: auditoria_fallo_actualizacion_OI_crear_OT_GOS_DATA66_2026-12-01.md.
 - Test: tests/gos/data66-create-ot-oi-update-failure-runtime.test.js. Ejecuta doPost createOT con OI/VIN sintéticos y falla únicamente setValue de Estado OI después de appendRow OT.
 - Comprueba API error, OT persistida, contador incrementado, OI sin cambio, ausencia de Historial_Estados y liberación del lock.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-66 — cierre CI y Code Review (2026-12-01)
+- Commit de prueba: f2440e22d4fd05edac8134a579e712f750d95a3c.
+- CI GOS static audit 46768586975 SUCCESS: 147/147 PASS, 0 FAIL, 0 skipped. DATA-66 aparece como test 59 PASS.
+- Code Review manual: APROBADO. La prueba inyecta fallo solo en setValue de Estado OI después de appendRow OT y avance del contador; comprueba respuesta error, OT persistida, contador 1001, OI Pendiente, historial ausente y lock liberado. Sin cambios productivos ni mocks compartidos.
+- H-CREATE-OT-PARTIAL confirmado en harness. DATA-66 CARACTERIZADA/VALIDADA EN CI, NO CORREGIDA EN PRODUCCIÓN. Gate 0/F-33 y Beta siguen pendientes.
+
+
+================================================================================
+GOS-DATA-67 — AUDITORÍA INICIAL Y CONVERSIÓN A TAREA (2026-12-01)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; CARACTERIZACIÓN RUNTIME PENDIENTE.
+Prioridad: ALTA — recuperación de creación OI/OT tras fallo parcial.
+
+Hallazgo preliminar H-CREATE-OT-RETRY:
+- Tras fallo de actualización OI, la OT y contador ya persisten (DATA-66).
+- El reintento incrementa el contador antes de buscar OT existente; al encontrarla, devuelve success sin ejecutar handleUpdateOrderStatus.
+- La OI puede permanecer Pendiente aunque el reintento responda success; además se consume un número OT no utilizado.
+
+Objetivo: caracterizar primer intento fallido y segundo intento idéntico, verificando respuestas, OT única, contador, OI y locks.
+Restricciones: test-only, sin producción/mocks compartidos/recursos reales/Beta; Gate 0/F-33 bloqueado.
+Criterios: fallo inyectado solo primer intento, estado final comprobado, CI PASS y Code Review aprobado.
+Expediente: auditoria_reintento_createOT_tras_fallo_GOS_DATA67_2026-12-01.md.
+================================================================================
