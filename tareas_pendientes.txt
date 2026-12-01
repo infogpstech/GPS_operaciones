@@ -3465,3 +3465,9 @@ Restricciones: test-only; sin producción/mocks compartidos/recursos reales/Beta
 Criterios: estado inicial y efecto reproducibles, CI PASS y Code Review aprobado.
 Expediente: auditoria_lectura_crea_hoja_getOTDetails_GOS_DATA76_2026-12-01.md.
 ================================================================================
+
+
+## GOS-DATA-76 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data76-get-ot-details-missing-sheet-runtime.test.js. Ejecuta getOTDetails con Ordenes_Trabajo ausente.
+- Comprueba respuesta error, hoja creada vacía sin encabezados/filas y lock liberado.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.

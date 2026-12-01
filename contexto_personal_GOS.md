@@ -457,3 +457,9 @@
 
 ## GOS-DATA-76 — siguiente auditoría
 - Caracterizar creación de hoja vacía por la acción getOTDetails cuando Ordenes_Trabajo no existe.
+
+
+## GOS-DATA-76 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data76-get-ot-details-missing-sheet-runtime.test.js. Ejecuta getOTDetails con Ordenes_Trabajo ausente.
+- Comprueba respuesta error, hoja creada vacía sin encabezados/filas y lock liberado.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.

@@ -778,3 +778,9 @@
 ## GOS-DATA-76 — auditoría inicial
 - getOTDetails usa findOrCreateSheet sin encabezados; una consulta con recurso ausente crea hoja vacía y luego devuelve error.
 - Expediente: auditoria_lectura_crea_hoja_getOTDetails_GOS_DATA76_2026-12-01.md. Siguiente: test runtime con Spreadsheet vacío.
+
+
+## GOS-DATA-76 — prueba runtime añadida (2026-12-01)
+- Test añadido: tests/gos/data76-get-ot-details-missing-sheet-runtime.test.js. Estado inicial sin Ordenes_Trabajo; doPost getOTDetails devuelve error y deja hoja creada vacía (0 filas, 0 columnas).
+- Assertions: ausencia previa, hoja creada, sin encabezados, respuesta y LockService liberado.
+- Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.

@@ -511,3 +511,7 @@
 
 [2026-12-01] — inicio GOS-DATA-76
 - Auditoría detecta que getOTDetails crea hoja vacía al consultar recurso ausente; se prepara prueba runtime.
+
+
+[2026-12-01] — GOS-DATA-76 caracterización runtime
+- Añadida prueba que confirma que getOTDetails crea Ordenes_Trabajo vacía al consultar un recurso inexistente y devuelve error. Sin cambios productivos; CI pendiente.

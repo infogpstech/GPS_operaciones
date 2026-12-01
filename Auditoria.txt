@@ -1492,3 +1492,9 @@ Test-only; sin cambios productivos/mocks compartidos, recursos reales ni Beta. N
 4. CI PASS, diff limitado y Code Review aprobado.
 
 **Estado:** AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.
+
+
+## GOS-DATA-76 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data76-get-ot-details-missing-sheet-runtime.test.js. Ejecuta getOTDetails con Ordenes_Trabajo ausente.
+- Comprueba respuesta error, hoja creada vacía sin encabezados/filas y lock liberado.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.
