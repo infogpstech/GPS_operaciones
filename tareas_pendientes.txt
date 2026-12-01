@@ -1474,3 +1474,14 @@ Dependencia: cierre de inventario F-33 y pruebas aisladas; no iniciar implementa
 - [PENDIENTE] Auditar autorización y exposición de getClientPortalData y demás acciones públicas; no asumir que el dispatcher equivale a control de acceso.
 - [PENDIENTE] Verificar restauración y atomicidad del archivado; no aceptar éxito si copia o borrado quedan a medias.
 - [PENDIENTE] Trazar frontend -> acciones API y acciones no utilizadas; detectar solicitudes del frontend sin handler y handlers sin consumidor.
+
+
+[ BLOQUEOS DE INTEGRIDAD Y SEGURIDAD — F-33/GATE 0 (2026-12-01) ]
+- [BLOQUEANTE] doPost: diseñar autenticación mínima de entrada y actor de servidor; no confiar en requestorUsername/username del payload. Respetar la decisión del usuario de no introducir tokens complejos ni revalidación repetitiva por servicio.
+- [BLOQUEANTE] saveVehicleReception: verificar OI/OT y técnico; impedir duplicados; no responder éxito si falla la actualización OT; definir compensación/reintento.
+- [BLOQUEANTE] createOT: validar ID manual y relación OI_ID; comprobar duplicado antes de consumir contador; eliminar comparación por índice fijo.
+- [BLOQUEANTE] saveOTDetails: lista blanca de campos editables y validación por etapa/permiso; auditar cambios.
+- [BLOQUEANTE] archiveOldOrders: copia verificada, ID estable, idempotencia y compensación antes de borrar; actualizar referencias dependientes.
+- [BLOQUEANTE] unlockSlot: exigir actor autorizado y comprobar propietario/sector del bloqueo antes de eliminarlo.
+- [BLOQUEANTE] BackupManager: cobertura declarativa de todas las tablas, error global si falta una requerida, versión de esquema, integridad y prueba de restauración; validar destino oficial GOS.
+- [PENDIENTE] Normalizar errores devueltos por doPost y evitar exponer detalles internos.
