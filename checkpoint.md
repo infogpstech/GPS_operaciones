@@ -2521,3 +2521,13 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Se añadieron dos pruebas runtime: fallo de lectura de Clientes que aun produce archivo y respuesta success; lista estática exacta de diez recursos.
 - Solo se modificó tests/gos/runtime-characterization.test.js; no se tocó BackupManager, Drive real ni Sheets.
 - CI/Code Review pendientes. Siguiente: ejecutar npm test y revisar el archivo/diff; si se confirma, continuar con GOS-DATA-25 updateStatistics/idempotencia.
+
+
+## GOS-DATA-24 — cierre de caracterización (2026-12-01)
+- Commit: 800d80b8e9bf6e09ac17b6ebf92d041bab9dd596.
+- Respaldo previo runtime test: blob 16d501eae5575c0561170b0511ad6cfbd223db0c; comparación confirma que solo se añadieron dos pruebas.
+- CI 46724322058: SUCCESS, 60/60 PASS, 0 FAIL, 0 skipped. Test 46 confirma success con Clientes omitida tras fallo de lectura; test 47 fija la lista exacta de diez recursos. El test 9 preexistente ya compara la cobertura de diez frente a 28 recursos.
+- Code Review aprobado; no se modificó BackupManager, mocks compartidos ni datos reales.
+- H-121 confirmado en mock: el backup puede informar success con una tabla omitida. Los 18 recursos fuera de la lista fija no se incluyen; restauración y Drive real no probados.
+- GitHub Pages build/deployment pendiente de confirmación; no se desplegó Apps Script.
+- Siguiente: GOS-DATA-25 — caracterizar updateStatistics ante reintentos/duplicados y su ausencia de clave idempotente, sin cambios productivos.

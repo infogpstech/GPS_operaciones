@@ -2678,3 +2678,16 @@ Alcance:
 - Correctivo productivo depende de F-33: manifiesto de 28 recursos y archivos, cobertura/exclusiones aprobadas, reporte explícito de omisiones, verificación del archivo y prueba de restauración aislada.
 - No agregar validación de sesión/usuario/rol en servidor; el problema auditado es completitud e integridad del respaldo.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-24 — RESULTADO CI / CODE REVIEW (2026-12-01)
+================================================================================
+- Commit: 800d80b8e9bf6e09ac17b6ebf92d041bab9dd596.
+- Respaldo runtime test: blob 16d501eae5575c0561170b0511ad6cfbd223db0c.
+- Comparación: se añadieron dos pruebas; no hay cambios en services/gos/gos-core.js ni tests/gos/mocks/apps-script.js.
+- CI run 46724322058: SUCCESS, 60/60 PASS, 0 FAIL, 0 skipped. Test 46: omisión de Clientes con respuesta success; test 47: lista fija de diez recursos. El test 9 preexistente caracteriza la cobertura 10/28.
+- Code Review aprobado para caracterización test-only. El método continúa pese al error por tabla, genera el archivo parcial y responde success.
+- Limitación: Node/mocks; no valida Drive/Sheets reales, completitud de binarios ni restauración.
+- Dictamen: GOS-DATA-24 CARACTERIZADA (validación local); correctivo productivo pendiente F-33/SchemaRegistry. No se modificó backend ni datos.
+================================================================================

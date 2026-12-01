@@ -2031,3 +2031,15 @@ GOS-DATA-24 — BACKUP PARCIAL CON RESPUESTA SUCCESS (2026-12-01)
 - Alcance test-only; no modificar BackupManager ni realizar escrituras reales.
 - Correctivo F-33 pendiente: catálogo de recursos completo y versionado, manifiesto de cobertura por ejecución, fallo global ante omisiones no autorizadas, verificación de lectura/archivo y restauración aislada.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-24 — RESULTADO CI Y CODE REVIEW (2026-12-01)
+================================================================================
+- Commit de caracterización: 800d80b8e9bf6e09ac17b6ebf92d041bab9dd596.
+- Respaldo previo tests/gos/runtime-characterization.test.js: blob 16d501eae5575c0561170b0511ad6cfbd223db0c.
+- Diff comparado: se añadieron un test runtime de omisión de tabla con respuesta success y un test estático de la lista exacta; no se modificó BackupManager ni mocks compartidos.
+- CI run 46724322058: SUCCESS, 60/60 PASS, 0 FAIL, 0 skipped. El caso runtime nuevo pasó como test 46 y la comprobación de lista como test 47. El test previo 9 ya caracterizaba la cobertura de diez recursos sobre el inventario de 28.
+- Code Review aprobado: se comprobó que el fallo de lectura se absorbe, se registra warning, el archivo se guarda y la respuesta permanece success aunque Clientes no aparezca en el JSON.
+- H-121 confirmado en harness mock. No se valida Drive/Sheets real ni restauración. GOS-DATA-24 queda CARACTERIZADA; correctivo productivo pendiente F-33.
+================================================================================

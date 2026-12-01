@@ -1401,3 +1401,9 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 ## [2026-12-01] — GOS-DATA-24 / H-121 BackupManager
 - Añadidas dos pruebas mock: omisión de tabla por error de lectura con respuesta success y lista fija de diez recursos.
 - Sin cambios productivos ni acceso a Drive/Sheets reales. CI/Review pendientes.
+
+
+## [2026-12-01] — GOS-DATA-24 validado
+- CI 46724322058: SUCCESS, 60/60 PASS; test 46 confirma archivo parcial con success y test 47 verifica la lista fija de diez recursos.
+- Code Review aprobado tras comparar runtime test con respaldo 16d501eae5575c0561170b0511ad6cfbd223db0c.
+- H-121 confirmado solo en mock; sin cambios productivos. Siguiente: GOS-DATA-25 updateStatistics.

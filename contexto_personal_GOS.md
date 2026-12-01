@@ -572,3 +572,9 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - H-121: el respaldo solo enumera 10 recursos y puede responder success tras omitir una tabla cuyo getDataRange falla; los recursos ausentes pueden ser creados vacíos por FindOrCreate.
 - Añadidas dos pruebas mock test-only: archivo parcial con success y lista fija de diez recursos.
 - No modificar producción hasta definir manifiesto de cobertura F-33, manejo de errores y restauración.
+
+
+## GOS-DATA-24 — validación completada (2026-12-01)
+- CI 46724322058: 60/60 PASS. Test 46 confirma respuesta success con tabla Clientes omitida por error de lectura; test 47 fija los diez nombres de la lista.
+- Code Review y comparación contra respaldo 16d501eae5575c0561170b0511ad6cfbd223db0c aprobados; no se modificó producción ni mocks.
+- H-121 confirmado solo en harness; cobertura y restauración real siguen pendientes de F-33. Continuar con GOS-DATA-25 updateStatistics/idempotencia.
