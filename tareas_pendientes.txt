@@ -1452,3 +1452,14 @@ La relectura de gos-core.js (con patrones de operaciones Sheets) confirma riesgo
 
 ## Referencia de catálogo CRUD F-33 (2026-12-01)
 Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parcial de persistencia, operaciones observadas, riesgos CRUD, discrepancias de inicializador y conciliación pendiente. No es esquema definitivo ni prueba; se requiere recorrer API/handlers y archivos restantes.
+
+
+[ F-33 / GATE 0 — SUBTAREAS DE TRAZABILIDAD (2026-12-01) ]
+- [PENDIENTE] Inventariar dispatcher doPost/doGet y mapa completo de acciones expuestas; relacionar cada acción con su handler.
+- [PENDIENTE] Completar matriz handler -> tablas/columnas -> lecturas/escrituras -> efectos laterales -> relaciones.
+- [PENDIENTE] Auditar bloques restantes de asignación, recepción OI/OT, archivado, usuarios, notificaciones, métricas, Drive y firmas.
+- [PENDIENTE] Localizar accesos posicionales, nombres de hojas dinámicos y escrituras indirectas fuera de gos-core.js.
+- [PENDIENTE] Definir relaciones con IDs estables para órdenes, técnicos, usuarios y sectores; no aceptar relaciones por nombres como diseño final.
+- [PENDIENTE] Resolver si semillas de sectores/usuarios/tipos/estados/prioridades/servicios/turnos son catálogos oficiales o datos de demostración.
+- [PENDIENTE] Definir criterio de backup íntegro: fallo de una tabla debe impedir marcar el respaldo como completo; agregar verificación de restauración/checksum en el plan de pruebas.
+Dependencia: cierre de inventario F-33 y pruebas aisladas; no iniciar implementación funcional hasta superar Gate 0.
