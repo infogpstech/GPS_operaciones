@@ -470,3 +470,14 @@
 - Expediente: auditoria_recepcion_OT_inexistente_GOS_DATA55_2026-12-01.md (0730d9cb73354c2cba40eb03c98679f5c2534841).
 - El handler persiste la recepción y responde success aunque el otId explícito no exista; la OT real permanece sin cambios. CI pendiente.
 - Solo harness y datos sintéticos; Gate 0/F-33 bloqueado.
+
+
+## GOS-DATA-55 — cierre CI (2026-12-01)
+- CI 46764196357 SUCCESS: 136/136 PASS, 0 FAIL. DATA-55 runtime case 48 PASS.
+- H-RECEPTION-OT-MISSING confirmado: ID OT suministrado no encontrado se ignora y la API responde success. Harness aislado.
+
+## GOS-DATA-56 — OI duplicada al registrar recepción
+- Test: tests/gos/data56-reception-duplicate-order-runtime.test.js (ade9e82ae10c973ce7368dd4edcac611aaafb49d).
+- Auditoría: auditoria_recepcion_OI_duplicada_GOS_DATA56_2026-12-01.md (64d9174bdd3eb6cd629e6f6fe52461bf4729a2e9).
+- Con dos filas OI con el mismo ID, handleSaveVehicleReception registra recepción y handleUpdateOrderStatus modifica solo la primera coincidencia. CI pendiente.
+- Caracterización test-only; sin cambios productivos ni datos reales. Gate 0/F-33 bloqueado.
