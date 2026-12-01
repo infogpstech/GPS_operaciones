@@ -1391,3 +1391,10 @@ CONTINUACIÓN GATE 0 — REPORTES, DESEMPEÑO Y HORAS EXTRA (2026-12-01)
 ================================================================================
 Revalidación estática de handleGenerateReport, renderMetricasTab/renderDesempenoTab, handleGetTechnicianMetrics y handleGetOvertimeReport. Confirmada ausencia visible de filtro sector/actor en handlers; horas extra recibe requestorUsername no confiable, depende de recorrido de eventos sin orden/validación, atribuye historial mediante asignación actual, mezcla UTC/local y guardado mensual con control de existencia demasiado amplio que puede omitir actualización completa. Errores de guardado capturados pueden ocultar divergencia. Vinculado a GOS-RV-023/031/049/050/040/045/081 y FSM/idempotencia, sin duplicar tickets. Pruebas de sector, suplantación, eventos, intervalos y persistencia pendientes. Sin tests runtime.
 ================================================================================
+
+
+================================================================================
+CONTINUACIÓN GATE 0 — PORTAL, QR Y DATOS EXPUESTOS (2026-12-01)
+================================================================================
+Revalidación estática del portal cliente y comprobante QR. Riesgos: fallback tok_<ID> en generación de enlace; URL/token enviado a proveedor QR externo; querystring con token; portal interpolando datos en innerHTML sin escape visible; datos expuestos (observaciones, funcionalidad, fotos, daños, firma); manejo de token/log/caché/referrer/expiración no probado. Asociado a H-80/H-92 y GOS-RV-040/045, privacidad/seguridad, sin tickets duplicados. Requisitos: token aleatorio, validación/expiración/revocación, QR local/aprobado, proyección mínima, sanitización, protección cache/referrer y pruebas XSS/negativas. Sin runtime.
+================================================================================
