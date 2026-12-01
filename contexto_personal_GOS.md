@@ -331,3 +331,9 @@
 
 ## GOS-DATA-67 — siguiente auditoría
 - Caracterizar reintento tras fallo parcial: rama de OT existente puede responder success sin reparar OI y consumir contador adicional.
+
+
+## GOS-DATA-67 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data67-create-ot-retry-after-partial-failure-runtime.test.js. Primer createOT falla al actualizar OI tras persistir OT; segundo envío idéntico se ejecuta sin fallo inyectado.
+- Comprueba primera respuesta error, segunda success con OT existente, una sola OT, contador incrementado a 1002, OI aún Pendiente, sin historial y dos ciclos de lock.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.

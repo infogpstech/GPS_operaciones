@@ -412,3 +412,7 @@
 
 [2026-12-01] — inicio GOS-DATA-67
 - Auditoría detecta que el reintento retorna OT existente sin reconciliar OI y consume contador adicional. Se prepara prueba test-only.
+
+
+[2026-12-01] — GOS-DATA-67 caracterización runtime
+- Añadida prueba de reintento createOT tras fallo parcial. Segundo intento devuelve success con OT existente, no repara OI y consume otro número de contador. Sin cambios productivos; CI pendiente.

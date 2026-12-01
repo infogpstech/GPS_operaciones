@@ -634,3 +634,9 @@
 ## GOS-DATA-67 — auditoría inicial
 - En reintento tras el fallo parcial DATA-66, handleCreateOT incrementa contador y retorna la OT existente antes de actualizar estado OI; puede responder success con OI aún Pendiente y consumir un número adicional.
 - Expediente: auditoria_reintento_createOT_tras_fallo_GOS_DATA67_2026-12-01.md. Siguiente: test de dos intentos, fallo solo en el primero.
+
+
+## GOS-DATA-67 — prueba runtime añadida (2026-12-01)
+- Test añadido: tests/gos/data67-create-ot-retry-after-partial-failure-runtime.test.js. Dos invocaciones doPost; fallo setValue OI solo en primera llamada.
+- Assertions: primera respuesta error, segunda success recuperando OT-1001, una sola OT, contador 1002, OI Pendiente, historial ausente y dos locks liberados.
+- Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.

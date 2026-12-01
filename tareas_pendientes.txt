@@ -3195,3 +3195,9 @@ Restricciones: test-only, sin producción/mocks compartidos/recursos reales/Beta
 Criterios: fallo inyectado solo primer intento, estado final comprobado, CI PASS y Code Review aprobado.
 Expediente: auditoria_reintento_createOT_tras_fallo_GOS_DATA67_2026-12-01.md.
 ================================================================================
+
+
+## GOS-DATA-67 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data67-create-ot-retry-after-partial-failure-runtime.test.js. Primer createOT falla al actualizar OI tras persistir OT; segundo envío idéntico se ejecuta sin fallo inyectado.
+- Comprueba primera respuesta error, segunda success con OT existente, una sola OT, contador incrementado a 1002, OI aún Pendiente, sin historial y dos ciclos de lock.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.
