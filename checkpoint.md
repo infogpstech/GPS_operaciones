@@ -2063,3 +2063,9 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Auditoría: JSON.parse se ejecuta antes de adquirir ScriptLock; el dispatcher se ejecuta después de waitLock; las excepciones de handler pasan por catch y finally.
 - Pruebas previstas: excepción provocada por payload ausente en lockSlot y JSON malformado antes de lock. Solo tests/mocks; no tocar código productivo.
 - Gate 0/F-33 permanece bloqueado.
+
+
+## Implementación — excepciones internas y parseo GOS-RV-025
+- Se añadieron dos tests al archivo tests/gos/runtime-characterization.test.js.
+- Respaldo exacto del archivo previo: blob 87cab78af5a81d099a870ca2c2d6cbf1d5e24007; el cambio consiste exclusivamente en dos bloques test añadidos al final.
+- CI/Code Review pendientes; no se modificó mock ni backend productivo.

@@ -164,3 +164,29 @@ test('runtime characterization: doPost logs ScriptLock release failure without r
   assert.equal(env.lockState.released, 0);
   assert.ok(env.logs.some((entry) => entry[0] === 'error' && String(entry[1]).includes('Error al liberar LockService:')));
 });
+
+test('runtime characterization: doPost releases ScriptLock when a handler throws', () => {
+  const env = createAppsScriptEnvironment(core);
+  const request = { postData: { contents: JSON.stringify({ action: 'lockSlot' }) } };
+  const output = env.context.doPost(request);
+  const response = JSON.parse(output.getContent());
+  assert.equal(response.status, 'error');
+  assert.match(response.message, /payload|undefined/i);
+  assert.equal(env.lockState.waitAttempts, 1);
+  assert.equal(env.lockState.acquired, 1);
+  assert.equal(env.lockState.releaseAttempts, 1);
+  assert.equal(env.lockState.released, 1);
+  assert.equal(env.gos.getSheetByName('Ordenes'), null);
+});
+
+test('runtime characterization: doPost does not attempt ScriptLock release when JSON parsing fails', () => {
+  const env = createAppsScriptEnvironment(core);
+  const output = env.context.doPost({ postData: { contents: '{' } });
+  const response = JSON.parse(output.getContent());
+  assert.equal(response.status, 'error');
+  assert.equal(env.lockState.waitAttempts, 0);
+  assert.equal(env.lockState.acquired, 0);
+  assert.equal(env.lockState.releaseAttempts, 0);
+  assert.equal(env.lockState.released, 0);
+});
+

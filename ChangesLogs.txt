@@ -1141,3 +1141,8 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - El mock del harness admite fallos sintéticos en waitLock y releaseLock; dos tests verifican no despacho/liberación prematura y registro del fallo de liberación.
 - CI run 46695593059: SUCCESS, 27/27 PASS, 0 FAIL, 0 skipped. Code Review manual aprobado para el alcance test-only.
 - Diff cotejado contra blobs de respaldo; no se modificó backend Apps Script. No certifica runtime real ni concurrencia.
+
+
+## [2026-12-01] — GOS-RV-025 excepciones internas y parseo
+- Dos pruebas nuevas caracterizan liberación del lock ante excepción de handler y ausencia de liberación cuando falla JSON.parse antes de adquirirlo.
+- Solo tests; CI/Code Review pendientes.

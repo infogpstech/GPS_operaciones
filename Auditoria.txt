@@ -1925,3 +1925,12 @@ GOS-RV-025 — AUDITORÍA COMPLEMENTARIA: EXCEPCIONES DEL HANDLER Y PARSEO (2026
 - Riesgo: confundir error previo a adquisición con fallo del handler; afirmar que se liberó si solo se intentó. No modificar backend; los casos solo caracterizan el código presente.
 - Respaldo: HEAD dff6be1e813183cf54843a77a325378aa3b3eb18; se conservarán los blobs originales de test/mock y se comparará el diff exacto.
 ================================================================================
+
+
+================================================================================
+GOS-RV-025 — IMPLEMENTACIÓN DE EXCEPCIONES DEL HANDLER Y PARSEO (2026-12-01)
+================================================================================
+- Añadidas dos pruebas al harness: excepción dentro de handleLockSlot tras adquirir el lock debe activar finally/release; JSON malformado antes de adquirirlo no debe intentar liberar.
+- Solo se modificó tests/gos/runtime-characterization.test.js; no se cambió el mock ni services/gos/gos-core.js.
+- Respaldo del test: blob 87cab78af5a81d099a870ca2c2d6cbf1d5e24007. CI y Code Review pendientes.
+================================================================================
