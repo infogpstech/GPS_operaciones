@@ -505,3 +505,26 @@ test('security characterization: doPost trusts a claimed administrator username 
   assert.equal(users.getLastRow(), 2);
   assert.equal(users.rows[1][1], 'admin');
 });
+
+test('security characterization: doPost updates a user sector without requestor identity', () => {
+  const env = createAppsScriptEnvironment(core);
+  const mappings = env.gos.insertSheet('Usuarios_Sectores');
+  mappings.appendRow(['Usuario', 'Sector', 'Estado']);
+  mappings.appendRow(['victim', 'San Pedro Sula', 'Activo']);
+
+  const request = {
+    postData: {
+      contents: JSON.stringify({
+        action: 'updateUserSector',
+        payload: { username: 'victim', sector: 'Tegucigalpa' }
+      })
+    }
+  };
+  const output = env.context.doPost(request);
+  const response = JSON.parse(output.getContent());
+
+  assert.equal(response.status, 'success');
+  assert.equal(mappings.rows[1][1], 'Tegucigalpa');
+  assert.equal(env.lockState.acquired, 1);
+  assert.equal(env.lockState.released, 1);
+});

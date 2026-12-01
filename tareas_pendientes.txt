@@ -1874,3 +1874,8 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 - [IMPLEMENTADA — CI/REVIEW APROBADOS] Test confirma que doPost(deleteUser) elimina una víctima cuando el payload solo declara requestorUsername='admin', sin token/contraseña/sesión.
 - CI run 46704569537, commit 3665c0b14911bdea0dadf81a83849c51fd4d5ec6: SUCCESS; 50/50 PASS, 0 FAIL, 0 skipped.
 - Code Review aprobado; diff cotejado con respaldo, solo test/documentación. La exposición externa depende del deployment y no se ha verificado.
+
+
+[ GOS-AUTH-17 — CAMBIO DE SECTOR SIN IDENTIDAD ]
+- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Test envía doPost(updateUserSector) con username/sector solamente; no exige requestorUsername, token ni sesión y modifica la relación de sector.
+- Hallazgo de escritura directa sin autorización en handleUpdateUserSector. Respaldo test: b1e050092de6dfcbe1cd447333f766823f0439a1. No se ha comprobado exposición del deployment.

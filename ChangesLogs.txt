@@ -1287,3 +1287,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## [2026-12-01] — GOS-AUTH-16 verificado
 - CI run 46704569537: SUCCESS, 50/50 PASS. Code Review aprobado; test confirma deleteUser con requestorUsername autodeclarado sin sesión/token. Sin cambios productivos.
+
+
+## [2026-12-01] — GOS-AUTH-17 updateUserSector sin identidad
+- Añadido test para cambio de sector vía endpoint sin requestor/token. CI pendiente; sin cambios productivos.

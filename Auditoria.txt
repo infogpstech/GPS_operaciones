@@ -2311,3 +2311,14 @@ GOS-AUTH-16 — RESULTADO CI Y CODE REVIEW (2026-12-01)
 - Confirmado: con registro de usuario admin en Users, el payload autodeclarado requestorUsername='admin' autoriza la eliminación de victim sin token/contraseña/sesión.
 - Se confirma suplantación de identidad en la capa de autorización del código. La invocabilidad por terceros depende del acceso del deployment, aún no revisado.
 ================================================================================
+
+
+================================================================================
+GOS-AUTH-17 — AUDITORÍA DE updateUserSector SIN IDENTIDAD (2026-12-01)
+================================================================================
+- handleUpdateUserSector acepta únicamente username y sector, busca/actualiza Usuarios_Sectores y devuelve success; no recibe requestor ni verifica rol/token.
+- doPost expone la acción updateUserSector directamente en el switch.
+- Test sintético llama la acción con username='victim' y sector='Tegucigalpa', sin requestorUsername ni credenciales; modifica la fila existente y responde success.
+- Hallazgo: operación de escritura de asignación sectorial sin autorización en el handler. Impacto externo depende de la configuración de acceso del deployment, pendiente de verificación.
+- Respaldo test: blob b1e050092de6dfcbe1cd447333f766823f0439a1. CI/Code Review pendientes. Sin cambios productivos.
+================================================================================

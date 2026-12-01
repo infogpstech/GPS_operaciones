@@ -2332,3 +2332,8 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - CI run 46704569537, commit 3665c0b14911bdea0dadf81a83849c51fd4d5ec6: SUCCESS, 50/50 PASS, 0 FAIL, 0 skipped.
 - Code Review aprobado; diff cotejado con respaldo, solo test/documentación.
 - El nombre admin autodeclarado basta para obtener rol y borrar usuario; no se valida sesión/token. Riesgo de suplantación confirmado en código; alcance externo pendiente.
+
+
+## Implementación — GOS-AUTH-17
+- Test de seguridad caracteriza updateUserSector mediante doPost con solo username/sector, sin identidad/token; verifica modificación de la relación.
+- Respaldo test: blob b1e050092de6dfcbe1cd447333f766823f0439a1. CI/Review pendientes; sin cambios productivos. Deployment externo pendiente.
