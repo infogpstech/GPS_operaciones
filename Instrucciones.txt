@@ -201,3 +201,11 @@ SOLICITUD DE CONTINUIDAD — GOS-DATA-43 (2026-12-01)
 No te detengas, las pruebas no deben de bloquearte, debes de resolverlo, revisar tus pruebas, verificar tu alcance o cambiar de estrategia sin debilitar el código. Busca alternativas y avanzas.
 ================================================================================
 Interpretación: resolver fallos y obstáculos con revisión de causa, pruebas alternativas y progreso incremental, sin debilitar controles ni fingir resultados.
+
+
+================================================================================
+SOLICITUD DE CONTINUIDAD — GOS-DATA-51 (2026-12-01)
+================================================================================
+Continua
+================================================================================
+Registro: avanzar automáticamente con la siguiente tarea de caracterización de integridad OT; ejecutar handler real solo en harness aislado, no modificar producción ni acceder a datos reales por Gate 0/F-33. Resolver fallos de CI revisando causa y preservando assertions.
