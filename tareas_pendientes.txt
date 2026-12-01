@@ -1713,3 +1713,12 @@ GOS-RV-023 — DISEÑO DE ACEPTACIÓN DE SEGURIDAD (DISEÑO / PENDIENTE)
 - SEC-01..14 definidos en diseno_aceptacion_seguridad_GOS_RV-023.md.
 - Pendientes: contrato de sesión/actor, PoC firma/KDF compatible, matriz rol-sector-acción, capa testable real, pruebas de no-mutación.
 - No declarar implementado ni aprobado. Gate 0 continúa bloqueado.
+
+
+================================================================================
+GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
+================================================================================
+- [CARACTERIZADO, CORRECTIVO PENDIENTE] handleUnlockSlot borra reservas por fecha/slot y estado sin validar propietario/actor/sector.
+- Test runtime añadido como marcador de riesgo en harness aislado; no equivale a aceptación.
+- Corregir tras establecer identidad/propiedad de reservas y tests negativos de no-mutación. Gate 0 continúa bloqueado.
+================================================================================

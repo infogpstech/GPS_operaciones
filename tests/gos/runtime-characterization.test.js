@@ -104,3 +104,13 @@ test('runtime isolation: SpreadsheetApp.openById rejects unknown spreadsheet IDs
   assert.equal(env.context.SpreadsheetApp.openById('GOS_TEST'), env.gos);
   assert.equal(env.context.SpreadsheetApp.openById('LEGACY_USERS_TEST'), env.users);
 });
+
+
+test('runtime characterization: unlockSlot removes a reservation using date/slot only, without owner validation', () => {
+  const env = createAppsScriptEnvironment(core);
+  const orders = env.context.findOrCreateSheet('Ordenes', ['ID', 'Fecha', 'Hora', 'Estado']);
+  orders.appendRow(['LOCK-2026-12-02-08:00-alice', '2026-12-02', '08:00', 'Reservando']);
+  const result = env.context.handleUnlockSlot({ date: '2026-12-02', slot: '08:00' });
+  assert.equal(result.status, 'success');
+  assert.equal(orders.getLastRow(), 1);
+});

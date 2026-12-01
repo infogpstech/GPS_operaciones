@@ -1114,3 +1114,8 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 ## [2026-12-01] — GOS-RV-023 matriz de aceptación de seguridad
 - Documento preparatorio SEC-01..14 para sesión, actor, rol, sector, permisos, acciones sensibles, validación de datos y idempotencia.
 - Sin cambios productivos ni tests falsamente aprobados; bloqueos y prerrequisitos explícitos.
+
+
+## GOS-RV-024 — 2026-12-01
+- Caracterizado H-106: unlockSlot elimina reservas por fecha/slot sin verificar actor/propietario.
+- Añadido test runtime de riesgo sintético y documentación; sin código productivo ni recursos reales.

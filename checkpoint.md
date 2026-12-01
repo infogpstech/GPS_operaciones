@@ -1949,3 +1949,10 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Se preparó matriz SEC-01..14 para sesiones, actor, rol, sector, permisos, acciones sensibles, bloqueo e idempotencia; documento `diseno_aceptacion_seguridad_GOS_RV-023.md`.
 - No se modificó código productivo ni se simularon resultados de aceptación. Los escenarios son diseño, algunos bloqueados por contrato de sesión/KDF y Gate 0.
 - Próximo paso: avanzar hacia pruebas de caracterización de límites de autorización aprovechando código real, sin introducir fake pass; revisar el contrato de acción/handler y preparar fixtures aislados.
+
+
+## GOS-RV-024 — caracterización de liberación de reservas (2026-12-01)
+- Hallazgo H-106: unlockSlot libera cupos coincidentes usando fecha/slot sin validar actor, propietario o sector.
+- Se añadió marcador runtime de caracterización sintético; no es aceptación ni modifica código productivo.
+- Pendiente: definir propiedad/actor con contrato de identidad y corregir el handler; comprobar no-mutación de reservas ajenas.
+- Próximo: ejecutar CI del harness actualizado, revisión y comparación contra respaldo.

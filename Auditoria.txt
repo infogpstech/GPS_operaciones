@@ -1861,3 +1861,10 @@ GOS-RV-023 — MATRIZ PREPARATORIA DE ACEPTACIÓN DE SEGURIDAD
 - Documento: diseno_aceptacion_seguridad_GOS_RV-023.md.
 - Estado: DISEÑO, sin pruebas de aceptación ejecutadas. Los escenarios requieren capa real testable y contrato de autorización.
 - Gate 0 permanece bloqueado; no se desplegó Apps Script ni se accedió a recursos reales.
+
+
+================================================================================
+GOS-RV-024 — CARACTERIZACIÓN DE LIBERACIÓN DE RESERVAS (2026-12-01)
+================================================================================
+H-106: handleUnlockSlot recibe únicamente fecha y cupo, y elimina filas LOCK coincidentes en estado Reservando sin comprobar actor, propietario o sector. El riesgo se caracteriza con un test runtime sintético que verifica el comportamiento actual; no es prueba de autorización válida ni de aceptación. La corrección depende del contrato de identidad y propiedad de reservas. No se modificó código productivo ni se accedió a recursos reales.
+================================================================================

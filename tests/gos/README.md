@@ -30,3 +30,8 @@ El mock de Apps Script está en mocks/apps-script.js y las pruebas de caracteriz
 
 ## Aislamiento de destinos mock
 El mock de SpreadsheetApp.openById acepta exclusivamente los IDs sintéticos configurados en el entorno. Cualquier destino inesperado lanza una excepción; el contrato se verifica en runtime-characterization.
+
+
+### Reserva y liberación de cupos — caracterización de riesgo
+
+El caso runtime añadido caracteriza que handleUnlockSlot elimina reservas coincidentes por fecha/hora y estado, sin verificar propietario/actor. Es una señal de riesgo, no una aprobación. La corrección requiere un contrato de identidad/propiedad y permanece en la matriz de aceptación; no se simula un mecanismo de autorización inexistente.
