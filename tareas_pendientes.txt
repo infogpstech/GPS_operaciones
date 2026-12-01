@@ -2813,3 +2813,12 @@ REVISIÓN CORRECTIVA DATA-45 — 2026-12-01
 - Casos añadidos de cardinalidad compartida, OT duplicada y selectores ausentes/faltantes.
 - No se considera prueba ejecutada exitosamente; no se toca código productivo ni Gate 0/F-33.
 ================================================================================
+
+
+================================================================================
+DATA-43 — ENDURECIMIENTO DEL RESOLVER SINTÉTICO (2026-12-01)
+================================================================================
+- Commit 7e87d800b1556675331762aa07ba188c51be376c amplía tests/gos/data43-migration-simulation.test.js.
+- Añadidos estados explícitos para referencias vacías, target sin ID, kind desconocido y snapshot malformado; se mantiene la resolución única/ambigua/no resuelta y el test de inmutabilidad.
+- CI no confirmada; no se afirma PASS.
+================================================================================
