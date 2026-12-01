@@ -459,3 +459,14 @@
 - Expediente: auditoria_recepcion_OI_inexistente_GOS_DATA54_2026-12-01.md (5d77b205e464b14f37f04f24b434c85f59a32047).
 - El handler persiste recepción con orderId inexistente, ignora el error de handleUpdateOrderStatus y devuelve success. La prueba confirma el registro huérfano en harness aislado.
 - Solo caracterización; sin producción ni datos reales. CI pendiente. Gate 0/F-33 bloqueado.
+
+
+## GOS-DATA-54 — cierre CI (2026-12-01)
+- CI 46764085233 SUCCESS: 135/135 PASS, 0 FAIL. DATA-54 runtime case 47 PASS.
+- H-RECEPTION-ORPHAN confirmado en runtime mock; prueba aislada, sin cambios de producción.
+
+## GOS-DATA-55 — OT suministrada inexistente en recepción
+- Test runtime: tests/gos/data55-reception-missing-ot-runtime.test.js (7d58d77bc4296b991315f676ce4c530316b825d7).
+- Expediente: auditoria_recepcion_OT_inexistente_GOS_DATA55_2026-12-01.md (0730d9cb73354c2cba40eb03c98679f5c2534841).
+- El handler persiste la recepción y responde success aunque el otId explícito no exista; la OT real permanece sin cambios. CI pendiente.
+- Solo harness y datos sintéticos; Gate 0/F-33 bloqueado.
