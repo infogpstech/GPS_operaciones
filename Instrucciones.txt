@@ -5733,3 +5733,10 @@ CONTINUIDAD AUTORIZADA — VERIFICAR TIMEOUT DE LOCKSERVICE (2026-12-01)
 ================================================================================
 Ampliar el mock para registrar el argumento pasado a waitLock y verificar que las acciones protegidas solicitan 10,000 ms, mientras getTechnicalConsultation continúa sin adquirir lock. No simular concurrencia real ni cambiar backend.
 ================================================================================
+
+
+================================================================================
+CONTINUIDAD AUTORIZADA — CARACTERIZACIÓN DE BOOTSTRAP PARCIAL F-33 (2026-12-01)
+================================================================================
+Añadir una prueba mock que fuerce un fallo al crear una hoja durante initializeSystem, registre el estado parcial y verifique el resultado de un reintento tras retirar el fallo. Solo caracterización del código actual; no modificar bootstrap productivo ni declarar que el proceso sea transaccional.
+================================================================================

@@ -2147,3 +2147,9 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - CI run 46697689148, commit 90305c97bddb003b61e886e4fc65e11e50063453: SUCCESS, 31/31 PASS, 0 FAIL, 0 skipped.
 - Code Review aprobado; mock y aserciones cotejados contra respaldo. Se verifica el argumento de 10000 ms y la ruta exenta sin lock.
 - No equivale a medición de latencia, estrés o concurrencia real. Gate 0/F-33 continúa bloqueado.
+
+
+## Siguiente prueba F33-REC-01/02 — bootstrap parcial
+- HEAD de entrada: d5011614fea0e1c37b8f995e8db228e2c214b2c7.
+- initializeSystem crea 17 hojas en secuencia y no tiene rollback/catch; el fallo intermedio deja las anteriores creadas. Se auditará mediante error sintético de insertSheet y reintento.
+- Solo caracterización mock; F-33 permanece bloqueado.

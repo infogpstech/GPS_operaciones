@@ -2040,3 +2040,15 @@ GOS-RV-051 — RESULTADO CI Y CODE REVIEW DEL TIMEOUT waitLock (2026-12-01)
 - Diff cotejado con blobs de respaldo; sin cambios productivos ni alteración de la política de lock.
 - No es medición de espera real, estrés ni concurrencia de Apps Script.
 ================================================================================
+
+
+================================================================================
+F33-REC-01/02 — AUDITORÍA DE BOOTSTRAP PARCIAL Y REINTENTO (2026-12-01)
+================================================================================
+- Archivo productivo: services/gos/gos-core.js, initializeSystem (líneas aproximadas 146-267); harness: tests/gos/runtime-characterization.test.js y FakeSpreadsheet en tests/gos/mocks/apps-script.js.
+- Estado: initializeSystem crea hojas secuencialmente con forEach y no contiene catch/rollback; un fallo de insertSheet interrumpe la función dejando hojas anteriores creadas. findOrCreateSheet reutiliza las existentes, por lo que un reintento podría continuar, pero no se garantiza reparación de headers/semillas preexistentes.
+- Dependencias: initializeSystem -> findOrCreateSheet -> SpreadsheetApp.openById -> FakeSpreadsheet.insertSheet.
+- Riesgos: estado parcial visible; respuesta de error/throw no significa rollback; reintento no equivale a migración transaccional y seeds pueden seguir siendo problemáticas.
+- Alcance: prueba aislada inyectando error temporal en insertSheet, verificar excepción y hojas previas, retirar el fallo y reintentar; comprobar que termina con 17 hojas sin duplicar nombres.
+- No modificar código productivo ni presentar el comportamiento actual como conforme. Respaldo: HEAD d5011614fea0e1c37b8f995e8db228e2c214b2c7; guardar blob original del test.
+================================================================================

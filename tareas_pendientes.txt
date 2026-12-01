@@ -1776,3 +1776,9 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 - CI run 46697689148, commit 90305c97bddb003b61e886e4fc65e11e50063453: SUCCESS; 31/31 PASS, 0 FAIL, 0 skipped.
 - Code Review aprobado; diff cotejado con respaldo, limitado al mock y aserciones. No mide tiempo real ni concurrencia.
 - Alcance de caracterización del contrato; no es prueba de latencia/concurrencia real. No modificar backend.
+
+
+[ F33-REC-01/02 — CARACTERIZACIÓN DE BOOTSTRAP PARCIAL ]
+- [EN IMPLEMENTACIÓN] Probar fallo sintético durante creación de hojas en initializeSystem; verificar estado parcial y resultado de reintento tras retirar el fallo.
+- Objetivo: evidenciar si el bootstrap deja un estado reconocible y si findOrCreateSheet permite continuar sin duplicar hojas.
+- Restricción: test-only; no modificar initializeSystem ni afirmar atomicidad/recuperación segura hasta resolver esquema y semillas.
