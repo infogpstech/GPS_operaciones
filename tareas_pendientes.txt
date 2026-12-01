@@ -2914,3 +2914,12 @@ GOS-DATA-53 — CIERRE CI
 - CI 46763752121 SUCCESS: 134/134 PASS, 0 FAIL. Caso runtime DATA-53 incluido.
 - Falta validación OI_ID de la OT en handleSaveVehicleReception; confirmado en harness. No se corrige producción por Gate 0/F-33.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-54 — RECEPCIÓN PARA OI INEXISTENTE
+================================================================================
+- Test runtime: tests/gos/data54-reception-missing-order-runtime.test.js (71b347f11dc238de3d276151abfb4934ae7a7ca4).
+- Auditoría: auditoria_recepcion_OI_inexistente_GOS_DATA54_2026-12-01.md (5d77b205e464b14f37f04f24b434c85f59a32047).
+- Se confirma persistencia de recepción huérfana y respuesta success aunque la OI no exista. CI pendiente; sin cambios productivos.
+================================================================================
