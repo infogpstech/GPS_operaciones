@@ -1450,3 +1450,11 @@ Las versiones previas íntegras se conservan como blobs Git en el HEAD padre c63
 - Rama: v1_work.
 - Archivo: Instrucciones.txt.
 - Alcance: conservar la solicitud original de continuidad y registrar el alcance ejecutado y los bloqueos pendientes. Sin cambios funcionales.
+
+
+### Registro de commit — ChangesLogs de continuidad
+- Commit: b6b9ac5ebbf5eae1141ae49de30b8240bf9d4a33.
+- Mensaje: docs(gos): log Gate 0 continuity audit.
+- Rama: v1_work.
+- Archivo: ChangesLogs.txt.
+- Alcance: registrar los documentos actualizados, hallazgos, commits, pruebas no ejecutadas y siguiente paso. Sin cambios funcionales.
