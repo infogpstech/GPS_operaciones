@@ -1345,3 +1345,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 ## [2026-12-01] — GOS-DATA-21 auditoría previa
 - H-118: handleCreateOT no valida que manualOtId sea único antes de insertar una OT para otra OI.
 - Registrado test-only para demostrar colisión; no modificar backend hasta cerrar F-33/FSM.
+
+## [2026-12-01] — GOS-DATA-21 test de colisión de ID manual
+- Añadida prueba mock que demuestra que handleCreateOT acepta manualOtId ya usado por otra OI y crea ID OT duplicado.
+- Solo tests y documentación; CI/Review pendientes. Backend intacto.

@@ -503,3 +503,8 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 ## GOS-DATA-21 — auditoría (2026-12-01)
 - H-118: handleCreateOT no valida colisión de manualOtId entre OI distintas. Se registró prueba mock para caracterizar duplicación de ID.
 - Siguiente: implementar test-only, CI y revisión.
+
+
+## GOS-DATA-21 — test añadido (2026-12-01)
+- Test mock caracteriza la colisión de manualOtId entre OI diferentes: handleCreateOT agrega una segunda fila con el mismo ID OT.
+- CI/Review pendientes; no se modificó backend.

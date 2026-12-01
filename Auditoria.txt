@@ -2456,3 +2456,13 @@ H-118 — handleCreateOT:
 - Alcance autorizado: caracterización en mock con dos OI sintéticas; no modificar backend ni datos reales.
 - Criterio: demostrar inserción de segunda OT con el mismo manualOtId, CI, revisión del diff y comparación contra respaldo.
 ================================================================================
+
+================================================================================
+GOS-DATA-21 — IMPLEMENTACIÓN DE CARACTERIZACIÓN (2026-12-01)
+================================================================================
+- Añadido test runtime con dos OI sintéticas y una OT existente OT-MANUAL-777.
+- En modo manual, handleCreateOT para la segunda OI devuelve success y agrega otra fila con el mismo ID OT-MANUAL-777.
+- Cambio limitado a tests/gos/runtime-characterization.test.js.
+- Respaldo previo: blob del test en commit anterior (HEAD antes de este cambio).
+- CI y Code Review pendientes. Backend y recursos reales no modificados.
+================================================================================

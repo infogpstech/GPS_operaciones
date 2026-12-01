@@ -2422,3 +2422,10 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - H-118: handleCreateOT acepta manualOtId sin comprobar si el mismo ID OT ya existe para otra OI; la búsqueda de duplicados solo coteja OI_ID.
 - Registrado test de caracterización con dos OI sintéticas; alcance exclusivo de harness, sin modificar backend.
 - Siguiente paso: añadir prueba de colisión de ID manual, ejecutar CI, revisar diff y actualizar checkpoint.
+
+
+## GOS-DATA-21 — test añadido, validación pendiente (2026-12-01)
+- Test sintético agregado: dos OI diferentes, modo manual y manualOtId ya asignado a la primera OT.
+- El caso comprueba que la segunda llamada responde success y deja dos filas con ID OT-MANUAL-777.
+- Cambio exclusivo en tests/gos/runtime-characterization.test.js; sin cambios en services/gos/gos-core.js ni recursos reales.
+- Estado: CI/Code Review pendientes. Siguiente: verificar workflow, revisar diff y registrar resultado.

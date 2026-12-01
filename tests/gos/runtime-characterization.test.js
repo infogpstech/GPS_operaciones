@@ -600,3 +600,32 @@ test('data integrity characterization: handleCreateOT consumes OT counter when r
   assert.equal(config.rows[3][2], 1002);
   assert.equal(workOrders.getLastRow(), 2);
 });
+
+
+test('data integrity characterization: handleCreateOT allows a manual OT ID already used by another OI', () => {
+  const env = createAppsScriptEnvironment(core);
+  const orders = env.context.findOrCreateSheet('Ordenes', ['ID', 'VIN', 'Estado']);
+  orders.appendRow(['OI-MANUAL-1', 'VIN-111', 'Pendiente']);
+  orders.appendRow(['OI-MANUAL-2', 'VIN-222', 'Pendiente']);
+
+  const config = env.context.findOrCreateSheet('Configuracion', ['Categoría', 'Clave', 'Valor', 'Estado']);
+  config.appendRow(['Sistema', 'OT_Auto_Numeration', 'inactive', 'Activo']);
+  config.appendRow(['Sistema', 'OT_Generation_Method', 'manual', 'Activo']);
+
+  const workOrders = env.context.findOrCreateSheet('Ordenes_Trabajo', ['ID', 'OI_ID', 'Estado']);
+  workOrders.appendRow(['OT-MANUAL-777', 'OI-MANUAL-1', 'Recepción']);
+
+  const result = env.context.handleCreateOT({
+    oiId: 'OI-MANUAL-2',
+    enteredVin: 'VIN-222',
+    manualOtId: 'OT-MANUAL-777'
+  });
+
+  assert.equal(result.status, 'success');
+  assert.equal(result.otId, 'OT-MANUAL-777');
+  assert.equal(workOrders.getLastRow(), 3);
+  assert.deepEqual(workOrders.rows.slice(1).map((row) => row[0]), [
+    'OT-MANUAL-777',
+    'OT-MANUAL-777'
+  ]);
+});

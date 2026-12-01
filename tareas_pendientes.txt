@@ -1923,3 +1923,8 @@ GOS-DATA-21 — CARACTERIZACIÓN DE ID MANUAL OT DUPLICADO (2026-12-01)
 - Criterio: reproducir colisión de ID manual, ejecutar CI, revisar diff y comparar contra respaldo. La prueba documenta riesgo, no lo aprueba.
 - Correctivo futuro: clave única/contrato ID, verificación de colisión y resultado seguro; requiere F-33 y FSM.
 ================================================================================
+
+## GOS-DATA-21 — test añadido (2026-12-01)
+- Test runtime sintético crea dos OI, configura generación manual y demuestra que una segunda OI puede insertar un manualOtId ya utilizado por otra OT.
+- Se espera respuesta success y dos filas con ID OT-MANUAL-777.
+- Cambio test-only; CI/Code Review pendientes.
