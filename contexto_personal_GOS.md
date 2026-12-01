@@ -580,3 +580,9 @@
 
 ## GOS-DATA-86 — siguiente
 - Caracterizar si unlockSlot elimina locks de otros usuarios/sectores para misma fecha/hora.
+
+
+## GOS-DATA-86 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data86-unlockslot-cross-sector-runtime.test.js. Prepara dos locks del mismo horario en sectores/usuarios distintos y una OI real.
+- Comprueba unlockSlot success y eliminación de ambos locks sin filtrar por usuario/sector; OI real permanece y lock liberado.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.

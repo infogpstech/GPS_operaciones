@@ -3700,3 +3700,9 @@ Estado: AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.
 Expediente: auditoria_unlockSlot_cross_sector_GOS_DATA86_2026-12-01.md.
 unlockSlot filtra por fecha/hora/ID LOCK y estado, no por usuario ni sector, aunque lockSlot permite reservas por sector. Caracterizar si elimina locks de otros sectores/usuarios. Test-only; sin RBAC backend ni cambios productivos.
 ================================================================================
+
+
+## GOS-DATA-86 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data86-unlockslot-cross-sector-runtime.test.js. Prepara dos locks del mismo horario en sectores/usuarios distintos y una OI real.
+- Comprueba unlockSlot success y eliminación de ambos locks sin filtrar por usuario/sector; OI real permanece y lock liberado.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.

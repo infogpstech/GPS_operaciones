@@ -598,3 +598,7 @@
 
 [2026-12-01] — cierre GOS-DATA-85 / inicio DATA-86
 - CI 46774055228 SUCCESS, 163/163 PASS. Comandos slot sin esquema caracterizados. Nueva auditoría de desbloqueo cross-sector.
+
+
+[2026-12-01] — GOS-DATA-86 caracterización runtime
+- Añadida prueba que confirma unlockSlot elimina locks de otros sectores/usuarios con la misma fecha/hora, conservando OI real. Sin cambios productivos; CI pendiente.

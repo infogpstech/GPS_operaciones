@@ -925,3 +925,9 @@
 
 ## GOS-DATA-86 — siguiente auditoría
 - unlockSlot filtra por fecha/hora/ID LOCK, no por usuario ni sector, mientras lockSlot permite locks por sector. Caracterizar eliminación cross-sector.
+
+
+## GOS-DATA-86 — prueba runtime añadida (2026-12-01)
+- Test añadido: tests/gos/data86-unlockslot-cross-sector-runtime.test.js. Dos locks de igual fecha/hora en sectores A/B y usuarios a/b, más OI real.
+- Assertions: unlockSlot success, elimina ambos locks, conserva OI real y libera LockService.
+- Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.
