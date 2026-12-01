@@ -1887,3 +1887,17 @@ GOS-RV-026 — CARACTERIZACIÓN DE lockSlot Y LIBERACIÓN LOCK (2026-12-01)
 - El test comprueba adquisición/liberación del lock en mock, pero no certifica seguridad ni validez de los datos de la reserva.
 - Hallazgo: lockSlot puede responder success en fixture incompleta del mock; revisar validación de datos/headers/schema bajo F-33 antes de corregir handlers productivos.
 ================================================================================
+
+
+================================================================================
+GOS-RV-025 — HALLAZGO COMPLEMENTARIO: FALLOS DE LOCKSERVICE (2026-12-01)
+================================================================================
+- Solicitud de continuidad: "se te dio la instruccion de no detenerte, lee las instruccione y normas de desarollo, y continua con lo que sigue sin detenerte, puedes informar pero debes de continuar automaticamente."
+- Archivos: tests/gos/mocks/apps-script.js y tests/gos/runtime-characterization.test.js; flujo productivo observado en services/gos/gos-core.js, doPost (adquisición waitLock y liberación finally).
+- Estado actual: el mock solo modelaba adquisición/liberación exitosa; no permitía inyectar fallos. doPost convierte un fallo de waitLock en respuesta error y no ejecuta el handler; finally intenta liberar solo si lockAcquired=true. Si releaseLock falla, doPost captura el error y lo registra en console.error sin reemplazar la respuesta del handler.
+- Dependencias: createAppsScriptEnvironment -> LockService mock; doPost -> waitLock -> dispatcher -> finally/releaseLock; logs mock.
+- Riesgos: incrementar acquired antes de una adquisición exitosa falsearía el estado; contabilizar release como exitoso cuando lanza excepción ocultaría el fallo; pruebas mock no demuestran comportamiento de Apps Script real.
+- Alcance: añadir inyección controlada de errores y pruebas de timeout de adquisición y error de liberación; solo harness. No tocar services/gos/gos-core.js.
+- Respaldo: contenido íntegro de ambos archivos preservado por los blobs actuales y el commit base 09397131b850d60250e1f0425b055b4cfc408f31; blobs: 9b00f08fedc1a057c3e99985a3b375414be5444b y 2e7144113c3277d6e40276f4111974b356597c7a. Comparar contra esos blobs antes de cerrar.
+- Criterio esperado: fallo de adquisición devuelve error, no despacha ni libera; fallo de liberación queda registrado, sin alterar la respuesta original; pruebas previas permanecen estables.
+================================================================================

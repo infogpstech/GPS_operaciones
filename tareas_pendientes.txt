@@ -1736,3 +1736,11 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 - CI inicial del supuesto incorrecto: 24/25 FAIL en una prueba; se documentó y corrigió la expectativa.
 - CI de confirmación run 46694430738: 25/25 PASS.
 - [PENDIENTE/BLOQUEANTE F-33] Validar headers, actor, sector y propiedad de reserva; el resultado mock no constituye aceptación funcional.
+
+
+[ GOS-RV-025 — EXTENSIÓN: FALLOS CONTROLADOS DE LOCKSERVICE (2026-12-01) ]
+- [EN IMPLEMENTACIÓN] Ampliar createAppsScriptEnvironment con opciones de fallo controlado para waitLock y releaseLock, separando intentos de adquisiciones/liberaciones exitosas.
+- Añadir pruebas: timeout de adquisición debe devolver error, no ejecutar lockSlot ni liberar un lock no adquirido; fallo de release debe quedar en logs sin reemplazar la respuesta del handler.
+- Archivos: tests/gos/mocks/apps-script.js y tests/gos/runtime-characterization.test.js. No modificar código productivo.
+- Respaldo: blobs originales conservados en commit base 09397131b850d60250e1f0425b055b4cfc408f31; validar diff línea por línea.
+- Aceptación: suite completa en CI, revisión del diff y checkpoint actualizado. La caracterización mock no acredita Apps Script real.

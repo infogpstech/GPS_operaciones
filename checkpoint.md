@@ -2033,3 +2033,10 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 
 ## Registro de commit — CI confirmatorio RV-026
 - ChangesLogs actualizado con resultado CI 25/25 PASS. Commit: f77b7557e76115728920d868f1b7fdd978f4557c.
+
+
+## Continuidad — GOS-RV-025 fallos controlados de LockService (2026-12-01)
+- HEAD de inicio verificado: 09397131b850d60250e1f0425b055b4cfc408f31; respaldo íntegro del mock y tests mediante blobs originales 9b00f08fedc1a057c3e99985a3b375414be5444b y 2e7144113c3277d6e40276f4111974b356597c7a.
+- Auditoría de doPost: waitLock ocurre antes del dispatcher; si falla, lockAcquired permanece false y no se invoca releaseLock. finally captura errores de releaseLock y los envía a console.error.
+- Siguiente cambio autorizado y acotado: inyección de fallos en el mock y dos pruebas de caracterización; no se modifica código productivo.
+- Gate 0/F-33 sigue bloqueado; ninguna prueba mock equivale a validación de Apps Script real.

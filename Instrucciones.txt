@@ -5690,3 +5690,11 @@ CONTINUACIÓN AUTORIZADA — endurecimiento del mock de aislamiento (2026-12-01)
 Solicitud original: "bien, continua con los cambios"
 Interpretación: avanzar con la siguiente mejora técnica segura de Gate 0/harness, manteniendo la auditoría, prueba, Code Review y respaldo/comparación.
 ================================================================================
+
+
+================================================================================
+CONTINUIDAD AUTORIZADA — CARACTERIZACIÓN DE FALLOS DE LOCKSERVICE (2026-12-01)
+================================================================================
+Solicitud original: "se te dio la instruccion de no detenerte, lee las instruccione y normas de desarollo, y continua con lo que sigue sin detenerte, puedes informar pero debes de continuar automaticamente."
+Alcance aplicado: continuar la tarea ya registrada en GOS-RV-025, ampliando el harness mock para caracterizar fallo de adquisición de ScriptLock y fallo de liberación. No modificar handlers productivos ni declarar aceptación de seguridad/runtime real.
+================================================================================
