@@ -3531,3 +3531,26 @@ Expediente: auditoria_consultas_crean_hojas_restantes_GOS_DATA78_2026-12-01.md.
 - Test: tests/gos/data78-remaining-read-actions-create-sheets-runtime.test.js. Ejecuta getTechnicians, getSavedLocations, getUnavailability y getTechnicianSignature en entornos vacíos separados.
 - Comprueba Tecnicos/UbicacionesGuardadas vacías sin headers; Indisponibilidad/Firmas_Tecnicos con headers; respuestas y locks.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-78 — cierre CI y Code Review (2026-12-01)
+- Commit de prueba: e8f1b1b215544dd9f9f5f99a4505142c02dd5dba.
+- CI GOS static audit 46771555849 SUCCESS: 159/159 PASS, 0 FAIL, 0 skipped. DATA-78 aparece como test 71 PASS.
+- Code Review manual: APROBADO. getTechnicians/getSavedLocations crean hojas vacías sin encabezados; getUnavailability/getTechnicianSignature crean hojas con encabezados. Respuestas y locks verificados. Sin cambios productivos/mocks compartidos.
+- H-READ-CREATES-SHEETS-2 confirmado en harness. DATA-78 CARACTERIZADA/VALIDADA EN CI, NO CORREGIDA. Gate 0/F-33 y Beta pendientes.
+
+
+================================================================================
+GOS-DATA-79 — AUDITORÍA INICIAL Y CONVERSIÓN A TAREA (2026-12-01)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; CARACTERIZACIÓN RUNTIME PENDIENTE.
+
+Hallazgo preliminar H-READ-CREATES-SHEETS-3:
+- getClientPortalData crea Ordenes si falta antes de responder error por OI no encontrada.
+- getVehicleHistory usa findOrCreateSheet para Ordenes y RecepcionVehiculos; puede crear recursos durante una consulta VIN.
+
+Objetivo: caracterizar ambos endpoints en Spreadsheet vacío, efectos de esquema, respuestas y locks.
+Restricciones: test-only; sin producción/mocks compartidos/recursos reales/Beta; Gate 0/F-33 bloqueado.
+Criterios: respuestas y hojas reproducibles, CI PASS y Code Review aprobado.
+Expediente: auditoria_consultas_portal_historial_crean_hojas_GOS_DATA79_2026-12-01.md.
+================================================================================

@@ -816,3 +816,13 @@
 - Test añadido: tests/gos/data78-remaining-read-actions-create-sheets-runtime.test.js. Cubre cuatro acciones con recursos ausentes.
 - Assertions: Tecnicos/UbicacionesGuardadas vacías sin encabezados; Indisponibilidad/Firmas_Tecnicos con encabezados; respuestas success y cada lock liberado.
 - Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.
+
+
+## GOS-DATA-78 — cierre y siguiente tarea (2026-12-01)
+- CI 46771555849 SUCCESS: 159/159 PASS, 0 FAIL, 0 skipped; DATA-78 test 71 PASS.
+- Code Review aprobado. Cuatro consultas crean hojas ausentes con/sin encabezados; sin cambios productivos.
+- DATA-78 CARACTERIZADA/VALIDADA EN CI; Gate 0/F-33/Beta pendientes.
+
+## GOS-DATA-79 — auditoría inicial
+- getClientPortalData y getVehicleHistory usan findOrCreateSheet en consultas y pueden crear hojas base ausentes.
+- Expediente: auditoria_consultas_portal_historial_crean_hojas_GOS_DATA79_2026-12-01.md. Siguiente: pruebas runtime con Spreadsheet vacío.

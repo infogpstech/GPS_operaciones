@@ -491,3 +491,11 @@
 - Test: tests/gos/data78-remaining-read-actions-create-sheets-runtime.test.js. Ejecuta getTechnicians, getSavedLocations, getUnavailability y getTechnicianSignature en entornos vacíos separados.
 - Comprueba Tecnicos/UbicacionesGuardadas vacías sin headers; Indisponibilidad/Firmas_Tecnicos con headers; respuestas y locks.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-78 — cierre validado (2026-12-01)
+- CI 46771555849: 159/159 PASS; DATA-78 test 71 PASS. Code Review aprobado.
+- Confirmadas hojas creadas por getTechnicians/getSavedLocations/getUnavailability/getTechnicianSignature. Sin cambios productivos.
+
+## GOS-DATA-79 — siguiente auditoría
+- Caracterizar efectos de esquema de getClientPortalData y getVehicleHistory en Spreadsheet vacío.

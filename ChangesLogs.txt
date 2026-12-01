@@ -537,3 +537,10 @@
 
 [2026-12-01] — GOS-DATA-78 caracterización runtime
 - Añadida prueba de cuatro consultas que crean hojas ausentes, algunas vacías y otras con encabezados. Sin cambios productivos; CI pendiente.
+
+
+[2026-12-01] — cierre GOS-DATA-78
+- CI 46771555849 SUCCESS, 159/159 PASS. Confirmados efectos de esquema en cuatro consultas. Sin cambios productivos.
+
+[2026-12-01] — inicio GOS-DATA-79
+- Auditoría detecta posibles creaciones de Ordenes/RecepcionVehiculos desde consultas de portal e historial VIN.

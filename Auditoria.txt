@@ -1580,3 +1580,38 @@ Test-only; sin cambios productivos/mocks compartidos, sin servicios reales ni Be
 - Test: tests/gos/data78-remaining-read-actions-create-sheets-runtime.test.js. Ejecuta getTechnicians, getSavedLocations, getUnavailability y getTechnicianSignature en entornos vacíos separados.
 - Comprueba Tecnicos/UbicacionesGuardadas vacías sin headers; Indisponibilidad/Firmas_Tecnicos con headers; respuestas y locks.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-78 — cierre CI y Code Review (2026-12-01)
+- Commit de prueba: e8f1b1b215544dd9f9f5f99a4505142c02dd5dba.
+- CI GOS static audit 46771555849 SUCCESS: 159/159 PASS, 0 FAIL, 0 skipped. DATA-78 aparece como test 71 PASS.
+- Code Review manual: APROBADO. getTechnicians/getSavedLocations crean hojas vacías sin encabezados; getUnavailability/getTechnicianSignature crean hojas con encabezados. Respuestas y locks verificados. Sin cambios productivos/mocks compartidos.
+- H-READ-CREATES-SHEETS-2 confirmado en harness. DATA-78 CARACTERIZADA/VALIDADA EN CI, NO CORREGIDA. Gate 0/F-33 y Beta pendientes.
+
+
+# Auditoría GOS-DATA-79 — efectos de esquema en consultas de portal e historial VIN (2026-12-01)
+
+## 1. Objetivo
+Caracterizar los efectos de lectura de getClientPortalData y getVehicleHistory cuando faltan sus hojas base.
+
+## 2. Evidencia estática
+- handleGetClientPortalData usa findOrCreateSheet("Ordenes") para localizar la OI; si no existe, crea la hoja antes de devolver acceso denegado por orden inexistente.
+- handleGetVehicleHistory usa findOrCreateSheet("Ordenes") y, si continúa la consulta, findOrCreateSheet("RecepcionVehiculos"); puede crear ambos recursos aunque sea una consulta.
+- La respuesta de portal y la consulta de historial no separan lectura de creación de esquema.
+- DATA-76 a DATA-78 ya caracterizaron otras consultas directas; DATA-79 cubre portal/historial VIN.
+
+## 3. Diseño
+- Ejecutar getClientPortalData con Ordenes ausente y token sintético; comprobar respuesta y hoja creada.
+- Ejecutar getVehicleHistory con VIN sintético y Spreadsheet vacío; comprobar respuesta y recursos creados por el handler según el flujo real.
+- Comprobar locks liberados.
+- No inferir seguridad del token ni comportamiento de deployment; usar únicamente harness.
+
+## 4. Restricciones
+Test-only; sin cambios productivos/mocks compartidos, recursos reales ni Beta. Gate 0/F-33 bloqueado.
+
+## 5. Criterios
+1. Estado inicial y efectos de ambas consultas reproducibles.
+2. Respuestas/hojas comprobadas.
+3. CI PASS, diff limitado y Code Review aprobado.
+
+**Estado:** AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.
