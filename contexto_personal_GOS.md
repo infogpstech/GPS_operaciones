@@ -539,3 +539,11 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Hash sencillo para contraseñas; no agregar mecanismos costosos o llamadas que aumenten latencia sin necesidad aprobada.
 - Priorizar respuestas rápidas, pocas llamadas y mantenimiento sencillo. Mantener controles técnicos mínimos de integridad de datos.
 - Esta preferencia se incorporó a Instrucciones.md; no debe copiarse como regla/comentario en el frontend.
+
+
+## GOS-UI-SEC-01 — medida disuasoria de navegador (2026-12-01)
+- El usuario solicita reservar para la última etapa una función para dificultar la apertura de la consola del navegador y la opción «Inspeccionar elemento».
+- No bloquear todo el menú contextual; copiar/pegar, selección y demás opciones deben seguir funcionando.
+- Preferencia: solución simple, frontend y sin verificaciones pesadas ni llamadas adicionales.
+- Explicar siempre la limitación: el sitio no puede impedir de forma fiable DevTools ni la inspección de recursos entregados al navegador. Tratarla como disuasión casual, no como protección absoluta.
+- No implementar todavía; primero completar y estabilizar las etapas principales de GOS/Gate 0/F-33.

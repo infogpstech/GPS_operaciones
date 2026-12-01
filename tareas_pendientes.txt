@@ -1963,3 +1963,22 @@ DECISIÓN NORMATIVA — SEGURIDAD BÁSICA Y RENDIMIENTO (2026-12-01)
 - Se reemplaza el alcance de GOS-RV-023/SEC-01..14 que exigía sesión/actor, firma/KDF y RBAC de servidor como prerrequisito general. Los hallazgos AUTH históricos se conservan como observaciones de comportamiento, no como tareas bloqueantes de autorización servidor.
 - No se modificó código. Esta decisión no certifica resistencia contra manipulación deliberada del frontend; el control de interfaz organiza el uso normal.
 ================================================================================
+
+================================================================================
+GOS-UI-SEC-01 — DISUASIÓN LIGERA DE CONSOLA E INSPECCIÓN (ETAPA FINAL)
+================================================================================
+- [PENDIENTE — RESERVADA PARA LA ÚLTIMA ETAPA] Incorporar una medida sencilla para dificultar la apertura casual de la consola del navegador y la opción «Inspeccionar elemento».
+- Alcance: frontend únicamente; evaluar detección/disuasión ligera de DevTools y bloquear el comando contextual de inspección cuando sea interceptable.
+- Menú contextual: NO deshabilitarlo completo. Mantener disponibles copiar, pegar, selección, navegación y las demás acciones normales; limitar la intervención a «Inspeccionar»/«Inspeccionar elemento».
+- Restricciones: no usar sondeos repetitivos, temporizadores agresivos, bloqueo general de teclas, interrupción de accesibilidad, llamadas al servidor, validaciones remotas ni librerías pesadas. Evitar afectar tiempos de carga y respuesta.
+- Momento de ejecución: solo después de completar y estabilizar las etapas funcionales principales; no debe bloquear Gate 0/F-33 ni desplazar correcciones de integridad.
+- Investigación previa requerida: revisar compatibilidad de navegadores de escritorio/móviles y técnicas que realmente pueda controlar una página; elegir la alternativa de menor impacto o documentar por qué no es viable.
+- Criterios de aceptación:
+  1. La opción contextual Inspeccionar/Inspeccionar elemento queda interceptada en los navegadores donde sea técnicamente posible.
+  2. El resto del menú contextual continúa funcionando.
+  3. La disuasión de consola no provoca bloqueos, recargas, falsos positivos ni consumo perceptible.
+  4. No se agregan llamadas ni dependencias de servidor.
+  5. Se prueba en escritorio y móvil, incluyendo compatibilidad con selección, copiar/pegar, formularios y accesibilidad.
+  6. La documentación deja claro que es una barrera disuasoria, no una protección absoluta: DevTools puede abrirse por atajos, menús del navegador, dispositivos externos u otros medios; los recursos enviados al cliente pueden inspeccionarse.
+- No presentar esta tarea como protección garantizada contra extracción de datos o manipulación del navegador. No se debe enviar al frontend información que el usuario no deba recibir.
+================================================================================

@@ -2471,3 +2471,13 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Sin cambios de código frontend/backend, endpoints, despliegues ni esquema. No se ejecutó CI; actividad documental.
 - Limitación expresada en la norma: controles frontend no resisten a quien manipule deliberadamente el navegador o invoque endpoints directamente; no se afirma lo contrario.
 - Siguiente: continuar Gate 0/F-33 por integridad de esquema y persistencia, sin convertirlo en una capa de autorización servidor ni agregar llamadas de seguridad redundantes.
+
+
+## 2026-12-01 — GOS-UI-SEC-01 registrada para etapa final
+- Solicitud del usuario registrada literalmente en Instrucciones.txt.
+- Añadida a Instrucciones.md como medida disuasoria de última etapa, sin alterar la política de seguridad básica ni introducir verificaciones remotas.
+- Alcance: disuasión ligera de consola y opción contextual Inspeccionar; mantener el resto del menú contextual.
+- Limitación técnica documentada: no se puede garantizar el bloqueo de DevTools ni impedir la inspección de recursos ya entregados al navegador.
+- Creada tarea GOS-UI-SEC-01 en tareas_pendientes.txt con criterios de aceptación y pruebas escritorio/móvil.
+- No se modificó código; no se ejecutó CI. Se preserva el orden: primero Gate 0/F-33 e integridad de datos, esta tarea queda reservada para la última etapa.
+- Siguiente paso vigente: continuar Gate 0/F-33 desde la matriz handler/persistencia y el contrato de propiedad/esquema; no implementar aún el bloqueo del navegador.

@@ -1372,3 +1372,9 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Instrucciones.md actualizada: control de roles en frontend; backend ligero de comunicación Sheets; hash básico; sin validaciones de sesión/usuario/roles en cada llamada; minimizar latencia.
 - GOS-RV-023/SEC-01..14 reencuadrados: sesión/actor, firma/KDF y RBAC servidor dejan de ser prerrequisitos generales. Hallazgos históricos conservados como evidencia.
 - No se modificó código ni se ejecutó CI; revisión documental y diff.
+
+
+## [2026-12-01] — GOS-UI-SEC-01 reservada para etapa final
+- Registrada medida disuasoria de consola y opción contextual Inspeccionar, sin bloquear el menú contextual completo.
+- Añadidos límites técnicos y criterios para no afectar copiar/pegar, selección, accesibilidad ni rendimiento.
+- Solo documentación y planificación; sin cambios de código ni CI. La implementación queda pospuesta hasta la última etapa.

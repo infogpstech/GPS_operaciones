@@ -5829,3 +5829,17 @@ NUEVA SOLICITUD ORIGINAL — POLÍTICA DE SEGURIDAD BÁSICA Y RENDIMIENTO (2026-
 ================================================================================
 Okay la seguridad no tiene que ser demasiado avanzada está en las normas de desarrollo la seguridad no tienes que proponer una súper seguridad o que no se está manteniendo información delicada financiera o secreto de estado ni nada por el estilo con un hash es suficiente Y además se debe evitar esa verificaciones que pueden prolongar los tiempos de espera se tiene que optimizar la respuesta del servidor toda la seguridad debe estar en el frontend y no debe estar en el servidor los servidores solo son para comunicar con la hoja de cálculo nada más no tiene que que validar sesiones no tiene que ver validar usuarios ni nada todas las funciones todas las responsabilidades todo el organizador de roles qué roles tienen que privilegio qué roles tienen qué responsabilidad eso se puede hacer desde el sin necesidad de que de agregar llamadas de seguridad a los servidores los servidores cuando la estén producción la plataforma no van a estar en el repositorio se van a borrar por eso no importa la seguridad en ese aspecto porque no van a estar publicados ni nada todo ese código va a estar resguardado así que lo único que tiene que hacer los servidores recibir las llamadas y entregar la información que está en la hoja de cálculo lo mismo para el servidor dedicado a las contraseñas es la seguridad básica necesaria para funcionar no tiene por qué ser una bóveda que oculta secreto de la cia o del FBI o de la NASA entiendes entiéndelo esto como una regla al momento de trabajar en temas de seguridad tampoco es que vaya a registrarlo en el fronten verdad pero sí guárdalo en las normas del repositorio.
 ================================================================================
+
+================================================================================
+NUEVA SOLICITUD ORIGINAL — BLOQUEO DISUASORIO DE CONSOLA E INSPECCIÓN (2026-12-01)
+================================================================================
+Agrega un bloqueo de la consola del navegador para cuando termine en la última etapa agregar esa función bloquear la consola del navegador para evitar infección de elementos y el acceso a la información eso sería una medida de seguridad para para la necesidad que se tiene de la plataforma no es necesario otro método más avanzada solo bloqueo la consola del navegador y también las opciones de inspeccionar elementos del menú contextual no es necesario que bloquees todo el menú contextual
+================================================================================
+
+Interpretación y alcance registrado:
+- Programar esta función para la última etapa, no durante la estabilización actual de Gate 0/F-33.
+- Aplicar una disuasión ligera a la apertura/uso casual de la consola y a la opción contextual Inspeccionar/Inspeccionar elemento.
+- Mantener operativo el resto del menú contextual y sus funciones normales.
+- No incorporar métodos criptográficos, validaciones remotas ni mecanismos de alto costo.
+- Documentar la limitación: una página web no puede garantizar que el usuario no abra DevTools ni inspeccione los recursos recibidos. La medida no sustituye controles de acceso ni protege datos ya entregados al navegador.
+================================================================================

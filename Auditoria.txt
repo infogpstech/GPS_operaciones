@@ -2531,3 +2531,32 @@ Auditoría documental:
 - Comparación: el cambio propuesto es aditivo en Instrucciones.md y de registro en los documentos de seguimiento. Se conserva íntegro el contenido previo.
 - Pruebas: verificación documental/diff; no requiere CI funcional porque no se modifica código. Code Review documental pendiente de confirmación posterior al commit.
 ================================================================================
+
+================================================================================
+AUDITORÍA — DISUASIÓN DE CONSOLA E INSPECCIÓN DEL NAVEGADOR (2026-12-01)
+================================================================================
+Solicitud:
+«Agrega un bloqueo de la consola del navegador para cuando termine en la última etapa agregar esa función bloquear la consola del navegador para evitar infección de elementos y el acceso a la información eso sería una medida de seguridad para para la necesidad que se tiene de la plataforma no es necesario otro método más avanzada solo bloqueo la consola del navegador y también las opciones de inspeccionar elementos del menú contextual no es necesario que bloquees todo el menú contextual»
+
+Interpretación:
+- La función se reserva para la última etapa del desarrollo, una vez estabilizados los flujos funcionales principales.
+- Se solicita disuadir la apertura casual de la consola y suprimir la opción contextual de inspección de elementos, sin desactivar el menú contextual completo.
+- Las demás opciones contextuales deben permanecer disponibles.
+- Se prioriza una solución frontend, ligera y sin llamadas adicionales ni dependencias costosas.
+
+Auditoría técnica y límites:
+- Una aplicación web puede cancelar el evento contextmenu sobre su propia interfaz, pero no puede eliminar de forma fiable la opción nativa «Inspeccionar» del menú contextual del navegador en todos los navegadores.
+- JavaScript tampoco puede garantizar el cierre o bloqueo de DevTools: el usuario puede abrirlas mediante atajos, menús del navegador, configuración externa o herramientas remotas.
+- Deshabilitar contextmenu de forma global afectaría copiar/pegar, selección y accesibilidad, por lo que queda expresamente descartado.
+- La técnica de detección de DevTools puede producir falsos positivos y afectar experiencia/rendimiento; solo se aceptará una alternativa de bajo costo y con pruebas, o se documentará que no existe una opción fiable.
+- Esta medida no impide inspeccionar el código/recursos ya descargados ni evita solicitudes directas. No debe describirse como protección efectiva de datos ni como control de acceso.
+
+Plan:
+1. Mantener la tarea pendiente y posponer su implementación hasta la etapa final.
+2. En esa etapa investigar compatibilidad y elegir el mecanismo menos intrusivo.
+3. Implementar únicamente la disuasión que sea técnicamente viable sin bloquear el menú contextual general.
+4. Probar que copiar, pegar, seleccionar texto, usar formularios y accesibilidad siguen funcionando en escritorio y móvil.
+5. Si la limitación del navegador impide cumplir el objetivo sin perjuicios, documentar la limitación en lugar de introducir un bloqueo agresivo.
+
+Alcance de esta actividad: solo documentación y planificación. No se modificó código frontend/backend, servicios, endpoints ni datos. No se ejecutó CI porque no hay cambio funcional. Code Review documental y comparación contra blobs previos se realizarán antes del commit.
+================================================================================

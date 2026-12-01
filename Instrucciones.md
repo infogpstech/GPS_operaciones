@@ -495,3 +495,15 @@ Una implementación de seguridad para GOS se considera adecuada cuando:
 5. La solución es fácil de mantener y su nivel de protección se describe honestamente, sin atribuirle resistencia frente a manipulación deliberada del cliente.
 
 Esta política reemplaza cualquier interpretación previa que exija una capa avanzada de sesión/actor, firmas, KDF costosos, RBAC ejecutado en servidor o validaciones de identidad repetidas como prerrequisito general de GOS. Los requisitos funcionales de roles y privilegios permanecen, pero su organización corresponde al frontend según esta decisión del proyecto. La integridad estructural de Sheets y la prevención de corrupción accidental siguen siendo responsabilidades técnicas válidas y no deben confundirse con autorización de usuarios.
+
+
+## Medida disuasoria de inspección del navegador — etapa final (2026-12-01)
+
+Como tarea de la última etapa de implementación de GOS, evaluar e incorporar una medida ligera para dificultar la inspección casual de la interfaz:
+- Deshabilitar la opción contextual **«Inspeccionar» / «Inspeccionar elemento»** cuando el navegador permita interceptar esa acción desde la página.
+- Incorporar una detección/disuasión sencilla de la apertura de herramientas de desarrollador y, si resulta viable sin afectar el uso normal, ocultar o bloquear la interfaz de la consola mientras la aplicación esté activa.
+- No bloquear el menú contextual completo: conservar copiar/pegar, selección, navegación y las demás opciones que no sean la inspección.
+- No introducir bucles de detección, bloqueos de teclado/mouse indiscriminados, temporizadores agresivos, llamadas al servidor, verificaciones remotas ni dependencias pesadas. Priorizar compatibilidad móvil/escritorio, accesibilidad y rendimiento.
+- Si una técnica interfiere con depuración legítima, accesibilidad o funciones normales, descartarla o limitarla; no provocar cierres, recargas repetitivas ni falsos positivos.
+- Esta medida es únicamente disuasoria. El código entregado al navegador y los datos ya recibidos pueden inspeccionarse por otros medios; no garantiza impedir DevTools, impedir llamadas directas ni proteger información sensible. No usarla como control de acceso ni como justificación para exponer datos que no deban llegar al cliente.
+- Implementar solo en la etapa final, después de estabilizar los flujos principales, y verificar expresamente que las demás opciones del menú contextual sigan funcionando.
