@@ -2968,3 +2968,6 @@ GOS-DATA-57 — OT DUPLICADA EN RECEPCIÓN
 - Auditoría: auditoria_recepcion_OT_duplicada_GOS_DATA57_2026-12-01.md (2eac9687bcf1de264a6c2c95f90b32bbb715d283).
 - ID OT duplicado hace que solo primera fila se actualice. CI pendiente; sin cambios productivos.
 ================================================================================
+
+
+[GOS-DATA-58 — CARACTERIZADA] Recepción acepta orderId y tecnico compuestos solo por espacios. Prueba runtime aislada: tests/gos/data58-reception-whitespace-required-fields-runtime.test.js. CI 46765094969 SUCCESS. Defecto productivo no corregido; correctivo sujeto a Gate 0/F-33.
