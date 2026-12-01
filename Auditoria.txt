@@ -519,3 +519,13 @@ H-136: las claves heredadas no son huérfanas globales; pertenecen a una aplicac
 Contrato objetivo: GOS_AUTH para login/verificación/cambio de contraseña; GOS_ADMIN para perfiles/CRUD/sectores; CATALOG read-only; GOS_CORE conserva temporalmente demás acciones. No se añadieron endpoints ni se verificaron deployments reales.
 Dictamen: GOS-DATA-38 auditoría/contrato completados, migración pendiente Gate 0/F-33.
 ================================================================================
+
+
+================================================================================
+AUDITORÍA GOS-DATA-39 — ETIQUETAS DEL HARNESS (2026-12-01)
+================================================================================
+Solicitud: «Continua».
+Se confirmó que dos tests de tests/gos/static-audit.test.js clasifican como riesgo el envío de action/payload sin sesión y el despacho sin validación de sesión. Instrucciones.md vigente establece que GOS no debe implementar sesiones firmadas, middleware ni RBAC en servidor; ambas aserciones deben etiquetarse como conformidad de política.
+Solo se renombrarán los títulos, sin cambiar aserciones. Otros risk markers sobre Users externo, hojas sin esquema, cambio de contraseña y fallback plaintext siguen siendo defectos reales.
+Backup previo: 1e1cb93802d8346a02695bb1b2ec92aab721ee94.
+================================================================================

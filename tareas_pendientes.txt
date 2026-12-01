@@ -2698,3 +2698,15 @@ Estado: AUDITORÍA Y CONTRATO COMPLETADOS; ENDPOINTS SIN CAMBIOS.
 - GOS debe migrar AUTH/login a GOS_AUTH y CRUD/perfil a GOS_ADMIN; CATALOG permanece read-only. No se configuran endpoints hasta verificar deployments.
 - Expediente: auditoria_rutas_servicios_GOS_DATA38_2026-12-01.md.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-39 — RENOMBRAR PRUEBAS DE CONFORMIDAD DE POLÍTICA (2026-12-01)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; CAMBIO TEST-ONLY PENDIENTE DE CI.
+- En tests/gos/static-audit.test.js, routeAction sin contexto de sesión y doPost sin validación de sesión están etiquetados como baseline risk marker.
+- Instrucciones.md vigente exige precisamente no añadir sesión firmada, middleware ni autorización RBAC de servidor; estas dos pruebas son de conformidad, no riesgos.
+- Renombrar solo los títulos de ambos tests. No cambiar aserciones ni producción.
+- Backup previo: 1e1cb93802d8346a02695bb1b2ec92aab721ee94.
+Expediente: auditoria_etiquetas_static_audit_GOS_DATA39_2026-12-01.md
+================================================================================

@@ -191,3 +191,9 @@
 - Se confirmó que GOS main usa AUTH/login y CATALOG/getCatalogData además de GOS_CORE; la PWA Legacy tiene su propio router y sigue usando servicios heredados.
 - H-136: no eliminar globalmente AUTH/WRITE/USERS/FEEDBACK ni tocar Legacy al migrar GOS.
 - Contrato objetivo GOS_AUTH/GOS_ADMIN/CATALOG; endpoints no modificados.
+
+
+## [2026-12-01] — Inicio GOS-DATA-39
+- Auditoría de dos etiquetas “baseline risk marker” incompatibles con la política vigente de sesión simple.
+- Se prevé renombrar únicamente los tests a “baseline policy conformance”. Backup static-audit.test.js: 1e1cb93802d8346a02695bb1b2ec92aab721ee94.
+- Sin cambios de producción ni aserciones.

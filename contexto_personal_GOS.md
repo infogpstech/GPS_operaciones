@@ -198,3 +198,9 @@
 - Legacy/gpspedia usa un api-config separado y sigue consumiendo AUTH, CATALOG, WRITE, USERS, FEEDBACK, UTILITIES y LEGACY.
 - No eliminar servicios heredados globalmente ni modificar la PWA Legacy en tareas GOS.
 - GOS debe migrar login a GOS_AUTH y CRUD/perfil a GOS_ADMIN; CATALOG sigue read-only. No se crearon endpoints ni se cambiaron rutas.
+
+
+## GOS-DATA-39 — etiquetas de static audit
+- Dos tests clasifican como riesgo la ausencia de contexto/sesión en routeAction y doPost, aunque la política vigente prohíbe añadir esos mecanismos.
+- Se renombrarán como pruebas de conformidad, sin cambiar aserciones ni producción.
+- Backup previo static-audit.test.js: 1e1cb93802d8346a02695bb1b2ec92aab721ee94.

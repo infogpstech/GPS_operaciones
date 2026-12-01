@@ -275,3 +275,10 @@
 - Contrato objetivo: GOS_AUTH para login/credenciales; GOS_ADMIN para perfiles/CRUD/sectores; CATALOG read-only; GOS_CORE conserva acciones restantes durante migración.
 - No se modificaron endpoints ni código; deployments GOS_AUTH/GOS_ADMIN no verificados/creados. Gate 0/F-33 sigue abierto.
 - H-136 registrado: separar las rutas GOS y Legacy en tareas de migración.
+
+
+## GOS-DATA-39 — auditoría y respaldo previo
+- Expediente: auditoria_etiquetas_static_audit_GOS_DATA39_2026-12-01.md.
+- Se identificaron dos títulos erróneos en tests/gos/static-audit.test.js: routeAction sin contexto y doPost sin sesión se etiquetan como riesgo aunque cumplen Instrucciones.md vigente.
+- Respaldo íntegro previo: 1e1cb93802d8346a02695bb1b2ec92aab721ee94.
+- Alcance: renombrar únicamente dos títulos, mantener todas las aserciones. CI pendiente.
