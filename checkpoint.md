@@ -373,3 +373,9 @@
 - Commit de test review: f4ddc198d7c1cd9e74b08bb60d5106329c88ade1.
 - Añadido modelo puro DATA-46: OT exacto consistente con OI de cardinalidad múltiple resuelve; selector contradictorio devuelve conflict; OI-only ambiguo no se elige; faltantes y duplicados explícitos.
 - Test contractual independiente; no invoca handlers, Apps Script, APIs ni datos reales. CI en seguimiento; se busca runner verificable y no se asume PASS.
+
+
+## DATA-45 mock — corrección de revisión (2026-12-01)
+- Commit: ab710a063f0ed78865c1442afb6e611581d78298.
+- Revisión detectó que el helper clasificaba como ambiguo un selector OT exacto con OI coincidente cuando la OI enlazaba múltiples OT. Se corrigió el modelo de prueba: OT exacto valida concordancia OI directamente; OI-only requiere cardinalidad única.
+- Se añadieron casos para OT exacto + OI compartida, OT duplicada, selector inválido y faltante. Sin cambios de producción. Ejecución CI pendiente/no confirmada.
