@@ -321,3 +321,13 @@
 - Cuatro entidades nuevas candidatas: Credenciales, Archivos, Reservas y EventosRecepcion.
 - Users externo, CATALOG y Legacy excluidos del SchemaRegistry GOS.
 - No hay tipos, nullability, unique keys, FKs o cardinalidad aprobados. No implementar ni inicializar; Gate 0/F-33 sigue bloqueado.
+
+
+## Continuidad GOS-DATA-42 — análisis de identidad y relaciones (2026-12-01)
+- Solicitud del usuario: persistir el avance y continuar la etapa siguiente sin detenerse ante obstáculos; se cambió a trabajo documental-contractual y GitHub API al no disponer de ejecución local de Node ni inspección runtime de Google.
+- Base contrastada: rama v1_work; comparación contra main: 717 commits adelante, 0 detrás. main no se modifica.
+- Normativa: Instrucciones.md leída íntegramente (35,585 caracteres). README.MD recuperado (20,499 caracteres); tareas_pendientes.txt leído (248,235 caracteres); checkpoint contrastado.
+- DATA-41: inventario provisional de 28 tablas; no aprobado para inicialización. DATA-42 trabaja en candidaturas de identidad, claves y relaciones, sin afirmar aprobación ni datos runtime.
+- Restricciones: no Google Sheets/Drive real, no deployments, no seeds/bootstrap; no cambios de producción hasta contratos y gates.
+- Siguiente: crear expediente DATA-42 con propuesta conservadora y matriz de incertidumbres, registrarlo en tareas/auditoría/changelog e intentar CI documental/estática si la acción disponible puede verificarse.
+- No hay pruebas ejecutadas en esta sesión todavía.
