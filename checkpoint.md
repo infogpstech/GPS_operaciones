@@ -1730,3 +1730,9 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 ## Registro de commit — contexto personal GOS (2026-12-01)
 - Actualizado `contexto_personal_GOS.md` con la continuidad de esta sesión y el siguiente paso; commit de contexto: `eb0f8a4e55402108937bde124f3d71d1cd2b99f8`.
 - El registro se incorpora al checkpoint inmediatamente después del commit de contexto. Sin cambios funcionales ni pruebas runtime.
+
+
+## Registro de commit — Auditoría XSS y contratos API (2026-12-01)
+- Añadida a `Auditoria.txt` la clasificación contextual de 106 sinks, la corrección del conteo histórico 109 y la conciliación del dispatcher. Commit: `796212a69dd6accf475aca45b89bd5210ea9d59f`.
+- El expediente detallado permanece en `auditoria_clasificacion_sinks_XSS_GOS_2026-12-01.md`.
+- No se modificó código ni se ejecutaron pruebas de runtime. Checkpoint actualizado tras el commit documental.
