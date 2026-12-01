@@ -630,3 +630,12 @@ REVISIÓN CORRECTIVA DATA-45 — 2026-12-01
 - Cobertura añadida: OI compartida pero coincidente, identificador OT duplicado, selector inválido, OT no encontrado.
 - Esta corrección es test-only, no cambia backend ni corrige handlers reales. No se redujeron assertions. CI sin confirmación.
 ================================================================================
+
+
+================================================================================
+REVISIÓN DATA-43 — DEFECTOS DEL SIMULADOR (2026-12-01)
+================================================================================
+- Se identificó el riesgo de que referencias vacías/undefined coincidieran con campos ausentes en candidatos y se resolvieran accidentalmente.
+- Resolver sintético endurecido: referencias no presentes, target ID faltante, tipo de relación desconocido y snapshot inválido producen estados explícitos; se añaden pruebas para esos casos.
+- Simulación y rollback permanecen aislados, sin datos Google ni handler real. No se alteró código productivo. CI sin verificación.
+================================================================================
