@@ -341,3 +341,5 @@
 - Instrucciones.txt registra literalmente la instrucción de continuidad DATA-42 y su interpretación de límites; commit 6a2938180ffa981750cb5c3d97d4e35d423a0c69.
 
 - ChangesLogs.txt registra DATA-42 y el siguiente DATA-43; commit 659e51b0d23ec82c851676f5930214d61d878619.
+
+- static-audit.test.js incluye una prueba documental para DATA-42 que valida la presencia de las 28 tablas y cuatro entidades propuestas y las señales explícitas de no-aprobación; commit c30c1d19947e5fc0b70ab1c6cdc05f02b53cf0ee. CI pendiente de GitHub Actions.
