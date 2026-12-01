@@ -975,3 +975,9 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Registrada llamada AUTH/login en conflicto con la regla de integración CATALOG-only; configuración aún conserva endpoints heredados WRITE/USERS/FEEDBACK.
 - Confirmado desfase entre backend monolítico GOS_CORE y arquitectura objetivo de ocho servicios independientes; motores de negocio de auth/sync/reportes son stubs.
 - Sin cambios funcionales ni llamadas a endpoints.
+
+
+[2026-12-01] Auditoría de autenticación y portal del cliente
+- Añadido auditoria_autenticacion_portal_cliente_F33_2026-12-01.md.
+- Confirmado AUTH/login heredado activo, ausencia de contexto de sesión GOS en routeAction, token portal sin expiración visible y fallback determinista, ambigüedad OI/OT, exposición de firmaDigital, XSS por innerHTML, fuentes de imagen sin validación, hash SHA-256/texto plano y cambio de contraseña sin currentPassword obligatorio.
+- Registrados bloqueos en Auditoria.txt y tareas_pendientes.txt. Sin cambios funcionales ni pruebas runtime.
