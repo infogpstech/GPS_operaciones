@@ -544,3 +544,9 @@
 ## GOS-DATA-62 — auditoría inicial
 - Se detectó en handleUpdateOrderStatus un segundo límite de logging: actualiza estado OI y absorbe fallos de appendRow en Historial_Estados; el flujo de recepción continúa y puede responder success sin historial de transición.
 - Expediente: auditoria_fallo_historial_recepcion_GOS_DATA62_2026-12-01.md. Siguiente: test doPost con fallo localizado en Historial_Estados, verificar efectos independientes y ejecutar CI.
+
+
+## GOS-DATA-62 — prueba runtime añadida (2026-12-01)
+- Test añadido: tests/gos/data62-reception-history-failure-runtime.test.js. Falla appendRow únicamente en Historial_Estados durante doPost de recepción.
+- Assertions separan respuesta API, recepción, estado OI, historial ausente, Auditoria final presente, error capturado y LockService liberado.
+- Solo test nuevo y registros; core productivo y mocks compartidos intactos. CI pendiente; siguiente: revisar ejecución, diff y Code Review.

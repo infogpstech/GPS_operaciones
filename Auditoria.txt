@@ -899,3 +899,9 @@ No modificar services/gos/gos-core.js, no alterar el comportamiento de logging, 
 4. CI, diff y Code Review sin regresiones ni reducción de assertions.
 
 **Estado:** AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.
+
+
+## GOS-DATA-62 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data62-reception-history-failure-runtime.test.js. Ejecuta doPost real en VM aislada y falla solo appendRow de Historial_Estados.
+- Verifica respuesta success, recepción persistida, OI actualizada, historial sin fila, Auditoria final registrada, diagnóstico y liberación del lock.
+- No modifica producción ni mocks compartidos. CI pendiente.

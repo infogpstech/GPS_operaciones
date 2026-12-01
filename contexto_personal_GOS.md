@@ -252,3 +252,9 @@
 ## GOS-DATA-62 — siguiente auditoría
 - Revisar el manejo de error en Historial_Estados al actualizar estado de recepción; el catch interno puede ocultar la pérdida del evento histórico.
 - Caracterizar en doPost aislado; no tocar producción ni mocks compartidos.
+
+
+## GOS-DATA-62 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data62-reception-history-failure-runtime.test.js. Ejecuta doPost real en VM aislada y falla solo appendRow de Historial_Estados.
+- Verifica respuesta success, recepción persistida, OI actualizada, historial sin fila, Auditoria final registrada, diagnóstico y liberación del lock.
+- No modifica producción ni mocks compartidos. CI pendiente.

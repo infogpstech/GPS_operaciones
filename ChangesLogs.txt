@@ -352,3 +352,7 @@
 
 [2026-12-01] — inicio GOS-DATA-62
 - Auditoría detecta que handleUpdateOrderStatus absorbe fallos de appendRow en Historial_Estados después de cambiar estado OI. Se planifica caracterización test-only separada de DATA-61.
+
+
+[2026-12-01] — GOS-DATA-62 caracterización runtime
+- Añadida prueba doPost para fallo localizado de appendRow en Historial_Estados durante recepción. Comprueba que el estado OI y recepción persisten, API responde success, Auditoria registra el evento final y el fallo histórico se captura. Sin cambios productivos; CI pendiente.
