@@ -1351,7 +1351,7 @@ test('query characterization: getOrCreateOrderFolder reuses the folder tree but 
   ]);
 
   const audit = env.gos.getSheetByName('Auditoria');
-  assert.equal(audit.getLastRow(), 3);
+  assert.equal(audit.getLastRow(), 2);
   assert.equal(env.lockState.acquired, 2);
   assert.equal(env.lockState.released, 2);
 });

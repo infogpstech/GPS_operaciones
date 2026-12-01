@@ -122,3 +122,9 @@
 - Matriz de 4 acciones y 15 consumidores frontend/ausencia de consumidor en auditoria_efectos_secundarios_consultas_GOS_DATA32_2026-12-01.md.
 - Sin cambios productivos, datos reales, pruebas Beta ni despliegue Apps Script. CI/Code Review pendientes.
 - Siguiente: GOS-DATA-33 — diseño de contratos query/command y compatibilidad, sin implementación todavía.
+
+
+## GOS-DATA-32 — corrección de expectativa tras CI inicial
+- CI 46731605698: 82/83 PASS; fallo solo por esperar 3 filas en Auditoria. La hoja se crea sin encabezados, por lo que 2 peticiones generan 2 filas. Corregido assert 3→2 únicamente.
+- GitHub Pages build 46731601831: SUCCESS.
+- Sin cambios productivos ni en harness. Nueva CI y Code Review pendientes.

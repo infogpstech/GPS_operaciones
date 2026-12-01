@@ -46,3 +46,11 @@ Se continúa la tarea GOS-DATA-32 registrada en `tareas_pendientes.txt`: identif
 - `main.js`: 13 consumidores de `getOrders`, un consumidor de `getOvertimeReport` y uno de `getOrCreateOrderFolder`; ningún consumidor directo de `getAgendaConfig`.
 - `tests/gos/runtime-characterization.test.js` y `tests/gos/mocks/apps-script.js`: harness de Spreadsheet, Drive, lock y pruebas existentes.
 - `pruebas_beta.md`: no se ejecutan casos Beta ni despliegues en esta tarea.
+
+
+
+## Corrección tras CI inicial — GOS-DATA-32 (2026-12-01)
+- CI 46731605698 falló en 82/83 pruebas por una expectativa incorrecta en la nueva prueba de Drive: `findOrCreateSheet("Auditoria")` se invoca sin encabezados, por lo que la primera fila ya es el primer evento; dos solicitudes producen dos filas, no tres.
+- La inspección del código `findOrCreateSheet` (líneas 105–130) y `logToSheet` (líneas 900–915) confirma que no se agrega fila de encabezado en ese caso. El handler sí ejecuta el registro en cada solicitud.
+- Se corrige exclusivamente el assert de 3 a 2; no se modifica código productivo, mocks ni el alcance de la tarea.
+- GitHub Pages build 46731601831: SUCCESS. Nueva ejecución de CI y revisión del diff pendientes.

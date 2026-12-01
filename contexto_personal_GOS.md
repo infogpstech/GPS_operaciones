@@ -98,3 +98,9 @@
 - Tres pruebas mock nuevas cubren expiración/idempotencia, persistencia mensual/idempotencia y reutilización de carpeta con auditoría repetida.
 - Respaldo test previo: 0a5c425ccfec325b38ab2910100a572727955632. Sin cambios productivos. CI/Review pendientes.
 - Siguiente: GOS-DATA-33 diseño query/command.
+
+
+
+## GOS-DATA-32 — ajuste de test tras CI
+- CI 46731605698 falló solo por la expectativa de 3 filas en Auditoria; la hoja no tiene encabezado, por lo que dos peticiones generan dos filas. Assert corregido 3→2.
+- Build Pages SUCCESS. Nueva CI/Review pendientes.

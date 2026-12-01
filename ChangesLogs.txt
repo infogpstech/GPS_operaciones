@@ -96,3 +96,9 @@
 - Tres pruebas mock nuevas; dos pruebas existentes para bootstrap getAgendaConfig reutilizadas.
 - Solo pruebas y documentación; sin cambios productivos ni despliegues. CI/Review pendientes.
 - Próxima tarea GOS-DATA-33: diseño de contratos query/command.
+
+
+
+## [2026-12-01] — GOS-DATA-32, ajuste de test
+- CI inicial 46731605698: 82/83; expectativa de fila de encabezado incorrecta en la prueba Drive. Corregido assert a dos filas (una por petición), sin cambios productivos.
+- Build 46731601831 SUCCESS; nueva CI pendiente.
