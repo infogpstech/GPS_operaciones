@@ -2865,3 +2865,12 @@ DATA-48 — AJUSTE DE HELPER TRAS EJECUCIÓN CI
 - Commit 35f4c7011d81f3399145df5ee72e5a87d1d9b871 corrige el retorno del helper de sector para mantener {status,...}; no se debilitó la prueba.
 - Workflow identificado: .github/workflows/gos-static-audit.yml ejecuta npm test con Node 22. Los runs anteriores fallaron por dos tests DATA-48; se consultará el run disparado por esta corrección.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-51 — COLISIONES OT EN RUNTIME MOCK
+================================================================================
+- Commit test: 96be8f7cc1feaef785ff877382ac8045da116c25; expediente: auditoria_identificadores_OT_runtime_GOS_DATA51_2026-12-01.md (17c3df65948754491ba38453c69a38d5b8f41114).
+- Dos pruebas ejecutan handleCreateOT real en harness Apps Script aislado: contador atrasado y base no numérica/fallback pueden insertar IDs duplicados entre OIs distintas.
+- Sin cambios productivos ni datos reales. CI pendiente. Gate 0/F-33 bloqueado.
+================================================================================
