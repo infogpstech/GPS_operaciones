@@ -1405,3 +1405,10 @@ CONTINUACIÓN GATE 0 — RECEPCIÓN Y OI/OT (2026-12-01)
 ================================================================================
 Revalidación de saveVehicleReception/createOT/saveOTDetails/getOTDetails: duplicación posible de recepción al reintentar, confianza en campos del payload, sincronización parcial OI/OT que puede retornar success, contador OT consumido antes de comprobar existente, ID manual no validado, actualización OT sin allowlist contextual y consulta OT sin proyección/autorización visible. Vinculado a tareas existentes FSM, GOS-RV-026/046/047/067/069/071/072/073, H-94 y RBAC. No duplicados ni implementación; pruebas de fallo parcial, reintento, IDs, autorización, transición y firma pendientes.
 ================================================================================
+
+
+================================================================================
+CONTINUACIÓN GATE 0 — SECTOR, CACHÉ, SESSION Y GEOLocalización (2026-12-01)
+================================================================================
+Revalidación estática de orders/Agenda/cache/session/geolocalización: getOrders amplio, filtrado UI; Agenda cachea dataset amplio en IndexedDB sin aislamiento sesión verificado; localStorage restaura sesión no autenticada; watchPosition se inicia en init antes de validar sesión y envía ubicación sin lifecycle/contexto robusto, automatismos basados en activeOrder local. Asociado a GOS-RV-009/034/040/045/081, F-40, H-103 y tareas existentes. Pruebas de sector, cache logout/usuario, sesión inválida, lifecycle GPS, asignación y transición FSM pendientes; no duplicados ni runtime.
+================================================================================
