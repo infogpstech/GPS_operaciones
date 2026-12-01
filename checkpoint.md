@@ -1405,3 +1405,23 @@ Las versiones previas íntegras se conservan como blobs Git en el HEAD padre c63
 - Rama: v1_work.
 - Alcance: checkpoint de la revalidación H-67/H-89/H-91/H-93/H-94/H-95; no se modificó código funcional.
 - Estado verificado tras el commit: v1_work HEAD b1de5700b867453d49f8ab54f652e59a94f1e745; main sin cambios; comparación 385 adelante / 0 detrás.
+
+
+## Continuidad de sesión — auditoría de consumidores OI/OT y contexto personal (2026-11-30)
+
+- HEAD de entrada: 1f089e1bbcd23c0ae1dfc45e2afea045a130cb8f.
+- main: be1d051e85f2eb296171e88a5b08a6b9144b5dec; comparación: 386 adelante / 0 detrás.
+- Confirmada coincidencia de v1_work con el HEAD recuperado. main permanece intacta.
+- Creado contexto_personal_GOS.md en commit 56cb7fe6ae2110bacbf846bb1c366c4f8d037934; contiene estado, restricciones, hallazgos y siguiente paso.
+- Auditoría estática de main.js y services/gos/gos-core.js: se confirmó setupGeolocation antes de restaurar sesión; watchPosition sin retención/liberación del watch ID; envío de ubicación sin orden activa; geocerca que puede marcar Instalación completada al salir del radio; finalización genérica visible en estados previos a entrega; handler updateOrderStatus sin FSM/actor/sector/precondiciones; escritura de historial no obligatoria; recepción y creación OT con resultados secundarios no verificados; contador OT antes de comprobar duplicado; updates OT sin lista permitida; efectos repetibles en reprogramación y Log_Rendimiento; getOrders con efectos laterales y sin filtro backend por sector; acceso heredado de usuarios GPSpedia y credenciales SHA-256 sin salt/texto plano.
+- Hallazgos ya cubiertos por H-61/H-66/H-67/H-89/H-91/H-93/H-94/H-95 y GOS-RV-040/045/046/067/069/071/072/073: se mantienen vinculados, no se duplican.
+- No se modificó código funcional. No se ejecutaron pruebas runtime, unitarias ni navegador. No hubo despliegues.
+- Gate 0 continúa abierto; F-33 sigue siendo prerrequisito. La lectura completa secuencial del protocolo documental y el inventario final de consumidores/roles siguen pendientes.
+- Siguiente paso: completar la lectura documental ordenada; terminar inventario de dashboard, agenda, portal/QR, notificaciones, reportes, horas extra, métricas, geocerca, reprogramación y recepción; completar matriz de roles/acciones y llamadas de usuarios; registrar nuevos hallazgos no duplicados y tareas; continuar cierre Gate 0/F-33.
+
+### Registro de commit — contexto personal de continuidad
+- Commit: 56cb7fe6ae2110bacbf846bb1c366c4f8d037934.
+- Mensaje: docs(gos): add personal continuity context.
+- Rama: v1_work.
+- Archivo: contexto_personal_GOS.md.
+- Alcance: registro del estado Git verificado, hallazgos estáticos, restricciones, pruebas realizadas y siguiente paso. Sin cambios funcionales.
