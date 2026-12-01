@@ -1545,3 +1545,10 @@ Dependencia: cierre de Gate 0, matriz RBAC y sesión GOS; pruebas mock previas a
 - [ALTA] H-115/GOS-RV-093: derivar división de ubicaciones desde sesión; no aceptar división arbitraria en payload.
 - [ALTA/BLOQUEANTE] H-116/GOS-RV-094: proteger reasignación de técnico y cambios de configuración con RBAC/FSM y elegibilidad.
 - [PENDIENTE] Crear pruebas mock negativas por cada acción: sin sesión, sesión expirada, actor/rol/división falsificados, usuario de otro sector, propiedad ajena y campos no permitidos.
+
+
+[ MATRIZ RBAC — PREPARACIÓN GATE 0 (2026-12-01) ]
+- [DOCUMENTADA / VALIDACIÓN PENDIENTE] matriz_RBAC_accion_recurso_GOS_2026-12-01.md: matriz preliminar por acción/recurso/rol y alcance.
+- [BLOQUEANTE] Resolver ocho puntos de permisos pendientes: edición OT por técnico/tipo; alcance del jefe; creación/cancelación OI; indisponibilidad de terceros; firmas ajenas; métricas individuales; backup/restauración; datos del portal.
+- [BLOQUEANTE] Convertir permisos atómicos al esquema F-33 (Roles/Permisos/Usuarios/Sectores/relaciones) sin inicializar tablas parciales.
+- [PENDIENTE] Construir pruebas locales de allow/deny, manipulación de claims, aislamiento sectorial, ownership, campos OT y token portal.
