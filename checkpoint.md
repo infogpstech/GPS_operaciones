@@ -379,3 +379,9 @@
 - Commit: ab710a063f0ed78865c1442afb6e611581d78298.
 - Revisión detectó que el helper clasificaba como ambiguo un selector OT exacto con OI coincidente cuando la OI enlazaba múltiples OT. Se corrigió el modelo de prueba: OT exacto valida concordancia OI directamente; OI-only requiere cardinalidad única.
 - Se añadieron casos para OT exacto + OI compartida, OT duplicada, selector inválido y faltante. Sin cambios de producción. Ejecución CI pendiente/no confirmada.
+
+
+## DATA-43 — endurecimiento del modelo de resolución (2026-12-01)
+- Commit: 7e87d800b1556675331762aa07ba188c51be376c.
+- El simulador test-only ahora rechaza referencias vacías, campos clave ausentes, targets sin ID, kinds desconocidos y snapshots malformados; casos añadidos. Sin alterar cobertura previa ni producción.
+- CI no confirmada; los tests no se declaran ejecutados.
