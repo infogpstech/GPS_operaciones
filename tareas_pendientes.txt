@@ -3668,3 +3668,16 @@ Caracterizar creación de Usuarios y fallback San Pedro Sula cuando no hay relac
 - Test: tests/gos/data84-lockslot-users-sheet-sector-fallback-runtime.test.js. Ejecuta lockSlot con Ordenes ya inicializada y hoja Usuarios ausente.
 - Comprueba creación de Usuarios vacía sin encabezados, lock creado con sector por defecto San Pedro Sula, username/ID/LOCK_TS y liberación del lock.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+================================================================================
+GOS-DATA-84 — CIERRE CI (2026-12-01)
+================================================================================
+CI 46773788524 SUCCESS: 162/162 PASS, 0 FAIL, 0 skipped. DATA-84 test 74 PASS. lockSlot crea Usuarios vacía y usa sector fallback San Pedro Sula. Code Review aprobado; sin cambios productivos.
+
+GOS-DATA-85 — AUDITORÍA INICIAL lockSlot/unlockSlot SIN ESQUEMA
+================================================================================
+Estado: AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.
+Expediente: auditoria_lock_unlock_slot_sin_esquema_GOS_DATA85_2026-12-01.md.
+Ambos comandos usan findOrCreateSheet("Ordenes") sin headers. Caracterizar lockSlot/unlockSlot en Spreadsheet vacío y verificar si existe lock reconocible. Test-only; sin producción/mocks compartidos/Beta.
+================================================================================

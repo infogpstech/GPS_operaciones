@@ -586,3 +586,7 @@
 
 [2026-12-01] — GOS-DATA-84 caracterización runtime
 - Añadida prueba de lockSlot creando hoja Usuarios sin headers y asignando sector por defecto San Pedro Sula. Sin cambios productivos; CI pendiente.
+
+
+[2026-12-01] — cierre GOS-DATA-84 / inicio DATA-85
+- CI 46773788524 SUCCESS, 162/162 PASS. lockSlot crea Usuarios vacía y aplica fallback San Pedro Sula. Nueva auditoría de comandos slot sin esquema Ordenes.

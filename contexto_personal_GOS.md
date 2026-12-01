@@ -560,3 +560,10 @@
 - Test: tests/gos/data84-lockslot-users-sheet-sector-fallback-runtime.test.js. Ejecuta lockSlot con Ordenes ya inicializada y hoja Usuarios ausente.
 - Comprueba creación de Usuarios vacía sin encabezados, lock creado con sector por defecto San Pedro Sula, username/ID/LOCK_TS y liberación del lock.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-84 — cierre validado
+- CI 46773788524: 162/162 PASS; test 74 PASS. Confirmada creación de Usuarios y fallback de sector en lockSlot.
+
+## GOS-DATA-85 — siguiente
+- Caracterizar lockSlot/unlockSlot con hoja Ordenes ausente/sin headers; no cambiar producción.

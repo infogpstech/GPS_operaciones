@@ -903,3 +903,11 @@
 - Test añadido: tests/gos/data84-lockslot-users-sheet-sector-fallback-runtime.test.js. Ordenes tiene encabezados; Usuarios falta.
 - Assertions: lockSlot success, Usuarios creada vacía sin headers, fila LOCK con sector fallback San Pedro Sula, username/ID/LOCK_TS y lock liberado.
 - Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.
+
+
+## GOS-DATA-84 — cierre validado
+- CI 46773788524 SUCCESS: 162/162 PASS; DATA-84 test 74 PASS. lockSlot crea Usuarios vacía y aplica sector fallback San Pedro Sula.
+- Code Review aprobado; sin cambios productivos/mocks.
+
+## GOS-DATA-85 — siguiente auditoría
+- lockSlot/unlockSlot crean Ordenes sin encabezados si falta y no validan esquema mínimo; se caracterizará comportamiento real de ambos comandos.
