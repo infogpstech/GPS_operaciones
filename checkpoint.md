@@ -1632,3 +1632,12 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Riesgos: operaciones multi-hoja sin atomicidad/compensación visible; getters con side-effects; Users externo; automatismos que modifican datos; archivado copia-y-borra; contratos de autorización/actor/idempotencia no uniformes.
 - No se modificó código funcional; no pruebas runtime ni acceso a Sheets/Drive. Gate 0/F-33 sigue BLOQUEADO.
 - Siguiente paso: revisar en detalle doPost y handlers críticos (recepción OI/OT, usuarios, archivado, notificaciones, backup/Drive); luego mapear contratos frontend/API y validar relaciones/índices físicos.
+
+
+## Continuidad — revisión de operaciones críticas F-33 (2026-12-01)
+- Creado auditoria_operaciones_criticas_integridad_F33_2026-12-01.md; actualizados Auditoria.txt, tareas_pendientes.txt y ChangesLogs.txt.
+- Revisados en código doPost, handleSaveVehicleReception, handleCreateOT, handleSaveOTDetails, handleArchiveOldOrders, handleDeleteUser, handleLockSlot, handleUnlockSlot y BackupManager.
+- Hallazgos bloqueantes: identidad/actor no validado en dispatcher y payload; recepción puede reportar éxito parcial; createOT consume contador antes de comprobar duplicado y usa índice fijo; saveOTDetails no limita campos; archivado copia-y-borra sin verificación; unlockSlot no valida propietario; backup omite tablas y tolera fallos parciales.
+- El LockService existente serializa llamadas dentro del mismo proyecto, pero no ofrece transacción multi-hoja ni coordinación entre deployments.
+- No se modificó código funcional ni se ejecutaron pruebas. Gate 0 sigue BLOQUEADO.
+- Siguiente paso: completar revisión de usuarios, autorización por acción, notificaciones, expiración/retrasos, métricas y frontend; consolidar la matriz de controles y pruebas mock.
