@@ -2363,3 +2363,13 @@ GOS-DATA-19 — AUDITORÍA DE IDEMPOTENCIA DE saveVehicleReception (2026-12-01)
 - Hallazgo: la operación no es idempotente; reintentos de red/doble envío pueden duplicar evidencias de recepción.
 - Respaldo test: blob 361175c77992b7a657982b84ed541f332ec55eb2. CI/Code Review pendientes. Sin cambios productivos.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-19 — RESULTADO CI Y CODE REVIEW (2026-12-01)
+================================================================================
+- CI run 46705626032: SUCCESS, 53/53 PASS, 0 FAIL, 0 skipped; logs revisados.
+- Code Review aprobado: diff cotejado con respaldo, solo test/documentación; sin cambios productivos.
+- Confirmado en mock: dos solicitudes idénticas de saveVehicleReception crean IDs/filas distintos para el mismo orderId; no hay clave de idempotencia ni detección de duplicado.
+- Riesgo de duplicación por reintento/doble envío; no se ha modificado backend.
+================================================================================

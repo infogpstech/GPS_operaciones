@@ -1889,5 +1889,6 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 
 
 [ GOS-DATA-19 — IDEMPOTENCIA DE RECEPCIÓN ]
-- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Test envía dos veces la misma recepción para una orden; ambas llamadas responden success y crean IDs/filas distintos para el mismo orderId.
-- Riesgo: reintentos de red o doble toque generan registros de recepción duplicados. Respaldo test: 361175c77992b7a657982b84ed541f332ec55eb2.
+- [IMPLEMENTADA — CI/REVIEW APROBADOS] Test confirma que dos solicitudes idénticas generan dos IDs y filas de recepción para el mismo orderId.
+- CI run 46705626032, commit 1e0b58cc686b8807e9e9ef0573bceab941439564: SUCCESS; 53/53 PASS, 0 FAIL, 0 skipped.
+- Code Review aprobado; diff cotejado con respaldo, solo test/documentación. Sin cambios productivos.

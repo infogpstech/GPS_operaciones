@@ -456,3 +456,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## GOS-DATA-19 — idempotencia de recepción (2026-12-01)
 - Test mock añadido: dos solicitudes idénticas crean dos registros distintos. CI/Review pendientes.
+
+
+## GOS-DATA-19 — verificado (2026-12-01)
+- CI run 46705626032: 53/53 PASS; Code Review aprobado. Repetición de saveVehicleReception crea duplicados; test-only.
