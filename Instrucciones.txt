@@ -5712,3 +5712,10 @@ CONTINUIDAD AUTORIZADA — CONSULTA TÉCNICA SIN LOCK (2026-12-01)
 ================================================================================
 Continuar la caracterización del alcance de LockService verificando que getTechnicalConsultation, única acción explícitamente excluida de waitLock en doPost, conserva su respuesta y no adquiere/libera lock. Solo prueba mock; no modificar handler ni ampliar exclusiones.
 ================================================================================
+
+
+================================================================================
+CONTINUIDAD AUTORIZADA — GUARD ESTÁTICO DE EXCLUSIÓN LOCKSERVICE (2026-12-01)
+================================================================================
+Añadir una prueba estática que proteja la regla actual de doPost: únicamente getTechnicalConsultation está excluida de la adquisición global de ScriptLock. Evitar que futuras optimizaciones excluyan indiscriminadamente acciones GET sin auditar sus efectos laterales. No modificar backend ni cambiar la política existente.
+================================================================================

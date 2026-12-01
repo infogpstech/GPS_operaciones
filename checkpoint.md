@@ -2098,3 +2098,9 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - El test confirma que getTechnicalConsultation calcula la respuesta esperada para categoría Moto sin adquirir ni liberar ScriptLock.
 - Code Review manual aprobado; diff comparado con respaldo, sin cambios de handler ni ampliación de exclusiones.
 - No demuestra rendimiento/concurrencia real ni valida otros handlers GET. Gate 0/F-33 sigue bloqueado.
+
+
+## Siguiente subcaso — GOS-RV-051 guard estático de exclusiones (2026-12-01)
+- HEAD de entrada: a23c4afaae69172508d25aa6fd39a3fb7b310e28.
+- Se observó que getOrders y otras consultas pueden ejecutar efectos laterales; el único bypass explícito de waitLock es getTechnicalConsultation.
+- Próxima prueba: fijar estáticamente esa condición para impedir exclusiones amplias no auditadas. No cambiar backend.

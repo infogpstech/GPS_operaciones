@@ -1955,3 +1955,15 @@ GOS-RV-051 — TEST DE EXENCIÓN getTechnicalConsultation (2026-12-01)
 - El handler permanece sin cambios; no se amplía la lista de acciones exentas.
 - Respaldo del archivo de test: blob 83aa5eca4dad127d2bf3819e37e3f585427cd011. CI y Code Review pendientes.
 ================================================================================
+
+
+================================================================================
+GOS-RV-051 — AUDITORÍA: GUARD ESTÁTICO DE EXCLUSIÓN LOCKSERVICE (2026-12-01)
+================================================================================
+- Archivo: services/gos/gos-core.js, doPost; prueba en tests/gos/static-audit.test.js.
+- Estado: una única condición excluye getTechnicalConsultation del waitLock. Otras acciones GET, incluida getOrders, pueden producir mutaciones; no es seguro inferir pureza por prefijo/nombre.
+- Dependencias: código fuente doPost -> condición de adquisición -> política de exclusión; Node test runner.
+- Riesgo: una exclusión amplia o una segunda excepción agregada sin auditoría puede dejar mutaciones sin exclusión mutua.
+- Alcance: test estático que verifica la condición exacta y que no se agreguen otras exclusiones de request.action. No cambiar gos-core.js ni extender exenciones.
+- Respaldo: HEAD a23c4afaae69172508d25aa6fd39a3fb7b310e28; preservar blob original del test estático antes de modificar.
+================================================================================

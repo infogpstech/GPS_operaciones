@@ -1755,3 +1755,9 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 - Code Review aprobado para alcance test-only; diff comparado con respaldo y sin cambios en backend. No acredita concurrencia real.
 - Restricción: no ampliar la lista de acciones exentas ni modificar handlers; cada excepción futura requiere auditoría de pureza y efectos laterales.
 - Aceptación: CI, Code Review, comparación con respaldo y checkpoint. No equivale a prueba de latencia/concurrencia real.
+
+
+[ GOS-RV-051 — GUARD ESTÁTICO DE EXCLUSIONES LOCKSERVICE (2026-12-01) ]
+- [EN IMPLEMENTACIÓN] Añadir test estático que exige que la única acción excluida de waitLock sea getTechnicalConsultation y evita exclusiones genéricas por método/nombre GET.
+- No modificar la condición productiva ni ampliar excepciones.
+- Aceptación: CI, Code Review y comparación con respaldo. No demuestra concurrencia real ni sustituye el inventario de efectos laterales de cada handler.
