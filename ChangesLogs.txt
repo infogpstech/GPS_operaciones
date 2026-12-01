@@ -1015,3 +1015,12 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Creado matriz_RBAC_accion_recurso_GOS_2026-12-01.md con perfiles, permisos atómicos, alcance sectorial, denegaciones y pruebas locales propuestas.
 - Ocho decisiones de permisos quedan pendientes de validación de requisitos; matriz no habilita implementación por sí sola.
 - Solo documentación; sin cambios funcionales ni pruebas/deployments.
+
+
+## [2026-12-01] — Clasificación contextual XSS y conciliación de API
+- Añadido `auditoria_clasificacion_sinks_XSS_GOS_2026-12-01.md`.
+- Recuento actual de `main.js`: 6,398 líneas y 106 asignaciones `.innerHTML`; se corrigió la cifra previa 109 en tareas sin eliminar el antecedente.
+- Clasificadas las superficies por fuente/contexto; se confirmó patrón de interpolación directa de datos backend en el portal público.
+- Inventario API: 50 acciones dispatcher, 62 llamadas routeAction y 40 pares únicos en main.js. Doce acciones no tienen invocación literal en main.js; su uso en otros consumidores queda por verificar.
+- Actualizados Auditoria.txt, tareas_pendientes.txt, Instrucciones.txt, contexto_personal_GOS.md y checkpoint.md.
+- Sin cambios funcionales, pruebas de navegador, mocks, llamadas a endpoints, Apps Script, Sheets/Drive ni despliegues. Gate 0/F-33 sigue bloqueado.
