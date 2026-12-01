@@ -2089,4 +2089,12 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 ## Implementación — GOS-RV-051 exención de LockService
 - Añadido test para getTechnicalConsultation: respuesta de categoría Moto y contadores de LockService en cero.
 - Respaldo del test: blob 83aa5eca4dad127d2bf3819e37e3f585427cd011; cambio limitado a un bloque al final del archivo.
-- CI/Code Review pendientes; no se modificó código productivo.
+- CI run 46696491034: SUCCESS, 30/30 PASS, 0 FAIL, 0 skipped; logs revisados.
+- Code Review manual aprobado; diff cotejado con respaldo, solo test añadido. No se modificó código productivo ni se amplió la lista de acciones exentas.
+
+
+## Resultado y Code Review — GOS-RV-051 exención de LockService
+- CI run 46696491034, commit 54b20dae94e4a594cad0b60e3aacde37192e60c1: SUCCESS, 30/30 PASS, 0 FAIL, 0 skipped.
+- El test confirma que getTechnicalConsultation calcula la respuesta esperada para categoría Moto sin adquirir ni liberar ScriptLock.
+- Code Review manual aprobado; diff comparado con respaldo, sin cambios de handler ni ampliación de exclusiones.
+- No demuestra rendimiento/concurrencia real ni valida otros handlers GET. Gate 0/F-33 sigue bloqueado.
