@@ -141,3 +141,10 @@ Archivos inspeccionados: `main.js` y `services/gos/gos-core.js`.
 - Riesgos: repetición de recepción; payload sin autorización/contexto; sincronización parcial que retorna success; contador OT adelantado; ID manual no validado; actualización sin allowlist y consulta OT sin proyección.
 - Vinculado a FSM, GOS-RV-/H- existentes, idempotencia y RBAC. Sin código ni runtime.
 - Próximo: revisar cache/session, sector, ubicaciones y restantes consumidores.
+
+
+## Continuidad Gate 0 — cache/sector/session/GPS (2026-12-01)
+- Dataset amplio de getOrders, filtrado UI y caché IndexedDB sin aislamiento por usuario/sector probado.
+- Sesión restaurada de localStorage no validada; geolocation watchPosition se inicia antes de autenticación y lifecycle/contexto de orden requiere diseño F-40.
+- Vinculado a GOS-RV-009/034/040/045/081 y H-103. Sin cambios funcionales/runtime.
+- Próximo: completar inventario de consumidores, estados, notificaciones y observabilidad.
