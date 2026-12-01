@@ -2521,3 +2521,39 @@ Criterios de aceptación:
 - Code Review manual APROBADO: cambios limitados a tres pruebas mock y documentación; el segundo commit solo cambia el assert 3→2 tras comprobar la creación de Auditoria sin encabezados. No se modificaron handlers, frontend ni harness.
 - Comparación contra respaldo íntegro 0a5c425ccfec325b38ab2910100a572727955632: las únicas líneas de prueba añadidas son tres escenarios de caracterización; el ajuste de expectativa es el único cambio posterior en el bloque de prueba. Archivos de mocks sin cambios.
 - GOS-DATA-32 queda CARACTERIZADA Y VALIDADA LOCALMENTE. No hubo pruebas Beta, acceso a Sheets/Drive operativos ni despliegue Apps Script. Los riesgos productivos permanecen pendientes de diseño/implementación F-33.
+
+
+================================================================================
+GOS-DATA-33 — CIERRE DE DISEÑO QUERY/COMMAND (2026-12-01)
+================================================================================
+Estado: DISEÑO COMPLETADO; IMPLEMENTACIÓN BLOQUEADA POR GATE 0/F-33.
+Expediente: diseno_contratos_query_command_GOS_DATA33_2026-12-01.md
+
+Resultado:
+- Se documentan flujos actuales/propuestos, contratos request/response, códigos de error, reintentos, claves idempotentes, ownership, concurrencia, fallos parciales y migración legacy para las cuatro acciones.
+- Consultas puras propuestas: listOrders, readAgendaConfig y calculateOvertimeReport.
+- Comandos propuestos: expireDrafts, evaluateJobDelays, initializeSystem, persistOvertimeReport y ensureOrderFolder.
+- Se conserva compatibilidad mediante adaptadores legacy hasta verificar consumidores externos; no se renombra ni retira ninguna acción.
+- Se define que getOrCreateOrderFolder es un comando mal nombrado, no una consulta.
+- Se documenta la programación futura del mantenimiento, condicionada al inventario autorizado de triggers instalables; no se afirma que exista un trigger ni se crea uno.
+- Hallazgo adicional H-130: checkAndExpireDrafts también es invocado desde handleLockSlot; debe conservarse esa dependencia sin lock anidado ni llamada HTTP redundante.
+- Hallazgo adicional H-131: findOrCreateSheet crea pestañas ausentes desde rutas nominalmente de lectura; las consultas futuras deberán usar acceso de solo lectura y devolver errores de esquema/inicialización.
+- Se identifica la dependencia indirecta de getSystemConfig en getOrCreateOrderFolder y la necesidad de separar lectura de configuración/bootstrap en tarea propia.
+- Se registran riesgos de seeds demostrativas, errores parciales, ownership de Notificaciones, falta de outbox/reconciliación durable y consumidores externos no verificados.
+
+Restricciones cumplidas:
+- Sin cambios en handlers, router, main.js, API config ni pruebas.
+- Sin llamadas a endpoints, sin acceso a Sheets/Drive reales, sin creación de carpetas/hojas, sin despliegue Apps Script.
+- Sin cambios en main.
+
+Criterios de aceptación:
+1. Flujos actual/propuesto por acción: COMPLETADO.
+2. Contratos request/response y política de errores/reintentos: COMPLETADO.
+3. Matriz de consumidores frontend/externos y compatibilidad: COMPLETADO; consumidores externos permanecen desconocidos y documentados como bloqueo.
+4. Concurrencia e idempotencia: COMPLETADO como diseño; pruebas de implementación pendientes.
+5. Comportamiento legacy y orden de migración: COMPLETADO.
+
+Siguiente paso:
+- No implementar los contratos todavía.
+- Continuar con el cierre de Gate 0/F-33: SchemaRegistry, IDs, relaciones, seeds aprobadas, ownership, coordinación entre servicios, triggers reales y pruebas contractuales aisladas.
+================================================================================
