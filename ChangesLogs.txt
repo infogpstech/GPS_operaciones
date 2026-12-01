@@ -906,3 +906,6 @@ Se verificó el HEAD remoto y diferencia con main (369 commits adelante, 0 atrá
 
 
 2026-12-01 — Continuación Gate 0: revalidación estática de Agenda/fecha/capacidad/automatismos. Confirmado en código: renderAgendaModule deriva fecha inicial de UTC; reservas usan parseo local sin política explícita; capacidad devuelve fallback de 4 en escenarios sin datos; asignación y reajuste dependen de sectores/estados. Hallazgos existentes revalidados, sin ticket duplicado, sin cambios funcionales ni pruebas runtime. Próximo paso: cotejar restantes consumidores históricos y su evidencia contra matriz de trazabilidad.
+
+
+2026-12-01 — Gate 0: revalidación estática reportes, métricas y horas extra. Reportes/métricas sin filtro backend visible por sector/actor; horas extra usa username del payload, eventos sin ordenar/validar, atribución por técnico actual, UTC/local, persistencia mensual que omite actualización si existe cualquier registro del mes y captura errores que no impiden success. Vinculado a tareas existentes, sin duplicación, cambios funcionales ni runtime tests. Continuar Portal/QR, recepción y caché/sector.
