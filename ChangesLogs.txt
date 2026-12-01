@@ -544,3 +544,7 @@
 
 [2026-12-01] — inicio GOS-DATA-79
 - Auditoría detecta posibles creaciones de Ordenes/RecepcionVehiculos desde consultas de portal e historial VIN.
+
+
+[2026-12-01] — GOS-DATA-79 caracterización runtime
+- Añadida prueba de efectos de esquema en consultas portal e historial VIN; ambas crean hojas base ausentes. Sin cambios productivos; CI pendiente.

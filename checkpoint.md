@@ -826,3 +826,9 @@
 ## GOS-DATA-79 — auditoría inicial
 - getClientPortalData y getVehicleHistory usan findOrCreateSheet en consultas y pueden crear hojas base ausentes.
 - Expediente: auditoria_consultas_portal_historial_crean_hojas_GOS_DATA79_2026-12-01.md. Siguiente: pruebas runtime con Spreadsheet vacío.
+
+
+## GOS-DATA-79 — prueba runtime añadida (2026-12-01)
+- Test añadido: tests/gos/data79-portal-history-read-create-sheets-runtime.test.js. Prueba getClientPortalData y getVehicleHistory en entornos vacíos.
+- Assertions: portal devuelve error y crea Ordenes vacía; historial devuelve success y crea Ordenes/RecepcionVehiculos vacías; no crea OT; ambos locks liberados.
+- Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.

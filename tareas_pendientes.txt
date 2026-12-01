@@ -3554,3 +3554,9 @@ Restricciones: test-only; sin producción/mocks compartidos/recursos reales/Beta
 Criterios: respuestas y hojas reproducibles, CI PASS y Code Review aprobado.
 Expediente: auditoria_consultas_portal_historial_crean_hojas_GOS_DATA79_2026-12-01.md.
 ================================================================================
+
+
+## GOS-DATA-79 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data79-portal-history-read-create-sheets-runtime.test.js. Ejecuta getClientPortalData y getVehicleHistory con Spreadsheet vacío.
+- Comprueba portal error + Ordenes vacía creada; historial VIN success + Ordenes y RecepcionVehiculos vacías creadas; locks liberados.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.

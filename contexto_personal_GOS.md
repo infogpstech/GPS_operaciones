@@ -499,3 +499,9 @@
 
 ## GOS-DATA-79 — siguiente auditoría
 - Caracterizar efectos de esquema de getClientPortalData y getVehicleHistory en Spreadsheet vacío.
+
+
+## GOS-DATA-79 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data79-portal-history-read-create-sheets-runtime.test.js. Ejecuta getClientPortalData y getVehicleHistory con Spreadsheet vacío.
+- Comprueba portal error + Ordenes vacía creada; historial VIN success + Ordenes y RecepcionVehiculos vacías creadas; locks liberados.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.
