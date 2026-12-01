@@ -1099,3 +1099,32 @@ test('data integrity characterization: deleteUser leaves an active sector relati
   assert.equal(users.getLastRow(), 2);
   assert.deepEqual(sectors.rows[1], ['Norte', 'Activo', 'alice']);
 });
+
+
+test('data integrity characterization: createUser can reuse an existing ID because it derives the next ID from row count', () => {
+  const env = createAppsScriptEnvironment(core);
+  const users = env.users.insertSheet('Users');
+  users.appendRow(['ID', 'Username', 'Password', 'Role', 'Phone', 'Email', 'FullName', 'Reserved']);
+  users.appendRow([1, 'admin', 'synthetic-admin-hash', 'Desarrollador', '', '', 'Admin', '']);
+  users.appendRow([3, 'existing', 'synthetic-user-hash', 'Tecnico', '', '', 'Existing', '']);
+
+  env.context.getUserRole = () => 'desarrollador';
+  env.context.handleGetUserSector = () => ({ status: 'success', sector: 'Norte' });
+  env.context.handleUpdateUserSector = () => ({ status: 'success' });
+
+  const response = env.context.handleCreateUser({
+    requestorUsername: 'admin',
+    username: 'new-user',
+    password: 'synthetic-password',
+    privilegios: 'Tecnico',
+    telefono: '',
+    correo_electronico: '',
+    nombre_completo: 'New User',
+    sector: 'Norte'
+  });
+
+  assert.equal(response.status, 'success');
+  assert.equal(users.rows[3][0], 3);
+  assert.equal(users.rows[3][1], 'new-user');
+  assert.equal(users.rows[2][0], users.rows[3][0]);
+});

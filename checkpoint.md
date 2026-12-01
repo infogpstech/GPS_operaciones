@@ -45,3 +45,10 @@
 - Se agregaron cuatro pruebas sintéticas: getUserRole/verifyPassword ante headers reordenados; updateUser con Role/Password reordenados; deleteUser con Usuarios_Sectores reordenada.
 - No se modificó producción, endpoints ni datos reales. Backup previo de runtime test: f7b0b9ca4dc8b6bd113db143377fe323a7c9248c.
 - Estado: CI y Code Review pendientes. Próximo: ejecutar npm test por GitHub Actions, revisar el diff contra el respaldo y cerrar H-126 si no hay observaciones.
+
+
+
+## GOS-DATA-29 — ampliación de H-126 (2026-12-01)
+- Se añadió una quinta prueba para demostrar que handleCreateUser usa data.length como ID y puede duplicar un ID existente.
+- Respaldo previo de runtime test para esta ampliación: 9d8b162f9b7cf95d4f6ecaad3087d534c1e75582.
+- CI y revisión de esta ampliación pendientes; la etapa sigue test-only.

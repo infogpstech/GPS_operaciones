@@ -29,3 +29,9 @@
 - Investigación de dependencia Users externa y accesos posicionales de CRUD/credenciales/Usuarios_Sectores.
 - Cuatro pruebas mock sintéticas añadidas; sin cambios productivos ni acceso a Sheets/Drive reales.
 - CI/Code Review pendientes.
+
+
+
+## [2026-12-01] — GOS-DATA-29 / ampliación H-126
+- Quinta prueba mock: createUser deriva ID de data.length y reproduce colisión con un ID ya existente.
+- Sin cambios productivos; CI/Review de la ampliación pendientes.

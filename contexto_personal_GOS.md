@@ -32,3 +32,9 @@
 - Cuatro pruebas mock añadidas para getUserRole, verifyPassword, updateUser y deleteUser ante encabezados reordenados.
 - No se modificó producción ni datos reales. Backup runtime test previo: f7b0b9ca4dc8b6bd113db143377fe323a7c9248c.
 - Estado: CI/Review pendientes.
+
+
+
+## GOS-DATA-29 — ampliación H-126
+- Quinta prueba mock demuestra colisión de ID en createUser por usar data.length. Sin cambios productivos ni datos reales.
+- Respaldo previo runtime test: 9d8b162f9b7cf95d4f6ecaad3087d534c1e75582. CI/Review pendientes.

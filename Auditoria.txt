@@ -114,3 +114,9 @@ Diseño de caracterización:
 
 Decisión: continuar test-only para documentar los defectos y mantener Gate 0/F-33 bloqueado; no modificar handlers, endpoints, credenciales, hojas reales ni servicios de GPSpedia. Pruebas nuevas usan datos sintéticos y el mock de SpreadsheetApp.
 ================================================================================
+
+
+GOS-DATA-29 — AMPLIACIÓN DE CARACTERIZACIÓN H-126 (2026-12-01)
+- Se añadió un quinto caso que prepara IDs no contiguos y demuestra que createUser asigna data.length como nuevo ID, duplicando un ID existente.
+- Se mantiene alcance test-only; no se modificó backend ni se accedió a datos reales.
+- Repetir CI, comparación y Code Review sobre la ampliación antes de cerrar H-126.
