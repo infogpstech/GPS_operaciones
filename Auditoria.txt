@@ -734,3 +734,12 @@ CI DATA-53 — RESULTADO (2026-12-01)
 - Run 46763752121 SUCCESS: 134/134 PASS, 0 FAIL. Prueba runtime DATA-53 incluida.
 - Revisión del test: solo harness y datos sintéticos, sin producción ni servicios Google reales.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-54 — RECEPCIÓN HUÉRFANA (2026-12-01)
+================================================================================
+- handleSaveVehicleReception no valida existencia de OI. Persiste fila y no comprueba el error devuelto por handleUpdateOrderStatus; responde success.
+- Test runtime DATA-54 reproduce el caso con Ordenes vacía en harness aislado. No se accede a servicios reales.
+- CI pendiente; Gate 0/F-33 bloqueado.
+================================================================================
