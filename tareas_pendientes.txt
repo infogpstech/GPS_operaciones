@@ -2831,3 +2831,12 @@ GOS-DATA-47 — PRUEBAS MOCK DE VÍNCULOS (2026-12-01)
 - Se modelan enlaces consistentes, OT inexistente, enlace contradictorio, OT opcional, OI faltante y duplicados en ID OI/OT.
 - No se afirma ejecución de tests. Sin acceso Sheets/Drive real, cambios de handlers o deployments.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-48 — SECTORES/USUARIOS
+================================================================================
+- Commit 7f473a25bf303fcdc130dde35d6c0cce9e2c91fd añade tests/gos/data48-sector-user-contract.test.js.
+- Caracteriza ambigüedad por usernames duplicados normalizados, estado inactivo, username vacío y posiciones físicas de columnas en lógica de eliminación.
+- Revisión estática de handlers en rama v1_work; CI sin confirmación. No se alteró producción.
+================================================================================
