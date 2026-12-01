@@ -61,3 +61,22 @@ El token llega por query string y el comprobante genera una URL QR mediante un p
 - No se ejecutaron pruebas XSS en navegador, mocks ni pruebas de integración.
 - No se modificó código funcional, no se llamaron endpoints y no se realizaron escrituras en Sheets/Drive ni despliegues.
 - Gate 0 y F-33 permanecen bloqueados. Esta clasificación no autoriza implementar antes de completar la revalidación documental e histórica.
+
+
+## 7. Rastreo adicional de consumidores de acciones del dispatcher
+
+Se amplió la búsqueda estática de llamadas/identificadores en:
+- `Utilidades/api-config.js`
+- `index.html`, `portal.html`, `Interfaces/HTML/portal.html`
+- `Motores de negocio/agenda.js`, `planificacion.js`, `busqueda.js`, `consultas.js`, `autenticacion.js`, `sincronizacion.js`, `reportes.js`, `despachador.js`
+- `services/gos/despachador.js`
+
+Resultado:
+- La única llamada adicional a GOS_CORE fuera de `main.js` está en `Interfaces/HTML/portal.html`: `getClientPortalData`, ya contada como una llamada del portal.
+- Los motores `agenda.js`, `planificacion.js`, `busqueda.js`, `autenticacion.js`, `sincronizacion.js` y `reportes.js` son stubs de dos líneas y no invocan acciones.
+- `consultas.js`, los dos despachadores y `helpers.js` no contienen llamadas literales `routeAction` ni referencias a las doce acciones candidatas.
+- En los archivos frontend revisados no se encontró consumidor literal para: `updateOTConfig`, `deleteTechnicianSignature`, `getOTDetails`, `getSavedSignatures`, `getTechnicalConsultation`, `getSpecialTravelHistory`, `generateBackup`, `initializeSystem`, `getAgendaConfig`, `updateStatistics`, `archiveOldOrders` y `updateUserSector`.
+
+Dictamen: quedan como **acciones backend sin consumidor frontend localizado en el alcance inspeccionado**, no como funciones huérfanas confirmadas. Antes de retirarlas o cambiar contratos se debe verificar triggers de Apps Script, llamadas internas del backend, clientes externos autorizados y documentación de operación. Algunas son mutadoras o administrativas, por lo que su exposición directa en el dispatcher requiere controles de autorización aunque no tengan botón de UI.
+
+Límites: inspección estática de archivos listados; no se consultaron triggers/deployments ni clientes externos. Sin llamadas API ni runtime.
