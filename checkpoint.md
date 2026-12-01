@@ -2023,3 +2023,9 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 
 ## Registro de commit — GOS-RV-026 (ChangesLogs.txt)
 - Registro actualizado en `ChangesLogs.txt`; commit 9195041fff0acc42b36b4f64ec02b6f201601ec4. Resultado confirmatorio CI run 46694430738: 25/25 PASS; se mantiene caracterización, no aceptación funcional.
+
+
+## Resultado CI — GOS-RV-026 (2026-12-01)
+- Run 46694430738, commit `c60d0a194f4189974bfd462e759131513ab77136`: SUCCESS; 25/25 PASS, 0 FAIL, 0 skipped.
+- Logs del job revisados; test corregido pasa y caracteriza success en fixture incompleta y release de ScriptLock.
+- Sin código productivo. El hallazgo no autoriza handler ni esquema; sigue pendiente F-33/actor/propiedad.
