@@ -328,3 +328,6 @@
 
 ## [2026-12-01] — GOS-DATA-57
 - Añadida prueba runtime de OT duplicada: solo la primera fila coincidente se actualiza al guardar recepción. Sin cambios productivos; CI pendiente.
+
+
+[2026-12-01] GOS-DATA-58: añadido test runtime de campos obligatorios whitespace-only y expediente de auditoría. CI 46765094969 SUCCESS. Sin cambios productivos ni integración con servicios reales.
