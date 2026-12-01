@@ -1621,3 +1621,39 @@ Test-only; sin cambios productivos/mocks compartidos, recursos reales ni Beta. G
 - Test: tests/gos/data79-portal-history-read-create-sheets-runtime.test.js. Ejecuta getClientPortalData y getVehicleHistory con Spreadsheet vacío.
 - Comprueba portal error + Ordenes vacía creada; historial VIN success + Ordenes y RecepcionVehiculos vacías creadas; locks liberados.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-79 — cierre CI y Code Review (2026-12-01)
+- Commit de prueba: 3f1cf29acf7f5f4bdae8234817d11e3a915b61e2.
+- CI GOS static audit 46771797094 SUCCESS: 160/160 PASS, 0 FAIL, 0 skipped. DATA-79 aparece como test 72 PASS.
+- Code Review manual: APROBADO. getClientPortalData crea Ordenes vacía y responde error por OI ausente; getVehicleHistory crea Ordenes/RecepcionVehiculos vacías y responde success con historial vacío. Locks liberados; sin cambios productivos/mocks.
+- H-READ-CREATES-SHEETS-3 confirmado en harness. DATA-79 CARACTERIZADA/VALIDADA EN CI, NO CORREGIDA. Gate 0/F-33 y Beta pendientes.
+
+
+# Auditoría GOS-DATA-80 — efectos de esquema en consultas de clientes, sector, métricas y configuración (2026-12-01)
+
+## 1. Objetivo
+Completar caracterización runtime de otras consultas que llaman findOrCreateSheet: getClients, getUserSector, getDivisionTechniciansCount, getTechnicianMetrics y getOTConfig.
+
+## 2. Evidencia estática
+- getClients crea Clientes con encabezados y devuelve lista vacía si no hay registros.
+- getUserSector crea Usuarios_Sectores y Tecnicos con encabezados; si no encuentra relación/técnico devuelve sector por defecto San Pedro Sula.
+- getDivisionTechniciansCount crea Tecnicos sin encabezados; con hoja vacía y sector válido devuelve count 4 por fallback.
+- getTechnicianMetrics crea Log_Rendimiento sin encabezados y devuelve metrics vacías.
+- getOTConfig crea Configuracion con encabezados y devuelve valores predeterminados de numeración OT.
+- Estas son consultas con efectos de creación de esquema/defaults; DATA-80 solo mide el comportamiento, no cambia la política.
+
+## 3. Diseño
+- Ejecutar cada acción en FakeSpreadsheet aislado y vacío.
+- Verificar respuesta y hojas creadas con estructura exacta.
+- Confirmar valores de fallback/default y lock liberado en cada llamada.
+
+## 4. Restricciones
+Test-only; sin cambios productivos/mocks compartidos, recursos reales ni Beta. Gate 0/F-33 bloqueado.
+
+## 5. Criterios
+1. Cinco consultas reproducibles.
+2. Estructuras y valores por defecto comprobados.
+3. CI PASS, diff limitado y Code Review aprobado.
+
+**Estado:** AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.

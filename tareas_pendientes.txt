@@ -3560,3 +3560,26 @@ Expediente: auditoria_consultas_portal_historial_crean_hojas_GOS_DATA79_2026-12-
 - Test: tests/gos/data79-portal-history-read-create-sheets-runtime.test.js. Ejecuta getClientPortalData y getVehicleHistory con Spreadsheet vacío.
 - Comprueba portal error + Ordenes vacía creada; historial VIN success + Ordenes y RecepcionVehiculos vacías creadas; locks liberados.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-79 — cierre CI y Code Review (2026-12-01)
+- Commit de prueba: 3f1cf29acf7f5f4bdae8234817d11e3a915b61e2.
+- CI GOS static audit 46771797094 SUCCESS: 160/160 PASS, 0 FAIL, 0 skipped. DATA-79 aparece como test 72 PASS.
+- Code Review manual: APROBADO. getClientPortalData crea Ordenes vacía y responde error por OI ausente; getVehicleHistory crea Ordenes/RecepcionVehiculos vacías y responde success con historial vacío. Locks liberados; sin cambios productivos/mocks.
+- H-READ-CREATES-SHEETS-3 confirmado en harness. DATA-79 CARACTERIZADA/VALIDADA EN CI, NO CORREGIDA. Gate 0/F-33 y Beta pendientes.
+
+
+================================================================================
+GOS-DATA-80 — AUDITORÍA INICIAL Y CONVERSIÓN A TAREA (2026-12-01)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; CARACTERIZACIÓN RUNTIME PENDIENTE.
+
+Hallazgo preliminar H-READ-CREATES-SHEETS-4:
+- getClients/getUserSector/getDivisionTechniciansCount/getTechnicianMetrics/getOTConfig crean hojas ausentes y/o devuelven valores predeterminados durante consultas.
+- Estructuras y defaults difieren por endpoint; la lectura no es pura ni independiente del estado del esquema.
+
+Objetivo: comprobar cinco acciones en harness vacío, hojas creadas, defaults y locks.
+Restricciones: test-only; sin producción/mocks compartidos/recursos reales/Beta; Gate 0/F-33 bloqueado.
+Criterios: cinco escenarios reproducibles, CI PASS y Code Review aprobado.
+Expediente: auditoria_consultas_clientes_sector_metricas_config_GOS_DATA80_2026-12-01.md.
+================================================================================

@@ -832,3 +832,13 @@
 - Test añadido: tests/gos/data79-portal-history-read-create-sheets-runtime.test.js. Prueba getClientPortalData y getVehicleHistory en entornos vacíos.
 - Assertions: portal devuelve error y crea Ordenes vacía; historial devuelve success y crea Ordenes/RecepcionVehiculos vacías; no crea OT; ambos locks liberados.
 - Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.
+
+
+## GOS-DATA-79 — cierre y siguiente tarea (2026-12-01)
+- CI 46771797094 SUCCESS: 160/160 PASS, 0 FAIL, 0 skipped; DATA-79 test 72 PASS.
+- Code Review aprobado. Portal crea Ordenes vacía antes de responder error; historial VIN crea Ordenes y RecepcionVehiculos vacías y responde success vacío. Sin cambios productivos.
+- DATA-79 CARACTERIZADA/VALIDADA EN CI; Gate 0/F-33/Beta pendientes.
+
+## GOS-DATA-80 — auditoría inicial
+- getClients/getUserSector/getDivisionTechniciansCount/getTechnicianMetrics/getOTConfig también crean hojas ausentes y/o devuelven defaults al consultar.
+- Expediente: auditoria_consultas_clientes_sector_metricas_config_GOS_DATA80_2026-12-01.md. Siguiente: cinco pruebas runtime aisladas.

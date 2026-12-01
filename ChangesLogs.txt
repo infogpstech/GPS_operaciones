@@ -548,3 +548,10 @@
 
 [2026-12-01] — GOS-DATA-79 caracterización runtime
 - Añadida prueba de efectos de esquema en consultas portal e historial VIN; ambas crean hojas base ausentes. Sin cambios productivos; CI pendiente.
+
+
+[2026-12-01] — cierre GOS-DATA-79
+- CI 46771797094 SUCCESS, 160/160 PASS. Consultas portal/historial VIN crean hojas ausentes; sin cambios productivos.
+
+[2026-12-01] — inicio GOS-DATA-80
+- Auditoría identifica cinco consultas que crean hojas o devuelven defaults; se prepara prueba runtime.

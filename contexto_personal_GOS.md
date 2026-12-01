@@ -505,3 +505,11 @@
 - Test: tests/gos/data79-portal-history-read-create-sheets-runtime.test.js. Ejecuta getClientPortalData y getVehicleHistory con Spreadsheet vacío.
 - Comprueba portal error + Ordenes vacía creada; historial VIN success + Ordenes y RecepcionVehiculos vacías creadas; locks liberados.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-79 — cierre validado (2026-12-01)
+- CI 46771797094: 160/160 PASS; DATA-79 test 72 PASS. Code Review aprobado.
+- Confirmados efectos de esquema en consultas de portal e historial VIN; sin cambios productivos.
+
+## GOS-DATA-80 — siguiente auditoría
+- Caracterizar cinco consultas restantes: clientes, sector, técnicos por división, métricas y configuración OT.
