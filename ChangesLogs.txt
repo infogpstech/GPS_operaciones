@@ -248,3 +248,8 @@
 ## [2026-12-01] — GOS-DATA-46
 - Añadida revisión sintética independiente de selectores (tests/gos/data46-selector-model-review.test.js) para comprobar consistencia de OT/OI, cardinalidad y casos explícitos de error.
 - No se modifican producción ni datos reales. CI queda pendiente de verificación.
+
+
+## [2026-12-01] — Revisión correctiva DATA-45
+- Corregido helper sintético DATA-45 para evitar falso estado ambiguo en OT exacta y OI coincidente con relaciones de cardinalidad múltiple.
+- Ampliados escenarios de prueba; sin cambios productivos. CI pendiente.
