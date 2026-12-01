@@ -2890,3 +2890,19 @@ GOS-DATA-52 — HISTORIAL DE RECEPCIONES EN RUNTIME
 - Expediente: auditoria_historial_recepciones_runtime_GOS_DATA52_2026-12-01.md (commit 8f5763b7b02ce2fd5b3b7c68e25182b0f13cbc10).
 - handleGetVehicleHistory real conserva solo fotos de la última recepción para una misma OI; prueba usa harness aislado y datos sintéticos. CI pendiente.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-52 — CIERRE CI
+================================================================================
+- CI 46763624595 SUCCESS: 133/133 PASS, 0 FAIL. Prueba runtime DATA-52 incluida.
+- handleGetVehicleHistory confirma pérdida de fotos de recepciones previas para la misma OI. Solo test/harness.
+================================================================================
+
+================================================================================
+GOS-DATA-53 — CONCORDANCIA OI/OT EN RECEPCIÓN
+================================================================================
+- Test runtime: tests/gos/data53-reception-ot-mismatch-runtime.test.js (commit 2a6c22ad8aa567b492a73b941b4a3ed421f300f6).
+- Expediente: auditoria_concordancia_recepcion_OT_GOS_DATA53_2026-12-01.md (commit a89d821275bc3984e513101dcf4fc1a5a345013e).
+- El handler acepta orderId de una OI y otId de otra, actualizando la OT no relacionada. CI pendiente; sin corrección productiva.
+================================================================================
