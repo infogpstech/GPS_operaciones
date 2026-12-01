@@ -2291,3 +2291,13 @@ GOS-AUTH-15 — RESULTADO CI Y CODE REVIEW (2026-12-01)
 - Confirmado en el dispatcher: updateOTConfig acepta una petición sin identidad/token/sesión y persiste baseNumber; LockService se adquiere/libera correctamente.
 - Hallazgo de autorización en el código. No se verificó el nivel de acceso del deployment ni controles externos, por lo que no se declara explotación pública.
 ================================================================================
+
+
+================================================================================
+GOS-AUTH-16 — AUDITORÍA DE SUPLANTACIÓN DE requestorUsername EN deleteUser (2026-12-01)
+================================================================================
+- handleDeleteUser obtiene el rol mediante getUserRole(requestorUsername) y comprueba permisos a partir del nombre incluido en el payload; no recibe ni valida token/contraseña/sesión.
+- Test sintético incluye en la base de usuarios un administrador y una víctima, y envía doPost con action deleteUser, requestorUsername='admin', username='victim'. El handler elimina la fila de víctima y responde success sin credenciales adicionales.
+- Hallazgo: control de autorización basado en identidad autodeclarada; permite suplantar al administrador si el endpoint es invocable por el emisor. El alcance externo depende del deployment, no verificado.
+- Respaldo test: blob 0bbcceb46740b59357d5357838e36c0cdc5ac3fb. CI/Code Review pendientes. Sin cambios productivos.
+================================================================================

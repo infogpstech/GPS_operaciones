@@ -482,3 +482,26 @@ test('security characterization: doPost accepts updateOTConfig without identity 
   assert.equal(env.lockState.acquired, 1);
   assert.equal(env.lockState.released, 1);
 });
+
+test('security characterization: doPost trusts a claimed administrator username to delete a user', () => {
+  const env = createAppsScriptEnvironment(core);
+  const users = env.users.insertSheet('Users');
+  users.appendRow(['ID', 'Username', 'Password', 'Role', 'Phone', 'Email', 'FullName', 'Reserved']);
+  users.appendRow([1, 'admin', 'hashed-admin-password', 'administrador', '', '', 'Admin', '']);
+  users.appendRow([2, 'victim', 'hashed-victim-password', 'Tecnico', '', '', 'Victim', '']);
+
+  const request = {
+    postData: {
+      contents: JSON.stringify({
+        action: 'deleteUser',
+        payload: { requestorUsername: 'admin', username: 'victim' }
+      })
+    }
+  };
+  const output = env.context.doPost(request);
+  const response = JSON.parse(output.getContent());
+
+  assert.equal(response.status, 'success');
+  assert.equal(users.getLastRow(), 2);
+  assert.equal(users.rows[1][1], 'admin');
+});

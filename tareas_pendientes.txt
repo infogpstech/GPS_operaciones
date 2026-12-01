@@ -1868,3 +1868,8 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 - [IMPLEMENTADA — CI/REVIEW APROBADOS] Test de seguridad llama doPost con updateOTConfig sin usuario, token ni sesión; responde success y persiste baseNumber.
 - CI run 46704118744, commit e9b71b3074dc81eb245b49afb3c9a7670780c424: SUCCESS; 49/49 PASS, 0 FAIL, 0 skipped.
 - Code Review aprobado; diff cotejado con respaldo, solo test/documentación. La exposición externa depende del despliegue y no se afirma sin verificarlo.
+
+
+[ GOS-AUTH-16 — SUPLANTACIÓN DE requestorUsername EN deleteUser ]
+- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Test crea administrador/víctima en fixture Users y llama doPost(deleteUser) usando solo requestorUsername='admin'; sin contraseña, token ni sesión, la víctima se elimina.
+- Hallazgo confirma que la autoridad deriva del nombre declarado y del rol almacenado, no de una identidad autenticada en la petición. Respaldo test: 0bbcceb46740b59357d5357838e36c0cdc5ac3fb.
