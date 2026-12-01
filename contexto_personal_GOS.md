@@ -204,3 +204,8 @@
 - Dos tests clasifican como riesgo la ausencia de contexto/sesión en routeAction y doPost, aunque la política vigente prohíbe añadir esos mecanismos.
 - Se renombrarán como pruebas de conformidad, sin cambiar aserciones ni producción.
 - Backup previo static-audit.test.js: 1e1cb93802d8346a02695bb1b2ec92aab721ee94.
+
+
+## GOS-DATA-39 — cambio test-only aplicado
+- Dos pruebas que verifican ausencia de sesión/middleware ahora se llaman baseline policy conformance.
+- Aserciones intactas. Backup previo: 1e1cb93802d8346a02695bb1b2ec92aab721ee94. CI pendiente.

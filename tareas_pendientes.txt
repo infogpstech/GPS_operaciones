@@ -2710,3 +2710,9 @@ Estado: AUDITORÍA COMPLETADA; CAMBIO TEST-ONLY PENDIENTE DE CI.
 - Backup previo: 1e1cb93802d8346a02695bb1b2ec92aab721ee94.
 Expediente: auditoria_etiquetas_static_audit_GOS_DATA39_2026-12-01.md
 ================================================================================
+
+
+GOS-DATA-39 — RENOMBRES TEST-ONLY AÑADIDOS (2026-12-01)
+- Se renombraron los dos tests de conformidad de política en static-audit.test.js; las aserciones permanecen idénticas.
+- Backup previo: 1e1cb93802d8346a02695bb1b2ec92aab721ee94.
+- Estado: CI y Code Review pendientes.

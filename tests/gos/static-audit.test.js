@@ -71,7 +71,7 @@ test('baseline: twelve backend actions have no literal reference in the scanned 
     assert.equal(unconsumedAudit.includes('`' + action + '`'), true, action + ' must remain classified in the audit');
   }
 });
-test('baseline risk marker: routeAction currently sends only action and payload', () => {
+test('baseline policy conformance: routeAction sends only action and payload', () => {
   assert.match(api, /body:\s*JSON\.stringify\(\{\s*action,\s*payload\s*\}\)/);
   assert.doesNotMatch(api, /sessionContext|signedContext|authContext/);
 });
@@ -98,7 +98,7 @@ test('baseline: no installable Apps Script trigger declaration is versioned in G
 });
 
 
-test('baseline risk marker: dispatcher does not validate a trusted session before dispatch', () => {
+test('baseline policy conformance: dispatcher does not validate a trusted session before dispatch', () => {
   const start = core.indexOf('function doPost(e)');
   const dispatcher = core.slice(start);
   const switchIndex = dispatcher.indexOf('switch (request.action)');

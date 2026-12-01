@@ -282,3 +282,9 @@
 - Se identificaron dos títulos erróneos en tests/gos/static-audit.test.js: routeAction sin contexto y doPost sin sesión se etiquetan como riesgo aunque cumplen Instrucciones.md vigente.
 - Respaldo íntegro previo: 1e1cb93802d8346a02695bb1b2ec92aab721ee94.
 - Alcance: renombrar únicamente dos títulos, mantener todas las aserciones. CI pendiente.
+
+
+## GOS-DATA-39 — renombre test-only aplicado
+- Se renombraron únicamente los dos títulos en tests/gos/static-audit.test.js; ninguna aserción cambió.
+- Backup íntegro previo: 1e1cb93802d8346a02695bb1b2ec92aab721ee94.
+- CI y Code Review pendientes.

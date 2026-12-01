@@ -197,3 +197,8 @@
 - Auditoría de dos etiquetas “baseline risk marker” incompatibles con la política vigente de sesión simple.
 - Se prevé renombrar únicamente los tests a “baseline policy conformance”. Backup static-audit.test.js: 1e1cb93802d8346a02695bb1b2ec92aab721ee94.
 - Sin cambios de producción ni aserciones.
+
+
+## [2026-12-01] — GOS-DATA-39 renombre de pruebas
+- Dos títulos baseline risk marker cambiados a baseline policy conformance, sin alterar aserciones.
+- Backup previo static-audit.test.js: 1e1cb93802d8346a02695bb1b2ec92aab721ee94. CI pendiente.
