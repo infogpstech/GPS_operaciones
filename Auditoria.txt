@@ -476,3 +476,14 @@ Se conserva migración reversible desde Users externo, separación Usuarios/Cred
 El token del portal público se mantiene como asunto separado, no como sesión interna.
 Dictamen: GOS-DATA-36 DISEÑO RECONCILIADO. Implementación/migración real bloqueadas por Gate 0/F-33.
 ================================================================================
+
+
+================================================================================
+AUDITORÍA GOS-DATA-37 — DESTINOS DRIVE (2026-12-01)
+================================================================================
+Solicitud: «Continua».
+H-134 ampliado: BackupStorageDestination.save utiliza CONFIG.ROOT_FOLDER_ID, cuyo getter acepta override de Script Properties; handleGetOrCreateOrderFolder prioriza RootFolderId desde Configuracion. Ambas rutas pueden seleccionar destinos fuera de una raíz estructural validada.
+Se registró caracterización test-only de ambos caminos. No se verificó el valor efectivo de Script Properties ni Drive real. La corrección requiere confirmar el destino oficial GOS; no usar CATALOG como fallback.
+Backup de tests/gos/runtime-characterization.test.js: e71d37ae5c718e08efa8c854137c990e5c5e8d56.
+Sin cambios productivos, sin acceso Google real ni despliegue.
+================================================================================

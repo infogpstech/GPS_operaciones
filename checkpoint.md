@@ -239,3 +239,12 @@
 - La migración desde Users externo no se ejecutó; no se exportaron datos ni se modificó código.
 - Code Review manual documental: addenda aditivas, conservan texto histórico y no contradicen la norma vigente. GOS-DATA-36 queda DISEÑO RECONCILIADO; Gate 0/F-33 sigue abierto.
 - Próximo: GOS-DATA-37 — validar y diseñar destino Drive estructural no redirigible desde Configuracion operativa.
+
+
+## GOS-DATA-37 — auditoría de destino Drive y respaldo previo
+- D36 Pages run 46740873113: build, deploy y report-build-status SUCCESS.
+- H-134 ampliado: CONFIG.ROOT_FOLDER_ID acepta override de Script Properties; BackupStorageDestination lo usa. handleGetOrCreateOrderFolder prioriza RootFolderId desde Configuracion.
+- Expediente: auditoria_destinos_drive_GOS_DATA37_2026-12-01.md.
+- Respaldo íntegro previo de runtime-characterization.test.js: e71d37ae5c718e08efa8c854137c990e5c5e8d56.
+- Alcance previsto: dos pruebas mock de redirección, sin cambios productivos ni mocks compartidos. CI pendiente.
+- No se verificó Drive real ni el valor efectivo de Script Properties; no cambiar destino hasta confirmar raíz oficial.

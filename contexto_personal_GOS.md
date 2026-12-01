@@ -171,3 +171,9 @@
 - GOS-Auth se limita a hash sencillo SHA-256/login/cambio; GOS-Admin posee perfiles, roles, permisos, sectores y relaciones; frontend organiza visibilidad.
 - No crear sesión firmada, middleware ni autorización de roles en handlers.
 - Migración Users externo, IDs estables y relación Usuarios_Sectores siguen pendientes; no se ejecutaron operaciones reales.
+
+
+## GOS-DATA-37 — destino Drive
+- H-134 ampliado: CONFIG.ROOT_FOLDER_ID admite override de Script Properties y se usa para respaldos; handleGetOrCreateOrderFolder prioriza RootFolderId de Configuracion.
+- La raíz oficial debe ser estructural y no redirigible por parámetros operativos/overrides desconocidos; CATALOG nunca es fallback.
+- Dos pruebas mock planificadas; backup runtime test e71d37ae5c718e08efa8c854137c990e5c5e8d56. No cambiar código hasta confirmar destino oficial.

@@ -2650,3 +2650,18 @@ Estado: DISEÑO RECONCILIADO; MIGRACIÓN REAL E IMPLEMENTACIÓN PENDIENTES DE F-
 - Portal público queda fuera de este cambio: token de enlace y XSS requieren tratamiento específico.
 Expediente: reconciliacion_usuarios_seguridad_simple_GOS_DATA36_2026-12-01.md
 ================================================================================
+
+
+================================================================================
+GOS-DATA-37 — CARACTERIZAR REDIRECCIÓN DE RAÍZ DRIVE (2026-12-01)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; DOS PRUEBAS MOCK PENDIENTES DE CI.
+H-134 ampliado:
+- CONFIG.ROOT_FOLDER_ID lee Script Properties con fallback; BackupStorageDestination.save utiliza ese valor.
+- handleGetOrCreateOrderFolder prioriza RootFolderId desde Configuracion operativa.
+Objetivo: dos pruebas mock que registren el destino solicitado por cada ruta y demuestren la redirección actual.
+Restricciones: no modificar gos-core.js ni mocks compartidos; no usar Drive real ni desplegar Apps Script.
+Correctivo futuro: una raíz GOS estructural única, explícitamente autorizada; ignorar RootFolderId operativo y rechazar overrides desconocidos; nunca fallback a CATALOG.
+Respaldo runtime test: e71d37ae5c718e08efa8c854137c990e5c5e8d56.
+Expediente: auditoria_destinos_drive_GOS_DATA37_2026-12-01.md
+================================================================================
