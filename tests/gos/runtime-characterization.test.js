@@ -114,3 +114,15 @@ test('runtime characterization: unlockSlot removes a reservation using date/slot
   assert.equal(result.status, 'success');
   assert.equal(orders.getLastRow(), 1);
 });
+
+
+test('runtime characterization: doPost acquires and releases ScriptLock for unsupported actions', () => {
+  const env = createAppsScriptEnvironment(core);
+  const request = { postData: { contents: JSON.stringify({ action: 'unsupportedSyntheticAction', payload: {} }) } };
+  const output = env.context.doPost(request);
+  const response = JSON.parse(output.getContent());
+  assert.equal(response.status, 'error');
+  assert.equal(response.message, 'Acción no soportada');
+  assert.equal(env.lockState.acquired, 1);
+  assert.equal(env.lockState.released, 1);
+});
