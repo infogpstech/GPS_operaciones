@@ -2373,3 +2373,12 @@ GOS-DATA-19 — RESULTADO CI Y CODE REVIEW (2026-12-01)
 - Confirmado en mock: dos solicitudes idénticas de saveVehicleReception crean IDs/filas distintos para el mismo orderId; no hay clave de idempotencia ni detección de duplicado.
 - Riesgo de duplicación por reintento/doble envío; no se ha modificado backend.
 ================================================================================
+
+
+================================================================================
+F33-SEED-07 — RESULTADO CI Y CODE REVIEW (2026-12-01)
+================================================================================
+- CI run 46701337606, commit d0898d7545616b999344b9ee275692a5a034772c: SUCCESS, 41/41 PASS, 0 FAIL, 0 skipped; logs revisados.
+- Code Review manual aprobado: diff revisado contra el commit padre; agrega únicamente un test de caracterización y sus registros, sin cambios en services/gos/gos-core.js.
+- Se confirma en mock que una Configuracion con un parámetro impide el bootstrap de otras hojas ausentes y el getter responde success. Hallazgo de inicialización incompleta, no aceptación funcional.
+================================================================================

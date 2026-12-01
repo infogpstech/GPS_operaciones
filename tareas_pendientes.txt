@@ -1824,8 +1824,9 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 
 
 [ F33-SEED-07 — CONFIGURACION PARCIAL Y HOJAS AUSENTES ]
-- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Test confirma que handleGetSystemConfig no llama initializeSystem cuando Configuracion ya contiene al menos un parámetro, dejando otras hojas requeridas (Roles/Sectores) ausentes.
-- Riesgo: estado parcial permanente aunque el getter responda success. Vinculado a F33-SEED-03.
+- [IMPLEMENTADA — CI/REVIEW APROBADOS] Test confirma que handleGetSystemConfig no llama initializeSystem cuando Configuracion ya contiene un parámetro, dejando Roles/Sectores ausentes pese a responder success.
+- CI run 46701337606, commit d0898d7545616b999344b9ee275692a5a034772c: SUCCESS; 41/41 PASS, 0 FAIL, 0 skipped.
+- Code Review aprobado: diff revisado, solo test y documentación; sin cambios productivos. Hallazgo vinculado a F33-SEED-03, no es aceptación funcional.
 
 
 [ F33-SEED-08 — FALLO DE BOOTSTRAP A TRAVÉS DE getSystemConfig ]

@@ -5768,3 +5768,16 @@ CODE REVIEW — FIXTURE NO TEXTUAL (2026-12-01)
 ================================================================================
 Cuando FakeRange.getValues normaliza nullish a cadena vacía, no usar null para probar header no string. Usar un número u otro valor no nulo preservado por el mock. Registrar fallo inicial y reejecutar CI.
 ================================================================================
+
+
+================================================================================
+NUEVA SOLICITUD ORIGINAL — CONTINUAR DESARROLLO GOS (2026-12-01)
+================================================================================
+Redacción original del usuario:
+"continua"
+
+Interpretación y alcance:
+- Continuar automáticamente el trabajo de auditoría Gate 0/F-33 en la rama v1_work, sin detenerse para solicitar confirmación entre subetapas.
+- Mantener main intacta; seguir el protocolo documental, auditar antes de modificar, registrar tareas y respaldos, ejecutar CI, revisar diffs y actualizar checkpoint.
+- No iniciar cambios funcionales ni despliegues Apps Script mientras Gate 0/F-33 y sus contratos sigan bloqueados.
+================================================================================
