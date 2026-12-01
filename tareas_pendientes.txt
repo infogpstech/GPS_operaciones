@@ -2974,3 +2974,6 @@ GOS-DATA-57 — OT DUPLICADA EN RECEPCIÓN
 
 
 [GOS-DATA-59 — CARACTERIZADA] JSON.stringify falla con BigInt en clienteInfo después de incrementar Counter_REC y antes de persistir recepción. Test runtime aprobado; CI 46765234748 SUCCESS, 140/140. Sin corrección productiva.
+
+
+[GOS-DATA-60 — CARACTERIZADA] Si appendRow de RecepcionVehiculos falla, la excepción se propaga, Counter_REC queda consumido y no se actualiza OI. CI final 46765455502 SUCCESS, 141/141. CI inicial falló por expectativa incorrecta del mock (0 filas en hoja vacía), corregida sin cambiar producción ni debilitar el escenario.
