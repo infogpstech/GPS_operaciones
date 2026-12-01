@@ -1788,5 +1788,6 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 
 
 [ F33-REC-03/04 — ENCABEZADOS EXISTENTES Y SEEDS PARCIALES ]
-- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Dos pruebas caracterizan: initializeSystem conserva encabezados incorrectos de una hoja existente; si falla la tercera semilla de Sectores, el reintento considera que la hoja ya tiene datos y no completa SEC003-SEC005.
-- Riesgo: éxito aparente con esquema/semillas incompletos. Solo mock; no modificar backend hasta aprobar contrato F-33.
+- [IMPLEMENTADA — CI/REVIEW APROBADOS] Dos pruebas caracterizan que initializeSystem conserva encabezados incorrectos y que el reintento omite SEC003-SEC005 tras fallo al insertar SEC003.
+- CI run 46699370928, commit 3559200ac29cecf6720bc91ac26d08c1686d1b12: SUCCESS; 34/34 PASS, 0 FAIL, 0 skipped.
+- Diff revisado: solo dos pruebas y documentación; sin cambios productivos. Riesgo de éxito aparente con esquema/semillas incompletos permanece como bloqueo F-33.

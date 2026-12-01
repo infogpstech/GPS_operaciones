@@ -2072,6 +2072,8 @@ F33-REC-03/04 — AUDITORÍA DE ENCABEZADOS EXISTENTES Y SEEDS PARCIALES (2026-1
 - findOrCreateSheet (gos-core.js 123-141) solo escribe headers al crear una hoja. Si ya existe, devuelve la hoja sin validar ni reparar columnas.
 - initializeSystem pre-puebla Sectores solo cuando getLastRow() <= 1. Si falla un append después de SEC001/SEC002, la hoja queda con más de una fila; un reintento omite el bloque completo y no agrega SEC003-SEC005.
 - Pruebas añadidas: (1) hoja Sectores preexistente con headers legacy conserva esos headers aunque initializeSystem responda success; (2) fallo sintético al insertar SEC003 deja dos seeds, y el reintento responde success sin completar el catálogo.
-- Respaldo del test: blob 94036aad211ce35cdb0fef7597ee8e3339f67074. CI/Code Review pendientes.
+- Respaldo del test: blob 94036aad211ce35cdb0fef7597ee8e3339f67074.
+- CI run 46699370928: SUCCESS, 34/34 PASS, 0 FAIL, 0 skipped; logs revisados.
+- Code Review manual aprobado: el diff del commit contiene únicamente los dos tests nuevos y las actualizaciones documentales; el archivo productivo services/gos/gos-core.js no cambia.
 - Hallazgo bloqueante de diseño: estado success no certifica esquema ni catálogo completo. No modificar backend en esta fase.
 ================================================================================
