@@ -1139,4 +1139,5 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## [2026-12-01] — GOS-RV-025 fallos controlados de LockService
 - El mock del harness admite fallos sintéticos en waitLock y releaseLock; dos tests verifican no despacho/liberación prematura y registro del fallo de liberación.
-- Solo tests/mocks; no se modificó backend Apps Script. CI y Code Review pendientes.
+- CI run 46695593059: SUCCESS, 27/27 PASS, 0 FAIL, 0 skipped. Code Review manual aprobado para el alcance test-only.
+- Diff cotejado contra blobs de respaldo; no se modificó backend Apps Script. No certifica runtime real ni concurrencia.

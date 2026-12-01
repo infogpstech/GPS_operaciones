@@ -2046,4 +2046,13 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Implementación en harness: mock configurable para fallo de waitLock/releaseLock y dos tests runtime añadidos.
 - Archivos limitados a tests/gos/mocks/apps-script.js y tests/gos/runtime-characterization.test.js.
 - Comparación previa: archivos originales respaldados en blobs daa256034f9664098d2a00518cdecc1b966f3163 y 75747dc57d87bb80d26b967d367bc7bc8f837088; cambios revisados por sustitución exacta y adición al final del archivo de pruebas.
-- CI/Code Review pendientes; no afirmar aceptación hasta revisar ambos.
+- CI run 46695593059 sobre commit ce96fa5f6b901aa1ed02b09ff62a51acdc975054: SUCCESS, 27/27 PASS, 0 FAIL, 0 skipped; logs revisados.
+- Code Review: aprobado para alcance test-only; diff contra respaldo revisado, sin cambios productivos ni archivos fuera del alcance.
+- No equivale a prueba de LockService real, concurrencia o aceptación de F-33.
+
+
+## Resultado y Code Review — GOS-RV-025 fallos LockService (2026-12-01)
+- CI: run 46695593059, SUCCESS; 27/27 PASS, 0 FAIL, 0 skipped.
+- Code Review manual: aprobado para el alcance de harness; los dos nuevos escenarios cubren timeout de adquisición y fallo de liberación. Los contadores distinguen intentos de operaciones exitosas.
+- Diff cotejado con los blobs de respaldo; sin cambios en código productivo ni en archivos no previstos.
+- Próximo: continuar con los escenarios restantes del harness y el inventario Gate 0. F-33 sigue bloqueado; pruebas Beta no ejecutadas.

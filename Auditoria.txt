@@ -1909,5 +1909,7 @@ GOS-RV-025 — IMPLEMENTACIÓN DE CARACTERIZACIÓN DE FALLOS LOCKSERVICE (2026-1
 - Modificados únicamente tests/gos/mocks/apps-script.js y tests/gos/runtime-characterization.test.js.
 - El mock separa waitAttempts/acquired y releaseAttempts/released; permite inyectar excepciones en waitLock y releaseLock.
 - Añadidas pruebas: fallo de adquisición devuelve error, no ejecuta lockSlot ni libera; fallo de liberación queda en console.error y no sustituye la respuesta del handler.
-- Pendiente ejecutar CI y revisar diff completo. No se tocó services/gos/gos-core.js.
+- CI run 46695593059: SUCCESS, 27/27 PASS, 0 FAIL, 0 skipped; logs revisados.
+- Code Review manual del diff: aprobado para el alcance documentado; la modificación funcional se limita al mock y dos pruebas, sin cambios en services/gos/gos-core.js. Se comparó contra blobs de respaldo y no se detectaron cambios fuera de alcance.
+- Limitación: caracteriza el comportamiento del harness; no demuestra LockService real ni concurrencia Apps Script.
 ================================================================================

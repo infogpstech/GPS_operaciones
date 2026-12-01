@@ -291,4 +291,4 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## GOS-RV-025 — fallos controlados de LockService (2026-12-01)
 - Se amplió el mock para inyectar errores de adquisición y liberación; se añadieron dos tests.
-- Cambios limitados al harness; CI/Code Review pendientes. No valida Apps Script real.
+- CI run 46695593059: 27/27 PASS. Code Review manual aprobado para alcance test-only tras comparar con respaldo. No valida Apps Script real ni concurrencia.

@@ -1739,10 +1739,7 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 
 
 [ GOS-RV-025 — EXTENSIÓN: FALLOS CONTROLADOS DE LOCKSERVICE (2026-12-01) ]
-- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Harness permite inyectar fallos controlados de waitLock/releaseLock y añade dos pruebas de caracterización. No modifica el backend productivo; el resultado CI y Code Review se registrarán después de la ejecución.
-
-- [EN IMPLEMENTACIÓN] Ampliar createAppsScriptEnvironment con opciones de fallo controlado para waitLock y releaseLock, separando intentos de adquisiciones/liberaciones exitosas.
-- Añadir pruebas: timeout de adquisición debe devolver error, no ejecutar lockSlot ni liberar un lock no adquirido; fallo de release debe quedar en logs sin reemplazar la respuesta del handler.
-- Archivos: tests/gos/mocks/apps-script.js y tests/gos/runtime-characterization.test.js. No modificar código productivo.
-- Respaldo: blobs originales conservados en commit base 09397131b850d60250e1f0425b055b4cfc408f31; validar diff línea por línea.
-- Aceptación: suite completa en CI, revisión del diff y checkpoint actualizado. La caracterización mock no acredita Apps Script real.
+- [IMPLEMENTADA — CI/REVIEW MOCK APROBADOS] El mock permite inyectar fallos de waitLock/releaseLock y se añadieron dos pruebas de caracterización.
+- CI run 46695593059, commit ce96fa5f6b901aa1ed02b09ff62a51acdc975054: SUCCESS; 27/27 PASS, 0 FAIL, 0 skipped.
+- Code Review del diff: aprobado para alcance exclusivo de tests/mocks; solo se modificaron los dos archivos previstos y los registros documentales. La comparación confirma que no se tocó services/gos/gos-core.js.
+- [PENDIENTE — NO FUNCIONAL] La prueba mock no valida LockService real, concurrencia Apps Script ni resuelve los bloqueos de F-33/identidad/propiedad.
