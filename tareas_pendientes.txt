@@ -3164,3 +3164,9 @@ Restricciones: test-only, sin producción/mocks compartidos/recursos reales/Beta
 Criterios: inyección localizada, efectos separados, CI PASS y Code Review aprobado.
 Expediente: auditoria_fallo_actualizacion_OI_crear_OT_GOS_DATA66_2026-12-01.md.
 ================================================================================
+
+
+## GOS-DATA-66 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data66-create-ot-oi-update-failure-runtime.test.js. Ejecuta doPost createOT con OI/VIN sintéticos y falla únicamente setValue de Estado OI después de appendRow OT.
+- Comprueba API error, OT persistida, contador incrementado, OI sin cambio, ausencia de Historial_Estados y liberación del lock.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.

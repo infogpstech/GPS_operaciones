@@ -618,3 +618,9 @@
 ## GOS-DATA-66 — auditoría inicial
 - handleCreateOT inserta OT y después actualiza Estado OI; un fallo de setValue en OI provoca respuesta error con OT/contador ya persistidos y sin compensación.
 - Expediente: auditoria_fallo_actualizacion_OI_crear_OT_GOS_DATA66_2026-12-01.md. Siguiente: test runtime con fallo localizado en actualización OI tras insertar OT.
+
+
+## GOS-DATA-66 — prueba runtime añadida (2026-12-01)
+- Test añadido: tests/gos/data66-create-ot-oi-update-failure-runtime.test.js. Inyecta fallo en setValue de Estado OI después de que handleCreateOT anexa OT y avanza contador.
+- Assertions separan respuesta error, OT/contador persistidos, OI sin cambio, historial ausente y LockService liberado.
+- Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.

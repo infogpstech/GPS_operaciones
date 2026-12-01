@@ -401,3 +401,7 @@
 
 [2026-12-01] — inicio GOS-DATA-66
 - Auditoría de handleCreateOT identifica OT/contador persistidos antes de actualizar estado OI; se caracteriza fallo parcial posterior.
+
+
+[2026-12-01] — GOS-DATA-66 caracterización runtime
+- Añadida prueba de fallo en actualización de Estado OI después de crear OT. Comprueba API error con OT/contador ya persistidos y OI sin cambio. Sin cambios productivos; CI pendiente.

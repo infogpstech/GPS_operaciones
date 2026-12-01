@@ -317,3 +317,9 @@
 
 ## GOS-DATA-66 — siguiente auditoría
 - Caracterizar creación OT parcial si falla actualización posterior de Estado OI; no cambiar producción ni mocks compartidos.
+
+
+## GOS-DATA-66 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data66-create-ot-oi-update-failure-runtime.test.js. Ejecuta doPost createOT con OI/VIN sintéticos y falla únicamente setValue de Estado OI después de appendRow OT.
+- Comprueba API error, OT persistida, contador incrementado, OI sin cambio, ausencia de Historial_Estados y liberación del lock.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.
