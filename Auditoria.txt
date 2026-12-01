@@ -1877,3 +1877,13 @@ GOS-RV-025 — CARACTERIZACIÓN DEL CICLO DE LOCKSERVICE (2026-12-01)
 - CI run 46694084482 sobre commit c4bc0177689bd61f84a99463796149b93b2ae986: SUCCESS; 24/24 PASS.
 - Revisión del diff: solo agrega caracterización al harness; no altera código productivo ni valida el comportamiento en Apps Script real.
 - Gate 0 permanece BLOQUEADO; prueba Beta no ejecutada.
+
+
+================================================================================
+GOS-RV-026 — CARACTERIZACIÓN DE lockSlot Y LIBERACIÓN LOCK (2026-12-01)
+================================================================================
+- La primera prueba asumía que lockSlot con fixture incompleta devolvía error; CI demostró que devuelve success. Se corrigió la expectativa para registrar el comportamiento observado, no forzar una interpretación.
+- CI correctivo run 46694430738, commit c60d0a194f4189974bfd462e759131513ab77136: SUCCESS, 25/25 PASS.
+- El test comprueba adquisición/liberación del lock en mock, pero no certifica seguridad ni validez de los datos de la reserva.
+- Hallazgo: lockSlot puede responder success en fixture incompleta del mock; revisar validación de datos/headers/schema bajo F-33 antes de corregir handlers productivos.
+================================================================================
