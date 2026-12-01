@@ -4,3 +4,8 @@
 - CI 46726691165: SUCCESS, 66/66 PASS; tests 52 y 53 confirman errores por índices físicos.
 - Code Review aprobado tras comparar con respaldo 2e9f29b80da4b7f530c27fef0996d2a5bcb54a82.
 - GitHub Pages 46726688820: SUCCESS. H-124 caracterizado; sin cambios productivos.
+
+
+## [2026-12-01] — GOS-DATA-28 / H-125
+- Añadidas tres pruebas mock para getOTConfig y operaciones get/save de firmas con columnas reordenadas.
+- Sin cambios productivos ni acceso a hojas reales. CI/Review pendientes.

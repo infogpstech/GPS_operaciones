@@ -2181,3 +2181,22 @@ GOS-DATA-27 — RESULTADO CI Y CODE REVIEW (2026-12-01)
 - GitHub Pages run 46726688820: SUCCESS. No se desplegó Apps Script ni se modificaron hojas reales.
 - GOS-DATA-27 queda CARACTERIZADA, no corregida. Correctivo pendiente F-33: resolver columnas por encabezado/SchemaRegistry para updateOTConfig y operaciones de firmas.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-28 — LECTURA/ESCRITURA DE OT Y FIRMAS CON COLUMNAS REORDENADAS (2026-12-01)
+================================================================================
+Estado: CARACTERIZACIÓN TEST-ONLY AÑADIDA; CI/REVISIÓN PENDIENTES.
+Hallazgo H-125:
+- handleGetOTConfig utiliza índices fijos data[i][1] y data[i][2]. Si Configuracion tiene columnas reordenadas, ignora valores válidos y devuelve defaults sin advertirlo.
+- handleSaveTechnicianSignature utiliza índice 0 para localizar Técnico e índice 1 para escribir Firma. Con encabezados [Firma, Tecnico], no reconoce el registro existente y anexa una fila en orden fijo, escribiendo el nombre en la columna Firma y la firma en Tecnico.
+- handleGetTechnicianSignature utiliza los mismos índices fijos y devuelve firma=null aunque exista una firma válida bajo encabezados reordenados.
+- Junto con H-124, el contrato completo de Firmas_Tecnicos (get/save/delete) depende de posiciones físicas y no de los nombres de columnas.
+- Se añaden tres pruebas runtime mock: getOTConfig cae a defaults con Configuracion reordenada; saveTechnicianSignature anexa campos en columnas equivocadas; getTechnicianSignature devuelve null ante firma existente.
+- Alcance test-only; sin cambios en handlers productivos ni hojas reales.
+
+Correctivo F-33:
+- Unificar get/save/delete de firmas con mapeo por encabezados y manejo explícito de columnas requeridas.
+- Resolver getOTConfig/updateOTConfig por SchemaRegistry/getHeaderMap, manteniendo la compatibilidad de valores existentes.
+- No modificar datos existentes automáticamente hasta definir una migración reversible para encabezados reordenados/duplicados.
+================================================================================

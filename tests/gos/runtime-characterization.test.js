@@ -963,3 +963,69 @@ test('data integrity characterization: deleteTechnicianSignature cannot locate t
   assert.equal(env.lockState.acquired, 1);
   assert.equal(env.lockState.released, 1);
 });
+
+
+test('data integrity characterization: getOTConfig returns defaults when Configuracion columns are reordered', () => {
+  const env = createAppsScriptEnvironment(core);
+  const config = env.gos.insertSheet('Configuracion');
+  config.appendRow(['Categoría', 'Valor', 'Clave', 'Estado']);
+  config.appendRow(['Sistema', '2500', 'OT_Base_Number', 'Activo']);
+  config.appendRow(['Sistema', 'manual', 'OT_Generation_Method', 'Activo']);
+
+  const response = JSON.parse(env.context.doPost({
+    postData: {
+      contents: JSON.stringify({ action: 'getOTConfig', payload: {} })
+    }
+  }).getContent());
+
+  assert.equal(response.status, 'success');
+  assert.equal(response.data.OT_Base_Number, 1000);
+  assert.equal(response.data.OT_Generation_Method, 'automatic');
+  assert.equal(env.lockState.acquired, 1);
+  assert.equal(env.lockState.released, 1);
+});
+
+test('data integrity characterization: saveTechnicianSignature writes into wrong fields when signature columns are reordered', () => {
+  const env = createAppsScriptEnvironment(core);
+  const signatures = env.gos.insertSheet('Firmas_Tecnicos');
+  signatures.appendRow(['Firma', 'Tecnico']);
+  signatures.appendRow(['old-signature', 'Tecnico A']);
+
+  const response = JSON.parse(env.context.doPost({
+    postData: {
+      contents: JSON.stringify({
+        action: 'saveTechnicianSignature',
+        payload: { tecnico: 'Tecnico A', firma: 'new-signature' }
+      })
+    }
+  }).getContent());
+
+  assert.equal(response.status, 'success');
+  assert.equal(signatures.getLastRow(), 3);
+  assert.deepEqual(signatures.rows[1], ['old-signature', 'Tecnico A']);
+  assert.deepEqual(signatures.rows[2], ['Tecnico A', 'new-signature']);
+  assert.equal(env.lockState.acquired, 1);
+  assert.equal(env.lockState.released, 1);
+});
+
+test('data integrity characterization: getTechnicianSignature returns null for an existing signature when columns are reordered', () => {
+  const env = createAppsScriptEnvironment(core);
+  const signatures = env.gos.insertSheet('Firmas_Tecnicos');
+  signatures.appendRow(['Firma', 'Tecnico']);
+  signatures.appendRow(['stored-signature', 'Tecnico A']);
+
+  const response = JSON.parse(env.context.doPost({
+    postData: {
+      contents: JSON.stringify({
+        action: 'getTechnicianSignature',
+        payload: { tecnico: 'Tecnico A' }
+      })
+    }
+  }).getContent());
+
+  assert.equal(response.status, 'success');
+  assert.equal(response.firma, null);
+  assert.equal(signatures.getLastRow(), 2);
+  assert.equal(env.lockState.acquired, 1);
+  assert.equal(env.lockState.released, 1);
+});
