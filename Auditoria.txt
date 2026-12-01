@@ -1547,3 +1547,7 @@ CONSOLIDACIÓN PARCIAL DE TRAZABILIDAD GATE 0 — 2026-12-01
 ================================================================================
 Se consolidan áreas revalidadas durante esta continuidad: Agenda/fechas/capacidad, reportes/métricas/horas extra, portal/QR, recepción OI/OT, cache/session/sector, geolocalización, FSM/notificaciones y efectos laterales. La tabla adenda de matriz refleja la evidencia estática y pruebas pendientes. No se declara Gate 0 cerrado: quedan revisión documental secuencial completa de esta sesión, comparación requisito por requisito de todo el historial, revisión de Beta/tests, contratos de servicios y CATALOG, arquitectura F-33 y evidencias runtime. Sin implementación funcional.
 ================================================================================
+
+
+## Continuación Gate 0 — contratos y matriz de pruebas F-33 (2026-12-01)
+Se convirtió el diseño F-33 en una matriz de pruebas aisladas y gate de liberación, documentada en `matriz_pruebas_F33_Gate0_2026-12-01.md`. Incluye validación previa de definiciones, encabezados/normalización, ID, FK, idempotencia, consumidores posicionales, filtros/estilos, bootstrap/configuración/seeds, inicializador Drive, destino seguro, BackupManager/restauración, locks, recuperación y pruebas de integridad. Se enumeran contratos todavía sin resolución. La matriz es plan de pruebas, no evidencia de ejecución; Gate 0/F-33 permanece bloqueado. No se modificó código funcional ni se realizaron writes en Sheets/Drive.
