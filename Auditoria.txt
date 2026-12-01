@@ -1585,3 +1585,12 @@ Se creó inventario_api_handlers_persistencia_F33_2026-12-01.md tras inspección
 Se amplía el mapa a OI/OT, recepción, usuarios externos, técnicos/sectores, firmas, notificaciones, métricas, disponibilidad, ubicaciones, archivado, Drive y portal. Riesgos: operaciones multi-hoja sin transacción/compensación visible, comandos ejecutados desde getters, CRUD de usuarios en Users externo, operaciones automáticas con side-effects, archivado copia-y-borra, y falta de contratos uniformes de autorización/actor/idempotencia.
 La revisión sigue siendo estática y parcial; no se ejecutaron pruebas ni se validó Apps Script/Sheets/Drive. F-33/Gate 0 continúa BLOQUEADO.
 ================================================================================
+
+
+================================================================================
+REVISIÓN CRÍTICA DE RECEPCIÓN, OI/OT, USUARIOS, BLOQUEOS Y BACKUP (2026-12-01)
+================================================================================
+Creado auditoria_operaciones_criticas_integridad_F33_2026-12-01.md.
+Hallazgos: doPost no muestra autenticación/identidad validada antes del dispatcher; actor recibido por payload en deleteUser/lockSlot; saveVehicleReception puede devolver éxito pese a fallo al actualizar OT; createOT incrementa contador antes de detectar duplicado y compara OI_ID por posición; saveOTDetails no aplica lista blanca de campos; archiveOldOrders copia y elimina sin verificación/compensación; unlockSlot elimina bloqueos sin validar propietario; BackupManager omite tablas y permite éxito parcial.
+El lock global no equivale a transacción ni coordina deployments independientes. No se modificó código funcional ni se ejecutaron pruebas. Hallazgos bloqueantes para Gate 0.
+================================================================================
