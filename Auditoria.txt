@@ -757,3 +757,17 @@ GOS-DATA-55 — OT INEXISTENTE (2026-12-01)
 - handleSaveVehicleReception ignora OT suministrada que no encuentra; persiste recepción y devuelve success sin actualizar OT.
 - Caso confirmado con test runtime en harness aislado; CI pendiente. Gate 0/F-33 sigue bloqueado.
 ================================================================================
+
+
+================================================================================
+CI DATA-55 — RESULTADO (2026-12-01)
+================================================================================
+- Run 46764196357 SUCCESS: 136/136 PASS, 0 FAIL.
+================================================================================
+
+================================================================================
+GOS-DATA-56 — OI DUPLICADA (2026-12-01)
+================================================================================
+- Prueba runtime comprueba que un ID OI duplicado provoca actualización de estado solo en primera fila coincidente al registrar recepción.
+- Test aislado; CI pendiente. Gate 0/F-33 permanece bloqueado.
+================================================================================
