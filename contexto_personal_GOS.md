@@ -560,3 +560,9 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - H-120: archiveOldOrders no es atómico; fallo al copiar deja archivo parcial y retry duplica copias; fallo al borrar deja origen/archivo desalineados y retry vuelve a duplicar.
 - Añadidas dos pruebas runtime mock test-only; no se ha corregido el handler ni se han modificado datos reales.
 - Siguiente: CI y Code Review; luego auditar BackupManager con el mismo criterio de integridad/recuperación.
+
+
+## GOS-DATA-23 — validación completada (2026-12-01)
+- CI 46723600952: 58/58 PASS. Los tests 44 y 45 confirman duplicados tras fallo de append y fallo de delete en archiveOldOrders.
+- Code Review y comparación contra respaldo a75bc6d5ce9f37f63ef3e3c5b0729f863c48470e aprobados; solo dos tests nuevos, sin cambios productivos.
+- GOS-DATA-23 queda caracterizada, no corregida. Continuar con GOS-DATA-24 BackupManager.

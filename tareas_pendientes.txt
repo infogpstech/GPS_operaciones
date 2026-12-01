@@ -2007,3 +2007,15 @@ GOS-DATA-23 — ARCHIVADO NO ATÓMICO DE ÓRDENES (2026-12-01)
 - Alcance: solo caracterización del comportamiento actual; no modificar handler, esquema ni datos reales.
 - Correctivo futuro bajo F-33: clave/ID estable de archivo, verificación de copia, estado de operación/idempotencia y eliminación del origen únicamente tras confirmar persistencia completa; definir recuperación ante fallos.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-23 — RESULTADO CI Y CODE REVIEW (2026-12-01)
+================================================================================
+- Commit de caracterización: eb7342b2046ef4395f2bfae97c6373071ab65e93.
+- Respaldo previo tests/gos/runtime-characterization.test.js: blob a75bc6d5ce9f37f63ef3e3c5b0729f863c48470e.
+- Diff comparado con respaldo: solo se añadieron dos pruebas runtime; no se modificó el handler services/gos/gos-core.js ni el mock compartido.
+- CI run 46723600952: SUCCESS, 58/58 PASS, 0 FAIL, 0 skipped. Los casos nuevos pasaron como pruebas 44 y 45.
+- Code Review aprobado: se revisaron ambos escenarios, los estados de filas y los reintentos; H-120 queda confirmado en el harness mock.
+- No valida Apps Script/Sheets reales ni resuelve la corrección productiva. GOS-DATA-23 queda CARACTERIZADA; el correctivo sigue pendiente F-33.
+================================================================================

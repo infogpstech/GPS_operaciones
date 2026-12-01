@@ -2503,3 +2503,13 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - CI, comparación contra respaldo y Code Review pendientes de esta caracterización.
 - Se corrigió en el expediente anterior la descripción del alcance: 21 archivos frontend y un wrapper de servicio adicional (22 archivos JS/HTML en total).
 - Siguiente: ejecutar npm test por GitHub Actions, revisar logs/diff; si confirma H-120, continuar con GOS-DATA-24 BackupManager (cobertura/fallos parciales).
+
+
+## GOS-DATA-23 — cierre de caracterización (2026-12-01)
+- Commit: eb7342b2046ef4395f2bfae97c6373071ab65e93.
+- Respaldo previo del runtime test: blob a75bc6d5ce9f37f63ef3e3c5b0729f863c48470e; comparación confirmó que el archivo solo recibió dos tests adicionales.
+- CI 46723600952: SUCCESS, 58/58 PASS, 0 FAIL, 0 skipped. Test 44: fallo del segundo append y duplicación tras retry. Test 45: fallo del segundo delete y duplicación tras retry.
+- Code Review manual aprobado para caracterización test-only. No se modificó services/gos/gos-core.js, mock compartido, servicios reales ni datos.
+- H-120 confirmado: archiveOldOrders no ofrece recuperación/idempotencia frente a fallo parcial.
+- GitHub Pages asociado a este commit: build/deployment SUCCESS; no se ejecutó despliegue Apps Script.
+- Siguiente tarea: GOS-DATA-24 — auditar BackupManager, su cobertura 10/28, errores por hoja absorbidos y resultado success con backup parcial; caracterizar fallo/reintento en mocks sin cambiar producción.

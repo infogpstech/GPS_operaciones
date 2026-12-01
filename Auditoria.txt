@@ -2637,3 +2637,16 @@ Riesgos y alcance:
 
 Dictamen: H-120 debe quedar caracterizado por CI antes de continuar. La corrección productiva permanece bloqueada por F-33/SchemaRegistry y no se ha aplicado.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-23 — RESULTADO CI / CODE REVIEW (2026-12-01)
+================================================================================
+- Commit: eb7342b2046ef4395f2bfae97c6373071ab65e93.
+- Respaldo runtime test: blob a75bc6d5ce9f37f63ef3e3c5b0729f863c48470e.
+- Comparación: únicamente dos pruebas añadidas al final de tests/gos/runtime-characterization.test.js; sin cambios en gos-core.js ni mock compartido.
+- CI run 46723600952: SUCCESS, 58/58 PASS, 0 FAIL, 0 skipped. Los dos escenarios nuevos pasaron como pruebas 44 y 45.
+- Code Review aprobado para alcance test-only. H-120 confirmado: fallo durante copia deja archivo parcial; fallo durante borrado deja origen/archivo inconsistentes; el retry duplica registros.
+- Limitación: harness Node/mocks, no demuestra comportamiento de Sheets real ni concurrencia de deployments Apps Script.
+- Dictamen: caracterización IMPLEMENTADA (validación local); correctivo productivo BLOQUEADO por F-33/SchemaRegistry. No se modificaron handlers ni datos reales.
+================================================================================
