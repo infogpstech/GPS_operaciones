@@ -953,3 +953,10 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Documentadas las operaciones Database/FindOrCreate/inicialización/IDs y handlers inspeccionados de órdenes, estados, historial, configuración, asignación y backup.
 - Registrados riesgos de integridad, efectos laterales en getters, relaciones por nombres, historial sin ID y respaldo parcial.
 - Actualizados Auditoria.txt y tareas_pendientes.txt. Sin cambios funcionales ni pruebas runtime.
+
+
+[2026-12-01] Inventario estático del dispatcher y handlers GOS
+- Añadido inventario_api_handlers_persistencia_F33_2026-12-01.md.
+- Localizadas las acciones doPost y 49 funciones handlers/utilidades en gos-core.js; mapeadas tablas y efectos secundarios principales.
+- Registradas tareas de autorización por acción, integridad multi-hoja, idempotencia, separación de comandos/consultas y migración de usuarios externos.
+- Sin cambios funcionales ni pruebas runtime.
