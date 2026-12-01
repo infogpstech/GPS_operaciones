@@ -1982,3 +1982,16 @@ GOS-UI-SEC-01 — DISUASIÓN LIGERA DE CONSOLA E INSPECCIÓN (ETAPA FINAL)
   6. La documentación deja claro que es una barrera disuasoria, no una protección absoluta: DevTools puede abrirse por atajos, menús del navegador, dispositivos externos u otros medios; los recursos enviados al cliente pueden inspeccionarse.
 - No presentar esta tarea como protección garantizada contra extracción de datos o manipulación del navegador. No se debe enviar al frontend información que el usuario no deba recibir.
 ================================================================================
+
+
+================================================================================
+F-33-API-01 — CIERRE DE BÚSQUEDA ESTÁTICA DE ACCIONES SIN CONSUMIDOR (2026-12-01)
+================================================================================
+- [AUDITORÍA ESTÁTICA COMPLETADA; VERIFICACIÓN EXTERNA PENDIENTE] Se buscaron las doce acciones identificadas en 22 archivos JavaScript/HTML del repositorio. No hay referencias literales ni llamadas routeAction directas en esos archivos.
+- Se documentó clasificación individual en auditoria_acciones_sin_consumidor_GOS_F33_2026-12-01.md.
+- Siete acciones realizan escrituras/comandos explícitos; getAgendaConfig puede iniciar bootstrap; tres lecturas pueden crear hojas ausentes; getTechnicalConsultation es cálculo de payload y no consulta CATALOG.
+- No eliminar endpoints por falta de consumidor local. Verificar proyectos/deployments Apps Script y consumidores externos antes de decidir retiro/migración.
+- El criterio previo de F33-API-01 que exigía denegar mutaciones por ausencia de actor/sesión queda sustituido por la política actual de Instrucciones.md. No añadir autenticación, sesión, RBAC ni validación de usuario/rol por petición.
+- Prioridad de integridad para siguiente ciclo: archiveOldOrders (copia/borrado no atómico), generateBackup (10/28 recursos y fallos parciales absorbidos), updateStatistics (reintentos duplican conteos), getAgendaConfig (bootstrap indirecto), y accesos físicos de updateOTConfig/deleteTechnicianSignature.
+- Estado general: Gate 0/F-33 BLOQUEADO; sin cambios productivos ni acceso a Sheets/Drive/deployments reales.
+================================================================================

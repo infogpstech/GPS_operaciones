@@ -94,3 +94,18 @@ F-33 no se libera hasta que: (1) inventario y contratos estén completos; (2) to
 | F33-AUTH-08 | Frontend | localStorage manipulado/sesión expirada | No mostrar sesión como autenticada; limpiar y pedir login | Sí |
 | F33-AUTH-09 | Privacidad | logs contienen password/hash/salt/token | Ningún secreto ni credencial en auditoría/logs | Sí |
 
+
+
+## Revisión de F33-API-01 — acciones sin consumidor frontend (2026-12-01)
+
+La búsqueda estática de las doce acciones sin llamada literal en el frontend se documenta en `auditoria_acciones_sin_consumidor_GOS_F33_2026-12-01.md`. El resultado no permite inferir que no existan consumidores externos ni justifica retirar endpoints.
+
+**Ajuste normativo de aceptación:** esta matriz conserva el objetivo de identificar propietario, contrato, consumidores y efectos de cada acción. Se reemplaza el criterio anterior que exigía denegar mutaciones por ausencia de actor/sesión: la política vigente de `Instrucciones.md` no exige autenticación, sesión, RBAC ni autorización por petición en el servidor. Las pruebas se enfocarán en estructura/tipos de payload, columnas/esquema, propiedad de escritura, integridad, idempotencia, errores y ausencia de escrituras accidentales. No agregar llamadas de autenticación ni validaciones de usuario/rol.
+
+Clasificación estática observada:
+- Escritura/comando explícito: `updateOTConfig`, `deleteTechnicianSignature`, `generateBackup`, `initializeSystem`, `updateStatistics`, `archiveOldOrders`, `updateUserSector`.
+- Consulta nominal con bootstrap/escrituras indirectas: `getAgendaConfig`.
+- Lecturas que pueden crear hojas ausentes por FindOrCreate: `getOTDetails`, `getSavedSignatures`, `getSpecialTravelHistory`.
+- Cálculo sin persistencia en el handler: `getTechnicalConsultation`; la implementación actual deriva capacidades del payload y no consulta CATALOG.
+
+**Pendiente:** verificar consumidores/deployments externos y resolver contratos/propietarios antes de retirar o migrar cualquier acción. Gate 0/F-33 sigue BLOQUEADO.

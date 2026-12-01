@@ -45,19 +45,32 @@ test('baseline: main.js has 106 innerHTML assignment sinks to classify', () => {
   assert.equal(sinks.length, 106);
 });
 
-test('baseline: twelve backend actions have no direct frontend routeAction caller', () => {
-  const actions = [
-    'updateOTConfig', 'deleteTechnicianSignature', 'getOTDetails', 'getSavedSignatures',
-    'getTechnicalConsultation', 'getSpecialTravelHistory', 'generateBackup',
-    'initializeSystem', 'getAgendaConfig', 'updateStatistics', 'archiveOldOrders',
-    'updateUserSector'
-  ];
-  for (const action of actions) {
-    const pattern = new RegExp("routeAction\\(\\s*['\"]GOS_CORE['\"]\\s*,\\s*['\"]" + action + "['\"]");
-    assert.equal(pattern.test(main) || pattern.test(portal), false, action + ' unexpectedly has a direct UI caller; update the inventory');
+const unconsumedActions = [
+  'updateOTConfig', 'deleteTechnicianSignature', 'getOTDetails', 'getSavedSignatures',
+  'getTechnicalConsultation', 'getSpecialTravelHistory', 'generateBackup',
+  'initializeSystem', 'getAgendaConfig', 'updateStatistics', 'archiveOldOrders',
+  'updateUserSector'
+];
+const frontendFiles = [
+  'main.js', 'index.html', 'portal.html', 'Interfaces/HTML/portal.html',
+  'Motores de negocio/agenda.js', 'Motores de negocio/autenticacion.js',
+  'Motores de negocio/busqueda.js', 'Motores de negocio/consultas.js',
+  'Motores de negocio/despachador.js', 'Motores de negocio/planificacion.js',
+  'Motores de negocio/reportes.js', 'Motores de negocio/sincronizacion.js',
+  'Utilidades/api-config.js', 'Utilidades/helpers.js',
+  'Legacy/auth/auth.js', 'Legacy/catalog/catalog.js', 'Legacy/feedback/feedback.js',
+  'Legacy/gpspedia/auth.js', 'Legacy/gpspedia/main.js', 'Legacy/users/users.js',
+  'Legacy/write/write.js'
+];
+const frontendSources = frontendFiles.map(read).join('\\n');
+const unconsumedAudit = read('auditoria_acciones_sin_consumidor_GOS_F33_2026-12-01.md');
+
+test('baseline: twelve backend actions have no literal reference in the scanned frontend tree', () => {
+  for (const action of unconsumedActions) {
+    assert.equal(frontendSources.includes(action), false, action + ' now appears in a frontend file; update the consumer audit');
+    assert.equal(unconsumedAudit.includes('`' + action + '`'), true, action + ' must remain classified in the audit');
   }
 });
-
 test('baseline risk marker: routeAction currently sends only action and payload', () => {
   assert.match(api, /body:\s*JSON\.stringify\(\{\s*action,\s*payload\s*\}\)/);
   assert.doesNotMatch(api, /sessionContext|signedContext|authContext/);

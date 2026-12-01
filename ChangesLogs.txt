@@ -1378,3 +1378,10 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Registrada medida disuasoria de consola y opción contextual Inspeccionar, sin bloquear el menú contextual completo.
 - Añadidos límites técnicos y criterios para no afectar copiar/pegar, selección, accesibilidad ni rendimiento.
 - Solo documentación y planificación; sin cambios de código ni CI. La implementación queda pospuesta hasta la última etapa.
+
+
+## [2026-12-01] — F-33-API-01: doce acciones sin consumidor frontend
+- Búsqueda literal completada en 22 archivos JS/HTML; ninguna de las doce acciones aparece en frontend versionado.
+- Se clasificaron siete comandos/escrituras, una consulta que ejecuta bootstrap, tres lecturas con posible creación de hoja y un cálculo derivado del payload.
+- Se registraron riesgos de archivado no atómico, backup parcial, bootstrap/semillas, estadísticas no idempotentes, índices físicos y proyección amplia de OT.
+- Se amplió el test estático y la matriz F-33; sin cambios productivos ni acceso a datos reales.

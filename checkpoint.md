@@ -2481,3 +2481,15 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Creada tarea GOS-UI-SEC-01 en tareas_pendientes.txt con criterios de aceptación y pruebas escritorio/móvil.
 - No se modificó código; no se ejecutó CI. Se preserva el orden: primero Gate 0/F-33 e integridad de datos, esta tarea queda reservada para la última etapa.
 - Siguiente paso vigente: continuar Gate 0/F-33 desde la matriz handler/persistencia y el contrato de propiedad/esquema; no implementar aún el bloqueo del navegador.
+
+
+## 2026-12-01 — F-33-API-01: búsqueda estática de doce acciones sin consumidor
+- HEAD de partida: 13d8f1eebda9cc482a77c2da7bb93a1f16f629ba; rama v1_work. main verificada en be1d051e85f2eb296171e88a5b08a6b9144b5dec, sin cambios.
+- Releídos Instrucciones.md, README.MD, tareas_pendientes.txt, checkpoint.md, Auditoria.txt, Instrucciones.txt, pruebas_beta.md, plan, matrices F-33, arquitectura de servicios, plantilla de investigación y contexto.
+- Revisión del dispatcher confirma 50 acciones únicas.
+- Búsqueda estática en 22 archivos JS/HTML no encontró referencias literales a las doce acciones: updateOTConfig, deleteTechnicianSignature, getOTDetails, getSavedSignatures, getTechnicalConsultation, getSpecialTravelHistory, generateBackup, initializeSystem, getAgendaConfig, updateStatistics, archiveOldOrders y updateUserSector.
+- Clasificadas: siete escrituras/comandos explícitos; getAgendaConfig con bootstrap indirecto; tres lecturas con posible creación de hoja; getTechnicalConsultation cálculo de payload sin consulta CATALOG.
+- Se documentan riesgos concretos de archivado, respaldo parcial, seeds, escritura por índice fijo, idempotencia y proyección completa de OT.
+- Se amplía el test estático para revisar los 21 archivos frontend/versionados inspeccionados y exigir que las doce acciones estén en el expediente de auditoría.
+- No se cambió código productivo ni se consultaron/modificaron Sheets, Drive o deployments. Gate 0/F-33 permanece BLOQUEADO.
+- Siguiente paso: auditar archiveOldOrders en harness aislado (fallo de append/copia parcial/reintento), sin modificar backend productivo; luego continuar con BackupManager y updateStatistics.

@@ -547,3 +547,10 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Preferencia: solución simple, frontend y sin verificaciones pesadas ni llamadas adicionales.
 - Explicar siempre la limitación: el sitio no puede impedir de forma fiable DevTools ni la inspección de recursos entregados al navegador. Tratarla como disuasión casual, no como protección absoluta.
 - No implementar todavía; primero completar y estabilizar las etapas principales de GOS/Gate 0/F-33.
+
+
+## F-33-API-01 — acciones sin consumidor frontend (2026-12-01)
+- Se confirmó que 12 acciones del dispatcher no tienen referencias literales en 22 archivos JS/HTML revisados; no implica que no existan clientes externos o deployments no versionados.
+- Siete acciones escriben datos/Drive; getAgendaConfig puede ejecutar bootstrap; tres lecturas pueden crear hojas faltantes por FindOrCreate; getTechnicalConsultation calcula desde payload y no consulta CATALOG.
+- Priorizar integridad de archiveOldOrders, BackupManager, updateStatistics y separación query/command. No retirar acciones hasta verificar consumidores externos.
+- La política vigente descarta autenticación/sesión/RBAC de servidor como prerrequisito; no reintroducir esos criterios al diseñar pruebas. Centrarse en esquema, propiedad de escritura, payload técnico, idempotencia, recuperación y latencia.

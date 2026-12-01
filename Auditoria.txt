@@ -2560,3 +2560,40 @@ Plan:
 
 Alcance de esta actividad: solo documentación y planificación. No se modificó código frontend/backend, servicios, endpoints ni datos. No se ejecutó CI porque no hay cambio funcional. Code Review documental y comparación contra blobs previos se realizarán antes del commit.
 ================================================================================
+
+
+================================================================================
+AUDITORÍA — F-33-API-01 / ACCIONES SIN CONSUMIDOR FRONTEND (2026-12-01)
+================================================================================
+Solicitud de continuidad: «continua».
+Objetivo: continuar la subtarea ya registrada de rastrear consumidores frontend para las doce acciones del dispatcher sin llamada literal localizada en main.js.
+
+Método:
+- Verificación de HEAD y rama de trabajo.
+- Inspección del switch doPost y extracción de sus 50 acciones únicas.
+- Búsqueda literal de las doce acciones en 22 archivos JavaScript/HTML del árbol: interfaz principal, portal, motores, utilidades y módulos Legacy.
+- Lectura de handlers y auxiliares relevantes en services/gos/gos-core.js.
+- Comparación con inventario API, matriz handler/persistencia, matriz de pruebas y norma vigente.
+
+Resultado:
+- Ninguna de las doce acciones aparece literalmente en los 22 archivos revisados ni se encontró llamada directa routeAction('GOS_CORE', acción).
+- Esto no prueba ausencia de consumidores externos, integraciones dinámicas o deployments Apps Script no versionados.
+- 7 acciones ejecutan escrituras/comandos explícitos: updateOTConfig, deleteTechnicianSignature, generateBackup, initializeSystem, updateStatistics, archiveOldOrders y updateUserSector.
+- getAgendaConfig parece consulta, pero llama handleGetSystemConfig y puede inicializar/sembrar hojas.
+- getOTDetails, getSavedSignatures y getSpecialTravelHistory son lecturas, aunque FindOrCreate puede crear recursos faltantes.
+- getTechnicalConsultation es cálculo basado en payload; no consulta GPSpedia/CATALOG.
+- Se identifican defectos: archiveOldOrders borra origen después de append sin verificar copia; BackupManager cubre 10/28 recursos y absorbe errores por tabla; updateStatistics no es idempotente; updateOTConfig usa posiciones físicas; deleteTechnicianSignature usa primera columna por posición; getOTDetails devuelve todas las columnas.
+
+Dependencias y alcance:
+- Se conserva F-33/SchemaRegistry como puerta de corrección productiva.
+- No se modifican handlers ni datos reales.
+- La ausencia de consumidor UI no autoriza eliminar endpoints hasta verificar clientes externos/deployments.
+- El criterio previo F33-API-01 de exigir actor/sesión/RBAC servidor queda sustituido por la política de seguridad básica de Instrucciones.md. No introducir autenticación ni llamadas adicionales; las pruebas se centran en integridad de datos, contratos técnicos, ownership, idempotencia y errores.
+
+Cambios previstos:
+- Nuevo expediente auditoria_acciones_sin_consumidor_GOS_F33_2026-12-01.md.
+- Ampliación de la matriz de pruebas F-33.
+- Ampliación del test estático para cubrir los 21 archivos frontend/versionados inspeccionados y asegurar trazabilidad de las doce acciones.
+- Actualización de tareas, checkpoint, contexto y changelog.
+- Sin cambios productivos; CI pendiente de ejecución automática al publicar commit.
+================================================================================
