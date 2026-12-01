@@ -277,3 +277,9 @@ Registro: continuar la revisión runtime de cardinalidad y consistencia entre re
 - BigInt en datos de recepción provoca fallo JSON.stringify después de reservar ID REC; contador incrementado sin fila persistida.
 - Test 0dd3a9c74b00892219b103cde66eb5d477b0faae; auditoría 513776b08ccfa76ae51b873bdfea75a058bc8d04; CI 46765234748 SUCCESS, 140/140.
 - Continuar automáticamente con DATA-60. Mantener Gate 0/F-33 y no realizar escrituras reales ni Beta hasta completar implementación.
+
+
+## Continuidad GOS-DATA-60 (2026-12-01)
+- Test inicial 184252bda9233f6953ba5fd3a60d49109fb9a9a5; CI 46765363623 falló por assert de filas (la hoja vacía del mock devuelve 0). Ajuste de test: 3736649223233b22834ec81b518cd9da8e4f47a4.
+- CI final 46765455502 SUCCESS, 141/141 PASS. Expediente c5dd27121393c7e593caf3f2f84571c35f395c17.
+- Continuar con DATA-61. Mantener Gate 0/F-33; nada de operaciones reales ni Beta antes de completar implementación.
