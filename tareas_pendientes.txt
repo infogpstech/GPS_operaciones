@@ -2840,3 +2840,12 @@ GOS-DATA-48 — SECTORES/USUARIOS
 - Caracteriza ambigüedad por usernames duplicados normalizados, estado inactivo, username vacío y posiciones físicas de columnas en lógica de eliminación.
 - Revisión estática de handlers en rama v1_work; CI sin confirmación. No se alteró producción.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-49 — CONSULTA OT / HISTORIAL
+================================================================================
+- Commit 6807300176ce98a7252fd4cf269ccc2cd62097d3 añade tests/gos/data49-history-ot-selector-contract.test.js.
+- Hallazgos: handleGetOTDetails selecciona primer registro que cumpla OT u OI; handleGetVehicleHistory sobrescribe las fotos previas al repetir OrdenID.
+- Casos sintéticos cubren selector exacto, OI ambiguo, contradicción, ID duplicado y varias recepciones. CI pendiente.
+================================================================================
