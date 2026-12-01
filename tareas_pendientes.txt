@@ -2857,3 +2857,11 @@ GOS-DATA-50 — COLISIONES DE ID OT
 - Commit ce0c870e805790b2a3272daab88c1878c13c2470 añade tests/gos/data50-ot-identifier-collision-contract.test.js.
 - Se caracteriza la falta de chequeo de duplicado manual y colisión potencial del contador automático desfasado frente a filas existentes. No se implementa cambio productivo; CI pendiente.
 ================================================================================
+
+
+================================================================================
+DATA-48 — AJUSTE DE HELPER TRAS EJECUCIÓN CI
+================================================================================
+- Commit 35f4c7011d81f3399145df5ee72e5a87d1d9b871 corrige el retorno del helper de sector para mantener {status,...}; no se debilitó la prueba.
+- Workflow identificado: .github/workflows/gos-static-audit.yml ejecuta npm test con Node 22. Los runs anteriores fallaron por dos tests DATA-48; se consultará el run disparado por esta corrección.
+================================================================================
