@@ -1706,3 +1706,11 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - Registrados H-109 a H-116/GOS-RV-087 a GOS-RV-094: ausencia de guard central, cambio de contraseña sin currentPassword obligatorio, escritura OT sin allowlist, agenda/indisponibilidad con datos de payload, firmas sin ownership, métricas e historial sin alcance, división de ubicación manipulable y reasignación/configuración sin autorización visible.
 - No hubo cambios funcionales, pruebas mock, Code Review, comparación de código contra respaldo ni despliegues. Gate 0/F-33 sigue BLOQUEADO.
 - Siguiente: cerrar inventario de acciones del dispatcher y construir matriz RBAC acción-recurso-rol-sector con criterios de rechazo; después diseñar harness local/mock para ejecutar casos negativos sin tocar Apps Script desplegado.
+
+
+
+## Continuidad — matriz RBAC preliminar (2026-12-01)
+- Revisada la política RBAC resuelta previamente y la arquitectura de ocho servicios; creada matriz_RBAC_accion_recurso_GOS_2026-12-01.md.
+- La matriz define perfiles de referencia, permisos atómicos, deny-by-default, reglas de alcance y pruebas locales propuestas. Los permisos no resueltos permanecen condicionados; ocho decisiones de negocio requieren validación histórica antes de codificarse.
+- Sin cambios funcionales, sin pruebas ejecutadas, sin despliegues. Gate 0/F-33 permanece BLOQUEADO.
+- Siguiente: contrastar los permisos condicionados con requisitos históricos y cerrar el inventario completo de acciones del dispatcher; preparar harness mock para autorización y pruebas negativas.
