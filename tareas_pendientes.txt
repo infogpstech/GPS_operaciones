@@ -1522,3 +1522,14 @@ Dependencia: cierre de inventario F-33 y pruebas aisladas; no iniciar implementa
 - [IMPLEMENTADA — NORMA DOCUMENTAL] No detener tareas por fallos de GitHub Actions/CLI/Node.js: diagnosticar y buscar métodos alternos seguros sin debilitar controles. Si no hay alternativa, documentar el bloqueo y continuar partes independientes.
 - [PENDIENTE] Aplicar esta clasificación al revisar individualmente el estado de las tareas históricas; no convertir estados anteriores en implementados sin evidencia verificable.
 - [PENDIENTE] Detallar y ejecutar los casos BETA-GOS-001 a BETA-GOS-009 cuando Gate 0, aislamiento y precondiciones estén aprobados.
+
+
+[ SEGURIDAD DE DATOS Y RENDERIZADO — AUDITORÍA 2026-12-01 ]
+- [BLOQUEANTE] H-104/GOS-RV-082: aplicar autorización y filtro sectorial en backend para getOrders; revisar agenda e IndexedDB para impedir exposición/caché cruzada.
+- [BLOQUEANTE] H-105/GOS-RV-083: definir y aplicar alcance por rol/sector en getTechnicians, getClients y otros listados; minimizar campos expuestos.
+- [ALTA/BLOQUEANTE SEGÚN ORIGEN] H-106/GOS-RV-084: clasificar los 109 sinks innerHTML de main.js y reemplazar interpolaciones no confiables por DOM APIs y listeners seguros; crear pruebas XSS locales.
+- [BLOQUEANTE] H-107/GOS-RV-085: reemplazar autoridad de sesión en localStorage/AppState por sesión GOS validada en backend; derivar actor/rol/sector en servidor.
+- [ALTA] H-108/GOS-RV-086: filtrar ubicaciones guardadas por división en backend y validar división del actor al guardar/consultar.
+- [PENDIENTE] Corregir/validar algoritmo getOptimalTechnicianForJob: score calculado no se usa para elegir; fallback puede asignar técnico no elegible.
+- [PENDIENTE] Revisar ConsultasEngine: distinguir ausencia de dato de una capacidad confirmada como “No”.
+Dependencia: cierre de Gate 0, matriz RBAC y sesión GOS; pruebas mock previas a toda prueba Beta de Apps Script.
