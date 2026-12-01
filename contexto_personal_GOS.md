@@ -104,3 +104,11 @@ Archivos inspeccionados: `main.js` y `services/gos/gos-core.js`.
 - Commits añadidos: 0574510 (mapa de consumidores), 2c1eb65 (checkpoint), a4796dc (H-103), ee51945 (checkpoint), 2253ead (GOS-RV-081), d15148d (checkpoint).
 - Se leyó completamente Instrucciones.md (448 líneas). El resto del protocolo documental debe completarse de forma secuencial: README.MD, checkpoint, plan, tareas, Auditoria, Instrucciones.txt, arquitectura, ChangesLogs y expedientes específicos. No afirmar que la auditoría documental inicial está cerrada hasta completar esa lectura.
 - Siguiente paso: continuar el protocolo documental desde README.MD y luego cerrar inventario de RBAC/acciones y consumidores; revisar específicamente GOS-RV-081/H-103, F-33 y las tareas históricas relacionadas. No iniciar código funcional.
+
+
+## Continuidad adicional — revalidación documental F-33 (2026-12-01)
+- Se reconsultaron plan, tareas, auditoría, instrucciones históricas, arquitectura, matrices FSM/trazabilidad, investigación FSM, preparación F-33, auditoría integral y esquema declarativo.
+- Confirmados como bloqueos ya registrados: discrepancia del destino Spreadsheet; configuración runtime no verificada; esquema disperso/incompleto; FindOrCreate no reparador; bootstrap parcial; normalización insuficiente de headers; IDs no validados contra tabla; locks potencialmente anidados; BackupManager pendiente de cobertura/restauración.
+- Se documentó precisión de estos bloqueos en Auditoria.txt; no se generó ticket duplicado.
+- Commit b46692ca78adea80bdb2e0507b0611b5ce73aeae (auditoría) y 4df79aa830428c9c820c50e1ede0371e6c61b634 (checkpoint).
+- Próximo: continuar Gate 0 con revalidación histórica y consumidores, pruebas disponibles y tareas vinculadas; F-33 sigue bloqueado.
