@@ -414,3 +414,11 @@
 ## DATA-48 — corrección guiada por CI (2026-12-01)
 - El workflow real `GOS static audit` se localizó en `.github/workflows/gos-static-audit.yml`. Runs previos mostraron 2 fallos en DATA-48 (resultado del helper devolvía string, mientras los tests consumían objeto status).
 - Corregido helper sin tocar assertions: commit 35f4c7011d81f3399145df5ee72e5a87d1d9b871. Se espera ejecución de CI del nuevo commit para confirmar.
+
+
+## GOS-DATA-51 — colisiones OT confirmadas en runtime mock (2026-12-01)
+- DATA-48: CI 46763024233 SUCCESS tras corregir helper; no se tocaron assertions. DATA-49/50 runs fallidos se ejecutaron sobre commits anteriores a esa corrección y fallaron por el mismo defecto DATA-48; no atribuirlos a DATA-49/50. La rama actual ya contiene la corrección.
+- Inspección runtime de handleCreateOT con harness Apps Script aislado confirma que contador automático desfasado o base no numérica (fallback 1000) puede insertar una segunda OT con ID duplicado perteneciente a otra OI.
+- Añadidos tests/gos/data51-ot-runtime-collision.test.js y auditoria_identificadores_OT_runtime_GOS_DATA51_2026-12-01.md. Commits: 96be8f7cc1feaef785ff877382ac8045da116c25 y 17c3df65948754491ba38453c69a38d5b8f41114.
+- Solo caracterización runtime mock; sin cambios productivos, datos reales, Google Sheets/Drive o deployments. CI DATA-51 pendiente.
+- Gate 0/F-33 continúa bloqueado. Próximo: revisar CI, corregir fallos reales sin debilitar asserts y continuar con la siguiente integridad referencial de OT/recepción.
