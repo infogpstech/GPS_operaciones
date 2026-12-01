@@ -331,3 +331,6 @@
 
 
 [2026-12-01] GOS-DATA-58: añadido test runtime de campos obligatorios whitespace-only y expediente de auditoría. CI 46765094969 SUCCESS. Sin cambios productivos ni integración con servicios reales.
+
+
+[2026-12-01] GOS-DATA-59: test de fallo de serialización BigInt y efecto parcial del contador REC. CI 46765234748 SUCCESS (140/140). Sin cambios productivos.
