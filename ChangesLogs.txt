@@ -53,3 +53,11 @@
 ## [2026-12-01] — GOS-DATA-29 / normalización de assert
 - CI 46728783694 detectó incompatibilidad de prototipos cross-context en deepEqual, con valores esperados y reales idénticos.
 - Normalizada la respuesta VM a JSON antes de comparar; sin cambios productivos. Repetir CI.
+
+
+
+## [2026-12-01] — GOS-DATA-29 cerrado / H-126
+- CI final 46728975816: 76/76 PASS; GitHub Pages 46728972961: SUCCESS.
+- Code Review aprobado; siete tests mock cubren handlers de usuario/credenciales y relación sectorial. Sin cambios productivos.
+- H-126 caracterizado; corrección de fuente Users y migración Auth/Admin permanecen pendientes F-33/GOS-RV-045.
+- Siguiente auditoría: GOS-DATA-30 (Historial_Estados / Reporte_Horas_Extras).

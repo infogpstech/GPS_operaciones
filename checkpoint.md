@@ -74,3 +74,11 @@
 - Segundo CI falló solo por deepEqual entre objeto VM y objeto Node: estructura y valores coincidían, pero los prototipos son distintos.
 - Normalizada la salida mediante JSON antes de comparar; se corrigió el nombre del test para reflejar el mapeo incorrecto.
 - Respaldo previo runtime test: d54534ce7e55a7aa5dcf8304111195ca2aa1a317. CI/Review pendientes.
+
+
+## GOS-DATA-29 — H-126 cerrado (2026-12-01)
+- CI final 46728975816: 76/76 PASS, 0 FAIL, 0 skipped. GitHub Pages build/deploy 46728972961: SUCCESS.
+- Code Review y comparación manual aprobados; siete pruebas nuevas caracterizan Users externo, índices físicos, ID por conteo y Usuarios_Sectores. Solo tests y documentación.
+- Los dos CI fallidos intermedios se debieron a expectativa errónea de lista vacía y a deepEqual entre contextos VM/Node; ambos quedaron corregidos y documentados.
+- No se modificó producción ni se desplegó Apps Script. H-126 queda caracterizado, no corregido.
+- Siguiente: GOS-DATA-30 — Historial_Estados y Reporte_Horas_Extras: accesos posicionales y escritura secundaria desde getOvertimeReport.

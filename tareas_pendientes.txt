@@ -2313,3 +2313,45 @@ GOS-DATA-29 — SEGUNDA CORRECCIÓN DE EXPECTATIVA (2026-12-01)
 - Respaldo previo del test: d54534ce7e55a7aa5dcf8304111195ca2aa1a317.
 - Repetir CI y Code Review completos; producción permanece intacta.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-29 — CIERRE DE CARACTERIZACIÓN H-126 (2026-12-01)
+================================================================================
+- Commit final de pruebas: 4df5b55250f5adae88fe5820e9e68036b35a08ec. El alcance de caracterización contiene siete pruebas nuevas para getUserRole, getUsersList, createUser, updateUser, deleteUser, verifyPassword y changePassword, más la relación Usuarios_Sectores.
+- Respaldo del runtime test antes de la serie H-126: f7b0b9ca4dc8b6bd113db143377fe323a7c9248c. Se revisaron los diffs de pruebas y registros; no se modificó services/gos/gos-core.js ni el harness compartido.
+- CI final 46728975816: SUCCESS, 76/76 PASS, 0 FAIL, 0 skipped. Los fallos previos 46728567441 (75/76) y 46728783694 (75/76) fueron expectativas/asserts de prueba; se documentaron y corrigieron. No se alteró el comportamiento productivo.
+- GitHub Pages build/deploy 46728972961: SUCCESS.
+- Code Review manual final: APROBADO para alcance test-only. Se verificó que la prueba de getUsersList refleja el objeto mal mapeado y normaliza la salida del contexto VM para comparar valores.
+- H-126 queda CARACTERIZADO Y VALIDADO LOCALMENTE, no corregido. La dependencia externa Users, el mapeo posicional, los IDs por conteo de filas y el desacople Auth/Admin continúan pendientes de F-33/GOS-RV-045. No hubo despliegue Apps Script ni acceso a Sheets/Drive reales.
+================================================================================
+
+
+================================================================================
+GOS-DATA-30 — AUDITORÍA DE HISTORIAL DE ESTADOS Y REPORTE DE HORAS EXTRAS (2026-12-01)
+================================================================================
+Estado: AUDITORÍA INICIAL Y CONVERSIÓN A TAREA; CARACTERIZACIÓN TEST-ONLY PENDIENTE.
+Prioridad: ALTA dentro de F-33, por dependencia de columnas físicas y efectos de escritura en una acción de consulta.
+
+Hallazgo preliminar H-127:
+- handleGetOvertimeReport usa getHeaderMap para Ordenes, pero lee Historial_Estados mediante posiciones fijas: row[2] para OrdenID, row[0] para Fecha, row[1] para Hora y row[4] para Estado Nuevo.
+- El contrato declarado de Historial_Estados es Fecha, Hora, OrdenID, Estado Anterior, Estado Nuevo, Usuario y Observaciones. Reordenar columnas puede alterar identificación de orden, fechas, horas y estados usados para calcular horas extras.
+- La acción también inspecciona Reporte_Horas_Extras por rData[j][0] y añade filas en orden físico fijo. Una hoja reordenada puede impedir detectar el mes existente o escribir campos en columnas equivocadas.
+- handleGetOvertimeReport es una consulta con efecto secundario: además de calcular el reporte, persiste filas en Reporte_Horas_Extras. La separación query/command forma parte del plan F-33.
+- Otras funciones del bloque historial (checkAndUpdateJobDelays) también consultan índices fijos en Historial_Estados; deben inventariarse como consumidores relacionados antes de ampliar alcance.
+
+Objetivo:
+Caracterizar mediante mocks el efecto de reordenar columnas en Historial_Estados y Reporte_Horas_Extras, y verificar si la acción devuelve cálculos incorrectos o persiste duplicados/campos desplazados. No corregir handlers productivos en esta etapa.
+
+Restricciones:
+- Test-only; no modificar código de producción ni realizar escrituras reales.
+- No ampliar a cambios de FSM, reglas de jornada o política de horas extras.
+- No asumir que una ejecución local valida zona horaria o datos reales; usar fechas sintéticas deterministas.
+- No cambiar el contrato funcional del reporte ni convertir la consulta en command sin tarea aprobada.
+
+Criterios de aceptación de la caracterización:
+1. Prueba de Historial_Estados con encabezados reordenados que evidencie el mapeo posicional actual.
+2. Prueba de Reporte_Horas_Extras reordenada que compruebe detección de mes y escritura de columnas.
+3. Inspección de consumidores adicionales del historial y documentación de dependencias.
+4. CI, comparación contra respaldo y Code Review aprobados; sin cambios productivos.
+================================================================================

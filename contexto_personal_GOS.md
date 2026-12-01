@@ -56,3 +56,10 @@
 ## GOS-DATA-29 — normalización de comparación
 - Segundo CI detectó diferencia de prototipos VM/Node en deepEqual, no de contenido. Test normalizado a JSON y renombrado para reflejar campos mal etiquetados.
 - Respaldo runtime test previo: d54534ce7e55a7aa5dcf8304111195ca2aa1a317. Sin cambios productivos.
+
+
+
+## GOS-DATA-29 — cierre H-126 (2026-12-01)
+- CI final 46728975816: 76/76 PASS; GitHub Pages 46728972961 SUCCESS. Code Review aprobado.
+- Siete pruebas nuevas caracterizan handlers Users/credenciales y Usuarios_Sectores. Sin cambios productivos ni datos reales.
+- H-126 validado localmente, no corregido. Próxima tarea: GOS-DATA-30 sobre índices físicos en Historial_Estados y Reporte_Horas_Extras.
