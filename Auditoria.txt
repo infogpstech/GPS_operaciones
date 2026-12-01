@@ -1647,3 +1647,30 @@ MATRIZ PRELIMINAR RBAC POR ACCIÓN Y RECURSO (2026-12-01)
 ================================================================================
 Creado matriz_RBAC_accion_recurso_GOS_2026-12-01.md a partir de la política RBAC resuelta en investigacion_RBAC_usuarios_GOS_2026-11-30.md y los handlers auditados. Se establecen principios deny-by-default, sesión/actor confiables, alcance backend, permisos atómicos y una matriz preliminar de Técnico, Despachador, Jefe de división, Admin/Desarrollador y Portal. Los permisos condicionados no se habilitan hasta validar requisitos históricos. Ocho puntos de negocio quedan pendientes de confirmación. No se implementa código ni se declara Gate 0 cerrado.
 ================================================================================
+
+
+================================================================================
+AUDITORÍA DE CLASIFICACIÓN CONTEXTUAL XSS Y CONCILIACIÓN DE CONTRATOS API (2026-12-01)
+================================================================================
+Se creó `auditoria_clasificacion_sinks_XSS_GOS_2026-12-01.md` tras inspeccionar estáticamente `main.js` y `Interfaces/HTML/portal.html`.
+
+Evidencia y conciliación:
+- `main.js` contiene 6,398 líneas y 106 asignaciones a `.innerHTML`. El valor de 109 indicado en una entrada de tareas anterior no coincide con el conteo reproducible del archivo actual; se corrige el recuento a 106 sin borrar el historial.
+- Los sinks se clasificaron por origen y contexto: catálogo CATALOG, clientes, técnicos, agenda, órdenes, historial, autocomplete, reportes, administración, configuración, recepción, tickets, errores y notificaciones.
+- No se declara que los 106 sinks sean vulnerables. Se separan plantillas/estados constantes de superficies que interpolan datos backend, entradas del usuario, datos de catálogo, atributos de URL/imagen o errores.
+- En `Interfaces/HTML/portal.html`, `renderError` y `renderPortal` interpolan mensajes y datos recibidos del backend en `innerHTML`; el carrusel también incorpora etiquetas y datos de imagen en texto/atributos sin escape contextual visible. Se confirma riesgo XSS en el patrón de renderizado, sujeto a controlabilidad de los datos.
+- La corrección futura debe usar DOM APIs/textContent, allowlists para `src`/`href`, validación MIME/origen, y listeners en lugar de handlers inline. Se requieren pruebas negativas sintéticas y regresiones UI.
+
+Conciliación del dispatcher:
+- Se localizaron 50 acciones en el switch de `doPost`.
+- En `main.js` hay 62 llamadas `routeAction` y 40 pares servicio/acción únicos: 38 GOS_CORE, AUTH/login y CATALOG/getCatalogData.
+- Ninguna acción GOS_CORE invocada literalmente desde `main.js` carece de handler en el switch.
+- Doce acciones del dispatcher no tienen invocación literal en `main.js`: updateOTConfig, deleteTechnicianSignature, getOTDetails, getSavedSignatures, getTechnicalConsultation, getSpecialTravelHistory, generateBackup, initializeSystem, getAgendaConfig, updateStatistics, archiveOldOrders y updateUserSector. Esto no prueba que sean huérfanas; falta rastrear otros HTML, módulos y consumidores.
+- AUTH/login permanece como dependencia activa heredada, en conflicto con la regla CATALOG-only; ya está registrado como bloqueo de independencia y no se duplica el hallazgo.
+
+Estado:
+- Auditoría estática/documental completada para los archivos indicados.
+- No se modificó código funcional; no se ejecutaron pruebas de navegador, mocks, llamadas API, Apps Script, Sheets/Drive ni despliegues.
+- H-106/GOS-RV-084 y GOS-RV-004 se amplían con la clasificación; no se crea un ticket XSS duplicado.
+- Gate 0/F-33 continúa BLOQUEADO.
+================================================================================
