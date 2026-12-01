@@ -178,3 +178,13 @@ La relectura de gos-core.js (con patrones de operaciones Sheets) confirma riesgo
 
 ## Referencia de catálogo CRUD F-33 (2026-12-01)
 Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parcial de persistencia, operaciones observadas, riesgos CRUD, discrepancias de inicializador y conciliación pendiente. No es esquema definitivo ni prueba; se requiere recorrer API/handlers y archivos restantes.
+
+
+## Continuidad de sesión — 2026-12-01 (auditoría de sinks y contratos)
+- Rama: `v1_work`; HEAD inicial verificado: `32a3d6874378c2698dd6825122f5659ff08ca280`; base `main`: `be1d051e85f2eb296171e88a5b08a6b9144b5dec`.
+- Commit de auditoría contextual XSS: `7c486eae86d16f985cb83b8b2958764f1e44c117`; checkpoint registrado en `e678a4d5d181810f70a3b5f58f39cbeb05c90d89`.
+- Recuento estático actualizado de `main.js`: 6,398 líneas y 106 sinks `.innerHTML`. La cifra anterior de 109 en tareas se documenta como discrepancia corregida, sin borrar el historial.
+- Portal público: interpolación directa de datos de backend en `innerHTML` y atributos `src`; riesgo XSS confirmado como patrón. Main.js tiene superficies dinámicas en consultas, tablas, agenda, órdenes, autocomplete, administración, recepción, tickets, errores y notificaciones; no se clasifican todos los 106 como vulnerables.
+- Dispatcher: 50 acciones; 62 llamadas routeAction en main.js; 40 pares servicio/acción (38 GOS_CORE, AUTH/login, CATALOG/getCatalogData). No hay acciones GOS_CORE invocadas por main sin handler. Doce acciones no tienen llamada literal en main.js y deben rastrearse en otros consumidores.
+- Se creó `auditoria_clasificacion_sinks_XSS_GOS_2026-12-01.md`. Sin cambios funcionales, pruebas de navegador, mocks, endpoints, Apps Script ni despliegues.
+- Próximo paso: registrar clasificación en Auditoria/tareas/ChangesLogs, registrar el prompt de continuidad, completar rastreo de consumidores API en archivos restantes y continuar revalidación Gate 0. F-33 sigue bloqueado.
