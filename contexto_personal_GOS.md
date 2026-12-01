@@ -161,3 +161,8 @@ Archivos inspeccionados: `main.js` y `services/gos/gos-core.js`.
 - Matriz trazabilidad ampliada para las áreas revalidadas de la sesión; hallazgos y tests vinculados, sin duplicar.
 - Gate 0 continúa abierto: protocolo documental completo y auditoría de todo historial/Beta aún pendientes; F-33 bloqueado.
 - Siguiente: completar lectura secuencial, cotejo histórico exhaustivo y pruebas de cobertura/contratos antes de implementación.
+
+
+## Continuidad GOS — 2026-12-01
+- En Gate 0 se elaboró una matriz de pruebas previa a F-33, que incluye esquema declarativo, normalización/colisiones, IDs, relaciones, idempotencia, consumidores heredados, estilo/filtros, bootstrap, seeds, inicializador de Drive, BackupManager, locks y recuperación.
+- La matriz es una planificación verificable; no equivale a pruebas ejecutadas ni habilita escrituras reales. Gate 0 permanece abierto y la rama `main` debe mantenerse intacta.
