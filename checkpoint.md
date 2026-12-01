@@ -526,3 +526,10 @@
 - Auditoría de handleSaveVehicleReception, handleUpdateOrderStatus, logToSheet y doPost: logToSheet absorbe errores; el handler no comprueba resultado de logging y puede responder success tras persistencia sin registro de auditoría.
 - Expediente: auditoria_recepcion_auditoria_fallo_GOS_DATA61_2026-12-01.md. Solo auditoría/documentación en este commit; test runtime siguiente.
 - Backup: blobs originales registrados en el expediente; historial Git preserva el estado previo. Gate 0/F-33 sigue bloqueado; Beta no ejecutada.
+
+
+## GOS-DATA-61 — prueba runtime añadida (2026-12-01)
+- Commit previo de auditoría: b21f854f277fb9869fb386e6678c8cb68d88b0b4.
+- Test añadido: tests/gos/data61-reception-audit-failure-runtime.test.js. Ejecuta doPost y handler reales en VM aislada con fallo localizado en appendRow de Auditoria.
+- Assertions: respuesta JSON success, ID corresponde a fila, recepción guardada, OI actualizada, auditoría sin fila, error de logging registrado y LockService liberado.
+- Solo test nuevo y documentación; core productivo y mocks compartidos intactos. CI pendiente; siguiente: verificar CI, revisar diff/Code Review y cerrar DATA-61 con evidencia real.

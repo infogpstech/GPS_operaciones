@@ -341,3 +341,7 @@
 
 [2026-12-01] — GOS-DATA-61 auditoría inicial
 - Auditoría de handleSaveVehicleReception/logToSheet/doPost: el logger absorbe el fallo de appendRow en Auditoria y el handler puede retornar success aunque no exista el evento de auditoría. Se documenta caracterización test-only; no se modifica producción.
+
+
+[2026-12-01] — GOS-DATA-61 caracterización runtime
+- Añadida prueba doPost para fallo de appendRow en Auditoria tras persistencia de recepción. Comprueba respuesta success, fila y estado OI persistidos, ausencia del evento de auditoría y captura del error. Sin cambios productivos ni mocks compartidos; CI pendiente.

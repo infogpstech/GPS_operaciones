@@ -854,3 +854,9 @@ Blobs originales de los registros que se ampliarán: Instrucciones.txt a590aa92a
 6. Diff contra blobs de respaldo y Code Review manual sin cambios fuera de alcance.
 
 **Estado inicial:** AUDITORÍA COMPLETADA; prueba runtime pendiente.
+
+
+## GOS-DATA-61 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data61-reception-audit-failure-runtime.test.js. Ejecuta doPost real en VM aislada y provoca fallo solo en appendRow de Auditoria.
+- Aserciones independientes: API success e ID; recepción persistida; OI pasa a Vehículo recibido; auditoría ausente; error capturado en console.error; lock adquirido/liberado.
+- Sin modificación de services/gos/gos-core.js ni mocks compartidos. CI pendiente; comparación y Code Review pendientes.

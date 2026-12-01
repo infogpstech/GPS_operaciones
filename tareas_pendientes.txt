@@ -2997,3 +2997,12 @@ Restricciones: test-only; no cambiar services/gos/gos-core.js ni mocks compartid
 Criterios: fallo localizado en Auditoria; respuesta JSON verificada; persistencia y estado inspeccionados independientemente; error diagnosticado; CI, comparación y Code Review aprobados.
 Expediente: auditoria_recepcion_auditoria_fallo_GOS_DATA61_2026-12-01.md.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-61 — CARACTERIZACIÓN RUNTIME AÑADIDA (2026-12-01)
+================================================================================
+- Añadido tests/gos/data61-reception-audit-failure-runtime.test.js.
+- El test usa doPost real en harness Apps Script aislado; inyecta error exclusivamente en appendRow de Auditoria.
+- Verifica respuesta success/ID, fila persistida, cambio de estado OI, ausencia de auditoría, diagnóstico y liberación de LockService.
+- No se modifican handlers productivos ni mocks compartidos. CI pendiente; no declarar cierre hasta evidencia.

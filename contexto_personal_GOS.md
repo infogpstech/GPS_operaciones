@@ -237,3 +237,9 @@
 - DATA-61 caracteriza si un fallo de escritura en Auditoria se oculta después de persistir recepción. Se inspeccionaron handler, logger, actualización OI, doPost y harness Apps Script.
 - Decisión: test-only con inyección localizada en hoja Auditoria; sin cambios productivos, mocks compartidos, recursos reales ni Beta por Gate 0/F-33.
 - Próximo paso: añadir prueba de doPost, ejecutar CI, revisar diff y Code Review; después continuar automáticamente con siguiente tarea pendiente.
+
+
+## GOS-DATA-61 — caracterización implementada (2026-12-01)
+- Prueba runtime ejecuta doPost y fuerza appendRow de Auditoria a fallar después de persistir recepción.
+- Verifica que API devuelve success aunque el evento de auditoría no se guarda; recepción y estado OI sí quedan persistidos; el error aparece en console.error y LockService se libera.
+- Test-only, sin cambios de producción ni servicios reales. CI pendiente.
