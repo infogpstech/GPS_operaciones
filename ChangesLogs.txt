@@ -1009,3 +1009,9 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 - Creado auditoria_autorizacion_acciones_GOS_2026-12-01.md.
 - Registrados H-109 a H-116/GOS-RV-087 a GOS-RV-094 para dispatcher, contraseña, OT, agenda, indisponibilidad, firmas, métricas, ubicaciones y reasignación.
 - Solo documentación; sin cambios funcionales ni ejecución de pruebas/deployments.
+
+
+## [2026-12-01] — Matriz preliminar RBAC
+- Creado matriz_RBAC_accion_recurso_GOS_2026-12-01.md con perfiles, permisos atómicos, alcance sectorial, denegaciones y pruebas locales propuestas.
+- Ocho decisiones de permisos quedan pendientes de validación de requisitos; matriz no habilita implementación por sí sola.
+- Solo documentación; sin cambios funcionales ni pruebas/deployments.
