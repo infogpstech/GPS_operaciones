@@ -785,3 +785,9 @@ GOS-DATA-57 — OT DUPLICADA (2026-12-01)
 - Prueba runtime confirma que recepción actualiza únicamente la primera fila Ordenes_Trabajo con ID duplicado.
 - Test aislado; CI pendiente. Gate 0/F-33 permanece bloqueado.
 ================================================================================
+
+
+## GOS-DATA-58 — Validación de campos obligatorios de recepción
+- `handleSaveVehicleReception` valida `!orderId || !tecnico` sin normalizar espacios; cadenas whitespace-only pasan y se persisten.
+- Reproducción runtime aislada y evidencia: `auditoria_recepcion_campos_obligatorios_espacios_GOS_DATA58_2026-12-01.md`.
+- Estado: caracterizado, no corregido. CI 46765094969 SUCCESS.
