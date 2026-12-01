@@ -232,3 +232,9 @@
 ## [2026-12-01] — GOS-DATA-43 simulación reversible
 - Nuevo expediente de simulación y prueba aislada Node test-runner para resolución única, ambiguos/no-resueltos, no mutación y rollback.
 - Sin cambios productivos ni Google runtime real. CI pendiente.
+
+
+## [2026-12-01] — GOS-DATA-44 caracterización de cardinalidad
+- Auditoría estática de relaciones OI/OT/Recepción/Historial y Usuario/Sector.
+- Test mock de cardinalidad, inconsistencias, VIN y duplicidad normalizada.
+- No cambios productivos ni operaciones Google reales; Gate 0/F-33 sigue bloqueado.
