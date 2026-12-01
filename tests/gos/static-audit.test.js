@@ -93,3 +93,13 @@ test('baseline risk marker: dispatcher does not validate a trusted session befor
   const beforeDispatch = dispatcher.slice(0, switchIndex);
   assert.doesNotMatch(beforeDispatch, /verifySignedContext|validateSessionContext|authorizeAction/);
 });
+
+test('baseline risk guard: only getTechnicalConsultation is excluded from ScriptLock', () => {
+  const start = core.indexOf('function doPost(e)');
+  const end = core.indexOf('function calculateEstimatedDuration', start);
+  assert.ok(start >= 0 && end > start);
+  const doPost = core.slice(start, end);
+  assert.match(doPost, /if\\s*\\(\\s*request\\.action\\s*!==\\s*'getTechnicalConsultation'\\s*\\)\\s*\\{/);
+  const exclusions = [...doPost.matchAll(/request\\.action\\s*!==/g)];
+  assert.equal(exclusions.length, 1, 'review every additional action excluded from the global lock');
+});

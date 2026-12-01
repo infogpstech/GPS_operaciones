@@ -300,3 +300,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## GOS-RV-051 — exención de LockService (2026-12-01)
 - Test mock añadido para getTechnicalConsultation; confirma respuesta y cero llamadas a LockService. CI run 46696491034: 30/30 PASS; Code Review aprobado. Sin cambios productivos ni prueba de concurrencia real.
+
+
+## GOS-RV-051 — guard estático LockService (2026-12-01)
+- Test estático añadido para fijar la única excepción getTechnicalConsultation; CI/Code Review pendientes, sin cambios productivos.

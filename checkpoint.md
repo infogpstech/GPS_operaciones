@@ -2104,3 +2104,9 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - HEAD de entrada: a23c4afaae69172508d25aa6fd39a3fb7b310e28.
 - Se observó que getOrders y otras consultas pueden ejecutar efectos laterales; el único bypass explícito de waitLock es getTechnicalConsultation.
 - Próxima prueba: fijar estáticamente esa condición para impedir exclusiones amplias no auditadas. No cambiar backend.
+
+
+## Implementación — guard estático GOS-RV-051
+- Añadido test en tests/gos/static-audit.test.js para proteger la única exclusión explícita de ScriptLock.
+- Respaldo del archivo: blob a8e0d592592fa3792391b524d17ecc1d08909f94; cambio acotado a un test al final.
+- CI/Code Review pendientes; no se modifica el handler.

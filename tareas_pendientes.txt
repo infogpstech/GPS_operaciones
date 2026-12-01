@@ -1758,6 +1758,7 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 
 
 [ GOS-RV-051 — GUARD ESTÁTICO DE EXCLUSIONES LOCKSERVICE (2026-12-01) ]
+- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Añadido guard estático que exige la exclusión única de getTechnicalConsultation. Respaldo test: a8e0d592592fa3792391b524d17ecc1d08909f94.
 - [EN IMPLEMENTACIÓN] Añadir test estático que exige que la única acción excluida de waitLock sea getTechnicalConsultation y evita exclusiones genéricas por método/nombre GET.
 - No modificar la condición productiva ni ampliar excepciones.
 - Aceptación: CI, Code Review y comparación con respaldo. No demuestra concurrencia real ni sustituye el inventario de efectos laterales de cada handler.
