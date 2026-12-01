@@ -862,3 +862,18 @@ Se verificó el HEAD remoto y diferencia con main (369 commits adelante, 0 atrá
 - Actualizada evidencia GOS-RV-046/067/069/071/072/073. Creado auditoria_firmas_FSM_OI_OT_2026-11-30.md.
 - Sin cambios funcionales ni pruebas runtime. Gate 0 continúa abierto.
 ===============================================================================
+
+
+================================================================================
+2026-11-30 — CONTINUIDAD GOS: AUDITORÍA GATE 0
+================================================================================
+- Se verificó el HEAD de v1_work (1f089e1bbcd23c0ae1dfc45e2afea045a130cb8f) y main (be1d051e85f2eb296171e88a5b08a6b9144b5dec): 386 commits adelante, 0 detrás; main intacta.
+- Se creó contexto_personal_GOS.md para conservar hallazgos, restricciones y siguiente paso.
+- Se amplió Auditoria.txt con evidencia estática de geolocalización, transiciones OI/OT, firmas, recepción, creación OT, efectos laterales, métricas, agenda y usuarios.
+- Se añadieron subtareas GOS-G0-CONT-01..04 en tareas_pendientes.txt, vinculadas a hallazgos y tareas existentes.
+- Se registró la solicitud original en Instrucciones.txt.
+- No se modificó código funcional ni esquema; no se ejecutaron pruebas runtime, navegador, Apps Script, Sheets o Drive.
+- Gate 0 permanece abierto y F-33 no está liberado.
+- Commits de esta actividad: 56cb7fe (contexto), 247381a (checkpoint), 5506ecb (auditoría), 47e287f (checkpoint), d27bbc1 (tareas), 99a5fba (checkpoint), c763bae (solicitud), 86efcaa (checkpoint).
+- Siguiente paso: completar protocolo de lectura documental y matriz integral de consumidores/roles/acciones antes de cerrar Gate 0/F-33.
+================================================================================
