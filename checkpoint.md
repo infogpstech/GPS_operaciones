@@ -602,3 +602,9 @@
 ## GOS-DATA-65 — auditoría inicial
 - El handler crea un REC nuevo por llamada y no tiene clave de idempotencia. Dos envíos iguales pueden crear dos recepciones; no se clasifica como defecto porque múltiples recepciones por OI pueden ser válidas.
 - Expediente: auditoria_reintento_recepcion_idempotencia_GOS_DATA65_2026-12-01.md. Siguiente: prueba secuencial de dos solicitudes idénticas y dictamen neutral.
+
+
+## GOS-DATA-65 — prueba runtime añadida (2026-12-01)
+- Test añadido: tests/gos/data65-identical-reception-retry-runtime.test.js. Ejecuta dos solicitudes idénticas secuenciales a doPost.
+- Assertions: ambas success, IDs distintos, dos recepciones, dos transiciones de historial, dos auditorías y dos adquisiciones/liberaciones del lock.
+- Sin cambios productivos ni mocks compartidos. Interpretación pendiente de revisión: ausencia de deduplicación caracterizada, no defecto confirmado. CI pendiente.

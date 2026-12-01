@@ -390,3 +390,7 @@
 
 [2026-12-01] — inicio GOS-DATA-65
 - Auditoría identifica ausencia de clave de idempotencia en saveVehicleReception. Se caracterizarán dos solicitudes idénticas sin asumir que la segunda recepción sea inválida.
+
+
+[2026-12-01] — GOS-DATA-65 caracterización runtime
+- Añadida prueba de dos envíos idénticos secuenciales a saveVehicleReception. El handler crea dos IDs/filas y eventos independientes; no se afirma que sea incorrecto sin contrato de idempotencia. Sin cambios productivos; CI pendiente.

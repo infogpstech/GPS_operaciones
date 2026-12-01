@@ -303,3 +303,9 @@
 
 ## GOS-DATA-65 — siguiente auditoría
 - Caracterizar reenvío de payload idéntico: el handler genera un REC nuevo por llamada y no aplica deduplicación. Mantener dictamen neutral porque varias recepciones por OI son posibles.
+
+
+## GOS-DATA-65 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data65-identical-reception-retry-runtime.test.js. Envía dos veces el mismo payload a doPost de forma secuencial.
+- Verifica dos respuestas success, IDs REC distintos, dos filas de recepción para la misma OI, dos eventos de historial y auditoría y dos ciclos de LockService.
+- Dictamen neutral: no hay idempotencia/deduplicación en contrato; múltiples recepciones pueden ser válidas. CI pendiente.

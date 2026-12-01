@@ -3132,3 +3132,9 @@ Restricciones: test-only, sin producción/mocks compartidos/recursos reales/Beta
 Criterios: dos envíos reproducibles, efectos separados, dictamen neutral, CI PASS y Code Review aprobado.
 Expediente: auditoria_reintento_recepcion_idempotencia_GOS_DATA65_2026-12-01.md.
 ================================================================================
+
+
+## GOS-DATA-65 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data65-identical-reception-retry-runtime.test.js. Envía dos veces el mismo payload a doPost de forma secuencial.
+- Verifica dos respuestas success, IDs REC distintos, dos filas de recepción para la misma OI, dos eventos de historial y auditoría y dos ciclos de LockService.
+- Dictamen neutral: no hay idempotencia/deduplicación en contrato; múltiples recepciones pueden ser válidas. CI pendiente.
