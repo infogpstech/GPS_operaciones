@@ -1571,3 +1571,11 @@ Las versiones previas íntegras se conservan como blobs Git en el HEAD padre c63
 - Actualizados Auditoria.txt, tareas_pendientes.txt, ChangesLogs.txt y contexto_personal_GOS.md; checkpoint siguiente commit.
 - Sin cambios funcionales ni runtime; Gate 0/F-33 abierto.
 - Próximo: consolidar matriz/expedientes y validar cobertura restante.
+
+
+### Consolidación parcial Gate 0 — matriz de trazabilidad (2026-12-01)
+- Matriz actualizada con evidencia y tareas para Agenda/capacidad/fechas, reportes/métricas/horas extra, Portal/QR, recepción/OT, cache/session/sector, GPS/FSM/notificaciones.
+- Clasificación de esta etapa: revalidación estática, no certificación runtime; no duplicar hallazgos ni cerrar Gate 0.
+- Auditoria.txt, tareas_pendientes.txt, ChangesLogs.txt, contexto_personal_GOS.md y matriz actualizados; checkpoint se registra en commit siguiente.
+- No código funcional, no recursos Google ni tests runtime.
+- Próximo: completar protocolo documental secuencial y cotejo de historial/Beta, requisitos, contratos y pruebas antes de habilitar F-33.
