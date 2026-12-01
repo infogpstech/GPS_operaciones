@@ -695,3 +695,19 @@ GOS-DATA-51 — COLISIONES OT CONFIRMADAS EN HARNESS (2026-12-01)
 - Pruebas runtime aisladas en tests/gos/data51-ot-runtime-collision.test.js. No se alteró producción ni se accedió a datos reales.
 - Gate 0/F-33 permanece bloqueado; CI pendiente.
 ================================================================================
+
+
+================================================================================
+CI DATA-51 — RESULTADO (2026-12-01)
+================================================================================
+- Run 46763463393 SUCCESS: 132/132 pruebas PASS, 0 FAIL. Casos runtime DATA-51 incluidos.
+- Revisión del diff confirma test aislado, sin cambios de producción ni datos reales.
+================================================================================
+
+================================================================================
+GOS-DATA-52 — HISTORIAL DE RECEPCIONES (2026-12-01)
+================================================================================
+- Prueba runtime confirma que handleGetVehicleHistory reemplaza las fotos anteriores por la última recepción al indexar únicamente por OrdenID.
+- Archivo de prueba tests/gos/data52-history-reception-runtime.test.js; expediente auditoria_historial_recepciones_runtime_GOS_DATA52_2026-12-01.md.
+- CI pendiente; no se modifica producción ni se cambia contrato. Gate 0/F-33 sigue bloqueado.
+================================================================================
