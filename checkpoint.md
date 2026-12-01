@@ -714,3 +714,9 @@
 ## GOS-DATA-72 — auditoría inicial
 - main.js guarda firmas OT antes de recepción, pero captura el fallo y continúa con saveVehicleReception. El segundo handler no repara campos de firma; puede emitirse comprobante exitoso sin firmas persistidas.
 - Expediente: auditoria_fallo_firma_recepcion_GOS_DATA72_2026-12-01.md. Siguiente: test secuencial saveOTDetails fallido + saveVehicleReception exitoso.
+
+
+## GOS-DATA-72 — prueba runtime añadida (2026-12-01)
+- Test añadido: tests/gos/data72-reception-signature-failure-followed-by-success-runtime.test.js. Primera llamada saveOTDetails falla al escribir Firma_Tecnico; segunda saveVehicleReception sigue como hace el frontend tras su catch.
+- Assertions: error de firma, recepción success, firmas vacías, fotos/estado OT actualizados, recepción/OI/historial/Auditoria guardados y dos locks liberados.
+- Solo test nuevo y registros; sin cambios productivos ni mocks compartidos. CI pendiente.

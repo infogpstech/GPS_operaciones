@@ -467,3 +467,7 @@
 
 [2026-12-01] — inicio GOS-DATA-72
 - Auditoría de main.js detecta que el flujo continúa con recepción aunque falle el guardado previo de firmas OT. Se prepara caracterización secuencial.
+
+
+[2026-12-01] — GOS-DATA-72 caracterización runtime
+- Añadida prueba secuencial de fallo al guardar firmas OT y éxito posterior de recepción. Confirma que el comprobante/recepción puede completarse sin firmas persistidas. Sin cambios productivos; CI pendiente.

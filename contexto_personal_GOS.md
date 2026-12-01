@@ -401,3 +401,9 @@
 
 ## GOS-DATA-72 — siguiente auditoría
 - Caracterizar el flujo de recepción: frontend captura error al guardar firmas OT y continúa guardando recepción, que no vuelve a persistir las firmas.
+
+
+## GOS-DATA-72 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data72-reception-signature-failure-followed-by-success-runtime.test.js. Simula saveOTDetails de firmas fallido y la posterior acción saveVehicleReception que el frontend ejecuta tras capturar el error.
+- Comprueba error de firma, recepción success, firmas OT vacías, campos de recepción OT actualizados, OI/historial/Auditoria persistidos y locks liberados.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.
