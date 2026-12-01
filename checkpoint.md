@@ -347,3 +347,10 @@
 - Ajuste de expectativa en prueba documental DATA-42: el título del gate respetaba mayúscula inicial; commit 0877b52b68b5c9f5d2d1a62c64dc36380c2f478. No se ejecutó localmente; verificación CI no visible aún.
 
 - Segundo ajuste de test documental DATA-42: corregida capitalización de frase de bootstrap; commit ce68cd02f3ee1d6cbe8ee97f07980cf9ed6f6796. No CI visible en la consulta de Actions/statuses.
+
+
+## GOS-DATA-43 — avance de simulación reversible (2026-12-01)
+- Se creó simulacion_migracion_reversible_GOS_DATA43_2026-12-01.md con reglas para resolución única, excepción explícita de referencias ambiguas/no resueltas, snapshot, transformación sin mutar fuente y rollback.
+- Se añadió tests/gos/data43-migration-simulation.test.js, aislado, sin Apps Script, Sheets/Drive ni handler productivo. Simula resolución de referencias sintéticas y rollback.
+- Pruebas automatizadas locales no disponibles en el entorno; npm test queda en CI de GitHub, resultado pendiente de verificación.
+- No se modificó código productivo ni se aprobaron contratos de esquema. Gate 0/F-33 permanece bloqueado.
