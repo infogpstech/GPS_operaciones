@@ -603,3 +603,10 @@ AUDITORÍA GOS-DATA-44 — CARDINALIDAD Y DEPENDENCIAS (2026-12-01)
 Lectura estática identificó riesgos: getOTDetails puede devolver la primera OT por OI_ID; recepción inserta evento, actualiza estado y opcionalmente OT; historial VIN cruza fotos por OrdenID y el mapa sobrescribe posibles recepciones múltiples; sector/username se resuelve mediante texto con fallback; actualización y eliminación afectan registros relacionados y fuente GPSPedia. Se añadieron tests sintéticos de cardinalidad, link inconsistente, colecciones de recepciones y username normalizado.
 Estas pruebas describen riesgos y contratos potenciales, no certifican handlers ni runtime. No se impone UNIQUE, FK, migración o cambios de seguridad sin revisión/aprobación. CI pendiente.
 ================================================================================
+
+
+================================================================================
+AUDITORÍA GOS-DATA-45 — MATRIZ Y SELECTOR (2026-12-01)
+================================================================================
+Se incorpora matriz de casos de aceptación previos a migración y prueba sintética para selectores contradictorios y ambiguos. No representa aprobación de cardinalidad ni implementación en handlers. Suites CI/Node sin confirmación en esta sesión. No se alteran datos reales ni deployment.
+================================================================================
