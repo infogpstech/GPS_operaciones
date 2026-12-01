@@ -2803,3 +2803,13 @@ GOS-DATA-46 — REVISIÓN DEL MODELO DE SELECTORES (2026-12-01)
 - Casos modelados: OT exacto + OI consistente aun con OI compartido por múltiples OTs; conflicto entre selectores; lookup OI ambiguo; lookup OI único; selectores ausentes; OT ID duplicado.
 - No se ha afirmado ejecución exitosa. Se continúa buscando evidencia CI y revisando fixtures sin reducir cobertura.
 ================================================================================
+
+
+================================================================================
+REVISIÓN CORRECTIVA DATA-45 — 2026-12-01
+================================================================================
+- Commit ab710a063f0ed78865c1442afb6e611581d78298 actualiza tests/gos/data45-selector-contract.test.js.
+- El helper ahora resuelve por OT exacta primero, valida selector OI contra el registro seleccionado y reserva lookup OI-only para casos únicos.
+- Casos añadidos de cardinalidad compartida, OT duplicada y selectores ausentes/faltantes.
+- No se considera prueba ejecutada exitosamente; no se toca código productivo ni Gate 0/F-33.
+================================================================================
