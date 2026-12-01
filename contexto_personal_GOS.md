@@ -364,3 +364,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## F33-SEED-05 — verificado (2026-12-01)
 - CI run 46700665281: 39/39 PASS; Code Review aprobado. Bootstrap mock inserta asociaciones demostrativas sin verificar identidad; no validar/usar en producción.
+
+
+## F33-SEED-06 — idempotencia seeds completas (2026-12-01)
+- Test mock añadido para verificar que segunda inicialización conserva siete catálogos completos sin duplicar filas. CI/Review pendientes.

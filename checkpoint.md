@@ -2230,3 +2230,8 @@ Comparación GitHub con `main`: `v1_work` 478 commits ahead, 0 behind; `main` si
 - CI run 46700665281, commit cbf8771c4299ec5df5c83adc86536cffcdd45ee3: SUCCESS, 39/39 PASS, 0 FAIL, 0 skipped.
 - Se confirma que el bootstrap añade tres asociaciones usuario-sector demostrativas en una hoja vacía sin comprobar existencia/identidad de los usuarios.
 - Code Review aprobado; diff test-only. Riesgo de relaciones huérfanas o asociaciones no autorizadas permanece abierto. No se ejecutó en Sheets real.
+
+
+## Implementación — F33-SEED-06 idempotencia de catálogos completos
+- Test compara siete catálogos antes/después de una segunda inicialización; verifica que no se agregan filas duplicadas cuando ya están completos.
+- Respaldo del test: blob 68e77400241593d1f18f484561cc6311ea08ea6a. CI/Review pendientes. Se mantiene hallazgo de seeds parciales incompletas.

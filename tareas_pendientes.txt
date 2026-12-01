@@ -1815,3 +1815,7 @@ GOS-RV-024 — LIBERACIÓN DE RESERVAS / PROPIEDAD (2026-12-01)
 - [IMPLEMENTADA — CI/REVIEW APROBADOS] Test confirma que initializeSystem inserta tres relaciones usuario-sector demostrativas en una hoja vacía (tecnico, tecnico_exterior, supervisor).
 - CI run 46700665281, commit cbf8771c4299ec5df5c83adc86536cffcdd45ee3: SUCCESS; 39/39 PASS, 0 FAIL, 0 skipped.
 - Code Review aprobado: solo test y documentación; sin cambios productivos. Riesgo de contaminación/relaciones huérfanas sigue bloqueante.
+
+
+[ F33-SEED-06 — IDEMPOTENCIA DE CATÁLOGOS COMPLETOS ]
+- [IMPLEMENTADA — PENDIENTE CI/REVIEW] Test verifica que dos inicializaciones consecutivas no duplican seeds cuando los siete catálogos están completos. Se contrasta con F33-REC-04: un catálogo parcialmente sembrado sí queda incompleto tras reintento.

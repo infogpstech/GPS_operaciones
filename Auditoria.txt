@@ -2138,3 +2138,12 @@ F33-SEED-05 — AUDITORÍA DE SEMILLAS DEMOSTRATIVAS USUARIOS_SECTORES (2026-12-
 - CI run 46700665281: SUCCESS, 39/39 PASS, 0 FAIL, 0 skipped; logs revisados.
 - Code Review aprobado: diff limitado a un test y documentación; no se modifica initializeSystem.
 ================================================================================
+
+
+================================================================================
+F33-SEED-06 — AUDITORÍA DE REPETICIÓN DE BOOTSTRAP CON CATÁLOGOS COMPLETOS (2026-12-01)
+================================================================================
+- Test mock añadido: ejecuta initializeSystem dos veces y compara filas de Sectores, Usuarios_Sectores, TiposTrabajo, Estados, Prioridades, Servicios y Turnos; los datos completos permanecen estables sin duplicados.
+- Este resultado no contradice F33-REC-04: la condición getLastRow() <= 1 evita duplicados cuando ya hay catálogo completo, pero también omite completar un catálogo parcialmente sembrado.
+- Respaldo del test: blob 68e77400241593d1f18f484561cc6311ea08ea6a. CI/Code Review pendientes. Sin cambios productivos.
+================================================================================

@@ -327,3 +327,22 @@ test('runtime characterization: initializeSystem inserts demonstration user-sect
     ['supervisor', 'La Ceiba', 'Activo']
   ]);
 });
+
+test('runtime characterization: repeated initializeSystem calls do not duplicate complete default catalogs', () => {
+  const env = createAppsScriptEnvironment(core);
+  assert.equal(env.context.initializeSystem().status, 'success');
+  const names = ['Sectores', 'Usuarios_Sectores', 'TiposTrabajo', 'Estados', 'Prioridades', 'Servicios', 'Turnos'];
+  const firstSnapshot = Object.fromEntries(names.map((name) => [
+    name,
+    env.gos.getSheetByName(name).rows.map((row) => [...row])
+  ]));
+
+  assert.equal(env.context.initializeSystem().status, 'success');
+  for (const name of names) {
+    assert.deepEqual(
+      env.gos.getSheetByName(name).rows,
+      firstSnapshot[name],
+      'expected no duplicate seed rows in ' + name
+    );
+  }
+});

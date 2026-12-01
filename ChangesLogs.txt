@@ -1215,3 +1215,7 @@ Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parc
 
 ## [2026-12-01] — F33-SEED-05 verificado
 - CI run 46700665281: SUCCESS, 39/39 PASS. Code Review aprobado para test-only; seeds de usuario-sector demostrativas siguen bloqueadas para entornos reales.
+
+
+## [2026-12-01] — F33-SEED-06 idempotencia seeds completas
+- Test mock añadido para verificar que segunda inicialización no duplica los siete catálogos completos. CI/Review pendientes.
