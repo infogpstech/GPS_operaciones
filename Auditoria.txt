@@ -2400,3 +2400,10 @@ Prueba DATA-105: guardar firmas sintéticas para Alex Rivera/alex rivera; verifi
 
 Relación: F33-SCH-11/F33-REL-03. Requiere ID técnico/FK y migración aprobados antes de implementación. Gate 0/Beta bloqueados.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-104 — CORRECCIÓN DE CONTEO EN TEST (2026-12-02)
+================================================================================
+El run 46796364402 detectó un error en la propia aserción: FakeSheet.getLastRow cuenta también la fila de encabezados. Dos notificaciones equivalentes producen tres filas físicas (1 header + 2 registros), no dos. La prueba ya verificaba correctamente las filas 1 y 2 de datos; se corrige únicamente el conteo esperado a 3. No es un fallo del handler ni requiere cambio productivo.
+================================================================================

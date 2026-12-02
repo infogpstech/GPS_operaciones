@@ -773,3 +773,7 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-105 prueba de identidad de firmas técnicas
 - Añadida caracterización runtime de la colisión por nombre normalizado en Firmas_Tecnicos; no hay ID propio y el segundo guardado sobrescribe la firma anterior.
 - Solo test nuevo y expediente; sin cambios productivos/mocks compartidos ni firmas reales. CI pendiente.
+
+
+[2026-12-02] — ajuste de DATA-104
+- Corregido conteo esperado de Notificaciones: dos registros más encabezado son tres filas físicas. No cambia comportamiento ni producción.

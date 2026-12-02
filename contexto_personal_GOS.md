@@ -837,3 +837,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test nuevo: tests/gos/data105-technician-signature-name-collision-runtime.test.js; verifica colisión sintética sin asumir homónimos reales.
 - Test-only; F33-SCH-11/F33-REL-03; ID técnico/FK/migración pendientes de contrato F-33.
 - Siguiente: verificar CI DATA-104/105 y continuar con la siguiente prueba de esquema/relación.
+
+
+## DATA-104 — ajuste de conteo del test (2026-12-02)
+- Run 46796364402 falló porque el test esperaba getLastRow=2 para dos registros; FakeSheet cuenta encabezado + registros, total 3.
+- Corregido el valor esperado a 3; las comprobaciones de ambas notificaciones duplicadas se mantienen. Sin cambios productivos/mocks compartidos.

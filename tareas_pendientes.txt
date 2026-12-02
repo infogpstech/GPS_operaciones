@@ -4083,3 +4083,8 @@ GOS-DATA-105 — PRUEBA RUNTIME DE COLISIÓN DE FIRMAS POR NOMBRE (2026-12-02)
 - Solo harness/documentación; sin cambios productivos/mocks compartidos/firmas reales. Relación F33-SCH-11/F33-REL-03.
 - Estado: PRUEBA PREPARADA; CI PENDIENTE. Migración de identidad bloqueada por F-33.
 ================================================================================
+
+
+## DATA-104 — corrección de aserción
+- CI inicial 46796364402 falló por conteo: getLastRow incluye encabezado, por lo que 2 registros + header = 3 filas.
+- Ajustada la aserción de getLastRow de 2 a 3; los asserts de ambos registros permanecen. Solo test y registros; CI corregido pendiente.

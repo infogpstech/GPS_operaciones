@@ -1247,3 +1247,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - DATA-105: test runtime para colisión de firmas por nombre normalizado; solo test/documentación, sin cambios productivos ni mocks compartidos.
 - Estado: CI DATA-105 pendiente; F-33-SCH-11/F33-REL-03 siguen bloqueados.
 - Siguiente: revisar CI DATA-104/105, Code Review y seguir con más caracterizaciones independientes.
+
+
+## DATA-104 — checkpoint de corrección de aserción (2026-12-02)
+- HEAD base: 01a5477032221a3406229da65d59d4d100a8365f; tree b97e2bee1d9c08908682dcb8a5d447d4eb7b9696.
+- Run inicial 46796364402 FAILURE; causa exacta: off-by-one en getLastRow por incluir encabezado. Backup del test: c7e102d2e08f375e05377d03d7b1050ec541e24b; Auditoria.txt b189861bbb003424ede7c92277f6490bb6e471e0; tareas_pendientes.txt 85b4b787d98ab63646d33ba0580c558f67a201ce; ChangesLogs.txt dcbcb28fc210aee9c028d89b2d417a60280cc7d4; contexto_personal_GOS.md ad575212fb892194c0923db5552eb41f1054f934; checkpoint.md b976cbdccf3643c48313aa8caf388f69b8bab80e.
+- Corrección: expectativa de tres filas físicas (header + dos notificaciones), sin debilitar asserts de contenido ni cambiar producción.
+- Siguiente: CI corregido y continuar con el resto de pruebas.

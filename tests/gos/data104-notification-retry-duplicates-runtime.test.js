@@ -26,7 +26,7 @@ test('DATA-104 runtime: repeated notification request appends duplicate rows wit
     'Fecha', 'Destinatario', 'Tipo', 'Mensaje', 'Estado'
   ]);
   assert.equal(notifications.rows[0].includes('ID'), false);
-  assert.equal(notifications.getLastRow(), 2);
+  assert.equal(notifications.getLastRow(), 3);
   assert.deepEqual(notifications.rows[1].slice(1), [
     payload.recipient, payload.type, payload.message, 'Pendiente'
   ]);
