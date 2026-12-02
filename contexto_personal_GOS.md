@@ -1475,3 +1475,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 
 ### DATA-158-R3 — casos límite (2026-12-02)
 - Prueba ampliada: credencial faltante, sector sin ID estable y múltiples sectores activos sin seleccionar uno para el perfil legacy. Node 22 local: 10/10 PASS; CI/suite global pendientes.
+
+
+## DATA-159 / DATA-158-R4 — procedencia de credenciales (2026-12-02)
+- hashPassword legacy genera SHA-256 de 64 hex, pero verifyPassword también acepta texto plano; Users no tiene HashVersion/procedencia. No clasificar un valor solo por longitud/regex.
+- DATA-158-R4 requiere clasificación explícita de manifiesto sintético; 64-hex sin evidencia pasa a ResetRequerido. 10/10 PASS local Node 22; CI y suite global pendientes.
+- Ninguna etiqueta de clasificación existe en Users real. No exportar ni migrar credenciales hasta autorización y evidencia restringida.
