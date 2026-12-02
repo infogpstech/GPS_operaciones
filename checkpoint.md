@@ -2326,3 +2326,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## Contexto personal — DATA-158-R2 (2026-12-02)
 - contexto_personal_GOS.md registra la alineación Activo/Activa/ResetRequerido y el resultado local 7/7.
 - Commit: 24f967f48d5c0d1e75a102c75f830354c570289b.
+
+
+## DATA-158 — R3 ampliación de casos límite (2026-12-02)
+- Commit R3: 264aea4092e8fdb17dc6e0ae662d416b933f8cad.
+- Añadidos casos para credencial faltante, sector único sin ID estable y múltiples relaciones sectoriales activas sin selección arbitraria de sector.
+- Reejecución local Node 22: 10/10 PASS, 0 FAIL. CI GitHub y suite global siguen pendientes.
