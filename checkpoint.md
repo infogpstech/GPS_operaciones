@@ -2153,3 +2153,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - tareas_pendientes.txt marca DATA-154 como AUDITORÍA DOCUMENTAL COMPLETADA y conserva bloqueados los cambios de esquema/producción.
 - Commit de actualización: 7f66b0c580b8beff57988e8adbf889a10d814095.
 - Siguiente trabajo: revisar ownership de Historial_Estados frente a ocho servicios y continuar F33-COMP-01/H-101; sin datos reales ni migración.
+
+
+## DATA-154 — precisión de ownership (2026-12-02)
+- Revisión de matriz_propiedad_tablas_servicios_GOS_F33_2026-12-01.md y arquitectura_servicios_GOS.md corrigió H-154-04: GOS-Orders ya está definido como propietario único de Historial_Estados en el diseño; la brecha real es mapear productores heredados a comandos Orders y materializar límites interservicio, no decidir el owner desde cero.
+- Expediente corregido en commit 0b5e594ba906eb122818c0dc07c123399ceca6e6.
+- La matriz es propuesta arquitectónica; no demuestra despliegue de ocho servicios ni comandos implementados.
