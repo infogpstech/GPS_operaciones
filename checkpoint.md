@@ -1126,3 +1126,15 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test: tests/gos/data97-active-storage-inventory.test.js; tres casos: límites de almacenamiento activo, conciliación de nombres dinámicos con SchemaRegistry y marcador H-101/H-102 (Users externo read/write y roles servidor contra normativa).
 - SchemaRegistry actualiza la búsqueda global: 27 tablas locales + Users externo = 28 recursos; Usuarios local auxiliar; Database solo recibe lista fija de 10 desde BackupManager.
 - CI pendiente. Sin cambios productivos/mocks. Gate 0/F-33 bloqueado por H-101/H-102.
+
+
+## Continuidad GOS-DATA-97 — revisión del test (2026-12-01)
+- Repositorio: infogpstech/GPS_operaciones; rama de trabajo v1_work. Rama main protegida y sin modificaciones.
+- Línea base Git verificada mediante compare: v1_work HEAD e9ecfa05aa8afe3ca42fc907d2390ab8abed9759; main/base be1d051e85f2eb296171e88a5b08a6b9144b5dec; v1_work 953 commits adelante y 0 detrás. El commit de partida e9ecfa0 añade únicamente el test DATA-97 y sus registros asociados.
+- Documentación base consultada: Instrucciones.md, README.MD (README.md en minúsculas no existe), tareas_pendientes.txt, checkpoint.md, Auditoria.txt, Instrucciones.txt, ChangesLogs.txt, contexto_personal_GOS.md y pruebas_beta.md.
+- DATA-97: auditoría global de almacenamiento completada; test estático añadido pero CI pendiente. H-101 (lectura/escritura de Users externo) y H-102 (validación de roles en servidor) son incumplimientos normativos documentados; no se modifican handlers ni se accede a GPSpedia real.
+- Hallazgo de revisión: el tercer test contiene patrones que no corresponden literalmente a la norma vigente y el selector de handleUpdateUser puede capturar handleUpdateUserSector. Se corrigen únicamente los asserts y los límites de función; se añaden verificaciones explícitas de getUserRole y handleGetOvertimeReport.
+- Respaldos por blob SHA previos a esta edición: checkpoint.md b00dd6cfc9430e19355efd09f7bd48a084d03e57; tareas_pendientes.txt 1bde5ddad9dcda578f3f12c1652d37f4aefa9b51; Instrucciones.txt c3f37e11b5bda2c9429847546deeebf81d454c4d; test DATA-97 2dc216697660a388098969048fed2d650da8c9e5.
+- No se modificó producción, mocks compartidos, configuración de servicios ni datos reales. No ejecutar Beta: Gate 0/F-33 sigue bloqueado.
+- Siguiente paso inmediato: confirmar CI npm test disparado por el commit de corrección; inspeccionar checks y revisar el diff. Si CI aprueba, cerrar DATA-97 como caracterización estática validada localmente y seleccionar la siguiente tarea segura según plan/matriz, sin implementar decisiones D96 no aprobadas.
+- Este checkpoint parte del commit e9ecfa05aa8afe3ca42fc907d2390ab8abed9759; el SHA del nuevo commit se incorporará en la siguiente actualización documental.
