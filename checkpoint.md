@@ -2289,3 +2289,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## Contexto personal — DATA-157/158 (2026-12-02)
 - contexto_personal_GOS.md registra la brecha de simulación y el test DATA-158 R1 7/7 local, CI pendiente.
 - Commit: 755e1a98477bd369f05153e646805faddee937eb.
+
+
+## Registro operativo — incidente main (2026-12-02)
+- ChangesLogs.txt documenta la creación accidental del expediente DATA-154 en main, la reversión de contenido y el SHA de recuperación.
+- Commit del registro: efa8f39441fe000b5cf59df714517d99140fe2e6.
+- Estado: árbol main idéntico al SHA protegido original; historial con dos commits de alta/reversión. No volver a escribir en main.
