@@ -1156,3 +1156,13 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Limitación: no se ejecutó `npm test` sobre un checkout completo. `get_commit_combined_status` devolvió statuses vacío y el conector disponible no permite consultar ejecuciones push del workflow. CI y Code Review independiente siguen PENDIENTES; DATA-97 no se declara cerrada.
 - H-101 (lectura/escritura de Users externo) y H-102 (roles en servidor) siguen bloqueadores normativos. Decisiones D96 no aprobadas; Gate 0/F-33 y Beta siguen BLOQUEADOS. No se modificó producción, mocks compartidos, servicios reales ni main.
 - Próximo paso exacto: obtener evidencia verificable de `npm test`/GitHub Actions y completar Code Review del test DATA-97. Solo tras ambos resultados se podrá cerrar la caracterización y seleccionar la siguiente tarea segura del plan. No modificar handlers/esquema ni ejecutar Beta mientras sigan los bloqueos.
+
+
+## GOS-DATA-97 — cierre de revisión manual y bloqueo de ejecución CI (2026-12-01)
+- Línea base al preparar este checkpoint: v1_work HEAD c279f4db5fb515f6ffc5fe5039215e98a7980e4f; main HEAD be1d051e85f2eb296171e88a5b08a6b9144b5dec; v1_work 977 commits adelante y 0 detrás. main permanece intacta.
+- Code Review manual del diff e76df60f9100066bf3228d79ac557d567dd54b4b: APROBADO sin observaciones que requieran cambios; solo modifica tests/gos/data97-active-storage-inventory.test.js (+3/-1).
+- Verificación equivalente de las aserciones: 18 módulos activos, solo gos-core con acceso directo a almacenamiento; catálogo separado; conteos 17/24/2/10/27/28 conciliados; todos los asserts H-101/H-102 verdaderos. Esto no sustituye npm test.
+- Intento alternativo de clonar v1_work para ejecutar npm test falló porque el entorno no pudo resolver github.com (DNS/network unavailable). get_commit_combined_status sigue devolviendo statuses vacío y el conector no expone ejecuciones push. CI PENDIENTE, no se declara PASS.
+- Commits de revisión/seguimiento: 87cd3bfe378c403180f2a51f74a49858d0b9f072; fdddc7f140dee662a45fae9781eff88ceacc5b3d; 529dcda7c91408771242d2bd8fc910abb0286a72; 405f2310bd5f8a1e3cdb5d8150076a51a27df9e4; 348fbf74724d3d29694b627c418ef752705e61f4; 87c0f5221f609fcb38e7fb1c6100d97edf01ce43; 881924f0ccf5cdaa2f969610a7a44960b8ab332a; c279f4db5fb515f6ffc5fe5039215e98a7980e4f.
+- Estado de tarea: DATA-97 corregida y revisada manualmente, pero NO CERRADA por falta de CI verificable. No modificar handlers ni esquema; H-101/H-102, decisiones D96, Gate 0/F-33 y Beta continúan bloqueados.
+- Siguiente paso exacto: ejecutar `npm test` en un entorno con el repositorio disponible o recuperar el resultado del workflow push y registrarlo. Tras CI, revisar nuevamente el diff si hay fallos y solo entonces continuar con la siguiente tarea segura.
