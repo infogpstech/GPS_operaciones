@@ -1096,3 +1096,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Auditoria.txt y ChangesLogs.txt actualizados con la consolidación DATA-95 y el paquete de decisiones DATA-96.
 - El commit anterior agregó D96-01..D96-12 al paquete DATA-82. Ninguna decisión está aprobada.
 - Próximo: presentar decisiones abiertas y continuar únicamente con actividades que no requieran aprobación; no modificar handlers/esquema ni ejecutar Beta.
+
+
+## GOS-DATA-97 — auditoría global completada
+- Inspeccionados los módulos activos GOS, motores, utilidades, UI, dispatcher y fuentes Legacy/CATALOG.
+- services/gos/gos-core.js es el único módulo activo GOS inspeccionado con acceso directo a almacenamiento. 17 hojas de initializeSystem + 24 literales locales + Auditoria/Logs dinámicos; Database se invoca solo con lista fija de 10 tablas de BackupManager.
+- 27 tablas locales registradas + Users externo = 28 recursos. Usuarios local permanece como auxiliar no aprobado. No se hallaron nuevas hojas auxiliares activas.
+- services/GPSpedia/catalog.js y Legacy contienen accesos propios, pero no se importan desde el flujo activo GOS; deployment CATALOG sigue sin atribución externa (H-99/H-100).
+- Expediente: auditoria_inventario_global_almacenamiento_GOS_DATA97_2026-12-02.md.
+- Siguiente: test estático que proteja límites de almacenamiento e inventario de nombres; no modificar producción.

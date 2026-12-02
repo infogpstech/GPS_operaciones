@@ -723,3 +723,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## GOS-DATA-96 — siguiente
 - Addendum de contrato D96-01..D96-12 ya preparado para fuente de sector, lock ownership/scope, TTL, esquema, query/command y persistencia/errores de horas extras.
 - Todas las propuestas requieren aprobación; no implementar aún. Próximo: registrar auditoría/changelog y presentar decisiones abiertas al usuario.
+
+
+## GOS-DATA-97 — siguiente
+- Auditoría global estática completada: solo gos-core accede directamente a almacenamiento entre módulos activos GOS; 27 tablas locales + Users externo conforman 28 recursos. Usuarios local sigue auxiliar/no aprobada.
+- No se encontraron hojas dinámicas adicionales; Database usa lista fija en BackupManager y logToSheet solo Auditoria/Logs. CATALOG/Legacy quedan fuera de GOS activo; H-99/H-100 de deployment CATALOG siguen abiertos.
+- Test estático de inventario pendiente; no modificar código productivo.

@@ -3939,3 +3939,9 @@ Matriz F-33 actualizada con DATA-84..94, CI 162/162 a 173/173. Total DATA-61..80
 GOS-DATA-96 — PAQUETE DE DECISIONES DE CONTRATO (2026-12-02)
 ================================================================================
 Addendum D96-01..D96-12 incorporado al paquete DATA-82 para locks, agenda y horas extras. Todas las decisiones siguen PENDIENTES DE APROBACIÓN. No se modifican handlers, SchemaRegistry contractual ni mocks; Gate 0/F-33 y Beta bloqueados.
+
+
+================================================================================
+GOS-DATA-97 — AUDITORÍA GLOBAL DE ALMACENAMIENTO (2026-12-02)
+================================================================================
+Auditoría estática completa de módulos activos GOS, Legacy y GPSpedia/CATALOG. No se hallaron hojas auxiliares activas adicionales a Usuarios local. 27 tablas locales registradas + Users externo = 28 recursos; Usuarios local sigue auxiliar/no aprobada. Database dinámico solo recibe lista fija de 10 hojas en BackupManager; logToSheet usa Auditoria/Logs. CATALOG/Legacy no se importan desde flujo GOS; deployment externo CATALOG sigue sin verificar. Test estático pendiente; Gate 0/F-33 bloqueado.

@@ -78,3 +78,11 @@
 - “Otras tablas dinámicas” del catálogo es una categoría agregada, no una tabla individual.
 - Las cuatro entidades candidatas (Credenciales, Archivos, Reservas, EventosRecepcion) se listan fuera de las 28.
 - La hoja local Usuarios se documenta como recurso auxiliar no registrado; no se confunde con Users externo.
+
+
+## Resultado de búsqueda global — DATA-97 (2026-12-02)
+- Fuentes activas GOS: services/gos/gos-core.js es el único módulo inspeccionado con SpreadsheetApp/DriveApp/PropertiesService/LockService directos.
+- initializeSystem: 17 hojas declaradas. findOrCreateSheet: 24 nombres locales literales (incluye Usuarios auxiliar). logToSheet: solo Auditoria/Logs. Database dinámico: call sites actuales solo BackupManager con 10 nombres fijos.
+- Unión: 27 tablas locales registradas + Users externo = 28 recursos del catálogo. Usuarios local sigue fuera del conteo y sin contrato aprobado.
+- No se encontraron otras hojas auxiliares activas. services/GPSpedia/catalog.js y Legacy contienen almacenamiento propio, pero no hay importación explícita desde el flujo activo GOS; deployment CATALOG no verificable (H-99/H-100).
+- Estado de la fila “Hojas auxiliares dinámicas”: búsqueda global del repositorio completada; sin nuevos nombres activos. Mantener revisión obligatoria si se agregan nuevos call sites al wrapper Database.
