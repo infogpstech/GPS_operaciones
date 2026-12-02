@@ -2257,3 +2257,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Se corrigió el fixture para aislar el escenario sectorial y se añadió tratamiento explícito de credenciales legacy duplicadas (ambiguous; no seleccionar una fila).
 - Se eliminó una rama de clasificación inalcanzable; los valores no reconocidos quedan ResetRequerido sin copiarse.
 - Commit R1: 12e76610db7a8ef04d2e8e0df6242280d1d38fc3. Reejecución pendiente.
+
+
+## DATA-158 — resultado R1 (2026-12-02)
+- Se ejecutó localmente en Node 22 una reproducción aislada del test actualizado: 7 tests, 7 PASS, 0 FAIL.
+- El primer intento tuvo 5/6 PASS; se corrigió el fixture sectorial y se añadió caso de credenciales duplicadas. R1 pasó 7/7.
+- GitHub Actions para commit 12e76610db7a8ef04d2e8e0df6242280d1d38fc3: sin workflow runs y combined status vacío. No afirmar CI SUCCESS.
+- No fue posible clonar el repositorio para ejecutar el suite npm completo porque el entorno no resolvió github.com. La prueba local aislada no sustituye CI ni el suite del repositorio.
