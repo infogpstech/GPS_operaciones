@@ -2526,3 +2526,21 @@ Prueba DATA-112: inyectar fallo sintético al crear PDF; comprobar primer error 
 
 Relación: F33-DRV-04/F33-REC-01/02. No implementar reparación de Drive sin contrato de fases/idempotencia. Gate 0/Beta bloqueados.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-113 — AUDITORÍA INICIAL: RAÍZ DRIVE OPERATIVA VS. ESTRUCTURAL (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; PRUEBA RUNTIME TEST-ONLY PREPARADA; CI PENDIENTE.
+Expediente: auditoria_divergencia_raiz_drive_GOS_DATA113_2026-12-02.md.
+
+Hallazgo H-DRIVE-ROOT-DIVERGENCE:
+- handleGetOrCreateOrderFolder usa Sistema.RootFolderId de Configuracion como destino operativo.
+- BackupStorageDestination.save usa CONFIG.ROOT_FOLDER_ID estructural.
+- Un override puede crear carpetas de órdenes en DRIVE_ALT y respaldos en DRIVE_TEST; se fragmentan evidencias/archivos y respaldo.
+- F33-DRV-06 exige raíz estructural única e ignorar overrides no aprobados.
+
+Prueba DATA-113: configurar DRIVE_ALT, mockear dos raíces y verificar carpeta de orden en ALT y backup en TEST. Solo test/documentación; sin Drive real ni cambios de configuración.
+
+Relación: F33-DRV-06/F33-DRV-04. Migración/raíz única requiere contrato F-33. Gate 0/Beta bloqueados.
+================================================================================

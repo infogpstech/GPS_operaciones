@@ -891,3 +891,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test nuevo: tests/gos/data112-drive-order-folder-partial-retry-runtime.test.js; fallo inyectado en FakeFolder, verifica estructura parcial y falso éxito en retry.
 - Test-only; F33-DRV-04/F33-REC-01/02; no Drive real ni cambios productivos.
 - Siguiente: revisar CI DATA-110/111/112 y continuar con pruebas de bootstrap/Drive.
+
+
+## GOS-DATA-113 — raíz Drive divergente (2026-12-02)
+- handleGetOrCreateOrderFolder lee Sistema.RootFolderId operativo; BackupStorageDestination usa CONFIG.ROOT_FOLDER_ID. Un override puede separar carpeta de orden y respaldo.
+- Test nuevo: tests/gos/data113-drive-root-override-divergence-runtime.test.js; mockea DRIVE_ALT/DRIVE_TEST y comprueba destinos diferentes.
+- Test-only; F33-DRV-06; no se movieron archivos ni se modificó configuración/Drive real.
+- Siguiente: verificar CI DATA-112/113 y continuar auditoría de Drive/Bootstrap.

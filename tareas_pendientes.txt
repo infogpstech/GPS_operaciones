@@ -4165,3 +4165,14 @@ GOS-DATA-112 — PRUEBA RUNTIME DE CARPETA DE ORDEN PARCIAL EN REINTENTO (2026-1
 - Solo mocks/documentación; sin Drive real ni cambios productivos/mocks compartidos. Relación F33-DRV-04/F33-REC-01/02.
 - Estado: PRUEBA PREPARADA; CI PENDIENTE. Reparación de árbol requiere contrato F-33.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-113 — PRUEBA RUNTIME DE DIVERGENCIA DE RAÍZ DRIVE (2026-12-02)
+================================================================================
+- Expediente: auditoria_divergencia_raiz_drive_GOS_DATA113_2026-12-02.md.
+- Hallazgo: carpetas de órdenes usan Sistema.RootFolderId operativo, mientras BackupStorageDestination usa CONFIG.ROOT_FOLDER_ID estructural.
+- Test: tests/gos/data113-drive-root-override-divergence-runtime.test.js. DRIVE_ALT para carpeta de orden y DRIVE_TEST para backup; verifica destinos separados.
+- Solo mocks/documentación; sin Drive real ni cambios productivos/configuración. Relación F33-DRV-06.
+- Estado: PRUEBA PREPARADA; CI PENDIENTE. Raíz oficial y conciliación requieren contrato F-33.
+================================================================================
