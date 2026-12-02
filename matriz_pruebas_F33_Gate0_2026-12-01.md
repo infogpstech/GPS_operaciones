@@ -536,3 +536,8 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## Evidencia de caracterización — DATA-144 (2026-12-02)
 - F33-COMP-05: prueba positiva de consumidores indirectos handleGetAgendaConfig y handleGetOrCreateOrderFolder con Configuracion canónica/reordenada.
 - Verifica lectura de HoraTurno/CantidadTecnicos y RootFolderId; CI pendiente. No corrige DATA-139 ni valida Drive real.
+
+
+## Consolidación F33-COMP-05 — DATA-145 (2026-12-02)
+- Inventario estático Configuracion enlazado con DATA-122/131/138/139/140/141/142/143; DATA-144 pendiente CI al momento del corte.
+- Los hallazgos de appendRow posicional y contadores permanecen como defectos caracterizados, no corregidos. Gate 0 sigue bloqueado.

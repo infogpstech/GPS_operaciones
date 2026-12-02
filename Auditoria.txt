@@ -3770,3 +3770,14 @@ GOS-DATA-144 — CONSUMIDORES INDIRECTOS DE CONFIGURACION (2026-12-02)
 - Prueba positiva test-only con valores semánticos equivalentes en encabezados canónicos/reordenados; CI pendiente.
 - No cambia producción ni mocks compartidos; no usa Drive real. Gate 0/F-33/Beta bloqueados.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-145 — CONSOLIDACIÓN DEL INVENTARIO F33-COMP-05 (2026-12-02)
+================================================================================
+- Consolidada la búsqueda de accesos directos a Configuracion y los callers de getNextId/handleGetSystemConfig.
+- Cobertura asociada: DATA-122, 131, 138, 139, 140, 141, 142, 143 y DATA-144 pendiente de CI.
+- Rutas: configuración OT, createOT, contador genérico, seeds, LastTechnicianIndex, IDs OI/REC/LOC/HVE, backup, agenda y carpeta Drive.
+- Dictamen: inventario estático consolidado; F33-COMP-05 no es conforme ni corregido en producción. Hallazgos posicionales continúan sujetos a contrato F-33.
+- Solo documentación; no cambios productivos, mocks ni recursos reales. Gate 0/F-33/Beta bloqueados.
+================================================================================

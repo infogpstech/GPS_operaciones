@@ -4965,3 +4965,14 @@ GOS-DATA-144 — CONSUMIDORES INDIRECTOS DE HANDLEGETSYSTEMCONFIG (2026-12-02)
 - Restricciones: test-only, sin producción/mocks compartidos/Drive real. Gate 0/F-33/Beta bloqueados.
 - Próximo: CI, Code Review y reconciliación de inventario completo F33-COMP-05.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-145 — CONSOLIDACIÓN DEL INVENTARIO F33-COMP-05 (2026-12-02)
+================================================================================
+- Consolidar todos los accesos directos e indirectos de Configuracion en gos-core.js y enlazarlos con caracterizaciones.
+- Expediente: auditoria_inventario_configuracion_F33_COMP05_GOS_DATA145_2026-12-02.md.
+- Cobertura: DATA-122/131/138/139/140/141/142/143; DATA-144 pendiente CI.
+- Estado: INVENTARIO ESTÁTICO CONSOLIDADO; no implica conformidad F-33 ni corrección productiva.
+- Próximo: cerrar DATA-144 (CI/Review); luego continuar siguiente grupo F-33 por prioridad/dependencias.
+================================================================================

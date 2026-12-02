@@ -1360,3 +1360,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Se comparan handleGetAgendaConfig y handleGetOrCreateOrderFolder con Configuracion canónica/reordenada y filas semánticamente alineadas.
 - Esperado: turnos/cantidad de técnicos equivalentes y uso de RootFolderId alterno en FakeDrive.
 - Test-only; CI pendiente, sin producción ni Drive real.
+
+
+## GOS-DATA-145 — consolidación
+- Inventario estático de Configuracion consolidado con pruebas DATA-122/131/138-144.
+- F33-COMP-05 queda caracterizado, no corregido ni liberado. DATA-144 CI pendiente.
+- Próximo: cerrar DATA-144 y continuar F-33 por dependencias.
