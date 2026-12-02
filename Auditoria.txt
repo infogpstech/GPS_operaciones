@@ -1994,3 +1994,9 @@ Test-only; sin cambios productivos/mocks compartidos, sin servicios reales ni Be
 - Test: tests/gos/data90-get-orders-delay-notification-runtime.test.js. Inserta OI Instalando con tipo Instalación nueva y hora 3 horas antes; ejecuta getOrders.
 - Comprueba Estado Trabajo retrasado, Historial_Estados, Notificaciones tipo Retraso/destinatario y lock liberado.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-90 — deduplicación del test (2026-12-02)
+- Se detectaron dos archivos que caracterizaban el mismo escenario por una carrera de commits concurrentes.
+- Se conserva el test canónico tests/gos/data90-get-orders-delay-notification-runtime.test.js y se elimina tests/gos/data90-getOrders-delay-notification-runtime.test.js para evitar ejecutar dos veces la misma prueba.
+- El resultado CI previo incluía ambos tests idénticos; se ejecutará nuevamente la suite tras la deduplicación.

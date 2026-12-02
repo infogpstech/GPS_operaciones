@@ -993,3 +993,9 @@
 - Test añadido: tests/gos/data90-get-orders-delay-notification-runtime.test.js. OI Instalando con duración estimada 120 min y fecha/hora 3h atrás.
 - Assertions: getOrders devuelve Trabajo retrasado, fila mutada, Historial_Estados y Notificaciones creados con evento Retraso, lock liberado.
 - Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.
+
+
+## GOS-DATA-90 — deduplicación del test (2026-12-02)
+- Se detectaron dos archivos que caracterizaban el mismo escenario por una carrera de commits concurrentes.
+- Se conserva el test canónico tests/gos/data90-get-orders-delay-notification-runtime.test.js y se elimina tests/gos/data90-getOrders-delay-notification-runtime.test.js para evitar ejecutar dos veces la misma prueba.
+- El resultado CI previo incluía ambos tests idénticos; se ejecutará nuevamente la suite tras la deduplicación.

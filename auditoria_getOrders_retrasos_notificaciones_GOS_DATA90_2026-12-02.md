@@ -31,3 +31,9 @@ Test-only; sin cambios productivos/mocks compartidos, sin servicios reales ni Be
 - Prepara una orden Instalando, tipo Instalación nueva, con fecha/hora 3 horas antes y técnico asignado; ejecuta getOrders mediante doPost.
 - Verifica Estado Trabajo retrasado en fila y respuesta, transición Historial_Estados y Notificación de tipo Retraso dirigida al técnico. ScriptLock liberado.
 - Sin cambios productivos/mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-90 — deduplicación del test (2026-12-02)
+- Se detectaron dos archivos que caracterizaban el mismo escenario por una carrera de commits concurrentes.
+- Se conserva el test canónico tests/gos/data90-get-orders-delay-notification-runtime.test.js y se elimina tests/gos/data90-getOrders-delay-notification-runtime.test.js para evitar ejecutar dos veces la misma prueba.
+- El resultado CI previo incluía ambos tests idénticos; se ejecutará nuevamente la suite tras la deduplicación.
