@@ -3959,3 +3959,11 @@ Auditoría estática completa de módulos activos GOS, Legacy y GPSpedia/CATALOG
 ## GOS-DATA-97 — test estático añadido (2026-12-02)
 - Test: tests/gos/data97-active-storage-inventory.test.js. Verifica módulos activos, 27 tablas locales + Users externo en SchemaRegistry, call sites dinámicos y el conflicto normativo de Users externo/roles servidor.
 - Tres casos estáticos; sin cambios productivos/mocks. CI pendiente. H-101/H-102 mantienen Gate 0/F-33 bloqueado.
+
+
+## GOS-DATA-97 — revisión de calidad del test estático
+- Estado de partida: test añadido en commit e9ecfa05aa8afe3ca42fc907d2390ab8abed9759; CI pendiente.
+- Hallazgo: tres expresiones regulares del tercer caso no coinciden con la redacción real de Instrucciones.md/README.MD, por lo que el test falla aunque las normas estén presentes. Además, la búsqueda por prefijo de handleUpdateUser selecciona handleUpdateUserSector y no el handler exacto.
+- Corrección acotada: alinear asserts con el texto normativo real, delimitar handlers por nombre exacto con paréntesis y comprobar explícitamente getUserRole/handleGetOvertimeReport como hallazgos H-102.
+- Solo test y registros; sin cambios productivos/mocks compartidos ni servicios reales. Gate 0/F-33 y Beta permanecen bloqueados por H-101/H-102 y decisiones D96.
+- Siguiente: ejecutar npm test mediante el workflow de push en v1_work, revisar resultados y Code Review; después continuar con la siguiente tarea segura del plan sin modificar decisiones no aprobadas.
