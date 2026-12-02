@@ -89,7 +89,7 @@ Todas las decisiones siguientes permanecen **PENDIENTES DE APROBACIÓN**. Las re
 | D96-08 | Consistencia del reporte mensual | DATA-91 | Insertar solo si no existe el mes / upsert por mes+técnico / reconstrucción completa | Upsert por clave única (Mes,Técnico) o reconstrucción transaccionalmente reconciliable; la respuesta y el reporte persistido deben coincidir | Pendiente |
 | D96-09 | Fallo de persistencia del reporte | DATA-94 | Devolver success / error / partial | Propagar error o resultado partial cuando no se persista; no ocultar el fallo detrás de success | Pendiente |
 | D96-10 | Fuente de verdad de horas extras | DATA-91/94 | Reporte persistido / historial como fuente y reporte derivado / snapshot versionado | Definir si Reporte_Horas_Extras es caché regenerable o dato oficial; registrar versión/fecha de cálculo si es snapshot | Pendiente |
-| D96-11 | Visibilidad por rol | DATA-92/93 | Mantener comportamiento probado / redefinir matriz de roles | Mantener como evidencia el filtro Jefe por sector, Admin/Desarrollador global y Técnico denegado; no ampliar ni rediseñar política en esta etapa | Pendiente |
+| D96-11 | Visibilidad y autorización | DATA-92/93 + Instrucciones.md §3 | Mantener checks de servidor / visibilidad frontend según norma | El comportamiento actual de roles en servidor contradice la norma vigente; alinear con visibilidad frontend, sin añadir RBAC de servidor. DATA-92/93 solo caracterizan el estado actual | Pendiente |
 | D96-12 | Idempotencia y auditoría | DATA-84..94 | Operaciones sin clave / operationId y registro de resultado | Definir clave de operación para reintentos de lock/unlock y persistencia de reportes, sin deduplicar por nombre/fecha/hora solamente | Pendiente |
 
 ### Secuencia propuesta (no autorizada)
@@ -100,3 +100,8 @@ Todas las decisiones siguientes permanecen **PENDIENTES DE APROBACIÓN**. Las re
 5. Actualizar SchemaRegistry, contratos y matriz; luego diseñar migración reversible y pruebas de aceptación.
 
 **Estado general:** DATA-96 documenta decisiones; ninguna queda aprobada. Gate 0/F-33 y Beta siguen bloqueados.
+| D96-13 | Ownership de usuarios | DATA-97 H-101 | Users externo GPSpedia / almacenamiento GOS propio aprobado / identidad externa solo como dato de referencia | GOS no debe escribir AUTH/USERS heredado. Definir owner y eventual migración reversible a recurso GOS aprobado antes de retirar handlers | Pendiente |
+| D96-14 | Autorización de servidor | DATA-97 H-102 + Instrucciones.md §3 | Mantener getUserRole/guards / mover visibilidad a frontend conforme a norma | No autenticar ni validar roles/permisos en handlers GOS; cualquier proyección de datos debe derivarse de contrato aprobado, no de RBAC nuevo | Pendiente |
+
+### Bloqueadores normativos DATA-97
+H-101 (GOS escribe en Users externo) y H-102 (handlers validan roles en servidor) contradicen README.MD e Instrucciones.md. Las pruebas DATA-92/93 describen el comportamiento existente y no constituyen aprobación. No usar ni modificar estas rutas hasta resolver el contrato y obtener aprobación explícita.

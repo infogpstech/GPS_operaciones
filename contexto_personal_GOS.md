@@ -729,3 +729,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Auditoría global estática completada: solo gos-core accede directamente a almacenamiento entre módulos activos GOS; 27 tablas locales + Users externo conforman 28 recursos. Usuarios local sigue auxiliar/no aprobada.
 - No se encontraron hojas dinámicas adicionales; Database usa lista fija en BackupManager y logToSheet solo Auditoria/Logs. CATALOG/Legacy quedan fuera de GOS activo; H-99/H-100 de deployment CATALOG siguen abiertos.
 - Test estático de inventario pendiente; no modificar código productivo.
+
+
+## Hallazgo normativo crítico DATA-97 — dependencia externa Users y autorización de servidor
+- La revisión adicional de `getGpsPediaUsersSheet` y sus call sites corrige la conclusión preliminar: GOS no solo lee Users externo. `handleCreateUser` usa appendRow; `handleUpdateUser` usa setValue; `handleDeleteUser` usa deleteRow; `handleChangePassword` usa setValue. `handleGetUsersList` y `handleVerifyPassword` también leen Users. `getUserRole` consulta privilegios.
+- main.js contiene consumidores activos de getUsersList/createUser/updateUser/deleteUser/verifyPassword/changePassword y getOvertimeReport.
+- Esto contradice README.MD (independencia GOS y no escritura en USERS heredado) e Instrucciones.md (el servidor no autentica ni valida roles/permisos por solicitud). H-101 EXTERNAL-USERS-WRITE y H-102 SERVER-ROLE-CHECKS quedan como bloqueadores normativos.
+- No se modificó código. Las pruebas DATA-92/93 caracterizan el comportamiento actual, no lo aprueban ni lo convierten en contrato.
+
+- Mantener H-101/H-102 visibles en Gate 0/F-33. No aceptar como contrato las pruebas actuales de roles ni escribir a Users externo.

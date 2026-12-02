@@ -3945,3 +3945,12 @@ Addendum D96-01..D96-12 incorporado al paquete DATA-82 para locks, agenda y hora
 GOS-DATA-97 — AUDITORÍA GLOBAL DE ALMACENAMIENTO (2026-12-02)
 ================================================================================
 Auditoría estática completa de módulos activos GOS, Legacy y GPSpedia/CATALOG. No se hallaron hojas auxiliares activas adicionales a Usuarios local. 27 tablas locales registradas + Users externo = 28 recursos; Usuarios local sigue auxiliar/no aprobada. Database dinámico solo recibe lista fija de 10 hojas en BackupManager; logToSheet usa Auditoria/Logs. CATALOG/Legacy no se importan desde flujo GOS; deployment externo CATALOG sigue sin verificar. Test estático pendiente; Gate 0/F-33 bloqueado.
+
+
+## Hallazgo normativo crítico DATA-97 — dependencia externa Users y autorización de servidor
+- La revisión adicional de `getGpsPediaUsersSheet` y sus call sites corrige la conclusión preliminar: GOS no solo lee Users externo. `handleCreateUser` usa appendRow; `handleUpdateUser` usa setValue; `handleDeleteUser` usa deleteRow; `handleChangePassword` usa setValue. `handleGetUsersList` y `handleVerifyPassword` también leen Users. `getUserRole` consulta privilegios.
+- main.js contiene consumidores activos de getUsersList/createUser/updateUser/deleteUser/verifyPassword/changePassword y getOvertimeReport.
+- Esto contradice README.MD (independencia GOS y no escritura en USERS heredado) e Instrucciones.md (el servidor no autentica ni valida roles/permisos por solicitud). H-101 EXTERNAL-USERS-WRITE y H-102 SERVER-ROLE-CHECKS quedan como bloqueadores normativos.
+- No se modificó código. Las pruebas DATA-92/93 caracterizan el comportamiento actual, no lo aprueban ni lo convierten en contrato.
+
+- Próximo: corregir expediente DATA-97 y añadir prueba estática de inventario/bloqueo; no modificar handlers.

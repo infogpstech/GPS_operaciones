@@ -86,3 +86,10 @@
 - Unión: 27 tablas locales registradas + Users externo = 28 recursos del catálogo. Usuarios local sigue fuera del conteo y sin contrato aprobado.
 - No se encontraron otras hojas auxiliares activas. services/GPSpedia/catalog.js y Legacy contienen almacenamiento propio, pero no hay importación explícita desde el flujo activo GOS; deployment CATALOG no verificable (H-99/H-100).
 - Estado de la fila “Hojas auxiliares dinámicas”: búsqueda global del repositorio completada; sin nuevos nombres activos. Mantener revisión obligatoria si se agregan nuevos call sites al wrapper Database.
+
+
+## Corrección normativa DATA-97 — Users externo (2026-12-02)
+- El hallazgo inicial de “Users externo solo lectura” era incorrecto. `getGpsPediaUsersSheet` se usa por getUserRole y handlers de usuarios; hay lecturas y escrituras (appendRow/setValue/deleteRow) desde GOS core.
+- main.js consume los handlers de listado/alta/actualización/baja/verificación/cambio de contraseña y getOvertimeReport.
+- H-101: escritura GOS sobre Users externo heredado; H-102: autenticación/validación de roles en servidor. Ambos contradicen README.MD e Instrucciones.md y bloquean Gate 0/F-33.
+- Users externo sigue fuera del ownership de GOS; no ejecutar ni modificar estas rutas en datos reales. DATA-92/93 son solo caracterización del comportamiento actual, no aprobación normativa.

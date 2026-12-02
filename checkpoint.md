@@ -1105,3 +1105,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - services/GPSpedia/catalog.js y Legacy contienen accesos propios, pero no se importan desde el flujo activo GOS; deployment CATALOG sigue sin atribución externa (H-99/H-100).
 - Expediente: auditoria_inventario_global_almacenamiento_GOS_DATA97_2026-12-02.md.
 - Siguiente: test estático que proteja límites de almacenamiento e inventario de nombres; no modificar producción.
+
+
+## Hallazgo normativo crítico DATA-97 — dependencia externa Users y autorización de servidor
+- La revisión adicional de `getGpsPediaUsersSheet` y sus call sites corrige la conclusión preliminar: GOS no solo lee Users externo. `handleCreateUser` usa appendRow; `handleUpdateUser` usa setValue; `handleDeleteUser` usa deleteRow; `handleChangePassword` usa setValue. `handleGetUsersList` y `handleVerifyPassword` también leen Users. `getUserRole` consulta privilegios.
+- main.js contiene consumidores activos de getUsersList/createUser/updateUser/deleteUser/verifyPassword/changePassword y getOvertimeReport.
+- Esto contradice README.MD (independencia GOS y no escritura en USERS heredado) e Instrucciones.md (el servidor no autentica ni valida roles/permisos por solicitud). H-101 EXTERNAL-USERS-WRITE y H-102 SERVER-ROLE-CHECKS quedan como bloqueadores normativos.
+- No se modificó código. Las pruebas DATA-92/93 caracterizan el comportamiento actual, no lo aprueban ni lo convierten en contrato.
+
+- Corrección pendiente: actualizar el expediente DATA-97 y los registros de auditoría/changelog para sustituir la afirmación preliminar de Users read-only.
