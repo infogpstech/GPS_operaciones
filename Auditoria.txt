@@ -3608,3 +3608,15 @@ GOS-DATA-138 — CIERRE DE CARACTERIZACIÓN (2026-12-02)
 - Con Configuracion reordenada, getNextId no encuentra el contador que appendRow guardó en posiciones canónicas, repite el ID 000001 y crea otra fila desplazada.
 - H-138-01 confirmado; DATA-138 IMPLEMENTADA (caracterización local), correctivo productivo pendiente de F-33/contrato de IDs.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-139 — AUDITORÍA INICIAL: SEMILLAS DE CONFIGURACION REORDENADA (2026-12-02)
+================================================================================
+- H-139-01: handleGetSystemConfig inserta ocho defaults con appendRow posicional cuando Configuracion solo tiene encabezados; después lee por getHeaderMap.
+- Con encabezados reordenados, las filas quedan desplazadas y los parámetros pueden ser ignorados o clasificados incorrectamente.
+- DATA-122/131 cubren OT_Config y createOT; DATA-138 cubre getNextId; no cubren el bootstrap general de Configuracion vacía.
+- Tarea: prueba runtime test-only canónica/reordenada; stub local de initializeSystem para aislar seeds.
+- Respaldos: checkpoint cf868df96bd934bd267ee91f20bb14c6020f74ee; tareas 77d53fc41c7f05de8dc9577c71521d118fb37afe; código 449a04adc4856778168fab3ad1b6830be3473185.
+- Estado: auditoría inicial; test pendiente. Gate 0/F-33/Beta bloqueados.
+================================================================================

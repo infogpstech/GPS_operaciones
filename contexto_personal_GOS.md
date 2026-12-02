@@ -1270,3 +1270,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - CI R1 46896775372 SUCCESS, 221/221 PASS; Code Review y comparación aprobados.
 - Confirmado que getNextId duplica contador y repite ID cuando crea Counter_<prefix> con Configuracion reordenada. Solo caracterización local; correctivo productivo pendiente de F-33.
 - Próximo: continuar F33-COMP-05 y lectura documental integral.
+
+
+## GOS-DATA-139 — continuidad (2026-12-02)
+- H-139-01: handleGetSystemConfig siembra Configuracion con appendRow posicional cuando la hoja solo tiene encabezados; headers reordenados pueden volver ilegibles los defaults.
+- Siguiente: prueba mock canónica/reordenada con initializeSystem sustituido localmente; sin cambios productivos.

@@ -1823,3 +1823,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - HEAD de prueba: d3527ca178d5956b81d3c6fadfce10c9d4a9dd4b; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec, intacta. Gate 0/F-33/Beta bloqueados; H-101 sigue pendiente.
 - Instrucciones.md leído completo en esta sesión (blob 71bbcf8957ba3ede5aec3d0aff010d2ec0022fd8). README.MD recuperado completo. Resta lectura integral ordenada de checkpoint, plan_de_trabajo, tareas, Auditoria, Instrucciones.txt, arquitectura_estructura y ChangesLogs; no declarar protocolo documental completo.
 - Próximo: continuar F33-COMP-05 con consumidores restantes de Configuracion y completar lectura documental integral antes de cualquier cambio productivo.
+
+
+## GOS-DATA-139 — checkpoint inicial (2026-12-02)
+- HEAD base: 1dfefa5b3913d84cf6fb354a50db6b1e8e4f36a1; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec. Solo v1_work.
+- DATA-138 cerrada como caracterización: CI R1 46896775372 SUCCESS 221/221; H-138-01 confirma getNextId repite IDs con Configuracion reordenada.
+- H-139-01: handleGetSystemConfig agrega ocho parámetros iniciales por appendRow fijo cuando Configuracion está vacía; con headers reordenados las filas quedan desplazadas y getHeaderMap no los interpreta correctamente.
+- Auditoría: auditoria_system_config_seed_header_GOS_DATA139_2026-12-02.md. Fuente gos-core.js blob 449a04adc4856778168fab3ad1b6830be3473185.
+- Respaldos: Auditoria.txt c49adbffbf3214fac71b040c4cbb34c98c345a61; ChangesLogs.txt 63332c36b0d454ad63da0b78d9ecc1d30cddba63; checkpoint.md cf868df96bd934bd267ee91f20bb14c6020f74ee; contexto_personal_GOS.md 0be67882f6551623f3912524f0200872f23933bc; tareas_pendientes.txt 77d53fc41c7f05de8dc9577c71521d118fb37afe.
+- Estado: auditoría completada; test runtime test-only pendiente. No modificar producción/mocks compartidos ni liberar Gate 0/F-33/Beta.

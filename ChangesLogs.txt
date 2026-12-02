@@ -1137,3 +1137,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - CI R1 46896775372 SUCCESS: 221/221 PASS. La ejecución inicial 46896474957 falló por una aserción incorrecta del test, corregida sin tocar producción.
 - Code Review y comparación aprobados; getNextId repite ID al crear contador en Configuracion reordenada.
 - Correctivo productivo pendiente de F-33/contrato de IDs; sin cambios productivos ni mocks compartidos.
+
+
+[2026-12-02] — Inicio GOS-DATA-139
+- Auditoría de handleGetSystemConfig: seeds iniciales se agregan por appendRow canónico, aunque la lectura posterior usa getHeaderMap.
+- Se preparará test aislado para Configuracion vacía con headers reordenados; sin cambios productivos.
