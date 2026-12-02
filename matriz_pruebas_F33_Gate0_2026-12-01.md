@@ -208,3 +208,8 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## Evidencia de caracterización — DATA-113 (2026-12-02)
 - F33-DRV-06: `tests/gos/data113-drive-root-override-divergence-runtime.test.js` prepara raíz operativa DRIVE_ALT y raíz estructural DRIVE_TEST; carpeta de orden y backup se crean en destinos distintos.
 - Estado: caracterización pendiente de CI; no modifica configuración ni mueve archivos. F-33 sigue bloqueado.
+
+
+## Evidencia de caracterización — DATA-114 (2026-12-02)
+- F33-LOCK-03: `tests/gos/data114-bootstrap-inside-doPost-single-lock-runtime.test.js` verifica que getSystemConfig inicia bootstrap bajo un único ScriptLock de doPost y que finally lo libera.
+- Estado: caracterización pendiente de CI; no acredita concurrencia real ni lock distribuido entre servicios.

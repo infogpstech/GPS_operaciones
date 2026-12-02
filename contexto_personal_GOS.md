@@ -898,3 +898,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test nuevo: tests/gos/data113-drive-root-override-divergence-runtime.test.js; mockea DRIVE_ALT/DRIVE_TEST y comprueba destinos diferentes.
 - Test-only; F33-DRV-06; no se movieron archivos ni se modificó configuración/Drive real.
 - Siguiente: verificar CI DATA-112/113 y continuar auditoría de Drive/Bootstrap.
+
+
+## GOS-DATA-114 — bootstrap y ScriptLock (2026-12-02)
+- doPost adquiere ScriptLock; getSystemConfig puede llamar initializeSystem en Configuracion vacía; initializeSystem no pide lock adicional. Flujo actual usa uno.
+- Test nuevo: tests/gos/data114-bootstrap-inside-doPost-single-lock-runtime.test.js; verifica bootstrap, timeout 10000 y una adquisición/liberación.
+- Test-only; F33-LOCK-03; no se modificó dispatcher/lock. Concurrencia entre deployments sigue pendiente.
+- Siguiente: verificar DATA-112/113/114 y seguir con pruebas de integridad.

@@ -2544,3 +2544,20 @@ Prueba DATA-113: configurar DRIVE_ALT, mockear dos raíces y verificar carpeta d
 
 Relación: F33-DRV-06/F33-DRV-04. Migración/raíz única requiere contrato F-33. Gate 0/Beta bloqueados.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-114 — AUDITORÍA INICIAL: BOOTSTRAP DENTRO DE doPost CON UN SOLO SCRIPTLOCK (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; PRUEBA RUNTIME TEST-ONLY PREPARADA; CI PENDIENTE.
+Expediente: auditoria_bootstrap_doPost_lock_unico_GOS_DATA114_2026-12-02.md.
+
+Hallazgo:
+- doPost adquiere ScriptLock una vez para getSystemConfig y lo libera en finally.
+- handleGetSystemConfig, cuando Configuracion está vacía, llama a initializeSystem dentro de esa misma acción.
+- initializeSystem no solicita otro ScriptLock; el flujo actual usa una sola adquisición. Evitar agregar lock anidado.
+
+Prueba DATA-114: doPost getSystemConfig en entorno vacío; verificar bootstrap y exactamente un wait/acquire/release. Solo harness/documentación; no modificar locks/dispatcher.
+
+Relación: F33-LOCK-03. No cubre concurrencia real ni coordinación entre ocho deployments. Gate 0/F-33 sigue abierto.
+================================================================================
