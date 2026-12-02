@@ -78,3 +78,7 @@ Se actualizó arquitectura_estructura_GOS.md y el estado final de plan_migracion
 
 ## 13. Cierre final
 CI 46879018880 SUCCESS: 218/218 PASS, 0 FAIL, 0 skipped. Code Review y comparación aprobados. Sin cambios productivos ni mocks compartidos. La documentación queda alineada a Instrucciones.md; H-101 y GOS-RV-045 permanecen pendientes. Pages run 46879016518 seguía en progreso al momento del cierre.
+
+
+## 14. Revisión R9 — referencias residuales del plan
+Se actualizaron las referencias a "controles de acceso en límites sensibles" y "ownership/RBAC" en el plan. La política de frontend-only se mantiene, mientras Gate 0/F-33 sigue exigiendo ownership, SchemaRegistry, FSM, proyecciones y migración reversible, sin RBAC de servidor.

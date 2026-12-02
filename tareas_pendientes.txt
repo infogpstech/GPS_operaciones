@@ -4677,3 +4677,12 @@ GOS-DATA-135 — CERRADA (2026-12-02)
 - Gate 0/F-33 y Beta siguen bloqueados.
 - Próximo: completar lectura integral pendiente de checkpoint, tareas, auditoría, changelog y plan; luego continuar inventario F-33 test-first. No migrar ni desplegar.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-135-R9 — AJUSTE FINAL DE PLAN Y GATE F-33 (2026-12-02)
+================================================================================
+- Sustituido "controles de acceso en límites sensibles" por la política frontend-only.
+- "ownership/RBAC" se reemplaza por ownership y roles/permisos frontend; no se exige RBAC servidor.
+- Test DATA-135 añade aserciones negativas. CI pendiente.
+================================================================================

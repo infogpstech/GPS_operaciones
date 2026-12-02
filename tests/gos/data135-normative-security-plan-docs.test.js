@@ -27,6 +27,8 @@ test('DATA-135: plan and architecture follow the current basic security policy',
   assert.doesNotMatch(architecture, /debe evaluarse una validación única en el gateway/i);
   assert.doesNotMatch(plan, /GOS-RV-040 debe cerrar el mecanismo de baja latencia/i);
   assert.ok(!trace.includes('Vincular con F-33 y GOS-RV-040/045'));
+  assert.ok(!plan.includes('mantener controles de acceso en los límites sensibles'));
+  assert.ok(!plan.includes('ownership/RBAC'));
   assert.doesNotMatch(architecture, /contexto firmado y autorización de acción\/alcance/i);
   assert.doesNotMatch(architecture, /GOS-Auth es el único emisor del contexto de sesión/i);
   assert.doesNotMatch(architecture, /puntos de entrada sensibles sí aplican autorización apropiada/i);

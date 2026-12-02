@@ -1202,3 +1202,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Plan/arquitectura/matrices reconciliados con política simple. GOS-RV-040 resuelto; RV-045/H-101 pendiente.
 - H-102-SEC distinto de H-102/GOS-RV-080.
 - Siguiente: completar lectura integral de checkpoint, tareas, auditoría, changelog y plan; continuar F-33 test-first.
+
+
+## GOS-DATA-135-R9 — ajuste del plan F-33
+- Plan de trabajo ya no exige controles de acceso en puntos sensibles ni RBAC backend; frontend organiza roles/visibilidad.
+- F-33 mantiene ownership, SchemaRegistry, FSM y migración reversible.
+- CI pendiente.

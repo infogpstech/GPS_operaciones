@@ -555,7 +555,7 @@ La referencia histórica a nueve consultas/estructuras de GOS-RV-016 debe contra
 
 
 ### Topología obligatoria — GOS-RV-079 (decisión del usuario, 2026-11-30)
-La propuesta anterior de modularizar primero dentro de un backend único queda reemplazada como topología final. Los ocho dominios deben tener deployments Apps Script independientes y administrarse desde un único ServiceRouter frontend que concentra sus URLs. La UI y los motores no deben invocar servicios directamente ni almacenar URLs. CATALOG se configura aparte en el mismo router como integración read-only. Evitar tokens y validaciones redundantes entre saltos; mantener controles de acceso en los límites sensibles sin secretos en frontend. Resolver explícitamente coordinación de escrituras entre deployments, ya que ScriptLock no es compartido. La migración se ejecuta gradualmente, respetando Gate 0 y F-33.
+La propuesta anterior de modularizar primero dentro de un backend único queda reemplazada como topología final. Los ocho dominios deben tener deployments Apps Script independientes y administrarse desde un único ServiceRouter frontend que concentra sus URLs. La UI y los motores no deben invocar servicios directamente ni almacenar URLs. CATALOG se configura aparte en el mismo router como integración read-only. El frontend organiza roles, permisos y visibilidad; los servidores no implementan autenticación, sesión ni autorización por rol/sector. Resolver explícitamente coordinación de escrituras entre deployments, ya que ScriptLock no es compartido. La migración se ejecuta gradualmente, respetando Gate 0 y F-33.
 
 
 
@@ -676,7 +676,7 @@ Añadir/ejecutar tests aislados con mocks de SpreadsheetApp, DriveApp, LockServi
 ## Actualización 2026-12-01 — evidencia runtime y continuidad
 - DATA-61 a DATA-80 caracterizadas en harness; 20 tests nuevos, CI acumulado 161/161 PASS.
 - Matriz F-33 actualizada con resultados, límites y decisiones pendientes.
-- Gate 0/F-33 sigue bloqueado; no modificar esquema/handlers productivos ni ejecutar Beta hasta aprobar SchemaRegistry, contratos, ownership/RBAC, FSM, proyecciones y migración reversible.
+- Gate 0/F-33 sigue bloqueado; no modificar esquema/handlers productivos ni ejecutar Beta hasta aprobar SchemaRegistry, contratos, ownership, roles/permisos frontend, FSM, proyecciones y migración reversible. No se exige RBAC de servidor.
 - Próxima actividad: DATA-82, paquete de decisiones de contrato OT/recepción.
 
 

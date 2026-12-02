@@ -1711,3 +1711,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Pages run 46879016518 seguía in_progress en la última consulta; no se afirma resultado.
 - Lectura completa en esta sesión: Instrucciones.md, README.MD, Instrucciones.txt, arquitectura_estructura_GOS.md, pruebas_beta.md, plan_migracion_usuarios_GOS_AUTH_ADMIN. Lectura parcial por secciones: checkpoint.md, tareas_pendientes.txt, Auditoria.txt, ChangesLogs.txt, plan_de_trabajo_gos.md, matriz_trazabilidad y arquitectura_servicios. No declarar cumplido el protocolo integral hasta terminar estos documentos.
 - Siguiente: completar lectura integral pendiente y reconciliar todas las tareas F-33 restantes; continuar test-first, sin tocar producción ni liberar Gate 0/Beta.
+
+
+## GOS-DATA-135-R9 — checkpoint
+- Base: 9c07cf0684a273ad3bd6ab3b78a21643171bdd91; se corrigen dos referencias restantes en plan_de_trabajo_gos.md: "controles de acceso en límites sensibles" y "ownership/RBAC".
+- Gate F-33 conserva ownership/SchemaRegistry/FSM/migración reversible; no requiere RBAC de servidor.
+- DATA-135 añade asserts negativos. Respaldos R9: plan_de_trabajo_gos.md=47f08e948d064d6f0498b99f83939bf22ba19e0f; tests/gos/data135-normative-security-plan-docs.test.js=60e3e9a0f604bacee910359e36a77436fbae7cdd; Auditoria.txt=c1b59218a21ceef7acba71cdcdcd1e32719c4788; ChangesLogs.txt=9fecb560176784a17bb0e91466a0d50881bce51b; checkpoint.md=c39c31917eb32140aa0f48218b0ac14f4bcf1c5d; contexto_personal_GOS.md=86871a3b90e8729f7119fc826f52331884507ecb; tareas_pendientes.txt=9f6dde735103808036a5b9fbd30b4ee1bbbe3fb1; auditoria_normativa_security_plan_H102_disambiguation_GOS_DATA135_2026-12-02.md=ee6d882c59012328baaccc9846f8afb540ef3a80.
+- CI R9 pendiente.
