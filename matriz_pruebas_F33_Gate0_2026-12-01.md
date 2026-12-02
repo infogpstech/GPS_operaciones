@@ -636,3 +636,9 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ### DATA-158-R3 — casos límite adicionales (2026-12-02)
 - Credencial faltante -> ResetRequerido; sector sin ID estable -> no se vincula; múltiples sectores activos -> adaptador legacy no elige un sector por defecto.
 - Commit R3: 264aea4092e8fdb17dc6e0ae662d416b933f8cad. Node 22 local: 10/10 PASS. CI y suite global pendientes.
+
+
+### DATA-158-R4 — procedencia de hashes legacy (2026-12-02)
+- El simulador solo migra como SHA-256 una credencial sintética marcada por manifiesto de clasificación; 64-hex sin procedencia queda ResetRequerido.
+- Test R4 commit 29d1b54646aa8803b83c31ecbe843c504a8bdfaf; fixtures R4 commit 1791e0e1d5bf82988181ada96f89f9ca24143407.
+- Node 22 local: 10/10 PASS. CI GitHub y suite completo pendientes. La etiqueta no existe en Users externo.
