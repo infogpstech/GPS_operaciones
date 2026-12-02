@@ -983,10 +983,7 @@
 - getOrders también llama checkAndUpdateJobDelays; puede cambiar Estado a Trabajo retrasado, agregar historial y crear Notificaciones. Siguiente: test runtime.
 
 
-## GOS-DATA-90 — prueba runtime añadida (2026-12-02)
-- Test: tests/gos/data90-getOrders-delay-notification-runtime.test.js. Prepara OI Instalando/Instalación nueva con fecha/hora 3 horas antes y ejecuta getOrders.
-- Assertions: respuesta/fila Trabajo retrasado; Historial_Estados registra transición y Notificaciones crea evento Retraso para el técnico; ScriptLock liberado.
-- Solo test nuevo y registros; producción/mocks intactos. CI pendiente.
+
 
 
 ## GOS-DATA-90 — prueba runtime añadida (2026-12-02)
@@ -999,3 +996,12 @@
 - Se detectaron dos archivos que caracterizaban el mismo escenario por una carrera de commits concurrentes.
 - Se conserva el test canónico tests/gos/data90-get-orders-delay-notification-runtime.test.js y se elimina tests/gos/data90-getOrders-delay-notification-runtime.test.js para evitar ejecutar dos veces la misma prueba.
 - El resultado CI previo incluía ambos tests idénticos; se ejecutará nuevamente la suite tras la deduplicación.
+
+
+## GOS-DATA-90 — cierre validado
+- CI 46775531654 SUCCESS: 167/167 PASS; DATA-90 test 80 PASS.
+- Confirmado que getOrders cambia Instalando→Trabajo retrasado y crea historial/notificación durante consulta. Sin cambios productivos.
+- Se limpiaron entradas duplicadas de documentación generadas durante el commit de prueba; se conserva un único checkpoint DATA-90.
+
+## GOS-DATA-91 — siguiente auditoría
+- getOvertimeReport solo persiste filas si no existe ninguna para el mes; si ya existe, ignora nuevos técnicos aunque la respuesta los calcule. Siguiente: test runtime con dos técnicos.

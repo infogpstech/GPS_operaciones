@@ -633,8 +633,7 @@
 
 
 
-[2026-12-02] — GOS-DATA-90 caracterización runtime
-- Añadida prueba de getOrders que cambia orden atrasada a Trabajo retrasado y genera historial/notificación. Sin cambios productivos; CI pendiente.
+
 
 
 [2026-12-02] — GOS-DATA-90 caracterización runtime
@@ -645,3 +644,7 @@
 - Se detectaron dos archivos que caracterizaban el mismo escenario por una carrera de commits concurrentes.
 - Se conserva el test canónico tests/gos/data90-get-orders-delay-notification-runtime.test.js y se elimina tests/gos/data90-getOrders-delay-notification-runtime.test.js para evitar ejecutar dos veces la misma prueba.
 - El resultado CI previo incluía ambos tests idénticos; se ejecutará nuevamente la suite tras la deduplicación.
+
+
+[2026-12-02] — cierre GOS-DATA-90 / inicio DATA-91
+- CI 46775531654 SUCCESS, 167/167 PASS. Confirmado retraso/notificación por getOrders; limpiadas duplicaciones de checkpoint. Nueva auditoría de persistencia mensual de horas extras.
