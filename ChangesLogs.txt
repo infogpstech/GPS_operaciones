@@ -1305,3 +1305,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Mapeadas las rutas AUTH/login, GOS_CORE de usuarios/credenciales, campos de perfil consumidos por main.js, verificación para firma guardada y fallback de sector.
 - Se confirma que api-config conserva rutas legacy y no hay ServiceRouter de ocho servicios evidenciado en el frontend inspeccionado.
 - Solo documentación; no se modifican archivos funcionales ni se ejecutan endpoints reales.
+
+
+[2026-12-02] — GOS-DATA-157/158: brechas y simulación de migración de identidad
+- DATA-157 identificó brechas de DATA-43/48 para separar Usuarios/Credenciales y clasificar credenciales legacy.
+- DATA-158 añade prueba sintética aislada; R1 pasa 7/7 local en Node 22. CI GitHub no disparado; suite completo pendiente.
+- Sin migración real, datos Google, cambios de producción o despliegues.
