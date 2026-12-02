@@ -2321,3 +2321,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## ChangesLogs — DATA-158-R2 (2026-12-02)
 - ChangesLogs.txt registra alineación de estados y resultado local 7/7.
 - Commit: fa878366344ac77d8b92e3b2cc37dca33abf6acb.
+
+
+## Contexto personal — DATA-158-R2 (2026-12-02)
+- contexto_personal_GOS.md registra la alineación Activo/Activa/ResetRequerido y el resultado local 7/7.
+- Commit: 24f967f48d5c0d1e75a102c75f830354c570289b.
