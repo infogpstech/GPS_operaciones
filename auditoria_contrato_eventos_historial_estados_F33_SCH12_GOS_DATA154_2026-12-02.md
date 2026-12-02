@@ -18,8 +18,8 @@ F33-SCH-12 exige ID propio e idempotency key. DATA-98 confirma duplicación ante
 ### H-154-03 — Agregado OI/OT ambiguo
 La FK actual es solo candidata a Ordenes.ID. GOS separa OI y OT; no se decidió si Historial_Estados será timeline OI, timeline OT o registro con tipo de agregado y referencia estable. La cardinalidad y obligatoriedad deben definirse antes de migrar columnas.
 
-### H-154-04 — Ownership no reconciliado
-SchemaRegistry propone GOS-Orders como propietario, pero hay productores desde rutas de despacho/agenda y cambios automáticos. La arquitectura exige un escritor único por entidad y ocho deployments independientes; ScriptLock no coordina proyectos distintos. No se ha demostrado topología desplegada ni contrato interservicio. Los demás dominios deberán solicitar la escritura al propietario si se confirma GOS-Orders.
+### H-154-04 — Propiedad definida en diseño, pero no materializada en los productores
+La matriz `matriz_propiedad_tablas_servicios_GOS_F33_2026-12-01.md` ya asigna Historial_Estados a GOS-Orders y establece que Orders escribe eventos de estado con ID e idempotencia. También indica que Scheduler/Dispatch/Reception solicitan comandos al propietario para mutar OI/OT. Por tanto, la propiedad propuesta sí está definida documentalmente y no debe registrarse como decisión ausente. La brecha real es que los productores actuales del monolito GOS_CORE ejecutan appendRow directo desde rutas de despacho/agenda y no existe evidencia de que los ocho deployments o comandos interservicio estén implementados. ScriptLock no coordina proyectos distintos.
 
 ### H-154-05 — Actor, origen y tiempo incompletos
 Usuario no distingue persona, proceso automático ni servicio productor y no es identidad verificada. Fecha/Hora separadas no definen timestamp canónico, zona horaria, secuencia ni desempate concurrente. La política vigente no autoriza añadir autenticación o actor firmado en cada handler. FSM/transiciones siguen sin aprobarse; algunos eventos de reasignación pueden conservar el mismo estado.
@@ -37,7 +37,7 @@ DATA-62 muestra que puede fallar appendRow después de otras mutaciones; DATA-15
 | Estados/hitos | Estado Anterior/Nuevo texto; FSM pendiente | Catálogo, transiciones y eventos no transicionales |
 | Actor/origen | Usuario libre; automatismos | Distinguir actor declarado, proceso y servicio productor |
 | Tiempo/orden | Fecha/Hora separados | Timestamp, zona horaria y orden determinista |
-| Ownership | GOS-Orders propuesto | Único escritor y comandos interservicio |
+| Ownership | Matriz asigna GOS-Orders como único escritor | Verificar mapeo de cada productor actual a comandos Orders; no duplicar la decisión documental |
 | Fallos | Escritura puede fallar tras mutación | Compensación/reconciliación y resultado observable |
 | Retención | No definida | Retención, archivo y correcciones append-only |
 
@@ -57,3 +57,7 @@ F33-SCH-12 queda **PARCIAL / BLOQUEADO POR CONTRATO**. DATA-98 demuestra duplica
 
 ## 6. Siguiente paso
 Resolver identidad y ownership de eventos y reconciliar productores con la matriz de propiedad de ocho servicios. En paralelo, completar F33-COMP-01/H-101 sin exportar ni modificar Users externo.
+
+
+## 7. Addendum de precisión — revisión de matriz de propiedad (2026-12-02)
+La inspección directa de `matriz_propiedad_tablas_servicios_GOS_F33_2026-12-01.md` y `arquitectura_servicios_GOS.md` confirma que GOS-Orders ya está definido como propietario único de Historial_Estados. Se corrige H-154-04: el pendiente no es decidir el propietario en abstracto, sino verificar el mapeo de los productores heredados a comandos del propietario y la implementación futura de los límites entre servicios. La matriz es una propuesta de arquitectura, no evidencia de despliegue ni ejecución real.
