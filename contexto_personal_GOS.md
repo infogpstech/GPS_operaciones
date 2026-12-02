@@ -1280,3 +1280,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## GOS-DATA-139 — prueba preparada
 - Test-only de handleGetSystemConfig: canónico devuelve seeds Sistema/Agenda; reordenado deja defaults ilegibles y la respuesta vacía. initializeSystem está aislado con stub local.
 - CI pendiente; sin cambios productivos ni mocks compartidos.
+
+
+## GOS-DATA-139-R1
+- CI inicial falló por comparar un objeto VM con un literal Node mediante deepStrictEqual; ambos estaban vacíos, pero tenían prototipos distintos.
+- Corregida la aserción con Object.keys(...).length; CI R1 pendiente. Sin cambios productivos.

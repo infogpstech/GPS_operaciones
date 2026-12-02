@@ -39,7 +39,7 @@ test('DATA-139 runtime: system config defaults are appended by physical position
   assert.equal(reorderedResult.status, 'success');
   assert.equal(reordered.getInitializeCalls(), 1);
   assert.equal(reordered.config.getLastRow(), 9);
-  assert.deepEqual(reorderedResult.data, {});
+  assert.equal(Object.keys(reorderedResult.data).length, 0);
   assert.equal(reordered.config.rows[1][0], 'Sistema');
   assert.equal(reordered.config.rows[1][1], 'GoogleMapsAPIKey');
   assert.equal(reordered.config.rows[1][2], 'PLACEHOLDER_KEY');

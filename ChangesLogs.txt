@@ -1148,3 +1148,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Añadido test test-only de handleGetSystemConfig con Configuracion canónica/reordenada.
 - Aísla initializeSystem y verifica el resultado vacío cuando las semillas se agregan en posiciones canónicas sobre encabezados reordenados.
 - CI pendiente; sin cambios productivos ni mocks compartidos.
+
+
+[2026-12-02] — GOS-DATA-139-R1
+- Reemplazado deepStrictEqual de objeto cross-realm por comprobación de cero claves, porque el prototipo VM no coincide con el objeto del test.
+- Solo test; CI R1 pendiente. Sin cambios productivos ni mocks compartidos.

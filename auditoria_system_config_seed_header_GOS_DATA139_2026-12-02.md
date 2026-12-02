@@ -46,3 +46,8 @@ Flujo: handleGetSystemConfig → findOrCreateSheet(Configuracion) → appendRow 
 ## 6. Prueba preparada
 
 Se añadió tests/gos/data139-system-config-seed-header-reorder-runtime.test.js. Verifica ocho defaults en el esquema canónico y respuesta vacía en el reordenado; sustituye initializeSystem localmente para evitar bootstrap de hojas no relacionadas. Solo FakeSpreadsheet; CI pendiente.
+
+
+## 7. Revisión R1
+
+CI inicial 46897407719 falló únicamente por comparar con deepStrictEqual un objeto vacío originado en el VM contra un literal del proceso Node. Se reemplazó por una aserción de longitud de Object.keys, sin cambiar el resultado esperado ni el alcance. CI R1 pendiente.

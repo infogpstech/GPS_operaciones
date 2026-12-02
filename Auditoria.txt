@@ -3629,3 +3629,12 @@ GOS-DATA-139 — PRUEBA RUNTIME PREPARADA (2026-12-02)
 - Canónico: valida ocho seeds y parámetros Sistema/Agenda por encabezado. Reordenado: valida que se agregan las mismas filas físicas, pero la respuesta de configuración queda vacía por columnas desplazadas.
 - initializeSystem sustituido localmente para aislar el flujo; FakeSpreadsheet; sin producción/mocks compartidos. CI pendiente.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-139-R1 — CORRECCIÓN DE ASSERT DE OBJETO VM (2026-12-02)
+================================================================================
+- CI 46897407719 falló únicamente en deepStrictEqual para comparar un objeto vacío creado dentro del contexto VM con un objeto literal del test; el contenido real era {}.
+- Se sustituye la comparación por Object.keys(...).length === 0, manteniendo la misma condición funcional.
+- No cambia el alcance ni se modifica producción/mocks compartidos. CI R1 pendiente.
+================================================================================

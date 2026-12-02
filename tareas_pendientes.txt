@@ -4817,3 +4817,11 @@ GOS-DATA-139 — PRUEBA RUNTIME PREPARADA (2026-12-02)
 - Canónico: ocho defaults válidos. Reordenado: appendRow posicional deja filas desplazadas y handleGetSystemConfig devuelve objeto vacío.
 - initializeSystem aislado localmente; test-only, CI pendiente. Sin producción/mocks compartidos.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-139-R1 — AJUSTE DE ASERCIÓN (2026-12-02)
+================================================================================
+- CI 46897407719: una falla de test por deepStrictEqual cross-realm; el objeto retornado era {} pero su prototipo VM difería.
+- Sustituido por comprobación de cero claves. Solo test; CI R1 pendiente; sin producción/mocks compartidos.
+================================================================================

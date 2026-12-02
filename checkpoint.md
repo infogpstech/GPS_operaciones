@@ -1840,3 +1840,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - initializeSystem sustituido localmente; solo FakeSpreadsheet, sin producción/mocks compartidos. CI pendiente.
 - Respaldos y auditoría inicial en commit 7e97520a5c1419e5c06efdf8df6f2a6691ba0a71.
 - Próximo: CI, comparación y Code Review; no liberar F-33/Gate 0/Beta.
+
+
+## GOS-DATA-139-R1 — checkpoint de corrección de test (2026-12-02)
+- Base: 245a40a7e068b323b1312d9ce8c97bdec0745238; CI 46897407719 falló solo por deepStrictEqual entre objeto VM vacío y objeto literal de Node (mismo contenido, prototipos distintos).
+- Corrección: comprobar Object.keys(reorderedResult.data).length === 0; conserva la verificación funcional.
+- Respaldos R1: Auditoria.txt 2682df3e80e42f5efe31e785dda6ab84eb016046; ChangesLogs.txt 522a46ec88617741129dda005e50f8dc1fbc6f04; checkpoint.md c94ea5613f5802f76abf85d3f23f07869b31177f; contexto_personal_GOS.md bf4d4b8488ae4e69da80f601be77f4627dad8c6a; tareas_pendientes.txt c5d656336c76a84766820fa398410d9016e893bd; test 574116e69e3b890fbb0ed420e59cc4c18ea10206.
+- CI R1, diff y Code Review pendientes. No modificar producción ni mocks compartidos.
