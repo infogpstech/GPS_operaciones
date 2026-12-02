@@ -1767,3 +1767,11 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Respaldos: Auditoria.txt e6dd1ceeee4462d95ed41241989c53e48d71fde4; ChangesLogs.txt 5c8f4eaff8eb65676e3017783727647430ec01e4; checkpoint.md cb915fca43a8389efc39ce1c93ce4752d735ed82; contexto_personal_GOS.md 06c281be60f18871ca5b27f9272ebd1c2a017344; tareas_pendientes.txt b3042ceb994e63bc536022635bfad30ee2c3c24b.
 - Estado: auditoría completada, test runtime test-only pendiente. Sin cambios productivos ni mocks compartidos.
 - Próximo: crear test canónico/reordenado para asignación especial, ejecutar suite/CI, revisar diff y cerrar o corregir conforme al ciclo normativo. No liberar Gate 0/F-33/Beta.
+
+
+## GOS-DATA-137 — prueba preparada (2026-12-02)
+- Test: tests/gos/data137-special-travel-assignment-write-header-runtime.test.js.
+- Escenarios: HVE canónica y reordenada; ambas asignan orden sintética a Ana. El caso canónico verifica ID/Fecha/Técnico/Tipo Viaje/Destino/OrdenID; el reordenado caracteriza los valores desplazados por appendRow posicional.
+- Solo test nuevo y documentación; sin producción ni mocks compartidos. CI pendiente.
+- Respaldos previos de los registros y auditoría DATA-137 conservados en el commit de auditoría ee36221c3e7e00dc9912ebb89a1f350dd0b0cfb2.
+- Próximo: ejecutar CI, revisar diff y test; si CI detecta fallo, corregir test/harness dentro del alcance; no liberar Gate 0/F-33.

@@ -4740,3 +4740,12 @@ GOS-DATA-137 — PRUEBA DE ESCRITURA HVE CON HEADERS REORDENADOS (2026-12-02)
 - Restricciones: no modificar producción, mocks compartidos, recursos reales ni despliegues. No liberar Gate 0/F-33/Beta.
 - Estado: AUDITORÍA COMPLETADA; TEST PENDIENTE.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-137 — PRUEBA RUNTIME PREPARADA (2026-12-02)
+================================================================================
+- Test: tests/gos/data137-special-travel-assignment-write-header-runtime.test.js.
+- Canónico: valida seis campos del historial por encabezado. Reordenado: caracteriza el desplazamiento de appendRow fijo; la orden sigue asignándose a Ana.
+- Solo test/documentación; CI pendiente. Sin cambios productivos ni mocks compartidos.
+================================================================================

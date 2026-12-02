@@ -1103,3 +1103,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Auditoría de escritura de Historial_Viajes_Especiales desde handleAutoAssignTechnical.
 - Detectada escritura appendRow posicional que no sigue headers reordenados; se preparará prueba runtime test-only.
 - Sin cambios productivos ni mocks compartidos.
+
+
+[2026-12-02] — GOS-DATA-137 prueba runtime
+- Añadido test test-only para la escritura de Historial_Viajes_Especiales desde handleAutoAssignTechnical.
+- Compara seis campos por encabezado canónico/reordenado y caracteriza la escritura posicional.
+- CI pendiente; sin cambios productivos ni mocks compartidos.

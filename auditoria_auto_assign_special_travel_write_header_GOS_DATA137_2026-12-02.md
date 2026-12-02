@@ -47,3 +47,7 @@ Archivos revisados: services/gos/gos-core.js, DATA-136, DATA-127 y DATA-128, har
 - services/gos/gos-core.js: 449a04adc4856778168fab3ad1b6830be3473185
 
 **Dictamen:** auditoría inicial; no se implementó cambio. Gate 0/F-33 y Beta permanecen bloqueados.
+
+## 7. Prueba preparada
+
+Se añadió tests/gos/data137-special-travel-assignment-write-header-runtime.test.js. Ejecuta handleAutoAssignTechnical con datos sintéticos y FakeSpreadsheet, compara HVE canónica y reordenada y valida los seis campos por nombre de encabezado. El escenario reordenado documenta el desplazamiento actual. No modifica producción ni mocks compartidos; CI pendiente.

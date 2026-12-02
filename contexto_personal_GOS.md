@@ -1238,3 +1238,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## GOS-DATA-137 — continuidad (2026-12-02)
 - Nueva auditoría H-137-01: handleAutoAssignTechnical usa appendRow posicional al registrar un viaje especial en Historial_Viajes_Especiales, pese a lecturas por encabezado.
 - Siguiente: prueba mock runtime canónica/reordenada, sin tocar producción ni mocks compartidos; DATA-136 ya está cerrada.
+
+
+## GOS-DATA-137 — prueba preparada
+- Añadida prueba runtime test-only para handleAutoAssignTechnical: la fila de historial se alinea en esquema canónico y se desplaza en esquema reordenado por appendRow fijo.
+- CI pendiente; no se modificó producción ni mocks compartidos.

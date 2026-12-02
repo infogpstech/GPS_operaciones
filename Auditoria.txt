@@ -3548,3 +3548,12 @@ GOS-DATA-137 — AUDITORÍA INICIAL: ESCRITURA HVE EN HEADERS REORDENADOS (2026-
 - Respaldos: checkpoint cb915fca43a8389efc39ce1c93ce4752d735ed82; tareas b3042ceb994e63bc536022635bfad30ee2c3c24b; changelog 5c8f4eaff8eb65676e3017783727647430ec01e4; código 449a04adc4856778168fab3ad1b6830be3473185.
 - Estado: auditoría inicial; implementación/test pendiente. Gate 0/F-33/Beta bloqueados.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-137 — PRUEBA RUNTIME DE CARACTERIZACIÓN (2026-12-02)
+================================================================================
+- Se agregó tests/gos/data137-special-travel-assignment-write-header-runtime.test.js.
+- Caso canónico verifica los seis campos por encabezado; caso reordenado caracteriza el desplazamiento provocado por appendRow posicional, manteniendo asignación de la orden a Ana.
+- FakeSpreadsheet y datos sintéticos; no modifica producción ni mocks compartidos. CI pendiente.
+================================================================================
