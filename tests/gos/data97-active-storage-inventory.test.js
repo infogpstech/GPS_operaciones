@@ -80,7 +80,9 @@ test('DATA-97 static inventory: external Users writes and server role checks rem
   const readme = read('README.MD');
   const userGetter = core.slice(core.indexOf('function getGpsPediaUsersSheet'), core.indexOf('function ', core.indexOf('function getGpsPediaUsersSheet') + 12));
   assert.match(userGetter, /SpreadsheetApp\.openById/);
-  const create = core.slice(core.indexOf('function handleCreateUser'), core.indexOf('function handleUpdateUser'));
+  const createStart = core.indexOf('function handleCreateUser(');
+  const createEnd = core.indexOf('function handleUpdateUser(', createStart);
+  const create = core.slice(createStart, createEnd);
   const updateStart = core.indexOf('function handleUpdateUser(');
   const updateEnd = core.indexOf('function handleDeleteUser(', updateStart);
   const update = core.slice(updateStart, updateEnd);
