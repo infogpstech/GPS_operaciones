@@ -951,3 +951,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-129 historial/retrasos
 - Añadida caracterización mock de checkAndUpdateJobDelays con historial canónico y columnas reordenadas.
 - Solo test/documentación; CI pendiente.
+
+
+[2026-12-02] — GOS-DATA-129 validación
+- CI 46872185842 SUCCESS: 208/208 PASS; Code Review y comparación aprobados.
+- Detección de retrasos caracterizada con Historial_Estados reordenado.
+
+[2026-12-02] — GOS-DATA-130 reporte mensual
+- Añadida caracterización mock de deduplicación de Reporte_Horas_Extras con columna Mes reordenada.
+- Nueva brecha F33-COMP-06; solo test/documentación, sin cambios productivos. CI pendiente.

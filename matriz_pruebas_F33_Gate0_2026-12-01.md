@@ -347,3 +347,17 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## Evidencia de caracterización — DATA-129 (2026-12-02)
 - F33-COMP-03: test mock de checkAndUpdateJobDelays ante Historial_Estados canónico/reordenado.
 - Estado: CI pendiente; no cambia handlers productivos.
+
+
+## Cierre de evidencia — DATA-129 (2026-12-02)
+- F33-COMP-03: CI 46872185842 SUCCESS, 208/208 PASS; Code Review y comparación aprobados.
+- checkAndUpdateJobDelays caracterizado con historial reordenado; no corregido.
+
+## Nueva compatibilidad F33-COMP-06 — Reporte_Horas_Extras
+| ID | Subsistema | Caso | Resultado esperado | Bloqueo |
+|---|---|---|---|---|
+| F33-COMP-06 | Reporte_Horas_Extras | Reordenar Mes/Técnico/Horas Extras/Fecha Generación | Dedupe y actualización por encabezado; sin reportes mensuales duplicados | Sí |
+
+## Evidencia de caracterización — DATA-130 (2026-12-02)
+- F33-COMP-06: test mock de handleGetOvertimeReport con Mes en A y desplazado a B.
+- Estado: CI pendiente; no modifica producción.

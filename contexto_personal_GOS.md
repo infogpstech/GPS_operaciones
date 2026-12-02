@@ -1067,3 +1067,14 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test nuevo tests/gos/data129-job-delay-history-header-reorder-runtime.test.js; compara evento canónico y reordenado.
 - F33-COMP-03; sin cambios productivos.
 - Siguiente: validar CI/Code Review y continuar.
+
+
+## GOS-DATA-129 — cierre (2026-12-02)
+- CI 46872185842: 208/208 PASS; Code Review y comparación aprobados.
+- checkAndUpdateJobDelays caracterizado ante Historial_Estados reordenado.
+
+## GOS-DATA-130 — reporte mensual (2026-12-02)
+- handleGetOvertimeReport comprueba Mes en rData[j][0] para deduplicar Reporte_Horas_Extras.
+- Test nuevo tests/gos/data130-overtime-report-month-header-reorder-runtime.test.js verifica append duplicado al mover Mes de A.
+- F33-COMP-06; sin cambios productivos ni mocks compartidos.
+- Siguiente: validar CI/Code Review y continuar.

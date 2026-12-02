@@ -3052,3 +3052,34 @@ Respaldos íntegros previos:
 - tareas_pendientes.txt: dc20035fcc2463a1fd8b8c3629ddb13aeb8a4ce2
 El expediente y test DATA-129 son nuevos.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-129 — CIERRE DE CARACTERIZACIÓN F33-COMP-03 (2026-12-02)
+================================================================================
+- CI run 46872185842: SUCCESS; 208/208 PASS, 0 FAIL, 0 skipped.
+- Code Review manual: el test prueba evento de inicio canónico y reordenado con fecha programada futura; verifica Trabajo retrasado solo en el caso canónico. Solo FakeSpreadsheet y duración controlada.
+- Comparación con respaldo: adiciones documentales y archivos nuevos; sin cambios fuera del alcance.
+- DATA-129 caracteriza checkAndUpdateJobDelays; no corrige el acceso posicional.
+
+================================================================================
+GOS-DATA-130 — AUDITORÍA INICIAL: DEDUPLICACIÓN DE REPORTE MENSUAL USA COLUMNA A (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; PRUEBA RUNTIME TEST-ONLY PREPARADA.
+Hallazgo H-F33-COMP-06-REPORT:
+- Archivo: services/gos/gos-core.js, función handleGetOvertimeReport.
+- Al persistir Reporte_Horas_Extras, la búsqueda de un mes ya guardado compara rData[j][0] con monthStr, asumiendo Mes en la columna A.
+- Con Mes desplazado, no reconoce el reporte existente y agrega filas duplicadas para el mismo mes/técnico.
+- Dependencias: Ordenes, Historial_Estados y Reporte_Horas_Extras; el test usa historial canónico para aislar el consumidor del reporte.
+- Riesgo: duplicación mensual y divergencia de reportes persistidos; no se cambia la lógica de cálculo de horas extras.
+- Alcance: test mock canónico/reordenado con evento de overtime sintético; solo FakeSpreadsheet, sin datos reales, producción ni mocks compartidos.
+- Criterios: canónico detecta el mes existente y no añade fila; reordenado no detecta Mes fuera de A y añade duplicado.
+Respaldos íntegros previos:
+- Auditoria.txt: 8cd6ff48912f01625cf559505451ce9a174528cf
+- ChangesLogs.txt: d80f5c2b61687e485ca340457d9be418e0f64923
+- checkpoint.md: b73b0174189ca193d5c11b97e7b0fd58fa521558
+- contexto_personal_GOS.md: 2c4d16fdf5bf7e31d1e62b1d0096e8fab49e018d
+- matriz_pruebas_F33_Gate0_2026-12-01.md: 0ffc2e37ab7836f88cd6d4ba5e2ff867fcdd74fd
+- tareas_pendientes.txt: 5e683aa011164b61ae626a5e7325109868050e29
+El expediente y test DATA-130 son nuevos.
+================================================================================

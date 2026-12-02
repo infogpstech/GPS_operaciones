@@ -4450,3 +4450,21 @@ GOS-DATA-129 — PRUEBA RUNTIME DE RETRASOS CON HISTORIAL REORDENADO (2026-12-02
 - Solo FakeSpreadsheet; reloj relativo al momento de ejecución y duración fija local. Sin producción/mocks compartidos. Relación F33-COMP-03.
 - Estado: PRUEBA PREPARADA; CI PENDIENTE.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-129 — CERRADA: HISTORIAL Y DETECCIÓN DE RETRASOS (2026-12-02)
+================================================================================
+- CI 46872185842 SUCCESS: 208/208 PASS, 0 FAIL, 0 skipped.
+- Code Review manual y comparación aprobados; caracterización test-only, sin producción.
+- F33-COMP-03 caracterizado para checkAndUpdateJobDelays; DATA-116 cubre getOvertimeReport.
+
+================================================================================
+GOS-DATA-130 — PRUEBA RUNTIME DE DEDUPLICACIÓN DE REPORTE MENSUAL REORDENADO (2026-12-02)
+================================================================================
+- Expediente: auditoria_overtime_report_month_header_GOS_DATA130_2026-12-02.md.
+- Hallazgo: handleGetOvertimeReport busca Mes en rData[j][0].
+- Test: tests/gos/data130-overtime-report-month-header-reorder-runtime.test.js. Compara Mes en A y Mes desplazado a B; verifica append duplicado en el segundo caso.
+- Historial canónico y overtime sintético; solo FakeSpreadsheet, sin producción/mocks compartidos.
+- Nueva brecha F33-COMP-06 (Reporte_Horas_Extras); CI pendiente.
+================================================================================

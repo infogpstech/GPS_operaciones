@@ -1528,3 +1528,15 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test mock canónico/reordenado usa evento reciente y fecha programada futura; calculateEstimatedDuration se sustituye localmente.
 - Respaldos previos: Auditoria.txt=1ba16b06a20f0b908b3bdb99f629e17b46e49066; ChangesLogs.txt=6dcee0768fc4714d761f7ae348a66668e7721242; checkpoint.md=e8b401953e59cedfc0e8958c1def8ab4cac9a94a; contexto_personal_GOS.md=3d7e4c4aef3d8c5ad40e27f1aac54213b4a6b047; matriz_pruebas_F33_Gate0_2026-12-01.md=d69f9741032ede81f9249e36761685440d55b5ba; tareas_pendientes.txt=dc20035fcc2463a1fd8b8c3629ddb13aeb8a4ce2.
 - Siguiente: revisar CI DATA-129 y Code Review; continuar otros consumidores posicionales. Gate 0/F-33 y Beta siguen bloqueados.
+
+
+## GOS-DATA-129 — cierre (2026-12-02)
+- Commit: 0bbc697edeecb830ba4511e9309736d6a441a645; CI run 46872185842 SUCCESS, 208/208 PASS.
+- Code Review y comparación aprobados; F33-COMP-03 caracterizado en checkAndUpdateJobDelays.
+
+## GOS-DATA-130 — checkpoint (2026-12-02)
+- HEAD antes de cambios: 0bbc697edeecb830ba4511e9309736d6a441a645; tree faf2a4cc9f4491259945805c196401d08a57b8ce; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec. Solo v1_work; main intacta.
+- DATA-130 audita handleGetOvertimeReport: el dedupe de Reporte_Horas_Extras usa rData[j][0] para Mes.
+- Test mock canónico/reordenado con overtime sintético e historial canónico; sin producción ni mocks compartidos.
+- Respaldos previos: Auditoria.txt=8cd6ff48912f01625cf559505451ce9a174528cf; ChangesLogs.txt=d80f5c2b61687e485ca340457d9be418e0f64923; checkpoint.md=b73b0174189ca193d5c11b97e7b0fd58fa521558; contexto_personal_GOS.md=2c4d16fdf5bf7e31d1e62b1d0096e8fab49e018d; matriz_pruebas_F33_Gate0_2026-12-01.md=0ffc2e37ab7836f88cd6d4ba5e2ff867fcdd74fd; tareas_pendientes.txt=5e683aa011164b61ae626a5e7325109868050e29.
+- Siguiente: revisar CI DATA-130 y Code Review; continuar otros consumidores posicionales. Gate 0/F-33 y Beta siguen bloqueados.
