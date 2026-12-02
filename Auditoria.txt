@@ -3397,3 +3397,21 @@ Respaldos R6:
 - matriz_pruebas_F33_Gate0_2026-12-01.md: 0836a6089ff0f7ec3c95172c8368a1d6ccf9f2a8
 - auditoria_normativa_security_plan_H102_disambiguation_GOS_DATA135_2026-12-02.md: 1fe0c8741ad355eace8b9de79d2bba09a65cd2c3
 ================================================================================
+
+
+================================================================================
+GOS-DATA-135-R7 — CORRECCIÓN DE SINTAXIS DEL TEST (2026-12-02)
+================================================================================
+- CI run 46878550902: 215/216 PASS; el archivo DATA-135 no cargó por SyntaxError: Invalid regular expression flags.
+- Causa: una barra escapada doble en regex literal de la nueva aserción GOS-RV-040/045.
+- Corrección: sustituir regex literal por comprobación string includes, evitando escape ambiguo.
+- Solo test; no cambia documentos ni código productivo.
+Respaldos R7:
+- tests/gos/data135-normative-security-plan-docs.test.js: 860f64f82c0b4781a08ddf65b74852eccee0979a
+- Auditoria.txt: cb0db4837333379f54bd23f62e5e7bdeda46769d
+- ChangesLogs.txt: 8629e46bc11bd7c98e1a59c3a577fddd32ab7914
+- checkpoint.md: 3f4f3746fd55fef212c1f779ddfcbdab8b072b31
+- contexto_personal_GOS.md: 05c60b81bd9f5235d009cc587bdd5aa69d8ef538
+- tareas_pendientes.txt: 8b578e7eafbd7e59ee47936fab37fce094f7a951
+- auditoria_normativa_security_plan_H102_disambiguation_GOS_DATA135_2026-12-02.md: 976797bf55eb5f4f6d6dc797d97074778c25023b
+================================================================================

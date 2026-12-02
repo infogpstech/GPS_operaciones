@@ -66,3 +66,7 @@ El patrón negativo anterior también coincidía con la frase que documenta la s
 
 ## 10. Revisión R6 — estado de GOS-RV-040/045
 Se encontró una referencia residual en la matriz de trazabilidad que mantenía ambos requisitos como pendientes. Se separan: GOS-RV-040 queda resuelto por política simple; GOS-RV-045 continúa pendiente por migración de usuarios, bloqueada por F-33/H-101.
+
+
+## 11. Revisión R7 — sintaxis del test
+CI R6 46878550902 (215/216) indicó SyntaxError por slash escapada doble en una regex literal. Se sustituyó por una comprobación string includes para el fragmento exacto de la matriz. No cambia los documentos ni la política.

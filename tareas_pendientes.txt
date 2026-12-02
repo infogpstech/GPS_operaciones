@@ -4648,3 +4648,11 @@ GOS-DATA-135-R6 — ACTUALIZACIÓN DE MATRIZ DE TRAZABILIDAD (2026-12-02)
 - Se añade assert para evitar referencia de ambos como pendientes.
 - Solo documentación/test; CI pendiente.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-135-R7 — CORRECCIÓN DE SINTAXIS DE TEST (2026-12-02)
+================================================================================
+- CI 46878550902: 215/216; DATA-135 falló al cargar por regex literal mal escapada.
+- Reemplazada por includes sobre el texto exacto. Solo test; CI pendiente.
+================================================================================

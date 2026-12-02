@@ -1683,3 +1683,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - GOS-RV-040 queda resuelto a nivel de política; GOS-RV-045 sigue pendiente por migración Users/F-33.
 - Test DATA-135 añade assert negativo. Respaldos R6: matriz_trazabilidad_revalidacion_GOS_2026-11-30.md=9e00d178b4350467fe53ff4e11ee41b0e07eca54; tests/gos/data135-normative-security-plan-docs.test.js=7842ec47f35da43e29ea950957349b984c8d6c8d; Auditoria.txt=616b3cb8f98d3d9893c5fc6d62d94bad454b231b; ChangesLogs.txt=7d2a5258c258074e5318f40367d20308064697fc; checkpoint.md=2e975142419849e8417f1c723953cb62df16eb13; contexto_personal_GOS.md=39dc2b4a3d46402284aa9dac5f959701422c35ef; tareas_pendientes.txt=90ff7b6a1f53ee6b1b06245c3a4f7da9763dfe2d; matriz_pruebas_F33_Gate0_2026-12-01.md=0836a6089ff0f7ec3c95172c8368a1d6ccf9f2a8; auditoria_normativa_security_plan_H102_disambiguation_GOS_DATA135_2026-12-02.md=1fe0c8741ad355eace8b9de79d2bba09a65cd2c3.
 - CI R6 pendiente.
+
+
+## GOS-DATA-135-R7 — checkpoint
+- Base: 15b64299a307f07bec3df351930d5fb372938657; CI 46878550902: 215/216, test DATA-135 no cargó por regex literal con slash escapada doble.
+- Aserción reemplazada por includes de string exacto. Solo test.
+- Respaldos R7: tests/gos/data135-normative-security-plan-docs.test.js=860f64f82c0b4781a08ddf65b74852eccee0979a; Auditoria.txt=cb0db4837333379f54bd23f62e5e7bdeda46769d; ChangesLogs.txt=8629e46bc11bd7c98e1a59c3a577fddd32ab7914; checkpoint.md=3f4f3746fd55fef212c1f779ddfcbdab8b072b31; contexto_personal_GOS.md=05c60b81bd9f5235d009cc587bdd5aa69d8ef538; tareas_pendientes.txt=8b578e7eafbd7e59ee47936fab37fce094f7a951; auditoria_normativa_security_plan_H102_disambiguation_GOS_DATA135_2026-12-02.md=976797bf55eb5f4f6d6dc797d97074778c25023b.
+- CI R7 pendiente.

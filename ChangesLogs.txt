@@ -1053,3 +1053,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-135-R6
 - Se actualiza referencia residual GOS-RV-040/045 en matriz de trazabilidad: RV-040 resuelto por política simple, RV-045 pendiente.
 - Test agrega assert negativo; sin producción.
+
+
+[2026-12-02] — GOS-DATA-135-R7
+- CI R6 46878550902: 215/216 por SyntaxError en regex de test.
+- Sustituido regex literal por includes; sin cambio de política ni producción.

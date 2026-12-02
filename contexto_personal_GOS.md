@@ -1185,3 +1185,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## GOS-DATA-135-R6 — referencia de tareas
 - GOS-RV-040: política simple resuelta; GOS-RV-045: migración de usuarios pendiente.
 - Corregida matriz de trazabilidad y añadida aserción de regresión.
+
+
+## GOS-DATA-135-R7 — corrección de sintaxis
+- Test DATA-135 tenía regex literal con slash mal escapada; reemplazada por includes.
+- Solo test; CI pendiente.
