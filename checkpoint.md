@@ -2376,3 +2376,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Commit de ajuste: 1791e0e1d5bf82988181ada96f89f9ca24143407 (R4 test commit base: 29d1b54646aa8803b83c31ecbe843c504a8bdfaf).
 - Reejecución local Node 22: 10/10 PASS, 0 FAIL. CI GitHub y suite global siguen pendientes.
 - La clasificación explícita es un fixture/resultado de auditoría, no un campo existente en Users externo ni autorización para migrar datos.
+
+
+## DATA-158-R4 — registro en tareas (2026-12-02)
+- tareas_pendientes.txt registra la clasificación por procedencia explícita y el resultado local 10/10; CI pendiente.
+- Commit: 48862ef766057208ac1e8148dfc9c62c7dbd454d.
