@@ -2262,3 +2262,22 @@ Criterios de aceptación de la caracterización: ambos escenarios reproducibles;
 
 Dependencias y restricciones: F-33 sigue bloqueado por inventario/IDs/relaciones/ownership; D96 continúa pendiente. No ejecutar Beta ni despliegues. No alterar main.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-99 — AUDITORÍA DE CONCURRENCIA DE GITHUB ACTIONS (2026-12-02)
+================================================================================
+Estado: HALLAZGO CONFIRMADO; AJUSTE DE WORKFLOW PREPARADO.
+
+Hallazgo:
+- .github/workflows/gos-static-audit.yml define concurrency.group como `gos-static-audit-${{ github.ref }}` con cancel-in-progress: true.
+- Todas las ejecuciones push de v1_work comparten el mismo grupo; un commit posterior cancela la prueba del commit anterior, aunque ambos cambios requieran evidencia independiente.
+- Esto impide mantener verificaciones simultáneas mientras se continúa trabajando y puede dejar commits previos sin resultado completo.
+
+Cambio acotado:
+- Incorporar github.sha al grupo: `gos-static-audit-${{ github.ref }}-${{ github.sha }}`.
+- Mantener cancel-in-progress: true para cancelar duplicados del mismo commit/ref, no las pruebas de commits diferentes.
+- No cambia los comandos, Node 22, permisos, rutas filtradas ni criterios de prueba.
+
+Criterios: diff limitado al workflow; Actions para DATA-98 y commits posteriores deben poder coexistir; revisar estado de ejecución anterior y nueva; Code Review manual. No modifica producción ni desbloquea Gate 0/F-33.
+================================================================================

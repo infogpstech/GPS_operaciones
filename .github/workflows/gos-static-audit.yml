@@ -28,7 +28,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: gos-static-audit-${{ github.ref }}
+  group: gos-static-audit-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: true
 
 jobs:

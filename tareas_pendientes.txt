@@ -4001,3 +4001,14 @@ GOS-DATA-98 — AUDITORÍA Y PRUEBA RUNTIME DE IDENTIDAD/IDEMPOTENCIA DE EVENTOS
 - Restricción: no implementar ID/event schema/idempotencia hasta aprobar F-33/D96 y ownership. Gate 0/Beta continúan bloqueados.
 - Siguiente: revisar CI de DATA-98 mientras se continúa con auditorías test-only independientes; no detener el desarrollo por espera de resultados.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-99 — CONCURRENCIA INDEPENDIENTE DE PRUEBAS GITHUB ACTIONS (2026-12-02)
+================================================================================
+- Hallazgo: el workflow agrupa todas las ejecuciones de v1_work por github.ref y usa cancel-in-progress: true; cada push cancela el test del commit anterior.
+- Cambio preparado: incluir github.sha en concurrency.group para que commits distintos tengan ejecuciones independientes y los duplicados del mismo SHA puedan cancelarse entre sí.
+- Alcance: solo .github/workflows/gos-static-audit.yml y registros; no cambia comandos ni permisos.
+- Objetivo: continuar el desarrollo sin perder resultados de pruebas anteriores. Verificar que run DATA-98 y la nueva ejecución coexistan.
+- Estado: IMPLEMENTACIÓN EN WORKFLOW; CI Y CODE REVIEW PENDIENTES.
+================================================================================

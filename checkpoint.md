@@ -1177,3 +1177,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Estado DATA-98: auditoría completada, prueba preparada, CI pendiente. La implementación funcional de IDs/eventos permanece bloqueada por contratos F-33/D96 sin aprobar. Gate 0 y Beta no liberados.
 - Solicitud actual registrada literalmente en Instrucciones.txt: continuar cambios mientras esperan CLI/Actions/Node.js y preparar pruebas para los siguientes cambios.
 - Siguiente paso: comprobar la ejecución push de DATA-98 en Actions; mientras corre, continuar con otra auditoría/test-only compatible con F-33. Mantener main intacta y no desplegar.
+
+
+## GOS-DATA-99 — checkpoint de concurrencia CI (2026-12-02)
+- HEAD base: b141b911e0c72c4b429341715cfc4159ed807741; tree: b477559389e9fcaf82bc89de5b788b591acfa570. DATA-98 run 46795091842 para commit b141b911e0c72c4b429341715cfc4159ed807741 observado IN_PROGRESS.
+- Respaldos Git antes de editar: workflow 0f1a718b68ef4d0bcf5ce93211918ef574e9758c; Auditoria.txt ac4f33063a8c4e4bce58adbaed07ec18a157e791; tareas_pendientes.txt 3a60ded946f996ac9126f9e0eb13c61beca74f68; ChangesLogs.txt 271cee2cbb3b6ae1cfff440afc749bb3c161ba78; contexto_personal_GOS.md 625c1596a53a0fa6068de9325ca59e8f5362a438; checkpoint.md b3bccc428c9f53346c9e9bb826eb81719323e5d2.
+- Cambio: concurrency.group ahora incluye github.sha además de github.ref. Esto evita cancelar el run de un commit anterior al publicar otro commit; se conserva cancel-in-progress para duplicados del mismo SHA.
+- No se altera npm test, permisos, rutas del workflow ni código de producción. Siguiente: confirmar DATA-98 no cancelado y DATA-99 workflow SUCCESS; luego seguir con prueba DATA-100.

@@ -732,3 +732,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-97 CI validado / inicio DATA-98
 - GitHub Actions GOS static audit run 46790513852 SUCCESS en commit e76df60; 176/176 PASS, 0 FAIL, 0 skipped. DATA-97 queda con CI aprobado; conservar Code Review manual aprobado.
 - Iniciada DATA-98: caracterización runtime de identidad/idempotencia de Log_Rendimiento e Historial_Estados. Solo test nuevo; sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+[2026-12-02] — GOS-DATA-99 concurrencia de GitHub Actions
+- Detectado que concurrency.group por rama cancelaba pruebas de commits anteriores al publicar cambios nuevos.
+- Se amplía el grupo con github.sha para aislar las ejecuciones por commit; se conserva cancelación de duplicados del mismo SHA.
+- Verificación de coexistencia de DATA-98 pendiente.

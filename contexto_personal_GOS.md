@@ -782,3 +782,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Preparado tests/gos/data98-event-idempotency-runtime.test.js con dos escenarios runtime sintéticos: duplicado de Log_Rendimiento para la misma OI y repetición de transición idéntica en Historial_Estados.
 - Cambios estrictamente test-only; handlers, esquema, mocks compartidos y recursos reales intactos. Solución funcional bloqueada por F-33/D96.
 - Siguiente: obtener CI de DATA-98 y continuar auditorías/test-only independientes en paralelo; no esperar resultados para avanzar donde no exista dependencia.
+
+
+## GOS-DATA-99 — concurrencia de GitHub Actions (2026-12-02)
+- Hallazgo: concurrency.group solo usaba github.ref y cancel-in-progress true, cancelando la ejecución anterior de v1_work con cada push.
+- Ajuste aplicado: añadir github.sha al grupo para mantener un run por commit; se conservan los mismos pasos/permisos/filtros y cancelación de ejecuciones duplicadas del mismo SHA.
+- DATA-98 run 46795091842 estaba en progreso al iniciar este ajuste; verificar que no sea cancelado por el nuevo push.
+- Siguiente: revisar coexistencia y CI del workflow actualizado; continuar DATA-100 (fallo parcial de BackupManager) sin esperar los resultados.
