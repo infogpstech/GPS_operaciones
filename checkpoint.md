@@ -2520,3 +2520,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - H-166-01: fallback UI tok_<orderId> predecible cuando falta token, contrario a F-44; handler genera UUID si no se envía payload.token, pero permite que payload.token sobrescriba. No corregido por Gate 0/F-33.
 - DATA-165/166 caracterizan bootstrap multi-owner, recepción cross-write, backup cross-owner, firma binaria, config Files y portal QR. F-33/H-101/Beta siguen bloqueados.
 - Siguiente: DATA-167, consolidar decisiones pendientes de ownership/ServiceRouter y preparar paquete de aprobación explícita antes de cambios productivos.
+
+
+## Continuidad — DATA-167 paquete F-33 preparado (2026-12-02)
+- Rama: v1_work. HEAD antes de este commit: 565168c898474148974b4ace3495e5a999769ed9. main: 203f3c36b7ca41bdbab8b9001a2e2905a8ef7a40, intacta. Divergencia verificada: 1193 ahead / 2 behind; merge base be1d051e85f2eb296171e88a5b08a6b9144b5dec.
+- DATA-167: expediente paquete_decisiones_aprobacion_F33_GOS_DATA167_2026-12-02.md; consolida ownership y límites de ocho servicios, ServiceRouter, bootstrap, backup, Reception/Orders/Files, migración Users y portal F-44.
+- pruebas_beta.md actualizado: BETA-GOS-001 anterior exigía sesión/actor/RBAC backend y queda supersedido; BETA-GOS-006 token QR por orden; BETA-GOS-009 coordinación de servicios sin middleware. Ninguna Beta ejecutada.
+- CI más reciente DATA-166: run 46977801876 SUCCESS, 260/260 PASS. GitHub Pages run 46977796254 SUCCESS. No Apps Script deployment.
+- H-101/F33-COMP-01 y H-166-01 (fallback tok_<orderId> predecible) siguen abiertos. Gate 0/F-33/Beta no se libera.
+- Bloqueo actual: aprobación explícita de detalles de ownership F-33 y autorización separada de migración restringida antes de actualizar contratos o tocar producción.

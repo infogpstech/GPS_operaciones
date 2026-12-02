@@ -48,3 +48,29 @@ Estos casos se registran como pendientes de diseño detallado y ejecución. No r
 ## Historial de ejecución
 
 No se han ejecutado pruebas Beta ni despliegues registrados en esta fecha. Gate 0 permanece bloqueado; los casos anteriores son planificación, no evidencia de aprobación.
+
+
+---
+
+## Addendum normativo de alineación — DATA-167 (2026-12-02)
+
+La política vigente de `Instrucciones.md` prevalece sobre la plantilla histórica. No se deben ejecutar casos Beta que contradigan la seguridad simple o la topología de ocho servicios.
+
+### Corrección de alcance de BETA-GOS-001
+La descripción anterior que exigía “sesión, actor de servidor, roles y rechazo de identidad manipulada” queda **SUPERSEDIDA**. El caso validará:
+- Login básico en GOS-Auth y hash sencillo de credenciales.
+- Separación de Credenciales (Auth) y perfil/roles/sectores (Admin).
+- Ausencia de contraseñas/hash en respuestas, logs y perfil.
+- No se requieren sesiones, actor firmado, tokens de identidad, claims, middleware ni autorización backend por rol/sector.
+
+### Aclaración de BETA-GOS-006 — portal QR F-44
+- El token es una capacidad aleatoria por orden, no sesión ni token de usuario.
+- Debe ser no predecible, limitar acceso a una sola orden y evitar enumeración/manipulación.
+- Verificar privacidad por campos autorizados.
+- H-166-01 (fallback `tok_<orderId>`) es un incumplimiento pendiente; no marcar aprobado mientras exista.
+- La generación debe ser server-side y no aceptar un valor predecible suministrado por el cliente.
+
+### Aclaración de BETA-GOS-009
+Validar contratos, propiedad única, idempotencia, fallos parciales y coordinación de los ocho deployments. No introducir verificación de sesión, claims, middleware ni autorización backend.
+
+No hay pruebas Beta ejecutadas ni deployments aprobados. Todos los casos permanecen PENDIENTES — Gate 0/F-33.

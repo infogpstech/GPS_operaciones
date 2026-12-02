@@ -715,3 +715,9 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - Siete tests caracterizan límites de ownership y token QR.
 - H-166-01: fallback tok_<orderId> predecible no cumple F-44; requiere corrección controlada. No se desplegó.
 - Pages run 46977796254 queued al registrar; no Apps Script deployment.
+
+
+## DATA-167 — decisiones F-33 y alineación Beta (2026-12-02)
+- Paquete paquete_decisiones_aprobacion_F33_GOS_DATA167_2026-12-02.md preparado para aprobación de ownership y límites cross-owner.
+- BETA-GOS-001 corregido: login básico sin sesión/actor/RBAC backend; BETA-GOS-006 portal QR F-44 por orden; BETA-GOS-009 contratos/ownership sin middleware.
+- No hay pruebas Beta ejecutadas. H-101 y H-166-01 siguen abiertos; Gate 0/F-33 no se libera.

@@ -1561,3 +1561,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - H-166-01: UI usa fallback predecible tok_<orderId> cuando falta token. F-44 requiere acceso QR no predecible y limitado a una orden; corrección pendiente, no aplicada.
 - GitHub Pages run 46977796254 queued al cerrar; no Apps Script deployment.
 - Próximo DATA-167: consolidar decisiones F-33 y preparar aprobación explícita para implementar.
+
+
+## GOS-DATA-167 — aprobación F-33 pendiente (2026-12-02)
+- Paquete paquete_decisiones_aprobacion_F33_GOS_DATA167_2026-12-02.md consolida decisiones de ownership, ServiceRouter, bootstrap, backup, Reception/Orders/Files, GOS-Auth/Admin, migración Users y F-44.
+- pruebas_beta.md alineado: BETA-001 no exige sesión/actor/RBAC backend; BETA-006 token QR por orden; BETA-009 contratos/ownership sin middleware.
+- H-166-01 fallback tok_<orderId> sigue abierto. CI 260/260 no es Beta.
+- Próximo: aprobación explícita de detalles F-33; no cambiar producción/endpoints/schema hasta entonces.

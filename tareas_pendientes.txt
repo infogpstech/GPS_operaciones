@@ -5353,3 +5353,15 @@ GOS-DATA-166 — CIERRE DE PRUEBAS F-33 / F-44 (2026-12-02)
 - Estado: CERRADA COMO CARACTERIZACIÓN TEST-ONLY; los baseline risk markers no son aceptación.
 - Siguiente: DATA-167, consolidar decisiones F-33 y preparar aprobación explícita antes de tocar producción/esquema/endpoints.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-167 — PAQUETE DE DECISIONES Y APROBACIÓN F-33 (2026-12-02)
+================================================================================
+- Expediente: paquete_decisiones_aprobacion_F33_GOS_DATA167_2026-12-02.md.
+- Estado: PAQUETE PREPARADO; aprobación explícita pendiente.
+- Se consolidan ownership de ocho servicios, límites cross-owner, bootstrap, backup/restore, ServiceRouter, migración Users y corrección F-44.
+- pruebas_beta.md alineado: BETA-GOS-001 sin sesión/actor/RBAC backend; BETA-GOS-006 token QR por orden; BETA-GOS-009 contratos/ownership sin middleware. Ninguna Beta ejecutada.
+- CI local/estática 260/260 PASS; no equivale a Beta ni cierre Gate 0.
+- Próximo: recibir aprobación de decisiones F-33; después actualizar matriz/SchemaRegistry/arquitectura de forma consistente. No modificar producción antes.
+================================================================================

@@ -4129,3 +4129,14 @@ GOS-DATA-166 — CIERRE CI / CODE REVIEW (2026-12-02)
 - GitHub Pages run 46977796254 estaba queued al cerrar esta revisión; no Apps Script deployment.
 - Dictamen: DATA-166 CERRADA COMO CARACTERIZACIÓN TEST-ONLY. H-166-01 queda abierto para corrección de F-44 bajo aprobación/Gate.
 - Siguiente: DATA-167, consolidar decisiones F-33 y preparar paquete de aprobación antes de cualquier cambio productivo.
+
+
+================================================================================
+GOS-DATA-167 — PAQUETE DE DECISIONES F-33 / GATE 0 (2026-12-02)
+================================================================================
+- Expediente: paquete_decisiones_aprobacion_F33_GOS_DATA167_2026-12-02.md.
+- Revisados y alineados: arquitectura 8 servicios, matriz de propiedad, SchemaRegistry, Beta, DATA-160..166.
+- Detectada contradicción en BETA-GOS-001: su versión anterior exigía sesión/actor/roles backend; queda supersedida por política simple. BETA-GOS-006 conserva F-44, con H-166-01 abierto.
+- Se actualizó pruebas_beta.md para aclarar BETA-GOS-001/006/009; no se ejecutó Beta.
+- Paquete propone ownership/límites de servicios, bootstrap por owner, backup federado, recepción/OT/Files y token QR.
+- Requiere aprobación explícita de detalles F-33 antes de actualizar contrato definitivo o modificar producción.

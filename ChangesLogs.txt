@@ -1406,3 +1406,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - H-166-01 fallback tok_<orderId> registrado como incumplimiento F-44; pendiente de corrección bajo Gate.
 - GitHub Pages run 46977796254 queued al registrar; no Apps Script deployment.
 - Próximo DATA-167: paquete de decisiones/aprobación F-33.
+
+
+[2026-12-02] — GOS-DATA-167, paquete F-33
+- Preparado paquete de decisiones y aprobación para ownership, límites entre ocho servicios, bootstrap, backup, portal F-44 y migración de identidad.
+- Alineado pruebas_beta.md con seguridad simple: BETA-001 sin sesión/actor/RBAC backend; BETA-006 token QR por orden; BETA-009 sin middleware.
+- Ninguna prueba Beta ejecutada. Aprobación explícita pendiente antes de modificar contrato/producción.
