@@ -721,3 +721,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Las 18 rutas activas y los conteos SchemaRegistry fueron contrastados con fuentes actuales; 27 tablas locales + Users externo = 28, sin nuevas hojas activas. Las aserciones corregidas de H-101/H-102 resultaron verdaderas en evaluación equivalente.
 - Revisión manual del diff e76df60: solo test DATA-97 (+3/-1), sin cambios productivos. No equivale a npm test.
 - Combined status vacío y sin acceso del conector a ejecuciones push; CI y Code Review formal pendientes. Gate 0/F-33 y Beta no cambian.
+
+
+[2026-12-01] — GOS-DATA-97 Code Review y bloqueo CI
+- Code Review manual del diff e76df60: APROBADO, solo test DATA-97 (+3/-1), sin observaciones que requieran cambios.
+- Intento de ejecución local npm test mediante git clone falló por DNS/network al resolver github.com. Combined status vacío; CI push no accesible por el conector.
+- DATA-97 permanece pendiente de CI verificable. Sin cambios productivos, sin despliegue y sin Beta.
