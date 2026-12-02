@@ -2105,3 +2105,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Se registró DATA-153 como consolidación documental cerrada en tareas_pendientes.txt mediante commit f2bd91a163f8e411213045d90ca4539b0aa0945d.
 - DATA-154 queda abierta para revisar F33-SCH-12 y reconciliar Historial_Estados con SchemaRegistry, DATA-42, DATA-98 y DATA-153; sin cambios de código ni aprobación implícita de decisiones.
 - Este checkpoint se actualiza después del commit de tareas para conservar su SHA y el punto exacto de continuidad.
+
+
+## GOS-DATA-154 — auditoría contractual inicial (2026-12-02)
+- Expediente creado: auditoria_contrato_eventos_historial_estados_F33_SCH12_GOS_DATA154_2026-12-02.md.
+- Commit del expediente: a581d16990e906931f7e52f37500f68ffab63116.
+- Se contrastó F33-SCH-12 con SchemaRegistry preliminar, DATA-42, DATA-98 y DATA-153. Hallazgos H-154-01..06: ID propio ausente; idempotencia sin contrato; agregado OI/OT ambiguo; ownership GOS-Orders no reconciliado con todos los productores; actor/origen/tiempo/secuencia incompletos; política de fallos parciales/retención ausente.
+- Dictamen: F33-SCH-12 PARCIAL / BLOQUEADO POR CONTRATO. No implementar ni migrar esquema. Siguiente: revisar ownership de eventos y continuar F33-COMP-01/H-101 sin datos reales.
