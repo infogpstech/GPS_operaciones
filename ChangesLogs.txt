@@ -995,3 +995,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - CI 46875181620 SUCCESS: 213/213 PASS, 0 FAIL, 0 skipped.
 - Code Review manual y comparación aprobados. H-101 permanece abierto; H-102 reconciliado: no ampliar RBAC de servidor, retirar legado dentro de migración aprobada.
 - Sin cambios productivos, configuración ni mocks compartidos.
+
+
+[2026-12-02] — GOS-DATA-133 mapeo Usuario-Sector al eliminar usuario
+- Detectada escritura secundaria posicional en handleDeleteUser: la baja de Users no desactiva la relación Usuarios_Sectores si se reordenan encabezados.
+- Añadidos expediente y test runtime mock pareado; sin cambios productivos/mocks compartidos. CI pendiente.

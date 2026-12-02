@@ -4546,3 +4546,14 @@ GOS-DATA-132 — CERRADA (2026-12-02)
 - H-101 sigue bloqueador por Users externo; H-102 queda reconciliado con la política actual: no agregar RBAC/auth servidor; los checks heredados son no conformes y se retirarán al migrar.
 - Gate 0/F-33 y BETA-GOS-001..009 continúan pendientes.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-133 — PRUEBA RUNTIME DE DESACTIVACIÓN DE USUARIOS_SECTORES AL ELIMINAR USUARIO (2026-12-02)
+================================================================================
+- Expediente: auditoria_delete_user_sector_mapping_header_GOS_DATA133_2026-12-02.md.
+- Hallazgo: handleDeleteUser busca username en usData[i][0] y escribe Estado en columna física C; ignora encabezados, a diferencia de handleGetUserSector/handleUpdateUserSector.
+- Test: tests/gos/data133-delete-user-sector-mapping-header-reorder-runtime.test.js. Canónico desactiva la relación; reordenado elimina Users pero deja relación activa.
+- FakeSpreadsheet local para Users y Usuarios_Sectores; helpers de rol/sector/logger sustituidos localmente. Sin datos reales, producción ni mocks compartidos.
+- Estado: PRUEBA PREPARADA; CI PENDIENTE. F33-COMP-01/H-101 siguen bloqueados.
+================================================================================

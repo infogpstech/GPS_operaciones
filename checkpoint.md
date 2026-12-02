@@ -1593,3 +1593,13 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - H-101 sigue bloqueador válido; H-102 se reclasifica conforme a Instrucciones.md: no añadir RBAC/auth servidor, role lookups existentes son legado no conforme.
 - HEAD de partida para siguiente etapa: ad2b1ec1d73452a23935c2243c1c427a747bb14b; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec, intacta.
 - Siguiente: continuar revalidación de consumidores posicionales restantes y completar protocolo documental pendiente; Gate 0/F-33 no se libera.
+
+
+## GOS-DATA-133 — checkpoint inicial (2026-12-02)
+- HEAD base: d37803e48649581963626fdef56806e032f95f57; tree 2380ac0025d0fa47e8d6851b88489cc3b1bdff07; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec. Solo v1_work.
+- Hallazgo: handleDeleteUser (gos-core.js ~1580-1625) usa usData[i][0] y columna 3 para desactivar Usuarios_Sectores; ignora encabezados.
+- Contraste: handleGetUserSector/handleUpdateUserSector usan getHeaderMap; DATA-109 cubre duplicados en update/lookup, DATA-124 no cubre la escritura secundaria de baja.
+- Test mock DATA-133 compara Usuario/Sector/Estado canónicos con Sector/Usuario/Estado reordenados; debe reproducir relación activa residual en el segundo caso.
+- Respaldos previos: Auditoria.txt=9b4c69b36d988054d9faafac859ce1a03dac6e13; ChangesLogs.txt=5839918700109acd8df04b1c35b01803f253f7a5; checkpoint.md=907124da018b4a7c60361b390837c19c6ba8c50a; contexto_personal_GOS.md=b9b7aa9549d39cbfca5992c396a8927584d702dc; matriz_pruebas_F33_Gate0_2026-12-01.md=324c584c39d16bc7b37a88e49799739f9f14f181; tareas_pendientes.txt=3e251cbb9080e741390580bb8679bdbe00ee8665.
+- Sin producción, mocks compartidos, datos reales, Apps Script ni Beta.
+- Próximo: CI y Code Review; continuar auditoría de consumidores.

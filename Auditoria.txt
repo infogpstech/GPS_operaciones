@@ -3194,3 +3194,26 @@ GOS-DATA-132 — CIERRE TRAS CI Y CODE REVIEW (2026-12-02)
 - Comparación con respaldo: los cambios son documentales append-only, expediente nuevo y tests estáticos; DATA-97 solo cambia el título. No se modificaron servicios productivos, configuración ni mocks compartidos.
 - Dictamen: H-101 permanece bloqueador; H-102 no autoriza añadir RBAC servidor y se clasifica como legado no conforme. Gate 0/F-33 y Beta siguen bloqueados.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-133 — AUDITORÍA: DELETE USER NO DESACTIVA USUARIOS_SECTORES CON HEADERS REORDENADOS (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; PRUEBA RUNTIME TEST-ONLY PREPARADA; CI PENDIENTE.
+Hallazgo H-F33-COMP-01-USER-SECTOR-DEACTIVATE:
+- Archivo: services/gos/gos-core.js, handleDeleteUser (líneas aproximadas 1580-1625).
+- Tras eliminar el usuario de Users externo, el handler recorre Usuarios_Sectores comparando usData[i][0] con username y escribe "Inactivo" en la columna física 3.
+- A diferencia de handleGetUserSector y handleUpdateUserSector (que usan getHeaderMap para Usuario/Sector/Estado), este flujo no resuelve encabezados.
+- Con Usuario en A y Estado en C desactiva la relación; con columnas Sector/Usuario/Estado no encuentra la fila y deja la relación activa aunque la cuenta haya sido eliminada. Riesgo: relación huérfana/activa que puede seguir atribuyendo sector a un usuario inexistente.
+- DATA-109 cubre duplicados en update/lookup; DATA-124 cubre username/password en Users externo, pero no esta escritura secundaria en Usuarios_Sectores.
+- Alcance: test mock pareado canónico/reordenado; getUserRole/handleGetUserSector/logToSheet sustituidos localmente para aislar la persistencia; Users y Usuarios_Sectores sintéticos.
+- No modificar producción ni mocks compartidos; no acceder a GPSpedia/Google reales ni ejecutar Beta.
+Respaldos íntegros previos:
+- Auditoria.txt: 9b4c69b36d988054d9faafac859ce1a03dac6e13
+- ChangesLogs.txt: 5839918700109acd8df04b1c35b01803f253f7a5
+- checkpoint.md: 907124da018b4a7c60361b390837c19c6ba8c50a
+- contexto_personal_GOS.md: b9b7aa9549d39cbfca5992c396a8927584d702dc
+- matriz_pruebas_F33_Gate0_2026-12-01.md: 324c584c39d16bc7b37a88e49799739f9f14f181
+- tareas_pendientes.txt: 3e251cbb9080e741390580bb8679bdbe00ee8665
+El expediente y test DATA-133 son nuevos.
+================================================================================

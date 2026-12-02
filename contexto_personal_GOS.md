@@ -1120,3 +1120,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - H-101 sigue bloqueador; H-102 no autoriza más controles de servidor. getUserRole heredado se debe retirar al migrar Usuarios/Credenciales GOS.
 - DATA-132 test-only/documental; no cambios productivos ni mocks compartidos.
 - Siguiente: continuar revalidación test-first de consumidores restantes y completar lectura documental integral.
+
+
+## GOS-DATA-133 — desactivación de relación Usuario-Sector (2026-12-02)
+- handleDeleteUser usa índices físicos A/C para localizar username y marcar Usuarios_Sectores.Inactivo; el layout reordenado deja relación activa tras borrar Users.
+- Test runtime mock DATA-133 preparado; no modifica producción.
+- DATA-109 cubre update/lookup, DATA-124 Users CRUD; esta prueba cubre la escritura secundaria de delete.
+- CI pendiente; continuar.

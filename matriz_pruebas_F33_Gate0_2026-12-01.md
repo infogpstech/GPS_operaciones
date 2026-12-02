@@ -395,3 +395,9 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - H-101 sigue bloqueador por dependencia Users externa y escrituras desde GOS.
 - H-102: autenticación/tokens/RBAC de servidor no es requisito vigente; role lookups heredados son no conformidad a retirar en migración aprobada.
 - No se libera Gate 0/F-33 ni se autoriza Beta.
+
+
+## Evidencia de caracterización — DATA-133 (2026-12-02)
+- F33-COMP-01: handleDeleteUser desactiva Usuarios_Sectores por índices físicos [0]/columna 3.
+- El test compara esquema canónico y Usuario desplazado; el caso reordenado deja relación activa tras eliminar la fila Users.
+- Estado: CI pendiente; no modifica producción.
