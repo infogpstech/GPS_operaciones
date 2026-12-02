@@ -4854,3 +4854,13 @@ GOS-DATA-140 — PRUEBA RUNTIME PREPARADA (2026-12-02)
 - Canónico persiste LastTechnicianIndex/Valor=1. Reordenado asigna Beto, pero deja Clave=0 y Estado=LastTechnicianIndex; contador inválido.
 - Test-only; CI pendiente, sin producción/mocks compartidos.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-140 — CERRADA COMO CARACTERIZACIÓN (2026-12-02)
+================================================================================
+- CI 46898207540 SUCCESS: 223/223 PASS; Code Review y comparación aprobados.
+- handleAutoAssignTechnical asigna Beto en ambos layouts; LastTechnicianIndex queda semánticamente inválido con Configuracion reordenada.
+- DATA-140 IMPLEMENTADA (validación local); H-140-01 confirmado. Correctivo productivo pendiente de F-33; Gate 0/Beta no se libera.
+- Próximo: continuar F33-COMP-05 y completar lectura documental integral.
+================================================================================

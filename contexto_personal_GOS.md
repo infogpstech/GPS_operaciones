@@ -1301,3 +1301,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## GOS-DATA-140 — prueba preparada
 - Test de asignación local con LastTechnicianIndex ausente. El técnico asignado es Beto en ambos layouts, pero Configuracion reordenada deja el contador malformado.
 - CI pendiente; sin producción ni mocks compartidos.
+
+
+## GOS-DATA-140 — cierre
+- CI 46898207540 SUCCESS, 223/223 PASS; Code Review y comparación aprobados.
+- Confirmado que handleAutoAssignTechnical deja LastTechnicianIndex malformado con Configuracion reordenada, aunque la orden local se asigna a Beto. Solo caracterización local; correctivo pendiente de F-33.
+- Próximo: continuar F33-COMP-05 y protocolo documental integral.

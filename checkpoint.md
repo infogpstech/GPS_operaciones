@@ -1875,3 +1875,14 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Solo test/documentación; sin producción/mocks compartidos. CI pendiente.
 - Respaldos y auditoría inicial en commit 0082be02902f0c5c3f295407544a52d04666303d.
 - Próximo: CI, comparación y Code Review; no liberar F-33/Gate 0/Beta.
+
+
+## GOS-DATA-140 — cierre (2026-12-02)
+- Commit de prueba: 4d696bb78d5a08899c1046c9327d6fd792475689.
+- CI 46898207540 SUCCESS: 223/223 PASS, 0 FAIL, 0 skipped.
+- Code Review manual y comparación aprobados: test-only y documentación; sin producción ni mocks compartidos.
+- Resultado: asignación local selecciona Beto en layouts canónico/reordenado; el contador LastTechnicianIndex se guarda correctamente solo en canónico. En reordenado la fila queda semánticamente inválida por appendRow posicional.
+- DATA-140 IMPLEMENTADA (caracterización local); H-140-01 confirmado; correctivo productivo pendiente de contrato F-33.
+- HEAD de prueba: 4d696bb78d5a08899c1046c9327d6fd792475689; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec, intacta. Gate 0/F-33/Beta siguen bloqueados; H-101 pendiente.
+- Lectura documental: Instrucciones.md completa; README.MD recuperado; restantes documentos base no leídos íntegramente según el protocolo, pendiente explícito.
+- Próximo: continuar inventario F33-COMP-05 de consumidores Configuracion y completar lectura integral documental antes de cualquier corrección productiva.

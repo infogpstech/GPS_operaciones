@@ -45,3 +45,8 @@ handleAutoAssignTechnical → getHeaderMap(Configuracion) → búsqueda LastTech
 ## 6. Prueba preparada
 
 Se añadió tests/gos/data140-last-technician-index-header-reorder-runtime.test.js. Compara asignación local canónica/reordenada y verifica los valores semánticos de LastTechnicianIndex. El test aísla el flujo con FakeSpreadsheet; CI pendiente.
+
+
+## 7. Cierre
+
+CI 46898207540 SUCCESS: 223/223 PASS, 0 FAIL, 0 skipped. Code Review manual y comparación aprobados; diff limitado al test nuevo y documentación. H-140-01 confirmado: appendRow posicional deja LastTechnicianIndex semánticamente inválido cuando Configuracion está reordenada. La asignación local sigue seleccionando Beto. DATA-140 queda IMPLEMENTADA (validación local), no corregida en producción. Gate 0/F-33/Beta permanecen bloqueados.

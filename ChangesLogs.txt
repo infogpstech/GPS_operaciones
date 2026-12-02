@@ -1170,3 +1170,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Añadido test de handleAutoAssignTechnical para LastTechnicianIndex ausente en Configuracion canónica/reordenada.
 - La asignación continúa seleccionando Beto, pero la fila del contador queda semánticamente inválida en el layout reordenado.
 - CI pendiente; sin cambios productivos ni mocks compartidos.
+
+
+[2026-12-02] — Cierre GOS-DATA-140
+- CI 46898207540 SUCCESS: 223/223 PASS; Code Review y comparación aprobados.
+- Caracterizada la creación defectuosa de LastTechnicianIndex en Configuracion reordenada; la asignación de la orden local sigue seleccionando Beto.
+- Solo test/documentación; sin producción ni mocks compartidos. Correctivo pendiente de F-33.

@@ -484,3 +484,9 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - F33-COMP-05/F33-SEED: CI R1 46897608615 SUCCESS, 222/222 PASS; Code Review y comparación aprobados.
 - handleGetSystemConfig agrega ocho defaults con appendRow fijo; Configuracion reordenada provoca que la lectura por encabezados devuelva configuración vacía.
 - Caracterización local test-only; correctivo productivo pendiente de F-33.
+
+
+## Cierre de evidencia — DATA-140 (2026-12-02)
+- F33-COMP-05: CI 46898207540 SUCCESS, 223/223 PASS; Code Review y comparación aprobados.
+- handleAutoAssignTechnical asigna correctamente en el mock, pero la creación de LastTechnicianIndex deja la fila malformada en Configuracion reordenada.
+- Caracterización local; correctivo productivo pendiente de F-33.
