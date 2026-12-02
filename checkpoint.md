@@ -2250,3 +2250,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Commit: ce2e3c61cfa1dacdb7280425d3937d510fca7386.
 - Incluye separación Usuarios/Credenciales, clasificación SHA-256 sintético vs ResetRequerido, duplicados normalizados, relaciones sectoriales ausentes/ambiguas, adaptador de perfil legacy sin hash, IDs inyectados y rollback inmutable.
 - Solo Node built-in y datos sintéticos; no toca producción, mocks compartidos, Google, Users real ni datos reales. CI pendiente.
+
+
+## DATA-158 — corrección R1 de simulación (2026-12-02)
+- Revisión local inicial detectó un fallo de aserción: el caso de sector sin credenciales incluía también excepciones credential-empty.
+- Se corrigió el fixture para aislar el escenario sectorial y se añadió tratamiento explícito de credenciales legacy duplicadas (ambiguous; no seleccionar una fila).
+- Se eliminó una rama de clasificación inalcanzable; los valores no reconocidos quedan ResetRequerido sin copiarse.
+- Commit R1: 12e76610db7a8ef04d2e8e0df6242280d1d38fc3. Reejecución pendiente.
