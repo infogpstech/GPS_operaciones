@@ -25,3 +25,10 @@ Test-only; usar solo Users sintético dentro del harness, sin leer/modificar GPS
 3. CI PASS, diff limitado y Code Review aprobado.
 
 **Estado:** AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.
+
+## Resultado runtime y cierre — DATA-91 (2026-12-02)
+- Test: tests/gos/data91-overtime-report-month-cache-runtime.test.js.
+- Primera consulta devuelve y persiste Técnico-A con una hora extra. Tras añadir Técnico-B para el mismo mes, la segunda respuesta incluye A+B, pero Reporte_Horas_Extras mantiene solo la fila A porque exists se comprueba por monthStr.
+- CI 46776074771 SUCCESS: 169/169 PASS; DATA-91 test 81 PASS. Pages 46776072587 SUCCESS.
+- Code Review aprobado. Users solo sintético en harness; sin cambios productivos/mocks ni acceso a GPSpedia real.
+**Estado: CARACTERIZADA Y VALIDADA EN HARNESS; PERSISTENCIA MENSUAL NO CORREGIDA.**

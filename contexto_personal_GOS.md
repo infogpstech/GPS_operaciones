@@ -660,3 +660,16 @@
 - Test: tests/gos/data91-overtime-report-month-cache-runtime.test.js. Primera consulta calcula/persiste Técnico A; luego se añade Técnico B al mismo mes y se consulta de nuevo.
 - Comprueba segunda respuesta incluye A+B, pero Reporte_Horas_Extras conserva solo A porque la existencia se verifica por mes completo; dos locks liberados.
 - Users se simula solo en harness. Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## Corrección de resultado DATA-90 tras deduplicación (2026-12-02)
+El cierre inicial registró el CI previo a la deduplicación (167/167). El resultado definitivo del commit 516ff22326cc75f4bbfbdfd0376f886b3d141be9 es CI 46775662196 SUCCESS: 168/168 PASS, 0 FAIL, 0 skipped; DATA-90 test 80 PASS. Pages 46775661190 SUCCESS. Se conserva un único test canónico.
+
+
+## GOS-DATA-91 — cierre validado
+- DATA-91 cerrada como caracterización test-only. CI 46776074771: 169/169 PASS; test 81 PASS; Pages 46776072587 SUCCESS; Code Review aprobado.
+- Se confirmó caché mensual incompleta: la respuesta incluye nuevo técnico pero el reporte persistido no lo agrega. Users sintético en harness.
+
+## GOS-DATA-92 — siguiente
+- Caracterizar el filtro sectorial de getOvertimeReport para rol Jefe frente a Administrador, con dos técnicos en sectores diferentes.
+- Auditoría inicial registrada; test runtime pendiente. No cambiar la política de roles.

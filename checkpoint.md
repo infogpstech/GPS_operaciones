@@ -1011,3 +1011,20 @@
 - Test añadido: tests/gos/data91-overtime-report-month-cache-runtime.test.js. Users externo solo sintético en harness; dos consultas para diciembre 2026 con Técnico A y luego A+B.
 - Assertions: segunda respuesta contiene A+B, pero Reporte_Horas_Extras solo persiste A por cache/exists a nivel mes; dos locks liberados.
 - Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.
+
+
+## Corrección de resultado DATA-90 tras deduplicación (2026-12-02)
+El cierre inicial registró el CI previo a la deduplicación (167/167). El resultado definitivo del commit 516ff22326cc75f4bbfbdfd0376f886b3d141be9 es CI 46775662196 SUCCESS: 168/168 PASS, 0 FAIL, 0 skipped; DATA-90 test 80 PASS. Pages 46775661190 SUCCESS. Se conserva un único test canónico.
+
+
+## GOS-DATA-91 — cierre validado (2026-12-02)
+- Test: tests/gos/data91-overtime-report-month-cache-runtime.test.js; DATA-91 test 81 PASS.
+- CI 46776074771 SUCCESS: 169/169 PASS, 0 FAIL, 0 skipped. GitHub Pages 46776072587 SUCCESS.
+- Code Review aprobado; getOvertimeReport segunda consulta devuelve Técnico A+B, pero Reporte_Horas_Extras conserva solo Técnico A por exists mensual. Users sintético en harness.
+- Sin cambios productivos/mocks ni acceso a GPSpedia real; Gate 0/F-33 y Beta siguen pendientes.
+
+## GOS-DATA-92 — auditoría inicial completada
+- Expediente: auditoria_getOvertimeReport_sector_jefe_GOS_DATA92_2026-12-02.md.
+- getOvertimeReport limita Jefe/Jefe de división/Gerente al sector resuelto por handleGetUserSector; Administrador/Desarrollador ve todos los sectores.
+- Siguiente: prueba con Users sintético, relación activa en Usuarios_Sectores y órdenes con horas extras en dos sectores; comprobar que Jefe recibe solo su sector.
+- Restricciones: test-only, sin cambios productivos/mocks, sin GPSpedia real ni Beta.

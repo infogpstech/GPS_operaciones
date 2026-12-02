@@ -3810,3 +3810,38 @@ El handler solo inserta filas si no existe ninguna del mes; una fila previa bloq
 - Test: tests/gos/data91-overtime-report-month-cache-runtime.test.js. Primera consulta calcula/persiste Técnico A; luego se añade Técnico B al mismo mes y se consulta de nuevo.
 - Comprueba segunda respuesta incluye A+B, pero Reporte_Horas_Extras conserva solo A porque la existencia se verifica por mes completo; dos locks liberados.
 - Users se simula solo en harness. Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## Corrección de resultado DATA-90 tras deduplicación (2026-12-02)
+El cierre inicial registró el CI previo a la deduplicación (167/167). El resultado definitivo del commit 516ff22326cc75f4bbfbdfd0376f886b3d141be9 es CI 46775662196 SUCCESS: 168/168 PASS, 0 FAIL, 0 skipped; DATA-90 test 80 PASS. Pages 46775661190 SUCCESS. Se conserva un único test canónico.
+
+
+================================================================================
+GOS-DATA-91 — CIERRE CI (2026-12-02)
+================================================================================
+CI 46776074771 SUCCESS: 169/169 PASS, 0 FAIL, 0 skipped. DATA-91 test 81 PASS. getOvertimeReport devuelve A+B en segunda consulta, pero Reporte_Horas_Extras solo persiste A. Pages 46776072587 SUCCESS. Users sintético en harness; Code Review aprobado; sin cambios productivos.
+
+
+================================================================================
+GOS-DATA-92 — AUDITORÍA INICIAL: FILTRADO POR SECTOR DE getOvertimeReport (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.
+
+Hallazgo a caracterizar H-OVERTIME-REPORT-JEFE-SECTOR:
+- handleGetOvertimeReport acepta roles Jefe/Jefe de división/Gerente y limita reportList al sector devuelto por handleGetUserSector(requestorUsername).
+- Para roles Desarrollador/Administrador, isDev permite consultar todos los sectores.
+- El filtro se aplica sobre orderInfo.sector proveniente de Ordenes; si está vacío, se usa San Pedro Sula.
+- La consulta usa Users externo para el rol y Usuarios_Sectores/Tecnicos para resolver el sector; ambos recursos deben ser sintéticos en harness.
+
+Objetivo de la prueba:
+1. Preparar Users externo sintético con usuario-jefe y privilegio Jefe.
+2. Preparar Usuarios_Sectores con usuario-jefe asignado a Sector A y Estado Activo.
+3. Preparar Ordenes e Historial_Estados con horas extra para Técnico A/Sector A y Técnico B/Sector B durante el mismo mes.
+4. Ejecutar getOvertimeReport como usuario-jefe.
+5. Verificar que la respuesta y Reporte_Horas_Extras incluyen solo Técnico A/Sector A; Técnico B no aparece.
+6. Comprobar respuesta y liberación de ScriptLock.
+
+Restricciones: test-only; Users exclusivamente sintético en harness, sin acceso a GPSpedia real. No modificar handler, política de roles ni mocks compartidos. Sin Beta ni servicios reales. Gate 0/F-33 bloqueado.
+
+Criterios: sector del solicitante resuelto por relación activa; respuesta/reporte filtrados al sector; prueba reproducible, CI PASS y Code Review aprobado.
+================================================================================
