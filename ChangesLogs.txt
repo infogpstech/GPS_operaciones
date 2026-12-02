@@ -715,3 +715,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Detectado y corregido el selector de handleCreateUser, que podía terminar en handleUpdateUserSector por búsqueda de prefijo. Se usan nombres exactos de funciones.
 - Test-only: commit e76df60f9100066bf3228d79ac557d567dd54b4b; checkpoint ea07c52937baebaa3f587267eb0246f272fa8128.
 - CI/Code Review siguen pendientes; combined status sin estados visibles. Sin cambios productivos ni Beta.
+
+
+[2026-12-01] — GOS-DATA-97 verificación estática
+- Las 18 rutas activas y los conteos SchemaRegistry fueron contrastados con fuentes actuales; 27 tablas locales + Users externo = 28, sin nuevas hojas activas. Las aserciones corregidas de H-101/H-102 resultaron verdaderas en evaluación equivalente.
+- Revisión manual del diff e76df60: solo test DATA-97 (+3/-1), sin cambios productivos. No equivale a npm test.
+- Combined status vacío y sin acceso del conector a ejecuciones push; CI y Code Review formal pendientes. Gate 0/F-33 y Beta no cambian.
