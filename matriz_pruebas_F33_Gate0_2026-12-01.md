@@ -650,3 +650,10 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - Code Review del diff R4: APROBADO, sin defectos bloqueantes.
 - Estado: caracterización test-only cerrada; no autoriza migración real ni modifica el dictamen H-101.
 - Gate 0/F-33/Beta permanecen bloqueados; Users externo no se exporta ni modifica.
+
+
+## DATA-160 — identidad F33-COMP-01 / H-101 (2026-12-02)
+- Ownership propuesto: Usuarios/Roles/Permisos/Sectores/Usuarios_Sectores → GOS-Admin; Credenciales → GOS-Auth. Deployments/ServiceRouter no verificados.
+- H-101 activo: Users externo recibe escrituras GOS; identidad/sector también aparece en Usuarios_Sectores y Usuarios local.
+- DATA-158 cubre perfil mínimo, no proyección administrativa completa. Procedencia real de hash ausente; 64-hex no acredita SHA-256. currentPassword sigue opcional en handler legacy.
+- Dictamen F33-COMP-01 PARCIAL/BLOQUEADO; no autoriza migración ni cambios de esquema.

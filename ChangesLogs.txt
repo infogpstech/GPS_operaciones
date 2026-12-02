@@ -1339,3 +1339,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Code Review del diff R4 aprobado; no se detectaron defectos bloqueantes.
 - Solo cierre de caracterización test-only y documentación; sin producción, Users real, datos Google ni despliegues.
 - Siguiente dependencia: DATA-160, reconciliación de F33-COMP-01/H-101 y contrato de Usuarios/Credenciales.
+
+
+[2026-12-02] — GOS-DATA-160, auditoría de contrato de identidad
+- Reconciliados consumidores Users externo, Usuarios_Sectores, hoja local Usuarios, perfil frontend y ownership GOS-Admin/GOS-Auth.
+- H-160-01..08: H-101 activo, fuentes fragmentadas, proyección administrativa no probada, procedencia hash no demostrada, router/deployments sin verificar, currentPassword opcional, baja física y dependencias indirectas.
+- Solo auditoría estática/documental; sin producción, mocks compartidos, cuentas reales ni despliegues.
+- Próximo DATA-161: ampliar pruebas sintéticas de perfil/listado y casos límite de identidad.

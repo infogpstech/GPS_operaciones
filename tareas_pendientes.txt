@@ -5236,3 +5236,14 @@ GOS-DATA-158-R4 — CIERRE CI / CODE REVIEW (2026-12-02)
 - Estado: CERRADA COMO CARACTERIZACIÓN TEST-ONLY. No es aprobación de migración real.
 - Restricciones conservadas: no exportar ni modificar Users externo, no usar credenciales/datos reales, no implementar esquema ni migración; H-101/GOS-RV-045, F-33, Gate 0 y Beta siguen bloqueados.
 - Siguiente: GOS-DATA-160 — auditoría/reconciliación contractual de F33-COMP-01/H-101 para Usuarios/Credenciales; revisar propiedad GOS-Admin/GOS-Auth, consumidores y migración reversible. Iniciar con investigación documental y pruebas sintéticas; no migrar ni desplegar.
+
+
+================================================================================
+GOS-DATA-160 — AUDITORÍA DE CONTRATO DE IDENTIDAD (2026-12-02)
+================================================================================
+- Expediente: auditoria_contrato_migracion_identidad_F33_COMP01_GOS_DATA160_2026-12-02.md.
+- Estado: AUDITORÍA DOCUMENTAL COMPLETADA.
+- Hallazgos H-160-01..08: Users externo con escrituras; identidad/sector fragmentados; proyección administrativa no cubierta; procedencia real de hashes ausente; ServiceRouter GOS-Admin/GOS-Auth no verificado; currentPassword opcional; baja física y relación por username; dependencias indirectas lockSlot/reportes.
+- F33-COMP-01 PARCIAL/BLOQUEADO por H-101. Sin exportación, escritura, cambios productivos ni despliegue.
+- Siguiente: GOS-DATA-161, pruebas sintéticas aisladas del contrato de perfil/listado, sector ausente y cambio de contraseña sin currentPassword. No modificar handlers ni mocks compartidos.
+================================================================================

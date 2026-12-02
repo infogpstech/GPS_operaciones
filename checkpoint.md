@@ -2421,3 +2421,14 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - DATA-158-R4 queda cerrada como caracterización test-only. La clasificación SHA-256 solo existe en fixture/manifiesto sintético; no prueba procedencia de cuentas Users externas.
 - H-101/GOS-RV-045, F-33, Gate 0 y pruebas Beta siguen bloqueados. No exportar ni modificar Users externo, no migrar cuentas ni desplegar.
 - Siguiente paso: GOS-DATA-160, auditoría/reconciliación contractual F33-COMP-01/H-101 para Usuarios y Credenciales. Revisar ownership GOS-Admin/GOS-Auth, consumidores frontend/API, plan reversible, decisiones pendientes y pruebas sintéticas. No iniciar migración real.
+
+
+## Continuidad — DATA-160 auditoría de contrato de identidad (2026-12-02)
+- Rama: v1_work. HEAD real antes de este commit: 164dc465730fc459dd9dd2d1d84a389de537ae7e. main: 203f3c36b7ca41bdbab8b9001a2e2905a8ef7a40; no se realizaron escrituras a main.
+- Comparación main...v1_work antes de este commit: 1183 ahead / 2 behind; merge base be1d051e85f2eb296171e88a5b08a6b9144b5dec. No force-push ni PR hasta reconciliar historial.
+- DATA-160: auditoría estática F33-COMP-01/H-101; expediente auditoria_contrato_migracion_identidad_F33_COMP01_GOS_DATA160_2026-12-02.md.
+- H-160-01..08: Users externo con escrituras; identidad/sector fragmentados; proyección administrativa no probada; procedencia real de hash ausente; GOS-Admin/GOS-Auth/ServiceRouter no verificados; currentPassword opcional; baja física/relación textual; dependencias indirectas lockSlot/reportes.
+- Se revisaron Instrucciones, README, DATA-36/155/156/157/159, propiedad, SchemaRegistry y código actual. Sin ejecución contra Google, exportación ni cambios funcionales.
+- DATA-158-R4 cerrada: CI run 46933206181 SUCCESS, 246/246 PASS y Code Review aprobado.
+- F33-COMP-01 PARCIAL/BLOQUEADO por H-101; Gate 0/F-33/Beta siguen bloqueados. No migrar ni exportar Users externo.
+- Siguiente: DATA-161, pruebas sintéticas de perfil login/listado administrativo, exclusión de credenciales, sector ausente sin fallback y cambio de contraseña sin currentPassword. Test-only.

@@ -1488,3 +1488,11 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - DATA-158-R4: GitHub Actions run 46933206181, ejecución 199, commit 1791e0e1d5bf82988181ada96f89f9ca24143407, SUCCESS; Node 22, 246/246 PASS, 0 FAIL, 0 skipped. Los 10 casos DATA-158 aparecen como PASS.
 - Code Review del diff R4 aprobado. La clasificación SHA-256 es evidencia de manifiesto sintético, no dato existente en Users real. Sin migración ni cambios productivos.
 - Próxima tarea: DATA-160, reconciliar F33-COMP-01/H-101, propiedad GOS-Admin/GOS-Auth, consumidores de identidad y plan reversible. No exportar/modificar Users externo; Gate 0/F-33/Beta permanecen bloqueados.
+
+
+## GOS-DATA-160 — contrato de identidad (2026-12-02)
+- Users externo aún recibe escrituras desde GOS_CORE; login sigue en AUTH y CRUD/verificación/cambio de contraseña en GOS_CORE.
+- Usuarios_Sectores usa username/sector textual; handleLockSlot consulta además Usuarios local y aplica fallback. GOS-Admin/GOS-Auth son ownership propuesto, no deployments verificados.
+- DATA-158 solo prueba perfil mínimo, no listado administrativo. DATA-159 impide clasificar cuentas por 64-hex; se requiere procedencia por cuenta.
+- handleChangePassword permite omitir currentPassword; baja física en Users y relación sectorial por username.
+- DATA-160 completada. Próximo DATA-161: pruebas sintéticas de perfil/listado, sector ausente y cambio de contraseña sin contraseña actual. No exportar ni modificar Users real.
