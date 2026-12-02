@@ -3982,3 +3982,10 @@ Auditoría estática completa de módulos activos GOS, Legacy y GPSpedia/CATALOG
 - Verificados manualmente los 13 predicados del tercer caso: todos true, incluidos Users externo, escrituras, consumidores y validaciones de rol. Diff del commit e76df60 contiene solo tests/gos/data97-active-storage-inventory.test.js (+3/-1).
 - Esta comprobación se ejecutó mediante inspección de fuentes remotas y evaluación equivalente de las aserciones; no equivale a ejecutar npm test. Combined status sigue vacío y el conector no expone la ejecución push del workflow. CI y Code Review formal pendientes.
 - No cerrar DATA-97 ni avanzar a cambios productivos hasta obtener CI y revisión. H-101/H-102, D96, Gate 0/F-33 y Beta permanecen bloqueados.
+
+
+## GOS-DATA-97 — Code Review manual aprobado; CI bloqueado por entorno
+- Revisión manual del diff e76df60f9100066bf3228d79ac557d567dd54b4b: solo cambia el test DATA-97 (+3/-1), límites de handlers exactos y aserciones H-102; sin observaciones que requieran cambios. APROBADO.
+- Se intentó clonar v1_work para ejecutar npm test, pero el entorno no resuelve github.com (DNS/network unavailable). No hay checkout local.
+- Combined status sigue vacío y el conector no expone las ejecuciones push del workflow. CI continúa PENDIENTE; no declarar DATA-97 cerrada.
+- Siguiente paso exacto: conseguir una vía de ejecución verificable de npm test/GitHub Actions y registrar el resultado. No tocar producción, no aprobar D96, no ejecutar Beta.
