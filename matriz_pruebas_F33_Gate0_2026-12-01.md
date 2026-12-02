@@ -218,3 +218,8 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## Evidencia de caracterización — DATA-115 (2026-12-02)
 - F33-SCH-13/F33-AUTH-02: `tests/gos/data115-unknown-user-default-sector-runtime.test.js` verifica que un username inexistente, sin mapeo ni técnico, recibe status success y San Pedro Sula por defecto.
 - Estado: caracterización pendiente de CI; no implementa autenticación ni cambia el contrato.
+
+
+## Estado CI consolidado DATA-97..115 (2026-12-02)
+- DATA-97 176/176; DATA-98 178/178; DATA-99 178/178; DATA-100/101 180/180; DATA-102 181/181; DATA-103 182/182; DATA-104/105 184/184; DATA-106 185/185; DATA-107 186/186; DATA-108 187/187; DATA-109 188/188; DATA-110 189/189; DATA-111 190/190; DATA-112 191/191; DATA-113 192/192; DATA-114 193/193; DATA-115 194/194. Todos los workflows de corrección SUCCESS, 0 fail, 0 skipped.
+- Las pruebas DATA-98..115 caracterizan riesgos actuales. No se considera que F-33 esté superado ni que las soluciones productivas estén implementadas.

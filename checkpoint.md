@@ -1344,3 +1344,13 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - DATA-115: prueba runtime para usuario inexistente que recibe sector por defecto; solo test/documentación, sin cambios productivos ni datos reales.
 - Estado: CI pendiente; F33-SCH-13/F33-AUTH-02 no liberados.
 - Siguiente: revisar Actions DATA-114/115 y continuar con otras pruebas independientes.
+
+
+## Checkpoint consolidado DATA-97..115 (2026-12-02)
+- HEAD base: e6fa7fcadd2665c5cfc8eaab9ea242bcb412ae0f; tree 5c8b24d016127a048e7c87d110ca36fa17c4b4f2; main HEAD be1d051e85f2eb296171e88a5b08a6b9144b5dec; v1_work 998 ahead / 0 behind. main intacta.
+- DATA-97..115: todos los últimos workflows GOS static audit SUCCESS; último DATA-115 run 46798011016 con 194/194 PASS, 0 fail, 0 skipped. Detalle completo en Auditoria.txt.
+- Fallos iniciales de test corregidos: DATA-100/101 (BackupManager const VM, ahora doPost); DATA-104 (conteo getLastRow header+2 rows). Las nuevas ejecuciones corregidas pasan.
+- DATA-99 workflow concurrency aislado por github.sha; evita cancelación de pruebas de commits distintos.
+- Cambios de código: tests/gos/data98 y data100..data115, con correcciones de DATA-100/101 y DATA-104; .github/workflows/gos-static-audit.yml. Resto de cambios son auditorías, tareas, matriz, changelog y contexto. No se modificó código productivo ni mocks compartidos.
+- DATA-98..115 son caracterizaciones, no correcciones funcionales ni aceptación del comportamiento. Gate 0/F-33 sigue bloqueado por H-101/H-102 y decisiones D96; no Beta ni despliegue.
+- Siguiente: continuar con el próximo subrequisito F-33 no cubierto, test-first; investigar antes de cualquier implementación y no detener trabajo independiente por espera de CI.

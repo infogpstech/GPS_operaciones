@@ -827,3 +827,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-115 prueba de sector default
 - Añadida caracterización runtime de username inexistente que recibe sector San Pedro Sula aunque no haya mapeo ni técnico.
 - Solo test nuevo y expediente; sin cambios productivos ni USERS real. CI pendiente.
+
+
+[2026-12-02] — Consolidación de CI GOS DATA-97..115
+- GitHub Actions SUCCESS en DATA-97..115. Último run DATA-115: 194/194 PASS, 0 fail, 0 skipped. DATA-100/101 y DATA-104 tuvieron fallos iniciales de tests, corregidos y reejecutados con éxito.
+- DATA-99 separa concurrency.group por commit SHA; las ejecuciones de commits distintos completan sin cancelarse.
+- No hay cambios productivos/mocks compartidos; solo tests/documentación y workflow CI.

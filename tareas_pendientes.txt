@@ -4198,3 +4198,12 @@ GOS-DATA-115 — PRUEBA RUNTIME DE USUARIO DESCONOCIDO CON SECTOR PREDETERMINADO
 - Solo harness/documentación; sin cambios productivos/mocks compartidos/USERS real. Relación F33-SCH-13/F33-AUTH-02.
 - Estado: PRUEBA PREPARADA; CI PENDIENTE. Resolución de identidad/sector requiere contrato F-33.
 ================================================================================
+
+
+## Estado consolidado DATA-97..115 (2026-12-02)
+- DATA-97 a DATA-115: pruebas CI SUCCESS, 176/176 a 194/194 PASS según la última ejecución de cada commit. Detalle de runs y alcance en Auditoria.txt y checkpoint.md.
+- DATA-100/101 corregidas mediante doPost tras primer error de acceso a const VM; DATA-104 corregida por conteo de encabezado. No quedan fallos CI en los commits actuales.
+- DATA-99 evita cancelar runs de commits diferentes usando concurrency.group con github.sha.
+- Los cambios DATA-98..115 son test-only y documentación; no alteran producción. Code Review manual del alcance sin cambios productivos; revisión independiente externa no registrada.
+- Gate 0/F-33, H-101/H-102 y D96 siguen pendientes; Beta/despliegues no autorizados.
+- Continuar siguiente subrequisito F-33 test-first mientras los runs independientes se ejecutan; no esperar resultados para avanzar en tareas sin dependencia.

@@ -2578,3 +2578,59 @@ Prueba DATA-115: consultar username sintético inexistente; verificar que las ho
 
 Relación: F33-SCH-13/F33-AUTH-02. Contrato de identidad/sector pendiente; Gate 0/F-33/Beta bloqueados.
 ================================================================================
+
+
+================================================================================
+RESUMEN DE CONTINUIDAD Y CI — GOS DATA-97 A DATA-115 (2026-12-02)
+================================================================================
+Estado Git verificado: v1_work HEAD e6fa7fcadd2665c5cfc8eaab9ea242bcb412ae0f; main HEAD be1d051e85f2eb296171e88a5b08a6b9144b5dec; v1_work 998 commits adelante, 0 detrás. main intacta.
+
+CI GitHub Actions (todos los resultados indicados SUCCESS):
+- DATA-97: run 46790513852, 176/176 PASS.
+- DATA-98: run 46795091842, 178/178 PASS.
+- DATA-99: run 46795236468, workflow concurrency actualizado; 178/178 PASS.
+- DATA-100/101 corregidas: run 46795851324, 180/180 PASS.
+- DATA-102: run 46796027207, 181/181 PASS.
+- DATA-103: run 46796244603, 182/182 PASS.
+- DATA-104 corregida + DATA-105: run 46796593647, 184/184 PASS.
+- DATA-106: run 46796739970, 185/185 PASS.
+- DATA-107: run 46796916700, 186/186 PASS.
+- DATA-108: run 46797037688, 187/187 PASS.
+- DATA-109: run 46797164264, 188/188 PASS.
+- DATA-110: run 46797359030, 189/189 PASS.
+- DATA-111: run 46797470211, 190/190 PASS.
+- DATA-112: run 46797635219, 191/191 PASS.
+- DATA-113: run 46797762785, 192/192 PASS.
+- DATA-114: run 46797882983, 193/193 PASS.
+- DATA-115: run 46798011016, 194/194 PASS.
+Los contadores son acumulativos de la suite de cada commit; cada ejecución tuvo 0 fallos y 0 pruebas omitidas.
+
+Revisiones/correcciones de pruebas:
+- DATA-100/101 primeros runs fallaron porque el test intentaba acceder a BackupManager const léxica del VM. Corregido usando doPost action generateBackup; run corregido SUCCESS.
+- DATA-104 primer run falló por conteo de getLastRow (header + dos registros = 3). Corregido; run corregido SUCCESS.
+- DATA-105 pasó dentro de la suite DATA-104 corregida.
+- Revisión manual del rango c6f16575..e6fa7fcadd2665c5cfc8eaab9ea242bcb412ae0f: cambios de código limitados a nuevos tests DATA-98 y DATA-100..115, correcciones de test DATA-100/101 y DATA-104, y una modificación de concurrencia en .github/workflows/gos-static-audit.yml. No hay cambios en código productivo ni mocks compartidos. No se usaron servicios/datos reales.
+
+Trabajo añadido:
+- DATA-98 identidad/idempotencia de Log_Rendimiento e Historial_Estados.
+- DATA-99 concurrencia de Actions aislada por commit SHA para evitar cancelación de ejecuciones de commits diferentes.
+- DATA-100/101 respaldo parcial por error de lectura y fallo de destino Drive.
+- DATA-102 duplicado en retry de archivado tras fallo de deleteRow.
+- DATA-103 Clientes sin ID estable.
+- DATA-104 Notificaciones repetidas sin ID/operationId.
+- DATA-105 colisión de Firmas_Tecnicos por nombre normalizado.
+- DATA-106 clave de Estadisticas omite Zona/Servicio.
+- DATA-107 Auditoria/Logs sin ID de evento y actor SISTEMA.
+- DATA-108 claves Counter duplicadas en Configuracion.
+- DATA-109 mapeos Usuario-Sector duplicados.
+- DATA-110 seeds de demostración en Usuarios_Sectores.
+- DATA-111 bootstrap no completa catálogo parcialmente poblado.
+- DATA-112 reintento de carpeta de orden parcial devuelve success sin reparar subcarpetas.
+- DATA-113 carpetas de órdenes y respaldos pueden usar raíces Drive distintas.
+- DATA-114 bootstrap dentro de doPost usa un solo ScriptLock en el flujo actual.
+- DATA-115 usuario desconocido recibe sector predeterminado sin fuente.
+
+Todas las tareas DATA-98..115 son caracterizaciones test-only; no equivalen a correcciones productivas ni a aprobación de los comportamientos actuales. Gate 0/F-33 sigue bloqueado por decisiones de contrato/ownership, H-101/H-102 y D96. No se ejecutó Beta ni se desplegó Apps Script.
+
+Siguiente paso exacto: continuar con el siguiente subrequisito F-33 pendiente, manteniendo test-first y trabajo paralelo; solo implementar producción tras investigación específica, contratos aprobados y cierre de dependencias. Mantener CI independiente por SHA y registrar checkpoint en cada commit.
+================================================================================
