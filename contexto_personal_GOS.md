@@ -1264,3 +1264,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## GOS-DATA-138-R1
 - CI inicial 46896474957 falló 220/221 por una expectativa incorrecta en el test: segunda fila también tiene Clave física=1.
 - Test corregido; CI R1 pendiente. El hallazgo de producción permanece caracterizado y no se modificó código productivo.
+
+
+## GOS-DATA-138 — cierre
+- CI R1 46896775372 SUCCESS, 221/221 PASS; Code Review y comparación aprobados.
+- Confirmado que getNextId duplica contador y repite ID cuando crea Counter_<prefix> con Configuracion reordenada. Solo caracterización local; correctivo productivo pendiente de F-33.
+- Próximo: continuar F33-COMP-05 y lectura documental integral.

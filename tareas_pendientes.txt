@@ -4788,3 +4788,13 @@ GOS-DATA-138-R1 — CORRECCIÓN DE EXPECTATIVA (2026-12-02)
 - Corregida la expectativa a 1. El test sigue demostrando ID repetido y dos filas malformadas.
 - Solo test/documentación; sin cambios productivos/mocks compartidos. CI R1 pendiente.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-138 — CERRADA COMO CARACTERIZACIÓN (2026-12-02)
+================================================================================
+- CI R1 46896775372 SUCCESS: 221/221 PASS; Code Review y comparación aprobados.
+- Configuracion canónica genera 000001/000002; reordenada provoca contador invisible, filas desplazadas y repetición del ID 000001.
+- DATA-138 IMPLEMENTADA (validación local); H-138-01 confirmado. Correctivo productivo pendiente de contrato F-33/IDs. No liberar Gate 0/Beta.
+- Próximo: continuar F33-COMP-05 con consumidores restantes de Configuracion; completar lectura documental integral.
+================================================================================

@@ -3598,3 +3598,13 @@ GOS-DATA-138-R1 — CORRECCIÓN DE EXPECTATIVA DE TEST (2026-12-02)
 - La expectativa se corrige a 1; el comportamiento caracterizado permanece: contador invisible, ID repetido y fila duplicada.
 - No se modifica producción ni mocks compartidos. Se repite CI, comparación y Code Review desde la auditoría de la prueba.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-138 — CIERRE DE CARACTERIZACIÓN (2026-12-02)
+================================================================================
+- CI R1 46896775372 SUCCESS: 221/221 PASS, 0 FAIL, 0 skipped. CI inicial 46896474957 fue 220/221 por expectativa incorrecta, corregida en R1.
+- Code Review manual y comparación aprobados: un test nuevo y una aserción corregida; sin producción ni mocks compartidos.
+- Con Configuracion reordenada, getNextId no encuentra el contador que appendRow guardó en posiciones canónicas, repite el ID 000001 y crea otra fila desplazada.
+- H-138-01 confirmado; DATA-138 IMPLEMENTADA (caracterización local), correctivo productivo pendiente de F-33/contrato de IDs.
+================================================================================

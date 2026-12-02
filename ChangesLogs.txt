@@ -1131,3 +1131,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-138-R1
 - Corregida aserción del test: la segunda fila malformada vuelve a contener Clave=1 porque getNextId reinicia el contador al no encontrar la clave semántica.
 - No se modifica producción ni mocks compartidos; CI R1 pendiente.
+
+
+[2026-12-02] — Cierre GOS-DATA-138
+- CI R1 46896775372 SUCCESS: 221/221 PASS. La ejecución inicial 46896474957 falló por una aserción incorrecta del test, corregida sin tocar producción.
+- Code Review y comparación aprobados; getNextId repite ID al crear contador en Configuracion reordenada.
+- Correctivo productivo pendiente de F-33/contrato de IDs; sin cambios productivos ni mocks compartidos.

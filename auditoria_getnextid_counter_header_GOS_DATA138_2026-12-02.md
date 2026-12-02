@@ -49,3 +49,8 @@ Se añadió tests/gos/data138-getnextid-counter-header-reorder-runtime.test.js. 
 ## 7. Revisión R1
 
 El CI inicial 46896474957 registró 220/221 PASS. La aserción de la segunda fila esperaba Clave=2, pero el código vuelve a ejecutar appendRow con nextVal=1 porque no encuentra Counter_TST bajo la columna Clave reordenada. Se corrigió únicamente la expectativa del test a 1. No cambia el alcance ni el hallazgo H-138-01. CI R1 y nueva revisión pendientes.
+
+
+## 8. Cierre
+
+CI R1 46896775372 SUCCESS: 221/221 PASS, 0 FAIL, 0 skipped. La ejecución inicial falló por una expectativa incorrecta del test y se corrigió en R1. Code Review manual y comparación aprobados; diff limitado a la aserción y documentación. H-138-01 confirmado: getNextId repite el identificador y agrega filas desalineadas con Configuracion reordenada. DATA-138 queda IMPLEMENTADA (validación local), no corregida en producción. F-33/Gate 0/Beta permanecen bloqueados.

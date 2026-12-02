@@ -1812,3 +1812,14 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Corrección: expectativa de segunda fila Clave=1. Mantiene verificación de repetición de ID y filas desalineadas.
 - Respaldos R1: Auditoria.txt 4a27394163a6d9739dcd02943def7409a9a60929; ChangesLogs.txt db71f827b50ec354ffa1a44847a71e5c739beb88; checkpoint.md c7edd93099bcb737bfce421dffcbac16c09f8288; contexto_personal_GOS.md 752f88ba9c31477e3c364ed828aba514b097aa0f; tareas_pendientes.txt 787ec4f7d0f779eeda9f603b4ebba2f2167f126c; test 5b2d1a9d6bc96c4d632399376ff8502de2c52565.
 - CI R1, comparación y Code Review pendientes. No modificar producción ni mocks compartidos.
+
+
+## GOS-DATA-138 — cierre (2026-12-02)
+- Commit de test inicial: 116ad2f5bbcbc3195dd9ffb8b79835dcde203f29; R1: d3527ca178d5956b81d3c6fadfce10c9d4a9dd4b.
+- CI inicial 46896474957: 220/221 PASS por expectativa errónea en segunda fila. CI R1 46896775372 SUCCESS: 221/221 PASS, 0 FAIL, 0 skipped.
+- Code Review manual y comparación aprobados: R1 cambia únicamente la expectativa Clave=2 a Clave=1 en la segunda fila malformada; sin producción ni mocks compartidos.
+- Resultado: Configuracion canónica genera 000001/000002; reordenada no reconoce el contador posicional, vuelve a generar 000001 y agrega filas desplazadas.
+- DATA-138 IMPLEMENTADA (caracterización local). H-138-01 confirmado; corrección productiva y estrategia de IDs quedan pendientes del contrato F-33.
+- HEAD de prueba: d3527ca178d5956b81d3c6fadfce10c9d4a9dd4b; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec, intacta. Gate 0/F-33/Beta bloqueados; H-101 sigue pendiente.
+- Instrucciones.md leído completo en esta sesión (blob 71bbcf8957ba3ede5aec3d0aff010d2ec0022fd8). README.MD recuperado completo. Resta lectura integral ordenada de checkpoint, plan_de_trabajo, tareas, Auditoria, Instrucciones.txt, arquitectura_estructura y ChangesLogs; no declarar protocolo documental completo.
+- Próximo: continuar F33-COMP-05 con consumidores restantes de Configuracion y completar lectura documental integral antes de cualquier cambio productivo.

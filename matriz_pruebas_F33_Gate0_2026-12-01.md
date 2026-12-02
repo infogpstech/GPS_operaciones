@@ -472,3 +472,9 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - F33-COMP-04: CI 46895805571 SUCCESS; Code Review y comparación aprobados.
 - handleAutoAssignTechnical confirma appendRow posicional en Historial_Viajes_Especiales: con headers reordenados los campos se desplazan. La asignación de orden continúa exitosa.
 - Caracterización local; correctivo productivo pendiente, no se cierra F-33.
+
+
+## Cierre de evidencia — DATA-138 (2026-12-02)
+- F33-SCH-03/F33-COMP-05: CI R1 46896775372 SUCCESS, 221/221 PASS; Code Review y comparación aprobados.
+- getNextId con Configuracion reordenada deja invisible Counter_<prefix>, repite el ID y agrega filas desalineadas. Canónico incrementa correctamente.
+- Caracterización local test-only; correctivo productivo pendiente del contrato F-33.
