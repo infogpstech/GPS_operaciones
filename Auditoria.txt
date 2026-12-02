@@ -3973,3 +3973,6 @@ GOS-DATA-158 — SIMULACIÓN SINTÉTICA DE IDENTIDAD (2026-12-02)
 - No hay GitHub Actions para R1; CI pendiente. El suite completo del repositorio no pudo ejecutarse por DNS al clonar.
 - No se accedió a Google ni a datos reales; no se implementa migración ni esquema productivo. Gate 0/F-33/H-101/Beta siguen bloqueados.
 ================================================================================
+
+
+[DATA-158-R2 — 2026-12-02] Se alinearon enums sintéticos con DATA-36 (Activo/Activa/ResetRequerido). Reejecución local Node 22: 7/7 PASS. No hay CI GitHub ni suite completo ejecutado.
