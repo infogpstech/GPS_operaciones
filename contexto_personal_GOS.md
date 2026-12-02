@@ -753,3 +753,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - No se modificó producción, mocks compartidos ni datos reales. H-101/H-102 siguen siendo bloqueadores normativos; D96 no aprobado; Gate 0/F-33 y Beta bloqueados.
 - Estado de CI: la consulta de combined status al commit de test devolvió statuses vacío; no hay evidencia verificable de npm test completado. Code Review pendiente.
 - Siguiente paso: inspeccionar el resultado de GitHub Actions mediante los checks disponibles y validar las aserciones restantes. No cerrar DATA-97 ni avanzar a cambios productivos hasta CI/Code Review; continuar con auditorías test-only compatibles con las restricciones.
+
+
+## GOS-DATA-97 — selector de create corregido (2026-12-01)
+- En revisión adicional se detectó que el corte de handleCreateUser seguía usando el prefijo `function handleUpdateUser`, que coincidía antes con handleUpdateUserSector y dejaba el bloque create vacío.
+- Corregido con límites exactos por nombre de función y paréntesis. Commit e76df60f9100066bf3228d79ac557d567dd54b4b; checkpoint ea07c52937baebaa3f587267eb0246f272fa8128.
+- El test permanece sin CI/Code Review verificables; combined status no devolvió checks. No afirmar PASS. Sin cambios productivos/mocks, Gate 0/F-33 sigue bloqueado por H-101/H-102 y D96.
+- Siguiente paso: verificar pruebas disponibles y revisar diffs; continuar únicamente con tareas test-only seguras hasta resolver las aprobaciones/bloqueos normativos.
