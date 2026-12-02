@@ -1022,3 +1022,13 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Code Review detectó assert tautológico en DATA-125; corregido con assert.ok(hash) y assert.notEqual(hash, 'secret').
 - Se reinicia el ciclo de auditoría y verificación; solo test, sin producción.
 - Siguiente: validar CI y revisar diff completo.
+
+
+## GOS-DATA-125-R1 — revisión pendiente (2026-12-02)
+- Corregida aserción tautológica; commit d216bd4100ecd993c750902220f8b4afc4da07b5. CI R1 pendiente.
+
+## GOS-DATA-126 — changePassword (2026-12-02)
+- handleChangePassword usa B/C para username/password y escribe C por posición.
+- Test nuevo tests/gos/data126-change-password-header-reorder-runtime.test.js; solo Users sintética.
+- F33-COMP-01/H-101; sin cambios productivos.
+- Siguiente: validar CI y Code Review.

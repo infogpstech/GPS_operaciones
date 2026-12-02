@@ -308,3 +308,12 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## DATA-125-R1 — ajuste de calidad de prueba (2026-12-02)
 - Code Review identificó una aserción tautológica en DATA-125; se reemplaza por comprobaciones del hash no vacío y distinto de la contraseña.
 - La prueba no se considera aprobada hasta nuevo CI y Code Review.
+
+
+## DATA-125-R1 — corrección de aserción (2026-12-02)
+- Se sustituyó comparación tautológica por comprobaciones de hash no vacío y distinto de la contraseña.
+- CI del commit corregido pendiente; no cerrar DATA-125 antes de su resultado.
+
+## Evidencia de caracterización — DATA-126 (2026-12-02)
+- F33-COMP-01: test mock para handleChangePassword con username/password en orden canónico y reordenado.
+- Estado: CI pendiente; sin escritura en GPSpedia real.

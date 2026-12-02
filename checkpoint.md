@@ -1475,3 +1475,15 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Respaldo del test y registros: Auditoria.txt=77a06247515572d1e60d570704247376567e9260; ChangesLogs.txt=c298edffc3334f97f514feabe7d37c18e6a655fa; checkpoint.md=67f74fa8fc8b1dc02333736f217d5488aaf3579c; contexto_personal_GOS.md=21d4a3ea7b49a5df09c86ca2e6e838b67daffb23; matriz_pruebas_F33_Gate0_2026-12-01.md=7d4a4760642f48ffac6b8297fb4816c31831baec; tareas_pendientes.txt=5e39584d324e801674060d89d2d66d048fa67da5; tests/gos/data125-create-user-header-reorder-runtime.test.js=f8bf3f513fe8991678551f28f2e39619532a2def.
 - Corrección limitada a verificar que el hash existe y no es igual a la contraseña en claro. Se reinicia auditoría/verificación/Code Review.
 - Siguiente: CI DATA-125-R1 y revisión completa; no cerrar DATA-125 antes de aprobar.
+
+
+## GOS-DATA-125-R1 — estado (2026-12-02)
+- Commit de corrección: d216bd4100ecd993c750902220f8b4afc4da07b5. La aserción tautológica se reemplazó por validaciones explícitas del hash.
+- CI previo 46870928636: 204/204 PASS, pero corresponde al commit anterior a R1 y no cierra la tarea. CI R1 pendiente.
+
+## GOS-DATA-126 — checkpoint (2026-12-02)
+- HEAD antes de cambios: d216bd4100ecd993c750902220f8b4afc4da07b5; tree caf2d2846697752e0b9683a23781c1f846a4e488; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec. Solo v1_work; main intacta.
+- DATA-126 audita handleChangePassword: username B, password C y escritura de hash en C por posición.
+- Test mock canónico/reordenado con Users sintética; verifyPassword sustituido localmente. Sin datos reales ni cambios productivos.
+- Respaldos previos: Auditoria.txt=743907921e32c8f24effc180d977ba0723eaf0f1; ChangesLogs.txt=7bffb22814b66ac7c3da5e06f35764889bdbd282; checkpoint.md=86508e4fa2204d2736681e28bae81418ba8bdbd2; contexto_personal_GOS.md=a12409dd1dd628d1d21b1e6e9c666d162a3935a7; matriz_pruebas_F33_Gate0_2026-12-01.md=8b7d9e10896077fb9987e8a994eac017276dcbdc; tareas_pendientes.txt=3400c08da70acc20b6d43e6eb8d3b4022de5d371.
+- Siguiente: revisar CI DATA-125-R1 y DATA-126; Code Review y continuar. Gate 0/F-33 y Beta siguen bloqueados.

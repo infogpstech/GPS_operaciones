@@ -914,3 +914,11 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Code Review detectó una aserción tautológica en la prueba de createUser.
 - Se sustituyó por comprobaciones explícitas de hash no vacío y distinto de la contraseña en claro; reiniciado ciclo de revisión.
 - Solo test; CI pendiente.
+
+
+[2026-12-02] — GOS-DATA-125-R1 estado
+- Corregida la aserción tautológica; CI R1 pendiente. El run anterior 204/204 no se usa como aceptación del test corregido.
+
+[2026-12-02] — GOS-DATA-126 prueba de cambio de contraseña
+- Añadida caracterización mock de handleChangePassword con username/password en columnas canónicas y reordenadas.
+- Solo Users sintética; sin datos reales ni cambios productivos/mocks compartidos. CI pendiente.

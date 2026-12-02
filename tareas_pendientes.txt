@@ -4371,3 +4371,21 @@ GOS-DATA-125-R1 — CORRECCIÓN DE TEST TRAS CODE REVIEW (2026-12-02)
 - Solo cambia el test DATA-125; no cambia código productivo ni mocks compartidos.
 - Repetir CI y Code Review. La prueba DATA-125 no se considera cerrada hasta que ambos pasen.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-125-R1 — ESTADO PENDIENTE DE CI (2026-12-02)
+================================================================================
+- La aserción tautológica fue corregida en d216bd4100ecd993c750902220f8b4afc4da07b5.
+- El CI anterior 46870928636 (204/204) corresponde al test previo a la corrección y no cierra DATA-125.
+- Pendiente: CI del commit R1 y revisión final del diff.
+
+================================================================================
+GOS-DATA-126 — PRUEBA RUNTIME DE CHANGE PASSWORD CON HEADERS REORDENADOS (2026-12-02)
+================================================================================
+- Expediente: auditoria_change_password_header_posicional_GOS_DATA126_2026-12-02.md.
+- Hallazgo: handleChangePassword localiza username en B, lee password en C y escribe hash en C.
+- Test: tests/gos/data126-change-password-header-reorder-runtime.test.js; compara layout canónico y username/password reordenados.
+- Solo FakeSpreadsheet externo; verifyPassword sustituido localmente; sin datos reales, cambios productivos ni mocks compartidos. F33-COMP-01/H-101.
+- Estado: PRUEBA PREPARADA; CI PENDIENTE.
+================================================================================

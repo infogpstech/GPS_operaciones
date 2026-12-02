@@ -2922,3 +2922,34 @@ Respaldos previos:
 - tareas_pendientes.txt: 5e39584d324e801674060d89d2d66d048fa67da5
 - tests/gos/data125-create-user-header-reorder-runtime.test.js: f8bf3f513fe8991678551f28f2e39619532a2def
 ================================================================================
+
+
+================================================================================
+GOS-DATA-125-R1 — CIERRE DE REVISIÓN DE ASERCIÓN Y REEJECUCIÓN (2026-12-02)
+================================================================================
+- Commit de corrección d216bd4100ecd993c750902220f8b4afc4da07b5: se reemplazó la comparación tautológica por assert.ok(hash) y assert.notEqual(hash, 'secret').
+- La prueba previa del commit 69a7cbef3ee965140960ea7e6c44554247b89756 tuvo CI 46870928636 SUCCESS (204/204), pero no se considera aceptación porque el Code Review detectó la aserción débil.
+- Nueva CI de R1 pendiente al momento de esta auditoría; el Code Review manual confirma que la nueva aserción verifica el hash generado y evita comparar un valor consigo mismo.
+- Comparación con respaldo: solo cambió la aserción del test; el resto de los archivos se modificó únicamente por adición documental.
+- DATA-125 permanece pendiente de CI R1.
+
+================================================================================
+GOS-DATA-126 — AUDITORÍA INICIAL: CAMBIO DE PASSWORD USA B/C FIJAS (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; PRUEBA RUNTIME TEST-ONLY PREPARADA.
+Hallazgo H-F33-COMP-01-PASSWORD:
+- Archivo: services/gos/gos-core.js, función handleChangePassword.
+- Localiza username en data[i][1], verifica currentPassword contra data[i][2] y escribe el nuevo hash en la columna física C.
+- Con username/password reordenados, no localiza la cuenta o puede escribir el hash bajo otro encabezado; no utiliza headerMap.
+- Dependencias: Users externo y verifyPassword/hashPassword. El test sustituye verifyPassword para aislar la localización y usa hashing del harness para el valor nuevo.
+- Alcance: prueba canónico/reordenado con Users sintética; no se usa información real, no se escribe en GPSpedia real, no se modifica producción ni mocks compartidos.
+- Criterios: canónico actualiza password; reordenado no localiza username y conserva fila sin cambios.
+Respaldos íntegros previos:
+- Auditoria.txt: 743907921e32c8f24effc180d977ba0723eaf0f1
+- ChangesLogs.txt: 7bffb22814b66ac7c3da5e06f35764889bdbd282
+- checkpoint.md: 86508e4fa2204d2736681e28bae81418ba8bdbd2
+- contexto_personal_GOS.md: a12409dd1dd628d1d21b1e6e9c666d162a3935a7
+- matriz_pruebas_F33_Gate0_2026-12-01.md: 8b7d9e10896077fb9987e8a994eac017276dcbdc
+- tareas_pendientes.txt: 3400c08da70acc20b6d43e6eb8d3b4022de5d371
+El expediente y test DATA-126 son nuevos.
+================================================================================
