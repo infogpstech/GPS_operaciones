@@ -5129,3 +5129,25 @@ GOS-DATA-152 — CERRADA COMO CARACTERIZACIÓN (2026-12-02)
 - DATA-147..152 son test-only; sin correcciones productivas. Gate 0/F-33/Beta bloqueados.
 - Próximo: DATA-153, consolidar inventario de lectores/escritores de Historial_Estados y brechas de contrato.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-153 — CERRADA COMO CONSOLIDACIÓN DOCUMENTAL (2026-12-02)
+================================================================================
+- Expediente: auditoria_historial_estados_inventory_F33_COMP03_GOS_DATA153_2026-12-02.md.
+- Consolida lectores DATA-116/129, escritores DATA-147..152 y evidencia relacionada DATA-62/89/90.
+- Hallazgos: lectura/escritura posicional, eventos desplazados, manejo parcial de errores y ausencia de ID propio/idempotency key/FSM aprobada.
+- Solo documentación; no cambia producción ni mocks. Gate 0/F-33/Beta permanecen bloqueados.
+- Checkpoint de continuidad actualizado en commit edba0be6e172b016215a6bebdc654fe2c0e87d59.
+================================================================================
+
+================================================================================
+GOS-DATA-154 — REVISIÓN CONTRACTUAL F33-SCH-12 / HISTORIAL_ESTADOS (2026-12-02)
+================================================================================
+- Objetivo: reconciliar la definición preliminar de Historial_Estados en SchemaRegistry con DATA-42 (identidad/relaciones), DATA-98 (duplicidad/idempotencia) y DATA-153 (lectores/escritores).
+- Alcance: definir brechas verificables de ID de evento, FK a OI/OT, clave idempotente, secuencia/transición, actor/origen, timestamps, retención y ownership único; no aprobar valores de contrato por inferencia.
+- Fuentes: Instrucciones.md, matriz_pruebas_F33_Gate0_2026-12-01.md, schema_registry_preliminar_GOS_F33_2026-12-01.md, propuesta_identidad_relaciones_GOS_DATA42_2026-12-01.md, auditoria_identidad_eventos_GOS_DATA98_2026-12-02.md y auditoria_historial_estados_inventory_F33_COMP03_GOS_DATA153_2026-12-02.md.
+- Restricciones: documentación/test-only; sin modificar handlers, esquema, mocks compartidos ni datos reales; no desplegar. No convertir la propuesta DATA-42 en contrato aprobado.
+- Criterio de salida: matriz de decisiones abiertas, conflictos, dependencias, pruebas necesarias y tareas previas a SchemaRegistry; Gate 0/F-33/Beta permanecen bloqueados.
+- Estado: AUDITORÍA CONTRACTUAL EN PREPARACIÓN; lectura integral de documentos extensos y reconciliación pendiente.
+================================================================================
