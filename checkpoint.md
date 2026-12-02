@@ -1908,3 +1908,13 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - DATA-141 IMPLEMENTADA (caracterización local); H-141-01 confirmado. Sin prueba de concurrencia ni Google runtime.
 - HEAD de prueba: 31da2a5520cd7e4e611febaed4fc1e7b95a71f61; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec, intacta. Gate 0/F-33/Beta siguen bloqueados.
 - Próximo: caracterizar el camino HVE de getNextId y auditar el contrato de BackupManager/posible restauración; completar consumidores F33-COMP-05 antes de correcciones productivas.
+
+
+## GOS-DATA-142 — checkpoint inicial y prueba preparada (2026-12-02)
+- HEAD base: 7e8546c854470d0ac309ecade12e082d6b4d9497; rama v1_work. main intacta.
+- DATA-141 cerrada con CI 46909717947 SUCCESS, 226/226.
+- Nueva prueba combina handleAutoAssignTechnical para viajes especiales con Configuracion canónica/reordenada; verifica rotación Ana→Beto y la generación del contador HVE.
+- DATA-137 cubría columnas del historial, no la interacción del caller HVE con getNextId; DATA-138 cubría el helper aislado. DATA-142 cubre la brecha entre ambas.
+- Nuevo expediente: auditoria_special_travel_getnextid_config_GOS_DATA142_2026-12-02.md.
+- Solo test/documentación; sin producción ni mocks compartidos. CI pendiente; no declarar cerrada antes de resultado y Code Review.
+- Siguiente: CI; después auditar BackupManager y posible restauración/round-trip, continuar inventario F33-COMP-05 y mantener Gate 0/F-33/Beta bloqueados.

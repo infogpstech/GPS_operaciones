@@ -1321,3 +1321,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - CI 46909717947 SUCCESS: 226/226 PASS; revisión manual y comparación aprobadas.
 - OI, REC y LOC repiten IDs con Configuracion reordenada; prueba test-only, sin cambios productivos/mocks.
 - Próximo: probar HVE como consumidor de getNextId y auditar BackupManager/recuperación; Gate 0/F-33/Beta continúan bloqueados.
+
+
+## GOS-DATA-142 — prueba preparada
+- Prueba de asignación especial con Configuracion canónica/reordenada: dos viajes, rotación Ana→Beto, IDs HVE secuenciales frente a repetidos.
+- Complementa DATA-137 (orden de columnas del historial) y DATA-138 (helper getNextId aislado).
+- Test-only; CI pendiente, sin producción ni mocks compartidos.
+- Próximo: CI y auditoría BackupManager/recuperación.

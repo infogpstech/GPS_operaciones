@@ -502,3 +502,8 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - CI 46909717947 SUCCESS: 226/226 PASS; Code Review y comparación aprobados.
 - OI/createOrder, REC/saveVehicleReception y LOC/saveSavedLocation heredan IDs repetidos con Configuracion reordenada. Caracterización local, no corrección productiva.
 - HVE/getNextId y BackupManager/recuperación quedan para auditoría específica.
+
+
+## Evidencia de caracterización — DATA-142 (2026-12-02)
+- F33-COMP-05/F33-SCH-03: prueba de getNextId("HVE") desde handleAutoAssignTechnical con viajes especiales sintéticos.
+- Compara secuencia HVE con Configuracion canónica/reordenada; CI pendiente. Complementa DATA-137/138.

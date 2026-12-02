@@ -3701,3 +3701,13 @@ GOS-DATA-141 — CIERRE DE CARACTERIZACIÓN (2026-12-02)
 - DATA-141 IMPLEMENTADA (caracterización local); defecto H-141-01 confirmado. No certifica concurrencia/Google real ni autoriza corrección productiva.
 - HVE y restauración/round-trip de BackupManager permanecen pendientes de auditoría específica. Gate 0/F-33/Beta siguen bloqueados.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-142 — AUDITORÍA DE ID HVE CON CONFIGURACION REORDENADA (2026-12-02)
+================================================================================
+- Se separa la compatibilidad de escritura del historial (DATA-137) de la generación del identificador HVE mediante getNextId.
+- handleAutoAssignTechnical ejecuta getNextId("HVE") en cada asignación especial; el helper agrega Counter_HVE en orden físico fijo.
+- Test previsto: dos órdenes especiales sintéticas, dos técnicos, Configuracion canónica/reordenada; verificar selección y persistencia de IDs.
+- Sin cambios productivos ni mocks compartidos. CI pendiente; Gate 0/F-33/Beta bloqueados.
+================================================================================

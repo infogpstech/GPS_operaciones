@@ -1188,3 +1188,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - CI 46909717947 SUCCESS: 226/226 PASS, 0 FAIL, 0 skipped.
 - Confirmada repetición de IDs OI, REC y LOC con Configuracion reordenada; esquema canónico conserva secuencia.
 - Code Review manual y comparación aprobados; solo test y documentación. HVE/BackupManager siguen en revisión; Gate 0/F-33/Beta bloqueados.
+
+
+[2026-12-02] — GOS-DATA-142, prueba de HVE/getNextId
+- Añadida prueba runtime mock que combina asignación de viaje especial con Configuracion canónica/reordenada.
+- Aísla la rotación de técnicos y verifica la secuencia HVE; sin cambios productivos ni mocks compartidos.
+- CI pendiente; Gate 0/F-33/Beta bloqueados.

@@ -4888,3 +4888,16 @@ GOS-DATA-141 — CERRADA COMO CARACTERIZACIÓN (2026-12-02)
 - DATA-141 IMPLEMENTADA (validación local), no corregida en producción. No acredita concurrencia ni runtime real.
 - Próximo: DATA-142, caracterizar getNextId desde la rama de viaje especial HVE; después auditar BackupManager y la ausencia de restauración. Gate 0/F-33/Beta no se libera.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-142 — CONSUMIDOR HVE DE GETNEXTID (2026-12-02)
+================================================================================
+- Objetivo: verificar getNextId("HVE") desde handleAutoAssignTechnical en viajes especiales.
+- Alcance: dos órdenes sintéticas y dos técnicos; Configuracion canónica/reordenada; historial HVE canónico para aislar contador.
+- Complementa DATA-137 (escritura del historial) y DATA-138 (helper getNextId); no duplica sus escenarios.
+- Test: tests/gos/data142-special-travel-getnextid-config-header-reorder-runtime.test.js.
+- Estado: AUDITORÍA COMPLETADA; PRUEBA PREPARADA; CI PENDIENTE.
+- Restricciones: test-only, sin producción/mocks compartidos/recursos reales. Gate 0/F-33/Beta bloqueados.
+- Próximo: CI y revisión; después auditar BackupManager y recuperación/round-trip.
+================================================================================
