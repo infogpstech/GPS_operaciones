@@ -106,6 +106,10 @@ function migrateIdentity(snapshot, createId) {
       });
       return;
     }
+    if (!matches[0].id) {
+      exceptions.push({ code: 'sector-missing-id', relationIndex: index });
+      return;
+    }
 
     userSectors.push({
       id: createId('user-sector', index),
@@ -292,4 +296,46 @@ test('DATA-158: duplicate legacy credential rows are ambiguous and never selecte
   assert.equal(result.migrated.credentials[0].status, 'ResetRequerido');
   assert.equal(result.migrated.credentials[0].passwordHash, null);
   assert.equal(result.exceptions.some((item) => item.code === 'credential-ambiguous'), true);
+});
+
+
+test('DATA-158: missing credential rows require reset without creating a password value', () => {
+  const snapshot = {
+    users: [{ username: 'orphan' }],
+    credentials: [],
+    userSectors: [],
+    sectors: []
+  };
+  const result = migrateIdentity(snapshot, createIdFactory());
+  assert.equal(result.migrated.credentials[0].status, 'ResetRequerido');
+  assert.equal(result.migrated.credentials[0].passwordHash, null);
+  assert.equal(result.exceptions.some((item) => item.code === 'credential-missing'), true);
+});
+
+test('DATA-158: a unique sector without a stable ID is not linked', () => {
+  const snapshot = {
+    users: [{ username: 'alice' }],
+    credentials: [{ username: 'alice', value: 'd'.repeat(64) }],
+    userSectors: [{ username: 'alice', sector: 'North' }],
+    sectors: [{ name: 'North' }]
+  };
+  const result = migrateIdentity(snapshot, createIdFactory());
+  assert.equal(result.migrated.userSectors.length, 0);
+  assert.equal(result.exceptions.some((item) => item.code === 'sector-missing-id'), true);
+});
+
+test('DATA-158: multiple active sector relations do not select a default legacy sector', () => {
+  const snapshot = {
+    users: [{ username: 'alice' }],
+    credentials: [{ username: 'alice', value: 'e'.repeat(64) }],
+    userSectors: [
+      { username: 'alice', sector: 'North', status: 'Activo' },
+      { username: 'alice', sector: 'South', status: 'Activo' }
+    ],
+    sectors: [{ id: 'SEC-1', name: 'North' }, { id: 'SEC-2', name: 'South' }]
+  };
+  const result = migrateIdentity(snapshot, createIdFactory());
+  assert.equal(result.migrated.userSectors.length, 2);
+  const legacy = toLegacyProfile(result.migrated.users[0], result.migrated.userSectors, snapshot.sectors);
+  assert.equal(legacy.Sector, null);
 });
