@@ -1603,3 +1603,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Respaldos previos: Auditoria.txt=9b4c69b36d988054d9faafac859ce1a03dac6e13; ChangesLogs.txt=5839918700109acd8df04b1c35b01803f253f7a5; checkpoint.md=907124da018b4a7c60361b390837c19c6ba8c50a; contexto_personal_GOS.md=b9b7aa9549d39cbfca5992c396a8927584d702dc; matriz_pruebas_F33_Gate0_2026-12-01.md=324c584c39d16bc7b37a88e49799739f9f14f181; tareas_pendientes.txt=3e251cbb9080e741390580bb8679bdbe00ee8665.
 - Sin producción, mocks compartidos, datos reales, Apps Script ni Beta.
 - Próximo: CI y Code Review; continuar auditoría de consumidores.
+
+
+## GOS-DATA-133 — cierre (2026-12-02)
+- Commit de caracterización: 80991e3757e227fb4971761f4ef47cf68b6281ab.
+- CI run 46875878668 SUCCESS: 214/214 PASS, 0 FAIL, 0 skipped.
+- Code Review manual y comparación aprobados; DATA-133 es test-only y confirma que Usuarios_Sectores puede quedar Activo al reordenar columnas durante deleteUser.
+- Sin cambios productivos, configuración, mocks compartidos, Google real ni Beta.
+- HEAD para siguiente etapa: 80991e3757e227fb4971761f4ef47cf68b6281ab; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec, intacta.
+- Siguiente: continuar inventario/revalidación de consumidores y protocolo documental pendiente; Gate 0/F-33 no se libera.

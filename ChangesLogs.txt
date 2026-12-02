@@ -1000,3 +1000,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-133 mapeo Usuario-Sector al eliminar usuario
 - Detectada escritura secundaria posicional en handleDeleteUser: la baja de Users no desactiva la relación Usuarios_Sectores si se reordenan encabezados.
 - Añadidos expediente y test runtime mock pareado; sin cambios productivos/mocks compartidos. CI pendiente.
+
+
+[2026-12-02] — GOS-DATA-133 validación
+- CI 46875878668 SUCCESS: 214/214 PASS, 0 FAIL, 0 skipped.
+- Code Review manual y comparación aprobados; baja secundaria Usuario-Sector caracterizada, no corregida.
+- Sin cambios productivos ni mocks compartidos.

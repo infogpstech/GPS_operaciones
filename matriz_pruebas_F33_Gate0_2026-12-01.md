@@ -401,3 +401,9 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - F33-COMP-01: handleDeleteUser desactiva Usuarios_Sectores por índices físicos [0]/columna 3.
 - El test compara esquema canónico y Usuario desplazado; el caso reordenado deja relación activa tras eliminar la fila Users.
 - Estado: CI pendiente; no modifica producción.
+
+
+## Cierre de evidencia — DATA-133 (2026-12-02)
+- F33-COMP-01: CI 46875878668 SUCCESS, 214/214 PASS; Code Review y comparación aprobados.
+- handleDeleteUser caracterizado con Usuario-Sector canónico/reordenado; no corregido.
+- H-101 y Gate 0/F-33 continúan bloqueados.

@@ -3217,3 +3217,13 @@ Respaldos íntegros previos:
 - tareas_pendientes.txt: 3e251cbb9080e741390580bb8679bdbe00ee8665
 El expediente y test DATA-133 son nuevos.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-133 — CIERRE TRAS CI Y CODE REVIEW (2026-12-02)
+================================================================================
+- CI run 46875878668: SUCCESS; 214/214 PASS, 0 FAIL, 0 skipped.
+- Code Review manual: test reproduce la baja canónica y la relación activa residual con encabezados reordenados; los helpers externos se sustituyen solo en el test y la persistencia se ejecuta mediante el handler real en FakeSpreadsheet.
+- Comparación con respaldo: commit añade expediente/test y registros append-only; no cambia gos-core.js, main.js, configuración ni mocks compartidos.
+- Dictamen: DATA-133 caracteriza una brecha de compatibilidad en Usuarios_Sectores; no corrige producción. H-101/F-33 y Beta continúan bloqueados.
+================================================================================
