@@ -4288,3 +4288,21 @@ GOS-DATA-121 — PRUEBA RUNTIME DE LECTURA/LISTADO/ELIMINACIÓN DE FIRMAS (2026-
 - Solo harness/documentación; sin firmas reales, cambios productivos ni mocks compartidos. Relación F33-COMP-05/F33-REL-03; DATA-117 cubre save.
 - Estado: PRUEBA PREPARADA; CI PENDIENTE. Gate 0/F-33 continúa bloqueado.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-121 — CERRADA: CARACTERIZACIÓN DE LECTURA DE FIRMAS (2026-12-02)
+================================================================================
+- CI 46869883353 SUCCESS: 200/200 PASS, 0 FAIL, 0 skipped.
+- Code Review manual y comparación con respaldo aprobados; test-only, sin firmas reales, producción ni mocks compartidos.
+- DATA-121 complementa DATA-117 en F33-COMP-05; lectura/listado/eliminación posicional caracterizados, no corregidos.
+
+================================================================================
+GOS-DATA-122 — PRUEBA RUNTIME DE CONFIGURACIÓN OT CON CLAVES REORDENADAS (2026-12-02)
+================================================================================
+- Expediente: auditoria_ot_config_header_posicional_GOS_DATA122_2026-12-02.md.
+- Hallazgo: handleGetOTConfig y handleUpdateOTConfig asumen Clave en B y Valor en C.
+- Test: tests/gos/data122-ot-config-header-reorder-runtime.test.js. Compara lectura y actualización con columnas canónicas y con Valor/Clave invertidas.
+- Solo FakeSpreadsheet; sin datos reales, cambios productivos ni mocks compartidos. Relación F33-COMP-05.
+- Estado: PRUEBA PREPARADA; CI PENDIENTE. Gate 0/F-33 continúa bloqueado.
+================================================================================

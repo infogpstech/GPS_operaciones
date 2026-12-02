@@ -972,3 +972,14 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test nuevo tests/gos/data121-technician-signature-read-delete-header-runtime.test.js compara esquema canónico y reordenado.
 - F33-COMP-05/F33-REL-03; complementa DATA-117; sin cambios productivos ni firmas reales.
 - Siguiente: validar CI/Code Review y continuar.
+
+
+## GOS-DATA-121 — cierre (2026-12-02)
+- CI 46869883353: 200/200 PASS; Code Review y comparación aprobados.
+- Lectura/listado/eliminación de firmas caracterizados junto a DATA-117, sin corregir producción.
+
+## GOS-DATA-122 — Configuracion Clave/Valor (2026-12-02)
+- handleGetOTConfig y handleUpdateOTConfig acceden a columnas B/C por posición.
+- Test nuevo tests/gos/data122-ot-config-header-reorder-runtime.test.js reproduce defaults y append ante Valor/Clave reordenados.
+- F33-COMP-05; sin cambios productivos ni mocks compartidos.
+- Siguiente: validar CI/Code Review y continuar.

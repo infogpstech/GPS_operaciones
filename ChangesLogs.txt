@@ -872,3 +872,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-121 prueba de lectura/listado/eliminación de firmas
 - Añadida caracterización mock de handleGetTechnicianSignature, handleGetSavedSignatures y handleDeleteTechnicianSignature ante columnas reordenadas.
 - Complementa DATA-117 (guardado); solo test/documentación, sin firmas reales ni cambios productivos. CI pendiente.
+
+
+[2026-12-02] — GOS-DATA-121 validación de CI y Code Review
+- Workflow GOS static audit 46869883353 SUCCESS: 200/200 PASS, 0 FAIL, 0 skipped.
+- Revisión manual y comparación aprobadas; lectura/listado/eliminación de firmas caracterizados sin producción.
+
+[2026-12-02] — GOS-DATA-122 prueba de configuración OT
+- Añadida caracterización mock de handleGetOTConfig/handleUpdateOTConfig con encabezados Clave/Valor reordenados.
+- Se reproduce fallback de lectura y append en vez de update. Solo test/documentación, sin cambios productivos. CI pendiente.

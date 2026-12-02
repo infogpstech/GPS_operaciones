@@ -2772,3 +2772,34 @@ Respaldos íntegros previos a edición:
 - tareas_pendientes.txt: 7e5fc8c548885803bb63f67d6ffa71d7a40be004
 El expediente y test DATA-121 son nuevos.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-121 — CIERRE DE CARACTERIZACIÓN F33-COMP-05 (2026-12-02)
+================================================================================
+- CI GOS static audit run 46869883353: SUCCESS; Node.js ejecutó 200 pruebas, 200 PASS, 0 FAIL, 0 skipped.
+- Code Review manual: el test compara lecturas/listado/eliminación canónicos y reordenados con FakeSpreadsheet; no modifica producción ni mocks compartidos. Los asserts cubren firma null, listado de valor equivocado y eliminación fallida.
+- Comparación con respaldo: documentos previos modificados solo por adición; expediente y test nuevos. Sin diferencias fuera del alcance.
+- DATA-121 cierra parcialmente la caracterización de Firmas_Tecnicos junto con DATA-117 (guardado); no corrige el handler ni define ID/FK. Gate 0/F-33 permanece bloqueado.
+
+================================================================================
+GOS-DATA-122 — AUDITORÍA INICIAL: CONFIGURACIÓN DE OT DEPENDE DE B/C (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; PRUEBA RUNTIME TEST-ONLY PREPARADA.
+Hallazgo H-F33-COMP-05-OTCONFIG:
+- Archivo: services/gos/gos-core.js, funciones handleGetOTConfig y handleUpdateOTConfig.
+- Ambos recorren Configuracion usando data[i][1] como Clave y data[i][2] como Valor; el actualizador escribe siempre en columna física C.
+- Si se intercambian los encabezados Valor/Clave, la lectura no encuentra los parámetros y devuelve defaults; la actualización no reconoce la clave y agrega una fila canónica en lugar de modificar la existente.
+- Dependencia: hoja Configuracion, compartida por otros parámetros/contadores; el test aislará una fila sintética de OT_Base_Number.
+- Riesgo: valores de configuración incorrectos y duplicación de claves; no evaluar aquí concurrencia, bootstrap ni los demás consumidores.
+- Alcance: test runtime mock pareado (Categoría/Clave/Valor/Estado frente a Categoría/Valor/Clave/Estado). Sin cambios productivos, sin mocks compartidos, sin datos reales ni despliegue.
+- Criterios: lectura/actualización correcta en orden canónico y reproducción del fallback/append al reordenar.
+Respaldos íntegros previos a edición:
+- Auditoria.txt: f9adacfaa82e449e219a9fd3158193f2f1ce2344
+- ChangesLogs.txt: e4111b9aac104a5e4e7d728e6cd6f24f2d6ef546
+- checkpoint.md: 4da6f79e77efb598dc60ce563c0a12213b0ce702
+- contexto_personal_GOS.md: c4d5bd9de937621bc37524b169e0c931c7d5a313
+- matriz_pruebas_F33_Gate0_2026-12-01.md: b30b8bd0ceef6047064980078d97f2b1187c94c5
+- tareas_pendientes.txt: 5816facc97def62b319b2ec436802ef34558739c
+El expediente y test DATA-122 son nuevos.
+================================================================================

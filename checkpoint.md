@@ -1415,3 +1415,16 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test mock pareado canónico/reordenado; complementa DATA-117 sobre guardado. No modifica producción ni mocks compartidos.
 - Respaldos previos: Auditoria.txt=4b57170cf690873f3283a1dd6a0bb95931055b1b; ChangesLogs.txt=27a15608e1b0002514094e46440e27798b97f98b; checkpoint.md=a0a1d7674b7ca8cc9970f73c63dbe243f382a169; contexto_personal_GOS.md=e3ff31d71e66f7d29b98cfee62ac57742c2b521f; matriz_pruebas_F33_Gate0_2026-12-01.md=48b81a3054667bf27cee0ec48d6ff45ff4068118; tareas_pendientes.txt=7e5fc8c548885803bb63f67d6ffa71d7a40be004.
 - Siguiente: revisar CI DATA-121 y Code Review; continuar con los consumidores posicionales restantes. Gate 0/F-33 y Beta siguen bloqueados.
+
+
+## GOS-DATA-121 — cierre (2026-12-02)
+- Commit: 2e2acacecd0ddfe1225191932b12940144e36a21; CI run 46869883353 SUCCESS, 200/200 PASS, 0 FAIL, 0 skipped.
+- Code Review manual y comparación aprobados; test-only sin firmas reales ni cambios productivos.
+- F33-COMP-05 parcialmente caracterizado junto con DATA-117; no se define ID/FK ni se corrige producción.
+
+## GOS-DATA-122 — checkpoint (2026-12-02)
+- HEAD antes de cambios: 2e2acacecd0ddfe1225191932b12940144e36a21; tree c68a2dce427b739565d9227f0ac20b6e526d1a85; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec. Solo v1_work; main intacta.
+- DATA-122 audita handleGetOTConfig/handleUpdateOTConfig: usan posiciones B/C para Clave/Valor.
+- Test mock compara lectura y actualización con encabezados canónicos y reordenados. No modifica producción ni mocks compartidos.
+- Respaldos previos: Auditoria.txt=f9adacfaa82e449e219a9fd3158193f2f1ce2344; ChangesLogs.txt=e4111b9aac104a5e4e7d728e6cd6f24f2d6ef546; checkpoint.md=4da6f79e77efb598dc60ce563c0a12213b0ce702; contexto_personal_GOS.md=c4d5bd9de937621bc37524b169e0c931c7d5a313; matriz_pruebas_F33_Gate0_2026-12-01.md=b30b8bd0ceef6047064980078d97f2b1187c94c5; tareas_pendientes.txt=5816facc97def62b319b2ec436802ef34558739c.
+- Siguiente: revisar CI DATA-122 y Code Review; continuar con otros consumidores posicionales. Gate 0/F-33 y Beta siguen bloqueados.

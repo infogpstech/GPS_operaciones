@@ -264,3 +264,12 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - F33-COMP-05/F33-REL-03: test mock de lectura, listado y eliminación de Firmas_Tecnicos con encabezados canónicos y reordenados.
 - Complementa DATA-117 (guardado); no define ID/FK de técnico ni autoriza corrección productiva.
 - Estado: CI pendiente; Gate 0 continúa bloqueado.
+
+
+## Cierre de evidencia — DATA-121 (2026-12-02)
+- F33-COMP-05: CI 46869883353 SUCCESS, 200/200 PASS. Code Review manual y comparación aprobados.
+- Lectura/listado/eliminación de firmas caracterizados junto con DATA-117 (guardado); no corregidos.
+
+## Evidencia de caracterización — DATA-122 (2026-12-02)
+- F33-COMP-05: test mock para handleGetOTConfig/handleUpdateOTConfig con Clave/Valor canónicos e invertidos.
+- Estado: CI pendiente; no corrige handlers ni cierra el requisito completo de Configuracion.
