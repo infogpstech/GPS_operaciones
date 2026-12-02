@@ -2203,3 +2203,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## Contexto personal — DATA-155 (2026-12-02)
 - contexto_personal_GOS.md actualizado con cobertura Users, resultados CI históricos y bloqueo H-101.
 - Commit: 1a3f06ba98a3790e7ff834299a30630cb15b706e.
+
+
+## GOS-DATA-156 — frontend/API identidad (2026-12-02)
+- Expediente: auditoria_consumidores_frontend_identidad_GOS_DATA156_2026-12-02.md.
+- Commit: 3e8723e6f18b8b2790750403f863ed5f3d262c95.
+- Hallazgos: login AUTH, CRUD/verificación en GOS_CORE, perfil AppState/localStorage, propiedades legacy usadas por UI, verifyPassword para firma, fallback de sector y ausencia de ServiceRouter de ocho servicios.
+- Dictamen: auditoría estática; GOS-RV-045/H-101 bloqueado. No se modificó frontend ni servicios, no se ejecutó runtime.
