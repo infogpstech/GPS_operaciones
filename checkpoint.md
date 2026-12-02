@@ -2112,3 +2112,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Commit del expediente: a581d16990e906931f7e52f37500f68ffab63116.
 - Se contrastó F33-SCH-12 con SchemaRegistry preliminar, DATA-42, DATA-98 y DATA-153. Hallazgos H-154-01..06: ID propio ausente; idempotencia sin contrato; agregado OI/OT ambiguo; ownership GOS-Orders no reconciliado con todos los productores; actor/origen/tiempo/secuencia incompletos; política de fallos parciales/retención ausente.
 - Dictamen: F33-SCH-12 PARCIAL / BLOQUEADO POR CONTRATO. No implementar ni migrar esquema. Siguiente: revisar ownership de eventos y continuar F33-COMP-01/H-101 sin datos reales.
+
+
+## Registro de auditoría — commit 152528ee (2026-12-02)
+- Auditoria.txt incorpora cierre DATA-153 y hallazgos H-154-01..06 de DATA-154.
+- Commit: 152528ee063ac0c4973f087475610514bb6709ce.
+- Estado DATA-154: documental, sin cambios de código; F33-SCH-12 bloqueado hasta aprobar contrato de identidad, idempotencia, OI/OT y ownership.
