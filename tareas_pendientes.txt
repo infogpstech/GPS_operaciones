@@ -5247,3 +5247,14 @@ GOS-DATA-160 — AUDITORÍA DE CONTRATO DE IDENTIDAD (2026-12-02)
 - F33-COMP-01 PARCIAL/BLOQUEADO por H-101. Sin exportación, escritura, cambios productivos ni despliegue.
 - Siguiente: GOS-DATA-161, pruebas sintéticas aisladas del contrato de perfil/listado, sector ausente y cambio de contraseña sin currentPassword. No modificar handlers ni mocks compartidos.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-161 — PRUEBAS SINTÉTICAS DE PROYECCIÓN DE IDENTIDAD (2026-12-02)
+================================================================================
+- Test: tests/gos/data161-identity-ui-projection-and-legacy-contract.test.js.
+- Cobertura: listado administrativo (id, nombre_usuario, nombre_completo, privilegios, sector, telefono, correo_electronico) sin hash; mapeo de perfil login legacy; baseline risk markers para sector predeterminado y cambio de contraseña sin currentPassword.
+- Estado: PRUEBA PREPARADA; CI Y CODE REVIEW PENDIENTES.
+- Restricciones: solo test Node/FakeSpreadsheet; sin producción, mocks compartidos, Google real, exportación ni despliegues.
+- Siguiente: ejecutar GitHub Actions, revisar resultados y diff; después DATA-162, auditoría de rutas/consumidores para el cutover sujeto a F-33.
+================================================================================

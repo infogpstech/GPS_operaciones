@@ -1496,3 +1496,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - DATA-158 solo prueba perfil mínimo, no listado administrativo. DATA-159 impide clasificar cuentas por 64-hex; se requiere procedencia por cuenta.
 - handleChangePassword permite omitir currentPassword; baja física en Users y relación sectorial por username.
 - DATA-160 completada. Próximo DATA-161: pruebas sintéticas de perfil/listado, sector ausente y cambio de contraseña sin contraseña actual. No exportar ni modificar Users real.
+
+
+## GOS-DATA-161 — pruebas sintéticas (2026-12-02)
+- Nuevo test tests/gos/data161-identity-ui-projection-and-legacy-contract.test.js.
+- Cubre proyección de listado administrativo sin credenciales, compatibilidad del perfil mínimo y dos riesgos legacy: sector predeterminado y cambio de contraseña sin currentPassword.
+- Los riesgos se caracterizan, no se aprueban. Test-only; sin handlers/frontend/mocks compartidos ni datos reales.
+- Pendiente: CI GitHub Actions y Code Review. Siguiente DATA-162: auditoría de rutas y consumidores para el futuro cutover.

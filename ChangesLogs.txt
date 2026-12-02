@@ -1346,3 +1346,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - H-160-01..08: H-101 activo, fuentes fragmentadas, proyección administrativa no probada, procedencia hash no demostrada, router/deployments sin verificar, currentPassword opcional, baja física y dependencias indirectas.
 - Solo auditoría estática/documental; sin producción, mocks compartidos, cuentas reales ni despliegues.
 - Próximo DATA-161: ampliar pruebas sintéticas de perfil/listado y casos límite de identidad.
+
+
+[2026-12-02] — GOS-DATA-161, pruebas sintéticas de identidad
+- Añadida caracterización de la proyección administrativa sin credenciales y del perfil de login legacy.
+- Se agregan baseline risk markers para sector predeterminado cuando no hay relación y cambio de contraseña sin currentPassword.
+- Solo test nuevo; sin cambios productivos ni mocks compartidos. CI/Code Review pendientes.

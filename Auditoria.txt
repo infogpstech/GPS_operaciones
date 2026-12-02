@@ -4022,3 +4022,13 @@ GOS-DATA-160 — AUDITORÍA DE CONTRATO DE MIGRACIÓN DE IDENTIDAD F33-COMP-01 (
 - H-160-01..08: Users externo sigue recibiendo escrituras; fuentes de identidad/sector fragmentadas; proyección administrativa no probada; procedencia de hash real no demostrada; GOS-Admin/GOS-Auth y ServiceRouter no verificados; currentPassword opcional; baja física/relación textual; consumidores indirectos en reportes y lockSlot.
 - Dictamen: F33-COMP-01 PARCIAL/BLOQUEADO por H-101. Solo auditoría estática; no handlers, frontend, mocks, datos ni deployments.
 - Siguiente: DATA-161, pruebas sintéticas de perfil/listado, exclusión de credenciales, sector ausente y cambio de contraseña sin currentPassword.
+
+
+================================================================================
+GOS-DATA-161 — PRUEBAS SINTÉTICAS DE PROYECCIÓN DE IDENTIDAD (2026-12-02)
+================================================================================
+- Test nuevo: tests/gos/data161-identity-ui-projection-and-legacy-contract.test.js.
+- Alcance: proyección administrativa sin credenciales; compatibilidad del perfil mínimo del login; caracterización de fallback de sector y de cambio de contraseña sin currentPassword.
+- Las dos últimas pruebas son baseline risk markers del comportamiento legacy, no aceptación del comportamiento objetivo.
+- Solo Node built-in + FakeSpreadsheet; no cambios a gos-core.js, main.js, api-config.js ni mocks compartidos. CI y Code Review pendientes.
+- No exportar/modificar Users real ni ejecutar despliegues. H-101, F-33, Gate 0 y Beta siguen bloqueados.

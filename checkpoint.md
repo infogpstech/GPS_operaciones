@@ -2432,3 +2432,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - DATA-158-R4 cerrada: CI run 46933206181 SUCCESS, 246/246 PASS y Code Review aprobado.
 - F33-COMP-01 PARCIAL/BLOQUEADO por H-101; Gate 0/F-33/Beta siguen bloqueados. No migrar ni exportar Users externo.
 - Siguiente: DATA-161, pruebas sintéticas de perfil login/listado administrativo, exclusión de credenciales, sector ausente sin fallback y cambio de contraseña sin currentPassword. Test-only.
+
+
+## Continuidad — DATA-161 prueba preparada (2026-12-02)
+- Rama: v1_work. HEAD real antes de este commit: cadedc3af2c301401c048d3a0a317f03a0baa265. main: 203f3c36b7ca41bdbab8b9001a2e2905a8ef7a40; sin escrituras a main.
+- DATA-160 cerrada como auditoría documental; expediente auditoria_contrato_migracion_identidad_F33_COMP01_GOS_DATA160_2026-12-02.md. H-101 y F33-COMP-01 siguen bloqueados.
+- DATA-161: nuevo test tests/gos/data161-identity-ui-projection-and-legacy-contract.test.js; proyección de listado sin credenciales, perfil login legacy, fallback de sector y omisión de currentPassword. Los dos últimos son baseline risk markers.
+- Alcance solo test Node/FakeSpreadsheet; sin producción, mocks compartidos, servicios Google, datos reales ni despliegues.
+- CI y Code Review de DATA-161 pendientes. DATA-158-R4 conserva CI SUCCESS 246/246 y revisión aprobada.
+- Siguiente: ejecutar CI, revisar diff y resultados; después DATA-162, auditar rutas y consumidores antes de cualquier cutover.

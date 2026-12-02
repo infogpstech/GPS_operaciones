@@ -657,3 +657,9 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - H-101 activo: Users externo recibe escrituras GOS; identidad/sector también aparece en Usuarios_Sectores y Usuarios local.
 - DATA-158 cubre perfil mínimo, no proyección administrativa completa. Procedencia real de hash ausente; 64-hex no acredita SHA-256. currentPassword sigue opcional en handler legacy.
 - Dictamen F33-COMP-01 PARCIAL/BLOQUEADO; no autoriza migración ni cambios de esquema.
+
+
+## DATA-161 — proyección y consumidores de identidad (2026-12-02)
+- Prueba sintética preparada: tests/gos/data161-identity-ui-projection-and-legacy-contract.test.js.
+- Comprueba proyección administrativa sin credenciales y perfil login legacy; caracteriza fallback de sector y cambio de contraseña sin currentPassword.
+- Baseline risk markers no equivalen a aceptación. CI/Review pendientes. F33-COMP-01/H-101 y Gate 0 continúan bloqueados.
