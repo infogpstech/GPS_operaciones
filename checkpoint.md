@@ -2198,3 +2198,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## ChangesLogs — DATA-155 (2026-12-02)
 - ChangesLogs.txt registra el inventario F33-COMP-01 y su límite H-101.
 - Commit: 7b5a2d8506b25b57b9a17ddd28aef3d10a12bf0c.
+
+
+## Contexto personal — DATA-155 (2026-12-02)
+- contexto_personal_GOS.md actualizado con cobertura Users, resultados CI históricos y bloqueo H-101.
+- Commit: 1a3f06ba98a3790e7ff834299a30630cb15b706e.
