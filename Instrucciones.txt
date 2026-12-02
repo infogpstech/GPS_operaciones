@@ -462,3 +462,44 @@ Sigue con la siguiente etapa. Cuando termines continua automáticamente con la s
 Checkpoint commit y continua con la siguiente sin detenerte.
 ================================================================================
 Interpretación: se verificó v1_work frente a main, se cerró la consolidación documental DATA-153 y se inició DATA-154 para reconciliar F33-SCH-12 con SchemaRegistry y la evidencia previa. Se mantiene el desarrollo test-first/documental: no modificar producción, esquema, mocks compartidos, cuentas reales ni servicios GPSpedia/CATALOG. Continuar con las decisiones de identidad/ownership de eventos y F33-COMP-01/H-101 sin liberar Gate 0/F-33/Beta.
+
+
+================================================================================
+SOLICITUD DE CONTINUIDAD — GOS (2026-12-02, DATA-158-R4)
+================================================================================
+CONTINUIDAD DE DESARROLLO — GOS
+
+@GitHub
+
+Repositorio: "infogpstech/GPS_operaciones"
+Rama de trabajo: "v1_work"
+Rama base protegida: "main" (NO MODIFICAR).
+
+Instrucciones obligatorias
+
+1. Lee completamente "Instrucciones.md". Es la única fuente normativa vigente del proyecto y debes cumplirla estrictamente.
+2. Lee "README.md" y "tareas_pendientes.txt" para comprender la arquitectura y las condiciones particulares del proyecto.
+3. Lee completamente "tareas_pendientes.txt" para recuperar el estado y el punto exacto donde terminó la sesión anterior.
+4. Consulta el registro de tareas pendientes ("tareas_pendientes.txt" o equivalente), auditorías y lista de pruebas Beta para identificar las actividades por realizar.
+
+Crea un archivo para tu contexto personal en donde registrarlas avances, el trabajo que hiciste y cuál es tu siguiente paso.
+
+También debes registrar ese checkpoint en cada commit que hagas.
+
+Continuidad y ejecución
+
+Verifica el estado real de GitHub y contrástalo con el checkpoint. Después, continúa inmediatamente desde la tarea y el paso exacto donde quedó el trabajo anterior.
+
+Si esa tarea ya está completada, continúa con la siguiente pendiente según su prioridad y dependencias.
+
+Trabaja directamente en el repositorio y exclusivamente en la rama de trabajo. No reinicies tareas, no te limites a elaborar planes ni te detengas ante el primer obstáculo: busca alternativas, resuelve los problemas y ejecuta las pruebas disponibles.
+
+Al terminar cada actividad, actualiza los registros y "checkpoint.md" para conservar la continuidad.
+
+Al finalizar, informa los cambios realizados, pruebas y resultados, commits, pendientes y el siguiente paso de trabajo.
+
+Sigue con la siguiente etapa. Cuando termines continua automáticamente con la siguiente no te detengas hasta terminas todas las etapas.
+
+Checkpoint commit y continua con la siguiente sin detenerte.
+================================================================================
+Interpretación: se recuperó DATA-158-R4, se verificó el CI global y se realizó Code Review. Continuar con la siguiente dependencia prioritaria F33-COMP-01/H-101, sin exportar ni modificar Users externo, sin migración real y sin liberar Gate 0/F-33/Beta.

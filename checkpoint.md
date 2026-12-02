@@ -2409,3 +2409,15 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Comparación v1_work contra main: ahead 1181, behind 2. No crear PR hasta reconciliar la divergencia de historial.
 - DATA-158-R4 local Node 22: 10/10 PASS; no GitHub Actions, combined status vacío; suite completo pendiente por DNS github.com no resoluble.
 - Última tarea ejecutada: DATA-158-R4 con H-159-01; siguiente paso: conseguir ejecución CI/suite en entorno con acceso GitHub, luego revisar Code Review. H-101/GOS-RV-045, F-33 y Gate 0 siguen bloqueados para migración real.
+
+
+## Continuidad verificada — DATA-158-R4 CI y Code Review (2026-12-02)
+- Rama: v1_work. HEAD real antes de este commit de registro: 7ec200786660d19def00ed7483109f1283b8c634.
+- HEAD real de main: 203f3c36b7ca41bdbab8b9001a2e2905a8ef7a40. No se realizaron escrituras a main.
+- Comparación main...v1_work verificada: 1182 commits ahead y 2 behind antes de este commit; merge base be1d051e85f2eb296171e88a5b08a6b9144b5dec. Mantener la divergencia registrada; no force-push ni PR hasta reconciliar historial.
+- DATA-158-R4 CI: workflow GOS static audit, run 46933206181, ejecución 199, commit 1791e0e1d5bf82988181ada96f89f9ca24143407, SUCCESS. Job static-audit completo. Node 22, npm test: 246/246 PASS, 0 FAIL, 0 skipped; los diez casos DATA-158 (tests 59–68) pasaron.
+- El commit 7ec200786660d19def00ed7483109f1283b8c634 es documental (actualización previa de checkpoint), por lo que no tiene workflow runs asociados; el CI válido está anclado al commit R4 de prueba indicado arriba.
+- Code Review del diff R4: APROBADO. No se requieren correcciones; alcance test-only, sin handlers, frontend, mocks compartidos, datos reales ni despliegues.
+- DATA-158-R4 queda cerrada como caracterización test-only. La clasificación SHA-256 solo existe en fixture/manifiesto sintético; no prueba procedencia de cuentas Users externas.
+- H-101/GOS-RV-045, F-33, Gate 0 y pruebas Beta siguen bloqueados. No exportar ni modificar Users externo, no migrar cuentas ni desplegar.
+- Siguiente paso: GOS-DATA-160, auditoría/reconciliación contractual F33-COMP-01/H-101 para Usuarios y Credenciales. Revisar ownership GOS-Admin/GOS-Auth, consumidores frontend/API, plan reversible, decisiones pendientes y pruebas sintéticas. No iniciar migración real.

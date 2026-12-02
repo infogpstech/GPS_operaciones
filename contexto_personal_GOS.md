@@ -1481,3 +1481,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - hashPassword legacy genera SHA-256 de 64 hex, pero verifyPassword también acepta texto plano; Users no tiene HashVersion/procedencia. No clasificar un valor solo por longitud/regex.
 - DATA-158-R4 requiere clasificación explícita de manifiesto sintético; 64-hex sin evidencia pasa a ResetRequerido. 10/10 PASS local Node 22; CI y suite global pendientes.
 - Ninguna etiqueta de clasificación existe en Users real. No exportar ni migrar credenciales hasta autorización y evidencia restringida.
+
+
+## Continuidad — cierre DATA-158-R4 y siguiente tarea (2026-12-02)
+- Rama de trabajo verificada: v1_work. HEAD observado antes del registro: 7ec200786660d19def00ed7483109f1283b8c634. main: 203f3c36b7ca41bdbab8b9001a2e2905a8ef7a40; no modificar main.
+- DATA-158-R4: GitHub Actions run 46933206181, ejecución 199, commit 1791e0e1d5bf82988181ada96f89f9ca24143407, SUCCESS; Node 22, 246/246 PASS, 0 FAIL, 0 skipped. Los 10 casos DATA-158 aparecen como PASS.
+- Code Review del diff R4 aprobado. La clasificación SHA-256 es evidencia de manifiesto sintético, no dato existente en Users real. Sin migración ni cambios productivos.
+- Próxima tarea: DATA-160, reconciliar F33-COMP-01/H-101, propiedad GOS-Admin/GOS-Auth, consumidores de identidad y plan reversible. No exportar/modificar Users externo; Gate 0/F-33/Beta permanecen bloqueados.

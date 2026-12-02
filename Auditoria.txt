@@ -3989,3 +3989,27 @@ GOS-DATA-159 / DATA-158-R4 — PROCEDENCIA DE HASH LEGACY (2026-12-02)
 - DATA-158-R4 ahora requiere etiqueta explícita de manifiesto sintético; 64-hex sin etiqueta -> ResetRequerido.
 - Node 22 local: 10/10 PASS; CI GitHub y suite completo pendientes. No se accede a cuentas reales.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-158-R4 — CIERRE CI Y CODE REVIEW (2026-12-02)
+================================================================================
+Alcance: verificar la ejecución CI pendiente de la simulación sintética de migración de Usuarios/Credenciales y revisar el diff de R4. Sin cambios funcionales en esta actividad.
+
+Evidencia CI:
+- Workflow: GOS static audit, ejecución 199, evento push en v1_work.
+- Commit probado: 1791e0e1d5bf82988181ada96f89f9ca24143407.
+- Job static-audit: SUCCESS.
+- Node.js 22; npm test: 246 pruebas, 246 PASS, 0 FAIL, 0 skipped.
+- DATA-158: diez casos identificados en el log y los diez finalizaron PASS (casos 59–68 de la suite).
+
+Code Review:
+- Diff R4 revisado: clasificación explícita SHA-256 de fixture/manifiesto sintético; valor 64-hex sin clasificación queda ResetRequerido.
+- No se copian valores no reconocidos a passwordHash ni se exponen en perfil/excepciones.
+- Separación de perfil/credencial, IDs inyectados, relaciones sectoriales ambiguas, rollback y fuente inmutable permanecen cubiertos.
+- No se encontraron defectos bloqueantes ni cambios productivos fuera de alcance. Code Review interno: APROBADO.
+- La clasificación sintética no existe como columna/procedencia en Users externo y no autoriza una migración real.
+
+Dictamen: DATA-158-R4 CERRADA COMO CARACTERIZACIÓN TEST-ONLY CON CI Y CODE REVIEW APROBADOS. H-101/GOS-RV-045, F-33, Gate 0 y Beta continúan bloqueados. No se accedió a Google, Users real, servicios desplegados ni datos operativos.
+
+Siguiente dependencia: DATA-160, auditoría/reconciliación contractual de F33-COMP-01/H-101 para Usuarios y Credenciales, revisando ownership GOS-Admin/GOS-Auth, consumidores y plan reversible. Mantener el trabajo documental/test-only hasta resolver contratos y aprobaciones.

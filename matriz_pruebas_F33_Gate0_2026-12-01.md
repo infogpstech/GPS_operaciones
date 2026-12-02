@@ -642,3 +642,11 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - El simulador solo migra como SHA-256 una credencial sintética marcada por manifiesto de clasificación; 64-hex sin procedencia queda ResetRequerido.
 - Test R4 commit 29d1b54646aa8803b83c31ecbe843c504a8bdfaf; fixtures R4 commit 1791e0e1d5bf82988181ada96f89f9ca24143407.
 - Node 22 local: 10/10 PASS. CI GitHub y suite completo pendientes. La etiqueta no existe en Users externo.
+
+
+## DATA-158-R4 — CI y Code Review (2026-12-02)
+- CI run 46933206181 (ejecución 199), commit de prueba 1791e0e1d5bf82988181ada96f89f9ca24143407: SUCCESS; Node 22, 246/246 PASS, 0 FAIL, 0 skipped.
+- DATA-158: 10/10 pruebas PASS en la suite global.
+- Code Review del diff R4: APROBADO, sin defectos bloqueantes.
+- Estado: caracterización test-only cerrada; no autoriza migración real ni modifica el dictamen H-101.
+- Gate 0/F-33/Beta permanecen bloqueados; Users externo no se exporta ni modifica.

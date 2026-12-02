@@ -5225,3 +5225,14 @@ GOS-DATA-159 — CLASIFICACIÓN DE HASH LEGACY Y PROCEDENCIA (2026-12-02)
 
 
 DATA-158-R4 (2026-12-02): la simulación exige clasificación de procedencia explícita para tratar un digest SHA-256 como migrable. Un valor de 64 hex sin clasificación queda ResetRequerido. Commit test 29d1b54646aa8803b83c31ecbe843c504a8bdfaf; corrección de fixtures/statuses 1791e0e1d5bf82988181ada96f89f9ca24143407. Node 22 local: 10/10 PASS. CI y suite global pendientes. La etiqueta es de manifiesto sintético; no existe en Users externo.
+
+
+================================================================================
+GOS-DATA-158-R4 — CIERRE CI / CODE REVIEW (2026-12-02)
+================================================================================
+- CI: GOS static audit, run 46933206181 (ejecución 199), commit 1791e0e1d5bf82988181ada96f89f9ca24143407, SUCCESS.
+- Node 22 / npm test: 246/246 PASS, 0 FAIL, 0 skipped; DATA-158 10/10 PASS.
+- Code Review del diff R4: APROBADO; sin observaciones bloqueantes ni cambios productivos.
+- Estado: CERRADA COMO CARACTERIZACIÓN TEST-ONLY. No es aprobación de migración real.
+- Restricciones conservadas: no exportar ni modificar Users externo, no usar credenciales/datos reales, no implementar esquema ni migración; H-101/GOS-RV-045, F-33, Gate 0 y Beta siguen bloqueados.
+- Siguiente: GOS-DATA-160 — auditoría/reconciliación contractual de F33-COMP-01/H-101 para Usuarios/Credenciales; revisar propiedad GOS-Admin/GOS-Auth, consumidores y migración reversible. Iniciar con investigación documental y pruebas sintéticas; no migrar ni desplegar.

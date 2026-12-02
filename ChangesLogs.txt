@@ -1331,3 +1331,11 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — DATA-159 / DATA-158-R4: procedencia de credenciales legacy
 - Se documentó que el SHA-256 hex de 64 caracteres no demuestra por sí solo el origen del valor, porque verifyPassword también admite texto plano.
 - El simulador exige clasificación explícita de procedencia para migrar el hash; valores 64-hex no clasificados pasan a ResetRequerido. 10/10 PASS local; CI pendiente.
+
+
+[2026-12-02] — Cierre GOS-DATA-158-R4
+- GitHub Actions run 46933206181 / ejecución 199, commit 1791e0e1d5bf82988181ada96f89f9ca24143407: SUCCESS.
+- Suite Node 22: 246/246 PASS, 0 FAIL, 0 skipped; los 10 casos DATA-158 pasaron.
+- Code Review del diff R4 aprobado; no se detectaron defectos bloqueantes.
+- Solo cierre de caracterización test-only y documentación; sin producción, Users real, datos Google ni despliegues.
+- Siguiente dependencia: DATA-160, reconciliación de F33-COMP-01/H-101 y contrato de Usuarios/Credenciales.
