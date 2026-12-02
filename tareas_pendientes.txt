@@ -5184,3 +5184,13 @@ GOS-DATA-156 — INVENTARIO FRONTEND/API DE IDENTIDAD (2026-12-02)
 - Solo auditoría estática; no se modifican main.js, api-config.js ni servicios. GOS-RV-045/H-101 y Gate 0/F-33/Beta siguen bloqueados.
 - Próximo: reconciliar plan de migración con Instrucciones.md y preparar pruebas sintéticas de perfil/credenciales/rollback.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-157 — AUDITORÍA DE SIMULACIÓN DE MIGRACIÓN DE USUARIOS (2026-12-02)
+================================================================================
+- Expediente: auditoria_gaps_simulacion_migracion_usuarios_GOS_DATA157_2026-12-02.md.
+- DATA-43 y DATA-48 cubren resolución genérica/duplicidad sectorial, pero no simulan separación Usuarios/Credenciales, clasificación de hash legacy, perfiles duplicados integrados, adaptador frontend ni rollback integral de identidad.
+- Dictamen: se permite preparar prueba test-only independiente con IDs inyectados; no migración real ni cambios productivos. Gate 0/F-33/H-101/GOS-RV-045/Beta bloqueados.
+- Siguiente: GOS-DATA-158, simulación sintética de Usuarios/Credenciales/Usuarios_Sectores, sin Google ni datos reales.
+================================================================================
