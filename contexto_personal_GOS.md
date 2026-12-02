@@ -1147,3 +1147,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - handleGetUserSector/handleUpdateUserSector pasan con encabezados canónicos/reordenados; deleteUser sigue con DATA-133.
 - Solo test/documentación, sin producción ni mocks compartidos.
 - Siguiente: completar revalidación de consumidores F33 y protocolo documental.
+
+
+## GOS-DATA-135 — política simple y colisión H-102 (2026-12-02)
+- Plan, arquitectura y matrices alineados a Instrucciones.md: no sesiones/tokens/KDF costosa/RBAC servidor; frontend organiza roles/permisos; hash sencillo.
+- H-102-SEC es el hallazgo de roles heredados; H-102/GOS-RV-080 es consulta vehicular.
+- H-101 Users externo sigue bloqueador.
+- Test estático DATA-135 pendiente de CI; no cambios productivos.

@@ -3261,3 +3261,29 @@ GOS-DATA-134 — CIERRE TRAS CI Y CODE REVIEW (2026-12-02)
 - Comparación con respaldo: commit añade expediente/test y registros append-only; sin cambios productivos, configuración ni mocks compartidos.
 - Dictamen: handleGetUserSector/handleUpdateUserSector son compatibles con el reordenamiento probado. handleDeleteUser continúa con la brecha DATA-133; F33-COMP-01 no se declara cerrado.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-135 — RECONCILIACIÓN DE PLAN/ARQUITECTURA CON POLÍTICA SIMPLE Y COLISIÓN H-102 (2026-12-02)
+================================================================================
+Estado: AUDITORÍA Y AJUSTE DOCUMENTAL COMPLETADOS; TEST ESTÁTICO PREPARADO; CI PENDIENTE.
+Hallazgos:
+1. plan_de_trabajo_gos.md mantenía Fase 3 con tokens/sesiones, hash+salt, validación RBAC de servidor y PoC KDF/firma, pese a que Instrucciones.md §2-5 los sustituye por seguridad básica, roles/visibilidad en frontend y hash sencillo.
+2. arquitectura_servicios_GOS.md repetía hash+salt, no confiar en username del cliente, autorización en punto de entrada y validación en límites de servicios. Se actualizó para reflejar que no hay sesión/token/RBAC de servidor; se mantienen comprobaciones técnicas de estructura e integridad.
+3. matriz_trazabilidad_revalidacion_GOS y auditoria_revalidacion_integral conservaban contexto firmado/claims como mecanismo pendiente. Se añadieron addenda de vigencia.
+4. matriz_propiedad_tablas_servicios conserva el ownership de Usuarios/Credenciales, pero sus filas de sesión/claims/salt se alinearon a la política actual.
+5. Colisión documental: H-102 en DATA-97 se refiere a checks de rol heredados (H-102-SEC); H-102/GOS-RV-080 se refiere a consulta resumida de vehículos. Son asuntos independientes.
+Dictamen:
+- H-101 (Users externo/propiedad) sigue bloqueador.
+- H-102-SEC: no agregar auth/tokens/RBAC de servidor; role lookups existentes son legado no conforme, a retirar/reconciliar en migración aprobada.
+- H-102/GOS-RV-080 permanece como tarea de consulta vehicular, no modificada.
+- No se modifican handlers, servicios, frontend, datos ni mocks compartidos.
+Respaldos íntegros previos:
+- Auditoria.txt: 3b0dfdc0981f9e877ee0469e34fe6fbcc13fa3af
+- ChangesLogs.txt: 742eb5e1d2e874112814c4980532e91dcaf85943
+- checkpoint.md: 8d8a9f355e38597d642c602ba66eed7b0f82b1af
+- contexto_personal_GOS.md: d4d6d68a2465225f3fa8d507d30c0c6ae3b92737
+- matriz_pruebas_F33_Gate0_2026-12-01.md: 421c6ec8f40f4d713f7ecaed5f673a72c1c2def5
+- tareas_pendientes.txt: e482bcf48deb036c0de9c65a43b9ac7e8b16ec01
+Respaldos de documentos de diseño: plan_de_trabajo_gos.md=3784180d721079f44006b8b4f85f5424a36edb7a; matriz_trazabilidad_revalidacion_GOS_2026-11-30.md=159a3117880ac1a2aa22a63cda283e74bc437def; arquitectura_servicios_GOS.md=a8f15dfdad934a1c7a53225531e6b61cadf49f32; matriz_propiedad_tablas_servicios_GOS_F33_2026-12-01.md=91c094e458629d4182f4f89990757d7cdc9d2536; auditoria_revalidacion_integral_2026-11-30.md=d0ce25d35817088db9c75abc50a685fd0f626b34; expediente DATA-132=e1f3593596dca868018974acc14582aee8a71b75.
+================================================================================

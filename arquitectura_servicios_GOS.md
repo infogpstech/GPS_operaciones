@@ -41,8 +41,8 @@ Esta estructura recupera y desarrolla la propuesta previa de Auditoria.txt. La d
 **Responsabilidad**
 - Inicio y cierre de sesión básico de GOS.
 - Verificación de credenciales.
-- Hash de contraseña con salt individual.
-- Bloqueo temporal tras intentos fallidos, según política aprobada.
+- Hash sencillo de contraseña conforme a Instrucciones.md; no añadir KDF costosa ni salt obligatorio.
+- No añadir mecanismos avanzados de bloqueo o sesiones; aplicar únicamente el flujo básico de contraseña definido por Instrucciones.md.
 - Cambio de contraseña propia y flujo administrativo de restablecimiento separado.
 
 **No debe**
@@ -69,7 +69,7 @@ Esta estructura recupera y desarrolla la propuesta previa de Auditoria.txt. La d
 **No debe**
 - Guardar ni verificar contraseñas por su cuenta; delega las operaciones de credenciales a GOS-Auth.
 - Leer o escribir usuarios de GPSpedia.
-- Confiar en el nombre de usuario enviado por el cliente como prueba de identidad.
+- Implementar autenticación, sesión, RBAC o validación de identidad/rol en el servidor; la UI organiza permisos y visibilidad.
 
 **Origen actual que debe migrarse**
 - `getUsersList`, `createUser`, `updateUser`, `deleteUser`.
@@ -250,7 +250,7 @@ La independencia de despliegue no significa que todos los servicios puedan escri
 1. Cada entidad/tabla tendrá un único servicio propietario y escritor autorizado. Los demás servicios solicitarán operaciones al propietario mediante contratos definidos.
 2. Un deployment no debe asumir que el `LockService.getScriptLock()` de otro proyecto protege sus escrituras. Los locks son locales al proyecto.
 3. Las operaciones que afecten varias entidades o servicios deberán tener un flujo explícito, idempotencia, detección de fallos parciales y compensaciones/reconciliación. No se afirmará atomicidad distribuida ni se permitirán escrituras cruzadas concurrentes sin coordinación probada.
-4. Las llamadas entre servicios evitarán tokens, renovaciones y consultas de autorización redundantes por cada salto, de acuerdo con la decisión del usuario. Esto no autoriza confiar en el rol/usuario enviado por el navegador ni exponer acciones sensibles sin control. GOS-RV-040 debe definir el mecanismo de autorización de baja latencia en los puntos de entrada antes de habilitar operaciones sensibles.
+4. No implementar tokens, sesiones, middleware ni autorización de roles/identidad en los servidores. La UI administra roles y visibilidad según Instrucciones.md. Las limitaciones frente a llamadas directas se documentan sin presentar el frontend como protección criptográfica.
 5. La configuración de cada deployment se mantendrá separada. Ningún secreto o credencial privilegiada se incluirá en el frontend; las URLs de Apps Script son configuración, no secretos ni controles de acceso.
 
 Secuencia de migración, sin cambiar la topología final:
@@ -381,7 +381,7 @@ Esta decisión del usuario complementa y reemplaza cualquier propuesta anterior 
 - No exigir intercambio repetitivo de tokens, renovación de sesión ni autenticación redundante en cada salto entre servicios GOS.
 - No agregar middleware, consultas de permisos duplicadas ni round-trips de seguridad en cada llamada interna si ya se resolvió la identidad y autorización en el punto de entrada correspondiente.
 - Usar contratos request/response compactos, timeouts razonables, manejo explícito de errores y evitar llamadas encadenadas cuando una operación pueda resolverse en una sola llamada al servicio propietario.
-- La autenticación del usuario y autorización de acciones sensibles se resuelven en el límite de entrada definido por GOS-Auth/GOS-Admin. La autorización no se omite; se evita repetirla innecesariamente.
+- La organización de roles/permisos y acciones visibles corresponde al frontend. Los servidores no gestionan sesiones, autentican usuarios ni autorizan por rol/sector; realizan comprobaciones técnicas mínimas de payload e integridad.
 - Dado que deployments independientes de Apps Script pueden ser accesibles por URL pública, no se asumirá que el frontend o una URL difícil de adivinar constituyen una frontera de seguridad. Antes de habilitar datos/acciones sensibles se debe definir un mecanismo de confianza de bajo costo y verificable. No se debe inventar una red privada entre deployments que Apps Script no proporciona.
 - La decisión de no usar tokens repetitivos entre servicios no autoriza exponer operaciones administrativas, datos personales o escrituras sin controles de acceso. Si la plataforma requiere un contexto de identidad, debe evaluarse una validación única en el gateway/servicio de entrada o un mecanismo de sesión de baja latencia, no validaciones redundantes por cada servicio.
 
@@ -443,3 +443,7 @@ El contrato de perfiles, credenciales, sesiones y migración desde Users externo
 Regla: GOS-Admin es propietario del perfil/rol/permiso/sector; GOS-Auth es propietario exclusivo de credenciales y emite el contexto firmado. El frontend no es autoridad; routeAction debe adjuntar contexto verificable. Cada deployment verifica localmente firma, expiración, audiencia y permiso sin introspección ni refresh entre servicios. La KDF y firma se deben probar con APIs reales de Apps Script antes de aprobar implementación.
 
 La migración se realiza por exportación controlada read-only, carga en entorno aislado, conciliación de cuentas, prueba de todos los roles y corte reversible. No se escribe ni se elimina información en GPSpedia. Usuarios local actual y Users externo no se redirigen directamente sin plan de migración.
+
+
+## Addendum normativo DATA-135 — responsabilidades de seguridad (2026-12-02)
+Instrucciones.md es la única fuente normativa. GOS-Auth administra únicamente el flujo básico de contraseña y hash sencillo; no emite sesiones, tokens ni claims. GOS-Admin es propietario de perfiles, roles, permisos y sectores; el frontend decide visibilidad/acciones. Ningún servicio valida sesión, identidad, rol o sector del solicitante por petición. Se permiten validaciones técnicas mínimas de estructura e integridad. Las secciones históricas que describan hash+salt obligatorio, claims firmadas o autorización en puntos de entrada quedan supersedidas. H-101 (Users externo) continúa como bloqueo de propiedad; H-102-SEC identifica checks heredados y H-102/GOS-RV-080 es consulta vehicular.

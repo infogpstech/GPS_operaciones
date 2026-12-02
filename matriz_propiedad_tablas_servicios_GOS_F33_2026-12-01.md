@@ -18,11 +18,11 @@ Cada tabla/entidad tendrá un solo servicio escritor. Los demás servicios solo 
 | TiposTrabajo | GOS-Admin | GOS-Orders, GOS-Scheduler, GOS-Dispatch, GOS-Reports | Admin administra catálogo |
 | Servicios | GOS-Admin | GOS-Orders, GOS-Reception, GOS-Reports | Admin administra catálogo |
 | Turnos | GOS-Scheduler | GOS-Dispatch, GOS-Orders, GOS-Admin | Scheduler es único escritor |
-| Permisos | GOS-Admin | GOS-Auth y todos los puntos de entrada | Admin administra permisos; Auth lee para emitir claims |
+| Permisos | GOS-Admin | Frontend GOS | Admin administra el catálogo; UI consume permisos para organizar visibilidad; no se emiten claims |
 | Auditoria | GOS-Admin | Auditoría transversal | Otros servicios envían eventos al propietario; no escriben la hoja |
 | Logs | GOS-Admin para registro central persistente | Operaciones de soporte | Otros servicios envían lotes/eventos; logs técnicos locales pueden permanecer en consola de cada deployment |
 | Sectores | GOS-Admin | Auth, Orders, Scheduler, Dispatch, Reports | Admin administra catálogo |
-| Usuarios_Sectores | GOS-Admin | Auth, Orders, Scheduler, Dispatch | Admin administra asignaciones; Auth solo lee para claims |
+| Usuarios_Sectores | GOS-Admin | Frontend y operaciones de datos GOS | Admin administra asignaciones; no se leen relaciones para emitir claims |
 | RecepcionVehiculos | GOS-Reception | Orders, Files, Reports | Reception escribe la recepción y evidencias/metadatos; no actualiza directamente OI/OT |
 | UbicacionesGuardadas | GOS-Dispatch | Scheduler, Orders, Reception | Dispatch administra ubicaciones |
 | Indisponibilidad | GOS-Scheduler | Dispatch, Admin, Reports | Scheduler valida y escribe ausencias |
@@ -47,7 +47,7 @@ Las siguientes entidades no aparecen en el inventario de 28 y deberán incorpora
 
 | Entidad nueva | Propietario | Propósito mínimo |
 |---|---|---|
-| Credenciales | GOS-Auth | UsuarioID, hash de contraseña, salt individual, intentos fallidos, bloqueo hasta, actualización; acceso restringido |
+| Credenciales | GOS-Auth | UsuarioID, hash sencillo de contraseña y metadatos mínimos de actualización; sin sesión/token/claims |
 | Archivos | GOS-Files | ID, entidad/registro propietario, tipo, referencia Drive, MIME, tamaño, hash, fecha, actor y estado |
 | Reservas | GOS-Scheduler | ID, fecha/turno/sector, usuario solicitante, estado, expiración e idempotency key; evita usar Ordenes como lock temporal |
 | Eventos de recepción/checklist | GOS-Reception, si se requiere separar el contenido de OT | ID, OT_ID, versión checklist, estado, actor, fecha y evidencia; OT sigue siendo propiedad de Orders |
@@ -66,7 +66,7 @@ Las secuencias de IDs deben generarse dentro del servicio propietario, usando un
 | Consultar capacidades técnicas | GPSpedia-ReadOnly | Solo lectura CATALOG; GOS guarda snapshot operativo en su entidad propietaria si aplica |
 | Generar reporte/métricas | UI → GOS-Reports | GOS-Reports; solo lectura de fuentes de otros dominios |
 | Crear notificación/auditoría central | Dominio solicitante → GOS-Admin | GOS-Admin |
-| Login | UI → GOS-Auth; Auth lee perfil/permisos de Admin | GOS-Auth escribe Credenciales/sesión; GOS-Admin escribe perfil/rol/sector |
+| Login | UI → GOS-Auth; perfil/roles consumidos por frontend | GOS-Auth verifica contraseña y devuelve resultado/perfil; no escribe sesión ni claims |
 
 ## 5. Reglas de coordinación
 
@@ -115,3 +115,7 @@ Esta matriz establece una propuesta de propietario único para las 28 tablas act
 - No se asigna a servicios consumidores verificación de sesión ni autorización de rol/sector. La UI administra permisos funcionales.
 - FKs, IDs estables, unicidad de username y consistencia de sector continúan como reglas de integridad de datos.
 - La dependencia Users externa debe migrarse a GOS; no se habilita escritura GOS en GPSpedia. La fuente legacy se conserva intacta hasta completar el corte y rollback.
+
+
+## Addendum normativo DATA-135 — propiedad de identidad y credenciales (2026-12-02)
+Roles, Permisos, Sectores y Usuarios_Sectores son datos de GOS-Admin consumidos por el frontend. Credenciales pertenece a GOS-Auth y guarda únicamente hash sencillo y metadatos mínimos; no hay entidad Sesiones, tokens, claims, salt obligatorio ni KDF costosa. Los servidores no leen roles/sectores para autorizar cada petición. H-101 (DATA-97) sigue bloqueando migración desde Users externo. H-102-SEC identifica legado de roles en servidor; H-102/GOS-RV-080 es consulta vehicular.

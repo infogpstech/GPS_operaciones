@@ -256,10 +256,10 @@ La imagenVehiculo es el único campo permitido para la fotografía del vehículo
 ## Revalidación RBAC y usuarios — GOS-RV-040/045
 | Requisito | Estado | Evidencia | Tarea |
 |---|---|---|---|
-| Autorización sin round-trips entre servicios y sin confiar en el navegador | Política resuelta; mecanismo pendiente de prueba Apps Script | arquitectura_servicios_GOS.md; main.js AppState/localStorage; doPost sin puerta central | GOS-RV-040 |
+| Organización de roles/permisos | Política vigente: frontend organiza visibilidad; servidor no autentica ni valida roles/permisos por solicitud | Instrucciones.md §2-5; DATA-36 | GOS-RV-040 (política resuelta) |
 | Usuarios y credenciales propios GOS, sin AUTH/Users GPSpedia | No conforme / crítico | main.js AUTH/login; Legacy/auth/auth.js texto plano y logs de credenciales; GOS_CORE getGpsPediaUsersSheet CRUD externo; SHA-256 sin salt | GOS-RV-045 |
 
-GOS-Auth emite el contexto firmado; cada servicio lo verifica localmente en su punto de entrada, sin consultas de introspección ni autenticación entre saltos. GOS-Admin administra perfiles y permisos. No se inicia migración ni corte antes de probar cuentas piloto y esquema F-33.
+GOS-Auth no emite contexto firmado, sesión ni token. GOS-Admin es propietario de perfiles/roles/sectores; el frontend organiza permisos y visibilidad. Los servidores no implementan RBAC ni validación de identidad por solicitud. No se inicia migración ni corte antes de aprobar esquema F-33 y plan reversible.
 
 
 
@@ -328,3 +328,10 @@ La relectura de gos-core.js (con patrones de operaciones Sheets) confirma riesgo
 
 ## Referencia de catálogo CRUD F-33 (2026-12-01)
 Creado `catalogo_persistencia_preliminar_F33_2026-12-01.md` como inventario parcial de persistencia, operaciones observadas, riesgos CRUD, discrepancias de inicializador y conciliación pendiente. No es esquema definitivo ni prueba; se requiere recorrer API/handlers y archivos restantes.
+
+
+## Addendum DATA-135 — aclaración normativa y colisión H-102 (2026-12-02)
+- Las recomendaciones históricas de contexto firmado, tokens, claims y RBAC en servidor quedan supersedidas por Instrucciones.md.
+- H-101 (DATA-97) es el bloqueo de Users externo/propiedad de datos.
+- **H-102-SEC** identifica únicamente las comprobaciones de rol heredadas en handlers; no se deben ampliar.
+- **H-102/GOS-RV-080** identifica la consulta resumida de vehículos; su tarea permanece independiente.

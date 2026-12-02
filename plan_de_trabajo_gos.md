@@ -25,12 +25,12 @@ Dependencias: inventario del árbol, rutas públicas y consumidores.
 2.3 Probar concurrencia, timeout y liberación ante excepciones.
 Dependencias: mapa de mutaciones y límites de transacción.
 
-## Fase 3 — Seguridad de sesión y credenciales
-3.1 Definir tokens temporales con generación segura, expiración, revocación y almacenamiento en PropertiesService.
-3.2 Validar token y permisos en servidor para cada acción protegida; eliminar confianza en requestorUsername recibido del cliente.
-3.3 Migrar contraseñas con salt/HMAC y eliminar texto plano con transición controlada.
-3.4 Actualizar login, renovación y cierre de sesión en frontend.
-Dependencias: modelo de usuarios, contrato de sesión y pruebas de permisos/ataques.
+## Fase 3 — Seguridad básica de acceso y credenciales (política vigente)
+3.1 Organizar roles, privilegios, permisos y visibilidad de acciones en el frontend, según Instrucciones.md.
+3.2 No implementar sesiones firmadas, tokens internos, middleware, RBAC de servidor ni validaciones de identidad/rol por solicitud.
+3.3 Mantener un hash sencillo para contraseñas y evitar su exposición en texto claro o logs; no añadir KDF costosa, salt obligatorio ni rondas avanzadas.
+3.4 Migrar la fuente de usuarios a almacenamiento propio GOS solo después de aprobar esquema F-33, inventario de cuentas y plan reversible.
+Dependencias: propiedad de Usuarios/Credenciales, contrato F-33 y pruebas aisladas de migración.
 
 ## Fase 4 — Independencia de datos y Drive
 4.1 Verificar SPREADSHEET_ID y ROOT_FOLDER_ID efectivos.
@@ -44,7 +44,7 @@ Dependencias: fases 2 y 3, pruebas con datos de prueba.
 5.2 Implementar agenda.js con slots, expiración y bloqueos.
 5.3 Implementar busqueda.js reutilizando Levenshtein sin duplicar lógica.
 5.4 Implementar reportes.js con métricas incrementales y exportaciones.
-5.5 Implementar autenticacion.js con contrato seguro de Fase 3.
+5.5 Implementar autenticacion.js con el contrato básico de contraseña definido por Instrucciones.md, sin sesión ni RBAC de servidor.
 5.6 Implementar sincronizacion.js con Outbox tras garantizar autenticación e idempotencia.
 Dependencias: backend estable y contratos de datos.
 
@@ -67,7 +67,7 @@ Dependencias: contratos de motores y APIs.
 1. Validar precache y PWA.
 2. Saneamiento seguro de Fase 1.
 3. LockService en escrituras.
-4. Tokens y credenciales.
+4. Migración de usuarios y credenciales con seguridad básica, sin tokens ni autorización en servidor.
 5. Drive/CATALOG, motores, OI/OT, responsive y Outbox.
 
 
@@ -104,7 +104,7 @@ GOS tendrá servicio y almacenamiento propios. GPSpedia será una integración t
 Se separa la lógica en ocho servicios GOS independientes, cada uno con su propio proyecto/deployment Apps Script, URL, configuración y ciclo de versión. Esta independencia es la topología final aprobada por el usuario y no queda supeditada a una futura evaluación. El frontend mantiene un único ServiceRouter que centraliza las ocho URLs y la ruta externa CATALOG; UI y motores invocan operaciones lógicas, nunca endpoints directamente. La falta de ScriptLock compartido se resuelve asignando un único servicio propietario/escritor por entidad y diseñando idempotencia y compensaciones para operaciones entre dominios; no se permitirá que varios servicios escriban libremente la misma entidad. Los controles sensibles se mantienen en los puntos de entrada con el mínimo de validaciones repetidas; GOS-RV-040 debe cerrar el mecanismo de baja latencia antes de habilitar operaciones sensibles.
 
 ## Dominios objetivo
-1. GOS-Auth: login básico, hash+salt, bloqueo temporal, carga inicial de rol.
+1. GOS-Auth: login básico y verificación/cambio de contraseña con hash sencillo; sin sesiones, tokens ni claims.
 2. GOS-Admin: usuarios, roles, permisos, sectores y configuración.
 3. GOS-Orders: OI, OT, clientes, vehículos, VIN, estados e historial.
 4. GOS-Scheduler: agenda, turnos, cupos, reservas, borradores y capacidad.
@@ -575,12 +575,12 @@ Gate 0 permanece abierto; no se modifica código funcional durante la auditoría
 
 
 
-## Resolución RBAC y migración de usuarios — GOS-RV-040/045 (2026-11-30)
-### GOS-RV-040 — política
-Se resuelve la contradicción VEINTEAVO vs. servicios independientes: no se harán round-trips de validación entre servicios ni introspección remota repetida. El estado de sesión del frontend sirve para UX, pero no se acepta como prueba de identidad para mutaciones. Cada deployment público verificará localmente el contexto firmado una vez al entrar y aplicará el alcance de la acción; GOS-Auth emite el contexto y GOS-Admin administra roles/permisos/sectores. No confiar en username/rol/sector enviado por el navegador. El mecanismo criptográfico exacto requiere prueba de compatibilidad Apps Script. Política resuelta; implementación pendiente.
+## Resolución normativa de roles y migración de usuarios — GOS-RV-040/045 (2026-12-02)
+### GOS-RV-040 — política vigente
+Instrucciones.md sustituye el diseño anterior de contexto firmado, sesiones y autorización en servidor. El frontend organiza roles, privilegios, permisos y visibilidad; los servidores GOS son una capa ligera de comunicación con Sheets y solo realizan comprobaciones técnicas mínimas de estructura, tipos e integridad. No implementar tokens, claims, middleware, introspección ni validación de roles/identidad por solicitud. La limitación frente a llamadas directas o manipulación del navegador debe documentarse sin presentar el RBAC visual como protección criptográfica.
 
 ### GOS-RV-045 — usuarios GOS
-GOS-Auth administra credenciales y bloqueo por intentos; GOS-Admin administra usuarios/roles/permisos/sectores sin tocar contraseñas. F-33 debe declarar hoja Usuarios con IDs y relaciones estables. Se elimina de forma gradual toda dependencia de GPSpedia AUTH/Users; CATALOG sigue siendo la única integración externa y read-only. Migración controlada, no destructiva, con prueba de login de cuentas piloto antes del corte. Prohibido registrar contraseñas, hashes, salts o credenciales.
+GOS-Admin es propietario de perfiles, roles, permisos, sectores y relaciones; GOS-Auth se limita a verificación/cambio de contraseña con hash sencillo. No crear entidad de sesiones ni claims. GOS debe migrar la fuente Users externa a almacenamiento propio una vez aprobado F-33, con inventario de cuentas, IDs/relaciones y plan reversible. CATALOG permanece como única integración GPSpedia read-only. No registrar contraseñas ni credenciales en logs.
 
 
 
@@ -653,12 +653,12 @@ Antes de declarar el esquema listo:
 - Probar fallos parciales, reintentos, idempotencia y recuperación entre deployments en mocks.
 
 
-## GOS-RV-040 / GOS-RV-045 — Identidad y migración de usuarios (2026-12-01)
-1. Definir schema Usuarios (Admin), Credenciales (Auth) y Usuarios_Sectores con IDs/FK.
-2. Crear PoC aislado de KDF y firma compatibles con Apps Script; medir rendimiento y verificar contexto en ocho deployments mock.
-3. Implementar migrador read-only desde exportación restringida; no escribir en GPSpedia.
-4. Probar duplicados, roles, sectores, hashes legacy, plaintext/reset, cuentas inactivas, sesiones falsificadas y rollback.
-5. Cambiar ServiceRouter solo tras pruebas y Code Review; eliminar dependencias AUTH/USERS/WRITE/FEEDBACK de GPSpedia.
+## GOS-RV-040 / GOS-RV-045 — Identidad y migración de usuarios (reconciliación 2026-12-02)
+1. Definir schema Usuarios (Admin), Credenciales (Auth) y Usuarios_Sectores con IDs/FK en F-33.
+2. No crear PoC de KDF, firmas, sesiones ni tokens: esos mecanismos están supersedidos por Instrucciones.md.
+3. Inventariar cuentas/roles/sectores desde una exportación restringida y preparar migración reversible; no escribir en GPSpedia.
+4. Probar duplicados, cuentas inactivas, formatos heredados de hash, reset y rollback; no conservar contraseñas en claro.
+5. Cambiar ServiceRouter y retirar AUTH/USERS/WRITE/FEEDBACK externos solo tras pruebas, Code Review y autorización de migración.
 
 
 ## GOS-RV-021 — Harness local (2026-12-01)
@@ -707,5 +707,13 @@ Añadir/ejecutar tests aislados con mocks de SpreadsheetApp, DriveApp, LockServi
 
 ## Bloqueadores normativos DATA-97 — 2026-12-02
 - H-101: handlers GOS leen/escriben Users externo (appendRow/setValue/deleteRow) y main.js los consume; contradice independencia GOS y no escritura en USERS heredado.
-- H-102: getUserRole y getOvertimeReport validan roles en servidor; contradice Instrucciones.md §3.
+- H-102-SEC (hallazgo de DATA-97): getUserRole y getOvertimeReport conservan comprobaciones de rol heredadas que contradicen Instrucciones.md; no añadir RBAC de servidor. H-102/GOS-RV-080 corresponde a consulta vehicular y es un hallazgo distinto.
 - No cambiar producción sin resolver ownership de usuarios y ajustar el contrato; DATA-92/93 solo caracterizan el comportamiento actual.
+
+
+## Addendum normativo DATA-135 — seguridad simple y desambiguación de hallazgos (2026-12-02)
+- Instrucciones.md prevalece sobre recomendaciones históricas de sesión firmada, token interno, claims, middleware, KDF costosa y RBAC de servidor. Esos diseños no son tareas vigentes.
+- La UI administra roles/permisos/visibilidad. Los servidores no autentican ni autorizan por rol/sector; solo realizan comprobaciones técnicas mínimas de payload e integridad. GOS-Auth aplica el hash sencillo solicitado y no emite sesión/token.
+- H-101 (DATA-97) sigue siendo bloqueo de propiedad: Users externo y escrituras GOS deben migrarse tras F-33.
+- **H-102-SEC** identifica los role lookups heredados del expediente DATA-97; **H-102/GOS-RV-080** identifica la consulta resumida de vehículos. No son el mismo hallazgo.
+- No se autoriza migración ni cambios productivos mientras Gate 0/F-33 siga bloqueado.

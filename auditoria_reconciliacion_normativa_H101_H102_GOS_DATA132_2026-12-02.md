@@ -62,3 +62,10 @@ La prueba solo lee fuentes del repositorio. No accede a Google, no despliega y n
 - CI inicial 46874925464: 212/213 PASS; solo falló la frase esperada del assert de requestorUsername.
 - DATA-36 define que requestorUsername es un valor declarado por la interfaz, no una prueba de identidad. El test se alineó a esa formulación exacta.
 - No cambia la clasificación H-101/H-102 ni el código productivo. R1 requiere nuevo CI y Code Review.
+
+
+## 8. Desambiguación del identificador H-102 (DATA-135)
+La revisión cruzada detectó dos usos documentales:
+- **H-102-SEC / DATA-97:** role lookups/controles heredados en servidor, contrarios a la política vigente. No añadir RBAC de servidor; retirar/reconciliar legado al migrar usuarios.
+- **H-102 / GOS-RV-080:** consulta resumida de vehículos, tarea funcional independiente en plan_de_trabajo_gos.md y matriz_trazabilidad_revalidacion_GOS_2026-11-30.md.
+H-101 sigue siendo el bloqueo de propiedad por Users externo. Esta distinción evita cerrar o modificar accidentalmente GOS-RV-080 al reconciliar seguridad.

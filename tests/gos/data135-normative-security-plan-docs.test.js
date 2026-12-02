@@ -1,0 +1,39 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.resolve(__dirname, '../..');
+const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+const instructions = read('Instrucciones.md');
+const plan = read('plan_de_trabajo_gos.md');
+const architecture = read('arquitectura_servicios_GOS.md');
+const trace = read('matriz_trazabilidad_revalidacion_GOS_2026-11-30.md');
+const ownership = read('matriz_propiedad_tablas_servicios_GOS_F33_2026-12-01.md');
+const revalidation = read('auditoria_revalidacion_integral_2026-11-30.md');
+
+test('DATA-135: plan and architecture follow the current basic security policy', () => {
+  assert.match(instructions, /Los servidores GOS funcionan como una capa ligera de comunicación con Google Sheets/i);
+  assert.match(instructions, /No deben gestionar sesiones, autenticar usuarios, validar roles/i);
+  assert.match(instructions, /Un hash sencillo es el nivel solicitado/i);
+  const planAddendum = plan.slice(plan.lastIndexOf('## Addendum normativo DATA-135'));
+  const architectureAddendum = architecture.slice(architecture.lastIndexOf('## Addendum normativo DATA-135'));
+  assert.match(planAddendum, /No implementar sesiones firmadas, tokens internos, middleware, RBAC de servidor/i);
+  assert.match(architectureAddendum, /no emite sesiones, tokens ni claims/i);
+  assert.match(architectureAddendum, /no autorizan por rol\/sector/i);
+});
+
+test('DATA-135: traceability and ownership matrices no longer require signed context or claims', () => {
+  const traceAddendum = trace.slice(trace.lastIndexOf('## Addendum DATA-135'));
+  const ownershipAddendum = ownership.slice(ownership.lastIndexOf('## Addendum normativo DATA-135'));
+  const revalidationAddendum = revalidation.slice(revalidation.lastIndexOf('## Addendum normativo DATA-135'));
+  assert.match(traceAddendum, /quedan supersedidas por Instrucciones.md/i);
+  assert.match(ownershipAddendum, /no hay entidad Sesiones, tokens, claims/i);
+  assert.match(revalidationAddendum, /quedan supersedidas por la política simple de Instrucciones.md/i);
+});
+
+test('DATA-135: H-102 security finding is distinct from vehicle consultation H-102/GOS-RV-080', () => {
+  assert.match(plan, /H-102-SEC[\s\S]*H-102\/GOS-RV-080 corresponde a consulta vehicular/i);
+  assert.match(trace, /H-102-SEC[\s\S]*H-102\/GOS-RV-080/i);
+  assert.match(ownership, /H-102-SEC identifica checks heredados y H-102\/GOS-RV-080 es consulta vehicular/i);
+});

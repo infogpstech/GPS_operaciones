@@ -654,3 +654,8 @@ Alcance: inspección estática de fuentes y contratos locales. Sin pruebas runti
 - OT: doPost sí toma ScriptLock global en el monolito actual; handleCreateOT incrementa contador antes de comprobar duplicado, y no valida ID manual único.
 - Geocerca: cambia estado sin snapshot estructurado de coordenadas/precisión/fuente.
 - Gate 0 abierto; sin pruebas runtime.
+
+
+## Addendum normativo DATA-135 — relectura de seguridad (2026-12-02)
+Las conclusiones históricas sobre sesión firmada, claims, verificación de contexto por deployment, autenticación en punto de entrada y RBAC backend quedan supersedidas por la política simple de Instrucciones.md (2026-12-01). La organización de roles/privilegios/visibilidad corresponde al frontend; los servidores no gestionan sesiones ni autorizan por rol/sector. El riesgo de manipulación del endpoint se documenta como limitación del modelo elegido, sin prometer protección que no existe ni implementar mecanismos prohibidos.
+H-101 (DATA-97) mantiene el bloqueo de propiedad Users externo. H-102-SEC identifica los role lookups heredados; H-102/GOS-RV-080 identifica la consulta resumida de vehículos y no debe confundirse con seguridad.

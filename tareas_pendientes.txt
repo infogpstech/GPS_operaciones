@@ -4586,3 +4586,14 @@ GOS-DATA-134 — CERRADA (2026-12-02)
 - Code Review y comparación aprobados; lookup/update Usuarios_Sectores compatibles con el orden reordenado probado.
 - DATA-133 sigue evidenciando la ruta de delete posicional; F33-COMP-01 y H-101 continúan abiertos.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-135 — RECONCILIACIÓN DOCUMENTAL DE SEGURIDAD Y DESAMBIGUACIÓN H-102 (2026-12-02)
+================================================================================
+- Expediente: auditoria_normativa_security_plan_H102_disambiguation_GOS_DATA135_2026-12-02.md.
+- Corregidos plan_de_trabajo_gos.md, arquitectura_servicios_GOS.md, matriz_trazabilidad_revalidacion_GOS, matriz_propiedad_tablas_servicios y auditoria_revalidacion_integral para aplicar Instrucciones.md vigente.
+- H-102-SEC = role lookups heredados de DATA-97; H-102/GOS-RV-080 = consulta resumida de vehículos. Evitar colisión.
+- H-101 Users externo sigue bloqueador; no se agregan tokens/RBAC de servidor.
+- Test estático: tests/gos/data135-normative-security-plan-docs.test.js. Sin cambios productivos/mocks compartidos. CI pendiente.
+================================================================================

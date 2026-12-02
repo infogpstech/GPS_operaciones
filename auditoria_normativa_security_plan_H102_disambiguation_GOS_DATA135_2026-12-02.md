@@ -1,0 +1,45 @@
+# GOS-DATA-135 — Reconciliación documental de seguridad y desambiguación H-102
+
+**Fecha:** 2026-12-02  
+**Rama:** `v1_work`  
+**Base:** `0150ebe15299eb60c7f60f00b43af45bc4f5576a`  
+**Estado:** auditoría y ajuste documental completados; test estático preparado; CI pendiente.
+
+## 1. Fuente normativa
+
+`Instrucciones.md` es la única normativa vigente. Su política básica (secciones 2–5) establece:
+- Roles, privilegios, permisos y visibilidad se organizan en frontend.
+- Los servidores no gestionan sesiones, autentican usuarios ni validan roles/permisos por solicitud.
+- No introducir tokens, claims, middleware, firmas complejas, KDF costosa ni rondas de autenticación redundantes.
+- El servicio de contraseña usa un hash sencillo, no expone texto claro y documenta limitaciones.
+- Se permiten validaciones técnicas mínimas de payload, estructura e integridad.
+
+## 2. Documentos reconciliados
+
+- `plan_de_trabajo_gos.md`: Fase 3, GOS-RV-040/045 y bloqueadores DATA-97 actualizados; las tareas de sesión firmada, tokens, KDF y RBAC servidor quedan supersedidas.
+- `arquitectura_servicios_GOS.md`: responsabilidades GOS-Auth/GOS-Admin y reglas de comunicación alineadas a política simple.
+- `matriz_trazabilidad_revalidacion_GOS_2026-11-30.md`: se elimina el mecanismo firmado como requisito pendiente y se aclara frontend-only.
+- `matriz_propiedad_tablas_servicios_GOS_F33_2026-12-01.md`: ownership de roles/permisos/credenciales alineado; sin sesión/claims/salt obligatorio.
+- `auditoria_revalidacion_integral_2026-11-30.md`: addendum que supersede recomendaciones históricas de autenticación en punto de entrada.
+- `auditoria_reconciliacion_normativa_H101_H102_GOS_DATA132_2026-12-02.md`: desambiguación de hallazgos.
+
+## 3. Desambiguación de identificadores
+
+Se detectó colisión:
+- **H-102-SEC / DATA-97:** comprobaciones de rol heredadas en handlers de servidor. No añadir RBAC; retirar/reconciliar el legado en migración aprobada.
+- **H-102 / GOS-RV-080:** consulta resumida de vehículos. Continúa como tarea funcional independiente; no se cierra ni altera por esta conciliación.
+
+H-101 / DATA-97 sigue siendo el bloqueo de propiedad de datos por Users externo y escrituras GOS.
+
+## 4. Prueba estática
+
+`tests/gos/data135-normative-security-plan-docs.test.js` comprueba que:
+1. La política vigente se refleja en el plan y la arquitectura.
+2. Las matrices distinguen H-102-SEC de H-102/GOS-RV-080.
+3. La propiedad de usuarios y credenciales no se confunde con autenticación/roles de servidor.
+
+No se ejecutan Apps Script, Google Sheets/Drive ni Beta.
+
+## 5. Límites
+
+Solo documentación y test estático. No se modifican handlers, frontend, configuración, datos ni mocks compartidos. Gate 0/F-33 y BETA-GOS-001..009 permanecen bloqueados.

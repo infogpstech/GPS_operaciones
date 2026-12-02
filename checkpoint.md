@@ -1630,3 +1630,13 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Solo tests/documentación; sin producción, configuración, mocks compartidos ni datos reales.
 - HEAD para siguiente etapa: 9097063b94b6d8a736cac4b5ab7542c1d6bf60b6; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec, intacta.
 - Próximo: ampliar revalidación F33-COMP-01 y completar lectura documental integral pendiente. Gate 0/F-33 no se libera.
+
+
+## GOS-DATA-135 — checkpoint inicial (2026-12-02)
+- HEAD base: 0150ebe15299eb60c7f60f00b43af45bc4f5576a; tree 35c10c6c4598c588eb60a948b6fe3f9c2b2979fa; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec. Solo v1_work.
+- Hallazgo: plan/arquitectura/matriz de trazabilidad conservaban recomendaciones históricas de sesión firmada, claims, KDF/salt y RBAC servidor, contrarias a Instrucciones.md vigente.
+- Actualizados seis documentos de diseño/auditoría y expediente DATA-132 con addenda/ediciones; no se modifica código productivo.
+- Colisión resuelta: H-102-SEC = roles heredados DATA-97; H-102/GOS-RV-080 = consulta vehicular.
+- Respaldos de registros: Auditoria.txt=3b0dfdc0981f9e877ee0469e34fe6fbcc13fa3af; ChangesLogs.txt=742eb5e1d2e874112814c4980532e91dcaf85943; checkpoint.md=8d8a9f355e38597d642c602ba66eed7b0f82b1af; contexto_personal_GOS.md=d4d6d68a2465225f3fa8d507d30c0c6ae3b92737; matriz_pruebas_F33_Gate0_2026-12-01.md=421c6ec8f40f4d713f7ecaed5f673a72c1c2def5; tareas_pendientes.txt=e482bcf48deb036c0de9c65a43b9ac7e8b16ec01.
+- Respaldos de diseño: plan=3784180d721079f44006b8b4f85f5424a36edb7a; matriz_trazabilidad=159a3117880ac1a2aa22a63cda283e74bc437def; arquitectura=a8f15dfdad934a1c7a53225531e6b61cadf49f32; matriz_propiedad=91c094e458629d4182f4f89990757d7cdc9d2536; auditoria_revalidacion=d0ce25d35817088db9c75abc50a685fd0f626b34; DATA132=e1f3593596dca868018974acc14582aee8a71b75.
+- Próximo: validar test estático y Code Review; continuar auditoría documental. No se libera Gate 0/F-33 ni Beta.

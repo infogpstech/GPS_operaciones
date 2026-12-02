@@ -1017,3 +1017,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - CI 46876324658 SUCCESS: 215/215 PASS, 0 FAIL, 0 skipped.
 - Code Review y comparación aprobados; handleGetUserSector/handleUpdateUserSector pasan con encabezados canónicos y reordenados.
 - Sin cambios productivos ni mocks compartidos.
+
+
+[2026-12-02] — GOS-DATA-135 conciliación de política
+- Se alinean plan, arquitectura y matrices a Instrucciones.md: sin sesión firmada, tokens, KDF costosa ni RBAC de servidor; roles/visibilidad en frontend, hash sencillo.
+- Se desambigua H-102-SEC (checks backend DATA-97) frente a H-102/GOS-RV-080 (consulta vehicular).
+- Solo documentación y test estático; CI pendiente.

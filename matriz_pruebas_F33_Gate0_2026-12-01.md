@@ -419,3 +419,10 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - F33-COMP-01: CI 46876324658 SUCCESS, 215/215 PASS; Code Review y comparación aprobados.
 - Lookup/update Usuario-Sector compatibles con encabezados reordenados.
 - Delete sigue siendo consumidor posicional (DATA-133); H-101/Gate 0 siguen bloqueados.
+
+
+## Reconciliación documental — DATA-135 (2026-12-02)
+- Plan/arquitectura/matrices actualizados para que Instrucciones.md prevalezca: frontend organiza roles/visibilidad; servidor sin sesiones, tokens, claims, KDF costosa ni RBAC por petición.
+- H-101 sigue bloqueo de propiedad Users externo.
+- H-102-SEC = role lookups heredados DATA-97; H-102/GOS-RV-080 = consulta resumida de vehículos.
+- Test estático DATA-135 pendiente; sin cambios productivos.
