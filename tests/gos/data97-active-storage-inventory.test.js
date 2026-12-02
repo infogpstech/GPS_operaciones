@@ -81,7 +81,9 @@ test('DATA-97 static inventory: external Users writes and server role checks rem
   const userGetter = core.slice(core.indexOf('function getGpsPediaUsersSheet'), core.indexOf('function ', core.indexOf('function getGpsPediaUsersSheet') + 12));
   assert.match(userGetter, /SpreadsheetApp\.openById/);
   const create = core.slice(core.indexOf('function handleCreateUser'), core.indexOf('function handleUpdateUser'));
-  const update = core.slice(core.indexOf('function handleUpdateUser'), core.indexOf('function handleDeleteUser'));
+  const updateStart = core.indexOf('function handleUpdateUser(');
+  const updateEnd = core.indexOf('function handleDeleteUser(', updateStart);
+  const update = core.slice(updateStart, updateEnd);
   const remove = core.slice(core.indexOf('function handleDeleteUser'), core.indexOf('function handleVerifyPassword'));
   const changePassword = core.slice(core.indexOf('function handleChangePassword'), core.indexOf('function ', core.indexOf('function handleChangePassword') + 12));
   assert.match(create, /appendRow/);
@@ -91,7 +93,21 @@ test('DATA-97 static inventory: external Users writes and server role checks rem
   for (const action of ['getUsersList', 'createUser', 'updateUser', 'deleteUser', 'verifyPassword', 'changePassword', 'getOvertimeReport']) {
     assert.ok(main.includes(action), `main.js must expose/consume ${action}`);
   }
-  assert.match(instructions, /no autentica usuarios/i);
-  assert.match(instructions, /no valida roles/i);
-  assert.match(readme, /USERS heredados no deben convertirse en dependencias de escritura de GOS/i);
+  assert.match(instructions, /no deben gestionar sesiones, autenticar usuarios, validar roles/i);
+  assert.match(readme, /AUTH,\s*WRITE,\s*USERS\s+y\s+FEEDBACK heredados no deben convertirse en dependencias de escritura de GOS/i);
+
+  const roleLookupStart = core.indexOf('function getUserRole(');
+  const roleLookupEnd = core.indexOf('function handleCreateUser(', roleLookupStart);
+  const roleLookup = core.slice(roleLookupStart, roleLookupEnd);
+  assert.match(roleLookup, /getGpsPediaUsersSheet\(\)/);
+  assert.match(roleLookup, /data\[i\]\[3\]/);
+  assert.match(create, /getUserRole\(requestorUsername\)/);
+  assert.match(update, /getUserRole\(requestorUsername\)/);
+  assert.match(remove, /getUserRole\(requestorUsername\)/);
+
+  const overtimeStart = core.indexOf('function handleGetOvertimeReport(');
+  const overtimeEnd = core.indexOf('\nfunction ', overtimeStart + 12);
+  const overtime = core.slice(overtimeStart, overtimeEnd < 0 ? undefined : overtimeEnd);
+  assert.match(overtime, /getUserRole\(requestorUsername\)/);
+  assert.match(overtime, /if\s*\(!isJefe\s*&&\s*!isDev\)/);
 });
