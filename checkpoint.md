@@ -2352,3 +2352,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## ChangesLogs — DATA-158-R3 (2026-12-02)
 - ChangesLogs.txt registra los casos límite R3 y el resultado local 10/10.
 - Commit: c2d771814e187bce932c42db94123d92a54c430b.
+
+
+## Contexto personal — DATA-158-R3 (2026-12-02)
+- contexto_personal_GOS.md registra los tres casos límite R3 y el resultado local 10/10 PASS.
+- Commit: 39179fbc3c2158e29b642ac7baa3b9434f75d2f8.
