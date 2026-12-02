@@ -41,3 +41,8 @@ La búsqueda es estática sobre el snapshot v1_work. No demuestra qué código e
 - Gate 0/F-33 permanece bloqueado por H-101/H-102 y las decisiones D96; no implementar, desplegar ni ejecutar Beta.
 
 **Estado: AUDITORÍA ESTÁTICA COMPLETADA; TEST DE INVENTARIO PENDIENTE.**
+
+## Test estático añadido (2026-12-02)
+- Test: tests/gos/data97-active-storage-inventory.test.js; cubre límite de módulos activos, reconciliación de 17 hojas initializeSystem + 24 nombres literales + Auditoria/Logs + 10 tablas fijas BackupManager, y marcador H-101/H-102.
+- El test codifica el conflicto externo Users y los checks de rol como hallazgo normativo conocido, no como comportamiento aprobado.
+- CI pendiente.

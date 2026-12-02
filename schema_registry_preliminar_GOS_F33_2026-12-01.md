@@ -20,7 +20,7 @@
 | Historial_Viajes_Especiales | GOS-Dispatch | ID, Fecha, Técnico, Tipo Viaje, Destino, OrdenID | PK candidata ID; FK OrdenID→Ordenes.ID según evento | Destino/técnico son datos operativos. |
 | Tecnicos | GOS-Dispatch | ID, Nombre, Lat, Lng, UltimaAct, Sector | PK candidata ID; Sector→Sectores.Nombre textual | Ubicación/timestamp sensibles; FK no aplicada. |
 | Usuarios_Sectores | GOS-Admin | Usuario, Sector, Estado | Sin PK; candidatos Usuario→Users.username y Sector→Sectores.Nombre | Identidad textual; IDs estables/cardinalidad no definidos. |
-| Users (hoja GPSPEDIA externa) | GOS-Admin (propuesta futura) | A: ID, B: username, C: password hash, D: privilegios, E: teléfono, F: correo, G: nombre completo, H: vacío/desconocido | A data.length-derived; B username | Recurso externo; headers reales/H no verificados. No leer/exportar/escribir sin autorización. |
+| Users (hoja GPSPEDIA externa) | GPSpedia (externo; no owner GOS) | A: ID, B: username, C: password hash, D: privilegios, E: teléfono, F: correo, G: nombre completo, H: vacío/desconocido | A data.length-derived; B username | Recurso externo; GOS core actualmente lee/escribe mediante handlers de usuarios (H-101), en contradicción con README.MD/Instrucciones.md. No autorizado como dependencia GOS. |
 | Configuracion | GOS-Admin | Categoría, Clave, Valor, Estado | Sin PK; Clave candidata única | Mezcla parámetros y contadores; valor depende de clave. |
 | Sectores | GOS-Admin | ID, Nombre, Estado | PK candidata ID; Nombre candidata única | Seeds demostrativos; no aplicar en producción. |
 | Roles | GOS-Admin | ID, Nombre, Nivel, Estado | PK candidata ID; Nombre candidata única | Catálogo funcional de interfaz; no autorización backend. |
@@ -69,7 +69,7 @@
 | Recurso | Evidencia | Estado |
 |---|---|---|
 | Usuarios (hoja local GOS) | handleLockSlot usa findOrCreateSheet("Usuarios") y espera Nombre_Usuario/Sector; no aparece en initializeSystem ni en el catálogo de 28 | Recurso auxiliar no registrado. DATA-84 caracteriza su creación y fallback de sector. No se incorpora al conteo de 28 hasta definir si es tabla real o residuo legacy. |
-| Hojas auxiliares dinámicas | El wrapper puede crear hojas adicionales según nombre dinámico | No inventariadas; búsqueda global en archivos/servicios restante antes de certificar el catálogo. |
+| Hojas auxiliares dinámicas | initializeSystem 17; findOrCreateSheet 24 nombres locales; logToSheet Auditoria/Logs; Database solo BackupManager con 10 nombres fijos | Búsqueda global DATA-97 completada: no se hallaron nombres adicionales activos. Mantener revisión obligatoria para nuevos call sites del wrapper. |
 
 ## Reconciliación de nombres y conteos
 

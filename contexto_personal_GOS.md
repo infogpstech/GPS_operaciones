@@ -738,3 +738,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - No se modificó código. Las pruebas DATA-92/93 caracterizan el comportamiento actual, no lo aprueban ni lo convierten en contrato.
 
 - Mantener H-101/H-102 visibles en Gate 0/F-33. No aceptar como contrato las pruebas actuales de roles ni escribir a Users externo.
+
+
+## GOS-DATA-97 — test estático añadido
+- Test: tests/gos/data97-active-storage-inventory.test.js. Protege el inventario de almacenamiento, los 28 recursos registrados y documenta H-101/H-102.
+- CI pendiente; no modificar producción. Users externo sigue siendo una dependencia read/write no conforme; roles de servidor también contradicen la norma.

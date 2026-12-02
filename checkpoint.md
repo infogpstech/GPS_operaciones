@@ -1120,3 +1120,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Auditoria.txt y ChangesLogs.txt actualizados: GOS tiene handlers activos de lectura/escritura sobre Users externo y validaciones de rol en servidor; ambas prácticas contradicen la normativa vigente.
 - Se corrigió el expediente DATA-97 y el paquete D96-11/13/14. Users externo no es read-only en el código actual; no ejecutar rutas reales.
 - Siguiente: test estático de límites de almacenamiento y detección de handlers Users/role; mantener Gate 0/F-33 bloqueado.
+
+
+## GOS-DATA-97 — test estático añadido (2026-12-02)
+- Test: tests/gos/data97-active-storage-inventory.test.js; tres casos: límites de almacenamiento activo, conciliación de nombres dinámicos con SchemaRegistry y marcador H-101/H-102 (Users externo read/write y roles servidor contra normativa).
+- SchemaRegistry actualiza la búsqueda global: 27 tablas locales + Users externo = 28 recursos; Usuarios local auxiliar; Database solo recibe lista fija de 10 desde BackupManager.
+- CI pendiente. Sin cambios productivos/mocks. Gate 0/F-33 bloqueado por H-101/H-102.
