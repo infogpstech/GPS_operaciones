@@ -2147,3 +2147,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Comparación de main contra su base protegida original be1d051e85f2eb296171e88a5b08a6b9144b5dec: ahead 2, behind 0, files []. El árbol de contenido quedó restaurado; el historial conserva el commit accidental y su reversión. No se realizaron otros cambios en main.
 - El expediente DATA-154 se creó correctamente en v1_work mediante commit a8ecac1eba45084d335db064f1b05130d06d1eaf.
 - Incidencia reconocida y registrada; en adelante toda operación de escritura debe especificar explícitamente branch=v1_work y verificar el ref del commit antes de continuar.
+
+
+## DATA-154 — cierre de auditoría documental (2026-12-02)
+- tareas_pendientes.txt marca DATA-154 como AUDITORÍA DOCUMENTAL COMPLETADA y conserva bloqueados los cambios de esquema/producción.
+- Commit de actualización: 7f66b0c580b8beff57988e8adbf889a10d814095.
+- Siguiente trabajo: revisar ownership de Historial_Estados frente a ocho servicios y continuar F33-COMP-01/H-101; sin datos reales ni migración.
