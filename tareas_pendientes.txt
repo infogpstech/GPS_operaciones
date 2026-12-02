@@ -4527,3 +4527,12 @@ GOS-DATA-132 — AUDITORÍA DE CONFORMIDAD H-101/H-102 (2026-12-02)
 - Prueba estática: tests/gos/data132-normative-users-security-reconciliation.test.js.
 - Solo test/documentación; sin producción, GPSpedia real ni despliegues. CI pendiente.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-132-R1 — AJUSTE DE TEST (2026-12-02)
+================================================================================
+- CI 46874925464: 212/213 PASS. Único fallo: literal de aserción no coincide con el texto real de reconciliación DATA-36.
+- Ajustado a "es un valor declarado por la interfaz"; assertions funcionales restantes intactas. Solo test.
+- CI y Code Review R1 pendientes.
+================================================================================

@@ -1577,3 +1577,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Contradicciones: plan e investigación RBAC conservan decisiones históricas de tokens/RBAC backend supersedidas por Instrucciones.md; investigación F-33 conserva una prohibición general de Drive reemplazada por la aclaración que permite Drive oficial GOS y prohíbe CATALOG.
 - Gate 0/F-33 bloqueado; H-101 abierto; D96 pendiente; BETA-GOS-001..009 pendientes. Sin despliegues Apps Script ni operaciones reales.
 - Siguiente: CI/Code Review DATA-132; continuar revalidación de consumidores sin abrir Gate 0.
+
+
+## GOS-DATA-132-R1 — checkpoint de corrección
+- Base: 5602b468235ffb122d5f74be08ea029971b6b369; CI run 46874925464: 212/213, un fallo de aserción textual en el tercer test DATA-132.
+- El expediente DATA-36 declara que requestorUsername es "un valor declarado por la interfaz"; el test esperaba una frase distinta. Corregida solo esa aserción.
+- Respaldos R1: Auditoria.txt=e7d0d0e5187fd8c90c39beb63defce09056acdaa; ChangesLogs.txt=22048ba0cb9e86578b9476f1f4b754c3657266f5; checkpoint.md=a0c8b4c44891e08d5a98043c5b223924c298f54d; contexto_personal_GOS.md=9b8297a7992b7c8246c687f6634beacaf957b814; tareas_pendientes.txt=3c381cfad19bf20177ffd82e6521065488e89771; tests/gos/data132-normative-users-security-reconciliation.test.js=3429c18c6ec33c1d5dcf17425f08e54858c19668; auditoria_reconciliacion_normativa_H101_H102_GOS_DATA132_2026-12-02.md=230c77fc267181b24f8cba6c03369e819ef167f6.
+- Próximo: revisar diff y CI del commit R1; no cerrar DATA-132 antes de CI SUCCESS y Code Review.

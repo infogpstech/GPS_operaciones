@@ -53,5 +53,5 @@ test('DATA-132: existing server role lookups are legacy nonconformity, not a req
   assert.match(core.slice(updateStart, updateEnd), /getUserRole\(requestorUsername\)/);
   assert.match(core.slice(deleteStart, deleteEnd), /getUserRole\(requestorUsername\)/);
   assert.match(instructions, /No deben gestionar sesiones, autenticar usuarios, validar roles/i);
-  assert.match(reconciliation, /no es un actor autenticado/i);
+  assert.match(reconciliation, /es un valor declarado por la interfaz/i);
 });

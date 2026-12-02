@@ -1107,3 +1107,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Base v1_work 428acb8f72b0d9fff91b3146954adfd9e8cc194b; main be1d051e85f2eb296171e88a5b08a6b9144b5dec, intacta.
 - Lectura documental parcial según protocolo; completar los documentos base íntegros antes de implementación funcional.
 - Siguiente: CI/Code Review DATA-132 y seguir revalidación de consumidores.
+
+
+## GOS-DATA-132-R1 — corrección de CI
+- Run 46874925464: 212/213; falla textual del assert sobre requestorUsername, no comportamiento ni producción.
+- Aserción alineada al texto exacto de DATA-36; solo test.
+- CI/Code Review R1 pendientes.

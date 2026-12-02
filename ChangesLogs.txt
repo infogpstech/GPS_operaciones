@@ -984,3 +984,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-132 reconciliación normativa H-101/H-102
 - H-101 sigue bloqueando por dependencia y escrituras externas; H-102 no autoriza agregar RBAC servidor: la política actual prohíbe esa capa y los checks existentes se clasifican como legado no conforme.
 - Añadidos expediente y prueba estática; cambio de título DATA-97 sin alterar assertions. CI pendiente; sin producción.
+
+
+[2026-12-02] — GOS-DATA-132-R1
+- CI 46874925464 falló 1 de 213 por frase esperada no presente en DATA-36; código y otras dos pruebas DATA-132 pasaron.
+- Corregida la aserción para coincidir con la formulación normativa real; solo test, reejecución pendiente.

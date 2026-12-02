@@ -56,3 +56,9 @@ La prueba solo lee fuentes del repositorio. No accede a Google, no despliega y n
 - Gate 0/F-33 y Beta permanecen bloqueados.
 
 **Dictamen:** DATA-132 no libera Gate 0 ni autoriza migración. Mantiene H-101 abierto y corrige la interpretación de H-102 conforme a la fuente normativa vigente.
+
+
+## 7. Revisión R1 de la prueba
+- CI inicial 46874925464: 212/213 PASS; solo falló la frase esperada del assert de requestorUsername.
+- DATA-36 define que requestorUsername es un valor declarado por la interfaz, no una prueba de identidad. El test se alineó a esa formulación exacta.
+- No cambia la clasificación H-101/H-102 ni el código productivo. R1 requiere nuevo CI y Code Review.
