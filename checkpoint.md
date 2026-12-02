@@ -2159,3 +2159,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Revisión de matriz_propiedad_tablas_servicios_GOS_F33_2026-12-01.md y arquitectura_servicios_GOS.md corrigió H-154-04: GOS-Orders ya está definido como propietario único de Historial_Estados en el diseño; la brecha real es mapear productores heredados a comandos Orders y materializar límites interservicio, no decidir el owner desde cero.
 - Expediente corregido en commit 0b5e594ba906eb122818c0dc07c123399ceca6e6.
 - La matriz es propuesta arquitectónica; no demuestra despliegue de ocho servicios ni comandos implementados.
+
+
+## Auditoria.txt — precisión H-154-04 (2026-12-02)
+- Auditoria.txt corrige la lectura de ownership: GOS-Orders ya figura como único escritor en la matriz; queda pendiente el mapeo de productores legacy a comandos del owner.
+- Commit: fcc903af73d1ad6b9faaf7ce68827bd51501d5a6.
