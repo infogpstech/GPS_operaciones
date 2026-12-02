@@ -2284,3 +2284,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## ChangesLogs — DATA-157/158 (2026-12-02)
 - ChangesLogs.txt registra las brechas DATA-157 y la simulación DATA-158 con resultado local y CI pendiente.
 - Commit: dc47494147bbd193e79830298b2e5ae416c41268.
+
+
+## Contexto personal — DATA-157/158 (2026-12-02)
+- contexto_personal_GOS.md registra la brecha de simulación y el test DATA-158 R1 7/7 local, CI pendiente.
+- Commit: 755e1a98477bd369f05153e646805faddee937eb.
