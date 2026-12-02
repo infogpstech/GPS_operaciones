@@ -5271,3 +5271,14 @@ GOS-DATA-161 — CIERRE DE PRUEBAS SINTÉTICAS (2026-12-02)
 - Estado: CERRADA COMO CARACTERIZACIÓN TEST-ONLY. Los riesgos baseline siguen pendientes de corrección bajo contrato aprobado.
 - Siguiente: GOS-DATA-162, mapa integral de rutas API/consumidores y dependencias AUTH/USERS/WRITE/FEEDBACK/GOS_CORE, sin cambiar endpoints ni ejecutar servicios reales.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-162 — MAPA DE RUTAS API / CONSUMIDORES (2026-12-02)
+================================================================================
+- Expediente: auditoria_rutas_api_consumidores_legacy_GOS_DATA162_2026-12-02.md.
+- Estado: AUDITORÍA DOCUMENTAL COMPLETADA.
+- Hallazgos H-162-01..05: AUTH comparte endpoint configurado con GPSpedia Legacy; login no migrado; GOS_CORE monolítico; falta ServiceRouter GOS-Admin/GOS-Auth; USERS/WRITE/FEEDBACK declarados sin llamadas GOS visibles; 12 acciones dispatcher sin llamada estática en main.js, sin presumir que estén obsoletas.
+- Sin cambios de endpoint/configuración/Legacy ni verificación de deployments.
+- Siguiente: DATA-163, prueba estática para impedir nuevas llamadas GOS a USERS/WRITE/FEEDBACK y verificar que cada acción GOS_CORE llamada esté en doPost. Test-only.
+================================================================================

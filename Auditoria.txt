@@ -4044,3 +4044,16 @@ GOS-DATA-161 — CIERRE CI / CODE REVIEW (2026-12-02)
 - GitHub Pages build/deploy automático run 46974870712: SUCCESS. No hubo despliegue Apps Script.
 - Dictamen: DATA-161 CERRADA COMO CARACTERIZACIÓN TEST-ONLY. Los dos baseline risk markers documentan defectos legacy, no los aprueban.
 - Siguiente: DATA-162, auditoría integral de rutas API y consumidores legacy antes del cutover. H-101/F-33/Gate 0/Beta siguen bloqueados.
+
+
+================================================================================
+GOS-DATA-162 — MAPA DE RUTAS API Y CONSUMIDORES LEGACY (2026-12-02)
+================================================================================
+- Expediente: auditoria_rutas_api_consumidores_legacy_GOS_DATA162_2026-12-02.md.
+- main.js: 62 llamadas routeAction, 40 pares únicos; 38 GOS_CORE + AUTH/login + CATALOG/getCatalogData. Portal también usa GOS_CORE/getClientPortalData.
+- GOS_CORE doPost: 50 acciones; todas las llamadas estáticas de main.js tienen case. Doce acciones no aparecen en main.js; no se consideran obsoletas sin revisar triggers/consumidores externos.
+- API_ENDPOINTS declara AUTH/CATALOG/WRITE/USERS/FEEDBACK/GOS_CORE; GOS usa actualmente AUTH/CATALOG/GOS_CORE. USERS/WRITE/FEEDBACK no tienen llamadas GOS visibles, pero se conservan.
+- AUTH configurado coincide con el endpoint del cliente GPSpedia Legacy; Legacy/auth/auth.js usa Users y ActiveSessions/SessionToken. Deployment real no verificado.
+- H-162-01..05: AUTH compartido; GOS_CORE monolítico; ServiceRouter no existe; endpoints legacy declarados sin llamadas GOS visibles; acciones sin llamada frontend estática.
+- Solo auditoría estática; no endpoints, código, Legacy, datos ni deployments modificados/contactados.
+- Próximo: DATA-163, prueba estática de rutas GOS y cobertura de dispatcher.

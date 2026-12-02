@@ -1359,3 +1359,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Code Review aprobado. Cuatro casos nuevos de proyección y riesgos legacy.
 - GitHub Pages build/deploy automático run 46974870712: SUCCESS; no hubo deployment Apps Script.
 - Próximo: DATA-162, auditoría de rutas API y consumidores antes del cutover.
+
+
+[2026-12-02] — GOS-DATA-162, mapa de rutas API
+- Inventariadas rutas de main.js, portal, API_ENDPOINTS y dispatcher GOS_CORE.
+- Se confirma que GOS utiliza AUTH/CATALOG/GOS_CORE; USERS/WRITE/FEEDBACK permanecen declarados sin llamadas GOS visibles.
+- AUTH comparte valor configurado con GPSpedia Legacy; su deployment no fue verificado. GOS_CORE conserva las operaciones de identidad.
+- Solo documentación; sin cambios de endpoints ni servicios. Próximo DATA-163: prueba estática de rutas.

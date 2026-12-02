@@ -670,3 +670,11 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - Code Review aprobado; solo test aislado. GitHub Pages build/deploy automático SUCCESS; no Apps Script deployment.
 - Se confirman como riesgos legacy (no aceptados) el fallback de sector y el cambio de contraseña sin currentPassword.
 - Próximo DATA-162: mapa de rutas API y consumidores legacy previo al cutover. H-101/F-33/Gate 0/Beta siguen bloqueados.
+
+
+## DATA-162 — rutas API e identidad (2026-12-02)
+- Login GOS sigue en AUTH compartido por configuración con GPSpedia Legacy; operaciones de identidad siguen en GOS_CORE.
+- No existe ServiceRouter GOS-Admin/GOS-Auth en Utilidades/api-config.js.
+- GOS frontend usa AUTH/CATALOG/GOS_CORE; USERS/WRITE/FEEDBACK permanecen declarados pero sin llamadas GOS visibles. No retirar sin revisar consumidores externos.
+- Doce acciones del dispatcher no aparecen en main.js; requieren verificación de triggers/consumidores.
+- H-101/F33-COMP-01 sigue bloqueado; sin cambios de endpoint ni deployments.

@@ -1510,3 +1510,11 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Code Review aprobado; solo test y documentación. Baseline markers confirman que el handler acepta cambio sin currentPassword y getUserSector devuelve sector predeterminado; no son comportamientos aprobados.
 - GitHub Pages build/deploy automático run 46974870712 SUCCESS; no se desplegó Apps Script.
 - Próximo DATA-162: auditar rutas API y consumidores legacy AUTH/USERS/WRITE/FEEDBACK/GOS_CORE, sin cambios de endpoints ni servicios reales. H-101/F-33 siguen bloqueados.
+
+
+## GOS-DATA-162 — mapa de rutas (2026-12-02)
+- main.js: 62 llamadas routeAction, 40 pares únicos; 38 GOS_CORE + AUTH/login + CATALOG/getCatalogData. Portal también usa GOS_CORE/getClientPortalData.
+- Dispatcher GOS_CORE: 50 acciones; todas las llamadas estáticas de main.js tienen case; 12 no tienen llamada estática visible y no se consideran obsoletas sin revisar triggers/consumidores externos.
+- API_ENDPOINTS declara AUTH/CATALOG/WRITE/USERS/FEEDBACK/GOS_CORE; GOS activo usa AUTH/CATALOG/GOS_CORE. AUTH comparte endpoint configurado con GPSpedia Legacy; deployment no verificado.
+- GOS_CORE sigue alojando CRUD y credenciales. No hay ServiceRouter GOS-Admin/GOS-Auth.
+- DATA-162 completada. Próximo DATA-163: test estático de rutas GOS y cobertura del dispatcher. Sin cambios de endpoint ni servicios reales.

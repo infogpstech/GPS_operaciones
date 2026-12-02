@@ -2451,3 +2451,14 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - DATA-161 cerrada como caracterización test-only. Los casos de sector predeterminado y currentPassword omitida son riesgos legacy, no criterios aceptados.
 - DATA-160 cerrada documentalmente; H-160-01..08 permanecen registrados. F33-COMP-01/H-101, GOS-RV-045, F-33, Gate 0 y Beta continúan bloqueados.
 - Siguiente: DATA-162, mapa integral de rutas API/consumidores legacy AUTH/USERS/WRITE/FEEDBACK/GOS_CORE, verificando rutas de login, perfil, CRUD, credenciales, firma, agenda y reportes. Solo inspección estática; no cambiar endpoints ni contactar deployments.
+
+
+## Continuidad — DATA-162 mapa de rutas API (2026-12-02)
+- Rama: v1_work. HEAD antes de este commit: 9c55c63c968645ceae1f9f29b6538293d9aaf50f. main sigue protegida y sin escrituras; verificar comparación tras el commit.
+- DATA-162: expediente auditoria_rutas_api_consumidores_legacy_GOS_DATA162_2026-12-02.md. Inspección estática de main.js, portal, API config, GOS_CORE dispatcher y fuentes Legacy.
+- 62 llamadas routeAction en main.js, 40 pares únicos (38 GOS_CORE, AUTH/login, CATALOG/getCatalogData). Portal usa también GOS_CORE/getClientPortalData.
+- GOS_CORE doPost declara 50 acciones; todas las llamadas estáticas de main.js tienen case. Doce acciones no tienen llamada estática visible, sin concluir que estén obsoletas.
+- API_ENDPOINTS declara seis claves; GOS activo usa AUTH/CATALOG/GOS_CORE. AUTH comparte valor configurado con GPSpedia Legacy; Legacy/auth contiene Users y ActiveSessions/SessionToken. Deployment real no verificado.
+- H-162-01..05: login aún acoplado a AUTH; GOS_CORE monolítico; ServiceRouter GOS-Admin/GOS-Auth ausente; endpoints legacy declarados sin llamadas GOS visibles; acciones sin llamada estática frontend.
+- Sin cambios de código/configuración/Legacy ni contacto con deployments. H-101/F-33/Gate 0/Beta siguen bloqueados.
+- Siguiente: DATA-163, prueba estática de rutas para evitar llamadas GOS a USERS/WRITE/FEEDBACK y asegurar correspondencia de acciones con dispatcher.
