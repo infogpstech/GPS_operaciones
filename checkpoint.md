@@ -1757,3 +1757,13 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Gate 0/F-33/BETA-GOS-001..009 continúan bloqueados; H-101 y migración de Users siguen pendientes.
 - Protocolo documental de sesión: lectura completa confirmada de Instrucciones.md no acreditada en esta sesión; README.MD recuperado completo; checkpoint/tareas/Auditoria/ChangesLogs aún requieren lectura integral conforme al orden normativo. No afirmar protocolo completo.
 - Siguiente: completar lectura documental integral obligatoria y revalidar consumidores F33-COMP-04 restantes; después elegir siguiente caracterización test-first. No modificar producción, migrar usuarios ni desplegar.
+
+
+## GOS-DATA-137 — checkpoint inicial (2026-12-02)
+- HEAD base: 3f4d942b726f63a884be911e171af6a02ca530b7; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec. Solo v1_work.
+- DATA-136 cerrada: CI 46880635894 SUCCESS, Code Review y comparación aprobados; commit de cierre 3f4d942b726f63a884be911e171af6a02ca530b7.
+- Hallazgo H-137-01: handleAutoAssignTechnical persiste Historial_Viajes_Especiales mediante appendRow de orden fijo aunque las lecturas usan getHeaderMap; posible desplazamiento en layouts reordenados.
+- Auditoría: auditoria_auto_assign_special_travel_write_header_GOS_DATA137_2026-12-02.md. Fuente gos-core.js blob 449a04adc4856778168fab3ad1b6830be3473185.
+- Respaldos: Auditoria.txt e6dd1ceeee4462d95ed41241989c53e48d71fde4; ChangesLogs.txt 5c8f4eaff8eb65676e3017783727647430ec01e4; checkpoint.md cb915fca43a8389efc39ce1c93ce4752d735ed82; contexto_personal_GOS.md 06c281be60f18871ca5b27f9272ebd1c2a017344; tareas_pendientes.txt b3042ceb994e63bc536022635bfad30ee2c3c24b.
+- Estado: auditoría completada, test runtime test-only pendiente. Sin cambios productivos ni mocks compartidos.
+- Próximo: crear test canónico/reordenado para asignación especial, ejecutar suite/CI, revisar diff y cerrar o corregir conforme al ciclo normativo. No liberar Gate 0/F-33/Beta.

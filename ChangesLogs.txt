@@ -1097,3 +1097,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - CI 46880635894 SUCCESS (job 143458425701, static-audit).
 - Code Review manual y comparación aprobados; solo test/documentación/registros, sin producción.
 - DATA-136 implementada como caracterización local de rotación con encabezados reordenados; Gate 0/F-33 y Beta permanecen bloqueados.
+
+
+[2026-12-02] — Inicio GOS-DATA-137
+- Auditoría de escritura de Historial_Viajes_Especiales desde handleAutoAssignTechnical.
+- Detectada escritura appendRow posicional que no sigue headers reordenados; se preparará prueba runtime test-only.
+- Sin cambios productivos ni mocks compartidos.

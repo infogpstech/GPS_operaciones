@@ -3536,3 +3536,15 @@ GOS-DATA-136 — CIERRE DE CARACTERIZACIÓN (2026-12-02)
 - La prueba ejecuta handleGetSpecialTravelHistory real en FakeSpreadsheet y compara layout canónico/reordenado para Tecnicos e Historial_Viajes_Especiales; asserts de lastAssigned, nextEligible y counts para moto/largo.
 - DATA-136 queda IMPLEMENTADA (validación local). No es validación Apps Script/Sheets real ni Beta; Gate 0/F-33 sigue bloqueado.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-137 — AUDITORÍA INICIAL: ESCRITURA HVE EN HEADERS REORDENADOS (2026-12-02)
+================================================================================
+- H-137-01: handleAutoAssignTechnical lee Tecnicos y el historial por getHeaderMap, pero persiste Historial_Viajes_Especiales mediante appendRow con seis posiciones canónicas.
+- Riesgo: con encabezados reordenados, ID/Fecha/Técnico/Tipo Viaje/Destino/OrdenID pueden quedar desplazados; DATA-136 solo prueba lectura, no esta escritura.
+- Dependencias: Tecnicos, Configuracion (LastTechnicianIndex/Counter_HVE), Ordenes, Historial_Viajes_Especiales, classifyTravel, getNextId y getNextRotationTechnician.
+- Tarea: prueba runtime test-only determinista con layout canónico/reordenado; validar valores por encabezado. No tocar producción/mocks compartidos ni recursos reales.
+- Respaldos: checkpoint cb915fca43a8389efc39ce1c93ce4752d735ed82; tareas b3042ceb994e63bc536022635bfad30ee2c3c24b; changelog 5c8f4eaff8eb65676e3017783727647430ec01e4; código 449a04adc4856778168fab3ad1b6830be3473185.
+- Estado: auditoría inicial; implementación/test pendiente. Gate 0/F-33/Beta bloqueados.
+================================================================================

@@ -1233,3 +1233,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - GOS-DATA-136 validada localmente: CI 46880635894 SUCCESS; Code Review y diff aprobados.
 - Prueba test-only compara rotación de viajes especiales con encabezados canónicos/reordenados. No hay cambio productivo ni prueba Beta.
 - Próximo: completar protocolo documental integral de Instrucciones.md y documentos base; continuar auditoría de consumidores F33-COMP-04 sin liberar Gate 0/F-33.
+
+
+## GOS-DATA-137 — continuidad (2026-12-02)
+- Nueva auditoría H-137-01: handleAutoAssignTechnical usa appendRow posicional al registrar un viaje especial en Historial_Viajes_Especiales, pese a lecturas por encabezado.
+- Siguiente: prueba mock runtime canónica/reordenada, sin tocar producción ni mocks compartidos; DATA-136 ya está cerrada.

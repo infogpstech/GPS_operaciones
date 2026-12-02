@@ -4729,3 +4729,14 @@ GOS-DATA-136 — CERRADA (2026-12-02)
 - Gate 0/F-33/Beta continúan bloqueados.
 - Próximo: completar lectura documental integral y continuar auditoría de consumidores F33-COMP-04 restantes.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-137 — PRUEBA DE ESCRITURA HVE CON HEADERS REORDENADOS (2026-12-02)
+================================================================================
+- H-137-01: handleAutoAssignTechnical agrega Historial_Viajes_Especiales con appendRow posicional; la escritura puede desalinearse si cambian los encabezados.
+- Preparar prueba runtime test-only canónica/reordenada y comparar campos por nombre de encabezado.
+- Dependencias: Tecnicos, Configuracion, Ordenes, Historial_Viajes_Especiales, classifyTravel/getNextId/getNextRotationTechnician.
+- Restricciones: no modificar producción, mocks compartidos, recursos reales ni despliegues. No liberar Gate 0/F-33/Beta.
+- Estado: AUDITORÍA COMPLETADA; TEST PENDIENTE.
+================================================================================
