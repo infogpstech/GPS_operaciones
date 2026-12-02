@@ -1311,3 +1311,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - DATA-157 identificó brechas de DATA-43/48 para separar Usuarios/Credenciales y clasificar credenciales legacy.
 - DATA-158 añade prueba sintética aislada; R1 pasa 7/7 local en Node 22. CI GitHub no disparado; suite completo pendiente.
 - Sin migración real, datos Google, cambios de producción o despliegues.
+
+
+[2026-12-02] — Incidencia operativa de rama DATA-154 y recuperación
+- Una operación de creación omitió branch y generó accidentalmente el commit a581d169 en main, añadiendo únicamente el expediente DATA-154.
+- Se revirtió el contenido añadido con el commit 203f3c36 en main. Comparación del árbol de main contra el SHA protegido original be1d051e: 0 archivos distintos; el historial conserva ambos commits (alta y reversión).
+- El expediente se recreó correctamente en v1_work (commit a8ecac1). No se realizaron más escrituras en main.
+- Prevención: especificar branch=v1_work en cada operación de escritura y verificar el commit/ref inmediatamente.
