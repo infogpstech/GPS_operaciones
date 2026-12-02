@@ -2316,3 +2316,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## Auditoria.txt — DATA-158-R2 (2026-12-02)
 - Auditoria.txt registra R2 y el resultado local 7/7; CI pendiente.
 - Commit: 19e5d30f47d061144ea3382a5800023d026fd076.
+
+
+## ChangesLogs — DATA-158-R2 (2026-12-02)
+- ChangesLogs.txt registra alineación de estados y resultado local 7/7.
+- Commit: fa878366344ac77d8b92e3b2cc37dca33abf6acb.
