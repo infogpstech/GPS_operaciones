@@ -15,7 +15,8 @@ test('DATA-101 runtime: BackupManager returns error and does not fall back when 
     throw new Error('synthetic official backup folder unavailable');
   };
 
-  const result = env.context.BackupManager.generateBackup();
+  const output = env.context.doPost({ postData: { contents: JSON.stringify({ action: 'generateBackup', payload: {} }) } });
+  const result = JSON.parse(output.getContent());
 
   assert.equal(result.status, 'error');
   assert.match(result.message, /Failed to save to backup storage destination/);

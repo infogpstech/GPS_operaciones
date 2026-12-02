@@ -4033,3 +4033,9 @@ GOS-DATA-101 — PRUEBA RUNTIME DE FALLO DEL DESTINO OFICIAL DE BACKUP (2026-12-
 - Solo test/documentación; sin cambios productivos, mocks compartidos ni Drive real. Relación F33-BKP-03/F33-DRV-03/05.
 - Estado: PRUEBA PREPARADA; CI PENDIENTE. Gate 0/Beta continúan bloqueados.
 ================================================================================
+
+
+## DATA-100/101 — corrección de invocación en tests
+- Runs iniciales 46795410731 y 46795566021 fallaron porque BackupManager es const léxica dentro del VM y no está expuesta como env.context.BackupManager.
+- Corregidos ambos tests para invocar generateBackup vía doPost y parsear la respuesta ContentService. Solo tests/expedientes/registros; sin cambios productivos/mocks compartidos.
+- Próximo: verificar CI de los commits corregidos; continuar tareas independientes mientras se ejecutan.

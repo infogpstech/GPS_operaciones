@@ -2321,3 +2321,12 @@ Prueba DATA-101:
 
 Criterios: fallo reproducible, fail-closed, sin fallback, CI SUCCESS y Code Review aprobado. Gate 0/F-33 y Beta permanecen bloqueados.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-100/101 — CORRECCIÓN DEL HARNESS (2026-12-02)
+================================================================================
+Los runs iniciales DATA-100 (46795410731) y DATA-101 (46795566021) fallaron antes del comportamiento probado: el test intentaba acceder a env.context.BackupManager, pero BackupManager es una declaración const léxica dentro de vm.runInContext y no se expone como propiedad global. El error no señala un defecto de BackupManager ni del mock Drive.
+
+Corrección: ambos tests invocan ahora la acción pública generateBackup mediante doPost y parsean ContentService.getContent(), reproduciendo el punto de entrada de la aplicación. Se mantiene el harness sintético; no se modifica código productivo ni mocks compartidos. CI de corrección pendiente.
+================================================================================

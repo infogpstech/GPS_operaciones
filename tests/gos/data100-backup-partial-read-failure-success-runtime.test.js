@@ -15,7 +15,8 @@ test('DATA-100 runtime: BackupManager reports success after omitting a table who
     throw new Error('synthetic table read failure');
   };
 
-  const result = env.context.BackupManager.generateBackup();
+  const output = env.context.doPost({ postData: { contents: JSON.stringify({ action: 'generateBackup', payload: {} }) } });
+  const result = JSON.parse(output.getContent());
   assert.equal(result.status, 'success');
 
   const backupFolder = env.rootFolder.getFoldersByName('Backups').next();

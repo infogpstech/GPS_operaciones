@@ -1203,3 +1203,11 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Respaldos Git: Auditoria.txt 74efb5152adcbc3c7a8b906cbcf255194af2cdf7; tareas_pendientes.txt c3633dad635bffba4e9000483d7ca56dc583393d; ChangesLogs.txt 416e09dd6ac222159715ab89dd248b961e5894f1; contexto_personal_GOS.md 5e262f2818ad5cb03bd3948652973cfcc598b04a; checkpoint.md 83975e9180d5b3aefbf97e94393dddddb5bdf961; matriz_pruebas_F33_Gate0_2026-12-01.md 9b489e8b618c1223718639a65e47ebf29384d92a.
 - DATA-101: prueba de fallo de destino oficial Drive preparada en test aislado; sin cambios productivos/configuración/mocks compartidos ni Drive real. CI pendiente.
 - Siguiente: consultar run DATA-100 y run DATA-101 sin detener la preparación de la siguiente tarea independiente.
+
+
+## Corrección DATA-100/101 — checkpoint (2026-12-02)
+- HEAD base: 2b31b7eac58f0a1411aeb772b5c7dd6024e9111b; tree: 5d0140cbbc3cdfa7638a435ec8607cf23e3f9f85.
+- DATA-100 run 46795410731 FAILURE y DATA-101 run 46795566021 FAILURE por el mismo error de test: BackupManager const léxica dentro de VM no accesible como env.context.BackupManager.
+- Respaldos Git: test100 b15f75f7d9dd941047a41203b0dd6aca51bd9a3c; test101 f432c5e23329ef484bb0fa988a4734fa560f203d; expediente100 eaf6caa39a9c095d156cd0b6366faa0a220260fe; expediente101 fbfad3c7994b74b518961c5afc45072034ffdf55; Auditoria.txt 833215962b417a742ff1909e61522b4891d2e9aa; tareas_pendientes.txt 1b378bc9238d44c5518b712b1f2ddc0a7ec5ca01; ChangesLogs.txt 2b4717b8397504ba328fcc3c9e653d37089a87d0; contexto_personal_GOS.md 989704fe77a2855ad0c627f7f51a4e9d44873830; checkpoint.md a8ddffdce7c2f1fe0266bf1fa926db5c9524184e.
+- Ambos tests actualizados para invocar generateBackup por doPost, sin cambios productivos/mocks. CI de corrección pendiente.
+- Siguiente: inspeccionar nuevos runs y continuar la siguiente caracterización independiente.

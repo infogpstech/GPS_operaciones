@@ -15,7 +15,7 @@ Archivo: `tests/gos/data101-backup-destination-failure-runtime.test.js`.
 
 - Crear entorno Apps Script aislado.
 - Sustituir `DriveApp.getFolderById` solo en el contexto del test por una función que registre el ID recibido y lance una excepción sintética.
-- Ejecutar BackupManager.generateBackup.
+- Invocar la acción generateBackup mediante doPost; BackupManager es const léxica dentro del contexto VM y no es propiedad global accesible desde el test.
 - Comprobar status error, mensaje, una única solicitud al destino oficial sintético, ausencia de carpeta/backup alternativo y registro de error en consola/Logs.
 - No hay conexión a Drive real, CATALOG ni servicios desplegados.
 

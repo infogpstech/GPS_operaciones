@@ -803,3 +803,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test nuevo: tests/gos/data101-backup-destination-failure-runtime.test.js; inyecta error en el mock y verifica destino único, ausencia de carpeta alternativa y logs.
 - Test-only; F33-BKP-03/F33-DRV-03/05; CI pendiente. No se tocó Drive real ni configuración.
 - Siguiente: verificar DATA-100/101 en Actions y continuar con la siguiente prueba de recuperación/backup mientras las ejecuciones independientes avanzan.
+
+
+## DATA-100/101 — ajuste del harness (2026-12-02)
+- DATA-100 run 46795410731 y DATA-101 run 46795566021 fallaron porque BackupManager es const léxica del VM y no se expone como propiedad global.
+- Corregidos ambos casos para usar doPost action generateBackup y parsear ContentService. La modificación reproduce el punto de entrada real, sin tocar código productivo ni mocks compartidos.
+- Siguiente: revisar CI de corrección y continuar con más caracterizaciones independientes.

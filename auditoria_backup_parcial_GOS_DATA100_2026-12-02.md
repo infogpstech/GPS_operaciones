@@ -16,7 +16,7 @@ El test runtime existente confirma cobertura de diez tablas frente a los 28 recu
 Archivo: `tests/gos/data100-backup-partial-read-failure-success-runtime.test.js`.
 
 - Crear Ordenes sintética en el Spreadsheet mock y reemplazar `getDataRange` solo en esa instancia por una excepción controlada.
-- Ejecutar BackupManager.generateBackup() directamente, sin endpoint/deployment.
+- Invocar la acción generateBackup mediante doPost para reproducir el punto de entrada de la aplicación; BackupManager es const léxica dentro del VM y no se expone como propiedad global.
 - Verificar status success, archivo creado, ausencia de Ordenes en el objeto de respaldo, nueve tablas presentes, advertencia registrada y datos fuente intactos.
 - El mock Drive está aislado; no se accede al Drive real ni a GPSpedia/CATALOG.
 
