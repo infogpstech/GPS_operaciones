@@ -365,3 +365,11 @@ Sigue con la siguiente etapa. Cuando termines continua automáticamente con la s
 Checkpoint commit y continua con la siguiente sin detenerte.
 ================================================================================
 Interpretación: retomar el test estático DATA-97 desde su estado real en v1_work; mantener main intacta, corregir únicamente defectos demostrables del test, registrar auditoría/checkpoint en cada commit, no modificar handlers ni datos reales, y no ejecutar Beta mientras Gate 0/F-33 siga bloqueado.
+
+
+================================================================================
+SOLICITUD DE CONTINUIDAD — GOS (2026-12-02)
+================================================================================
+No te detengas por que esperar que termine una prueba de cli, github action o node.js, continua con los cambios mientras esperas la prueba, prepara las pruebas para los otros cambios pero no te detengas.
+================================================================================
+Interpretación: mantener pruebas anteriores ejecutándose o pendientes mientras se continúa con auditorías, cambios test-only y preparación de pruebas independientes. No esperar resultados de CLI/Node.js/GitHub Actions para avanzar en tareas que no dependan de ellos. Respetar Gate 0/F-33, decisiones D96 y restricciones de producción/Beta.

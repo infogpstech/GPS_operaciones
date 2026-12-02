@@ -774,3 +774,11 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Code Review manual del diff e76df60 aprobado sin observaciones; solo cambia el test (+3/-1), no producción.
 - Se intentó git clone de v1_work para ejecutar npm test, pero el entorno no resuelve github.com por DNS/network. Combined status de GitHub vacío; no se puede confirmar la ejecución push del workflow desde el conector.
 - DATA-97 permanece abierta hasta CI verificable. Siguiente: conseguir ejecución npm test y registrar resultados. No modificar handlers/esquema, no aprobar D96 ni ejecutar Beta.
+
+
+## GOS-DATA-98 — identidad e idempotencia de eventos (2026-12-02)
+- Verificación de Actions recuperó run 46790513852 del commit e76df60: SUCCESS, 176/176 PASS, 0 FAIL, 0 skipped; job static-audit y paso npm test completados.
+- Nueva actividad DATA-98 derivada de F33-SCH-12. Evidencia: handleLogPerformance usa orderId como Log_Rendimiento.ID y appendRow sin dedupe; handleUpdateOrderStatus agrega Historial_Estados sin ID/operationId en cada solicitud.
+- Preparado tests/gos/data98-event-idempotency-runtime.test.js con dos escenarios runtime sintéticos: duplicado de Log_Rendimiento para la misma OI y repetición de transición idéntica en Historial_Estados.
+- Cambios estrictamente test-only; handlers, esquema, mocks compartidos y recursos reales intactos. Solución funcional bloqueada por F-33/D96.
+- Siguiente: obtener CI de DATA-98 y continuar auditorías/test-only independientes en paralelo; no esperar resultados para avanzar donde no exista dependencia.

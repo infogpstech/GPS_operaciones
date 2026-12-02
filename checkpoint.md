@@ -1166,3 +1166,14 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Commits de revisión/seguimiento: 87cd3bfe378c403180f2a51f74a49858d0b9f072; fdddc7f140dee662a45fae9781eff88ceacc5b3d; 529dcda7c91408771242d2bd8fc910abb0286a72; 405f2310bd5f8a1e3cdb5d8150076a51a27df9e4; 348fbf74724d3d29694b627c418ef752705e61f4; 87c0f5221f609fcb38e7fb1c6100d97edf01ce43; 881924f0ccf5cdaa2f969610a7a44960b8ab332a; c279f4db5fb515f6ffc5fe5039215e98a7980e4f.
 - Estado de tarea: DATA-97 corregida y revisada manualmente, pero NO CERRADA por falta de CI verificable. No modificar handlers ni esquema; H-101/H-102, decisiones D96, Gate 0/F-33 y Beta continúan bloqueados.
 - Siguiente paso exacto: ejecutar `npm test` en un entorno con el repositorio disponible o recuperar el resultado del workflow push y registrarlo. Tras CI, revisar nuevamente el diff si hay fallos y solo entonces continuar con la siguiente tarea segura.
+
+
+## GOS-DATA-98 — checkpoint de continuidad (2026-12-02)
+- HEAD de partida: c6f16575b82cdaf6ae2411423be28d6d6ab5a6de; árbol base: e57c59259024132f757a96cc0bc140d24b22b791. main protegida; compare main...v1_work: 978 commits adelante, 0 detrás. main no se modifica.
+- DATA-97: GitHub Actions run 46790513852 (push, commit e76df60) SUCCESS; job static-audit completado; logs confirman 176/176 PASS, 0 FAIL, 0 skipped. Code Review manual ya aprobado. DATA-97 puede considerarse validada en CI.
+- Respaldos íntegros previos a esta edición (blobs Git): Instrucciones.txt 3fc0414c08d6f228b13ac5f0b9b27f1ec58deae2; Auditoria.txt 850c884ca6b4884fe547ca2effde36c040171fd5; tareas_pendientes.txt 8abf6b3549e146599cd38547339b0375aaabdf7c; ChangesLogs.txt aa9bae624f963f8e9c7edb3811078a68b6ff8f85; contexto_personal_GOS.md bea063b8f0374222b501de7da37347b3babee378; checkpoint.md 962f985d1a0f5ac47e93466ee444a7a5deb25b0f. Los objetos originales permanecen recuperables en el historial Git.
+- DATA-98 auditada: F33-SCH-12; Log_Rendimiento.ID reutiliza OI_ID y appendRow no deduplica; Historial_Estados carece de ID/operationId y una repetición del mismo update añade transición de estado a sí mismo.
+- Test runtime añadido: tests/gos/data98-event-idempotency-runtime.test.js (dos escenarios, harness Apps Script en memoria). Sin cambios en producción ni mocks compartidos; sin acceso a Google/GPSpedia real.
+- Estado DATA-98: auditoría completada, prueba preparada, CI pendiente. La implementación funcional de IDs/eventos permanece bloqueada por contratos F-33/D96 sin aprobar. Gate 0 y Beta no liberados.
+- Solicitud actual registrada literalmente en Instrucciones.txt: continuar cambios mientras esperan CLI/Actions/Node.js y preparar pruebas para los siguientes cambios.
+- Siguiente paso: comprobar la ejecución push de DATA-98 en Actions; mientras corre, continuar con otra auditoría/test-only compatible con F-33. Mantener main intacta y no desplegar.

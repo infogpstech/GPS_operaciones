@@ -2239,3 +2239,26 @@ Prueba alternativa:
 
 Dictamen: Code Review manual completado; CI sigue PENDIENTE. DATA-97 no se cierra hasta obtener resultado npm test verificable. Mantener H-101/H-102 y D96 como bloqueadores; no tocar producción ni ejecutar Beta.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-98 — AUDITORÍA INICIAL: IDENTIDAD E IDEMPOTENCIA DE EVENTOS (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; PRUEBA RUNTIME TEST-ONLY PREPARADA; CI PENDIENTE.
+Expediente: auditoria_identidad_eventos_GOS_DATA98_2026-12-02.md.
+
+Hallazgos basados en el código vigente:
+- handleLogPerformance agrega filas a Log_Rendimiento usando orderId en la columna ID; repetir la llamada para la misma OI genera filas con el mismo ID, sin ID propio de evento ni clave de idempotencia.
+- handleUpdateOrderStatus agrega una fila a Historial_Estados en cada solicitud. La tabla no declara columna ID ni operationId; una repetición idéntica puede producir transición En camino → En camino.
+- SchemaRegistry preliminar e inventario de columnas ya identifican Log_Rendimiento.ID como ID de OI reutilizado e Historial_Estados sin PK/event ID. F33-SCH-12 exige identidad de evento e idempotencia, pero el contrato de claves aún no está aprobado.
+
+Alcance DATA-98:
+- Añadir prueba runtime aislada para repetir handleLogPerformance con la misma OI y repetir handleUpdateOrderStatus con el mismo payload.
+- Verificar filas duplicadas, ID de orden reutilizado y ausencia de ID/operationId en encabezados.
+- Solo harness sintético y test nuevo. No cambiar handlers, tablas, SchemaRegistry contractual, mocks compartidos ni datos reales.
+- La prueba caracteriza el riesgo actual; no lo aprueba ni define por sí misma la solución.
+
+Criterios de aceptación de la caracterización: ambos escenarios reproducibles; sin llamadas reales a Google; CI npm test SUCCESS; diff acotado; Code Review aprobado. La solución funcional de IDs/eventos requiere decisiones de contrato F-33/D96 y permanece bloqueada.
+
+Dependencias y restricciones: F-33 sigue bloqueado por inventario/IDs/relaciones/ownership; D96 continúa pendiente. No ejecutar Beta ni despliegues. No alterar main.
+================================================================================

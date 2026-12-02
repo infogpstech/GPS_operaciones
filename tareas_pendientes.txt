@@ -3989,3 +3989,15 @@ Auditoría estática completa de módulos activos GOS, Legacy y GPSpedia/CATALOG
 - Se intentó clonar v1_work para ejecutar npm test, pero el entorno no resuelve github.com (DNS/network unavailable). No hay checkout local.
 - Combined status sigue vacío y el conector no expone las ejecuciones push del workflow. CI continúa PENDIENTE; no declarar DATA-97 cerrada.
 - Siguiente paso exacto: conseguir una vía de ejecución verificable de npm test/GitHub Actions y registrar el resultado. No tocar producción, no aprobar D96, no ejecutar Beta.
+
+
+================================================================================
+GOS-DATA-98 — AUDITORÍA Y PRUEBA RUNTIME DE IDENTIDAD/IDEMPOTENCIA DE EVENTOS (2026-12-02)
+================================================================================
+- Expediente: auditoria_identidad_eventos_GOS_DATA98_2026-12-02.md.
+- Hallazgo: Log_Rendimiento usa el ID de OI como ID de medición y permite append duplicado; Historial_Estados no declara ID/operationId y la repetición del mismo update puede registrar En camino → En camino.
+- Test preparado: tests/gos/data98-event-idempotency-runtime.test.js; dos escenarios runtime con mocks sintéticos, sin servicios reales ni cambios productivos/mocks compartidos.
+- Estado: AUDITORÍA COMPLETADA; PRUEBA PREPARADA; CI PENDIENTE. Caracterización, no aceptación funcional.
+- Restricción: no implementar ID/event schema/idempotencia hasta aprobar F-33/D96 y ownership. Gate 0/Beta continúan bloqueados.
+- Siguiente: revisar CI de DATA-98 mientras se continúa con auditorías test-only independientes; no detener el desarrollo por espera de resultados.
+================================================================================
