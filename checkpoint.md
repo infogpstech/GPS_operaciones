@@ -2347,3 +2347,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## Auditoria.txt — DATA-158-R3 (2026-12-02)
 - Auditoria.txt registra los casos límite adicionales y el resultado local 10/10 PASS.
 - Commit: 83335e7cff5396ae7356879cbfdaaf9d95cc4bc3.
+
+
+## ChangesLogs — DATA-158-R3 (2026-12-02)
+- ChangesLogs.txt registra los casos límite R3 y el resultado local 10/10.
+- Commit: c2d771814e187bce932c42db94123d92a54c430b.
