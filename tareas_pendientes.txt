@@ -4132,3 +4132,14 @@ GOS-DATA-109 — PRUEBA RUNTIME DE MAPEO USUARIO-SECTOR DUPLICADO (2026-12-02)
 - Solo harness/documentación; sin cambios productivos/mocks compartidos/usuarios reales. Relación F33-SCH-11/F33-REL-03.
 - Estado: PRUEBA PREPARADA; CI PENDIENTE. Cardinalidad/owner de sector requieren aprobación.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-110 — PRUEBA RUNTIME DE SEEDS USUARIO-SECTOR DE DEMOSTRACIÓN (2026-12-02)
+================================================================================
+- Expediente: auditoria_seeds_usuario_sector_GOS_DATA110_2026-12-02.md.
+- Hallazgo: initializeSystem inserta tres mapeos fijos tecnico, tecnico_exterior y supervisor en Usuarios_Sectores cuando la hoja está vacía; segunda ejecución no los duplica.
+- Test: tests/gos/data110-bootstrap-seeds-demo-user-sector-runtime.test.js. Verifica filas exactas en primer bootstrap y estabilidad en segundo.
+- Solo harness/documentación; sin cambios productivos/mocks compartidos/usuarios reales. Relación F33-SEED-02/03.
+- Estado: PRUEBA PREPARADA; CI PENDIENTE. Retirada de seeds de personas depende del contrato de bootstrap/identidad.
+================================================================================

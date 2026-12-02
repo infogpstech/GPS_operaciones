@@ -797,3 +797,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-109 prueba de mapeos Usuario-Sector
 - Añadida caracterización runtime de duplicados: update y lookup actúan sobre la primera coincidencia normalizada, dejando otro sector activo.
 - Solo test nuevo y expediente; sin cambios productivos/mocks compartidos/usuarios reales. CI pendiente.
+
+
+[2026-12-02] — GOS-DATA-110 prueba de seeds de usuarios
+- Añadida caracterización runtime: initializeSystem inserta tres mapeos usuario-sector de demostración en hoja vacía y no los duplica en la segunda ejecución.
+- Solo test nuevo y expediente; sin cambios productivos/mocks compartidos ni usuarios reales. CI pendiente.

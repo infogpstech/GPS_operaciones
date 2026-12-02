@@ -188,3 +188,8 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## Evidencia de caracterización — DATA-109 (2026-12-02)
 - F33-SCH-11/F33-REL-03: `tests/gos/data109-user-sector-duplicate-mapping-runtime.test.js` prepara dos mapeos activos del mismo username normalizado; update/lookup operan sobre primera coincidencia.
 - Estado: caracterización pendiente de CI; no define cardinalidad ni sector primario. F-33 sigue bloqueado.
+
+
+## Evidencia de caracterización — DATA-110 (2026-12-02)
+- F33-SEED-02/03: `tests/gos/data110-bootstrap-seeds-demo-user-sector-runtime.test.js` confirma que bootstrap vacío agrega tres mapeos de usuarios de demostración y que segunda ejecución no duplica.
+- Estado: caracterización pendiente de CI; la idempotencia no satisface el requisito de no sembrar personas. No modifica código.

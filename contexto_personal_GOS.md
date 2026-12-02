@@ -870,3 +870,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test nuevo: tests/gos/data109-user-sector-duplicate-mapping-runtime.test.js; dos mapeos sintéticos A/B, update C, verifica solo primer registro y lookup C.
 - Test-only; cardinalidad/owner pendientes de contrato F-33/D96; no se tocaron usuarios reales ni producción.
 - Siguiente: verificar DATA-108/109 y continuar con otras tablas candidatas.
+
+
+## GOS-DATA-110 — seeds de usuario-sector (2026-12-02)
+- initializeSystem agrega tres mapeos fijos de demostración en Usuarios_Sectores al iniciar vacío; segunda ejecución no duplica. F33-SEED-02 indica que no deben sembrarse relaciones de usuarios de demostración.
+- Test nuevo: tests/gos/data110-bootstrap-seeds-demo-user-sector-runtime.test.js; verifica tres filas y repetición idempotente.
+- Test-only; no se modificó producción. Retirada de seeds depende de contrato F-33/identidad.
+- Siguiente: comprobar CI DATA-110 y continuar con otras tareas de bootstrap sin esperar.

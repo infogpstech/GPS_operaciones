@@ -2475,3 +2475,20 @@ Prueba DATA-109: insertar dos mapeos sintéticos con mismo username normalizado 
 
 Relación: F33-SCH-11/F33-REL-03 y contrato de sectores. Cardinalidad/owner no aprobados; Gate 0/Beta bloqueados.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-110 — AUDITORÍA INICIAL: SEEDS DE USUARIOS/SECTORES DE DEMOSTRACIÓN (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; PRUEBA RUNTIME TEST-ONLY PREPARADA; CI PENDIENTE.
+Expediente: auditoria_seeds_usuario_sector_GOS_DATA110_2026-12-02.md.
+
+Hallazgo H-BOOTSTRAP-DEMO-USER-MAPPINGS:
+- initializeSystem crea Usuarios_Sectores con tres mapeos fijos: tecnico/San Pedro Sula, tecnico_exterior/Tegucigalpa, supervisor/La Ceiba.
+- El seed ocurre en Spreadsheet vacío; segunda ejecución no duplica porque solo corre cuando getLastRow <= 1.
+- F33-SEED-02 prohíbe crear usuarios/relaciones de demostración y limita seeds a catálogos aprobados. La idempotencia no justifica esos mapeos.
+
+Prueba DATA-110: bootstrap vacío, verificar tres filas de demostración y segunda ejecución sin duplicados. Solo test/documentación; no cambiar initializeSystem ni datos reales.
+
+Relación: F33-SEED-02/03 y contrato de identidad/sector. Gate 0/F-33/Beta bloqueados.
+================================================================================
