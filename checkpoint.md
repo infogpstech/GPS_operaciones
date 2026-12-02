@@ -2301,3 +2301,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Se alinearon estados sintéticos con DATA-36: perfil/relación Activo y credencial Activa, conservando ResetRequerido.
 - Commit R2: 6e3f7a9c8b7c934879742063ce3fba9ebd42f562.
 - Reejecución local Node 22 tras R2: 7/7 PASS, 0 FAIL. CI GitHub sigue sin workflow runs; suite completo no ejecutado.
+
+
+## DATA-158-R2 — tareas_pendientes (2026-12-02)
+- tareas_pendientes.txt registra R2, commit y resultado local 7/7 PASS; CI pendiente.
+- Commit: cc54a0f81cf43634aeeeee7517d6370e55d39fa8.
