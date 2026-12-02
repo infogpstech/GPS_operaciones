@@ -685,3 +685,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — cierre GOS-DATA-93 / inicio DATA-94
 - DATA-93 validada: CI 46776748811, 172/172 PASS; Admin global y denegación Técnico confirmados. Pages 46776747688 SUCCESS.
 - DATA-94 audita persistencia de reporte y respuesta success pese a fallo appendRow; test runtime pendiente.
+
+
+
+[2026-12-02] — GOS-DATA-94 caracterización runtime
+- Añadida prueba de fallo sintético appendRow en reporte mensual; el handler devuelve success con datos calculados pese a no persistir. Sin cambios productivos; CI pendiente.

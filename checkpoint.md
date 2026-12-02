@@ -1065,3 +1065,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - handleGetOvertimeReport absorbe fallos de findOrCreateSheet/appendRow en try/catch, registra console.error y devuelve success con reportList aunque no persista.
 - Siguiente: test runtime con appendRow fallando en una instancia FakeSheet aislada; comprobar respuesta success, log, ausencia de fila y ScriptLock.
 - Restricciones: solo test; sin cambios productivos/mocks ni acceso a GPSpedia real/Beta.
+
+
+## GOS-DATA-94 — prueba runtime añadida (2026-12-02)
+- Test: tests/gos/data94-overtime-report-save-failure-success-runtime.test.js. Users sintético admin; appendRow falla solo en instancia Reporte_Horas_Extras del test.
+- Assertions: API success/data calculado, reporte permanece solo con encabezados, console.error registrado y ScriptLock liberado.
+- Solo test nuevo y registros; producción/mocks intactos. CI pendiente.

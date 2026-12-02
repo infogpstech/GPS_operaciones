@@ -2140,3 +2140,8 @@ Restricciones: test-only; inyectar fallo solo sobre la instancia FakeSheet del t
 
 Criterios: fallo appendRow reproducible; respuesta, log y ausencia de persistencia verificados; CI PASS y Code Review aprobado.
 ================================================================================
+
+## GOS-DATA-94 — prueba runtime añadida (2026-12-02)
+- Test: tests/gos/data94-overtime-report-save-failure-success-runtime.test.js. Users sintético admin, datos de horas extra y appendRow de Reporte_Horas_Extras falla solo en instancia FakeSheet del test.
+- Comprueba respuesta success con reportList, ausencia de fila persistida, console.error y ScriptLock liberado.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.

@@ -25,3 +25,9 @@ Preparar Users externo sintético con rol administrador y datos de Ordenes/Histo
 - CI PASS, Code Review aprobado y diff limitado a test/registros.
 
 **Estado: AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.**
+
+## Prueba runtime añadida (2026-12-02)
+- Test: tests/gos/data94-overtime-report-save-failure-success-runtime.test.js.
+- Users externo sintético admin; se prepara una hora extra y Reporte_Horas_Extras con encabezados. appendRow se reemplaza solo en esa FakeSheet por una función que lanza error.
+- Verifica response success con reportList, hoja sin fila persistida, console.error y ScriptLock liberado.
+- Sin cambios productivos/mocks compartidos. CI pendiente.

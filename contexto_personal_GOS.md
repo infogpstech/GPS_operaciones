@@ -701,3 +701,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## GOS-DATA-94 — siguiente
 - Verificar que getOvertimeReport absorbe fallo de persistencia y devuelve success con datos calculados. Inyectar error solo en FakeSheet del test.
 - Auditoría inicial registrada; test runtime pendiente.
+
+
+## GOS-DATA-94 — prueba runtime añadida
+- Test: tests/gos/data94-overtime-report-save-failure-success-runtime.test.js. Simula error appendRow en una FakeSheet local; confirma que getOvertimeReport responde success aunque no persista el reporte.
+- Verifica log y lock. Sin cambios productivos/mocks. CI pendiente.
