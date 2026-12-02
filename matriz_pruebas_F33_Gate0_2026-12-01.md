@@ -625,3 +625,9 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - Node 22 local: 7/7 PASS, 0 FAIL. Primer intento 5/6; fixture corregido y prueba de credenciales duplicadas añadida.
 - GitHub Actions: sin runs/combined status para el commit; CI pendiente. No se ejecutó npm test del repositorio por falta de resolución DNS para github.com al intentar clonar.
 - Test-only sintético; no libera F-33/H-101 ni autoriza migración real.
+
+
+### DATA-158-R2 — precisión de estados sintéticos (2026-12-02)
+- Se alinean los estados con DATA-36: perfil/relación Activo y credencial Activa; ResetRequerido para credenciales no migrables.
+- Commit R2: 6e3f7a9c8b7c934879742063ce3fba9ebd42f562.
+- Node 22 local: 7/7 PASS tras R2. CI sin runs; suite completo pendiente.
