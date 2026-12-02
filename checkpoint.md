@@ -2269,3 +2269,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## DATA-158 — tarea y evidencia registradas (2026-12-02)
 - tareas_pendientes.txt incorpora el test, commits base/R1, resultado local 7/7 y estado CI pendiente.
 - Commit: deaa4f90765f447cd22d0be87d9bb6dabb251d46.
+
+
+## Matriz F-33 — DATA-158 (2026-12-02)
+- La matriz registra resultado local 7/7, R1, ausencia de workflow runs y suite completo pendiente.
+- Commit: 11c3e11b220ed928b38ee9422d13be945da454b6.
