@@ -478,3 +478,9 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - F33-SCH-03/F33-COMP-05: CI R1 46896775372 SUCCESS, 221/221 PASS; Code Review y comparación aprobados.
 - getNextId con Configuracion reordenada deja invisible Counter_<prefix>, repite el ID y agrega filas desalineadas. Canónico incrementa correctamente.
 - Caracterización local test-only; correctivo productivo pendiente del contrato F-33.
+
+
+## Cierre de evidencia — DATA-139 (2026-12-02)
+- F33-COMP-05/F33-SEED: CI R1 46897608615 SUCCESS, 222/222 PASS; Code Review y comparación aprobados.
+- handleGetSystemConfig agrega ocho defaults con appendRow fijo; Configuracion reordenada provoca que la lectura por encabezados devuelva configuración vacía.
+- Caracterización local test-only; correctivo productivo pendiente de F-33.

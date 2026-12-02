@@ -51,3 +51,8 @@ Se añadió tests/gos/data139-system-config-seed-header-reorder-runtime.test.js.
 ## 7. Revisión R1
 
 CI inicial 46897407719 falló únicamente por comparar con deepStrictEqual un objeto vacío originado en el VM contra un literal del proceso Node. Se reemplazó por una aserción de longitud de Object.keys, sin cambiar el resultado esperado ni el alcance. CI R1 pendiente.
+
+
+## 8. Cierre
+
+CI R1 46897608615 SUCCESS: 222/222 PASS, 0 FAIL, 0 skipped. La ejecución inicial falló por una aserción cross-realm, corregida en R1. Code Review manual y comparación aprobados; diff limitado a la aserción y documentación. H-139-01 confirmado: los defaults de Configuracion se agregan en orden físico fijo y no son reconocidos cuando los encabezados están reordenados. DATA-139 queda IMPLEMENTADA (validación local), no corregida en producción. Gate 0/F-33/Beta continúan bloqueados.

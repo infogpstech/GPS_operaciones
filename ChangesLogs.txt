@@ -1153,3 +1153,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-139-R1
 - Reemplazado deepStrictEqual de objeto cross-realm por comprobación de cero claves, porque el prototipo VM no coincide con el objeto del test.
 - Solo test; CI R1 pendiente. Sin cambios productivos ni mocks compartidos.
+
+
+[2026-12-02] — Cierre GOS-DATA-139
+- CI R1 46897608615 SUCCESS: 222/222 PASS. La falla inicial fue una aserción cross-realm, corregida sin tocar producción.
+- Code Review y comparación aprobados; bootstrap de Configuracion reordenada deja los defaults ilegibles.
+- Correctivo productivo pendiente de F-33; test aislado con FakeSpreadsheet y stub local.

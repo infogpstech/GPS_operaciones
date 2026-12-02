@@ -1285,3 +1285,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## GOS-DATA-139-R1
 - CI inicial falló por comparar un objeto VM con un literal Node mediante deepStrictEqual; ambos estaban vacíos, pero tenían prototipos distintos.
 - Corregida la aserción con Object.keys(...).length; CI R1 pendiente. Sin cambios productivos.
+
+
+## GOS-DATA-139 — cierre
+- CI R1 46897608615 SUCCESS, 222/222 PASS; Code Review y comparación aprobados.
+- Confirmado que handleGetSystemConfig siembra defaults posicionalmente y devuelve configuración vacía con headers reordenados. Solo caracterización local; correctivo productivo pendiente de F-33.
+- Próximo: continuar F33-COMP-05 y protocolo documental integral.
