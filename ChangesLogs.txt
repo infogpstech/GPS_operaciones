@@ -648,3 +648,7 @@
 
 [2026-12-02] — cierre GOS-DATA-90 / inicio DATA-91
 - CI 46775531654 SUCCESS, 167/167 PASS. Confirmado retraso/notificación por getOrders; limpiadas duplicaciones de checkpoint. Nueva auditoría de persistencia mensual de horas extras.
+
+
+[2026-12-02] — GOS-DATA-91 caracterización runtime
+- Añadida prueba de caché mensual getOvertimeReport: segunda consulta calcula nuevo técnico pero no actualiza Reporte_Horas_Extras porque ya existe una fila del mes. Sin cambios productivos; CI pendiente.

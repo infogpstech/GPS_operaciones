@@ -1005,3 +1005,9 @@
 
 ## GOS-DATA-91 — siguiente auditoría
 - getOvertimeReport solo persiste filas si no existe ninguna para el mes; si ya existe, ignora nuevos técnicos aunque la respuesta los calcule. Siguiente: test runtime con dos técnicos.
+
+
+## GOS-DATA-91 — prueba runtime añadida (2026-12-02)
+- Test añadido: tests/gos/data91-overtime-report-month-cache-runtime.test.js. Users externo solo sintético en harness; dos consultas para diciembre 2026 con Técnico A y luego A+B.
+- Assertions: segunda respuesta contiene A+B, pero Reporte_Horas_Extras solo persiste A por cache/exists a nivel mes; dos locks liberados.
+- Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.

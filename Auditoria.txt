@@ -2033,3 +2033,9 @@ Test-only; usar solo Users sintético dentro del harness, sin leer/modificar GPS
 3. CI PASS, diff limitado y Code Review aprobado.
 
 **Estado:** AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.
+
+
+## GOS-DATA-91 — prueba runtime añadida (2026-12-02)
+- Test: tests/gos/data91-overtime-report-month-cache-runtime.test.js. Primera consulta calcula/persiste Técnico A; luego se añade Técnico B al mismo mes y se consulta de nuevo.
+- Comprueba segunda respuesta incluye A+B, pero Reporte_Horas_Extras conserva solo A porque la existencia se verifica por mes completo; dos locks liberados.
+- Users se simula solo en harness. Sin cambios productivos ni mocks compartidos. CI pendiente.

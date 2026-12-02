@@ -654,3 +654,9 @@
 
 ## GOS-DATA-91 — siguiente
 - Caracterizar caché mensual de getOvertimeReport: segundo técnico calculado en respuesta pero no persistido si el mes ya existe.
+
+
+## GOS-DATA-91 — prueba runtime añadida (2026-12-02)
+- Test: tests/gos/data91-overtime-report-month-cache-runtime.test.js. Primera consulta calcula/persiste Técnico A; luego se añade Técnico B al mismo mes y se consulta de nuevo.
+- Comprueba segunda respuesta incluye A+B, pero Reporte_Horas_Extras conserva solo A porque la existencia se verifica por mes completo; dos locks liberados.
+- Users se simula solo en harness. Sin cambios productivos ni mocks compartidos. CI pendiente.
