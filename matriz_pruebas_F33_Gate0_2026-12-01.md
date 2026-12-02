@@ -565,3 +565,8 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## Evidencia de caracterización — DATA-147 (2026-12-02)
 - F33-COMP-03: test runtime de escritura Historial_Estados desde handleUpdateOrderStatus con headers canónicos/reordenados.
 - El estado OI se actualiza, pero appendRow posicional desplaza campos del evento; CI pendiente.
+
+
+## Evidencia de caracterización — DATA-148 (2026-12-02)
+- F33-COMP-03: test de escritura de Historial_Estados desde checkAndExpireDrafts con headers canónicos/reordenados.
+- La orden se expira correctamente, pero el evento se desplaza por appendRow posicional; CI pendiente.

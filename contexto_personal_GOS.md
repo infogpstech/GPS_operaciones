@@ -1391,3 +1391,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - handleUpdateOrderStatus actualiza Ordenes por encabezado, pero appendRow de Historial_Estados usa orden físico fijo.
 - Test canónico/reordenado verifica que el estado OI cambia, mientras el evento queda malformado en el layout reordenado.
 - CI pendiente; test-only.
+
+
+## GOS-DATA-148 — prueba preparada
+- checkAndExpireDrafts cambia la orden a Expirada por encabezado, pero appendRow del evento usa orden físico fijo.
+- Test canónico/reordenado; CI pendiente, sin cambios productivos/mocks.

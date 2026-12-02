@@ -2013,3 +2013,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Nuevo test: tests/gos/data147-update-order-status-history-header-reorder-runtime.test.js. Nuevo expediente: auditoria_update_order_status_history_header_GOS_DATA147_2026-12-02.md.
 - Test-only; CI pendiente; no se modifica producción ni mocks compartidos.
 - Próximo: CI y Code Review; después caracterizar los escritores restantes de Historial_Estados y reconciliar DATA-116/129.
+
+
+## GOS-DATA-148 — checkpoint inicial y prueba preparada (2026-12-02)
+- HEAD base: 88fcf16e75ca7fabc8c85deec5f1c6438786fe82; rama v1_work; main intacta.
+- DATA-147 en CI/Review; se continúa auditoría independiente del escritor checkAndExpireDrafts.
+- Nuevo test: tests/gos/data148-expire-drafts-history-header-reorder-runtime.test.js. Nuevo expediente: auditoria_expire_drafts_history_header_GOS_DATA148_2026-12-02.md.
+- Verifica que Ordenes cambia Borrador→Expirada y que Historial_Estados recibe evento posicionalmente desplazado con headers reordenados.
+- Solo test/documentación; CI pendiente; sin producción/mocks compartidos.
+- Próximo: CI/Review y continuar checkAndUpdateJobDelays, handleLunchAndRescheduling y reassignNextJob como escritores de historial. Gate 0/F-33/Beta bloqueados.

@@ -5026,3 +5026,16 @@ GOS-DATA-147 — ESCRITOR PRINCIPAL DE HISTORIAL_ESTADOS (2026-12-02)
 - Restricciones: test-only; sin producción/mocks compartidos/recursos reales. Gate 0/F-33/Beta bloqueados.
 - Próximo: CI/Review; después revisar checkAndExpireDrafts, checkAndUpdateJobDelays, handleLunchAndRescheduling y reassignNextJob como escritores de historial.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-148 — ESCRITURA DE HISTORIAL DESDE CHECKANDEXPIREDRAFTS (2026-12-02)
+================================================================================
+- Objetivo: caracterizar evento de expiración con Historial_Estados reordenada.
+- Alcance: borrador sintético vencido, cambio de Ordenes y escritura del evento por encabezado.
+- Test: tests/gos/data148-expire-drafts-history-header-reorder-runtime.test.js.
+- Hallazgo H-148-01: Ordenes se actualiza por header-map; Historial_Estados recibe appendRow posicional desplazado.
+- Estado: AUDITORÍA COMPLETADA; PRUEBA PREPARADA; CI PENDIENTE.
+- Restricciones: test-only; sin producción/mocks compartidos/recursos reales. Gate 0/F-33/Beta bloqueados.
+- Próximo: CI/Review; después checkAndUpdateJobDelays, handleLunchAndRescheduling y reassignNextJob.
+================================================================================

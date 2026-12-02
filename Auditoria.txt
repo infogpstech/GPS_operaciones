@@ -3822,3 +3822,13 @@ GOS-DATA-147 — ESCRITURA DE HISTORIAL_ESTADOS DESDE UPDATEORDERSTATUS (2026-12
 - H-147-01: evento queda semánticamente corrupto con columnas reordenadas aunque el estado de Ordenes se actualice.
 - Solo test/documentación; CI pendiente; sin producción/mocks compartidos/recursos reales. Gate 0/F-33/Beta bloqueados.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-148 — ESCRITURA HISTORIAL_ESTADOS DESDE CHECKANDEXPIREDRAFTS (2026-12-02)
+================================================================================
+- checkAndExpireDrafts actualiza Ordenes por encabezado, pero agrega evento en Historial_Estados con appendRow posicional.
+- Prueba canónico/reordenado con borrador sintético vencido; comprueba Estado Expirada y campos del evento por encabezado.
+- H-148-01: evento desplazado cuando Historial_Estados está reordenada. CI pendiente.
+- Solo test/documentación; sin producción/mocks compartidos/recursos reales. Gate 0/F-33/Beta bloqueados.
+================================================================================

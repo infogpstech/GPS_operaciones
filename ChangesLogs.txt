@@ -1250,3 +1250,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-147, escritor Historial_Estados
 - Añadida caracterización runtime de handleUpdateOrderStatus con encabezados canónicos/reordenados.
 - La OI actualiza Estado, pero appendRow desplaza los campos del evento con columnas reordenadas. Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+[2026-12-02] — GOS-DATA-148, expiración de borradores
+- Añadida caracterización de checkAndExpireDrafts con Historial_Estados canónica/reordenada.
+- Estado de Ordenes cambia a Expirada, pero el evento se desplaza por appendRow posicional. Sin cambios productivos ni mocks compartidos. CI pendiente.
