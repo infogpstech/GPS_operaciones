@@ -1389,3 +1389,16 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - DATA-119: auditoría de handleCreateOT y prueba runtime test-only para F33-COMP-02; compara OI_ID canónico y reordenado. No se modifica producción ni mocks compartidos.
 - Respaldos previos: Instrucciones.txt=47d1e243e16e5ee4d68d289d14d1640fe6916f3b; Auditoria.txt=0ada0dd746cdb97317e9d203f88beb15c14581d4; ChangesLogs.txt=a2d7968d0569b005c50d74b1a930431707292c59; checkpoint.md=d7547378b3dbed756b2403cd8622a4f492b4df18; contexto_personal_GOS.md=2f726c7467b409be113dbab273b0e47ebf493fb0; matriz_pruebas_F33_Gate0_2026-12-01.md=f58d011a747c19483a71da8e8bfb365c543e565a; tareas_pendientes.txt=6a873418a4ca1453065795f82941147624fa074b.
 - Próximo paso inmediato: revisar CI DATA-119 y Code Review del diff; después continuar con el siguiente consumidor posicional independiente. Gate 0/F-33 y Beta siguen bloqueados.
+
+
+## GOS-DATA-119 — cierre (2026-12-02)
+- Commit: 5038e29db423932f073cff7f7a71bb5c00e4c433; CI run 46869232042 SUCCESS, 198/198 PASS, 0 FAIL, 0 skipped.
+- Code Review manual y comparación con respaldos aprobados; solo test/documentación, sin producción ni mocks compartidos.
+- F33-COMP-02 caracterizado y validado en mocks; la corrección de handleCreateOT sigue pendiente de contratos F-33.
+
+## GOS-DATA-120 — checkpoint (2026-12-02)
+- HEAD verificado antes de cambios: 5038e29db423932f073cff7f7a71bb5c00e4c433; tree d9bc73a55cf2dca535a6d7e5e6d2de1e0325b07b; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec. Solo v1_work; main sin modificar.
+- DATA-120 audita getUserRole/handleGetUsersList: acceso posicional a Users externo A:G. Test mock sintético para encabezados canónicos, reordenados y privilegios ausentes.
+- No se modifica producción, mocks compartidos, usuarios reales ni recursos GPSpedia. H-101 sigue bloqueando migración.
+- Respaldos previos: Auditoria.txt=4950bf5a49583d4d71a746b4253c0fb782ac710a; ChangesLogs.txt=92de1a728f544e46bcb077a61caea29f9d9ca64a; checkpoint.md=073479dd8065682173a0bc582aa7ad07590c0a9b; contexto_personal_GOS.md=df5bdbad572faea5839eaf3e09d52c74acf50970; matriz_pruebas_F33_Gate0_2026-12-01.md=579bd83cc5c542808f363d1402170a60227f5e6d; tareas_pendientes.txt=d87740eef48ac3a9815c5ab3c6ac557c316358cf.
+- Siguiente paso inmediato: revisar CI DATA-120 y Code Review; continuar con la siguiente caracterización F-33 independiente. Gate 0/F-33 y Beta siguen bloqueados.

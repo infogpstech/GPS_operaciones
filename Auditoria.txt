@@ -2709,3 +2709,35 @@ Respaldos íntegros previos a edición (blob SHA):
 - tareas_pendientes.txt: 6a873418a4ca1453065795f82941147624fa074b
 El nuevo expediente y test son archivos nuevos; no sustituyen ni modifican archivos previos.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-119 — CIERRE DE CARACTERIZACIÓN F33-COMP-02 (2026-12-02)
+================================================================================
+- CI GOS static audit run 46869232042: SUCCESS; Node.js ejecutó 198 pruebas, 198 PASS, 0 FAIL, 0 skipped.
+- Code Review manual del commit 5038e29db423932f073cff7f7a71bb5c00e4c433: el diff añade exclusivamente test y documentación; no modifica services/gos/gos-core.js ni mocks compartidos. El escenario canónico recupera OT existente y el reordenado expone el append duplicado/desalineado.
+- Comparación con respaldo: los siete registros preexistentes fueron modificados solo por adición; los archivos de prueba/expediente son nuevos. Sin diferencias fuera del alcance.
+- H-F33-COMP-02 queda CARACTERIZADO Y VALIDADO EN MOCKS; no corregido. Gate 0/F-33 y Beta continúan bloqueados.
+
+================================================================================
+GOS-DATA-120 — AUDITORÍA INICIAL: USERS EXTERNO DEPENDE DE ÍNDICES FÍSICOS (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; PRUEBA RUNTIME TEST-ONLY PREPARADA.
+Hallazgo H-F33-COMP-01:
+- Archivo: services/gos/gos-core.js, funciones getGpsPediaUsersSheet, handleGetUsersList y getUserRole.
+- getUserRole compara username en row[1] y obtiene privilegios desde row[3]; handleGetUsersList proyecta ID, username, privilegios, teléfono, correo y nombre desde row[0], row[1], row[3], row[4], row[5] y row[6].
+- El contrato implícito depende del orden A:G de la hoja externa Users y no verifica encabezados ni ausencia de campos. Reordenar o quitar una columna cambia silenciosamente la identidad/rol/campos interpretados.
+- Dependencia: Spreadsheet externo Users, Usuarios_Sectores/Tecnicos indirectos para sector; no debe escribirse ni alterarse el recurso GPSpedia.
+- Riesgo: usuario/rol equivocado, listados vacíos o proyección incorrecta durante una futura migración.
+- Alcance: test runtime mock sobre el spreadsheet externo sintético provisto por el harness; comparar encabezados canónicos, reordenados y campo de privilegios ausente. Solo lectura; sin código productivo, sin mocks compartidos, sin exportar datos reales ni desplegar.
+- Restricción: H-101 y la propiedad/identidad GOS siguen bloqueando cualquier migración/cambio productivo. La prueba no autoriza escritura en GPSpedia ni definir el esquema final de Usuarios.
+
+Respaldos íntegros previos a edición (blob SHA):
+- Auditoria.txt: 4950bf5a49583d4d71a746b4253c0fb782ac710a
+- ChangesLogs.txt: 92de1a728f544e46bcb077a61caea29f9d9ca64a
+- checkpoint.md: 073479dd8065682173a0bc582aa7ad07590c0a9b
+- contexto_personal_GOS.md: df5bdbad572faea5839eaf3e09d52c74acf50970
+- matriz_pruebas_F33_Gate0_2026-12-01.md: 579bd83cc5c542808f363d1402170a60227f5e6d
+- tareas_pendientes.txt: d87740eef48ac3a9815c5ab3c6ac557c316358cf
+El expediente y test DATA-120 son archivos nuevos.
+================================================================================

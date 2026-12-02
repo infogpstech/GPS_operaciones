@@ -4251,3 +4251,22 @@ GOS-DATA-119 — PRUEBA RUNTIME DE COMPATIBILIDAD OI–OT CON OI_ID REORDENADO (
 - Solo harness/documentación; sin cambios productivos, mocks compartidos, hojas reales ni Drive real. Relación F33-COMP-02/F33-REL-01.
 - Estado: PRUEBA PREPARADA; CI PENDIENTE. Gate 0/F-33 continúa bloqueado.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-119 — CERRADA: CARACTERIZACIÓN F33-COMP-02 (2026-12-02)
+================================================================================
+- CI 46869232042 SUCCESS: 198/198 PASS, 0 FAIL, 0 skipped.
+- Code Review manual y comparación con respaldo aprobados; solo test/documentación, sin cambios productivos ni mocks compartidos.
+- H-F33-COMP-02 caracterizado y validado en mocks; la dependencia posicional de handleCreateOT no está corregida.
+- Gate 0/F-33 y Beta continúan bloqueados.
+
+================================================================================
+GOS-DATA-120 — PRUEBA RUNTIME DE COMPATIBILIDAD DE USERS EXTERNO (2026-12-02)
+================================================================================
+- Expediente: auditoria_users_header_posicional_GOS_DATA120_2026-12-02.md.
+- Hallazgo: getUserRole y handleGetUsersList interpretan Users mediante índices físicos A:G; no localizan los campos por encabezado.
+- Test: tests/gos/data120-users-header-reorder-runtime.test.js. Compara layout canónico, privilegios reordenados y ausencia de encabezado de privilegios con hoja externa sintética del mock.
+- Solo lectura/test/documentación; sin escrituras a GPSpedia, cambios productivos, mocks compartidos ni datos reales. Relación F33-COMP-01; H-101 permanece bloqueante.
+- Estado: PRUEBA PREPARADA; CI PENDIENTE. Gate 0/F-33 continúa bloqueado.
+================================================================================

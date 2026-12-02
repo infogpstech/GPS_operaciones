@@ -244,3 +244,13 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - F33-COMP-02/F33-REL-01: `tests/gos/data119-create-ot-oi-id-header-reorder-runtime.test.js` compara la deduplicación OI–OT con OI_ID en B y reordenado a C.
 - Resultado esperado de caracterización: el orden canónico recupera la OT existente; el orden reordenado provoca append duplicado por lectura posicional.
 - Estado: CI pendiente; no modifica handler ni define el contrato final de cardinalidad/IDs.
+
+
+## Cierre de evidencia — DATA-119 (2026-12-02)
+- F33-COMP-02/F33-REL-01: CI 46869232042 SUCCESS, 198/198 PASS. Code Review manual y comparación aprobados.
+- Resultado: dependencia posicional de handleCreateOT caracterizada; no corregida. Gate 0 permanece bloqueado.
+
+## Evidencia de caracterización — DATA-120 (2026-12-02)
+- F33-COMP-01: test mock para getUserRole/handleGetUsersList ante encabezados Users reordenados y campo de privilegios ausente.
+- Usa exclusivamente el Spreadsheet externo sintético del harness y solo lectura; no implica migración ni escritura en GPSpedia.
+- Estado: CI pendiente; H-101 y propiedad de Usuarios siguen bloqueando cambios productivos.

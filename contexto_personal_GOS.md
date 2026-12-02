@@ -950,3 +950,14 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Prueba nueva tests/gos/data119-create-ot-oi-id-header-reorder-runtime.test.js; escenario canónico recupera OT y reordenado caracteriza append duplicado.
 - Solo test/documentación; F33-COMP-02/F33-REL-01. Sin cambios productivos ni mocks compartidos.
 - Siguiente: validar CI/Code Review y continuar consumidores posicionales.
+
+
+## GOS-DATA-119 — cierre de validación (2026-12-02)
+- CI 46869232042: 198/198 PASS; revisión manual y comparación aprobadas.
+- F33-COMP-02 queda caracterizado en mocks, sin corrección de producción.
+
+## GOS-DATA-120 — Users externo (2026-12-02)
+- Auditoría de getUserRole/handleGetUsersList: usan índices fijos A:G y no resuelven campos por encabezado.
+- Test nuevo tests/gos/data120-users-header-reorder-runtime.test.js con hoja Users sintética, solo lectura.
+- F33-COMP-01/H-101; no escribir en GPSpedia ni cambiar producción.
+- Siguiente: revisar CI/Code Review y continuar consumidores posicionales.

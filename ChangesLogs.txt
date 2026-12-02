@@ -854,3 +854,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Añadida auditoría y prueba runtime mock que compara la deduplicación de handleCreateOT con OI_ID en la columna canónica B y desplazado a C.
 - Se caracteriza que la posición física B provoca append duplicado cuando cambia el orden de encabezados.
 - Solo test/documentación; sin cambios productivos, mocks compartidos ni datos reales. CI pendiente.
+
+
+[2026-12-02] — GOS-DATA-119 validación de CI y Code Review
+- Workflow GOS static audit 46869232042 SUCCESS: 198/198 PASS, 0 FAIL, 0 skipped.
+- Revisión manual y comparación con respaldos aprobadas; caracterización F33-COMP-02 cerrada sin corregir producción.
+
+[2026-12-02] — GOS-DATA-120 prueba de compatibilidad Users
+- Añadida auditoría y prueba mock de dependencia posicional en getUserRole/handleGetUsersList para encabezados reordenados y campo de privilegios ausente.
+- Solo lectura sobre Spreadsheet externo sintético; no se escriben recursos GPSpedia ni se modifica producción. CI pendiente.
