@@ -2364,3 +2364,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Commit: ec643a1673714a43daf718c493adb3829a0aa699.
 - hashPassword genera SHA-256 de 64 hex; verifyPassword acepta hash o texto plano. Users no contiene HashVersion/procedencia, por lo que 64 hex no prueba por sí solo que el valor sea hash.
 - DATA-158 debe endurecerse en test-only para requerir clasificación de procedencia explícita; sin ella, ResetRequerido. No migrar datos reales.
+
+
+## DATA-159/158-R4 — siguiente paso registrado (2026-12-02)
+- tareas_pendientes.txt registra H-159-01 y abre R4 para endurecer la simulación frente a 64-hex sin procedencia.
+- Commit: 038c10e4a44989a42d7ab2f47c7e7e046dceeb90.
