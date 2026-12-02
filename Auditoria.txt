@@ -3979,3 +3979,13 @@ GOS-DATA-158 — SIMULACIÓN SINTÉTICA DE IDENTIDAD (2026-12-02)
 
 
 [DATA-158-R3 — 2026-12-02] Ampliación de casos límite: credencial faltante, sector sin ID estable y múltiples sectores activos sin elección arbitraria. Resultado local Node 22: 10/10 PASS. CI y suite global pendientes.
+
+
+================================================================================
+GOS-DATA-159 / DATA-158-R4 — PROCEDENCIA DE HASH LEGACY (2026-12-02)
+================================================================================
+- hashPassword genera SHA-256 de 64 hex; verifyPassword acepta también texto plano. Users no conserva HashVersion ni procedencia.
+- 64 hex no demuestra que el valor sea hash; H-159-01 exige clasificación de procedencia antes de migrar.
+- DATA-158-R4 ahora requiere etiqueta explícita de manifiesto sintético; 64-hex sin etiqueta -> ResetRequerido.
+- Node 22 local: 10/10 PASS; CI GitHub y suite completo pendientes. No se accede a cuentas reales.
+================================================================================
