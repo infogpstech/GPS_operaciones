@@ -4218,3 +4218,14 @@ GOS-DATA-116 — PRUEBA RUNTIME DE DEPENDENCIA POSICIONAL EN HORAS EXTRAS (2026-
 - Solo harness/documentación; sin cambios productivos/mocks compartidos. Relación F33-COMP-03; DATA-96 no aprobada.
 - Estado: PRUEBA PREPARADA; CI PENDIENTE.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-117 — PRUEBA RUNTIME DE ORDEN DE COLUMNAS EN FIRMAS_TECNICOS (2026-12-02)
+================================================================================
+- Expediente: auditoria_firmas_header_posicional_GOS_DATA117_2026-12-02.md.
+- Hallazgo: handleSaveTechnicianSignature usa posición A/B; con Firma/Tecnico reordenado no encuentra fila existente y agrega una nueva con valores bajo columnas invertidas.
+- Test: tests/gos/data117-technician-signature-header-reorder-runtime.test.js. Reordena headers y verifica fila original + append incorrecto.
+- Solo harness/documentación; sin cambios productivos/mocks compartidos/firmas reales. Relación F33-COMP-05/F33-REL-03.
+- Estado: PRUEBA PREPARADA; CI PENDIENTE.
+================================================================================

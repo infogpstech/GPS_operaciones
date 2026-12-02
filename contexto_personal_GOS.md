@@ -929,3 +929,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test nuevo: tests/gos/data116-overtime-report-history-header-reorder-runtime.test.js; canónico produce 1 hora extra, reordenado produce lista vacía.
 - Test-only; F33-COMP-03 y DATA-96; no se cambió handler ni se aprobaron decisiones de contrato.
 - Siguiente: verificar CI DATA-116 y seguir con compatibilidad de otros consumidores posicionales.
+
+
+## GOS-DATA-117 — Firmas_Tecnicos y orden de columnas (2026-12-02)
+- handleSaveTechnicianSignature usa data[i][0]/columna 2; al invertir Firma/Tecnico, no reconoce la fila y agrega otra bajo encabezados invertidos.
+- Test nuevo: tests/gos/data117-technician-signature-header-reorder-runtime.test.js; verifica append incorrecto.
+- Test-only; F33-COMP-05/F33-REL-03; corrección requiere headerMap e ID técnico aprobado.
+- Siguiente: verificar CI DATA-116/117 y continuar con consumidores posicionales restantes.

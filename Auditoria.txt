@@ -2651,3 +2651,20 @@ Prueba DATA-116: comparar entorno canónico y entorno con columnas reordenadas, 
 
 Relación: F33-COMP-03. Gate 0/F-33 y DATA-96 siguen bloqueados.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-117 — AUDITORÍA INICIAL: FIRMAS_TECNICOS DEPENDE DEL ORDEN DE COLUMNAS (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; PRUEBA RUNTIME TEST-ONLY PREPARADA; CI PENDIENTE.
+Expediente: auditoria_firmas_header_posicional_GOS_DATA117_2026-12-02.md.
+
+Hallazgo H-SIGNATURE-HEADER-POSITIONAL:
+- handleSaveTechnicianSignature compara data[i][0] y escribe columna 2, asumiendo Tecnico/Firma en A/B.
+- Al reordenar encabezados a Firma/Tecnico, no reconoce la fila existente y agrega [tecnico,firma] bajo encabezados invertidos.
+- F33-COMP-05 requiere compatibilidad por encabezado y no mutar columnas equivocadas.
+
+Prueba DATA-117: crear hoja mock con Firma/Tecnico y fila existente; guardar firma; verificar que appendRow duplica/misubica datos. Solo test/documentación; sin cambios productivos ni firmas reales.
+
+Relación: F33-COMP-05/F33-REL-03. Corrección requiere headerMap e ID técnico aprobado. Gate 0/F-33 bloqueado.
+================================================================================

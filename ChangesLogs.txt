@@ -838,3 +838,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-116 prueba de compatibilidad de columnas en horas extras
 - Añadida caracterización runtime de dependencia posicional: el mismo historial produce 1 hora extra con columnas canónicas y vacío al reordenarlas.
 - Solo test nuevo y expediente; sin cambios productivos. CI pendiente.
+
+
+[2026-12-02] — GOS-DATA-117 prueba de columnas de firmas técnicas
+- Añadida caracterización runtime de dependencia posicional de Firmas_Tecnicos: al invertir encabezados, el guardado agrega fila en lugar de actualizar.
+- Solo test nuevo y expediente; sin cambios productivos ni firmas reales. CI pendiente.

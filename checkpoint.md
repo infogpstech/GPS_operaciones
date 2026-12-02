@@ -1363,3 +1363,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - DATA-116: test runtime para compatibilidad posicional de Historial_Estados en getOvertimeReport; solo test/documentación, sin cambios productivos.
 - Estado: CI pendiente; F33-COMP-03 y decisiones DATA-96 no liberadas.
 - Siguiente: revisar Actions DATA-116 y continuar con siguiente consumidor posicional del inventario.
+
+
+## GOS-DATA-117 — checkpoint (2026-12-02)
+- HEAD de partida: 53361cc6d3f7f25e3a3d078897bd5577b11cfc9f; main intacta.
+- DATA-97..115 CI SUCCESS; DATA-115 194/194 PASS. DATA-116 run pendiente al iniciar DATA-117.
+- Respaldos Git: Auditoria.txt 08968076182b5792b34c01fb4e60052bf22b984b; tareas_pendientes.txt ae7c3a66dde049fbdf629c3109814151fbe8d6c1; ChangesLogs.txt ff47fe0b23249b2c077996dbc61ed89e728002cd; contexto_personal_GOS.md 205a4fc0e60de7e079e4d38996854cb4ed28d70d; checkpoint.md 64a7562aeb8bac7c18ffdf2e0ff8f370d28c0b3b; matriz F-33 94d1bf1e77af4a1a678967b2272c5ceb8b9dd2b0.
+- DATA-117: test runtime para reordenamiento Firma/Tecnico; solo test/documentación, sin cambios productivos.
+- Estado: CI pendiente; F33-COMP-05/F33-REL-03 no liberados.
+- Siguiente: revisar Actions DATA-116/117 y continuar con consumidores posicionales restantes.

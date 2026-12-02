@@ -228,3 +228,8 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## Evidencia de caracterización — DATA-116 (2026-12-02)
 - F33-COMP-03: `tests/gos/data116-overtime-report-history-header-reorder-runtime.test.js` verifica que getOvertimeReport produce 1 hora extra con encabezados canónicos y lista vacía al reordenar los mismos campos.
 - Estado: caracterización pendiente de CI; no modifica handler ni resuelve DATA-96.
+
+
+## Evidencia de caracterización — DATA-117 (2026-12-02)
+- F33-COMP-05/F33-REL-03: `tests/gos/data117-technician-signature-header-reorder-runtime.test.js` verifica que reordenar Firma/Tecnico provoca append en vez de update por acceso posicional.
+- Estado: caracterización pendiente de CI; no modifica handler ni define ID técnico.
