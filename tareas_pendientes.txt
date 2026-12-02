@@ -5305,3 +5305,15 @@ GOS-DATA-163 — CIERRE DE PRUEBAS DE RUTAS (2026-12-02)
 - Estado: CERRADA COMO PRUEBA ESTÁTICA. No se modificó configuración ni endpoints.
 - Siguiente: GOS-DATA-164, diseño lógico ServiceRouter GOS-Admin/GOS-Auth y proyecciones, sin implementación ni cutover hasta F-33/autorización.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-164 — DISEÑO LÓGICO SERVICEROUTER (2026-12-02)
+================================================================================
+- Expediente: diseno_logico_ServiceRouter_GOS_DATA164_2026-12-02.md.
+- Estado: DISEÑO DOCUMENTAL COMPLETADO; no implementado.
+- Define router central único, ocho servicios GOS, CATALOG read-only, mapa lógico de acciones, contrato v1, errores, timeouts, idempotencia y migración gradual.
+- Pendientes de F-33: propiedad de Config/OTConfig/bootstrap, Notificaciones, OT/Reception/Files y respuesta de perfil de login desde Admin.
+- No se modifican endpoints, URLs, frontend ni Apps Script. Gate 0/F-33/H-101 siguen bloqueados.
+- Siguiente: DATA-165, reconciliar todas las acciones y tablas con la matriz de propiedad/SchemaRegistry y resolver los huecos antes de implementación.
+================================================================================

@@ -4078,3 +4078,16 @@ GOS-DATA-163 — CIERRE CI / CODE REVIEW (2026-12-02)
 - GitHub Pages build/deploy automático run 46976102274: SUCCESS. No se desplegó Apps Script.
 - Dictamen: DATA-163 CERRADA COMO PRUEBA ESTÁTICA DE RUTAS. No demuestra que GOS-Admin/GOS-Auth existan ni autoriza cutover.
 - Siguiente: DATA-164, diseño lógico del ServiceRouter GOS-Admin/GOS-Auth condicionado a F-33.
+
+
+================================================================================
+GOS-DATA-164 — DISEÑO LÓGICO SERVICEROUTER (2026-12-02)
+================================================================================
+- Expediente: diseno_logico_ServiceRouter_GOS_DATA164_2026-12-02.md.
+- Se propone evolucionar Utilidades/api-config.js, único router actual, a ServiceRouter lógico; no crear router paralelo.
+- Registro de operaciones por dominio para ocho servicios independientes; CATALOG separado read-only.
+- Definidos contratos de request/response v1, errores estables, requestId técnico, timeouts y reintentos idempotentes solo cuando corresponda.
+- Se separan GOS-Auth (credenciales) y GOS-Admin (perfil/roles/sectores). Se listan operaciones y propietarios preliminares.
+- Pendientes F-33: Config/OTConfig/bootstrap, Notificaciones, campos OT/Recepción/Firma/Files y proyección de perfil en login.
+- Solo diseño documental; no código, URLs, endpoints, deployments ni migración.
+- Próximo DATA-165: cerrar huecos de ownership/acciones compartidas contra matriz F-33 y SchemaRegistry.

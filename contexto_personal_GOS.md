@@ -1531,3 +1531,11 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Code Review aprobado. El test protege rutas activas sin modificar endpoints/producción/mocks.
 - GitHub Pages build/deploy automático run 46976102274 SUCCESS; no hubo despliegue Apps Script.
 - Próximo DATA-164: diseño lógico de ServiceRouter GOS-Admin/GOS-Auth, sin implementación ni cutover hasta F-33 y autorización.
+
+
+## GOS-DATA-164 — diseño ServiceRouter (2026-12-02)
+- Diseño en diseno_logico_ServiceRouter_GOS_DATA164_2026-12-02.md; se evoluciona el único router actual Utilidades/api-config.js, sin crear otro paralelo.
+- Operaciones lógicas para GOS-Auth/Admin/Orders/Scheduler/Dispatch/Reception/Files/Reports; CATALOG separado read-only.
+- Request/response v1, errores estables, requestId técnico, timeouts y reintentos idempotentes definidos como propuesta.
+- Pendientes de ownership: Config/OTConfig/bootstrap, Notificaciones, OT/Reception/Files y perfil en respuesta login.
+- Sin cambios de código/URLs/endpoints/deployments. Próximo DATA-165: reconciliar ownership y acciones con matriz F-33/SchemaRegistry.

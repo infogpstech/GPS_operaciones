@@ -2481,3 +2481,13 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - DATA-162 documenta que AUTH sigue compartido por configuración con GPSpedia Legacy, GOS_CORE mantiene identidad y ServiceRouter no existe.
 - H-101/F33-COMP-01, GOS-RV-045, Gate 0/F-33/Beta siguen bloqueados.
 - Siguiente: DATA-164, diseño lógico del ServiceRouter GOS-Admin/GOS-Auth y proyecciones, sin código ni cutover hasta aprobación F-33.
+
+
+## Continuidad — DATA-164 diseño lógico ServiceRouter (2026-12-02)
+- Rama: v1_work. HEAD antes de este commit: b7e2a90fe0e73f3e9704f3226b03cb4f440a1214. main no se modificó.
+- DATA-164: expediente diseno_logico_ServiceRouter_GOS_DATA164_2026-12-02.md. Diseño preliminar de router único sobre Utilidades/api-config.js, ocho servicios GOS independientes y adaptador CATALOG read-only.
+- Se propone registro lógico operación→servicio→acción, contrato request/response v1, códigos de error, requestId técnico, timeouts acotados y reintentos idempotentes solo para escrituras deduplicables.
+- Separación: GOS-Auth posee credenciales; GOS-Admin posee perfil/roles/sectores. Se identifica decisión pendiente para devolver perfil en login sin duplicar propiedad.
+- Pendientes de F-33: Config/OTConfig/bootstrap, Notificaciones, ownership OT/Reception/Files y firma/evidencia.
+- No se implementó router, endpoints, URLs, Apps Script ni migración. H-101/F-33/Gate 0/Beta siguen bloqueados.
+- Siguiente: DATA-165, reconciliar acciones y tablas contra matriz de propiedad y SchemaRegistry, cerrar decisiones de ownership.

@@ -690,3 +690,9 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - GitHub Pages build/deploy automático SUCCESS; no Apps Script deployment.
 - La PWA GOS no invoca directamente USERS/WRITE/FEEDBACK; GOS_CORE routes usadas están en doPost; portal conserva getClientPortalData.
 - No implica migración ni existencia de GOS-Admin/GOS-Auth. Gate 0/F-33/H-101 siguen bloqueados.
+
+
+## DATA-164 — diseño ServiceRouter (2026-12-02)
+- Diseño lógico documental de router único, ocho servicios GOS y CATALOG read-only.
+- Separación de operaciones Auth/Admin y mapeo preliminar de acciones; pendientes de ownership para Config, Notificaciones, OT/Reception/Files y perfil de login.
+- Sin endpoints ni deployments. No autoriza implementación ni cutover; F-33/H-101 siguen bloqueados.
