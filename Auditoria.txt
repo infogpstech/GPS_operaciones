@@ -3022,3 +3022,33 @@ Respaldos íntegros previos:
 - tareas_pendientes.txt: 0247bcc33fe0ef1ec22db2efabd8bf8dfd2266e9
 El expediente y test DATA-128 son nuevos.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-128 — CIERRE DE CARACTERIZACIÓN F33-COMP-04 (2026-12-02)
+================================================================================
+- CI run 46871905791: SUCCESS; 207/207 PASS, 0 FAIL, 0 skipped.
+- Code Review manual: test verifica reasignación a Beto con encabezados canónicos y reprogramación de hora con Nombre/Sector reordenados; solo datos sintéticos, sin producción ni mocks compartidos.
+- Comparación con respaldo: adiciones documentales y archivos nuevos; sin cambios fuera del alcance.
+- DATA-128 cierra la caracterización de handleLunchAndRescheduling; DATA-127 cubre handleReassignNextJob. No se corrige el código productivo.
+
+================================================================================
+GOS-DATA-129 — AUDITORÍA INICIAL: HISTORIAL DE ESTADOS SE LEE POR POSICIÓN EN RETRASOS (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; PRUEBA RUNTIME TEST-ONLY PREPARADA.
+Hallazgo H-F33-COMP-03-DELAY:
+- Archivo: services/gos/gos-core.js, función checkAndUpdateJobDelays.
+- La lectura del historial compara histData[j][2] con Orden.ID, consulta Estado Nuevo en histData[j][4] y fecha/hora en histData[j][0]/[1].
+- El contrato depende del orden Fecha/Hora/OrdenID/Estado Anterior/Estado Nuevo. Con columnas reordenadas no localiza el evento de inicio y usa la fecha/hora programada de la OI como fallback, lo que puede cambiar indebidamente la detección de retraso.
+- Dependencias: Ordenes (estado/tipo/fecha/hora) y Historial_Estados (evento de inicio); escritura secundaria en historial/notificaciones al marcar retraso.
+- Alcance: test mock con evento de inicio reciente y orden programada en el futuro; canónico detecta retraso y reordenado no encuentra el evento, evitando la detección por fallback. calculateEstimatedDuration se sustituye localmente para fijar umbral.
+- Sin cambios productivos/mocks compartidos ni datos reales.
+Respaldos íntegros previos:
+- Auditoria.txt: 1ba16b06a20f0b908b3bdb99f629e17b46e49066
+- ChangesLogs.txt: 6dcee0768fc4714d761f7ae348a66668e7721242
+- checkpoint.md: e8b401953e59cedfc0e8958c1def8ab4cac9a94a
+- contexto_personal_GOS.md: 3d7e4c4aef3d8c5ad40e27f1aac54213b4a6b047
+- matriz_pruebas_F33_Gate0_2026-12-01.md: d69f9741032ede81f9249e36761685440d55b5ba
+- tareas_pendientes.txt: dc20035fcc2463a1fd8b8c3629ddb13aeb8a4ce2
+El expediente y test DATA-129 son nuevos.
+================================================================================

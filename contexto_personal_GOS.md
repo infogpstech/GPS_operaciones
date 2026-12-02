@@ -1056,3 +1056,14 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test nuevo tests/gos/data128-lunch-rescheduling-technician-header-runtime.test.js; prueba reasignación canónica y fallback reordenado.
 - F33-COMP-04; sin cambios productivos ni mocks compartidos.
 - Siguiente: validar CI y continuar.
+
+
+## GOS-DATA-128 — cierre (2026-12-02)
+- CI 46871905791: 207/207 PASS; Code Review y comparación aprobados.
+- handleLunchAndRescheduling caracterizado junto a handleReassignNextJob, sin producción.
+
+## GOS-DATA-129 — retrasos e historial (2026-12-02)
+- checkAndUpdateJobDelays usa histData[j][2]/[4]/[0]/[1] en vez de encabezados.
+- Test nuevo tests/gos/data129-job-delay-history-header-reorder-runtime.test.js; compara evento canónico y reordenado.
+- F33-COMP-03; sin cambios productivos.
+- Siguiente: validar CI/Code Review y continuar.

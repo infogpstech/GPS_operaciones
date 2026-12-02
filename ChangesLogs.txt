@@ -942,3 +942,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-128 compensación de almuerzo
 - Añadida auditoría y prueba mock de handleLunchAndRescheduling con columnas Nombre/Sector reordenadas.
 - Solo test/documentación; sin cambios productivos/mocks compartidos. CI pendiente.
+
+
+[2026-12-02] — GOS-DATA-128 validación
+- CI 46871905791 SUCCESS: 207/207 PASS; Code Review y comparación aprobados.
+- handleLunchAndRescheduling caracterizado; no se cambia producción.
+
+[2026-12-02] — GOS-DATA-129 historial/retrasos
+- Añadida caracterización mock de checkAndUpdateJobDelays con historial canónico y columnas reordenadas.
+- Solo test/documentación; CI pendiente.

@@ -1516,3 +1516,15 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test mock con orden sintético posterior a mediodía, comparando reasignación y fallback; sin producción ni mocks compartidos.
 - Respaldos previos: Auditoria.txt=0409b378d7d4a917064ed12a7eaf0a0af026c32f; ChangesLogs.txt=13a2a7b5f59be4f2c9a0e12f73d5e1f4a935ae0c; checkpoint.md=66df35cdd2b4d51d0fccef15c87a263446722880; contexto_personal_GOS.md=efafd4b76f317e8b0532fe1122c805d716c54981; matriz_pruebas_F33_Gate0_2026-12-01.md=3263069e5269d3582aec2a5e297541b6ab0d3526; tareas_pendientes.txt=0247bcc33fe0ef1ec22db2efabd8bf8dfd2266e9.
 - Siguiente: revisar CI DATA-128 y Code Review; continuar consumidores restantes. Gate 0/F-33 y Beta siguen bloqueados.
+
+
+## GOS-DATA-128 — cierre (2026-12-02)
+- Commit: ef96c5f364184f47d57734cd7e8cf71accab87a2; CI run 46871905791 SUCCESS, 207/207 PASS, 0 FAIL, 0 skipped.
+- Code Review y comparación aprobados; F33-COMP-04 caracterizado para ambos flujos de reasignación (DATA-127/128).
+
+## GOS-DATA-129 — checkpoint (2026-12-02)
+- HEAD antes de cambios: ef96c5f364184f47d57734cd7e8cf71accab87a2; tree 5722690fd39fcc43cdf240363e6e30f8bd8c669c; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec. Solo v1_work; main intacta.
+- DATA-129 audita checkAndUpdateJobDelays: lee Historial_Estados por índices 2/4/0/1.
+- Test mock canónico/reordenado usa evento reciente y fecha programada futura; calculateEstimatedDuration se sustituye localmente.
+- Respaldos previos: Auditoria.txt=1ba16b06a20f0b908b3bdb99f629e17b46e49066; ChangesLogs.txt=6dcee0768fc4714d761f7ae348a66668e7721242; checkpoint.md=e8b401953e59cedfc0e8958c1def8ab4cac9a94a; contexto_personal_GOS.md=3d7e4c4aef3d8c5ad40e27f1aac54213b4a6b047; matriz_pruebas_F33_Gate0_2026-12-01.md=d69f9741032ede81f9249e36761685440d55b5ba; tareas_pendientes.txt=dc20035fcc2463a1fd8b8c3629ddb13aeb8a4ce2.
+- Siguiente: revisar CI DATA-129 y Code Review; continuar otros consumidores posicionales. Gate 0/F-33 y Beta siguen bloqueados.

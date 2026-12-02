@@ -4432,3 +4432,21 @@ GOS-DATA-128 — PRUEBA RUNTIME DE COMPENSACIÓN DE ALMUERZO CON HEADERS DE TÉC
 - FakeSpreadsheet; finishTime sintético; duración aislada localmente. Sin cambios productivos/mocks compartidos. Relación F33-COMP-04.
 - Estado: PRUEBA PREPARADA; CI PENDIENTE.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-128 — CERRADA: COMPENSACIÓN DE ALMUERZO (2026-12-02)
+================================================================================
+- CI 46871905791 SUCCESS: 207/207 PASS, 0 FAIL, 0 skipped.
+- Code Review manual y comparación aprobados; test-only con datos sintéticos.
+- F33-COMP-04 caracterizado para handleLunchAndRescheduling y handleReassignNextJob (DATA-127); no se corrige producción.
+
+================================================================================
+GOS-DATA-129 — PRUEBA RUNTIME DE RETRASOS CON HISTORIAL REORDENADO (2026-12-02)
+================================================================================
+- Expediente: auditoria_job_delay_history_header_GOS_DATA129_2026-12-02.md.
+- Hallazgo: checkAndUpdateJobDelays lee OrdenID/Estado Nuevo/Fecha/Hora mediante índices físicos 2/4/0/1.
+- Test: tests/gos/data129-job-delay-history-header-reorder-runtime.test.js. Evento reciente canónico detecta retraso; evento reordenado no se localiza y usa fallback de la OI.
+- Solo FakeSpreadsheet; reloj relativo al momento de ejecución y duración fija local. Sin producción/mocks compartidos. Relación F33-COMP-03.
+- Estado: PRUEBA PREPARADA; CI PENDIENTE.
+================================================================================

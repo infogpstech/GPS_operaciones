@@ -338,3 +338,12 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## Evidencia de caracterización — DATA-128 (2026-12-02)
 - F33-COMP-04: test mock de handleLunchAndRescheduling ante columnas Nombre/Sector canónicas y reordenadas.
 - Estado: CI pendiente; no modifica producción.
+
+
+## Cierre de evidencia — DATA-128 (2026-12-02)
+- F33-COMP-04: CI 46871905791 SUCCESS, 207/207 PASS; Code Review y comparación aprobados.
+- handleReassignNextJob y handleLunchAndRescheduling caracterizados en rutas separadas.
+
+## Evidencia de caracterización — DATA-129 (2026-12-02)
+- F33-COMP-03: test mock de checkAndUpdateJobDelays ante Historial_Estados canónico/reordenado.
+- Estado: CI pendiente; no cambia handlers productivos.
