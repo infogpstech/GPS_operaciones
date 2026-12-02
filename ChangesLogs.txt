@@ -763,3 +763,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-103 prueba de Clientes sin ID
 - Añadida caracterización runtime: handleCreateClient crea filas sin identificador propio y repite filas al recibir el mismo payload.
 - Solo test nuevo y expediente; sin cambios productivos/mocks compartidos ni datos reales. CI pendiente.
+
+
+[2026-12-02] — GOS-DATA-104 prueba de notificaciones repetidas
+- Añadida caracterización runtime: handleSendNotification no tiene ID/operationId y dos solicitudes iguales insertan dos filas pendientes equivalentes.
+- Solo test nuevo y expediente; sin cambios productivos/mocks compartidos ni servicios reales. CI pendiente.

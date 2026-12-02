@@ -4061,3 +4061,14 @@ GOS-DATA-103 — PRUEBA RUNTIME DE CLIENTES SIN ID ESTABLE (2026-12-02)
 - Solo harness/documentación; sin cambios productivos/mocks compartidos/datos reales. Relación F33-SCH-11/F33-REL-03.
 - Estado: PRUEBA PREPARADA; CI PENDIENTE. RTN no se asume como clave única; F-33 sigue bloqueado.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-104 — PRUEBA RUNTIME DE NOTIFICACIONES REPETIDAS SIN ID DE EVENTO (2026-12-02)
+================================================================================
+- Expediente: auditoria_notificaciones_sin_id_GOS_DATA104_2026-12-02.md.
+- Hallazgo: handleSendNotification agrega fila con Fecha/Destinatario/Tipo/Mensaje/Estado sin ID/operationId; repetir payload agrega otra fila equivalente.
+- Test: tests/gos/data104-notification-retry-duplicates-runtime.test.js; dos llamadas idénticas sintéticas, verifica success, headers sin ID y dos filas equivalentes.
+- Solo harness/documentación; sin cambios productivos/mocks compartidos/servicios reales. Relación F33-SCH-11/12.
+- Estado: PRUEBA PREPARADA; CI PENDIENTE. La semántica de deduplicación y owner requieren contrato F-33.
+================================================================================

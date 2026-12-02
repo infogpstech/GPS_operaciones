@@ -823,3 +823,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test nuevo: tests/gos/data103-client-create-without-stable-id-runtime.test.js; dos altas sintéticas y comprobación de ausencia de ID.
 - Test-only; F33-SCH-11/F33-REL-03; PK/UK/FK/migración bloqueadas por contrato F-33.
 - Siguiente: verificar CI DATA-103 y seguir con la siguiente tabla/evento sin ID identificado por inventario.
+
+
+## GOS-DATA-104 — notificaciones sin ID de evento (2026-12-02)
+- handleSendNotification usa cinco campos sin ID/operationId; llamadas repetidas con payload idéntico generan filas equivalentes.
+- Test nuevo: tests/gos/data104-notification-retry-duplicates-runtime.test.js; dos llamadas sintéticas y comprobación de filas duplicadas.
+- Test-only; F33-SCH-11/12; política de deduplicación/owner bloqueados por F-33. No se tocó producción ni mocks compartidos.
+- Siguiente: revisar CI DATA-103/104 y continuar con otra caracterización de entidad sin ID.

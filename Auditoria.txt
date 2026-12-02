@@ -2366,3 +2366,20 @@ Prueba DATA-103: ejecutar dos altas sintéticas iguales en FakeSpreadsheet y com
 
 Relación: F33-SCH-11 y F33-REL-03. No asumir unicidad de RTN/correo/nombre ni diseñar migración sin contrato. Gate 0/F-33 y Beta bloqueados.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-104 — AUDITORÍA INICIAL: NOTIFICACIONES SIN ID/IDEMPOTENCIA (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; PRUEBA RUNTIME TEST-ONLY PREPARADA; CI PENDIENTE.
+Expediente: auditoria_notificaciones_sin_id_GOS_DATA104_2026-12-02.md.
+
+Hallazgo H-NOTIFICATIONS-NO-EVENT-ID:
+- handleSendNotification usa Fecha, Destinatario, Tipo, Mensaje y Estado; no hay ID de evento ni operationId/idempotency key.
+- Cada llamada ejecuta appendRow y devuelve success. Repetir el mismo payload agrega otra fila equivalente.
+- No se define si la repetición representa duplicado o un nuevo evento; se requiere contrato de idempotencia y owner.
+
+Prueba DATA-104: dos invocaciones con payload sintético idéntico; verificar success, ausencia de ID y dos filas equivalentes. Solo test/documentación; sin modificar handler, esquema, mocks compartidos ni datos reales.
+
+Relación: F33-SCH-11/SCH-12. No crear ID ni deduplicación antes de aprobación de F-33. Gate 0/Beta bloqueados.
+================================================================================

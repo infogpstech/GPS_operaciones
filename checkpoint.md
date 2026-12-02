@@ -1229,3 +1229,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - DATA-103: prueba runtime para altas duplicadas de Clientes sin ID estable; solo test/documentación, sin cambios productivos ni mocks compartidos.
 - Estado: DATA-103 CI pendiente; F-33-SCH-11/F33-REL-03 permanecen bloqueados por contrato.
 - Siguiente: comprobar Actions DATA-103 y continuar con la siguiente caracterización independiente.
+
+
+## GOS-DATA-104 — checkpoint (2026-12-02)
+- HEAD de partida: 01de244b53ca0c78a49b1054b17ae7b15aed2e6c; tree 874f69d91f578e05b8237f3288a6a85e27713d0d; main intacta.
+- DATA-98 178/178 PASS; DATA-99 workflow SUCCESS; DATA-100/101 corregidas 180/180 PASS; DATA-102 181/181 PASS. DATA-103 run 46796244603 observado IN_PROGRESS al preparar DATA-104.
+- Respaldos Git: Auditoria.txt 41862df06d436590c0271b83f4f25cc187547e25; tareas_pendientes.txt bf5bc15c69c73d290082fb539718c354dad7bc9d; ChangesLogs.txt 8cc768f7852edab9c5220ed85f41353cd617e708; contexto_personal_GOS.md 321513392a25d585ba8e25f527e4880f18784dbd; checkpoint.md 0cd3182f7a52ae7678056522b4cb3cf5baa99f92; matriz F-33 e4ea51f299ae096082e729717a102b7e18847d19.
+- DATA-104: test runtime para llamadas repetidas a Notificaciones sin ID/operationId; solo test/documentación, sin cambios productivos.
+- Estado: CI pendiente; F-33-SCH-11/12 bloqueados para implementación funcional.
+- Siguiente: verificar Actions DATA-103/104 y continuar con caracterizaciones independientes.
