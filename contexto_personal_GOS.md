@@ -768,3 +768,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Los predicados del tercer test fueron evaluados contra los archivos remotos y resultaron verdaderos. Diff e76df60 modifica solo el test (+3/-1), revisión manual sin observaciones.
 - No ejecutar npm test: no se dispone de checkout local completo; combined status vacío y el conector no expone push workflow runs. CI y Code Review independiente pendientes. No afirmar DATA-97 completada.
 - Siguiente: obtener evidencia de npm test/Code Review mediante una vía disponible; hasta entonces, mantener trabajo test-only y no tocar handlers, esquema, Users externo, D96 ni Beta.
+
+
+## GOS-DATA-97 — Code Review manual y limitación de CI (2026-12-01)
+- Code Review manual del diff e76df60 aprobado sin observaciones; solo cambia el test (+3/-1), no producción.
+- Se intentó git clone de v1_work para ejecutar npm test, pero el entorno no resuelve github.com por DNS/network. Combined status de GitHub vacío; no se puede confirmar la ejecución push del workflow desde el conector.
+- DATA-97 permanece abierta hasta CI verificable. Siguiente: conseguir ejecución npm test y registrar resultados. No modificar handlers/esquema, no aprobar D96 ni ejecutar Beta.
