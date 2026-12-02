@@ -2129,3 +2129,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## Changelog — commit 08eb5259 (2026-12-02)
 - ChangesLogs.txt registra DATA-153/154 y su alcance documental.
 - Commit: 08eb52590e7633b7457ce1fdcb51802f55f8dbb0.
+
+
+## Contexto personal — commit 8f99c4e8 (2026-12-02)
+- contexto_personal_GOS.md actualizado con DATA-153/154, bloqueos y siguiente paso.
+- Commit: 8f99c4e8023d664d365aa3454700c270f5cebdd2.
