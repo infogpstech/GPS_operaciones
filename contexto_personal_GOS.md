@@ -816,3 +816,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test nuevo: tests/gos/data102-archive-retry-duplicates-runtime.test.js; fallo inyectado una vez, verifica fuente intacta tras fallo y duplicación en reintento.
 - Test-only; sin cambios productivos/mocks compartidos. F33-SCH-14/F33-REC-01/02; solución funcional bloqueada por F-33.
 - Siguiente: obtener CI de DATA-102 y continuar con más caracterizaciones independientes mientras los runs siguen su curso.
+
+
+## GOS-DATA-103 — Clientes sin ID (2026-12-02)
+- handleCreateClient usa ocho campos sin ID estable; dos llamadas con mismo payload añaden filas de negocio idénticas. RTN no puede asumirse clave única.
+- Test nuevo: tests/gos/data103-client-create-without-stable-id-runtime.test.js; dos altas sintéticas y comprobación de ausencia de ID.
+- Test-only; F33-SCH-11/F33-REL-03; PK/UK/FK/migración bloqueadas por contrato F-33.
+- Siguiente: verificar CI DATA-103 y seguir con la siguiente tabla/evento sin ID identificado por inventario.

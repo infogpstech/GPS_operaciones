@@ -758,3 +758,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-102 prueba de archivado/reintento
 - Añadida caracterización runtime del fallo entre appendRow a Ordenes_Archivo y deleteRow de Ordenes; el reintento duplica la OI archivada.
 - Solo test nuevo y expediente; sin cambios productivos/mocks compartidos ni datos reales. CI pendiente.
+
+
+[2026-12-02] — GOS-DATA-103 prueba de Clientes sin ID
+- Añadida caracterización runtime: handleCreateClient crea filas sin identificador propio y repite filas al recibir el mismo payload.
+- Solo test nuevo y expediente; sin cambios productivos/mocks compartidos ni datos reales. CI pendiente.

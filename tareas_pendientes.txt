@@ -4050,3 +4050,14 @@ GOS-DATA-102 — PRUEBA RUNTIME DE REINTENTO DE ARCHIVADO (2026-12-02)
 - Solo harness/documentación; sin cambios productivos/mocks compartidos ni Drive real. Relación F33-SCH-14/F33-REC-01/02.
 - Estado: PRUEBA PREPARADA; CI PENDIENTE. No aprobar política de archivado ni modificar producción sin contrato F-33.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-103 — PRUEBA RUNTIME DE CLIENTES SIN ID ESTABLE (2026-12-02)
+================================================================================
+- Expediente: auditoria_clientes_sin_id_GOS_DATA103_2026-12-02.md.
+- Hallazgo: handleCreateClient inserta ocho campos sin ID propio ni idempotencia; repetir el mismo payload crea otra fila indistinguible por clave estable.
+- Test: tests/gos/data103-client-create-without-stable-id-runtime.test.js. Dos altas sintéticas; verifica success, encabezados sin ID y atributos duplicados.
+- Solo harness/documentación; sin cambios productivos/mocks compartidos/datos reales. Relación F33-SCH-11/F33-REL-03.
+- Estado: PRUEBA PREPARADA; CI PENDIENTE. RTN no se asume como clave única; F-33 sigue bloqueado.
+================================================================================

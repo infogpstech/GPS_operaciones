@@ -1220,3 +1220,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - DATA-102: auditoría y prueba runtime test-only añadidas para fallo parcial de archivado y duplicación al reintentar; no cambia producción.
 - Estado: CI DATA-102 pendiente; F-33-SCH-14 y F33-REC-01/02 no liberados.
 - Siguiente: revisar Actions de DATA-100/101/102; continuar con tareas test-only sin detenerse por espera.
+
+
+## GOS-DATA-103 — checkpoint (2026-12-02)
+- HEAD de partida: 74a586f40b3919ac5289d36296a498322a166b60; tree a3c9b75cae9c1112cbc2ccceb3e5a5a5a067e9d1; main sin modificaciones.
+- CI anteriores: DATA-97 176/176; DATA-98 178/178; DATA-99 workflow SUCCESS; DATA-100/101 corregidas 180/180; DATA-102 181/181. Los runs iniciales de DATA-100/101 fallaron por acceso al objeto const VM y fueron corregidos vía doPost.
+- Respaldos Git: Auditoria.txt 1438c6710afdecc70da994ca61e1846a825aa919; tareas_pendientes.txt c8512cfb668052016c8497a1e9d54a7d5474a0be; ChangesLogs.txt aa611a880bdd4bb08d4d81807755e88ae0f5fa78; contexto_personal_GOS.md ee8e085329875ca5f277534ccc454092072f2a08; checkpoint.md 5e6ebdc15c73eabfc51798d903fd2e8d96dd23a7; matriz F-33 1ddb0298fc89d9c5b9dc68d0f8e379921de5ebd2.
+- DATA-103: prueba runtime para altas duplicadas de Clientes sin ID estable; solo test/documentación, sin cambios productivos ni mocks compartidos.
+- Estado: DATA-103 CI pendiente; F-33-SCH-11/F33-REL-03 permanecen bloqueados por contrato.
+- Siguiente: comprobar Actions DATA-103 y continuar con la siguiente caracterización independiente.

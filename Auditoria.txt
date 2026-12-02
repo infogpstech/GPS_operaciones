@@ -2348,3 +2348,21 @@ Alcance DATA-102: test runtime aislado con una OI sintética de 60 días, delete
 
 Relación: F33-SCH-14 y F33-REC-01/02. Contrato de ID/clave, headers, cardinalidad, retención y reversión no aprobado. No implementar corrección productiva antes de liberar F-33. Gate 0/Beta bloqueados.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-103 — AUDITORÍA INICIAL: CLIENTES SIN ID ESTABLE (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; PRUEBA RUNTIME TEST-ONLY PREPARADA; CI PENDIENTE.
+Expediente: auditoria_clientes_sin_id_GOS_DATA103_2026-12-02.md.
+
+Hallazgo H-CLIENTS-NO-STABLE-ID:
+- handleCreateClient usa ocho encabezados de negocio/registro, ninguno ID.
+- Cada llamada construye rowData y ejecuta appendRow; no genera identificador ni comprueba repetición/idempotencia.
+- Dos solicitudes con el mismo payload agregan filas indistinguibles por una clave propia.
+- El inventario F-33 registra Clientes sin ID observado; RTN es solo candidato no aprobado.
+
+Prueba DATA-103: ejecutar dos altas sintéticas iguales en FakeSpreadsheet y comprobar success, ausencia de columna ID y dos filas con atributos de negocio idénticos. Solo test/documentación; no modificar handlers, esquema, mocks compartidos ni datos reales.
+
+Relación: F33-SCH-11 y F33-REL-03. No asumir unicidad de RTN/correo/nombre ni diseñar migración sin contrato. Gate 0/F-33 y Beta bloqueados.
+================================================================================
