@@ -702,3 +702,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — corrección crítica DATA-97
 - H-101: GOS lee y escribe Users externo mediante handlers de usuarios; H-102: handlers realizan validación de roles en servidor. Ambos contradicen README.MD e Instrucciones.md §3.
 - DATA-92/93 son caracterizaciones del comportamiento existente, no aprobación. Sin cambios productivos ni acceso a GPSpedia real.
+
+
+[2026-12-01] — GOS-DATA-97 revisión y corrección del test
+- Commit de continuidad: 87a2cac360a0551254e7252d11eb63798ff488e6; corrección del test: 35dfe3e270678402b7bff9c812dcc9ef7a431e04.
+- Se corrigieron los patrones que no coincidían con Instrucciones.md/README.MD, la delimitación exacta de handleUpdateUser y las aserciones de roles en servidor.
+- Registros actualizados en Instrucciones.txt, tareas_pendientes.txt, Auditoria.txt y expediente DATA-97. Sin cambios productivos ni mocks compartidos.
+- get_commit_combined_status para el commit de test devolvió statuses vacío; no se declara CI ejecutado/aprobado. Code Review pendiente. Gate 0/F-33 y Beta siguen bloqueados por H-101/H-102 y decisiones D96.
