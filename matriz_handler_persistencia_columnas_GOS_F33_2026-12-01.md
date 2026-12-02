@@ -148,3 +148,24 @@ La evidencia DATA-61 a DATA-80 reduce incertidumbre, pero **no libera Gate 0/F-3
 - Ver schema_registry_preliminar_GOS_F33_2026-12-01.md para 28 tablas y 4 entidades candidatas.
 - El registro distingue encabezados observados de candidatos PK/FK/UK; no certifica tipos/nullability/retención ni headers live.
 - No se implementa ownership, constraints, bootstrap ni migración en esta etapa.
+
+
+## Addendum — DATA-84 a DATA-94 (2026-12-02)
+
+| Tarea | Test runtime | CI | Resultado caracterizado |
+|---|---|---:|---|
+| DATA-84 | tests/gos/data84-lockslot-users-sheet-sector-fallback-runtime.test.js | 46773788524 — 162/162 | lockSlot crea Usuarios local vacía y usa fallback San Pedro Sula. |
+| DATA-85 | tests/gos/data85-slot-commands-without-orders-schema-runtime.test.js | 46774055228 — 163/163 | lockSlot/unlockSlot responden success aun sin esquema Ordenes; no garantizan fila estructurada. |
+| DATA-86 | tests/gos/data86-unlockslot-cross-sector-runtime.test.js | 46774297053 — 164/164 | unlockSlot elimina locks por fecha/hora cross-user/cross-sector; conserva OI real. |
+| DATA-87 | tests/gos/data87-lock-expiry-and-active-collision-runtime.test.js | 46774579488 — 165/165 | LOCK_TS válido vencido se elimina; lock vigente mismo sector/horario bloquea duplicado. |
+| DATA-88 | tests/gos/data88-lockslot-cross-sector-runtime.test.js | 46774822162 — 166/166 | lockSlot permite mismo horario en sectores distintos con Usuarios local válido. |
+| DATA-89 | tests/gos/data89-get-orders-expires-drafts-runtime.test.js | 46775154045 — 167/167 | getOrders expira Borrador antiguo y registra historial. |
+| DATA-90 | tests/gos/data90-get-orders-delay-notification-runtime.test.js | 46775662196 — 168/168 | getOrders marca Trabajo retrasado y crea historial/notificación. |
+| DATA-91 | tests/gos/data91-overtime-report-month-cache-runtime.test.js | 46776074771 — 169/169 | Respuesta incluye nuevo técnico, persistencia mensual queda obsoleta. |
+| DATA-92 | tests/gos/data92-overtime-report-sector-filter-runtime.test.js | 46776412769 — 170/170 | Jefe recibe solo horas extras de su sector. |
+| DATA-93 | tests/gos/data93-overtime-report-admin-global-and-role-denial-runtime.test.js | 46776748811 — 172/172 | Administrador ve todos los sectores; Técnico no autorizado es denegado antes de leer/crear hojas. Dos casos. |
+| DATA-94 | tests/gos/data94-overtime-report-save-failure-success-runtime.test.js | 46777049585 — 173/173 | Fallo appendRow absorbido; API devuelve success aunque no persista el reporte. |
+
+**Síntesis:** ciclo lock/unlock asimétrico; Usuarios local auxiliar; esquema Ordenes ausente no siempre produce error; expiración bajo demanda; getOrders muta órdenes/historial/notificaciones; getOvertimeReport tiene caché mensual incompleta, filtro Jefe, acceso global Admin/denegación Técnico y absorbe fallos de persistencia.
+
+**Suite acumulada DATA-61..80 + DATA-84..94:** 32 casos nuevos de caracterización; 173/173 PASS, 0 FAIL, 0 skipped. Resultados solo de harness. Gate 0/F-33 sigue bloqueado; no se autoriza cambio productivo ni Beta.

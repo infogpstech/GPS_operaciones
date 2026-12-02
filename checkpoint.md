@@ -1071,3 +1071,15 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test: tests/gos/data94-overtime-report-save-failure-success-runtime.test.js. Users sintético admin; appendRow falla solo en instancia Reporte_Horas_Extras del test.
 - Assertions: API success/data calculado, reporte permanece solo con encabezados, console.error registrado y ScriptLock liberado.
 - Solo test nuevo y registros; producción/mocks intactos. CI pendiente.
+
+
+## GOS-DATA-94 — cierre validado (2026-12-02)
+- Test: tests/gos/data94-overtime-report-save-failure-success-runtime.test.js; test 85 PASS.
+- CI 46777049585 SUCCESS: 173/173 PASS, 0 FAIL, 0 skipped. Pages 46777048525 SUCCESS.
+- Code Review aprobado; appendRow falla solo en FakeSheet local; handler registra error y devuelve success con reportList sin persistencia. Sin cambios productivos/mocks.
+
+
+## GOS-DATA-95 — consolidación DATA-84 a DATA-94
+- Matriz F-33 actualizada con DATA-84..94, CI 162/162 a 173/173 y síntesis de hallazgos de locks, getOrders y getOvertimeReport.
+- Total DATA-61..80 + DATA-84..94: 32 casos nuevos de caracterización; suite global 173/173 PASS.
+- Siguiente: paquete de decisiones de contrato para lock/agenda, consultas mutadoras y reporte de horas extras; no implementar sin aprobación. Gate 0/F-33 sigue bloqueado.

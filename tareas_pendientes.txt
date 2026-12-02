@@ -3922,3 +3922,14 @@ Criterios: fallo appendRow reproducible; respuesta, log y ausencia de persistenc
 - Test: tests/gos/data94-overtime-report-save-failure-success-runtime.test.js. Inyecta error appendRow solo en la instancia FakeSheet de Reporte_Horas_Extras.
 - Comprueba respuesta success con reportList calculado, ausencia de persistencia, console.error y liberación de ScriptLock.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+================================================================================
+GOS-DATA-94 — CIERRE CI (2026-12-02)
+================================================================================
+CI 46777049585 SUCCESS: 173/173 PASS, 0 FAIL, 0 skipped. DATA-94 test 85 PASS. appendRow falla en harness, pero getOvertimeReport devuelve success con datos calculados y sin fila persistida; console.error registrado. Pages 46777048525 SUCCESS. Code Review aprobado; sin cambios productivos.
+
+================================================================================
+GOS-DATA-95 — CONSOLIDACIÓN DOCUMENTAL COMPLETADA
+================================================================================
+Matriz F-33 actualizada con DATA-84..94, CI 162/162 a 173/173. Total DATA-61..80 + DATA-84..94: 32 casos nuevos; suite global 173/173 PASS. Hallazgos: ciclo lock/unlock asimétrico, Usuarios local no registrada, expiración bajo demanda, getOrders muta estado/historial/notificaciones, getOvertimeReport presenta caché mensual incompleta, filtro Jefe, Admin global, denegación Técnico y error de persistencia absorbido. Sin cambios productivos. Siguiente: paquete de decisiones de contrato; Gate 0/F-33 permanece bloqueado.

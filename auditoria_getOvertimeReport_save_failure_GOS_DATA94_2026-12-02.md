@@ -31,3 +31,11 @@ Preparar Users externo sintético con rol administrador y datos de Ordenes/Histo
 - Users externo sintético admin; se prepara una hora extra y Reporte_Horas_Extras con encabezados. appendRow se reemplaza solo en esa FakeSheet por una función que lanza error.
 - Verifica response success con reportList, hoja sin fila persistida, console.error y ScriptLock liberado.
 - Sin cambios productivos/mocks compartidos. CI pendiente.
+
+
+## Resultado runtime y cierre — DATA-94 (2026-12-02)
+- Test: tests/gos/data94-overtime-report-save-failure-success-runtime.test.js.
+- appendRow falla en la instancia FakeSheet de Reporte_Horas_Extras; getOvertimeReport registra console.error y devuelve success con reportList calculado, pero no persiste ninguna fila. ScriptLock liberado.
+- CI 46777049585 SUCCESS: 173/173 PASS; DATA-94 test 85 PASS. Pages 46777048525 SUCCESS.
+- Code Review aprobado. Solo test/registros; sin cambios productivos/mocks ni acceso a GPSpedia real.
+**Estado: CARACTERIZADA Y VALIDADA EN HARNESS; CONTRATO DE ERROR NO CORREGIDO.**
