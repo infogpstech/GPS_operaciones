@@ -5112,3 +5112,20 @@ GOS-DATA-152 — RAMA DE TÉCNICO ALTERNO EN COMPENSACIÓN DE ALMUERZO (2026-12-
 - Estado: AUDITORÍA COMPLETADA; PRUEBA PREPARADA; CI PENDIENTE.
 - Próximo: CI/Review; completar DATA-151 y consolidar escritores restantes.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-151 — CERRADA COMO CARACTERIZACIÓN (2026-12-02)
+================================================================================
+- CI 46914717236 SUCCESS: 235/235 PASS; Code Review y comparación aprobados.
+- H-151-01 confirmado: reassignNextJob reasigna a Beto, pero el evento se desplaza con headers reordenados.
+================================================================================
+
+================================================================================
+GOS-DATA-152 — CERRADA COMO CARACTERIZACIÓN (2026-12-02)
+================================================================================
+- CI 46914919532 SUCCESS: 236/236 PASS; Code Review y comparación aprobados.
+- H-152-01 confirmado: la rama con técnico alterno de handleLunchAndRescheduling reasigna a Beto, pero el evento se desplaza con headers reordenados.
+- DATA-147..152 son test-only; sin correcciones productivas. Gate 0/F-33/Beta bloqueados.
+- Próximo: DATA-153, consolidar inventario de lectores/escritores de Historial_Estados y brechas de contrato.
+================================================================================

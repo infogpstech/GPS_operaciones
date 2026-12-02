@@ -1424,3 +1424,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## GOS-DATA-152 — prueba preparada
 - Rama de handleLunchAndRescheduling con técnico alterno: la orden se reasigna a Beto, pero el evento se escribe por posición física.
 - Complementa DATA-150 (sin alterno); CI pendiente, test-only.
+
+
+## GOS-DATA-151/152 — cierres
+- DATA-151 CI 46914717236 SUCCESS, 235/235; reassignNextJob reasigna y desplaza evento con headers reordenados.
+- DATA-152 CI 46914919532 SUCCESS, 236/236; rama de almuerzo con técnico alterno reasigna y desplaza evento.
+- Code Review y comparación aprobados; solo caracterización local, sin cambios productivos.

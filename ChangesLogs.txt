@@ -1282,3 +1282,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-152, rama alterna de almuerzo
 - Añadida prueba de reasignación de orden a técnico libre por compensación de almuerzo.
 - La asignación se realiza; evento de Historial_Estados se desplaza con headers reordenados. CI pendiente, sin cambios productivos/mocks compartidos.
+
+
+[2026-12-02] — Cierre GOS-DATA-151/152
+- DATA-151 CI 46914717236 SUCCESS: 235/235 PASS; reassignNextJob reasigna y escribe evento por posición.
+- DATA-152 CI 46914919532 SUCCESS: 236/236 PASS; rama de almuerzo con técnico alterno reasigna y escribe evento por posición.
+- Code Review y comparación aprobados; solo test/documentación, sin producción/mocks compartidos.

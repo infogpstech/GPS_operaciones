@@ -3895,3 +3895,20 @@ GOS-DATA-152 — REASIGNACIÓN POR ALMUERZO A TÉCNICO ALTERNO (2026-12-02)
 - handleLunchAndRescheduling reasigna la orden a Beto, pero agrega Historial_Estados mediante appendRow posicional.
 - H-152-01: evento desplazado con headers reordenados. CI pendiente; test-only, sin producción/mocks compartidos/recursos reales.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-151 — CIERRE DE CARACTERIZACIÓN (2026-12-02)
+================================================================================
+- CI 46914717236 SUCCESS: 235/235 PASS, 0 FAIL, 0 skipped.
+- handleReassignNextJob reasigna la orden posterior a Beto; el evento de Historial_Estados queda desplazado con headers reordenados.
+- Code Review manual y comparación aprobados; test-only, sin producción/mocks compartidos. H-151-01 confirmado.
+================================================================================
+
+================================================================================
+GOS-DATA-152 — CIERRE DE CARACTERIZACIÓN (2026-12-02)
+================================================================================
+- CI 46914919532 SUCCESS: 236/236 PASS, 0 FAIL, 0 skipped.
+- handleLunchAndRescheduling reasigna la orden posterior a Beto cuando hay técnico alterno; evento de historial desplazado con headers reordenados.
+- Code Review manual y comparación aprobados; test-only, sin producción/mocks compartidos. H-152-01 confirmado.
+================================================================================

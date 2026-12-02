@@ -595,3 +595,9 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 
 ## Evidencia de caracterización — DATA-152 (2026-12-02)
 - F33-COMP-03: rama con técnico alterno de handleLunchAndRescheduling reasigna la orden y escribe Historial_Estados por appendRow posicional; CI pendiente.
+
+
+## Cierres de evidencia — DATA-151/152 (2026-12-02)
+- DATA-151 CI 46914717236 SUCCESS, 235/235; reassignNextJob reasigna a técnico alterno y escribe historial por posición.
+- DATA-152 CI 46914919532 SUCCESS, 236/236; compensación de almuerzo con técnico alterno escribe historial por posición.
+- Code Review y comparación aprobados; solo caracterizaciones locales.

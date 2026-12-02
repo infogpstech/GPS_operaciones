@@ -32,3 +32,8 @@ Archivo: `tests/gos/data152-lunch-rescheduling-alternate-tech-history-header-reo
 ## 5. Límites
 
 No valida notificaciones en un proveedor real, concurrencia, idempotencia ni FSM. No corrige producción ni libera Gate 0/F-33/Beta.
+
+
+## 6. Cierre
+
+CI 46914919532 SUCCESS: 236/236 PASS, 0 FAIL, 0 skipped. Code Review manual y comparación aprobados. La orden se reasigna a Beto; el evento de Historial_Estados se desplaza con headers reordenados. DATA-152 queda IMPLEMENTADA (caracterización local), H-152-01 confirmado.

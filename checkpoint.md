@@ -2073,3 +2073,18 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - La orden posterior se reasigna a Beto; Historial_Estados usa appendRow posicional. CI pendiente.
 - Test-only; sin producción/mocks compartidos. Gate 0/F-33/Beta bloqueados.
 - Próximo: CI/Review y completar DATA-151; después consolidar escritores de Historial_Estados y resolver contrato F-33.
+
+
+## GOS-DATA-151 — cierre (2026-12-02)
+- Commit de prueba: 481552109b5413dbc1f80e7083078bb5d44f87fc.
+- CI 46914717236 SUCCESS: 235/235 PASS, 0 FAIL, 0 skipped; Pages SUCCESS.
+- handleReassignNextJob reasigna la orden siguiente a Beto; Historial_Estados se escribe correctamente solo con headers canónicos.
+- Code Review y comparación aprobados; DATA-151 caracterización local, H-151-01 confirmado.
+
+## GOS-DATA-152 — cierre (2026-12-02)
+- Commit de prueba: a8389444df006e3d0ae341b82b3c3f2310585def.
+- CI 46914919532 SUCCESS: 236/236 PASS, 0 FAIL, 0 skipped.
+- handleLunchAndRescheduling con técnico alterno reasigna la orden a Beto; el evento se desplaza con headers reordenados.
+- Code Review y comparación aprobados; DATA-152 caracterización local, H-152-01 confirmado.
+- DATA-147..152 cubren escritores principales de Historial_Estados identificados en gos-core.js. No se modifica producción ni mocks compartidos.
+- Próximo: consolidar F33-COMP-03 y revisar contratos pendientes de eventos (ID propio, idempotencia, FSM, propiedad). Gate 0/F-33/Beta bloqueados.

@@ -32,3 +32,8 @@ Archivo: `tests/gos/data151-reassign-next-job-history-header-reorder-runtime.tes
 ## 5. Límites
 
 No caracteriza la rama de consulta `tech_available`, el invocador UI ni concurrencia. No define FSM, ID de evento ni idempotencia. No corrige producción ni libera Gate 0/F-33/Beta.
+
+
+## 6. Cierre
+
+CI 46914717236 SUCCESS: 235/235 PASS, 0 FAIL, 0 skipped. Code Review manual y comparación aprobados. La orden posterior se reasigna a Beto; el evento se desplaza en headers reordenados. DATA-151 queda IMPLEMENTADA (caracterización local), H-151-01 confirmado.
