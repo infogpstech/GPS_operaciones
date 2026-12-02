@@ -4759,3 +4759,14 @@ GOS-DATA-137 — CERRADA COMO CARACTERIZACIÓN (2026-12-02)
 - Estado: IMPLEMENTADA (caracterización local); correctivo productivo pendiente por F-33/plan de migración. No tocar producción ni liberar Gate 0/Beta.
 - Próximo: revalidar consumidores F33-COMP-05, en especial Configuracion; completar lectura documental integral obligatoria.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-138 — PRUEBA GETNEXTID CON HEADERS REORDENADOS (2026-12-02)
+================================================================================
+- H-138-01: getNextId crea contadores con appendRow posicional aunque lee Clave/Valor por encabezado.
+- Preparar test runtime canónico/reordenado con Counter_TST ausente; comprobar ID generado y almacenamiento por encabezado.
+- Dependencias: getHeaderMap, findOrCreateSheet, Configuracion y generación de IDs.
+- Restricciones: test-only; no modificar producción/mocks compartidos ni recursos reales. F-33/Gate 0/Beta bloqueados.
+- Estado: AUDITORÍA COMPLETADA; TEST PENDIENTE.
+================================================================================

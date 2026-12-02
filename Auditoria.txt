@@ -3568,3 +3568,15 @@ GOS-DATA-137 — CIERRE DE CARACTERIZACIÓN (2026-12-02)
 - H-137-01 queda CONFIRMADO como correctivo pendiente; DATA-137 queda IMPLEMENTADA (caracterización local), no corregida en producción.
 - Gate 0/F-33/Beta siguen bloqueados.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-138 — AUDITORÍA INICIAL: GETNEXTID CON CONFIGURACION REORDENADA (2026-12-02)
+================================================================================
+- H-138-01: getNextId lee Clave/Valor por getHeaderMap, pero crea Counter_<prefix> mediante appendRow en orden canónico.
+- Con Configuracion reordenada, el contador nuevo queda bajo columnas semánticas equivocadas; futuras búsquedas pueden no encontrarlo y generar contadores adicionales.
+- DATA-108 cubre claves duplicadas canónicas; DATA-131 cubre createOT con claves/valores reordenados, no la creación de contador ausente en getNextId.
+- Tarea: test runtime test-only canónico/reordenado con FakeSpreadsheet; sin producción ni mocks compartidos.
+- Respaldos: checkpoint 338eedf31063e4d21a9026c37e810f68a1054083; tareas dbaa40b3ca9915c60d8f29b3164303ee5bdb38bc; código 449a04adc4856778168fab3ad1b6830be3473185.
+- Estado: auditoría inicial; test pendiente. Gate 0/F-33/Beta bloqueados.
+================================================================================

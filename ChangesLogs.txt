@@ -1115,3 +1115,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - CI 46895805571 SUCCESS; Code Review y comparación aprobados.
 - Caracterizado el desplazamiento de los seis campos HVE cuando el historial está reordenado; el handler sigue asignando la orden.
 - Correctivo productivo pendiente de puerta F-33/plan de migración; no se modificó producción ni mocks compartidos.
+
+
+[2026-12-02] — Inicio GOS-DATA-138
+- Auditoría de getNextId: la creación de contadores usa appendRow posicional aunque la lectura utiliza getHeaderMap.
+- Se prepara caracterización test-only para Configuracion canónica/reordenada; sin cambios productivos.

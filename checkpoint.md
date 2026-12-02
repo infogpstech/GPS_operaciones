@@ -1786,3 +1786,13 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - HEAD de prueba: c4168752b674ef4fba6a70684892286eb90ac742; main sigue be1d051e85f2eb296171e88a5b08a6b9144b5dec, intacta. Protección GitHub reportada false para ambas ramas; H-90 pendiente.
 - Gate 0/F-33/Beta continúan bloqueados; H-101 permanece vigente.
 - Próximo: continuar revalidación de consumidores F33-COMP-05, especialmente lecturas/escrituras de Configuracion restantes; completar lectura documental integral del protocolo antes de cambios de implementación.
+
+
+## GOS-DATA-138 — checkpoint inicial (2026-12-02)
+- HEAD base: 0d35e48f4345327e7a8bc94cc0713876853ca3c8; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec. Solo v1_work.
+- DATA-137 cerrada como caracterización local: CI 46895805571 SUCCESS; H-137-01 confirma appendRow posicional de HVE; corrección productiva pendiente de F-33.
+- H-138-01: getNextId lee Clave/Valor por encabezado, pero crea Counter_<prefix> por appendRow canónico; con Configuracion reordenada, el contador queda desplazado.
+- DATA-108 prueba claves duplicadas canónicas; DATA-131 prueba createOT con Clave/Valor reordenados; no hay test de contador faltante en getNextId con headers reordenados.
+- Auditoría: auditoria_getnextid_counter_header_GOS_DATA138_2026-12-02.md. Fuente gos-core.js blob 449a04adc4856778168fab3ad1b6830be3473185.
+- Respaldos: Auditoria.txt a692fcf7d8f2211a0b5b1fb6366247292712127c; ChangesLogs.txt b7355516725de169e0f92246219864b7c5548d70; checkpoint.md 338eedf31063e4d21a9026c37e810f68a1054083; contexto_personal_GOS.md b913f2d548366c349a94d5bb1bdd9a00c8115207; tareas_pendientes.txt dbaa40b3ca9915c60d8f29b3164303ee5bdb38bc.
+- Estado: auditoría completada; test runtime test-only pendiente. No tocar producción/mocks compartidos ni liberar Gate 0/F-33/Beta.

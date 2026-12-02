@@ -1249,3 +1249,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - CI 46895805571 SUCCESS; Code Review y comparación aprobados.
 - La prueba confirma que handleAutoAssignTechnical escribe Historial_Viajes_Especiales por posición y desplaza datos con headers reordenados. Es una caracterización, no una corrección productiva.
 - Próximo: continuar F33-COMP-05 y revisar consumidores restantes de Configuracion; no liberar Gate 0/F-33.
+
+
+## GOS-DATA-138 — continuidad (2026-12-02)
+- H-138-01: getNextId crea Counter_<prefix> mediante appendRow posicional aunque lee Configuracion por encabezados; headers reordenados pueden desalinear la nueva fila.
+- Siguiente: test mock canónico/reordenado para contador faltante; no cambiar producción ni mocks compartidos.
