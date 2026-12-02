@@ -2391,3 +2391,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## Auditoria.txt — DATA-159/R4 (2026-12-02)
 - Auditoria.txt registra H-159-01 y la corrección de procedencia de DATA-158-R4.
 - Commit: 9ec5e5ce45f8666cb9e15ce4167572a81d9ee275.
+
+
+## ChangesLogs — DATA-159/R4 (2026-12-02)
+- ChangesLogs.txt registra la ambigüedad de hashes legacy y el endurecimiento test-only de DATA-158.
+- Commit: 493259d5c708ee16c33b1e1ab9c5e673c5c3be64.
