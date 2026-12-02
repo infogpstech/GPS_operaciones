@@ -2311,3 +2311,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## Matriz F-33 — DATA-158-R2 (2026-12-02)
 - La matriz incorpora la alineación de estados y el resultado local 7/7; CI y suite global pendientes.
 - Commit: de93c0a69a3402126fada6787a75d6db0734276c.
+
+
+## Auditoria.txt — DATA-158-R2 (2026-12-02)
+- Auditoria.txt registra R2 y el resultado local 7/7; CI pendiente.
+- Commit: 19e5d30f47d061144ea3382a5800023d026fd076.
