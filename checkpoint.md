@@ -2243,3 +2243,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - tareas_pendientes.txt registra DATA-157 y abre DATA-158 como simulación sintética de migración de Usuarios/Credenciales/Usuarios_Sectores.
 - Commit: 214b29c82de2d58fd7763ba9e7f7113a4e80754e.
 - DATA-158 debe usar IDs inyectados y datos ficticios; no aprobar formato de ID, esquema ni migración real.
+
+
+## GOS-DATA-158 — simulación test-only creada (2026-12-02)
+- Test: tests/gos/data158-user-credentials-migration-simulation.test.js.
+- Commit: ce2e3c61cfa1dacdb7280425d3937d510fca7386.
+- Incluye separación Usuarios/Credenciales, clasificación SHA-256 sintético vs ResetRequerido, duplicados normalizados, relaciones sectoriales ausentes/ambiguas, adaptador de perfil legacy sin hash, IDs inyectados y rollback inmutable.
+- Solo Node built-in y datos sintéticos; no toca producción, mocks compartidos, Google, Users real ni datos reales. CI pendiente.
