@@ -608,3 +608,13 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - DATA-154 revisa F33-SCH-12 frente a SchemaRegistry, DATA-42 y DATA-98.
 - Hallazgos abiertos: PK propia del evento, idempotency key, alcance OI/OT, FSM/transiciones, actor/origen, timestamp/orden, ownership único y consistencia ante fallos parciales/retención.
 - F33-SCH-12 permanece PARCIAL / BLOQUEADO POR CONTRATO. No se modifica esquema ni producción; Gate 0/F-33/Beta siguen bloqueados.
+
+
+## Consolidación F33-COMP-01 — DATA-155 (2026-12-02)
+- DATA-120: getUserRole/handleGetUsersList; CI 46869608357 SUCCESS, 199/199.
+- DATA-123: handleUpdateUser; CI 46870414828 SUCCESS, 202/202.
+- DATA-124: handleDeleteUser/handleVerifyPassword; CI 46870653442 SUCCESS, 203/203.
+- DATA-125-R1: handleCreateUser; CI 46871073191 SUCCESS, 204/204.
+- DATA-126: handleChangePassword; CI 46871283251 SUCCESS, 205/205.
+- DATA-93/94 cubren flujos de horas extras que consumen getUserRole; DATA-120 caracteriza el helper de lectura.
+- Cobertura de consumidores directos completada en harness. No se corrige el código posicional ni se migra Users externo. F33-COMP-01 global permanece PARCIAL/BLOQUEADO por H-101 y propiedad de identidad. No se ejecutó nueva CI en DATA-155.
