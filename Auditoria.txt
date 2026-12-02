@@ -2207,3 +2207,19 @@ Corrección: delimitar create con `function handleCreateUser(` y `function handl
 
 Commit de corrección: e76df60f9100066bf3228d79ac557d567dd54b4b. Checkpoint: ea07c52937baebaa3f587267eb0246f272fa8128. Combined status consultado sin estados; CI y Code Review siguen pendientes. No declarar DATA-97 validada.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-97 — VERIFICACIÓN ESTÁTICA DE LAS ASERCIONES CORREGIDAS (2026-12-01)
+================================================================================
+Resultado de inspección equivalente sobre fuentes remotas de v1_work:
+- Los 18 archivos activos listados por el test fueron revisados por presencia de APIs de almacenamiento. Solo services/gos/gos-core.js contiene SpreadsheetApp/DriveApp/PropertiesService/LockService. CATALOG y Legacy contienen accesos propios y no se detectaron imports desde los módulos activos revisados.
+- Inventario recalculado: initializeSystem 17; nombres literales locales únicos 24; logToSheet apunta a Auditoria/Logs; BackupManager contiene 10 tablas fijas; Database.getTableValues aparece una vez; conjunto local esperado 27 y registro con 28 filas (27 locales + Users externo), con coincidencia exacta. Usuarios local permanece auxiliar.
+- Las aserciones del tercer caso fueron evaluadas individualmente contra las fuentes actuales: Users getter, appendRow/setValue/deleteRow, consumidores frontend, texto normativo README/Instrucciones, getUserRole y checks de handleCreateUser/handleUpdateUser/handleDeleteUser/handleGetOvertimeReport: todas verdaderas.
+- El diff de e76df60 modifica únicamente el test (+3/-1). Revisión manual del diff: cambio correcto y acotado, sin observaciones adicionales.
+
+Límites de evidencia:
+- No se ejecutó `npm test` ni Node.js sobre un checkout completo; la evaluación equivalente de aserciones no debe etiquetarse como CI.
+- get_commit_combined_status devolvió statuses vacío. El conector disponible no expone la lista de ejecuciones push del workflow; CI real y Code Review independiente siguen pendientes.
+- No cerrar DATA-97. No desplegar, no ejecutar Beta y no modificar producción mientras Gate 0/F-33 siga bloqueado por H-101/H-102 y decisiones D96.
+================================================================================
