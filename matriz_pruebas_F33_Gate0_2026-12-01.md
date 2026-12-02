@@ -233,3 +233,8 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## Evidencia de caracterización — DATA-117 (2026-12-02)
 - F33-COMP-05/F33-REL-03: `tests/gos/data117-technician-signature-header-reorder-runtime.test.js` verifica que reordenar Firma/Tecnico provoca append en vez de update por acceso posicional.
 - Estado: caracterización pendiente de CI; no modifica handler ni define ID técnico.
+
+
+## Evidencia de caracterización — DATA-118 (2026-12-02)
+- F33-COMP-04: `tests/gos/data118-technician-reassignment-header-reorder-runtime.test.js` valida lectura de técnicos y reasignación por encabezado con columnas reordenadas.
+- Estado: prueba de conformidad pendiente de CI; no cubre asignación automática ni relación por ID.

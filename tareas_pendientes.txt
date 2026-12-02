@@ -4229,3 +4229,13 @@ GOS-DATA-117 — PRUEBA RUNTIME DE ORDEN DE COLUMNAS EN FIRMAS_TECNICOS (2026-12
 - Solo harness/documentación; sin cambios productivos/mocks compartidos/firmas reales. Relación F33-COMP-05/F33-REL-03.
 - Estado: PRUEBA PREPARADA; CI PENDIENTE.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-118 — PRUEBA RUNTIME DE COMPATIBILIDAD DE REASIGNACIÓN DE TÉCNICOS (2026-12-02)
+================================================================================
+- Expediente: auditoria_reasignacion_tecnico_header_GOS_DATA118_2026-12-02.md.
+- Test: tests/gos/data118-technician-reassignment-header-reorder-runtime.test.js. Reordena Nombre/Sector en Tecnicos y Estado/Técnico Asignado/ID en Ordenes; verifica lectura y escritura por encabezado.
+- Solo harness/documentación; sin cambios productivos/mocks compartidos/datos reales. Relación F33-COMP-04.
+- Estado: PRUEBA PREPARADA; CI PENDIENTE.
+================================================================================

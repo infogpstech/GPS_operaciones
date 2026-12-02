@@ -2668,3 +2668,16 @@ Prueba DATA-117: crear hoja mock con Firma/Tecnico y fila existente; guardar fir
 
 Relación: F33-COMP-05/F33-REL-03. Corrección requiere headerMap e ID técnico aprobado. Gate 0/F-33 bloqueado.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-118 — PRUEBA DE COMPATIBILIDAD DE TÉCNICOS/REASIGNACIÓN (2026-12-02)
+================================================================================
+Estado: PRUEBA RUNTIME TEST-ONLY PREPARADA; CI PENDIENTE.
+Expediente: auditoria_reasignacion_tecnico_header_GOS_DATA118_2026-12-02.md.
+
+- handleGetTechnicians normaliza encabezados y handleUpdateOrderTechnician usa getHeaderMap; ambos deberían tolerar reordenamiento.
+- Test DATA-118 crea Tecnicos Sector/Nombre/Estado y Ordenes Estado/Técnico Asignado/ID/Sector; verifica lectura y reasignación sin mutar columnas adyacentes.
+- Solo harness/documentación; sin cambios productivos ni datos reales. Relación F33-COMP-04.
+- Estado pendiente de CI y Code Review; no cubre asignación automática ni IDs de persona.
+================================================================================

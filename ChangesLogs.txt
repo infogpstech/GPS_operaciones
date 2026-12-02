@@ -843,3 +843,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-117 prueba de columnas de firmas técnicas
 - Añadida caracterización runtime de dependencia posicional de Firmas_Tecnicos: al invertir encabezados, el guardado agrega fila en lugar de actualizar.
 - Solo test nuevo y expediente; sin cambios productivos ni firmas reales. CI pendiente.
+
+
+[2026-12-02] — GOS-DATA-118 prueba de compatibilidad de reasignación
+- Añadida prueba positiva: handleGetTechnicians y handleUpdateOrderTechnician deben mantener campos correctos con encabezados reordenados.
+- Solo test nuevo y expediente; sin cambios productivos. CI pendiente.

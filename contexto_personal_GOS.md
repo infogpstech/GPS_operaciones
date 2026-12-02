@@ -936,3 +936,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test nuevo: tests/gos/data117-technician-signature-header-reorder-runtime.test.js; verifica append incorrecto.
 - Test-only; F33-COMP-05/F33-REL-03; corrección requiere headerMap e ID técnico aprobado.
 - Siguiente: verificar CI DATA-116/117 y continuar con consumidores posicionales restantes.
+
+
+## GOS-DATA-118 — compatibilidad de reasignación (2026-12-02)
+- handleGetTechnicians usa headers normalizados y handleUpdateOrderTechnician getHeaderMap; se espera que toleren reordenamiento.
+- Test nuevo: tests/gos/data118-technician-reassignment-header-reorder-runtime.test.js; valida lectura y escritura correcta en columnas reordenadas.
+- Test-only; F33-COMP-04; no se cambió código productivo.
+- Siguiente: verificar DATA-117/118 y continuar con otros consumidores posicionales.

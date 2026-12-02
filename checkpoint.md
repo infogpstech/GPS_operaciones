@@ -1372,3 +1372,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - DATA-117: test runtime para reordenamiento Firma/Tecnico; solo test/documentación, sin cambios productivos.
 - Estado: CI pendiente; F33-COMP-05/F33-REL-03 no liberados.
 - Siguiente: revisar Actions DATA-116/117 y continuar con consumidores posicionales restantes.
+
+
+## GOS-DATA-118 — checkpoint (2026-12-02)
+- HEAD de partida: 46e812ec36fe0ace3886f39ed67d2df519e8fca4; tree fde6bf332bb4df04d29ca6fdea509140cafaafd5; main intacta.
+- DATA-97..115 CI SUCCESS, último 194/194 PASS. DATA-116 run pendiente al iniciar DATA-118; DATA-117 commit recién publicado y CI pendiente.
+- Respaldos Git: Auditoria.txt ff74a040ef8c1887a010555ef970e89bc0425c61; tareas_pendientes.txt 9acfa3fce5a6834b1f5926865813029d936ccf66; ChangesLogs.txt 6a5b74a7eec5e38d5f8382ac5660901781bc341d; contexto_personal_GOS.md 4547b6cc29832a1d65d922a9f092d9bea8568192; checkpoint.md 7af7eb030de2908c9daedd44b139fc1937a65936; matriz F-33 2c5ebb79432eaa1948867afdc9490da44fbef5a6.
+- DATA-118: prueba positiva de compatibilidad para lectura de técnicos y reasignación con headers reordenados; solo test/documentación.
+- Estado: CI pendiente; F33-COMP-04 no se considera cerrado hasta el resultado.
+- Siguiente: revisar Actions DATA-116/117/118 y seguir con consumidores posicionales restantes.
