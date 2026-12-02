@@ -2295,3 +2295,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - ChangesLogs.txt documenta la creación accidental del expediente DATA-154 en main, la reversión de contenido y el SHA de recuperación.
 - Commit del registro: efa8f39441fe000b5cf59df714517d99140fe2e6.
 - Estado: árbol main idéntico al SHA protegido original; historial con dos commits de alta/reversión. No volver a escribir en main.
+
+
+## DATA-158 — R2 alineación de enums (2026-12-02)
+- Se alinearon estados sintéticos con DATA-36: perfil/relación Activo y credencial Activa, conservando ResetRequerido.
+- Commit R2: 6e3f7a9c8b7c934879742063ce3fba9ebd42f562.
+- Reejecución local Node 22 tras R2: 7/7 PASS, 0 FAIL. CI GitHub sigue sin workflow runs; suite completo no ejecutado.
