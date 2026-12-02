@@ -3812,3 +3812,13 @@ GOS-DATA-146 — CIERRE DE CARACTERIZACIÓN (2026-12-02)
 - Code Review manual y comparación aprobados; test-only, sin cambios productivos ni mocks compartidos.
 - DATA-146 IMPLEMENTADA (caracterización local); H-146-01 confirmado. F33-COMP-06 continúa abierto hasta cubrir lectura/mes y otras dependencias de Historial_Estados.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-147 — ESCRITURA DE HISTORIAL_ESTADOS DESDE UPDATEORDERSTATUS (2026-12-02)
+================================================================================
+- handleUpdateOrderStatus actualiza Ordenes por encabezado, pero agrega Historial_Estados con appendRow en orden físico fijo.
+- Se prepara prueba canónico/reordenado para verificar estado OI y valores del evento por encabezado.
+- H-147-01: evento queda semánticamente corrupto con columnas reordenadas aunque el estado de Ordenes se actualice.
+- Solo test/documentación; CI pendiente; sin producción/mocks compartidos/recursos reales. Gate 0/F-33/Beta bloqueados.
+================================================================================

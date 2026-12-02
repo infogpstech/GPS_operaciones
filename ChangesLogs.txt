@@ -1245,3 +1245,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - CI 46912342875 SUCCESS: 230/230 PASS, 0 FAIL, 0 skipped.
 - Confirmada escritura posicional en Reporte_Horas_Extras; los campos se desplazan con columnas reordenadas.
 - Code Review y comparación aprobados; test-only, sin producción ni mocks compartidos.
+
+
+[2026-12-02] — GOS-DATA-147, escritor Historial_Estados
+- Añadida caracterización runtime de handleUpdateOrderStatus con encabezados canónicos/reordenados.
+- La OI actualiza Estado, pero appendRow desplaza los campos del evento con columnas reordenadas. Sin cambios productivos ni mocks compartidos. CI pendiente.

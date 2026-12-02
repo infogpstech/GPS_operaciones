@@ -2004,3 +2004,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Code Review manual y comparación aprobados; solo test/documentación. DATA-146 IMPLEMENTADA (caracterización local); H-146-01 confirmado.
 - F33-COMP-06 continúa abierto: DATA-130 cubre detección Mes, DATA-146 cubre escritura; Historial_Estados conserva consumidores/escritores posicionales pendientes.
 - Próximo: caracterizar escritura de Historial_Estados desde handleUpdateOrderStatus y continuar inventario de escritores/lectores. Gate 0/F-33/Beta bloqueados.
+
+
+## GOS-DATA-147 — checkpoint inicial y prueba preparada (2026-12-02)
+- HEAD base: bb4f72666b2b8e7ef28963e81f8b855e92f9380b; rama v1_work; main intacta.
+- DATA-146 cerrada: CI 46912342875 SUCCESS, 230/230. F33-COMP-06 sigue abierto.
+- Se inicia F33-COMP-03 con el escritor principal handleUpdateOrderStatus: actualiza Ordenes por encabezado, pero agrega Historial_Estados por orden físico fijo.
+- Nuevo test: tests/gos/data147-update-order-status-history-header-reorder-runtime.test.js. Nuevo expediente: auditoria_update_order_status_history_header_GOS_DATA147_2026-12-02.md.
+- Test-only; CI pendiente; no se modifica producción ni mocks compartidos.
+- Próximo: CI y Code Review; después caracterizar los escritores restantes de Historial_Estados y reconciliar DATA-116/129.

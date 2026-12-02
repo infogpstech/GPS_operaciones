@@ -5013,3 +5013,16 @@ GOS-DATA-146 — CERRADA COMO CARACTERIZACIÓN (2026-12-02)
 - F33-COMP-06 sigue abierto: DATA-130 cubre detección Mes; Historial_Estados y sus escritores/lectores aún requieren inventario.
 - Próximo: DATA-147, caracterizar escritura de Historial_Estados desde handleUpdateOrderStatus con encabezados reordenados.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-147 — ESCRITOR PRINCIPAL DE HISTORIAL_ESTADOS (2026-12-02)
+================================================================================
+- Objetivo: caracterizar appendRow de Historial_Estados desde handleUpdateOrderStatus con headers reordenados.
+- Alcance: transición Pendiente→En camino, comparar estado de Ordenes y campos del evento por encabezado.
+- Test: tests/gos/data147-update-order-status-history-header-reorder-runtime.test.js.
+- Hallazgo H-147-01: estado OI se actualiza, pero el evento se desplaza por escritura posicional.
+- Estado: AUDITORÍA COMPLETADA; PRUEBA PREPARADA; CI PENDIENTE.
+- Restricciones: test-only; sin producción/mocks compartidos/recursos reales. Gate 0/F-33/Beta bloqueados.
+- Próximo: CI/Review; después revisar checkAndExpireDrafts, checkAndUpdateJobDelays, handleLunchAndRescheduling y reassignNextJob como escritores de historial.
+================================================================================

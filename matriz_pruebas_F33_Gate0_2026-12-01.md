@@ -560,3 +560,8 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## Cierre de evidencia — DATA-146 (2026-12-02)
 - CI 46912342875 SUCCESS: 230/230 PASS; Code Review y comparación aprobados.
 - La escritura de Reporte_Horas_Extras usa appendRow posicional y desplaza campos con columnas reordenadas; test-only.
+
+
+## Evidencia de caracterización — DATA-147 (2026-12-02)
+- F33-COMP-03: test runtime de escritura Historial_Estados desde handleUpdateOrderStatus con headers canónicos/reordenados.
+- El estado OI se actualiza, pero appendRow posicional desplaza campos del evento; CI pendiente.

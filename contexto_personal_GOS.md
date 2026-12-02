@@ -1385,3 +1385,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - CI 46912342875 SUCCESS, 230/230 PASS; Code Review y comparación aprobados.
 - Confirmado que appendRow desplaza los campos de Reporte_Horas_Extras con columnas reordenadas; el cálculo de horas sigue correcto.
 - F33-COMP-06 sigue abierto por DATA-130/Historial_Estados y sus demás consumidores.
+
+
+## GOS-DATA-147 — prueba preparada
+- handleUpdateOrderStatus actualiza Ordenes por encabezado, pero appendRow de Historial_Estados usa orden físico fijo.
+- Test canónico/reordenado verifica que el estado OI cambia, mientras el evento queda malformado en el layout reordenado.
+- CI pendiente; test-only.
