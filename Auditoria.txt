@@ -4066,3 +4066,15 @@ GOS-DATA-163 — PRUEBAS ESTÁTICAS DE RUTAS GOS (2026-12-02)
 - Verifica que la PWA no llame directamente USERS/WRITE/FEEDBACK, que todas las acciones GOS_CORE solicitadas estén en doPost y que el portal use GOS_CORE/getClientPortalData.
 - No fija URLs ni altera endpoints; solo lee main.js, portal.html y gos-core.js.
 - Test-only; CI y Code Review pendientes. No cambios productivos ni despliegues.
+
+
+================================================================================
+GOS-DATA-163 — CIERRE CI / CODE REVIEW (2026-12-02)
+================================================================================
+- Commit: ef14525bf0ec207822031347af90fd890fe6dad1.
+- CI GOS static audit run 46976104290 / ejecución 201: SUCCESS; Node 22; 253/253 PASS, 0 FAIL, 0 skipped.
+- DATA-163: tres casos nuevos PASS (tests 73–75): no llamadas GOS a USERS/WRITE/FEEDBACK; todas las acciones GOS_CORE solicitadas tienen case en doPost; portal usa GOS_CORE/getClientPortalData y no importa router GPSpedia.
+- Code Review aprobado: test estático y documentación; sin cambios productivos, endpoints ni mocks compartidos.
+- GitHub Pages build/deploy automático run 46976102274: SUCCESS. No se desplegó Apps Script.
+- Dictamen: DATA-163 CERRADA COMO PRUEBA ESTÁTICA DE RUTAS. No demuestra que GOS-Admin/GOS-Auth existan ni autoriza cutover.
+- Siguiente: DATA-164, diseño lógico del ServiceRouter GOS-Admin/GOS-Auth condicionado a F-33.

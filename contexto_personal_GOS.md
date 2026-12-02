@@ -1524,3 +1524,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Nuevo test tests/gos/data163-gos-api-route-contract.test.js.
 - Comprueba que main.js/portal no llamen USERS/WRITE/FEEDBACK, que cada acción GOS_CORE esté declarada en doPost y que portal use getClientPortalData.
 - No fija URLs ni cambia router. CI y Code Review pendientes. Siguiente DATA-164: diseño lógico de ServiceRouter GOS-Admin/GOS-Auth, sin implementación hasta F-33.
+
+
+## Cierre DATA-163 y siguiente etapa (2026-12-02)
+- Commit test ef14525bf0ec207822031347af90fd890fe6dad1: CI run 46976104290 SUCCESS, 253/253 PASS; tres pruebas DATA-163 PASS.
+- Code Review aprobado. El test protege rutas activas sin modificar endpoints/producción/mocks.
+- GitHub Pages build/deploy automático run 46976102274 SUCCESS; no hubo despliegue Apps Script.
+- Próximo DATA-164: diseño lógico de ServiceRouter GOS-Admin/GOS-Auth, sin implementación ni cutover hasta F-33 y autorización.

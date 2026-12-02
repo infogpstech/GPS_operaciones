@@ -683,3 +683,10 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## DATA-163 — pruebas estáticas de rutas GOS (2026-12-02)
 - Prueba preparada para no reintroducir llamadas directas GOS a USERS/WRITE/FEEDBACK y comprobar dispatcher/portal.
 - No implica que endpoints GOS-Admin/GOS-Auth existan ni que el cutover esté aprobado. CI/Review pendientes; H-101/F-33/Gate 0 bloqueados.
+
+
+## DATA-163 — resultado final (2026-12-02)
+- CI run 46976104290: SUCCESS, 253/253 PASS; Code Review aprobado.
+- GitHub Pages build/deploy automático SUCCESS; no Apps Script deployment.
+- La PWA GOS no invoca directamente USERS/WRITE/FEEDBACK; GOS_CORE routes usadas están en doPost; portal conserva getClientPortalData.
+- No implica migración ni existencia de GOS-Admin/GOS-Auth. Gate 0/F-33/H-101 siguen bloqueados.

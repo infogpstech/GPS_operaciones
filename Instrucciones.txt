@@ -515,3 +515,15 @@ CIERRE GOS-DATA-161 — PRUEBAS DE PROYECCIÓN DE IDENTIDAD (2026-12-02)
 - Dos pruebas registran riesgos legacy (sector predeterminado y cambio de contraseña sin currentPassword); no son comportamiento aceptado.
 - Siguiente: DATA-162, mapa integral de rutas API/consumidores y dependencias legacy antes del cutover, sujeto a F-33/H-101.
 ================================================================================
+
+
+================================================================================
+CIERRE GOS-DATA-163 — PRUEBAS ESTÁTICAS DE RUTAS (2026-12-02)
+================================================================================
+- Test: tests/gos/data163-gos-api-route-contract.test.js.
+- CI GOS static audit run 46976104290 / ejecución 201: SUCCESS, Node 22, 253/253 PASS, 0 FAIL, 0 skipped.
+- DATA-163: tres pruebas nuevas PASS; servicios USERS/WRITE/FEEDBACK no se invocan desde GOS activo, acciones GOS_CORE soportadas y ruta portal confirmada.
+- Code Review aprobado; solo test y documentación, sin cambios de producción/endpoints/mocks.
+- GitHub Pages build/deploy automático run 46976102274: SUCCESS. No se desplegó Apps Script.
+- Siguiente: DATA-164, diseño lógico del ServiceRouter GOS-Admin/GOS-Auth, sin implementación/cutover hasta F-33.
+================================================================================
