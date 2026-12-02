@@ -39,7 +39,7 @@ Esta estructura recupera y desarrolla la propuesta previa de Auditoria.txt. La d
 ### 3.1 GOS-Auth — autenticación y credenciales
 
 **Responsabilidad**
-- Inicio y cierre de sesión básico de GOS.
+- Flujo básico de acceso y verificación/cambio de contraseña; el estado de sesión, si la UI lo usa, permanece en frontend y no se valida en servidor.
 - Verificación de credenciales.
 - Hash sencillo de contraseña conforme a Instrucciones.md; no añadir KDF costosa ni salt obligatorio.
 - No añadir mecanismos avanzados de bloqueo o sesiones; aplicar únicamente el flujo básico de contraseña definido por Instrucciones.md.
@@ -63,7 +63,7 @@ Esta estructura recupera y desarrolla la propuesta previa de Auditoria.txt. La d
 - Alta, consulta, edición y baja lógica de usuarios.
 - Perfiles, roles, privilegios y permisos.
 - Asignación de usuarios a sectores/divisiones.
-- Directorio administrativo y reglas de alcance por rol/sector.
+- Directorio administrativo y datos de rol/sector para que el frontend organice visibilidad y acciones.
 - Catálogos administrativos necesarios para construir formularios.
 
 **No debe**
@@ -379,11 +379,11 @@ Esta decisión del usuario complementa y reemplaza cualquier propuesta anterior 
 
 ### Comunicación y latencia
 - No exigir intercambio repetitivo de tokens, renovación de sesión ni autenticación redundante en cada salto entre servicios GOS.
-- No agregar middleware, consultas de permisos duplicadas ni round-trips de seguridad en cada llamada interna si ya se resolvió la identidad y autorización en el punto de entrada correspondiente.
+- No agregar middleware, consultas de permisos, validación de identidad ni round-trips de seguridad en las llamadas internas o en el punto de entrada.
 - Usar contratos request/response compactos, timeouts razonables, manejo explícito de errores y evitar llamadas encadenadas cuando una operación pueda resolverse en una sola llamada al servicio propietario.
 - La organización de roles/permisos y acciones visibles corresponde al frontend. Los servidores no gestionan sesiones, autentican usuarios ni autorizan por rol/sector; realizan comprobaciones técnicas mínimas de payload e integridad.
-- Dado que deployments independientes de Apps Script pueden ser accesibles por URL pública, no se asumirá que el frontend o una URL difícil de adivinar constituyen una frontera de seguridad. Antes de habilitar datos/acciones sensibles se debe definir un mecanismo de confianza de bajo costo y verificable. No se debe inventar una red privada entre deployments que Apps Script no proporciona.
-- La decisión de no usar tokens repetitivos entre servicios no autoriza exponer operaciones administrativas, datos personales o escrituras sin controles de acceso. Si la plataforma requiere un contexto de identidad, debe evaluarse una validación única en el gateway/servicio de entrada o un mecanismo de sesión de baja latencia, no validaciones redundantes por cada servicio.
+- Los endpoints pueden ser invocados directamente; la interfaz no impide esa posibilidad. Esta limitación se documenta como riesgo residual aceptado por la política vigente. No introducir una capa de autenticación/autorización de servidor para compensarla.
+- La política vigente no requiere contexto de identidad, sesión ni autorización de rol/sector en el backend. Mantener comprobaciones técnicas de estructura, tipos e integridad de datos, y no presentar el frontend como una barrera contra llamadas directas.
 
 ### Persistencia y coordinación
 - Cada servicio es independiente en despliegue y responsabilidad, pero los datos compartidos mantienen propietario único, contratos de escritura, IDs e idempotencia.

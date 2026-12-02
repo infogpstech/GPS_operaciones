@@ -1023,3 +1023,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Se alinean plan, arquitectura y matrices a Instrucciones.md: sin sesión firmada, tokens, KDF costosa ni RBAC de servidor; roles/visibilidad en frontend, hash sencillo.
 - Se desambigua H-102-SEC (checks backend DATA-97) frente a H-102/GOS-RV-080 (consulta vehicular).
 - Solo documentación y test estático; CI pendiente.
+
+
+[2026-12-02] — GOS-DATA-135-R1
+- Code Review detectó frases heredadas sobre autorización en gateway/puntos de entrada; se alinearon a política frontend-only y riesgo residual documentado.
+- Test estático ampliado; solo documentación/test, CI pendiente.

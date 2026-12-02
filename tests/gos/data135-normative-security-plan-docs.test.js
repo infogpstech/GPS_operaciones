@@ -21,6 +21,9 @@ test('DATA-135: plan and architecture follow the current basic security policy',
   assert.match(planAddendum, /No implementar sesiones firmadas, tokens internos, middleware, RBAC de servidor/i);
   assert.match(architectureAddendum, /no emite sesiones, tokens ni claims/i);
   assert.match(architectureAddendum, /no autorizan por rol\/sector/i);
+  assert.doesNotMatch(architecture, /Antes de habilitar datos\/acciones sensibles se debe definir un mecanismo de confianza/i);
+  assert.doesNotMatch(architecture, /debe evaluarse una validación única en el gateway/i);
+  assert.doesNotMatch(plan, /GOS-RV-040 debe cerrar el mecanismo de baja latencia/i);
 });
 
 test('DATA-135: traceability and ownership matrices no longer require signed context or claims', () => {

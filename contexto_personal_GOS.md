@@ -1154,3 +1154,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - H-102-SEC es el hallazgo de roles heredados; H-102/GOS-RV-080 es consulta vehicular.
 - H-101 Users externo sigue bloqueador.
 - Test estático DATA-135 pendiente de CI; no cambios productivos.
+
+
+## GOS-DATA-135-R1 — corrección documental
+- Eliminados restos de autorización de gateway/sesión de baja latencia en arquitectura/plan.
+- Riesgo de llamada directa queda documentado como limitación del modelo; no se agregan controles backend.
+- Test DATA-135 ampliado; CI pendiente.

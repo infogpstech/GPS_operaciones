@@ -1640,3 +1640,11 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Respaldos de registros: Auditoria.txt=3b0dfdc0981f9e877ee0469e34fe6fbcc13fa3af; ChangesLogs.txt=742eb5e1d2e874112814c4980532e91dcaf85943; checkpoint.md=8d8a9f355e38597d642c602ba66eed7b0f82b1af; contexto_personal_GOS.md=d4d6d68a2465225f3fa8d507d30c0c6ae3b92737; matriz_pruebas_F33_Gate0_2026-12-01.md=421c6ec8f40f4d713f7ecaed5f673a72c1c2def5; tareas_pendientes.txt=e482bcf48deb036c0de9c65a43b9ac7e8b16ec01.
 - Respaldos de diseño: plan=3784180d721079f44006b8b4f85f5424a36edb7a; matriz_trazabilidad=159a3117880ac1a2aa22a63cda283e74bc437def; arquitectura=a8f15dfdad934a1c7a53225531e6b61cadf49f32; matriz_propiedad=91c094e458629d4182f4f89990757d7cdc9d2536; auditoria_revalidacion=d0ce25d35817088db9c75abc50a685fd0f626b34; DATA132=e1f3593596dca868018974acc14582aee8a71b75.
 - Próximo: validar test estático y Code Review; continuar auditoría documental. No se libera Gate 0/F-33 ni Beta.
+
+
+## GOS-DATA-135-R1 — checkpoint
+- Base: 2cde9b2be6474dfa88c189dd7de736693d5718a4; R1 corrige residuos textuales de autorización en gateway/puntos de entrada detectados en Code Review.
+- arquitectura_servicios_GOS.md ahora indica que la UI organiza roles y que endpoints pueden ser invocados directamente; no se exige mecanismo de confianza backend.
+- plan_de_trabajo_gos.md elimina la frase de controles sensibles en puntos de entrada.
+- Test DATA-135 agrega asserts negativos para estas frases. Respaldos: arquitectura_servicios_GOS.md=8058de8d2f5b42ca0136475d083fcb4981072a9e; plan_de_trabajo_gos.md=d452fcfa52e7aa17c563e79e7ca98b17838fb4d0; tests/gos/data135-normative-security-plan-docs.test.js=1bf6652f44ce63232f9bb0ca489e24a06111c593; Auditoria.txt=dbd1caf28e766c5f1346a3a582f2aa6fa5da55a6; ChangesLogs.txt=f12628f9e78ad3e0d0fa5ff0c603a38600913530; checkpoint.md=48eab6a78209e57e5831ab91c98f330898490a8f; contexto_personal_GOS.md=320cd8d046b18824f532e85c0484336945ca9eed; tareas_pendientes.txt=909d941b76d6ee58728d054c43745932a8d2467f.
+- CI y Code Review final R1 pendientes.

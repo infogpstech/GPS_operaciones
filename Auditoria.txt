@@ -3287,3 +3287,23 @@ Respaldos íntegros previos:
 - tareas_pendientes.txt: e482bcf48deb036c0de9c65a43b9ac7e8b16ec01
 Respaldos de documentos de diseño: plan_de_trabajo_gos.md=3784180d721079f44006b8b4f85f5424a36edb7a; matriz_trazabilidad_revalidacion_GOS_2026-11-30.md=159a3117880ac1a2aa22a63cda283e74bc437def; arquitectura_servicios_GOS.md=a8f15dfdad934a1c7a53225531e6b61cadf49f32; matriz_propiedad_tablas_servicios_GOS_F33_2026-12-01.md=91c094e458629d4182f4f89990757d7cdc9d2536; auditoria_revalidacion_integral_2026-11-30.md=d0ce25d35817088db9c75abc50a685fd0f626b34; expediente DATA-132=e1f3593596dca868018974acc14582aee8a71b75.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-135-R1 — ELIMINACIÓN DE RESIDUOS DE AUTORIZACIÓN EN PUNTOS DE ENTRADA (2026-12-02)
+================================================================================
+- Code Review del diff identificó frases heredadas en arquitectura_servicios_GOS.md que aún exigían mecanismo de confianza, validación única en gateway o sesión de baja latencia; también plan_de_trabajo_gos.md conservaba una frase de "controles sensibles" en puntos de entrada.
+- Se ajustó la arquitectura para declarar explícitamente el riesgo residual de llamadas directas y la política frontend-only, sin proponer controles backend futuros como requisito.
+- Se aclara que GOS-Auth no mantiene sesión de servidor y que GOS-Admin entrega datos de rol/sector al frontend.
+- El test DATA-135 añade aserciones negativas para impedir que reaparezcan las frases contradictorias.
+- Solo documentos y test estático; no handlers ni servicios productivos.
+Respaldos R1:
+- arquitectura_servicios_GOS.md: 8058de8d2f5b42ca0136475d083fcb4981072a9e
+- plan_de_trabajo_gos.md: d452fcfa52e7aa17c563e79e7ca98b17838fb4d0
+- tests/gos/data135-normative-security-plan-docs.test.js: 1bf6652f44ce63232f9bb0ca489e24a06111c593
+- Auditoria.txt: dbd1caf28e766c5f1346a3a582f2aa6fa5da55a6
+- ChangesLogs.txt: f12628f9e78ad3e0d0fa5ff0c603a38600913530
+- checkpoint.md: 48eab6a78209e57e5831ab91c98f330898490a8f
+- contexto_personal_GOS.md: 320cd8d046b18824f532e85c0484336945ca9eed
+- tareas_pendientes.txt: 909d941b76d6ee58728d054c43745932a8d2467f
+================================================================================
