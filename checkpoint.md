@@ -2332,3 +2332,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Commit R3: 264aea4092e8fdb17dc6e0ae662d416b933f8cad.
 - Añadidos casos para credencial faltante, sector único sin ID estable y múltiples relaciones sectoriales activas sin selección arbitraria de sector.
 - Reejecución local Node 22: 10/10 PASS, 0 FAIL. CI GitHub y suite global siguen pendientes.
+
+
+## DATA-158-R3 — registro de tarea (2026-12-02)
+- tareas_pendientes.txt incorpora casos límite R3 y resultado local 10/10 PASS; CI pendiente.
+- Commit: a39f6c35d49b6eae162fc62b0149cbe7b40147f3.
