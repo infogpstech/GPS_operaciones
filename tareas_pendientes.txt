@@ -4924,3 +4924,13 @@ GOS-DATA-143 — BACKUPMANAGER Y RECUPERACIÓN DE CONFIGURACION (2026-12-02)
 - Restricciones: test-only; sin producción, mocks compartidos ni Google runtime. Gate 0/F-33/Beta bloqueados.
 - Próximo: cerrar CI DATA-142-R1 y DATA-143; continuar inventario F33-COMP-05.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-142-R2 — CORRECCIÓN DE ASERCIONES DE POSICIÓN (2026-12-02)
+================================================================================
+- CI R1 46910627418: 226/227 PASS; fallo por aserción que inspeccionaba el índice físico equivocado.
+- En layout reordenado, fila 1 conserva LastTechnicianIndex; filas 2 y 3 son dos Counter_HVE desplazados.
+- Corregidas aserciones para revisar cada fila/índice real. Se mantienen asserts de IDs repetidos y rotación.
+- Estado: CI R2 PENDIENTE. No cerrar DATA-142 hasta CI y Code Review.
+================================================================================

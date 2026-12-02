@@ -1936,3 +1936,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - H-143-01: snapshot no equivale a recuperación certificada. No se diseña ni implementa RestoreManager hasta resolver F-33/propiedad/esquema/migraciones.
 - Solo test/documentación; CI pendiente; sin cambios productivos/mocks compartidos ni Google runtime.
 - Siguiente: resolver CI DATA-142-R1 y DATA-143; después seguir inventario F33-COMP-05 y las dependencias de recuperación.
+
+
+## GOS-DATA-142 — R2 tras CI R1 (2026-12-02)
+- CI R1 46910627418: 226/227 PASS; fallo en la aserción de contenido de fila Configuracion. La fila 1 es LastTechnicianIndex; los dos Counter_HVE agregados quedan en filas 2 y 3.
+- Se corrigen las aserciones para revisar los índices físicos correctos: la clave LastTechnicianIndex y ambos valores Counter_HVE=1 desplazados. Se mantienen aserciones de IDs HVE repetidos y rotación Ana→Beto.
+- DATA-143 se añadió de forma independiente y CI está pendiente.
+- R2 pendiente de CI; no modificar producción ni mocks compartidos.

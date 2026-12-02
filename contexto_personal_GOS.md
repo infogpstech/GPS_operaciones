@@ -1339,3 +1339,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - BackupManager preserva Configuracion como matriz cruda; la prueba compara layouts canónico/reordenado y confirma que doPost no expone restoreBackup.
 - H-143-01: hay snapshot, no ciclo de recuperación certificado. RestoreManager queda pendiente de F-33.
 - Test-only; CI pendiente, sin producción ni recursos reales.
+
+
+## GOS-DATA-142 — R2
+- CI R1 falló por leer el índice equivocado: Configuracion reordenada conserva LastTechnicianIndex en fila 1 y agrega Counter_HVE en filas 2 y 3.
+- Ajustadas aserciones a las posiciones correctas; CI R2 pendiente.

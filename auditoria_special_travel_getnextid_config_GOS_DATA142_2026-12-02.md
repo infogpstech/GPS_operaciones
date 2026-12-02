@@ -42,3 +42,8 @@ CI SUCCESS, revisión manual, comparación del diff y confirmación de alcance t
 ## 7. Revisión R1
 
 CI inicial 46910319024 falló 226/227 por una expectativa incorrecta de cantidad de filas: dos llamadas especiales agregan dos filas Counter_HVE desplazadas, además de encabezado y LastTechnicianIndex. Se ajustó exclusivamente la aserción de getLastRow de 3 a 4. Las aserciones de IDs repetidos, selección Ana/Beto y persistencia de órdenes se mantienen. CI R1 y revisión final pendientes.
+
+
+## 8. Revisión R2
+
+CI R1 46910627418 falló 226/227 por aserción sobre índice físico incorrecto. En el layout reordenado, la primera fila de datos es LastTechnicianIndex y las dos filas siguientes son Counter_HVE agregados por ambas llamadas. Se corrigieron las comprobaciones para inspeccionar filas/índices reales; se mantienen las aserciones de IDs repetidos y rotación. CI R2 pendiente.

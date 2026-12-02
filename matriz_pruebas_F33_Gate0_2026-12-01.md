@@ -517,3 +517,8 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## Evidencia de caracterización — DATA-143 (2026-12-02)
 - F33-COMP-05/BackupManager: prueba de preservación de Configuracion como matriz cruda en layouts canónico/reordenado.
 - El dispatcher GOS_CORE no expone restoreBackup; H-143-01 registra snapshot sin ciclo de recuperación certificado. CI pendiente.
+
+
+## DATA-142-R2 — ajuste de aserciones (2026-12-02)
+- CI R1 46910627418: 226/227; la prueba inspeccionaba el índice físico equivocado en Configuracion reordenada.
+- Aserciones ajustadas para comprobar LastTechnicianIndex y los dos append Counter_HVE desplazados por separado. CI R2 pendiente.

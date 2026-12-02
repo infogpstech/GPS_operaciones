@@ -1205,3 +1205,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Añadida prueba mock para verificar que BackupManager conserva la matriz Configuracion en su orden original y que restoreBackup no está expuesto por doPost.
 - Documentada la diferencia entre snapshot y recuperación; no se implementa RestoreManager ni se modifican servicios productivos/mocks.
 - CI pendiente; Gate 0/F-33/Beta bloqueados.
+
+
+[2026-12-02] — DATA-142-R2
+- CI R1 46910627418 falló por aserción en índice equivocado de fila Configuracion reordenada.
+- Ajustadas aserciones para distinguir la fila LastTechnicianIndex de los dos append Counter_HVE desplazados; sin cambios productivos ni reducción de cobertura. CI R2 pendiente.
