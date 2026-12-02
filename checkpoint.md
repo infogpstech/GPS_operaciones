@@ -2337,3 +2337,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## DATA-158-R3 — registro de tarea (2026-12-02)
 - tareas_pendientes.txt incorpora casos límite R3 y resultado local 10/10 PASS; CI pendiente.
 - Commit: a39f6c35d49b6eae162fc62b0149cbe7b40147f3.
+
+
+## Matriz F-33 — DATA-158-R3 (2026-12-02)
+- La matriz incorpora los casos de credencial faltante, sector sin ID y múltiples sectores activos; resultado local 10/10.
+- Commit: 169ceaf315c69a97b7897325393733160a154a3c.
