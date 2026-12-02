@@ -5222,3 +5222,6 @@ GOS-DATA-159 — CLASIFICACIÓN DE HASH LEGACY Y PROCEDENCIA (2026-12-02)
 - Ajuste requerido: DATA-158 test-only debe exigir clasificación explícita proveniente de un manifiesto controlado; 64-hex sin clasificación -> ResetRequerido. Sin cambios productivos ni migración real.
 - Siguiente: DATA-158-R4; endurecer simulación y añadir caso de 64-hex no clasificado.
 ================================================================================
+
+
+DATA-158-R4 (2026-12-02): la simulación exige clasificación de procedencia explícita para tratar un digest SHA-256 como migrable. Un valor de 64 hex sin clasificación queda ResetRequerido. Commit test 29d1b54646aa8803b83c31ecbe843c504a8bdfaf; corrección de fixtures/statuses 1791e0e1d5bf82988181ada96f89f9ca24143407. Node 22 local: 10/10 PASS. CI y suite global pendientes. La etiqueta es de manifiesto sintético; no existe en Users externo.
