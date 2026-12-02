@@ -1379,3 +1379,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - DATA-130 cubre Mes fuera de A; DATA-146 comprueba persistencia con Técnico/Horas Extras intercambiados y Fecha Generación desplazada.
 - handleGetOvertimeReport calcula 2 horas para la OI sintética, pero appendRow fijo desplaza los campos en layouts reordenados.
 - Test-only; CI pendiente, sin producción ni mocks compartidos.
+
+
+## GOS-DATA-146 — cierre
+- CI 46912342875 SUCCESS, 230/230 PASS; Code Review y comparación aprobados.
+- Confirmado que appendRow desplaza los campos de Reporte_Horas_Extras con columnas reordenadas; el cálculo de horas sigue correcto.
+- F33-COMP-06 sigue abierto por DATA-130/Historial_Estados y sus demás consumidores.

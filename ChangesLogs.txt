@@ -1239,3 +1239,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-146, escritura Reporte_Horas_Extras
 - Añadida prueba runtime para intercambio de Técnico/Horas Extras y desplazamiento de Fecha Generación en Reporte_Horas_Extras.
 - El cálculo sigue correcto, pero appendRow posicional desplaza los valores según los encabezados. Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+[2026-12-02] — Cierre GOS-DATA-146
+- CI 46912342875 SUCCESS: 230/230 PASS, 0 FAIL, 0 skipped.
+- Confirmada escritura posicional en Reporte_Horas_Extras; los campos se desplazan con columnas reordenadas.
+- Code Review y comparación aprobados; test-only, sin producción ni mocks compartidos.

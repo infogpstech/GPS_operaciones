@@ -555,3 +555,8 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## Evidencia de caracterización — DATA-146 (2026-12-02)
 - F33-COMP-06: prueba de escritura de Reporte_Horas_Extras con Técnico/Horas Extras intercambiados y Fecha Generación desplazada.
 - handleGetOvertimeReport calcula correctamente pero agrega filas por orden físico fijo; CI pendiente. No modifica producción.
+
+
+## Cierre de evidencia — DATA-146 (2026-12-02)
+- CI 46912342875 SUCCESS: 230/230 PASS; Code Review y comparación aprobados.
+- La escritura de Reporte_Horas_Extras usa appendRow posicional y desplaza campos con columnas reordenadas; test-only.

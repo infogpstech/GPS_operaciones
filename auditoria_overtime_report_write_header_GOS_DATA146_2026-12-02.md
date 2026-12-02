@@ -38,3 +38,8 @@ No modifica el cálculo de horas extras ni Historial_Estados. DATA-130 cubre la 
 ## 6. Criterios
 
 CI SUCCESS, revisión manual, comparación del diff y confirmación de test-only. No corregir producción hasta aprobación del contrato F-33 y del modelo de reportes.
+
+
+## 7. Cierre
+
+CI 46912342875 SUCCESS: 230/230 PASS, 0 FAIL, 0 skipped. Code Review manual y comparación aprobados. El cálculo de horas extras permanece correcto en el fixture; la persistencia por posición física desplaza campos con headers reordenados. DATA-146 queda IMPLEMENTADA (caracterización local); H-146-01 confirmado. No se modifica producción ni mocks compartidos.

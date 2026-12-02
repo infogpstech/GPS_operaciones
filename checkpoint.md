@@ -1995,3 +1995,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Nuevo test: tests/gos/data146-overtime-report-write-header-reorder-runtime.test.js. Nuevo expediente: auditoria_overtime_report_write_header_GOS_DATA146_2026-12-02.md.
 - Test-only; CI pendiente; sin producción/mocks compartidos ni datos reales.
 - Próximo: ejecutar CI, revisar resultados, comparar diff y Code Review; mantener Gate 0/F-33/Beta bloqueados.
+
+
+## GOS-DATA-146 — cierre (2026-12-02)
+- Commit de prueba: 791c912a3ddec049fb6dce634aa55c8d7670e9f1.
+- CI 46912342875 SUCCESS: 230/230 PASS, 0 FAIL, 0 skipped; Pages run en progreso al corte.
+- El reporte calcula correctamente 2 horas para la orden sintética; appendRow posicional desplaza Técnico/Horas Extras y Fecha Generación con headers reordenados.
+- Code Review manual y comparación aprobados; solo test/documentación. DATA-146 IMPLEMENTADA (caracterización local); H-146-01 confirmado.
+- F33-COMP-06 continúa abierto: DATA-130 cubre detección Mes, DATA-146 cubre escritura; Historial_Estados conserva consumidores/escritores posicionales pendientes.
+- Próximo: caracterizar escritura de Historial_Estados desde handleUpdateOrderStatus y continuar inventario de escritores/lectores. Gate 0/F-33/Beta bloqueados.

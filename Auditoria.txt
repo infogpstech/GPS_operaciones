@@ -3802,3 +3802,13 @@ GOS-DATA-146 — ESCRITURA DE REPORTE_HORAS_EXTRAS REORDENADO (2026-12-02)
 - Hallazgo H-146-01: persistencia semánticamente corrupta con columnas reordenadas; CI pendiente.
 - Solo test/documentación; sin producción/mocks compartidos/recursos reales. Gate 0/F-33/Beta bloqueados.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-146 — CIERRE DE CARACTERIZACIÓN (2026-12-02)
+================================================================================
+- CI 46912342875 SUCCESS: 230/230 PASS, 0 FAIL, 0 skipped.
+- handleGetOvertimeReport calcula 2 horas para la orden sintética; en layouts reordenados appendRow desplaza Técnico/Horas Extras y Fecha Generación.
+- Code Review manual y comparación aprobados; test-only, sin cambios productivos ni mocks compartidos.
+- DATA-146 IMPLEMENTADA (caracterización local); H-146-01 confirmado. F33-COMP-06 continúa abierto hasta cubrir lectura/mes y otras dependencias de Historial_Estados.
+================================================================================
