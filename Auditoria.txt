@@ -3963,3 +3963,13 @@ GOS-DATA-156 — CONSUMIDORES FRONTEND/API DE IDENTIDAD (2026-12-02)
 - El fallback de getUserSector asigna San Pedro Sula si falla la consulta; no debe perpetuarse como dato válido.
 - Dictamen estático: GOS-RV-045/H-101 bloqueado. Sin cambios frontend/servicios ni runtime.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-158 — SIMULACIÓN SINTÉTICA DE IDENTIDAD (2026-12-02)
+================================================================================
+- Test aislado en tests/gos/data158-user-credentials-migration-simulation.test.js.
+- R1: 7/7 PASS local Node 22. Incluye separación de perfiles/credenciales, reset requerido para credenciales no reconocidas, duplicados, relaciones ambiguas, IDs inyectados, adaptador legacy sin hash y rollback exacto.
+- No hay GitHub Actions para R1; CI pendiente. El suite completo del repositorio no pudo ejecutarse por DNS al clonar.
+- No se accedió a Google ni a datos reales; no se implementa migración ni esquema productivo. Gate 0/F-33/H-101/Beta siguen bloqueados.
+================================================================================
