@@ -26,3 +26,9 @@ Crear Users externo sintético con usuario-jefe y rol Jefe; crear Usuarios_Secto
 - Diff limitado a test y registros.
 
 **Estado: AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.**
+
+## Prueba runtime añadida (2026-12-02)
+- Test: tests/gos/data92-overtime-report-sector-filter-runtime.test.js.
+- Prepara Users externo sintético con rol jefe, relación activa a Sector A en Usuarios_Sectores y órdenes/eventos de horas extra para Técnicos A/B en sectores A/B.
+- Ejecuta getOvertimeReport y verifica que respuesta y Reporte_Horas_Extras incluyen solo Técnico A; Técnico B queda excluido. ScriptLock liberado.
+- Sin cambios productivos/mocks compartidos. CI pendiente.

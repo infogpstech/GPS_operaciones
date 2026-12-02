@@ -2073,3 +2073,8 @@ Restricciones: test-only; Users exclusivamente sintético en harness, sin acceso
 
 Criterios: sector del solicitante resuelto por relación activa; respuesta/reporte filtrados al sector; prueba reproducible, CI PASS y Code Review aprobado.
 ================================================================================
+
+## GOS-DATA-92 — prueba runtime añadida (2026-12-02)
+- Test: tests/gos/data92-overtime-report-sector-filter-runtime.test.js. Users externo sintético rol jefe; Usuarios_Sectores asigna Sector A; hay eventos de horas extra para técnicos A/B en sectores A/B.
+- Comprueba que getOvertimeReport responde/persiste solo Técnico A y libera ScriptLock.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.

@@ -1028,3 +1028,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - getOvertimeReport limita Jefe/Jefe de división/Gerente al sector resuelto por handleGetUserSector; Administrador/Desarrollador ve todos los sectores.
 - Siguiente: prueba con Users sintético, relación activa en Usuarios_Sectores y órdenes con horas extras en dos sectores; comprobar que Jefe recibe solo su sector.
 - Restricciones: test-only, sin cambios productivos/mocks, sin GPSpedia real ni Beta.
+
+
+## GOS-DATA-92 — prueba runtime añadida (2026-12-02)
+- Test: tests/gos/data92-overtime-report-sector-filter-runtime.test.js. Users sintético con rol jefe; relación activa en Usuarios_Sectores a Sector A; técnicos A/B con horas extra.
+- Assertions: getOvertimeReport devuelve/persiste solo Técnico A/Sector A; excluye Técnico B/Sector B; ScriptLock liberado.
+- Solo test nuevo y registros; producción/mocks intactos. CI pendiente.

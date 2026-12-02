@@ -673,3 +673,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## GOS-DATA-92 — siguiente
 - Caracterizar el filtro sectorial de getOvertimeReport para rol Jefe frente a Administrador, con dos técnicos en sectores diferentes.
 - Auditoría inicial registrada; test runtime pendiente. No cambiar la política de roles.
+
+
+## GOS-DATA-92 — prueba runtime añadida
+- Test: tests/gos/data92-overtime-report-sector-filter-runtime.test.js. Comprueba que un jefe asignado a Sector A solo recibe horas extras del Técnico A, no del Técnico B/Sector B.
+- Users sintético en harness; sin cambios productivos/mocks. CI pendiente.

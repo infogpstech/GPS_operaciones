@@ -663,3 +663,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - DATA-91 validada: CI 46776074771, 169/169 PASS; se confirma respuesta/reporte persistido divergentes tras añadir técnico al mes. Pages 46776072587 SUCCESS.
 - DATA-90 corregida: resultado final tras deduplicación 168/168 PASS (CI 46775662196), una sola prueba canónica.
 - DATA-92 audita filtrado sectorial de getOvertimeReport por rol Jefe.
+
+
+
+[2026-12-02] — GOS-DATA-92 caracterización runtime
+- Añadida prueba del filtro sectorial de getOvertimeReport para rol jefe, con Users sintético y dos sectores. Sin cambios productivos; CI pendiente.
