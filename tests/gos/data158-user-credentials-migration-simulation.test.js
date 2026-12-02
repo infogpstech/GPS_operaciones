@@ -60,11 +60,12 @@ function migrateIdentity(snapshot, createId) {
     profiles.push(profile);
     profileByUsername.set(username, profile);
 
-    const legacyCredential = source.credentials.find(
+    const matchingCredentials = source.credentials.filter(
       (item) => normalize(item.username) === username
     );
+    const legacyCredential = matchingCredentials.length === 1 ? matchingCredentials[0] : null;
     const storedValue = legacyCredential?.value;
-    const recognized = isRecognizedSha256(storedValue);
+    const recognized = matchingCredentials.length === 1 && isRecognizedSha256(storedValue);
     credentials.push({
       id: createId('credential', index),
       userId,
@@ -72,13 +73,16 @@ function migrateIdentity(snapshot, createId) {
       hashVersion: recognized ? 'SHA-256' : null,
       status: recognized ? 'Active' : 'ResetRequerido'
     });
-    if (!recognized) {
-      const kind = !storedValue
-        ? 'credential-empty'
-        : /^[a-f0-9]{64}$/i.test(String(storedValue).trim())
-          ? 'credential-hash-unrecognized'
-          : 'credential-reset-required';
-      exceptions.push({ code: kind, sourceIndex: index });
+    if (matchingCredentials.length !== 1) {
+      exceptions.push({
+        code: matchingCredentials.length ? 'credential-ambiguous' : 'credential-missing',
+        sourceIndex: index
+      });
+    } else if (!recognized) {
+      exceptions.push({
+        code: !storedValue ? 'credential-empty' : 'credential-reset-required',
+        sourceIndex: index
+      });
     }
   });
 
@@ -215,7 +219,10 @@ test('DATA-158: normalized duplicate usernames are isolated without selecting a 
 test('DATA-158: missing or ambiguous sectors remain unresolved without a default', () => {
   const snapshot = {
     users: [{ username: 'alice' }, { username: 'bob' }],
-    credentials: [],
+    credentials: [
+      { username: 'alice', value: 'd'.repeat(64) },
+      { username: 'bob', value: 'e'.repeat(64) }
+    ],
     userSectors: [
       { username: 'alice', sector: 'Missing' },
       { username: 'bob', sector: 'North' }
@@ -267,4 +274,22 @@ test('DATA-158: invalid snapshots fail closed and ID format remains injected', (
     return `test-id-${calls.length}`;
   });
   assert.deepEqual(calls.map((item) => item.kind), ['user', 'credential']);
+});
+
+
+test('DATA-158: duplicate legacy credential rows are ambiguous and never selected', () => {
+  const snapshot = {
+    users: [{ username: 'alice' }],
+    credentials: [
+      { username: 'alice', value: 'f'.repeat(64) },
+      { username: ' ALICE ', value: 'e'.repeat(64) }
+    ],
+    userSectors: [],
+    sectors: []
+  };
+  const result = migrateIdentity(snapshot, createIdFactory());
+  assert.equal(result.migrated.credentials.length, 1);
+  assert.equal(result.migrated.credentials[0].status, 'ResetRequerido');
+  assert.equal(result.migrated.credentials[0].passwordHash, null);
+  assert.equal(result.exceptions.some((item) => item.code === 'credential-ambiguous'), true);
 });
