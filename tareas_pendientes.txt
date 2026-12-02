@@ -3782,3 +3782,9 @@ getOrders llama checkAndUpdateJobDelays; si excede duración estimada cambia Est
 - Test: tests/gos/data90-getOrders-delay-notification-runtime.test.js. Ejecuta getOrders con orden Instalando/Instalación nueva cuya fecha/hora supera la duración estimada.
 - Comprueba cambio a Trabajo retrasado en Ordenes/respuesta, transición Historial_Estados y Notificaciones de tipo Retraso para el técnico; ScriptLock liberado.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-90 — prueba runtime añadida (2026-12-02)
+- Test: tests/gos/data90-get-orders-delay-notification-runtime.test.js. Inserta OI Instalando con tipo Instalación nueva y hora 3 horas antes; ejecuta getOrders.
+- Comprueba Estado Trabajo retrasado, Historial_Estados, Notificaciones tipo Retraso/destinatario y lock liberado.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.

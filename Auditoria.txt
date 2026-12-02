@@ -1988,3 +1988,9 @@ Test-only; sin cambios productivos/mocks compartidos, sin servicios reales ni Be
 - Test: tests/gos/data90-getOrders-delay-notification-runtime.test.js. Prepara orden Instalando/Instalación nueva con fecha/hora 3 horas antes y ejecuta getOrders.
 - Comprueba Estado Trabajo retrasado en fila/respuesta, transición en Historial_Estados y notificación Retraso para el técnico; ScriptLock liberado.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-90 — prueba runtime añadida (2026-12-02)
+- Test: tests/gos/data90-get-orders-delay-notification-runtime.test.js. Inserta OI Instalando con tipo Instalación nueva y hora 3 horas antes; ejecuta getOrders.
+- Comprueba Estado Trabajo retrasado, Historial_Estados, Notificaciones tipo Retraso/destinatario y lock liberado.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.

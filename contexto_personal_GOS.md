@@ -637,3 +637,9 @@
 ## GOS-DATA-90 — prueba runtime añadida
 - Test: tests/gos/data90-getOrders-delay-notification-runtime.test.js. getOrders marca una orden Instalando con 3 horas de antigüedad como Trabajo retrasado y crea historial/notificación.
 - Solo test y registros; CI pendiente. Revisar respuesta, ambas escrituras secundarias y lock en Actions.
+
+
+## GOS-DATA-90 — prueba runtime añadida (2026-12-02)
+- Test: tests/gos/data90-get-orders-delay-notification-runtime.test.js. Inserta OI Instalando con tipo Instalación nueva y hora 3 horas antes; ejecuta getOrders.
+- Comprueba Estado Trabajo retrasado, Historial_Estados, Notificaciones tipo Retraso/destinatario y lock liberado.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.
