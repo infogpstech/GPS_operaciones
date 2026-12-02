@@ -863,3 +863,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test nuevo: tests/gos/data108-duplicate-config-counter-key-runtime.test.js; dos claves iguales con valores distintos, verifica incremento de la primera.
 - Test-only; F33-SCH-02/03/11; contrato ID/UK/reparación bloqueado por F-33.
 - Siguiente: comprobar CI DATA-107/108 y continuar con otras pruebas de integridad.
+
+
+## GOS-DATA-109 — duplicados Usuario-Sector (2026-12-02)
+- Usuarios_Sectores no tiene ID; handleUpdateUserSector actualiza primera coincidencia normalizada y handleGetUserSector devuelve primer mapeo activo.
+- Test nuevo: tests/gos/data109-user-sector-duplicate-mapping-runtime.test.js; dos mapeos sintéticos A/B, update C, verifica solo primer registro y lookup C.
+- Test-only; cardinalidad/owner pendientes de contrato F-33/D96; no se tocaron usuarios reales ni producción.
+- Siguiente: verificar DATA-108/109 y continuar con otras tablas candidatas.

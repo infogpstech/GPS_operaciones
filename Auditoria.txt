@@ -2458,3 +2458,20 @@ Prueba DATA-108: preparar dos filas Counter_TST con valores distintos; invocar g
 
 Relación: F33-SCH-02/03/11. Contrato de contador/ID y reparación de duplicados no aprobado. Gate 0/Beta bloqueados.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-109 — AUDITORÍA INICIAL: MAPEO USUARIO-SECTOR DUPLICADO (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; PRUEBA RUNTIME TEST-ONLY PREPARADA; CI PENDIENTE.
+Expediente: auditoria_mapeo_usuario_sector_duplicado_GOS_DATA109_2026-12-02.md.
+
+Hallazgo H-USER-SECTOR-DUPLICATE:
+- Usuarios_Sectores contiene Usuario/Sector/Estado sin ID propio.
+- handleUpdateUserSector actualiza la primera coincidencia normalizada; no detecta duplicados.
+- handleGetUserSector devuelve el primer mapeo activo; dos sectores activos para el mismo username generan resolución dependiente del orden de filas.
+
+Prueba DATA-109: insertar dos mapeos sintéticos con mismo username normalizado y sectores diferentes; actualizar; verificar solo primera fila y lookup first-match. Solo test/documentación; sin cambios productivos/mocks compartidos/usuarios reales.
+
+Relación: F33-SCH-11/F33-REL-03 y contrato de sectores. Cardinalidad/owner no aprobados; Gate 0/Beta bloqueados.
+================================================================================

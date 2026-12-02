@@ -183,3 +183,8 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## Evidencia de caracterización — DATA-108 (2026-12-02)
 - F33-SCH-02/03/11: `tests/gos/data108-duplicate-config-counter-key-runtime.test.js` prepara dos claves Counter_<prefix> iguales y verifica que getNextId incrementa solo la primera sin informar duplicidad.
 - Estado: caracterización pendiente de CI; no define convención ni reparación de IDs. F-33 sigue bloqueado.
+
+
+## Evidencia de caracterización — DATA-109 (2026-12-02)
+- F33-SCH-11/F33-REL-03: `tests/gos/data109-user-sector-duplicate-mapping-runtime.test.js` prepara dos mapeos activos del mismo username normalizado; update/lookup operan sobre primera coincidencia.
+- Estado: caracterización pendiente de CI; no define cardinalidad ni sector primario. F-33 sigue bloqueado.

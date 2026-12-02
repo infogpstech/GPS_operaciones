@@ -4121,3 +4121,14 @@ GOS-DATA-108 — PRUEBA RUNTIME DE CLAVES DE CONTADOR DUPLICADAS (2026-12-02)
 - Solo harness/documentación; sin cambios productivos/mocks compartidos/datos reales. Relación F33-SCH-02/03/11.
 - Estado: PRUEBA PREPARADA; CI PENDIENTE. Contrato de IDs/clave única sigue bloqueado por F-33.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-109 — PRUEBA RUNTIME DE MAPEO USUARIO-SECTOR DUPLICADO (2026-12-02)
+================================================================================
+- Expediente: auditoria_mapeo_usuario_sector_duplicado_GOS_DATA109_2026-12-02.md.
+- Hallazgo: Usuarios_Sectores no tiene ID; update cambia primera coincidencia username normalizado y lookup devuelve primer mapeo activo.
+- Test: tests/gos/data109-user-sector-duplicate-mapping-runtime.test.js. Dos mapeos sintéticos mismo username, sectores A/B; update a C cambia solo el primero y lookup devuelve C.
+- Solo harness/documentación; sin cambios productivos/mocks compartidos/usuarios reales. Relación F33-SCH-11/F33-REL-03.
+- Estado: PRUEBA PREPARADA; CI PENDIENTE. Cardinalidad/owner de sector requieren aprobación.
+================================================================================
