@@ -2396,3 +2396,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## ChangesLogs — DATA-159/R4 (2026-12-02)
 - ChangesLogs.txt registra la ambigüedad de hashes legacy y el endurecimiento test-only de DATA-158.
 - Commit: 493259d5c708ee16c33b1e1ab9c5e673c5c3be64.
+
+
+## Contexto personal — DATA-159/R4 (2026-12-02)
+- contexto_personal_GOS.md registra que 64-hex no prueba procedencia SHA-256 debido al fallback plaintext; DATA-158 exige etiqueta de manifiesto y pasa lo no clasificado a ResetRequerido.
+- Commit: da1b2c8f8040da077ffb6f3b4a5c9ec43b8838a7.
