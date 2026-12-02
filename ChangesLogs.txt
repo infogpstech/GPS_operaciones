@@ -881,3 +881,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-122 prueba de configuración OT
 - Añadida caracterización mock de handleGetOTConfig/handleUpdateOTConfig con encabezados Clave/Valor reordenados.
 - Se reproduce fallback de lectura y append en vez de update. Solo test/documentación, sin cambios productivos. CI pendiente.
+
+
+[2026-12-02] — GOS-DATA-122 validación de CI y Code Review
+- Workflow GOS static audit 46870107569 SUCCESS: 201/201 PASS, 0 FAIL, 0 skipped.
+- Revisión manual y comparación aprobadas; configuración OT caracterizada, no corregida.
+
+[2026-12-02] — GOS-DATA-123 prueba de actualización de Users
+- Añadida caracterización mock de handleUpdateUser: escritura de campos por columnas físicas B:G cuando Users cambia de orden.
+- Solo FakeSpreadsheet externo; sin escritura a GPSpedia, cambios productivos ni mocks compartidos. CI pendiente.

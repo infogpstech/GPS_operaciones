@@ -273,3 +273,13 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## Evidencia de caracterización — DATA-122 (2026-12-02)
 - F33-COMP-05: test mock para handleGetOTConfig/handleUpdateOTConfig con Clave/Valor canónicos e invertidos.
 - Estado: CI pendiente; no corrige handlers ni cierra el requisito completo de Configuracion.
+
+
+## Cierre de evidencia — DATA-122 (2026-12-02)
+- F33-COMP-05: CI 46870107569 SUCCESS, 201/201 PASS. Code Review manual y comparación aprobados.
+- Configuración OT caracterizada parcialmente; no se cierra la compatibilidad completa de Configuracion.
+
+## Evidencia de caracterización — DATA-123 (2026-12-02)
+- F33-COMP-01: test mock para handleUpdateUser ante encabezados Users canónicos/reordenados; comprueba campos sobrescritos por escrituras físicas B:G.
+- Usa Spreadsheet externo sintético; no modifica GPSpedia. H-101 sigue bloqueando migración/cambio productivo.
+- Estado: CI pendiente.

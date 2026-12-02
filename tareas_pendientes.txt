@@ -4306,3 +4306,21 @@ GOS-DATA-122 — PRUEBA RUNTIME DE CONFIGURACIÓN OT CON CLAVES REORDENADAS (202
 - Solo FakeSpreadsheet; sin datos reales, cambios productivos ni mocks compartidos. Relación F33-COMP-05.
 - Estado: PRUEBA PREPARADA; CI PENDIENTE. Gate 0/F-33 continúa bloqueado.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-122 — CERRADA: CONFIGURACIÓN OT (2026-12-02)
+================================================================================
+- CI 46870107569 SUCCESS: 201/201 PASS, 0 FAIL, 0 skipped.
+- Code Review manual y comparación aprobados; solo test/documentación, sin cambios productivos ni mocks compartidos.
+- F33-COMP-05 queda parcialmente caracterizado para handleGetOTConfig/handleUpdateOTConfig; otros consumidores de Configuracion siguen pendientes.
+
+================================================================================
+GOS-DATA-123 — PRUEBA RUNTIME DE UPDATE USER CON HEADERS REORDENADOS (2026-12-02)
+================================================================================
+- Expediente: auditoria_users_update_header_posicional_GOS_DATA123_2026-12-02.md.
+- Hallazgo: handleUpdateUser busca ID en A y escribe username/privilegios/contacto/nombre en columnas físicas B:G.
+- Test: tests/gos/data123-update-user-header-reorder-runtime.test.js. Compara escritura con encabezados canónicos y reordenados en Users sintética; sustituye helpers de identidad/sector para aislar el mapeo.
+- Solo escritura en FakeSpreadsheet externo; sin datos reales ni cambios GPSpedia. Relación F33-COMP-01; H-101 sigue bloqueando migración.
+- Estado: PRUEBA PREPARADA; CI PENDIENTE.
+================================================================================

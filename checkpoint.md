@@ -1428,3 +1428,16 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test mock compara lectura y actualización con encabezados canónicos y reordenados. No modifica producción ni mocks compartidos.
 - Respaldos previos: Auditoria.txt=f9adacfaa82e449e219a9fd3158193f2f1ce2344; ChangesLogs.txt=e4111b9aac104a5e4e7d728e6cd6f24f2d6ef546; checkpoint.md=4da6f79e77efb598dc60ce563c0a12213b0ce702; contexto_personal_GOS.md=c4d5bd9de937621bc37524b169e0c931c7d5a313; matriz_pruebas_F33_Gate0_2026-12-01.md=b30b8bd0ceef6047064980078d97f2b1187c94c5; tareas_pendientes.txt=5816facc97def62b319b2ec436802ef34558739c.
 - Siguiente: revisar CI DATA-122 y Code Review; continuar con otros consumidores posicionales. Gate 0/F-33 y Beta siguen bloqueados.
+
+
+## GOS-DATA-122 — cierre (2026-12-02)
+- Commit: ffb32da21aacd4282255884e01a8f76f56ec4adb; CI run 46870107569 SUCCESS, 201/201 PASS, 0 FAIL, 0 skipped.
+- Code Review manual y comparación aprobados; solo test/documentación.
+- F33-COMP-05 parcialmente caracterizado para configuración OT; el resto de Configuracion continúa pendiente.
+
+## GOS-DATA-123 — checkpoint (2026-12-02)
+- HEAD antes de cambios: ffb32da21aacd4282255884e01a8f76f56ec4adb; tree d19ca6a7cb9ca88203a5f3d21acb147277d15d1d; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec. Solo v1_work; main intacta.
+- DATA-123 audita handleUpdateUser: escribe campos de Users en columnas fijas B:G; prueba mock canónico/reordenado sobre el Spreadsheet externo sintético.
+- Helpers de identidad/sector sustituidos localmente; no hay escrituras a GPSpedia ni cambios productivos/mocks compartidos.
+- Respaldos previos: Auditoria.txt=e59cd9dcea6ffd2c0ede83b79985e83225a1acbb; ChangesLogs.txt=3449c23621855f95a6d627ac208ef194f8b6da6e; checkpoint.md=46b0fe2512d62559ee2784bf63413f9d520b8b27; contexto_personal_GOS.md=891b7d3047600ef6ca93740bca4b4363ed397af8; matriz_pruebas_F33_Gate0_2026-12-01.md=e63a3e2bfc3bd64a600f129bf3d0f3e49c9aa625; tareas_pendientes.txt=9f2ad91e59e45810204fec461c3d003801a5771b.
+- Siguiente: revisar CI DATA-123 y Code Review; continuar con otros consumidores pendientes. Gate 0/F-33 y Beta siguen bloqueados.

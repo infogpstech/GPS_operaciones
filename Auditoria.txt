@@ -2803,3 +2803,34 @@ Respaldos íntegros previos a edición:
 - tareas_pendientes.txt: 5816facc97def62b319b2ec436802ef34558739c
 El expediente y test DATA-122 son nuevos.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-122 — CIERRE DE CARACTERIZACIÓN F33-COMP-05 (2026-12-02)
+================================================================================
+- CI GOS static audit run 46870107569: SUCCESS; 201 pruebas, 201 PASS, 0 FAIL, 0 skipped.
+- Code Review manual: el test compara lectura/actualización canónicas y reordenadas; no modifica producción ni mocks compartidos. Se confirma fallback al default y append de clave duplicada en el escenario invertido.
+- Comparación con respaldo: cambios documentales append-only; expediente/test nuevos. Sin diferencias fuera del alcance.
+- DATA-122 caracteriza el acceso posicional de handleGetOTConfig/handleUpdateOTConfig; no corrige el resto de consumidores de Configuracion.
+
+================================================================================
+GOS-DATA-123 — AUDITORÍA INICIAL: CRUD DE USERS ESCRIBE CAMPOS POR ÍNDICE FIJO (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; PRUEBA RUNTIME TEST-ONLY PREPARADA.
+Hallazgo H-F33-COMP-01-CRUD:
+- Archivo: services/gos/gos-core.js, función handleUpdateUser.
+- La búsqueda de la cuenta usa row[0] como ID; después escribe username, privilegios, teléfono, correo y nombre en columnas físicas 2 a 7 mediante getRange(..., column).
+- El contrato implícito es A:H y no se valida el mapa de encabezados. Si se reordenan B:G, los valores se sobrescriben bajo campos diferentes (p. ej., username bajo privilegios y nombre bajo password).
+- Dependencias: Users externo, getUserRole y handleGetUserSector; el test sustituye localmente esos helpers para aislar únicamente la proyección de escritura.
+- Riesgo: corrupción de campos de cuentas heredadas; H-101 impide cambiar el uso de Users externo o escribir en GPSpedia.
+- Alcance: prueba mock sobre Spreadsheet externo sintético, canónico frente a reordenado; no se ejecuta en cuentas reales, no se toca GPSpedia, no se cambia producción ni mocks compartidos.
+- Criterios: layout canónico actualiza campos previstos; layout reordenado reproduce sobrescrituras en columnas semánticamente distintas.
+Respaldos íntegros previos a edición:
+- Auditoria.txt: e59cd9dcea6ffd2c0ede83b79985e83225a1acbb
+- ChangesLogs.txt: 3449c23621855f95a6d627ac208ef194f8b6da6e
+- checkpoint.md: 46b0fe2512d62559ee2784bf63413f9d520b8b27
+- contexto_personal_GOS.md: 891b7d3047600ef6ca93740bca4b4363ed397af8
+- matriz_pruebas_F33_Gate0_2026-12-01.md: e63a3e2bfc3bd64a600f129bf3d0f3e49c9aa625
+- tareas_pendientes.txt: 9f2ad91e59e45810204fec461c3d003801a5771b
+El expediente y test DATA-123 son nuevos.
+================================================================================

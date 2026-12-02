@@ -983,3 +983,14 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test nuevo tests/gos/data122-ot-config-header-reorder-runtime.test.js reproduce defaults y append ante Valor/Clave reordenados.
 - F33-COMP-05; sin cambios productivos ni mocks compartidos.
 - Siguiente: validar CI/Code Review y continuar.
+
+
+## GOS-DATA-122 — cierre (2026-12-02)
+- CI 46870107569: 201/201 PASS; Code Review y comparación aprobados.
+- Acceso posicional de configuración OT caracterizado, sin corrección de producción.
+
+## GOS-DATA-123 — CRUD Users (2026-12-02)
+- handleUpdateUser escribe B:G por posición; reordenar encabezados puede sobrescribir privilegios/nombre/password.
+- Test nuevo tests/gos/data123-update-user-header-reorder-runtime.test.js con Users sintética; helpers de identidad/sector aislados.
+- F33-COMP-01/H-101; no escribir en GPSpedia ni cambiar producción.
+- Siguiente: validar CI/Code Review y continuar.
