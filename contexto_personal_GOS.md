@@ -760,3 +760,11 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Corregido con límites exactos por nombre de función y paréntesis. Commit e76df60f9100066bf3228d79ac557d567dd54b4b; checkpoint ea07c52937baebaa3f587267eb0246f272fa8128.
 - El test permanece sin CI/Code Review verificables; combined status no devolvió checks. No afirmar PASS. Sin cambios productivos/mocks, Gate 0/F-33 sigue bloqueado por H-101/H-102 y D96.
 - Siguiente paso: verificar pruebas disponibles y revisar diffs; continuar únicamente con tareas test-only seguras hasta resolver las aprobaciones/bloqueos normativos.
+
+
+## GOS-DATA-97 — evaluación estática equivalente (2026-12-01)
+- Revisadas las 18 rutas activas: únicamente gos-core.js contiene APIs directas de almacenamiento; los módulos CATALOG/Legacy están separados y no se hallaron imports activos.
+- Inventario reconciliado: 17 inicializadas, 24 nombres literales locales, Auditoria/Logs, 10 tablas BackupManager, 27 tablas GOS y Users externo = 28 entradas; Usuarios local sigue auxiliar.
+- Los predicados del tercer test fueron evaluados contra los archivos remotos y resultaron verdaderos. Diff e76df60 modifica solo el test (+3/-1), revisión manual sin observaciones.
+- No ejecutar npm test: no se dispone de checkout local completo; combined status vacío y el conector no expone push workflow runs. CI y Code Review independiente pendientes. No afirmar DATA-97 completada.
+- Siguiente: obtener evidencia de npm test/Code Review mediante una vía disponible; hasta entonces, mantener trabajo test-only y no tocar handlers, esquema, Users externo, D96 ni Beta.
