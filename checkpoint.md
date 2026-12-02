@@ -2139,3 +2139,11 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## Instrucción de continuidad — commit a8ee0baa (2026-12-02)
 - Instrucciones.txt conserva la solicitud de continuidad recibida y su interpretación DATA-153/154.
 - Commit: a8ee0baa14c308e7127e18c0f8331c270c02ac58.
+
+
+## Incidencia de rama y recuperación — 2026-12-02
+- Durante DATA-154, una llamada create_file omitió el parámetro branch y creó accidentalmente el expediente en la rama predeterminada main: commit a581d16990e906931f7e52f37500f68ffab63116.
+- Se verificó que ese commit solo añadía el expediente DATA-154. Se eliminó exclusivamente ese archivo de main mediante commit de reversión 203f3c36b7ca41bdbab8b9001a2e2905a8ef7a40.
+- Comparación de main contra su base protegida original be1d051e85f2eb296171e88a5b08a6b9144b5dec: ahead 2, behind 0, files []. El árbol de contenido quedó restaurado; el historial conserva el commit accidental y su reversión. No se realizaron otros cambios en main.
+- El expediente DATA-154 se creó correctamente en v1_work mediante commit a8ecac1eba45084d335db064f1b05130d06d1eaf.
+- Incidencia reconocida y registrada; en adelante toda operación de escritura debe especificar explícitamente branch=v1_work y verificar el ref del commit antes de continuar.
