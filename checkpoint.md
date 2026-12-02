@@ -2164,3 +2164,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## Auditoria.txt — precisión H-154-04 (2026-12-02)
 - Auditoria.txt corrige la lectura de ownership: GOS-Orders ya figura como único escritor en la matriz; queda pendiente el mapeo de productores legacy a comandos del owner.
 - Commit: fcc903af73d1ad6b9faaf7ce68827bd51501d5a6.
+
+
+## Contexto personal — precisión DATA-154 (2026-12-02)
+- contexto_personal_GOS.md aclara que GOS-Orders ya es el owner propuesto de Historial_Estados; falta mapear productores legacy a comandos y verificar los límites interservicio.
+- Commit: 9bfe89ab4d5ac719ad1cd8f60eaa2af21a7be82f.
