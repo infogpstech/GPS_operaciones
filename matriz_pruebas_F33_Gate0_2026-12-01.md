@@ -460,3 +460,9 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## Evidencia de compatibilidad — DATA-136 (2026-12-02)
 - F33-COMP-04: getNextRotationTechnician/handleGetSpecialTravelHistory resuelven Tecnicos.Nombre/Sector y HVE.Técnico/Tipo Viaje/Fecha por encabezados.
 - Test positivo canónico/reordenado pendiente CI.
+
+
+## Cierre de evidencia — DATA-136 (2026-12-02)
+- F33-COMP-04: CI 46880635894 SUCCESS; Code Review y comparación aprobados.
+- handleGetSpecialTravelHistory/getNextRotationTechnician mantiene lastAssigned, nextEligible y counts con Tecnicos e Historial_Viajes_Especiales canónicos/reordenados.
+- Caracterización local test-only; no certifica Google Apps Script real ni cierra F-33.

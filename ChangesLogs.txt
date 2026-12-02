@@ -1091,3 +1091,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-136 rotación de viajes especiales
 - Añadida prueba positiva de handleGetSpecialTravelHistory con Tecnicos e Historial_Viajes_Especiales reordenados.
 - Verifica que getHeaderMap conserva lastAssigned, nextEligible y counts. Test-only; CI pendiente.
+
+
+[2026-12-02] — Cierre GOS-DATA-136
+- CI 46880635894 SUCCESS (job 143458425701, static-audit).
+- Code Review manual y comparación aprobados; solo test/documentación/registros, sin producción.
+- DATA-136 implementada como caracterización local de rotación con encabezados reordenados; Gate 0/F-33 y Beta permanecen bloqueados.

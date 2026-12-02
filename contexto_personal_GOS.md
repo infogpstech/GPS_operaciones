@@ -1227,3 +1227,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test positivo preparado para handleGetSpecialTravelHistory con Tecnicos e Historial_Viajes_Especiales reordenados.
 - Verifica lastAssigned, nextEligible y counts iguales al layout canónico.
 - DATA-77 cubre hojas ausentes; DATA-118 lista/reasigna técnicos. CI pendiente.
+
+
+## Continuidad 2026-12-02 — DATA-136
+- GOS-DATA-136 validada localmente: CI 46880635894 SUCCESS; Code Review y diff aprobados.
+- Prueba test-only compara rotación de viajes especiales con encabezados canónicos/reordenados. No hay cambio productivo ni prueba Beta.
+- Próximo: completar protocolo documental integral de Instrucciones.md y documentos base; continuar auditoría de consumidores F33-COMP-04 sin liberar Gate 0/F-33.

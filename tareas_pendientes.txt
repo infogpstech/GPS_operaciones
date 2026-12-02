@@ -4717,3 +4717,15 @@ GOS-DATA-136 — PRUEBA POSITIVA DE ROTACIÓN DE VIAJES ESPECIALES CON HEADERS R
 - Test: tests/gos/data136-special-travel-rotation-header-reorder-runtime.test.js. Compara nextEligible, lastAssigned y counts en layout canónico/reordenado.
 - Solo FakeSpreadsheet; CI pendiente, sin producción/mocks compartidos/recursos reales.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-136 — CERRADA (2026-12-02)
+================================================================================
+- CI 46880635894 SUCCESS; job 143458425701 static-audit SUCCESS.
+- Code Review manual y comparación aprobados; prueba runtime test-only, sin código productivo ni mocks compartidos.
+- F33-COMP-04: rotación de viajes especiales mantiene lastAssigned, nextEligible y counts con encabezados canónicos/reordenados.
+- Estado: IMPLEMENTADA (validación local); no es Beta ni certificación Apps Script real.
+- Gate 0/F-33/Beta continúan bloqueados.
+- Próximo: completar lectura documental integral y continuar auditoría de consumidores F33-COMP-04 restantes.
+================================================================================

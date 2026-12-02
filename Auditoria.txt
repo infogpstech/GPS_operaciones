@@ -3526,3 +3526,13 @@ Respaldos íntegros previos:
 - tareas_pendientes.txt: 61958bf767b1aaf78ae6e91ba779c47c20bc7832
 Expediente y test DATA-136 nuevos.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-136 — CIERRE DE CARACTERIZACIÓN (2026-12-02)
+================================================================================
+- CI 46880635894 SUCCESS; job static-audit 143458425701 SUCCESS; todos los pasos completados.
+- Revisión manual del commit 447813fd64e75c99f6d6a6ba16adec9596a9e03a y comparación de diff: cuatro archivos; únicamente test runtime, expediente y registros; sin código productivo ni mocks compartidos.
+- La prueba ejecuta handleGetSpecialTravelHistory real en FakeSpreadsheet y compara layout canónico/reordenado para Tecnicos e Historial_Viajes_Especiales; asserts de lastAssigned, nextEligible y counts para moto/largo.
+- DATA-136 queda IMPLEMENTADA (validación local). No es validación Apps Script/Sheets real ni Beta; Gate 0/F-33 sigue bloqueado.
+================================================================================

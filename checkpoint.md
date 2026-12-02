@@ -1745,3 +1745,15 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Respaldos: Auditoria.txt=da9492c7c8c81b2530646ef8ae1968a747e6d812; ChangesLogs.txt=8784223a60321da4b289b03c521bd240a37647be; checkpoint.md=7ace31d2737c0817dd84996ce2810dcacd08a24f; contexto_personal_GOS.md=abb44d4fe117aef7f953f41b27c735fc00bf43f6; matriz_pruebas_F33_Gate0_2026-12-01.md=3eae6b9797ebab6e76c1708d7f66364d1784830c; tareas_pendientes.txt=61958bf767b1aaf78ae6e91ba779c47c20bc7832.
 - Solo test/documentación; sin producción/mocks compartidos. CI pendiente.
 - Próximo: ejecutar CI, Code Review y comparar diff; continuar inventario F-33.
+
+
+## GOS-DATA-136 — cierre (2026-12-02)
+- Commit de prueba: 447813fd64e75c99f6d6a6ba16adec9596a9e03a.
+- CI 46880635894 SUCCESS; job 143458425701 `static-audit`, todos los pasos SUCCESS.
+- Code Review manual y comparación aprobados: cuatro archivos, prueba runtime test-only y registros; sin cambios productivos ni mocks compartidos.
+- La prueba compara handleGetSpecialTravelHistory con Tecnicos e Historial_Viajes_Especiales canónicos/reordenados; lastAssigned, nextEligible y counts coinciden para moto/largo.
+- DATA-136: IMPLEMENTADA (validación local); no acredita Apps Script real ni Beta.
+- HEAD verificado al iniciar esta actualización: 447813fd64e75c99f6d6a6ba16adec9596a9e03a; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec, intacta. GitHub reporta protected=false para ambas ramas; H-90 permanece pendiente.
+- Gate 0/F-33/BETA-GOS-001..009 continúan bloqueados; H-101 y migración de Users siguen pendientes.
+- Protocolo documental de sesión: lectura completa confirmada de Instrucciones.md no acreditada en esta sesión; README.MD recuperado completo; checkpoint/tareas/Auditoria/ChangesLogs aún requieren lectura integral conforme al orden normativo. No afirmar protocolo completo.
+- Siguiente: completar lectura documental integral obligatoria y revalidar consumidores F33-COMP-04 restantes; después elegir siguiente caracterización test-first. No modificar producción, migrar usuarios ni desplegar.
