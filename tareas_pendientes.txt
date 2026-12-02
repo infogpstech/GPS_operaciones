@@ -4414,3 +4414,21 @@ GOS-DATA-127 — PRUEBA RUNTIME DE REASIGNACIÓN AUTOMÁTICA CON HEADERS DE TÉC
 - Complementa DATA-118; no cambia producción ni mocks compartidos. Relación F33-COMP-04.
 - Estado: PRUEBA PREPARADA; CI PENDIENTE.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-127 — CERRADA: REASIGNACIÓN AUTOMÁTICA (2026-12-02)
+================================================================================
+- CI 46871596395 SUCCESS: 206/206 PASS, 0 FAIL, 0 skipped.
+- Code Review manual y comparación aprobados; test-only, sin producción ni mocks compartidos.
+- F33-COMP-04 caracterizado para handleReassignNextJob; queda pendiente handleLunchAndRescheduling.
+
+================================================================================
+GOS-DATA-128 — PRUEBA RUNTIME DE COMPENSACIÓN DE ALMUERZO CON HEADERS DE TÉCNICOS REORDENADOS (2026-12-02)
+================================================================================
+- Expediente: auditoria_lunch_rescheduling_technicians_header_GOS_DATA128_2026-12-02.md.
+- Hallazgo: handleLunchAndRescheduling usa techData[k][1] y techData[k][5] para Nombre/Sector.
+- Test: tests/gos/data128-lunch-rescheduling-technician-header-runtime.test.js. Compara reasignación canónica y fallback de reprogramación con encabezados reordenados.
+- FakeSpreadsheet; finishTime sintético; duración aislada localmente. Sin cambios productivos/mocks compartidos. Relación F33-COMP-04.
+- Estado: PRUEBA PREPARADA; CI PENDIENTE.
+================================================================================

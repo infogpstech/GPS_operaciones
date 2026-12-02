@@ -1045,3 +1045,14 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test nuevo tests/gos/data127-reassign-next-job-technician-header-runtime.test.js compara esquema canónico y reordenado.
 - F33-COMP-04; complementa DATA-118, sin cambios productivos.
 - Siguiente: validar CI/Code Review y continuar.
+
+
+## GOS-DATA-127 — cierre (2026-12-02)
+- CI 46871596395: 206/206 PASS; Code Review y comparación aprobados.
+- handleReassignNextJob caracterizado; no se corrigió producción.
+
+## GOS-DATA-128 — almuerzo/reprogramación (2026-12-02)
+- handleLunchAndRescheduling también usa techData[k][1]/[5].
+- Test nuevo tests/gos/data128-lunch-rescheduling-technician-header-runtime.test.js; prueba reasignación canónica y fallback reordenado.
+- F33-COMP-04; sin cambios productivos ni mocks compartidos.
+- Siguiente: validar CI y continuar.

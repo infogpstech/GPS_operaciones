@@ -1503,3 +1503,16 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test mock canónico/reordenado para verificar selección del técnico disponible; complementa DATA-118. Sin cambios productivos ni mocks compartidos.
 - Respaldos previos: Auditoria.txt=074754f5e7344cad317d6a524bc0add438cd4b00; ChangesLogs.txt=cb57f86836f57fed4d822e603f50c919d63308d4; checkpoint.md=a8e3518f1872993ee572f473d0c6ea7a62e6e292; contexto_personal_GOS.md=d6346f4f60ef7131a00f25f47e72e0f5339d2fc5; matriz_pruebas_F33_Gate0_2026-12-01.md=bebd8d5b5d119dfee01d069ee19bc41f32665d99; tareas_pendientes.txt=f2094cd8a2d7b792b1eeb8f72f9b7403e48cb5c4.
 - Siguiente: revisar CI DATA-127 y Code Review; continuar otros consumidores posicionales. Gate 0/F-33 y Beta siguen bloqueados.
+
+
+## GOS-DATA-127 — cierre (2026-12-02)
+- Commit: 38125fb9da7e981a1a9295c0f8047b260b93598c; CI run 46871596395 SUCCESS, 206/206 PASS, 0 FAIL, 0 skipped.
+- Code Review y comparación aprobados; test-only sin cambios productivos.
+- F33-COMP-04 caracterizado para handleReassignNextJob; otro flujo con índices similares queda pendiente.
+
+## GOS-DATA-128 — checkpoint (2026-12-02)
+- HEAD antes de cambios: 38125fb9da7e981a1a9295c0f8047b260b93598c; tree 50caf6195c56fa1c83398f4187508f11407fc87a; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec. Solo v1_work; main intacta.
+- DATA-128 audita handleLunchAndRescheduling: techData[k][1]/[5] se usan como Nombre/Sector.
+- Test mock con orden sintético posterior a mediodía, comparando reasignación y fallback; sin producción ni mocks compartidos.
+- Respaldos previos: Auditoria.txt=0409b378d7d4a917064ed12a7eaf0a0af026c32f; ChangesLogs.txt=13a2a7b5f59be4f2c9a0e12f73d5e1f4a935ae0c; checkpoint.md=66df35cdd2b4d51d0fccef15c87a263446722880; contexto_personal_GOS.md=efafd4b76f317e8b0532fe1122c805d716c54981; matriz_pruebas_F33_Gate0_2026-12-01.md=3263069e5269d3582aec2a5e297541b6ab0d3526; tareas_pendientes.txt=0247bcc33fe0ef1ec22db2efabd8bf8dfd2266e9.
+- Siguiente: revisar CI DATA-128 y Code Review; continuar consumidores restantes. Gate 0/F-33 y Beta siguen bloqueados.

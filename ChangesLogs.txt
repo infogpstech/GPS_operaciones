@@ -933,3 +933,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-127 reasignación automática
 - Añadida auditoría y prueba mock de handleReassignNextJob con Nombre/Sector de Técnicos reordenados.
 - Complementa DATA-118; solo test/documentación, sin cambios productivos. CI pendiente.
+
+
+[2026-12-02] — GOS-DATA-127 validación
+- CI 46871596395 SUCCESS: 206/206 PASS; Code Review y comparación aprobados.
+- handleReassignNextJob caracterizado con Nombre/Sector reordenados.
+
+[2026-12-02] — GOS-DATA-128 compensación de almuerzo
+- Añadida auditoría y prueba mock de handleLunchAndRescheduling con columnas Nombre/Sector reordenadas.
+- Solo test/documentación; sin cambios productivos/mocks compartidos. CI pendiente.

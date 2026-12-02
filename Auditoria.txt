@@ -2992,3 +2992,33 @@ Respaldos íntegros previos:
 - tareas_pendientes.txt: f2094cd8a2d7b792b1eeb8f72f9b7403e48cb5c4
 El expediente y test DATA-127 son nuevos.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-127 — CIERRE DE CARACTERIZACIÓN F33-COMP-04 (2026-12-02)
+================================================================================
+- CI run 46871596395: SUCCESS; 206/206 PASS, 0 FAIL, 0 skipped.
+- Code Review manual: test cubre handleReassignNextJob en dos esquemas; el canónico reasigna a Beto y el reordenado devuelve no_tech_available. Solo FakeSpreadsheet; no modifica producción ni mocks compartidos.
+- Comparación con respaldo: cambios append-only en registros; test/expediente nuevos. Sin diferencias fuera del alcance.
+- DATA-127 cierra la caracterización de esta ruta; handleLunchAndRescheduling aún conserva la misma dependencia posicional y queda como tarea separada.
+
+================================================================================
+GOS-DATA-128 — AUDITORÍA INICIAL: COMPENSACIÓN DE ALMUERZO USA ÍNDICES DE TÉCNICOS (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; PRUEBA RUNTIME TEST-ONLY PREPARADA.
+Hallazgo H-F33-COMP-04-LUNCH:
+- Archivo: services/gos/gos-core.js, función handleLunchAndRescheduling.
+- El handler recorre Tecnicos leyendo techData[k][1] como Nombre y techData[k][5] como Sector; comparte la suposición posicional de handleReassignNextJob, pero corresponde a un flujo distinto (reprogramación por almuerzo).
+- Con columnas Nombre/Sector reordenadas, no reconoce técnicos alternativos del sector; puede reprogramar el turno en vez de reasignarlo.
+- Dependencias: Ordenes (Fecha/Hora/Técnico/Estado/Sector/Tipo Trabajo/Observaciones), Tecnicos (Nombre/Sector), Historial_Estados y Notificaciones.
+- Alcance: test mock pareado con finishTime sintético posterior a mediodía; canónico reasigna a Beto y reordenado no encuentra candidato, reprogramando la hora. Stub local de duración solo para aislar la rama alternativa.
+- No se modifica producción ni mocks compartidos; no hay datos reales, despliegue ni Beta.
+Respaldos íntegros previos:
+- Auditoria.txt: 0409b378d7d4a917064ed12a7eaf0a0af026c32f
+- ChangesLogs.txt: 13a2a7b5f59be4f2c9a0e12f73d5e1f4a935ae0c
+- checkpoint.md: 66df35cdd2b4d51d0fccef15c87a263446722880
+- contexto_personal_GOS.md: efafd4b76f317e8b0532fe1122c805d716c54981
+- matriz_pruebas_F33_Gate0_2026-12-01.md: 3263069e5269d3582aec2a5e297541b6ab0d3526
+- tareas_pendientes.txt: 0247bcc33fe0ef1ec22db2efabd8bf8dfd2266e9
+El expediente y test DATA-128 son nuevos.
+================================================================================
