@@ -5151,3 +5151,14 @@ GOS-DATA-154 — REVISIÓN CONTRACTUAL F33-SCH-12 / HISTORIAL_ESTADOS (2026-12-0
 - Criterio de salida: matriz de decisiones abiertas, conflictos, dependencias, pruebas necesarias y tareas previas a SchemaRegistry; Gate 0/F-33/Beta permanecen bloqueados.
 - Estado: AUDITORÍA CONTRACTUAL EN PREPARACIÓN; lectura integral de documentos extensos y reconciliación pendiente.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-154 — AUDITORÍA DOCUMENTAL COMPLETADA (2026-12-02)
+================================================================================
+- Expediente: auditoria_contrato_eventos_historial_estados_F33_SCH12_GOS_DATA154_2026-12-02.md.
+- Hallazgos H-154-01..06: identidad propia, idempotencia, agregado OI/OT, ownership único, actor/origen/tiempo/secuencia y consistencia/retención sin contrato aprobado.
+- Dictamen F33-SCH-12: PARCIAL / BLOQUEADO POR CONTRATO. No se modifican handlers, esquema, mocks compartidos ni datos reales.
+- Commit del expediente en v1_work: a8ecac1eba45084d335db064f1b05130d06d1eaf. Checkpoint actualizado después.
+- Próximo: completar reconciliación de ownership/contratos de eventos y continuar F33-COMP-01/H-101, sin exportar ni modificar Users externo.
+================================================================================
