@@ -908,3 +908,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-125 prueba de creación de Users
 - Añadida caracterización mock de detección de duplicados y append A:H de handleCreateUser con encabezados reordenados.
 - Solo FakeSpreadsheet externo; sin escrituras GPSpedia ni cambios productivos/mocks compartidos. CI pendiente.
+
+
+[2026-12-02] — GOS-DATA-125-R1 revisión y corrección
+- Code Review detectó una aserción tautológica en la prueba de createUser.
+- Se sustituyó por comprobaciones explícitas de hash no vacío y distinto de la contraseña en claro; reiniciado ciclo de revisión.
+- Solo test; CI pendiente.

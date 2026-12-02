@@ -2896,3 +2896,29 @@ Respaldos íntegros previos a edición:
 - tareas_pendientes.txt: f4992569bfbd4b3acdc5688fca34ad5b78200847
 El expediente y test DATA-125 son nuevos.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-125-R1 — REVISIÓN DE CÓDIGO: CORRECCIÓN DE ASSERTION TAUTOLÓGICA (2026-12-02)
+================================================================================
+Hallazgo:
+- Archivo: tests/gos/data125-create-user-header-reorder-runtime.test.js.
+- La aserción que comparaba reordered.users.rows[2][2] consigo misma era tautológica y no verificaba que el hash se escribiera bajo el encabezado incorrecto.
+- Riesgo: el test podía aprobar sin comprobar ese valor.
+Procedimiento reiniciado para la corrección:
+1. Auditoría del test completo y de la función handleCreateUser.
+2. Hallazgo registrado y convertido en DATA-125-R1.
+3. Respaldo íntegro del test y registros.
+4. Corrección limitada a sustituir la aserción tautológica por validaciones de valor no vacío y distinto de la contraseña en claro.
+5. Comparación manual con el respaldo: solo cambia esa aserción.
+6. CI y Code Review repetidos después del commit.
+No se cambia producción, mocks compartidos ni el escenario de prueba.
+Respaldos previos:
+- Auditoria.txt: 77a06247515572d1e60d570704247376567e9260
+- ChangesLogs.txt: c298edffc3334f97f514feabe7d37c18e6a655fa
+- checkpoint.md: 67f74fa8fc8b1dc02333736f217d5488aaf3579c
+- contexto_personal_GOS.md: 21d4a3ea7b49a5df09c86ca2e6e838b67daffb23
+- matriz_pruebas_F33_Gate0_2026-12-01.md: 7d4a4760642f48ffac6b8297fb4816c31831baec
+- tareas_pendientes.txt: 5e39584d324e801674060d89d2d66d048fa67da5
+- tests/gos/data125-create-user-header-reorder-runtime.test.js: f8bf3f513fe8991678551f28f2e39619532a2def
+================================================================================

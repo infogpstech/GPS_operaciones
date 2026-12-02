@@ -4361,3 +4361,13 @@ GOS-DATA-125 — PRUEBA RUNTIME DE CREATE USER Y DUPLICADOS CON HEADERS REORDENA
 - Helpers de rol/sector/actualización de sector sustituidos localmente. Solo FakeSpreadsheet externo; no GPSpedia real, producción ni mocks compartidos.
 - Relación F33-COMP-01/H-101. Estado: PRUEBA PREPARADA; CI PENDIENTE.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-125-R1 — CORRECCIÓN DE TEST TRAS CODE REVIEW (2026-12-02)
+================================================================================
+- Se detectó una aserción tautológica: el valor se comparaba consigo mismo.
+- Corregida por assert.ok(hash) y assert.notEqual(hash, contraseña en claro), verificando el hash guardado bajo el encabezado equivocado.
+- Solo cambia el test DATA-125; no cambia código productivo ni mocks compartidos.
+- Repetir CI y Code Review. La prueba DATA-125 no se considera cerrada hasta que ambos pasen.
+================================================================================

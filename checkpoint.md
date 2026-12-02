@@ -1467,3 +1467,11 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test mock compara duplicado canónico y encabezados reordenados; helpers de rol/sector aislados. Sin datos reales ni cambios productivos.
 - Respaldos previos: Auditoria.txt=c11cebb77cb9cf69803fc01faf05e7a76e54cc6d; ChangesLogs.txt=72fb1d45ccd2c4de5c7d57ae5bf72b5c63fc5319; checkpoint.md=800e3b6c323b4f0e545d2587373b971b3338a07b; contexto_personal_GOS.md=6a295eacf50cd5e8e1e2b02edf3eba62bb2900c1; matriz_pruebas_F33_Gate0_2026-12-01.md=ed6df19225f847d65c6b0d406afdcfc1bd619032; tareas_pendientes.txt=f4992569bfbd4b3acdc5688fca34ad5b78200847.
 - Siguiente: revisar CI DATA-125 y Code Review; continuar con otras brechas F-33 independientes. Gate 0/F-33 y Beta siguen bloqueados.
+
+
+## GOS-DATA-125-R1 — checkpoint de corrección (2026-12-02)
+- HEAD antes de corrección: 69a7cbef3ee965140960ea7e6c44554247b89756; tree b11f98f662c8bbffeb0a7066b4157a3194304578; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec.
+- Hallazgo de Code Review: una aserción se comparaba consigo misma y no comprobaba el hash.
+- Respaldo del test y registros: Auditoria.txt=77a06247515572d1e60d570704247376567e9260; ChangesLogs.txt=c298edffc3334f97f514feabe7d37c18e6a655fa; checkpoint.md=67f74fa8fc8b1dc02333736f217d5488aaf3579c; contexto_personal_GOS.md=21d4a3ea7b49a5df09c86ca2e6e838b67daffb23; matriz_pruebas_F33_Gate0_2026-12-01.md=7d4a4760642f48ffac6b8297fb4816c31831baec; tareas_pendientes.txt=5e39584d324e801674060d89d2d66d048fa67da5; tests/gos/data125-create-user-header-reorder-runtime.test.js=f8bf3f513fe8991678551f28f2e39619532a2def.
+- Corrección limitada a verificar que el hash existe y no es igual a la contraseña en claro. Se reinicia auditoría/verificación/Code Review.
+- Siguiente: CI DATA-125-R1 y revisión completa; no cerrar DATA-125 antes de aprobar.

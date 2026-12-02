@@ -1016,3 +1016,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test nuevo tests/gos/data125-create-user-header-reorder-runtime.test.js: canónico rechaza duplicado; reordenado lo agrega y desplaza campos.
 - F33-COMP-01/H-101; solo Users sintética, no GPSpedia real.
 - Siguiente: validar CI/Code Review y continuar.
+
+
+## GOS-DATA-125-R1 — corrección de prueba (2026-12-02)
+- Code Review detectó assert tautológico en DATA-125; corregido con assert.ok(hash) y assert.notEqual(hash, 'secret').
+- Se reinicia el ciclo de auditoría y verificación; solo test, sin producción.
+- Siguiente: validar CI y revisar diff completo.

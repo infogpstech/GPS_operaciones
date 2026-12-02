@@ -50,6 +50,7 @@ test('DATA-125 runtime: createUser duplicate detection and append depend on A:H 
   assert.equal(reorderedResult.status, 'success');
   assert.equal(reordered.users.getLastRow(), 3);
   assert.equal(reordered.users.rows[2][1], 'existente');
-  assert.equal(reordered.users.rows[2][2], reordered.users.rows[2][2]);
+  assert.ok(reordered.users.rows[2][2]);
+  assert.notEqual(reordered.users.rows[2][2], 'secret');
   assert.equal(reordered.users.rows[2][3], 'Jefe');
 });

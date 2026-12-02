@@ -303,3 +303,8 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - F33-COMP-01: test mock de handleCreateUser ante duplicado y encabezados A:H reordenados.
 - Caracteriza que la comprobación row[1] no detecta el usuario si B deja de ser username y el append fijo desalinearía campos.
 - Estado: CI pendiente; H-101 bloquea cambios productivos.
+
+
+## DATA-125-R1 — ajuste de calidad de prueba (2026-12-02)
+- Code Review identificó una aserción tautológica en DATA-125; se reemplaza por comprobaciones del hash no vacío y distinto de la contraseña.
+- La prueba no se considera aprobada hasta nuevo CI y Code Review.
