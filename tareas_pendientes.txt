@@ -4631,3 +4631,11 @@ GOS-DATA-135-R4 — REVISIÓN DE RESIDUOS HISTÓRICOS (2026-12-02)
 - Test DATA-135 añade aserciones negativas para impedir que regresen.
 - Solo documentación/test; CI R4 pendiente.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-135-R5 — AJUSTE DE ASSERT NEGATIVO (2026-12-02)
+================================================================================
+- Se evita confundir una mención histórica supersedida en el addendum con una instrucción activa.
+- El test busca la antigua regla activa de GOS-Auth/hash+salt/bloqueo. Solo test; CI pendiente.
+================================================================================

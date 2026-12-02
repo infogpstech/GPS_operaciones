@@ -1669,3 +1669,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - El test DATA-135 agrega asserts negativos para frases antiguas de contexto firmado, emisor de claims, autorización en punto de entrada y hash+salt.
 - Respaldos R4: Auditoria.txt=8ea51873b637a8dcd63a38cca5c8050a97b29926; ChangesLogs.txt=af3cfa434208c2a9b6a966024d92deaed17e58a5; checkpoint.md=c3d901255dfc4eeaa80c8badfa75126be1f46975; contexto_personal_GOS.md=3bb073ec2a02ae438b18728ff1db0cf2f7e2b199; tareas_pendientes.txt=4837a79d45b42972ea5bcfcb7eda1aff77059ba6; matriz_pruebas_F33_Gate0_2026-12-01.md=89ba77773b40482309e310c769c5c5d2ab561ba0; auditoria_normativa_security_plan_H102_disambiguation_GOS_DATA135_2026-12-02.md=84754f3aa6c644bdfe970aba68f4c1e1d74df24a.
 - No hay cambios productivos ni mocks compartidos. CI/Code Review final pendientes.
+
+
+## GOS-DATA-135-R5 — checkpoint
+- Base: bf0d077ca1aed1e48d1f625a9e896144ba52ee82; el assert negativo sobre hash+salt coincidía también con la mención histórica supersedida del addendum.
+- Se acota al texto de la regla activa anterior; solo test.
+- Respaldos R5: tests/gos/data135-normative-security-plan-docs.test.js=02b513e92ccdf4e0a6842d64d274c454b35594b4; Auditoria.txt=d9f84c55740b5c5e352264f2f51c9eadf6e7c4fe; ChangesLogs.txt=3c1855e22171e3c6b7cbb0b8d2d1cf80daf33365; checkpoint.md=99c5b3a9086f0fde833f62932b49e42c9ac9c233; contexto_personal_GOS.md=f017fc86434933226fc5ed4f08fce6d27158d148; tareas_pendientes.txt=7cefba6b42453171316daf90ee0bc9baee071b00; auditoria_normativa_security_plan_H102_disambiguation_GOS_DATA135_2026-12-02.md=c81210ce5a8cdcc888ab89e06c89255b035263c0.
+- CI R5 pendiente.

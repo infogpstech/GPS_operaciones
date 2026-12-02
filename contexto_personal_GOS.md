@@ -1175,3 +1175,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## GOS-DATA-135-R4 — limpieza de textos obsoletos
 - Reemplazadas las últimas secciones de arquitectura/plan/matriz que aún exigían contexto firmado, claims, hash+salt o autorización backend.
 - DATA-135 agrega asserts negativos; CI pendiente.
+
+
+## GOS-DATA-135-R5 — precisión de test
+- Ajustado assert negativo para diferenciar una regla activa obsoleta de una mención histórica en el addendum.
+- Solo test; CI pendiente.

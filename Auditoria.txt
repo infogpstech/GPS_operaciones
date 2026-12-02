@@ -3360,3 +3360,20 @@ Respaldos R4:
 - matriz_pruebas_F33_Gate0_2026-12-01.md: 89ba77773b40482309e310c769c5c5d2ab561ba0
 - auditoria_normativa_security_plan_H102_disambiguation_GOS_DATA135_2026-12-02.md: 84754f3aa6c644bdfe970aba68f4c1e1d74df24a
 ================================================================================
+
+
+================================================================================
+GOS-DATA-135-R5 — PRECISIÓN DE ASSERT NEGATIVO (2026-12-02)
+================================================================================
+- El patrón "hash+salt obligatorio" también aparece en el addendum como referencia histórica explícitamente supersedida.
+- Se limita la aserción negativa a la antigua regla activa "GOS-Auth será propietario exclusivo de credenciales, login, hash+salt y bloqueo temporal", que sí debe estar ausente.
+- Solo test; no cambia documentos ni código productivo.
+Respaldos R5:
+- tests/gos/data135-normative-security-plan-docs.test.js: 02b513e92ccdf4e0a6842d64d274c454b35594b4
+- Auditoria.txt: d9f84c55740b5c5e352264f2f51c9eadf6e7c4fe
+- ChangesLogs.txt: 3c1855e22171e3c6b7cbb0b8d2d1cf80daf33365
+- checkpoint.md: 99c5b3a9086f0fde833f62932b49e42c9ac9c233
+- contexto_personal_GOS.md: f017fc86434933226fc5ed4f08fce6d27158d148
+- tareas_pendientes.txt: 7cefba6b42453171316daf90ee0bc9baee071b00
+- auditoria_normativa_security_plan_H102_disambiguation_GOS_DATA135_2026-12-02.md: c81210ce5a8cdcc888ab89e06c89255b035263c0
+================================================================================

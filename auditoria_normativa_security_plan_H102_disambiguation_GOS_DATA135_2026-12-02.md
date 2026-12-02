@@ -58,3 +58,7 @@ Solo documentación y test estático. No se modifican handlers, frontend, config
 
 ## 8. Revisión R4 — residuos históricos en documentos
 Se detectaron secciones históricas adicionales en arquitectura_servicios_GOS.md que todavía proponían emisor de contexto firmado, verificación local de claims, autorización de puntos de entrada y hash+salt. También plan_de_trabajo_gos.md conservaba hash+salt/bloqueo temporal y sesión simple, y la matriz de trazabilidad etiquetaba hash+salt como requisito no cumplido. Estas secciones fueron sustituidas por la política vigente de Instrucciones.md. DATA-135 ahora incluye asserts negativos para evitar que reaparezcan.
+
+
+## 9. Revisión R5 — precisión de aserción
+El patrón negativo anterior también coincidía con la frase que documenta la supersesión histórica de hash+salt. Se acotó para buscar la regla activa completa de GOS-Auth. No cambia la política ni el expediente.

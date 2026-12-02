@@ -1043,3 +1043,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-135-R4
 - Code Review detectó residuos de contexto firmado, autorización de gateway, hash+salt y sesión simple en secciones históricas.
 - Se sustituyen por política simple vigente; test agrega asserts negativos. CI pendiente.
+
+
+[2026-12-02] — GOS-DATA-135-R5
+- Se acotó un assert negativo para no fallar por la mención histórica que el addendum declara supersedida.
+- Solo test; CI pendiente.
