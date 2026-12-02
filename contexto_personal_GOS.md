@@ -1451,3 +1451,11 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - DATA-93/94 cubren el uso indirecto de getUserRole en horas extras. CI históricos: 199/199, 202/202, 203/203, 204/204 y 205/205 PASS.
 - F33-COMP-01 queda caracterizado a nivel de consumidores directos, pero globalmente PARCIAL/BLOQUEADO por H-101: Users externo sigue como fuente y recibe escrituras heredadas. No exportar ni migrar datos reales.
 - Próximo: definir y validar el contrato de migración Usuarios/Credenciales GOS con la política simple vigente; revisar consumers frontend/API y pruebas sintéticas reversibles.
+
+
+## DATA-156 — frontend/API de identidad (2026-12-02)
+- Login actual: AUTH/login. CRUD de usuarios, cambio/verificación de contraseña y consulta de sector: GOS_CORE. No se evidencia ServiceRouter de ocho servicios en api-config.
+- main.js depende de Nombre_Usuario, Nombre_Completo, Privilegios, Sector e ID; la migración debe preservar temporalmente la forma de result.user y las proyecciones administrativas.
+- verifyPassword se usa para aplicar una firma guardada. changePassword requiere currentPassword en UI, pero el handler heredado permite omitirlo.
+- getUserSector asigna San Pedro Sula como fallback; no convertir ese fallback en sector real cuando falte relación.
+- La UI organiza visibilidad con Privilegios/Sector; no agregar tokens/sesiones/RBAC servidor. GOS-RV-045/H-101 permanece bloqueado.
