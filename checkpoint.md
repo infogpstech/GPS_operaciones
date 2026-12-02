@@ -2220,3 +2220,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## Auditoria.txt — DATA-156 (2026-12-02)
 - Auditoria.txt registra las rutas frontend/API de identidad, el perfil legacy y el fallback de sector.
 - Commit: edf9894153306bdbd853f163c191650d0b59f397.
+
+
+## ChangesLogs — DATA-156 (2026-12-02)
+- ChangesLogs.txt registra el inventario frontend/API de identidad y su alcance estático.
+- Commit: 1c0b3a1916debb851caa7a6f857d8f4521a4d087.
