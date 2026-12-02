@@ -1439,3 +1439,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - DATA-154 queda PARCIAL / BLOQUEADA POR CONTRATO. No implementar ni migrar esquema, no tocar datos reales, GPSpedia/CATALOG ni deployments.
 - Próximo: resolver ownership/identidad de eventos y continuar F33-COMP-01/H-101, sin exportar cuentas ni modificar Users externo.
 - Rama exclusiva v1_work; main protegida e intacta. Gate 0/F-33/Beta siguen bloqueados.
+
+
+### Precisión DATA-154 — ownership de Historial_Estados (2026-12-02)
+- La matriz de propiedad ya asigna GOS-Orders como único escritor de Historial_Estados. No volver a describir el propietario como decisión ausente.
+- Pendiente real: mapear los productores legacy de despacho/agenda a comandos del propietario y materializar los límites entre los ocho deployments; la arquitectura propuesta no prueba que estén desplegados.
