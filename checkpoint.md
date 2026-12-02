@@ -2510,3 +2510,13 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Token QR F-44 es capacidad por orden, distinta de sesión/token de usuario.
 - CI/Code Review pendientes; sin cambios de handlers, frontend, mocks compartidos, URLs, Drive/Sheets ni deployments.
 - Siguiente: ejecutar CI y revisar; después DATA-167, consolidar decisiones F-33 y solicitar aprobación antes de cambios productivos.
+
+
+## Continuidad — DATA-166 CI y Code Review cerrados (2026-12-02)
+- Rama: v1_work. HEAD antes de este commit de registro: f574e4393ad2c0d8ad401f2f4c8c7ccc9cfb5d0f. main protegida, sin escrituras.
+- DATA-166 CI: GOS static audit run 46977801876 / ejecución 202, commit f574e4393ad2c0d8ad401f2f4c8c7ccc9cfb5d0f, SUCCESS. Node 22: 260/260 PASS, 0 FAIL, 0 skipped; siete pruebas nuevas DATA-166 PASS.
+- Code Review aprobado; solo tests estáticos y documentación, sin producción, frontend ni mocks compartidos.
+- GitHub Pages build/deploy run 46977796254 queued al momento de este checkpoint; no Apps Script deployment.
+- H-166-01: fallback UI tok_<orderId> predecible cuando falta token, contrario a F-44; handler genera UUID si no se envía payload.token, pero permite que payload.token sobrescriba. No corregido por Gate 0/F-33.
+- DATA-165/166 caracterizan bootstrap multi-owner, recepción cross-write, backup cross-owner, firma binaria, config Files y portal QR. F-33/H-101/Beta siguen bloqueados.
+- Siguiente: DATA-167, consolidar decisiones pendientes de ownership/ServiceRouter y preparar paquete de aprobación explícita antes de cambios productivos.

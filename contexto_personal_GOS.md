@@ -1553,3 +1553,11 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - H-166-01: UI usa fallback predecible tok_<orderId> si falta token; handleCreateOrder genera UUID por defecto pero permite token enviado en payload. El portal verifica token contra la orden.
 - Token QR es por orden, no sesión de usuario. Los casos cross-owner son baseline risks, no aprobación.
 - Sin cambios productivos/mocks compartidos. CI/Review pendientes.
+
+
+## Cierre DATA-166 (2026-12-02)
+- Commit f574e4393ad2c0d8ad401f2f4c8c7ccc9cfb5d0f: CI run 46977801876 SUCCESS, 260/260 PASS; siete pruebas DATA-166 PASS.
+- Code Review aprobado; solo tests y docs.
+- H-166-01: UI usa fallback predecible tok_<orderId> cuando falta token. F-44 requiere acceso QR no predecible y limitado a una orden; corrección pendiente, no aplicada.
+- GitHub Pages run 46977796254 queued al cerrar; no Apps Script deployment.
+- Próximo DATA-167: consolidar decisiones F-33 y preparar aprobación explícita para implementar.

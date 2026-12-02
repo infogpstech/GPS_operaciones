@@ -708,3 +708,10 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - Tests preparados para bootstrap multi-owner, Reception→Orders, backup cross-owner, firma binaria, Files config y portal QR.
 - H-166-01: fallback tok_<orderId> predecible si falta token; revisar bajo F-44. UUID server-side existe como default, pero payload.token puede sobrescribirlo.
 - Casos cross-owner son baseline risk markers; CI/Review pendientes. Sin cambios productivos.
+
+
+## DATA-166 — resultado CI y riesgos F-44 (2026-12-02)
+- CI run 46977801876: SUCCESS, 260/260 PASS; Code Review aprobado.
+- Siete tests caracterizan límites de ownership y token QR.
+- H-166-01: fallback tok_<orderId> predecible no cumple F-44; requiere corrección controlada. No se desplegó.
+- Pages run 46977796254 queued al registrar; no Apps Script deployment.

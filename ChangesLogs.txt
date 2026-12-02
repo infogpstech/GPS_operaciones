@@ -1398,3 +1398,11 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Añadidos tests estáticos para bootstrap multi-owner, recepción cross-write, backup cross-owner, firma binaria, configuración Files y token QR.
 - Detectado fallback predecible tok_<orderId> cuando falta token en main.js; UUID server-side es default, pero se acepta payload.token.
 - Solo test-only; CI/Review pendientes.
+
+
+[2026-12-02] — Cierre GOS-DATA-166
+- CI run 46977801876 / ejecución 202: SUCCESS, 260/260 PASS.
+- Code Review aprobado; siete casos nuevos de límites de propiedad y portal QR.
+- H-166-01 fallback tok_<orderId> registrado como incumplimiento F-44; pendiente de corrección bajo Gate.
+- GitHub Pages run 46977796254 queued al registrar; no Apps Script deployment.
+- Próximo DATA-167: paquete de decisiones/aprobación F-33.

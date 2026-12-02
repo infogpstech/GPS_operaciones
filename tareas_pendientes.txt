@@ -5340,3 +5340,16 @@ GOS-DATA-166 — TESTS DE LÍMITES DE PROPIEDAD Y PORTAL (2026-12-02)
 - Estado: PRUEBA PREPARADA; CI/Code Review pendientes. Sin cambios productivos ni mocks compartidos.
 - Siguiente: CI/Review; después DATA-167, consolidar matriz de decisiones F-33 y solicitar aprobación explícita antes de modificar handlers/esquema.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-166 — CIERRE DE PRUEBAS F-33 / F-44 (2026-12-02)
+================================================================================
+- Commit: f574e4393ad2c0d8ad401f2f4c8c7ccc9cfb5d0f.
+- CI run 46977801876 (ejecución 202): SUCCESS; 260/260 PASS, 0 FAIL, 0 skipped.
+- Siete pruebas DATA-166 PASS; Code Review aprobado.
+- GitHub Pages run 46977796254 estaba queued al momento del registro; no se ejecutó despliegue Apps Script.
+- H-166-01: fallback predecible tok_<orderId> contradice F-44. UUID server-side es default, pero payload.token puede sobrescribirlo. Corrección pendiente y bloqueada por Gate 0/F-33.
+- Estado: CERRADA COMO CARACTERIZACIÓN TEST-ONLY; los baseline risk markers no son aceptación.
+- Siguiente: DATA-167, consolidar decisiones F-33 y preparar aprobación explícita antes de tocar producción/esquema/endpoints.
+================================================================================

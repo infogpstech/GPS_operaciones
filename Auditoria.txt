@@ -4117,3 +4117,15 @@ GOS-DATA-166 — CARACTERIZACIÓN TEST-ONLY DE LÍMITES F-33 Y PORTAL F-44 (2026
 - Nuevo riesgo: main.js conserva fallback predecible `tok_<orderId>` cuando falta token; createOrder usa UUID por defecto pero permite payload.token. Contradice F-44 cuando se usa el fallback.
 - El token QR se mantiene como capacidad por orden; no es sesión/token de usuario.
 - Solo tests estáticos; CI/Review pendientes. Sin handlers, mocks compartidos, endpoints, Drive/Sheets ni deployments.
+
+
+================================================================================
+GOS-DATA-166 — CIERRE CI / CODE REVIEW (2026-12-02)
+================================================================================
+- Commit de prueba: f574e4393ad2c0d8ad401f2f4c8c7ccc9cfb5d0f.
+- CI GOS static audit run 46977801876 / ejecución 202: SUCCESS; Node 22; 260/260 PASS, 0 FAIL, 0 skipped.
+- DATA-166: siete pruebas nuevas PASS (tests 76–82): bootstrap multi-owner, Reception cross-write, BackupManager cross-owner, firma binaria, token por orden, fallback predecible y configuración Files.
+- Code Review aprobado; solo test estático y documentación, sin handlers/frontend/mocks compartidos.
+- GitHub Pages run 46977796254 estaba queued al cerrar esta revisión; no Apps Script deployment.
+- Dictamen: DATA-166 CERRADA COMO CARACTERIZACIÓN TEST-ONLY. H-166-01 queda abierto para corrección de F-44 bajo aprobación/Gate.
+- Siguiente: DATA-167, consolidar decisiones F-33 y preparar paquete de aprobación antes de cualquier cambio productivo.
