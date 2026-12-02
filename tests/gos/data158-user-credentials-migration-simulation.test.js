@@ -53,7 +53,7 @@ function migrateIdentity(snapshot, createId) {
       username: String(user.username).trim(),
       fullName: user.fullName || '',
       role: user.role || '',
-      status: user.status || 'Active',
+      status: user.status || 'Activo',
       phone: user.phone || '',
       email: user.email || ''
     };
@@ -71,7 +71,7 @@ function migrateIdentity(snapshot, createId) {
       userId,
       passwordHash: recognized ? storedValue.trim().toLowerCase() : null,
       hashVersion: recognized ? 'SHA-256' : null,
-      status: recognized ? 'Active' : 'ResetRequerido'
+      status: recognized ? 'Activa' : 'ResetRequerido'
     });
     if (matchingCredentials.length !== 1) {
       exceptions.push({
@@ -111,7 +111,7 @@ function migrateIdentity(snapshot, createId) {
       id: createId('user-sector', index),
       userId: profile.id,
       sectorId: matches[0].id,
-      status: relation.status || 'Active'
+      status: relation.status || 'Activo'
     });
   });
 
@@ -126,7 +126,7 @@ function migrateIdentity(snapshot, createId) {
 
 function toLegacyProfile(profile, userSectors, sectors) {
   const activeRelations = userSectors.filter(
-    (relation) => relation.userId === profile.id && relation.status === 'Active'
+    (relation) => relation.userId === profile.id && relation.status === 'Activo'
   );
   const sector = activeRelations.length === 1
     ? sectors.find((item) => item.id === activeRelations[0].sectorId)?.name || null
@@ -148,7 +148,7 @@ function createIdFactory() {
 
 test('DATA-158: separates profile and recognized credential without exposing hash in profile', () => {
   const snapshot = {
-    users: [{ username: 'alice', fullName: 'Alice Demo', role: 'Tecnico', status: 'Active' }],
+    users: [{ username: 'alice', fullName: 'Alice Demo', role: 'Tecnico', status: 'Activo' }],
     credentials: [{ username: 'alice', value: 'a'.repeat(64) }],
     userSectors: [{ username: 'alice', sector: 'North', status: 'Active' }],
     sectors: [{ id: 'SEC-1', name: 'North' }]
