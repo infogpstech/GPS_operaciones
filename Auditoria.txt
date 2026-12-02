@@ -3886,3 +3886,12 @@ GOS-DATA-151 — REASIGNACIÓN A TÉCNICO ALTERNO (2026-12-02)
 - Test canónico/reordenado con dos técnicos y orden posterior; CI pendiente.
 - H-151-01: evento desplazado con headers reordenados. Solo test/documentación; Gate 0/F-33/Beta bloqueados.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-152 — REASIGNACIÓN POR ALMUERZO A TÉCNICO ALTERNO (2026-12-02)
+================================================================================
+- Complementa DATA-150: ahora se ejecuta la rama con técnico alterno disponible.
+- handleLunchAndRescheduling reasigna la orden a Beto, pero agrega Historial_Estados mediante appendRow posicional.
+- H-152-01: evento desplazado con headers reordenados. CI pendiente; test-only, sin producción/mocks compartidos/recursos reales.
+================================================================================

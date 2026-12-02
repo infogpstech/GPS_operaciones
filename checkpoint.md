@@ -2064,3 +2064,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - handleReassignNextJob con dos técnicos sintéticos reasigna la siguiente orden a Beto; se comprueba el evento Historial_Estados con headers canónicos/reordenados.
 - H-151-01 esperado: appendRow posicional desplaza el evento. Test-only; CI pendiente.
 - Próximo: CI/Review; después revisar rama alterna de handleLunchAndRescheduling y consolidar F33-COMP-03. Gate 0/F-33/Beta bloqueados.
+
+
+## GOS-DATA-152 — checkpoint inicial y prueba preparada (2026-12-02)
+- HEAD base: 481552109b5413dbc1f80e7083078bb5d44f87fc; rama v1_work; main intacta.
+- DATA-150 cubrió rama sin técnico alterno; DATA-152 cubre la rama con Beto disponible.
+- Nuevo test: tests/gos/data152-lunch-rescheduling-alternate-tech-history-header-reorder-runtime.test.js. Nuevo expediente: auditoria_lunch_rescheduling_alternate_tech_history_GOS_DATA152_2026-12-02.md.
+- La orden posterior se reasigna a Beto; Historial_Estados usa appendRow posicional. CI pendiente.
+- Test-only; sin producción/mocks compartidos. Gate 0/F-33/Beta bloqueados.
+- Próximo: CI/Review y completar DATA-151; después consolidar escritores de Historial_Estados y resolver contrato F-33.

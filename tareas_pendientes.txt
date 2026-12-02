@@ -5100,3 +5100,15 @@ GOS-DATA-151 — REASIGNACIÓN A TÉCNICO ALTERNO E HISTORIAL (2026-12-02)
 - Estado: AUDITORÍA COMPLETADA; PRUEBA PREPARADA; CI PENDIENTE.
 - Próximo: CI/Review; luego rama alterna de handleLunchAndRescheduling y consolidar F33-COMP-03.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-152 — RAMA DE TÉCNICO ALTERNO EN COMPENSACIÓN DE ALMUERZO (2026-12-02)
+================================================================================
+- Objetivo: caracterizar handleLunchAndRescheduling cuando existe técnico libre del mismo sector.
+- Alcance: dos órdenes, dos técnicos, compensación 12:00, orden posterior 12:30; verificar reasignación y evento.
+- Test: tests/gos/data152-lunch-rescheduling-alternate-tech-history-header-reorder-runtime.test.js.
+- Hallazgo H-152-01: orden reasignada a Beto, evento desplazado con Historial_Estados reordenada.
+- Estado: AUDITORÍA COMPLETADA; PRUEBA PREPARADA; CI PENDIENTE.
+- Próximo: CI/Review; completar DATA-151 y consolidar escritores restantes.
+================================================================================

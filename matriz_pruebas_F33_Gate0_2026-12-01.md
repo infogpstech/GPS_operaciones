@@ -591,3 +591,7 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 
 ## Evidencia de caracterización — DATA-151 (2026-12-02)
 - F33-COMP-03: handleReassignNextJob reasigna a técnico alterno y agrega evento con appendRow posicional; CI pendiente.
+
+
+## Evidencia de caracterización — DATA-152 (2026-12-02)
+- F33-COMP-03: rama con técnico alterno de handleLunchAndRescheduling reasigna la orden y escribe Historial_Estados por appendRow posicional; CI pendiente.

@@ -1419,3 +1419,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## GOS-DATA-151 — prueba preparada
 - handleReassignNextJob reasigna la orden siguiente a Beto, pero appendRow del evento usa orden físico fijo.
 - CI pendiente; test-only, sin producción/mocks compartidos.
+
+
+## GOS-DATA-152 — prueba preparada
+- Rama de handleLunchAndRescheduling con técnico alterno: la orden se reasigna a Beto, pero el evento se escribe por posición física.
+- Complementa DATA-150 (sin alterno); CI pendiente, test-only.

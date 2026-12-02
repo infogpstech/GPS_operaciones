@@ -1277,3 +1277,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — Preparación GOS-DATA-151
 - Añadida prueba de reasignación de orden a técnico alterno; Historial_Estados se escribe por posición.
 - CI pendiente; sin cambios productivos ni mocks compartidos.
+
+
+[2026-12-02] — GOS-DATA-152, rama alterna de almuerzo
+- Añadida prueba de reasignación de orden a técnico libre por compensación de almuerzo.
+- La asignación se realiza; evento de Historial_Estados se desplaza con headers reordenados. CI pendiente, sin cambios productivos/mocks compartidos.
