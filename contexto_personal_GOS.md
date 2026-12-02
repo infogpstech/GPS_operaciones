@@ -619,3 +619,9 @@
 
 ## GOS-DATA-89 — siguiente
 - Caracterizar side effects de getOrders: expiración de Borrador y append de Historial_Estados durante lectura.
+
+
+## GOS-DATA-89 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data89-get-orders-expires-drafts-runtime.test.js. Inserta OI Borrador con fecha/hora 2 horas antes de Date.now y ejecuta getOrders.
+- Comprueba respuesta success con Estado Expirada, mutación de Ordenes, transición Borrador→Expirada en Historial_Estados y lock liberado.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.

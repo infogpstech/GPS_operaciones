@@ -967,3 +967,9 @@
 
 ## GOS-DATA-89 — siguiente auditoría
 - getOrders ejecuta expiración de borradores y actualización de retrasos antes de devolver datos. Caracterizar mutación e historial por consulta.
+
+
+## GOS-DATA-89 — prueba runtime añadida (2026-12-01)
+- Test añadido: tests/gos/data89-get-orders-expires-drafts-runtime.test.js. Fecha/hora de Borrador relativa a Date.now()-2h; invoca getOrders.
+- Assertions: respuesta success con Expirada, fila Ordenes mutada, Historial_Estados con transición Borrador→Expirada y lock liberado.
+- Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.

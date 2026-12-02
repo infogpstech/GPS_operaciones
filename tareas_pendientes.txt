@@ -3757,3 +3757,9 @@ Estado: AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.
 Expediente: auditoria_getOrders_mutaciones_lectura_GOS_DATA89_2026-12-01.md.
 getOrders ejecuta checkAndExpireDrafts/checkAndUpdateJobDelays antes de leer; caracterizar transición Borrador→Expirada e historial por una consulta. Test-only; sin cambios productivos.
 ================================================================================
+
+
+## GOS-DATA-89 — prueba runtime añadida (2026-12-01)
+- Test: tests/gos/data89-get-orders-expires-drafts-runtime.test.js. Inserta OI Borrador con fecha/hora 2 horas antes de Date.now y ejecuta getOrders.
+- Comprueba respuesta success con Estado Expirada, mutación de Ordenes, transición Borrador→Expirada en Historial_Estados y lock liberado.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.

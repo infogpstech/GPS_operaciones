@@ -622,3 +622,7 @@
 
 [2026-12-01] — cierre GOS-DATA-88 / inicio DATA-89
 - CI 46774822162 SUCCESS, 166/166 PASS. Reservas cross-sector caracterizadas; nueva auditoría de efectos secundarios getOrders.
+
+
+[2026-12-01] — GOS-DATA-89 caracterización runtime
+- Añadida prueba que confirma que getOrders modifica estado Borrador a Expirada y agrega historial durante consulta. Sin cambios productivos; CI pendiente.
