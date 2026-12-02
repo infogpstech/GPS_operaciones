@@ -1182,3 +1182,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Añadida caracterización mock de creación OI, recepción REC y ubicación LOC con Configuracion canónica/reordenada.
 - Los casos reordenados reproducen IDs repetidos por contador semánticamente desplazado; sin cambios productivos ni mocks compartidos.
 - CI y Code Review pendientes; Gate 0/F-33/Beta continúan bloqueados.
+
+
+[2026-12-02] — Cierre GOS-DATA-141
+- CI 46909717947 SUCCESS: 226/226 PASS, 0 FAIL, 0 skipped.
+- Confirmada repetición de IDs OI, REC y LOC con Configuracion reordenada; esquema canónico conserva secuencia.
+- Code Review manual y comparación aprobados; solo test y documentación. HVE/BackupManager siguen en revisión; Gate 0/F-33/Beta bloqueados.

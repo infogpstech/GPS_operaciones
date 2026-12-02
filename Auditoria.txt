@@ -3690,3 +3690,14 @@ GOS-DATA-141 — AUDITORÍA DE PROPAGACIÓN DE CONTADORES (2026-12-02)
 - BackupManager incluye Configuracion como matriz cruda; no se encontró restaurador. Compatibilidad de backup/restore queda separada.
 - Solo test/documentación; sin producción, mocks compartidos, Drive, CATALOG ni Apps Script real. CI pendiente. Gate 0/F-33/Beta bloqueados.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-141 — CIERRE DE CARACTERIZACIÓN (2026-12-02)
+================================================================================
+- CI 46909717947 SUCCESS: 226/226 PASS, 0 FAIL, 0 skipped.
+- Las tres pruebas nuevas verifican propagación de getNextId: OI/createOrder, REC/saveVehicleReception y LOC/saveSavedLocation; esquema canónico secuencial y esquema reordenado con IDs repetidos.
+- Revisión manual del diff aprobada: un test nuevo y registros append-only; sin cambios productivos ni mocks compartidos.
+- DATA-141 IMPLEMENTADA (caracterización local); defecto H-141-01 confirmado. No certifica concurrencia/Google real ni autoriza corrección productiva.
+- HVE y restauración/round-trip de BackupManager permanecen pendientes de auditoría específica. Gate 0/F-33/Beta siguen bloqueados.
+================================================================================

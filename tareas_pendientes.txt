@@ -4877,3 +4877,14 @@ GOS-DATA-141 — PROPAGACIÓN DE GETNEXTID A OPERACIONES CONSUMIDORAS (2026-12-0
 - Estado: AUDITORÍA COMPLETADA; PRUEBA PREPARADA; CI PENDIENTE.
 - Próximo: ejecutar CI, revisar todos los resultados, comparar diff y realizar Code Review; después continuar la ruta HVE/BackupManager y consumidores restantes F33-COMP-05.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-141 — CERRADA COMO CARACTERIZACIÓN (2026-12-02)
+================================================================================
+- CI 46909717947 SUCCESS: 226/226 PASS, 0 FAIL, 0 skipped.
+- Code Review manual y comparación aprobados; test-only y documentación, sin producción ni mocks compartidos.
+- H-141-01 confirmado: OI, REC y LOC pueden repetir IDs cuando Configuracion está reordenada; esquema canónico mantiene secuencia.
+- DATA-141 IMPLEMENTADA (validación local), no corregida en producción. No acredita concurrencia ni runtime real.
+- Próximo: DATA-142, caracterizar getNextId desde la rama de viaje especial HVE; después auditar BackupManager y la ausencia de restauración. Gate 0/F-33/Beta no se libera.
+================================================================================

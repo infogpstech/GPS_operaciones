@@ -1315,3 +1315,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - HVE queda relacionado con DATA-137; BackupManager conserva Configuracion como matriz cruda y no se encontró restaurador en gos-core.js.
 - Test-only; CI pendiente, sin producción ni mocks compartidos.
 - Próximo: CI, Code Review, ampliar revisión de HVE y BackupManager y continuar F33-COMP-05.
+
+
+## GOS-DATA-141 — cierre
+- CI 46909717947 SUCCESS: 226/226 PASS; revisión manual y comparación aprobadas.
+- OI, REC y LOC repiten IDs con Configuracion reordenada; prueba test-only, sin cambios productivos/mocks.
+- Próximo: probar HVE como consumidor de getNextId y auditar BackupManager/recuperación; Gate 0/F-33/Beta continúan bloqueados.

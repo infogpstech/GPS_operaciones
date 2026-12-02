@@ -1898,3 +1898,13 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Documentación consultada en esta continuidad: Instrucciones.md (incluye protocolo y política simple), README.MD, tareas_pendientes.txt, checkpoint.md, plan_de_trabajo_gos.md, Auditoria.txt, Instrucciones.txt, arquitectura_estructura_GOS.md, ChangesLogs.txt, pruebas_beta.md, contexto_personal_GOS.md, plantilla_investigacion_implementacion.md y matriz F-33. Se inspeccionaron además los tests y mocks del harness relacionados. Las bases se obtuvieron desde v1_work; el README real es README.MD.
 - Estado: CI pendiente; no declarar DATA-141 cerrada hasta CI, comparación y Code Review.
 - Siguiente: CI; después completar auditoría HVE y el flujo de BackupManager sin restaurador, seguir inventario F33-COMP-05 y mantener Gate 0/F-33/Beta bloqueados.
+
+
+## GOS-DATA-141 — cierre (2026-12-02)
+- Commit de caracterización: 31da2a5520cd7e4e611febaed4fc1e7b95a71f61.
+- CI 46909717947 SUCCESS: 226/226 PASS, 0 FAIL, 0 skipped.
+- Code Review manual y comparación aprobados: test nuevo y registros append-only; sin cambios productivos ni mocks compartidos.
+- OI/createOrder, REC/saveVehicleReception y LOC/saveSavedLocation repiten identificadores con Configuracion reordenada; canónico mantiene secuencia.
+- DATA-141 IMPLEMENTADA (caracterización local); H-141-01 confirmado. Sin prueba de concurrencia ni Google runtime.
+- HEAD de prueba: 31da2a5520cd7e4e611febaed4fc1e7b95a71f61; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec, intacta. Gate 0/F-33/Beta siguen bloqueados.
+- Próximo: caracterizar el camino HVE de getNextId y auditar el contrato de BackupManager/posible restauración; completar consumidores F33-COMP-05 antes de correcciones productivas.
