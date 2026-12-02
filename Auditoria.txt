@@ -3939,3 +3939,15 @@ GOS-DATA-154 — AUDITORÍA CONTRACTUAL F33-SCH-12 (2026-12-02)
 
 [DATA-154 — precisión de ownership, 2026-12-02]
 La matriz de propiedad y arquitectura de servicios ya definen GOS-Orders como único escritor de Historial_Estados. Se corrige la interpretación previa: el problema pendiente es la ruta de los productores heredados del monolito hacia el propietario y la falta de despliegues/comandos interservicio implementados; no la ausencia de una propuesta de propietario.
+
+
+================================================================================
+GOS-DATA-155 — INVENTARIO F33-COMP-01 / USERS EXTERNO (2026-12-02)
+================================================================================
+- DATA-120/123/124/125/126 caracterizan los consumidores directos: lectura/listado, actualización, eliminación/verificación, creación y cambio de contraseña. DATA-93/94 cubren el uso indirecto de getUserRole en horas extras.
+- CI históricos en matriz: 199/199, 202/202, 203/203, 204/204 y 205/205 SUCCESS.
+- No se identificó otra ruta directa que justifique duplicar caracterizaciones sin nueva evidencia. El encabezado H externo sigue desconocido/reservado.
+- H-101 sigue bloqueando: Users es externo y hay escrituras desde GOS. GOS-Admin será owner de perfiles; GOS-Auth de credenciales. No exportar ni migrar datos reales.
+- Dictamen: consumidores directos caracterizados en harness; F33-COMP-01 global PARCIAL/BLOQUEADO por H-101. H-102-SEC no autoriza RBAC de servidor y es distinto de H-101.
+- Expediente: auditoria_cobertura_F33_COMP01_users_GOS_DATA155_2026-12-02.md.
+================================================================================
