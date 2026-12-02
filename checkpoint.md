@@ -2230,3 +2230,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## Contexto personal — DATA-156 (2026-12-02)
 - contexto_personal_GOS.md incorpora el mapa frontend/API de identidad y las limitaciones de migración.
 - Commit: 2bee396190f2e1de6f74bdd5f90dac9db49a10c7.
+
+
+## GOS-DATA-157 — brechas migración Usuarios/Credenciales (2026-12-02)
+- Expediente: auditoria_gaps_simulacion_migracion_usuarios_GOS_DATA157_2026-12-02.md.
+- Commit: 72939aaaf72e93c480b2210947cd8426a8465692.
+- DATA-43 cubre resolución genérica y rollback sintético; DATA-48 cubre duplicidad/relaciones sectoriales aisladas. Falta simulación específica que separe Usuarios/Credenciales, clasifique hashes legacy, aisle duplicados, preserve compatibilidad UI y pruebe rollback de identidad.
+- Dictamen: se permite preparar test-only aislado con IDs inyectados; no migración real ni cambios de producción.
