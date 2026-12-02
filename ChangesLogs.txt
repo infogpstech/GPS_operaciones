@@ -1385,3 +1385,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Contrato v1, respuesta/error, requestId técnico, timeout e idempotencia documentados; CATALOG separado read-only.
 - Registrados huecos de ownership en Config/OTConfig, Notificaciones, OT/Reception/Files y perfil de login.
 - Sin implementación ni URLs. Próximo DATA-165: reconciliar ownership/acciones contra F-33 y SchemaRegistry.
+
+
+[2026-12-02] — GOS-DATA-165, reconciliación ownership F-33
+- Identificados ocho huecos entre arquitectura de ocho servicios, matriz de propiedad, SchemaRegistry y handlers.
+- Propuestas: Config global/Notificaciones en Admin, OTConfig en Orders, bootstrap por servicio, backup por exports de owners, recepción solicita comandos a Orders, firma metadata Reception/binario Files, Drive config local Files.
+- F-44 portal QR se distingue de sesión/token de usuario y permanece limitado a una orden.
+- Solo auditoría; sin cambios productivos. Próximo DATA-166: pruebas sintéticas de límites de propiedad.

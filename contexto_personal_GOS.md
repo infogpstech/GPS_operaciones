@@ -1539,3 +1539,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Request/response v1, errores estables, requestId técnico, timeouts y reintentos idempotentes definidos como propuesta.
 - Pendientes de ownership: Config/OTConfig/bootstrap, Notificaciones, OT/Reception/Files y perfil en respuesta login.
 - Sin cambios de código/URLs/endpoints/deployments. Próximo DATA-165: reconciliar ownership y acciones con matriz F-33/SchemaRegistry.
+
+
+## GOS-DATA-165 — ownership y acciones (2026-12-02)
+- Auditoría auditoria_huecos_ownership_acciones_F33_GOS_DATA165_2026-12-02.md, ocho huecos H-165-01..08.
+- Propuesta: GOS-Admin posee Config global/Notificaciones/Auditoria/Logs; GOS-Orders posee OTConfig/OT; bootstrap dividido por deployment; backup requiere exports de cada owner y almacenamiento Files; Reception no escribe OT/Ordenes; metadata de firma Reception y binario Files; RootFolderId local a Files.
+- F-44: token QR es capacidad por orden, distinto de sesión/token de usuario; conservarlo solo en Orders para portal limitado.
+- No se modificó código/schema. Próximo DATA-166: pruebas sintéticas de límites de propiedad.

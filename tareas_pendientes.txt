@@ -5317,3 +5317,14 @@ GOS-DATA-164 — DISEÑO LÓGICO SERVICEROUTER (2026-12-02)
 - No se modifican endpoints, URLs, frontend ni Apps Script. Gate 0/F-33/H-101 siguen bloqueados.
 - Siguiente: DATA-165, reconciliar todas las acciones y tablas con la matriz de propiedad/SchemaRegistry y resolver los huecos antes de implementación.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-165 — RECONCILIACIÓN DE OWNERSHIP F-33 (2026-12-02)
+================================================================================
+- Expediente: auditoria_huecos_ownership_acciones_F33_GOS_DATA165_2026-12-02.md.
+- Estado: AUDITORÍA DOCUMENTAL COMPLETADA; decisiones propuestas, aprobación F-33 pendiente.
+- H-165-01..08: Config/OTConfig/Notifications; bootstrap multi-owner y seeds demo; BackupManager cross-owner; Reception escribe OT/Ordenes; firma mezcla metadata/binario; RootFolderId cruza Admin/Files; token QR F-44 es distinto de sesión.
+- Propuesta: Admin dueño de Config global/Notificaciones/Auditoria/Logs; Orders dueño de OTConfig/OT; bootstrap por servicio; Backup por export de cada owner y almacenamiento Files; Reception→Orders por comandos; metadata firma Reception/binario Files; config Drive local Files.
+- Siguiente: DATA-166, pruebas sintéticas de límites de propiedad en bootstrap/backup/recepción. No modificar handlers ni mocks compartidos.
+================================================================================

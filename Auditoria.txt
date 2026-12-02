@@ -4091,3 +4091,19 @@ GOS-DATA-164 — DISEÑO LÓGICO SERVICEROUTER (2026-12-02)
 - Pendientes F-33: Config/OTConfig/bootstrap, Notificaciones, campos OT/Recepción/Firma/Files y proyección de perfil en login.
 - Solo diseño documental; no código, URLs, endpoints, deployments ni migración.
 - Próximo DATA-165: cerrar huecos de ownership/acciones compartidas contra matriz F-33 y SchemaRegistry.
+
+
+================================================================================
+GOS-DATA-165 — HUECOS DE OWNERSHIP Y ACCIONES F-33 (2026-12-02)
+================================================================================
+- Expediente: auditoria_huecos_ownership_acciones_F33_GOS_DATA165_2026-12-02.md.
+- H-165-01: GOS-Config no existe entre los ocho servicios; Config global → Admin, OTConfig → Orders, bootstrap por servicio.
+- H-165-02: GOS-Notifications no existe; Notificaciones/Auditoria/Logs → Admin.
+- H-165-03: initializeSystem actual crea tablas/seeds de múltiples owners; dividir bootstrap y eliminar seeds demo.
+- H-165-04: BackupManager lee diez tablas de varios owners; export por propietario y almacenamiento en Files.
+- H-165-05: saveVehicleReception escribe también Ordenes/Ordenes_Trabajo; Reception debe enviar comandos a Orders.
+- H-165-06: firma binaria en Firmas_Tecnicos; metadata Reception y binario Files.
+- H-165-07: RootFolderId de Files no debe consultarse por cada operación en Config global; config propia Files.
+- H-165-08: token QR F-44 es capacidad limitada por orden, distinto de sesión/token de usuario; mantener en Orders.
+- Solo auditoría estática; no handlers, schema, URLs, datos ni deployments modificados.
+- Próximo DATA-166: pruebas sintéticas de límites de propiedad para bootstrap, backup y recepción, sin producción/mocks compartidos.

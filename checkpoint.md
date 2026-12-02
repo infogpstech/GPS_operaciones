@@ -2491,3 +2491,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Pendientes de F-33: Config/OTConfig/bootstrap, Notificaciones, ownership OT/Reception/Files y firma/evidencia.
 - No se implementó router, endpoints, URLs, Apps Script ni migración. H-101/F-33/Gate 0/Beta siguen bloqueados.
 - Siguiente: DATA-165, reconciliar acciones y tablas contra matriz de propiedad y SchemaRegistry, cerrar decisiones de ownership.
+
+
+## Continuidad — DATA-165 ownership F-33 auditado (2026-12-02)
+- Rama: v1_work. HEAD antes de este commit: 61293fcb3baa160ef482975843e1095aa69432f9. main protegida sin escrituras.
+- DATA-165: expediente auditoria_huecos_ownership_acciones_F33_GOS_DATA165_2026-12-02.md; ocho huecos entre arquitectura, matriz, SchemaRegistry y handlers.
+- Propuestas: Config global/Notificaciones/Auditoria/Logs → Admin; OTConfig/OT → Orders; bootstrap por deployment; backup con export de cada owner y almacenamiento Files; Reception solicita comandos a Orders; metadata firma Reception/binario Files; RootFolderId local a Files.
+- F-44: token QR de portal es capacidad limitada por orden, no sesión/token de usuario; conservar su alcance y privacidad.
+- No se modificó producción, SchemaRegistry, endpoints, URLs ni deployments. F-33 requiere aprobación antes de implementar.
+- Siguiente: DATA-166, pruebas sintéticas de límites de propiedad en bootstrap/backup/recepción, test-only.

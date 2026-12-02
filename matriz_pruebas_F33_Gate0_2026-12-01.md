@@ -696,3 +696,9 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - Diseño lógico documental de router único, ocho servicios GOS y CATALOG read-only.
 - Separación de operaciones Auth/Admin y mapeo preliminar de acciones; pendientes de ownership para Config, Notificaciones, OT/Reception/Files y perfil de login.
 - Sin endpoints ni deployments. No autoriza implementación ni cutover; F-33/H-101 siguen bloqueados.
+
+
+## DATA-165 — huecos de ownership y F-33 (2026-12-02)
+- Se registran ocho huecos: Config/OTConfig/Notifications, bootstrap multi-owner, Backup cross-owner, Reception→Orders, firma metadata/binario, config Drive Files y token QR F-44.
+- Propuesta: Admin para global/Notificaciones, Orders para OTConfig/OT, bootstrap por owner, Files para binarios/backups, Reception coordina con Orders.
+- Token QR F-44 es por orden, no sesión de usuario. Sin cambios productivos; F-33/H-101/Gate 0 bloqueados.
