@@ -4486,3 +4486,33 @@ GOS-DATA-131 — PRUEBA RUNTIME DE CREATE OT CON CONFIGURACIÓN REORDENADA (2026
 - Solo FakeSpreadsheet; handleUpdateOrderStatus sustituido localmente; sin producción ni mocks compartidos. Relación F33-COMP-05.
 - Estado: PRUEBA PREPARADA; CI PENDIENTE.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-131 — CERRADA: CREATE OT Y CONFIGURACIÓN REORDENADA (2026-12-02)
+================================================================================
+- CI 46872650126 SUCCESS: 210/210 PASS, 0 FAIL, 0 skipped.
+- Code Review manual y comparación aprobados; solo FakeSpreadsheet, sin cambios productivos ni mocks compartidos.
+- F33-COMP-05 caracterizado para handleCreateOT; no se corrigió el consumidor.
+
+================================================================================
+CONTINUIDAD DOCUMENTAL OBLIGATORIA — REVALIDACIÓN ANTES DE CAMBIOS FUNCIONALES
+================================================================================
+La sesión consultó Instrucciones.md completa, README.MD completo y pruebas_beta.md completo; checkpoint.md y tareas_pendientes.txt se revisaron en sus secciones recientes. Queda pendiente completar la lectura integral requerida por Instrucciones.md § Protocolo obligatorio de lectura documental:
+1. checkpoint.md completo.
+2. plan_de_trabajo_gos.md completo.
+3. tareas_pendientes.txt completo.
+4. Auditoria.txt completo.
+5. Instrucciones.txt completo.
+6. arquitectura_estructura_GOS.md completo.
+7. ChangesLogs.txt completo o desde el último checkpoint hacia atrás cubriendo todos los cambios posteriores y los relacionados.
+8. Expedientes técnicos/investigaciones relevantes y plantilla_investigacion_implementacion.md.
+No declarar cumplido lo que no se haya leído. Registrar documentos efectivamente inspeccionados y contradicciones en el siguiente checkpoint.
+
+Estado de liberación:
+- Gate 0/F-33 BLOQUEADO; D96 y decisiones de ownership/SchemaRegistry/relaciones/migración aún sin aprobación.
+- H-101 (Users externo/propiedad de usuarios) continúa bloqueando migración y cambios productivos.
+- BETA-GOS-001..009 PENDIENTES; no ejecutar Apps Script Beta ni desplegar servicios sin destino aislado, autorización y puertas de salida aprobadas.
+- F33-COMP-01 queda parcialmente caracterizado; COMP-02..05 tienen caracterizaciones de consumidores concretos, no cobertura total ni corrección. COMP-06 agregado para Reporte_Horas_Extras.
+- Próxima prioridad: completar lectura documental integral; después reconciliar la matriz de consumidores y los hallazgos H-101/H-102 contra la normativa vigente y seguir test-first con brechas restantes. No iniciar implementación funcional mientras Gate 0/F-33 siga bloqueado.
+================================================================================

@@ -371,3 +371,13 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - F33-COMP-05: test mock de handleCreateOT con Clave/Valor de Configuracion canónicos e invertidos.
 - Caracteriza lectura del default 1000 y append de contador duplicado cuando el contador real 2400 está en columnas reordenadas.
 - Estado: CI pendiente.
+
+
+## Cierre de evidencia — DATA-131 (2026-12-02)
+- F33-COMP-05: CI 46872650126 SUCCESS, 210/210 PASS; Code Review y comparación aprobados.
+- handleCreateOT caracterizado con Configuracion canónica/reordenada; no corregido.
+
+## Estado general de compatibilidad (2026-12-02)
+- DATA-116/129 caracterizan lectores de Historial_Estados; DATA-119 caracteriza vínculo OI–OT; DATA-117/121 firmas; DATA-118/127/128 técnicos; DATA-120/123/124/125/126 Users; DATA-122/131 Configuracion OT; DATA-130 Reporte_Horas_Extras.
+- Todas estas pruebas son evidencia mock, no certificación de Apps Script real ni cierre integral de F-33.
+- F33-COMP-01 parcial; F33-COMP-02..05 caracterizados en consumidores concretos; F33-COMP-06 añadido. Faltan auditoría integral de todos los consumidores, contratos aprobados y migración.
