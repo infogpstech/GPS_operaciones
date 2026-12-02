@@ -1401,3 +1401,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## GOS-DATA-149 — prueba preparada
 - Complementa DATA-129: checkAndUpdateJobDelays lee historial por posición y, al marcar retraso, también escribe por appendRow fijo.
 - Orden queda Trabajo retrasado; evento se desplaza con headers reordenados. CI pendiente.
+
+
+## GOS-DATA-150 — prueba preparada
+- handleLunchAndRescheduling cambia el horario de la orden, pero appendRow del evento Historial_Estados usa posiciones fijas.
+- Test usa un único técnico para aislar la rama de reajuste; horario cambia a 13:00–13:30 y el evento se desplaza con headers reordenados.
+- CI pendiente, test-only.

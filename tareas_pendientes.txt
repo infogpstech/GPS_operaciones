@@ -5052,3 +5052,16 @@ GOS-DATA-149 — ESCRITURA DE EVENTO DE RETRASO EN HISTORIAL_ESTADOS (2026-12-02
 - Restricciones: test-only; sin producción/mocks compartidos/recursos reales. Gate 0/F-33/Beta bloqueados.
 - Próximo: CI/Review; después handleLunchAndRescheduling y reassignNextJob.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-150 — ESCRITURA DE HISTORIAL EN COMPENSACIÓN DE ALMUERZO (2026-12-02)
+================================================================================
+- Objetivo: caracterizar la rama de handleLunchAndRescheduling que reajusta horario sin técnico alterno.
+- Alcance: dos órdenes sintéticas, un técnico, fin de trabajo 12:00, duración 30 minutos; verificar horario y evento por encabezado.
+- Test: tests/gos/data150-lunch-rescheduling-history-header-reorder-runtime.test.js.
+- Hallazgo H-150-01: el horario se actualiza, pero Historial_Estados se escribe por appendRow posicional.
+- Estado: AUDITORÍA COMPLETADA; PRUEBA PREPARADA; CI PENDIENTE.
+- Restricciones: test-only, sin producción/mocks compartidos/recursos reales. Gate 0/F-33/Beta bloqueados.
+- Próximo: CI/Review; después rama de reasignación alternativa y handleReassignNextJob.
+================================================================================

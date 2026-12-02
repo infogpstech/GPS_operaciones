@@ -575,3 +575,8 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## Evidencia de caracterización — DATA-149 (2026-12-02)
 - F33-COMP-03: prueba de escritura de evento Trabajo retrasado desde checkAndUpdateJobDelays con Historial_Estados canónica/reordenada.
 - Complementa DATA-129; el evento se desplaza por appendRow posicional. CI pendiente.
+
+
+## Evidencia de caracterización — DATA-150 (2026-12-02)
+- F33-COMP-03: prueba de handleLunchAndRescheduling sin técnico alterno; horario se reajusta y evento Historial_Estados usa appendRow posicional.
+- Headers reordenados desplazan los campos; CI pendiente.

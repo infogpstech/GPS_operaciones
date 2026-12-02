@@ -3842,3 +3842,13 @@ GOS-DATA-149 — ESCRITURA HISTORIAL_ESTADOS DESDE CHECKANDUPDATEJOBDELAYS (2026
 - H-149-01: lectura y escritura posicionales combinadas alteran evento/fallback con historial reordenado. CI pendiente.
 - Solo test/documentación; sin producción/mocks compartidos/recursos reales. Gate 0/F-33/Beta bloqueados.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-150 — ESCRITURA HISTORIAL_ESTADOS DESDE LUNCHANDRESCHEDULING (2026-12-02)
+================================================================================
+- Se caracteriza la rama de compensación de almuerzo que reajusta una orden cuando no hay técnico alterno.
+- Ordenes se actualiza por encabezado; evento Historial_Estados se agrega por appendRow posicional.
+- H-150-01: evento desplazado con headers reordenados aunque el horario cambie correctamente a 13:00–13:30.
+- Test-only; CI pendiente, sin producción/mocks compartidos/recursos reales. Gate 0/F-33/Beta bloqueados.
+================================================================================

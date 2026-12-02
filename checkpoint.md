@@ -2031,3 +2031,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Orden sintética pasa a Trabajo retrasado en ambos layouts; Historial_Estados recibe el evento correctamente solo en canónico.
 - Test-only; CI pendiente; sin producción/mocks compartidos.
 - Próximo: CI/Review; después caracterizar handleLunchAndRescheduling y reassignNextJob como escritores restantes. Gate 0/F-33/Beta bloqueados.
+
+
+## GOS-DATA-150 — checkpoint inicial y prueba preparada (2026-12-02)
+- HEAD base: af7685c56303b9b68237c12ae088c06ea177c3e4; rama v1_work; main intacta.
+- DATA-147/148 CI 46912801966 SUCCESS: 232/232 PASS. DATA-149 CI pendiente.
+- Se caracteriza la rama sin técnico alterno de handleLunchAndRescheduling: reajusta una orden posterior tras almuerzo y agrega Historial_Estados posicionalmente.
+- Nuevo test: tests/gos/data150-lunch-rescheduling-history-header-reorder-runtime.test.js. Nuevo expediente: auditoria_lunch_rescheduling_history_header_GOS_DATA150_2026-12-02.md.
+- Test-only; CI pendiente; sin producción ni mocks compartidos.
+- Próximo: CI/Review; después probar rama con técnico alterno y handleReassignNextJob. Gate 0/F-33/Beta bloqueados.

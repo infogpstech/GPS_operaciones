@@ -1260,3 +1260,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-149, retrasos e historial
 - Añadida prueba de checkAndUpdateJobDelays para persistencia de evento Trabajo retrasado con Historial_Estados reordenada.
 - Orden se marca retrasada, pero el evento queda desplazado por appendRow posicional. Sin cambios productivos/mocks compartidos. CI pendiente.
+
+
+[2026-12-02] — GOS-DATA-150, compensación de almuerzo
+- Añadida prueba de reajuste de horario y escritura Historial_Estados con headers canónicos/reordenados.
+- Horario cambia correctamente; evento se desplaza por appendRow posicional. Sin cambios productivos/mocks compartidos. CI pendiente.
