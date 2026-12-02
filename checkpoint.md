@@ -2099,3 +2099,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Normativa leída completa: Instrucciones.md (510 líneas). README.MD, tareas_pendientes.txt, checkpoint.md, Auditoria.txt, plan_de_trabajo_gos.md, Instrucciones.txt, arquitectura_estructura_GOS.md, ChangesLogs.txt, pruebas_beta.md y documentos específicos se consultaron para continuidad; queda pendiente terminar lectura integral de los documentos extensos según protocolo.
 - Siguiente etapa: DATA-154, revisión documental/contractual de F33-SCH-12 para Historial_Estados y su coherencia con SchemaRegistry, propuesta DATA-42 y caracterización DATA-98. No implementar ni migrar hasta aprobar ID propio, FK OI/OT, idempotencia, transiciones y ownership.
 - Restricciones vigentes: v1_work exclusivamente; sin producción, datos reales, GPSpedia/CATALOG ni despliegues; Gate 0/F-33/Beta siguen bloqueados.
+
+
+## GOS-DATA-154 — inicio registrado (2026-12-02)
+- Se registró DATA-153 como consolidación documental cerrada en tareas_pendientes.txt mediante commit f2bd91a163f8e411213045d90ca4539b0aa0945d.
+- DATA-154 queda abierta para revisar F33-SCH-12 y reconciliar Historial_Estados con SchemaRegistry, DATA-42, DATA-98 y DATA-153; sin cambios de código ni aprobación implícita de decisiones.
+- Este checkpoint se actualiza después del commit de tareas para conservar su SHA y el punto exacto de continuidad.
