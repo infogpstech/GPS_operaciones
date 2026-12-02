@@ -72,3 +72,31 @@ Reunir las decisiones que bloquean cualquier corrección productiva de OT, OI, r
 - Gate 0/F-33 permanece BLOQUEADO. Beta no se ejecuta.
 
 **Siguiente actividad:** DATA-83 — preparar SchemaRegistry preliminar de 28 tablas usando el catálogo existente, sin migrar ni escribir en Google Sheets.
+
+## Addendum DATA-96 — decisiones de contrato para locks, agenda y horas extras (2026-12-02)
+
+Todas las decisiones siguientes permanecen **PENDIENTES DE APROBACIÓN**. Las recomendaciones son propuestas; no autorizan cambios productivos.
+
+| ID | Decisión | Evidencia | Opciones | Propuesta técnica para revisión | Estado |
+|---|---|---|---|---|---|
+| D96-01 | Fuente canónica de sector | DATA-84/88/89: lockSlot usa Usuarios local; getUserSector/updateUserSector usan Usuarios_Sectores | Usuarios local / Usuarios_Sectores / Tecnicos | Una única relación aprobada en Usuarios_Sectores; lockSlot debe consumir el mismo resolver que getUserSector. No mantener una segunda hoja sin owner | Pendiente |
+| D96-02 | Propiedad y esquema de bloqueos | DATA-84/85: Usuarios no registrada; Ordenes sin headers puede devolver success sin fila estructurada | Locks dentro de Ordenes / entidad separada / tabla auxiliar existente | Definir owner y esquema antes de escribir; no crear una tabla nueva hasta revisar las 28 tablas y 4 candidatas del SchemaRegistry | Pendiente |
+| D96-03 | Alcance de colisión | DATA-87/88: lockSlot bloquea por fecha/hora/sector y permite mismo horario entre sectores | Global / por sector | Confirmar regla operativa: capacidad global o cupo independiente por sector. Mantener el comportamiento actual solo como caracterización | Pendiente |
+| D96-04 | Ownership de unlockSlot | DATA-86: unlockSlot elimina todos los locks por fecha/hora, incluso de otros usuarios/sectores | Fecha/hora / lockId / lockId+usuario+sector | Liberar exclusivamente el lock creado por la operación/usuario, usando ID estable y sector si la regla aprobada lo requiere | Pendiente |
+| D96-05 | TTL y recuperación | DATA-87; auditorías LOCK_TS | Cinco minutos / otro TTL; cleanup bajo demanda / tarea programada | Mantener 5 min solo si se confirma; definir tratamiento explícito para LOCK_TS inválido/ausente. No crear triggers sin inventario live | Pendiente |
+| D96-06 | Esquema ausente | DATA-85 | Crear hoja vacía y continuar / error fail-closed / bootstrap explícito | Validar headers obligatorios; no responder success si no se pudo persistir una fila estructurada. Bootstrap debe ser comando separado | Pendiente |
+| D96-07 | Efectos secundarios de getOrders | DATA-89/90 | Consulta mutadora / QUERY pura + COMMAND de mantenimiento | Separar lectura de expiración y detección de retrasos; definir invocación programada solo después de inventariar triggers y aprobar owner | Pendiente |
+| D96-08 | Consistencia del reporte mensual | DATA-91 | Insertar solo si no existe el mes / upsert por mes+técnico / reconstrucción completa | Upsert por clave única (Mes,Técnico) o reconstrucción transaccionalmente reconciliable; la respuesta y el reporte persistido deben coincidir | Pendiente |
+| D96-09 | Fallo de persistencia del reporte | DATA-94 | Devolver success / error / partial | Propagar error o resultado partial cuando no se persista; no ocultar el fallo detrás de success | Pendiente |
+| D96-10 | Fuente de verdad de horas extras | DATA-91/94 | Reporte persistido / historial como fuente y reporte derivado / snapshot versionado | Definir si Reporte_Horas_Extras es caché regenerable o dato oficial; registrar versión/fecha de cálculo si es snapshot | Pendiente |
+| D96-11 | Visibilidad por rol | DATA-92/93 | Mantener comportamiento probado / redefinir matriz de roles | Mantener como evidencia el filtro Jefe por sector, Admin/Desarrollador global y Técnico denegado; no ampliar ni rediseñar política en esta etapa | Pendiente |
+| D96-12 | Idempotencia y auditoría | DATA-84..94 | Operaciones sin clave / operationId y registro de resultado | Definir clave de operación para reintentos de lock/unlock y persistencia de reportes, sin deduplicar por nombre/fecha/hora solamente | Pendiente |
+
+### Secuencia propuesta (no autorizada)
+1. Aprobar D96-01 a D96-06 (modelo de locks, ownership, scope, TTL y error de esquema).
+2. Aprobar D96-07 (separación QUERY/COMMAND y owner de mantenimiento).
+3. Aprobar D96-08 a D96-10 (persistencia, caché y errores de horas extras).
+4. Reconciliar roles/visibilidad con Instrucciones.md y decisiones existentes D82-13; no añadir RBAC de servidor.
+5. Actualizar SchemaRegistry, contratos y matriz; luego diseñar migración reversible y pruebas de aceptación.
+
+**Estado general:** DATA-96 documenta decisiones; ninguna queda aprobada. Gate 0/F-33 y Beta siguen bloqueados.

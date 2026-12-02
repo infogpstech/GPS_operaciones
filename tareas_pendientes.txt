@@ -3933,3 +3933,9 @@ CI 46777049585 SUCCESS: 173/173 PASS, 0 FAIL, 0 skipped. DATA-94 test 85 PASS. a
 GOS-DATA-95 — CONSOLIDACIÓN DOCUMENTAL COMPLETADA
 ================================================================================
 Matriz F-33 actualizada con DATA-84..94, CI 162/162 a 173/173. Total DATA-61..80 + DATA-84..94: 32 casos nuevos; suite global 173/173 PASS. Hallazgos: ciclo lock/unlock asimétrico, Usuarios local no registrada, expiración bajo demanda, getOrders muta estado/historial/notificaciones, getOvertimeReport presenta caché mensual incompleta, filtro Jefe, Admin global, denegación Técnico y error de persistencia absorbido. Sin cambios productivos. Siguiente: paquete de decisiones de contrato; Gate 0/F-33 permanece bloqueado.
+
+
+================================================================================
+GOS-DATA-96 — PAQUETE DE DECISIONES DE CONTRATO (2026-12-02)
+================================================================================
+Addendum D96-01..D96-12 incorporado al paquete DATA-82 para locks, agenda y horas extras. Todas las decisiones siguen PENDIENTES DE APROBACIÓN. No se modifican handlers, SchemaRegistry contractual ni mocks; Gate 0/F-33 y Beta bloqueados.

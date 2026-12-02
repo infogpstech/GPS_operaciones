@@ -1083,3 +1083,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Matriz F-33 actualizada con DATA-84..94, CI 162/162 a 173/173 y síntesis de hallazgos de locks, getOrders y getOvertimeReport.
 - Total DATA-61..80 + DATA-84..94: 32 casos nuevos de caracterización; suite global 173/173 PASS.
 - Siguiente: paquete de decisiones de contrato para lock/agenda, consultas mutadoras y reporte de horas extras; no implementar sin aprobación. Gate 0/F-33 sigue bloqueado.
+
+
+## GOS-DATA-96 — paquete de decisiones de locks/agenda y horas extras
+- Addendum agregado a paquete_decisiones_contrato_GOS_DATA82_2026-12-01.md: D96-01..D96-12, todas pendientes de aprobación.
+- Cubre fuente de sector, owner/esquema de locks, scope, ownership de unlock, TTL, headers ausentes, query/command, consistencia mensual, errores de persistencia, fuente de horas extras, visibilidad e idempotencia.
+- No se modificó producción ni mocks. Gate 0/F-33 y Beta siguen bloqueados.
+- Siguiente: completar registro de DATA-95/96 y preparar lista breve de aprobaciones requeridas; no implementar decisiones no aprobadas.

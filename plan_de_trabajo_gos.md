@@ -697,3 +697,9 @@ Añadir/ejecutar tests aislados con mocks de SpreadsheetApp, DriveApp, LockServi
 ## Actualización 2026-12-01 — DATA-83/84
 - SchemaRegistry preliminar revisado: 28 tablas actuales, 4 candidatas; Usuarios local es recurso auxiliar no registrado referenciado por lockSlot.
 - DATA-84 caracteriza el efecto de lockSlot: creación de Usuarios y fallback de sector. Sin RBAC servidor ni cambios productivos.
+
+
+## Actualización 2026-12-02 — DATA-95/96
+- DATA-95 consolida DATA-84..94 en matriz F-33; suite global 173/173 PASS.
+- DATA-96 agrega 12 decisiones contractuales pendientes sobre locks, agenda, query/command y horas extras. Ninguna aprobada ni implementada.
+- Siguiente: completar auditoría/changelog y solicitar aprobación explícita antes de modificar handlers/esquema. Gate 0/F-33 y Beta siguen bloqueados.
