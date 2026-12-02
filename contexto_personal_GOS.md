@@ -1328,3 +1328,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Complementa DATA-137 (orden de columnas del historial) y DATA-138 (helper getNextId aislado).
 - Test-only; CI pendiente, sin producción ni mocks compartidos.
 - Próximo: CI y auditoría BackupManager/recuperación.
+
+
+## GOS-DATA-142 — R1
+- CI inicial falló solo por esperar 3 filas; dos asignaciones especiales crean dos contadores HVE desplazados, por eso son 4 filas incluyendo encabezado y LastTechnicianIndex.
+- Ajustada la expectativa 3→4; se mantienen asserts de IDs repetidos y rotación. CI R1 pendiente.

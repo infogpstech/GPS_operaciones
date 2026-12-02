@@ -4901,3 +4901,13 @@ GOS-DATA-142 — CONSUMIDOR HVE DE GETNEXTID (2026-12-02)
 - Restricciones: test-only, sin producción/mocks compartidos/recursos reales. Gate 0/F-33/Beta bloqueados.
 - Próximo: CI y revisión; después auditar BackupManager y recuperación/round-trip.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-142-R1 — AJUSTE DE EXPECTATIVA TRAS CI (2026-12-02)
+================================================================================
+- CI inicial 46910319024: 226/227 PASS; única falla por cantidad de filas Configuracion esperada 3, real 4.
+- Causa: cada llamada especial agrega otro Counter_HVE malformado; el test debe esperar encabezado + LastTechnicianIndex + dos filas Counter_HVE.
+- Corregida solo la expectativa getLastRow 3→4; se conservan las aserciones de IDs repetidos y rotación.
+- Estado: CI R1 PENDIENTE; DATA-142 no se cierra hasta CI y revisión.
+================================================================================

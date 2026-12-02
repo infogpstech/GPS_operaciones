@@ -64,7 +64,7 @@ test('DATA-142: special-travel HVE ID generation inherits Configuracion header-o
   assert.equal(reordered.history.rows[2][0], reordered.history.rows[1][0]);
   assert.equal(reordered.orders.rows[1][3], 'Ana');
   assert.equal(reordered.orders.rows[2][3], 'Beto');
-  assert.equal(reordered.config.getLastRow(), 3);
+  assert.equal(reordered.config.getLastRow(), 4);
   assert.equal(reordered.config.rows[1][2], 1);
   assert.equal(reordered.config.rows[1][0], 'Sistema');
 });

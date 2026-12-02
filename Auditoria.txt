@@ -3711,3 +3711,12 @@ GOS-DATA-142 — AUDITORÍA DE ID HVE CON CONFIGURACION REORDENADA (2026-12-02)
 - Test previsto: dos órdenes especiales sintéticas, dos técnicos, Configuracion canónica/reordenada; verificar selección y persistencia de IDs.
 - Sin cambios productivos ni mocks compartidos. CI pendiente; Gate 0/F-33/Beta bloqueados.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-142 — R1: AJUSTE DE EXPECTATIVA TRAS CI (2026-12-02)
+================================================================================
+- CI inicial 46910319024 falló 226/227: una aserción esperaba 3 filas en Configuracion reordenada, pero la ejecución de dos asignaciones especiales agrega dos filas Counter_HVE malformadas además de encabezado y LastTechnicianIndex (4 filas).
+- La evidencia confirma el comportamiento investigado; la expectativa del test no contaba el segundo append. Se ajusta únicamente 3→4, sin debilitar la detección de ID repetido ni modificar producción.
+- CI R1 pendiente; mantener DATA-142 abierta hasta resultado y revisión.
+================================================================================

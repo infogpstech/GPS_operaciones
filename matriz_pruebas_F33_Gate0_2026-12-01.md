@@ -507,3 +507,8 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## Evidencia de caracterización — DATA-142 (2026-12-02)
 - F33-COMP-05/F33-SCH-03: prueba de getNextId("HVE") desde handleAutoAssignTechnical con viajes especiales sintéticos.
 - Compara secuencia HVE con Configuracion canónica/reordenada; CI pendiente. Complementa DATA-137/138.
+
+
+## DATA-142-R1 — ajuste de prueba (2026-12-02)
+- CI inicial 46910319024: 226/227; fallo por expectativa de filas incorrecta, no por resultado funcional.
+- Dos llamadas HVE agregan dos contadores desplazados; se ajusta getLastRow de 3 a 4. CI R1 pendiente.

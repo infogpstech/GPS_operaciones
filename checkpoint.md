@@ -1918,3 +1918,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Nuevo expediente: auditoria_special_travel_getnextid_config_GOS_DATA142_2026-12-02.md.
 - Solo test/documentación; sin producción ni mocks compartidos. CI pendiente; no declarar cerrada antes de resultado y Code Review.
 - Siguiente: CI; después auditar BackupManager y posible restauración/round-trip, continuar inventario F33-COMP-05 y mantener Gate 0/F-33/Beta bloqueados.
+
+
+## GOS-DATA-142 — R1 tras CI inicial (2026-12-02)
+- CI 46910319024: FAILURE, 226/227 PASS; única falla: esperaba 3 filas en Configuracion reordenada, resultado real 4 por dos append de Counter_HVE.
+- Reauditado el flujo: cada llamada especial vuelve a agregar una fila malformada al no reconocer el contador anterior. Se ajustó solo getLastRow 3→4; aserciones de IDs repetidos, rotación Ana→Beto y escrituras se conservan.
+- Commit R1 en preparación; no se modifica producción ni mocks compartidos. CI R1 pendiente.
+- Próximo: validar R1 y, en paralelo, continuar auditoría independiente BackupManager/recuperación.

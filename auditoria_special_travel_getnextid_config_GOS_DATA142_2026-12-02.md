@@ -37,3 +37,8 @@ No prueba concurrencia real, integridad de datos Google, esquema final de IDs ni
 ## 6. Criterios
 
 CI SUCCESS, revisión manual, comparación del diff y confirmación de alcance test-only. Si CI detecta fallos, corregir únicamente la prueba tras identificar la causa; no debilitar las aserciones ni alterar producción.
+
+
+## 7. Revisión R1
+
+CI inicial 46910319024 falló 226/227 por una expectativa incorrecta de cantidad de filas: dos llamadas especiales agregan dos filas Counter_HVE desplazadas, además de encabezado y LastTechnicianIndex. Se ajustó exclusivamente la aserción de getLastRow de 3 a 4. Las aserciones de IDs repetidos, selección Ana/Beto y persistencia de órdenes se mantienen. CI R1 y revisión final pendientes.
