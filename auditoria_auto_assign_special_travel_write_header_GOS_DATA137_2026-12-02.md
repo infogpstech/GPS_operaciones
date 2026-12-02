@@ -51,3 +51,8 @@ Archivos revisados: services/gos/gos-core.js, DATA-136, DATA-127 y DATA-128, har
 ## 7. Prueba preparada
 
 Se añadió tests/gos/data137-special-travel-assignment-write-header-runtime.test.js. Ejecuta handleAutoAssignTechnical con datos sintéticos y FakeSpreadsheet, compara HVE canónica y reordenada y valida los seis campos por nombre de encabezado. El escenario reordenado documenta el desplazamiento actual. No modifica producción ni mocks compartidos; CI pendiente.
+
+
+## 8. Cierre de verificación
+
+CI 46895805571 SUCCESS (job 143511734992). Code Review manual y comparación aprobados. El test canónico valida los seis campos HVE; el reordenado confirma desplazamiento por appendRow posicional y conserva la asignación de la orden. H-137-01 confirmado; la prueba caracteriza, no corrige producción. DATA-137 queda IMPLEMENTADA (validación local); F-33/Gate 0/Beta continúan bloqueados.

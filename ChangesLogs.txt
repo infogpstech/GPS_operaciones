@@ -1109,3 +1109,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Añadido test test-only para la escritura de Historial_Viajes_Especiales desde handleAutoAssignTechnical.
 - Compara seis campos por encabezado canónico/reordenado y caracteriza la escritura posicional.
 - CI pendiente; sin cambios productivos ni mocks compartidos.
+
+
+[2026-12-02] — Cierre GOS-DATA-137
+- CI 46895805571 SUCCESS; Code Review y comparación aprobados.
+- Caracterizado el desplazamiento de los seis campos HVE cuando el historial está reordenado; el handler sigue asignando la orden.
+- Correctivo productivo pendiente de puerta F-33/plan de migración; no se modificó producción ni mocks compartidos.

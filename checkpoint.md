@@ -1775,3 +1775,14 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Solo test nuevo y documentación; sin producción ni mocks compartidos. CI pendiente.
 - Respaldos previos de los registros y auditoría DATA-137 conservados en el commit de auditoría ee36221c3e7e00dc9912ebb89a1f350dd0b0cfb2.
 - Próximo: ejecutar CI, revisar diff y test; si CI detecta fallo, corregir test/harness dentro del alcance; no liberar Gate 0/F-33.
+
+
+## GOS-DATA-137 — cierre (2026-12-02)
+- Commit de prueba: c4168752b674ef4fba6a70684892286eb90ac742.
+- CI 46895805571 SUCCESS; job 143511734992 `static-audit`, todos los pasos SUCCESS.
+- Code Review manual y comparación aprobados: test-only y documentación; sin producción ni mocks compartidos.
+- Resultado: layout canónico conserva ID/Fecha/Técnico/Tipo Viaje/Destino/OrdenID; layout reordenado desplaza ID, Fecha, Técnico, Tipo Viaje y OrdenID por appendRow posicional. La asignación de la orden a Ana se mantiene.
+- DATA-137: IMPLEMENTADA (caracterización local). H-137-01 confirmado; corrección productiva queda pendiente de autorización por F-33/plan de migración.
+- HEAD de prueba: c4168752b674ef4fba6a70684892286eb90ac742; main sigue be1d051e85f2eb296171e88a5b08a6b9144b5dec, intacta. Protección GitHub reportada false para ambas ramas; H-90 pendiente.
+- Gate 0/F-33/Beta continúan bloqueados; H-101 permanece vigente.
+- Próximo: continuar revalidación de consumidores F33-COMP-05, especialmente lecturas/escrituras de Configuracion restantes; completar lectura documental integral del protocolo antes de cambios de implementación.

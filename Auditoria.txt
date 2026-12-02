@@ -3557,3 +3557,14 @@ GOS-DATA-137 — PRUEBA RUNTIME DE CARACTERIZACIÓN (2026-12-02)
 - Caso canónico verifica los seis campos por encabezado; caso reordenado caracteriza el desplazamiento provocado por appendRow posicional, manteniendo asignación de la orden a Ana.
 - FakeSpreadsheet y datos sintéticos; no modifica producción ni mocks compartidos. CI pendiente.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-137 — CIERRE DE CARACTERIZACIÓN (2026-12-02)
+================================================================================
+- CI 46895805571 SUCCESS; job 143511734992 static-audit SUCCESS; todos los pasos completados.
+- Code Review manual y comparación aprobados: un test nuevo y documentación/registros; sin código productivo ni mocks compartidos.
+- El caso canónico conserva los seis campos HVE; con encabezados reordenados, appendRow desplaza ID/Fecha/Técnico/Tipo Viaje/OrdenID. La orden se asigna correctamente a Ana.
+- H-137-01 queda CONFIRMADO como correctivo pendiente; DATA-137 queda IMPLEMENTADA (caracterización local), no corregida en producción.
+- Gate 0/F-33/Beta siguen bloqueados.
+================================================================================

@@ -4749,3 +4749,13 @@ GOS-DATA-137 — PRUEBA RUNTIME PREPARADA (2026-12-02)
 - Canónico: valida seis campos del historial por encabezado. Reordenado: caracteriza el desplazamiento de appendRow fijo; la orden sigue asignándose a Ana.
 - Solo test/documentación; CI pendiente. Sin cambios productivos ni mocks compartidos.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-137 — CERRADA COMO CARACTERIZACIÓN (2026-12-02)
+================================================================================
+- CI 46895805571 SUCCESS; Code Review y comparación aprobados.
+- Test canónico/reordenado confirma H-137-01: appendRow desplaza campos HVE cuando cambia el orden de columnas; asignación de la orden sigue funcionando.
+- Estado: IMPLEMENTADA (caracterización local); correctivo productivo pendiente por F-33/plan de migración. No tocar producción ni liberar Gate 0/Beta.
+- Próximo: revalidar consumidores F33-COMP-05, en especial Configuracion; completar lectura documental integral obligatoria.
+================================================================================
