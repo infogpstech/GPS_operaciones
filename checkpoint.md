@@ -2118,3 +2118,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Auditoria.txt incorpora cierre DATA-153 y hallazgos H-154-01..06 de DATA-154.
 - Commit: 152528ee063ac0c4973f087475610514bb6709ce.
 - Estado DATA-154: documental, sin cambios de código; F33-SCH-12 bloqueado hasta aprobar contrato de identidad, idempotencia, OI/OT y ownership.
+
+
+## Matriz F-33 — actualización DATA-153/154 (2026-12-02)
+- matriz_pruebas_F33_Gate0_2026-12-01.md incorpora el cierre de DATA-153 y la revisión contractual DATA-154.
+- Commit: 585147852ac20e356bdb48f4a1e3d3aa3335295a.
+- F33-SCH-12 sigue bloqueado; las decisiones abiertas se conservan como pendientes, no como contrato aprobado.
