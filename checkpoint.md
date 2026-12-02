@@ -2274,3 +2274,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## Matriz F-33 — DATA-158 (2026-12-02)
 - La matriz registra resultado local 7/7, R1, ausencia de workflow runs y suite completo pendiente.
 - Commit: 11c3e11b220ed928b38ee9422d13be945da454b6.
+
+
+## Auditoria.txt — DATA-158 (2026-12-02)
+- Auditoria.txt registra el test sintético, resultado local 7/7 y límites de CI/entorno.
+- Commit: 9380dabab0e826f9d7610271e0a453208de3e187.
