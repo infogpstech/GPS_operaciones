@@ -890,3 +890,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-123 prueba de actualización de Users
 - Añadida caracterización mock de handleUpdateUser: escritura de campos por columnas físicas B:G cuando Users cambia de orden.
 - Solo FakeSpreadsheet externo; sin escritura a GPSpedia, cambios productivos ni mocks compartidos. CI pendiente.
+
+
+[2026-12-02] — GOS-DATA-123 validación de CI y Code Review
+- Workflow GOS static audit 46870414828 SUCCESS: 202/202 PASS, 0 FAIL, 0 skipped.
+- Revisión manual y comparación aprobadas; updateUser caracterizado con Users sintética, sin producción.
+
+[2026-12-02] — GOS-DATA-124 prueba de delete/verify Users
+- Añadida caracterización mock de handleDeleteUser/handleVerifyPassword ante username/password reordenados.
+- Solo FakeSpreadsheet externo y helpers aislados; sin escrituras GPSpedia ni cambios productivos. CI pendiente.

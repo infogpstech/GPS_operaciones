@@ -2834,3 +2834,34 @@ Respaldos íntegros previos a edición:
 - tareas_pendientes.txt: 9f2ad91e59e45810204fec461c3d003801a5771b
 El expediente y test DATA-123 son nuevos.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-123 — CIERRE DE CARACTERIZACIÓN F33-COMP-01 (2026-12-02)
+================================================================================
+- CI GOS static audit run 46870414828: SUCCESS; 202 pruebas, 202 PASS, 0 FAIL, 0 skipped.
+- Code Review manual: el test usa Users externo sintético, sustituye helpers fuera del alcance y verifica escrituras B:G canónicas/reordenadas; no modifica producción ni mocks compartidos.
+- Comparación con respaldo: cambios documentales append-only; test/expediente nuevos. Sin diferencias fuera del alcance.
+- H-F33-COMP-01 amplía su caracterización a escritura de actualización; no se modifica Users ni se escribe en GPSpedia real.
+
+================================================================================
+GOS-DATA-124 — AUDITORÍA INICIAL: ELIMINACIÓN/VERIFICACIÓN DE USERS USA B/C FIJAS (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; PRUEBA RUNTIME TEST-ONLY PREPARADA.
+Hallazgo H-F33-COMP-01-DELETE:
+- Archivo: services/gos/gos-core.js, funciones handleDeleteUser y handleVerifyPassword.
+- Ambas localizan username mediante data[i][1]; handleVerifyPassword toma password de data[i][2]. La eliminación busca username en B y borra la fila completa.
+- Al reordenar privilegios/username/password, la verificación no encuentra la cuenta y la eliminación devuelve usuario no encontrado; no existe resolución por encabezados.
+- Dependencias: Users externo, getUserRole y handleGetUserSector para la ruta de eliminación; el test sustituye esos helpers y verifyPassword para aislar la lectura posicional.
+- Riesgo: rechazo de cuentas válidas y eliminación ineficaz; H-101 prohíbe migrar o escribir en GPSpedia.
+- Alcance: test mock sobre Users sintética; canónico frente a reordenado; sin datos reales, sin producción, sin mocks compartidos ni despliegue.
+- Criterios: canónico verifica y elimina; reordenado no localiza username y reproduce ambos fallos.
+Respaldos íntegros previos a edición:
+- Auditoria.txt: 7efd4c4ac02bf927fa88942fc8c375253aadc681
+- ChangesLogs.txt: 26b16f387b4c763af6d8aa2775c949c8c0e009a7
+- checkpoint.md: 5e8a0d59ee3bcdee30ea158d477c5761d1499dbe
+- contexto_personal_GOS.md: 2984ab03524c939df8e2f421242139dde84f60b4
+- matriz_pruebas_F33_Gate0_2026-12-01.md: d0a06d7407adc3327b20f4202e85bf12036363d9
+- tareas_pendientes.txt: 875f381a43244accfb8e51845ae5bc44f0b5b626
+El expediente y test DATA-124 son nuevos.
+================================================================================

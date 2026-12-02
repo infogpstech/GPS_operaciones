@@ -994,3 +994,14 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test nuevo tests/gos/data123-update-user-header-reorder-runtime.test.js con Users sintética; helpers de identidad/sector aislados.
 - F33-COMP-01/H-101; no escribir en GPSpedia ni cambiar producción.
 - Siguiente: validar CI/Code Review y continuar.
+
+
+## GOS-DATA-123 — cierre (2026-12-02)
+- CI 46870414828: 202/202 PASS; Code Review y comparación aprobados.
+- Escritura posicional de updateUser caracterizada; sin cambios productivos.
+
+## GOS-DATA-124 — Users delete/verify (2026-12-02)
+- handleDeleteUser y handleVerifyPassword usan username/password en columnas B/C.
+- Test nuevo tests/gos/data124-users-delete-verify-header-reorder-runtime.test.js con Users sintética; helpers locales aislados.
+- F33-COMP-01/H-101; no escribir en GPSpedia ni cambiar producción.
+- Siguiente: validar CI/Code Review y continuar.

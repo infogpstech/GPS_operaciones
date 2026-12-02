@@ -1441,3 +1441,16 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Helpers de identidad/sector sustituidos localmente; no hay escrituras a GPSpedia ni cambios productivos/mocks compartidos.
 - Respaldos previos: Auditoria.txt=e59cd9dcea6ffd2c0ede83b79985e83225a1acbb; ChangesLogs.txt=3449c23621855f95a6d627ac208ef194f8b6da6e; checkpoint.md=46b0fe2512d62559ee2784bf63413f9d520b8b27; contexto_personal_GOS.md=891b7d3047600ef6ca93740bca4b4363ed397af8; matriz_pruebas_F33_Gate0_2026-12-01.md=e63a3e2bfc3bd64a600f129bf3d0f3e49c9aa625; tareas_pendientes.txt=9f2ad91e59e45810204fec461c3d003801a5771b.
 - Siguiente: revisar CI DATA-123 y Code Review; continuar con otros consumidores pendientes. Gate 0/F-33 y Beta siguen bloqueados.
+
+
+## GOS-DATA-123 — cierre (2026-12-02)
+- Commit: 41a1371b5980272b0a438e613e428b665e8e3132; CI run 46870414828 SUCCESS, 202/202 PASS, 0 FAIL, 0 skipped.
+- Code Review manual y comparación aprobados; solo test/documentación, Users sintética.
+- F33-COMP-01 amplía su caracterización; no se modificó GPSpedia.
+
+## GOS-DATA-124 — checkpoint (2026-12-02)
+- HEAD antes de cambios: 41a1371b5980272b0a438e613e428b665e8e3132; tree 51b5630d134a5722e37c913cf8008f2f753e3191; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec. Solo v1_work; main intacta.
+- DATA-124 audita handleDeleteUser/handleVerifyPassword: username y password se leen desde B/C por posición.
+- Test mock canónico/reordenado con Users sintética; helpers locales sustituidos. Sin datos reales ni cambios productivos.
+- Respaldos previos: Auditoria.txt=7efd4c4ac02bf927fa88942fc8c375253aadc681; ChangesLogs.txt=26b16f387b4c763af6d8aa2775c949c8c0e009a7; checkpoint.md=5e8a0d59ee3bcdee30ea158d477c5761d1499dbe; contexto_personal_GOS.md=2984ab03524c939df8e2f421242139dde84f60b4; matriz_pruebas_F33_Gate0_2026-12-01.md=d0a06d7407adc3327b20f4202e85bf12036363d9; tareas_pendientes.txt=875f381a43244accfb8e51845ae5bc44f0b5b626.
+- Siguiente: revisar CI DATA-124 y Code Review; continuar caracterizaciones independientes. Gate 0/F-33 y Beta siguen bloqueados.

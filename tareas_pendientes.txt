@@ -4324,3 +4324,22 @@ GOS-DATA-123 — PRUEBA RUNTIME DE UPDATE USER CON HEADERS REORDENADOS (2026-12-
 - Solo escritura en FakeSpreadsheet externo; sin datos reales ni cambios GPSpedia. Relación F33-COMP-01; H-101 sigue bloqueando migración.
 - Estado: PRUEBA PREPARADA; CI PENDIENTE.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-123 — CERRADA: UPDATE USER CON HEADERS REORDENADOS (2026-12-02)
+================================================================================
+- CI 46870414828 SUCCESS: 202/202 PASS, 0 FAIL, 0 skipped.
+- Code Review manual y comparación aprobados; solo FakeSpreadsheet externo, sin escrituras GPSpedia ni cambios productivos.
+- F33-COMP-01 amplía su caracterización; H-101 sigue bloqueando migración.
+
+================================================================================
+GOS-DATA-124 — PRUEBA RUNTIME DE DELETE/VERIFY USER CON HEADERS REORDENADOS (2026-12-02)
+================================================================================
+- Expediente: auditoria_users_delete_verify_header_GOS_DATA124_2026-12-02.md.
+- Hallazgo: handleDeleteUser y handleVerifyPassword localizan username en B; verifyPassword toma password de C.
+- Test: tests/gos/data124-users-delete-verify-header-reorder-runtime.test.js. Compara verificación/eliminación canónicas y reordenadas en Users sintética.
+- Helpers getUserRole, handleGetUserSector y verifyPassword sustituidos localmente para aislar el mapeo.
+- Solo FakeSpreadsheet externo; sin datos reales, cambios productivos ni mocks compartidos. Relación F33-COMP-01/H-101.
+- Estado: PRUEBA PREPARADA; CI PENDIENTE.
+================================================================================
