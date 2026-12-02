@@ -1138,3 +1138,11 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - No se modificó producción, mocks compartidos, configuración de servicios ni datos reales. No ejecutar Beta: Gate 0/F-33 sigue bloqueado.
 - Siguiente paso inmediato: confirmar CI npm test disparado por el commit de corrección; inspeccionar checks y revisar el diff. Si CI aprueba, cerrar DATA-97 como caracterización estática validada localmente y seleccionar la siguiente tarea segura según plan/matriz, sin implementar decisiones D96 no aprobadas.
 - Este checkpoint parte del commit e9ecfa05aa8afe3ca42fc907d2390ab8abed9759; el SHA del nuevo commit se incorporará en la siguiente actualización documental.
+
+
+## GOS-DATA-97 — segunda revisión del selector de handlers (2026-12-01)
+- Revisión posterior del test corregido encontró que el corte de handleCreateUser seguía buscando el prefijo handleUpdateUser; en el código real aparece antes handleUpdateUserSector, por lo que el slice podía quedar vacío y hacer fallar appendRow aunque el handler correcto lo implemente.
+- Corrección aplicada en tests/gos/data97-active-storage-inventory.test.js: createStart/createEnd usan nombres exactos con paréntesis, igual que updateStart/updateEnd. No se modifica código productivo.
+- Commits de esta secuencia: 87a2cac360a0551254e7252d11eb63798ff488e6 (checkpoint inicial); 35dfe3e270678402b7bff9c812dcc9ef7a431e04 (primera corrección de asserts); 644d9ffb4b468a991961162b9b9d2f8c5c367b20 (solicitud registrada); 15e9ff58e3cd29d008a64b9f25cdb9a457cbdd92 (tareas); af56a64a47f62c0b87f2f9392d0cdda007aeae69 (auditoría); e3b61b7720d12ac0cc33ed449dfa85680c1a1c91 (expediente); 51a29d59fc09edacff782433bdde4ddbfa92094b (changelog); 1287241a0d5dbb361f0a51180e5588c67db42923 (contexto personal); e76df60f9100066bf3228d79ac557d567dd54b4b (selector exacto de create).
+- Estado: corrección test-only; combined status de GitHub consultado para el commit e76df60 aún sin estados visibles. No declarar npm test/CI ejecutado ni aprobar DATA-97.
+- Siguiente: comprobar que el workflow de push produjo evidencia accesible; validar las tres pruebas con los fuentes actuales, comparar diffs y continuar con una tarea segura del plan. Gate 0/F-33, H-101/H-102 y D96 siguen sin cambios.
