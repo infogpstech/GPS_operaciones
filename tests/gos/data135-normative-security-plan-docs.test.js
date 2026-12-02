@@ -20,7 +20,7 @@ test('DATA-135: plan and architecture follow the current basic security policy',
   const architectureAddendum = architecture.slice(architecture.lastIndexOf('## Addendum normativo DATA-135'));
   assert.match(planAddendum, /Esos diseños no son tareas vigentes/i);
   assert.match(architectureAddendum, /no emite sesiones, tokens ni claims/i);
-  assert.match(architectureAddendum, /no autorizan por rol\/sector/i);
+  assert.match(architectureAddendum, /Ningún servicio valida sesión, identidad, rol o sector del solicitante por petición/i);
   assert.doesNotMatch(architecture, /Antes de habilitar datos\/acciones sensibles se debe definir un mecanismo de confianza/i);
   assert.doesNotMatch(architecture, /debe evaluarse una validación única en el gateway/i);
   assert.doesNotMatch(plan, /GOS-RV-040 debe cerrar el mecanismo de baja latencia/i);

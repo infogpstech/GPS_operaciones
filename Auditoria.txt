@@ -3325,3 +3325,20 @@ GOS-DATA-135-R2 — CORRECCIÓN DE ASERCIONES TEXTUALES TRAS CI (2026-12-02)
 - auditoria_normativa_security_plan_H102_disambiguation_GOS_DATA135_2026-12-02.md: 88f52e81bee1b62d6a6d6bd8d38d1c7ed8133be9
 - Reejecutar CI y revisión final.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-135-R3 — AJUSTE FINAL DE ASSERT DE POLÍTICA (2026-12-02)
+================================================================================
+- CI R2 run 46877595774: 217/218 PASS; solo falló un patrón textual en el addendum de arquitectura.
+- El documento dice "Ningún servicio valida sesión, identidad, rol o sector del solicitante por petición", equivalente al criterio normativo; el test buscaba una frase distinta.
+- Ajustado el patrón para comprobar la formulación exacta. No cambia documentos ni política.
+- Respaldos R3: - tests/gos/data135-normative-security-plan-docs.test.js: 29ef7bc6755b27eac9d348db034360831c02c6df
+- Auditoria.txt: 38ea745bf82bf46132f7a58055013541e3de8868
+- ChangesLogs.txt: 5292668a5767b9f4ed51e57302200ef2c24ea3c2
+- checkpoint.md: 0dc2a86ffb3fba6d37a2c7f5c32cc3b89676cefe
+- contexto_personal_GOS.md: b0b21c0c88894b78b807508c3d970bf14856bce1
+- tareas_pendientes.txt: 9409f0f9c5d2988ff82325c0971fa41158017d1b
+- auditoria_normativa_security_plan_H102_disambiguation_GOS_DATA135_2026-12-02.md: 478a362f30b6b2122f1cd6d8f2ff91338d8b14e2
+- CI R3 pendiente.
+================================================================================

@@ -1033,3 +1033,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-135-R2
 - CI inicial 46877212343: 216/218; dos fallos de literal de aserción.
 - Corregidas expectativas a las frases exactas de los documentos; no se cambia política ni producción.
+
+
+[2026-12-02] — GOS-DATA-135-R3
+- CI R2 46877595774: 217/218; único fallo de literal en test de documentación.
+- Patrón alineado con la frase normativa real; solo test.

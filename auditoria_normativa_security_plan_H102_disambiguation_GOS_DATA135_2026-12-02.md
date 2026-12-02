@@ -49,3 +49,8 @@ Solo documentación y test estático. No se modifican handlers, frontend, config
 - CI inicial 46877212343: 216/218 PASS; dos asserts usaban formulaciones diferentes de los addenda.
 - Los documentos ya expresaban las decisiones correctas; se ajustaron los patrones del test a "Esos diseños no son tareas vigentes" y "legado de roles en servidor".
 - No se altera la política, la documentación ni el código productivo. R2 requiere CI SUCCESS y Code Review.
+
+
+## 7. Revisión R3 de CI
+- CI R2 46877595774: 217/218 PASS; un patrón esperaba "no autorizan por rol/sector" y el addendum expresa "Ningún servicio valida sesión, identidad, rol o sector del solicitante por petición".
+- Se ajusta solo el patrón a la frase exacta del documento. R3 requiere CI SUCCESS y revisión final.

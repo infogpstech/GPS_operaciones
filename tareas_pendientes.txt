@@ -4614,3 +4614,11 @@ GOS-DATA-135-R2 — AJUSTE DE ASSERTS (2026-12-02)
 - CI 46877212343: 216/218 PASS; dos asserts esperaban frases distintas de las usadas en los addenda.
 - Patrones alineados a las formulaciones reales; solo test estático. CI R2 pendiente.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-135-R3 — AJUSTE DE ASSERT (2026-12-02)
+================================================================================
+- CI 46877595774: 217/218 PASS; un assert textual no coincidía con la frase real del addendum.
+- Alineado a "Ningún servicio valida sesión, identidad, rol o sector del solicitante por petición". Solo test; CI pendiente.
+================================================================================

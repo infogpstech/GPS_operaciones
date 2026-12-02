@@ -1165,3 +1165,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## GOS-DATA-135-R2 — corrección de test
 - CI 46877212343: 216/218 por dos aserciones textuales no coincidentes.
 - Ajustadas a las frases reales de plan/matriz; solo test. CI pendiente.
+
+
+## GOS-DATA-135-R3 — corrección test
+- CI R2: 217/218; una aserción textual no coincidía con la formulación del addendum.
+- Alineado el patrón; solo test, CI pendiente.

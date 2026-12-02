@@ -1655,3 +1655,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Alineadas a "Esos diseños no son tareas vigentes" y "legado de roles en servidor". Solo test.
 - Respaldos R2: tests/gos/data135-normative-security-plan-docs.test.js=c5db2dc615183fc90d2ab1b713891e6211f556b6; Auditoria.txt=ed1e68fc4244838a4d8db5f3179b3d39672530ca; ChangesLogs.txt=c2e60331b90f5837c83d34a93d11743438dd000b; checkpoint.md=656fc86d46c4c38980f5eb4e48a2a79412b57468; contexto_personal_GOS.md=c0e6a75c7da4e30d10660c1c9f42740519829989; tareas_pendientes.txt=a5f87660eec16d421abd63d16efe0ea163fabc5e; auditoria_normativa_security_plan_H102_disambiguation_GOS_DATA135_2026-12-02.md=88f52e81bee1b62d6a6d6bd8d38d1c7ed8133be9.
 - Próximo: revisar diff y CI R2 antes de cerrar DATA-135.
+
+
+## GOS-DATA-135-R3 — checkpoint
+- Base: 188857691159d9a5eebed0b9ed4adb852f0b186b; CI R2 46877595774: 217/218, un assert de frase equivalente no coincidía con la redacción del addendum.
+- Ajustado el test a la formulación exacta "Ningún servicio valida sesión, identidad, rol o sector del solicitante por petición".
+- Respaldos R3: tests/gos/data135-normative-security-plan-docs.test.js=29ef7bc6755b27eac9d348db034360831c02c6df; Auditoria.txt=38ea745bf82bf46132f7a58055013541e3de8868; ChangesLogs.txt=5292668a5767b9f4ed51e57302200ef2c24ea3c2; checkpoint.md=0dc2a86ffb3fba6d37a2c7f5c32cc3b89676cefe; contexto_personal_GOS.md=b0b21c0c88894b78b807508c3d970bf14856bce1; tareas_pendientes.txt=9409f0f9c5d2988ff82325c0971fa41158017d1b; auditoria_normativa_security_plan_H102_disambiguation_GOS_DATA135_2026-12-02.md=478a362f30b6b2122f1cd6d8f2ff91338d8b14e2.
+- Siguiente: CI R3 y Code Review final.
