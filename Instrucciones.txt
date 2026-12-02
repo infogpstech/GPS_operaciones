@@ -413,3 +413,11 @@ Sigue con la siguiente etapa. Cuando termines continua automáticamente con la s
 
 Checkpoint commit y continua con la siguiente sin detenerte.
 ================================================================================
+
+
+================================================================================
+SOLICITUD DE CONTINUIDAD — GOS (2026-12-02)
+================================================================================
+Bien continua
+================================================================================
+Interpretación: continuar desde el checkpoint remoto verificado en v1_work; completar la reconciliación normativa de H-101/H-102 y las dependencias de usuarios/seguridad antes de cualquier cambio funcional. Mantener main intacta, Gate 0/F-33 y Beta bloqueados, y actualizar los registros y checkpoint en cada commit.

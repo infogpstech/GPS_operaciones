@@ -979,3 +979,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - HEAD v1_work 22ed4cae29e212946fe73edc2f45ff8de670f6b0; main sin cambios en be1d051e85f2eb296171e88a5b08a6b9144b5dec.
 - Pages workflow automático SUCCESS; no se ejecutaron despliegues Apps Script ni pruebas Beta.
 - Se registra explícitamente la lectura documental integral aún pendiente según Instrucciones.md.
+
+
+[2026-12-02] — GOS-DATA-132 reconciliación normativa H-101/H-102
+- H-101 sigue bloqueando por dependencia y escrituras externas; H-102 no autoriza agregar RBAC servidor: la política actual prohíbe esa capa y los checks existentes se clasifican como legado no conforme.
+- Añadidos expediente y prueba estática; cambio de título DATA-97 sin alterar assertions. CI pendiente; sin producción.

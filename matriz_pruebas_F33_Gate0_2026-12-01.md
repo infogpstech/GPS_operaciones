@@ -381,3 +381,10 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - DATA-116/129 caracterizan lectores de Historial_Estados; DATA-119 caracteriza vínculo OI–OT; DATA-117/121 firmas; DATA-118/127/128 técnicos; DATA-120/123/124/125/126 Users; DATA-122/131 Configuracion OT; DATA-130 Reporte_Horas_Extras.
 - Todas estas pruebas son evidencia mock, no certificación de Apps Script real ni cierre integral de F-33.
 - F33-COMP-01 parcial; F33-COMP-02..05 caracterizados en consumidores concretos; F33-COMP-06 añadido. Faltan auditoría integral de todos los consumidores, contratos aprobados y migración.
+
+
+## Reconciliación normativa — DATA-132 (2026-12-02)
+- H-101: dependencia Users externa y escrituras CRUD confirmadas; bloqueo válido para independencia/migración GOS.
+- H-102: no agregar autenticación/tokens/RBAC backend, supersedido por Instrucciones.md. Los role lookups existentes son legado no conforme y deben retirarse dentro de migración aprobada.
+- DATA-120..126 son caracterizaciones mock de Users; no autorizan acceso real ni migración.
+- Gate 0/F-33 sigue bloqueado; esquema/ownership y plan reversible de cuentas pendientes.

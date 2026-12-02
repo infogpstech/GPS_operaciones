@@ -1098,3 +1098,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Pages workflow automático completó SUCCESS; no se ejecutaron despliegues Apps Script ni pruebas Beta.
 - Gate 0/F-33 continúa bloqueado; H-101 y decisiones de esquema/ownership siguen pendientes.
 - Próximo: completar lectura documental integral obligatoria (plan, checkpoint, tareas, auditoría, historial de instrucciones, arquitectura y changelog) antes de cambios funcionales; después continuar auditoría/test-first.
+
+
+## GOS-DATA-132 — reconciliación H-101/H-102 (2026-12-02)
+- H-101 confirmado: gos-core abre Users externo de GPSpedia y realiza CRUD/cambio de contraseña; migración requiere F-33 y plan reversible.
+- H-102: no añadir tokens/RBAC servidor porque Instrucciones.md lo prohíbe; getUserRole actual es legado no conforme y se retirará dentro de migración aprobada.
+- Prueba estática DATA-132 nueva; DATA-97 cambia solo título.
+- Base v1_work 428acb8f72b0d9fff91b3146954adfd9e8cc194b; main be1d051e85f2eb296171e88a5b08a6b9144b5dec, intacta.
+- Lectura documental parcial según protocolo; completar los documentos base íntegros antes de implementación funcional.
+- Siguiente: CI/Code Review DATA-132 y seguir revalidación de consumidores.

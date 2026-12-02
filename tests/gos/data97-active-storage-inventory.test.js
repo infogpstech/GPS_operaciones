@@ -75,7 +75,7 @@ test('DATA-97 static inventory: dynamic sheet call sites reconcile to SchemaRegi
   assert.match(schema, /Usuarios \(hoja local GOS\)/);
 });
 
-test('DATA-97 static inventory: external Users writes and server role checks remain explicit normative blockers', () => {
+test('DATA-97 static inventory: external Users writes and legacy server role lookups conflict with current GOS policy', () => {
   const instructions = read('Instrucciones.md');
   const readme = read('README.MD');
   const userGetter = core.slice(core.indexOf('function getGpsPediaUsersSheet'), core.indexOf('function ', core.indexOf('function getGpsPediaUsersSheet') + 12));

@@ -1565,3 +1565,15 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - DATA-119..131: caracterizaciones en mocks; ningún handler productivo ni mock compartido modificado. Gate 0/F-33 sigue bloqueado.
 - Lectura completa efectuada: Instrucciones.md, README.MD, pruebas_beta.md. Lectura parcial/reciente: checkpoint.md y tareas_pendientes.txt. Pendiente leer íntegramente plan_de_trabajo_gos.md, checkpoint.md, tareas_pendientes.txt, Auditoria.txt, Instrucciones.txt, arquitectura_estructura_GOS.md, ChangesLogs.txt y documentos técnicos/investigaciones pertinentes según el protocolo normativo. No afirmar lectura completa de esos documentos.
 - Próximo paso: completar ese protocolo documental antes de cualquier cambio funcional; reconciliar hallazgos y tareas contra la normativa vigente; continuar test-first con brechas restantes. No abrir Gate 0 ni ejecutar Beta sin aprobaciones requeridas.
+
+
+## GOS-DATA-132 — checkpoint inicial (2026-12-02)
+- HEAD verificado: 428acb8f72b0d9fff91b3146954adfd9e8cc194b; tree 72acbade42bd3cca7f9e47e72cfaf92c8f5687e0; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec. Exclusivamente v1_work.
+- H-101 confirmado: Users externo sigue bloqueando migración. H-102: añadir autenticación/tokens/RBAC servidor queda supersedido; role lookups existentes son legado no conforme, no autorización para agregar controles.
+- Evidencia en gos-core.js: getGpsPediaUsersSheet 1429; getUserRole 1471; create/update/delete/verify/changePassword 1482/1531/1580/1630/1646.
+- Prueba DATA-132 preparada; expediente nuevo; DATA-97 solo cambia título descriptivo, assertions intactas.
+- Respaldos: Auditoria.txt=ed880d8f80c723d5114ca7bee151db0443996199; ChangesLogs.txt=9168218f54d376d41c6f0aa673185c2be2ce20b6; checkpoint.md=1f8674ff8db8915345aad811aca90dae643e1b68; contexto_personal_GOS.md=469194087d3af92e784fd05cbe587028a4f99036; Instrucciones.txt=fa327da4f164c3f9170db1e79085612511a1eada; matriz_pruebas_F33_Gate0_2026-12-01.md=9788cd3afcfd417f8f4e0484c37fce564f6a6e65; tareas_pendientes.txt=3f6abedb10c11200521596d25f29cb8397c8a08d; tests/gos/data97-active-storage-inventory.test.js=3ddfca58f82d741c30c12b0c5fe41db3e89c0882.
+- Lectura: README.MD y pruebas_beta.md revisados completos; Instrucciones.md revisada incluyendo política de seguridad, F-33, protocolo documental y Drive; Instrucciones.txt, tareas, checkpoint, plan, Auditoria, arquitectura y ChangesLogs consultados por secciones, NO se declara lectura integral. Plantilla y reconciliación DATA-36 revisadas; investigaciones/matrices F-33 seleccionadas parcialmente.
+- Contradicciones: plan e investigación RBAC conservan decisiones históricas de tokens/RBAC backend supersedidas por Instrucciones.md; investigación F-33 conserva una prohibición general de Drive reemplazada por la aclaración que permite Drive oficial GOS y prohíbe CATALOG.
+- Gate 0/F-33 bloqueado; H-101 abierto; D96 pendiente; BETA-GOS-001..009 pendientes. Sin despliegues Apps Script ni operaciones reales.
+- Siguiente: CI/Code Review DATA-132; continuar revalidación de consumidores sin abrir Gate 0.

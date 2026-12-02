@@ -3139,3 +3139,30 @@ Respaldos previos:
 - matriz_pruebas_F33_Gate0_2026-12-01.md: 8cb04fc65d58d066d5d09056a8626d0b5227639e
 - tareas_pendientes.txt: 9813b3751d1d212449355a67b4038b46c43f2131
 ================================================================================
+
+
+================================================================================
+GOS-DATA-132 — RECONCILIACIÓN NORMATIVA H-101/H-102: USERS EXTERNO Y ROLES EN SERVIDOR (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; PRUEBA ESTÁTICA TEST-ONLY PREPARADA; CI PENDIENTE.
+Alcance: revalidar los bloqueos de usuarios/seguridad contra la política vigente de Instrucciones.md, sin modificar handlers productivos.
+Evidencia en 428acb8f72b0d9fff91b3146954adfd9e8cc194b: gos-core.js:1429 getGpsPediaUsersSheet abre Users externo; 1471 getUserRole; 1482 handleCreateUser usa getUserRole/appendRow; 1531 handleUpdateUser usa getUserRole/setValue; 1580 handleDeleteUser usa getUserRole/deleteRow; 1630 handleVerifyPassword lee Users; 1646 handleChangePassword escribe hash en Users.
+DATA-120..126 caracterizan rutas Users con FakeSpreadsheet; no son pruebas de la cuenta GPSpedia real.
+README.MD exige Spreadsheet propio GOS y excluye AUTH/WRITE/USERS heredados como dependencias de escritura. Instrucciones.md asigna roles/permisos al frontend y prohíbe que los servidores gestionen sesiones, autentiquen usuarios o validen roles/autorización por solicitud. DATA-36 ya documenta esta decisión.
+Dictamen:
+1. H-101 EXTERNAL-USERS-WRITE sigue siendo BLOQUEADOR válido: GOS lee/escribe Users externo de GPSpedia. Migración a datos propios requiere esquema F-33, plan reversible, inventario/cuentas y pruebas; no se ejecuta ahora.
+2. H-102 requiere reclasificación: añadir autenticación, tokens o RBAC en servidor queda SUPERSEDIDO por la política vigente. Los getUserRole/controles existentes son código legado que contradice la política. No añadir controles de servidor; su retirada/sustitución se hará dentro de migración aprobada y con regresión. El riesgo de manipulación del endpoint debe describirse honestamente.
+3. DATA-97 conserva valor como inventario de hechos y contradicciones; su título se aclara para no interpretar H-102 como autorización de ampliar seguridad backend.
+4. D96 sigue pendiente para locks/agenda/reportes.
+Prueba: verificar política frontend/servidor, Users externo/escrituras H-101 y role lookups legados H-102. Solo análisis estático; sin Apps Script/Sheets/Drive reales, despliegue ni cambios productivos.
+Respaldos íntegros previos:
+- Auditoria.txt: ed880d8f80c723d5114ca7bee151db0443996199
+- ChangesLogs.txt: 9168218f54d376d41c6f0aa673185c2be2ce20b6
+- checkpoint.md: 1f8674ff8db8915345aad811aca90dae643e1b68
+- contexto_personal_GOS.md: 469194087d3af92e784fd05cbe587028a4f99036
+- Instrucciones.txt: fa327da4f164c3f9170db1e79085612511a1eada
+- matriz_pruebas_F33_Gate0_2026-12-01.md: 9788cd3afcfd417f8f4e0484c37fce564f6a6e65
+- tareas_pendientes.txt: 3f6abedb10c11200521596d25f29cb8397c8a08d
+- tests/gos/data97-active-storage-inventory.test.js: 3ddfca58f82d741c30c12b0c5fe41db3e89c0882
+El expediente y test DATA-132 son nuevos. El cambio al título DATA-97 no altera assertions.
+================================================================================

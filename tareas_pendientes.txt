@@ -4516,3 +4516,14 @@ Estado de liberación:
 - F33-COMP-01 queda parcialmente caracterizado; COMP-02..05 tienen caracterizaciones de consumidores concretos, no cobertura total ni corrección. COMP-06 agregado para Reporte_Horas_Extras.
 - Próxima prioridad: completar lectura documental integral; después reconciliar la matriz de consumidores y los hallazgos H-101/H-102 contra la normativa vigente y seguir test-first con brechas restantes. No iniciar implementación funcional mientras Gate 0/F-33 siga bloqueado.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-132 — AUDITORÍA DE CONFORMIDAD H-101/H-102 (2026-12-02)
+================================================================================
+- Expediente: auditoria_reconciliacion_normativa_H101_H102_GOS_DATA132_2026-12-02.md.
+- H-101 sigue bloqueador: getGpsPediaUsersSheet abre Users externo; create/update/delete/changePassword escriben allí. Migración a GOS pendiente de F-33 y plan reversible.
+- H-102 se divide: añadir autenticación/tokens/RBAC servidor está SUPERSEDIDO por Instrucciones.md; getUserRole en handlers es legado no conforme, no requisito para ampliar RBAC de servidor.
+- Prueba estática: tests/gos/data132-normative-users-security-reconciliation.test.js.
+- Solo test/documentación; sin producción, GPSpedia real ni despliegues. CI pendiente.
+================================================================================
