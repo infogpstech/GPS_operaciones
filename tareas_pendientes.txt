@@ -3974,3 +3974,11 @@ Auditoría estática completa de módulos activos GOS, Legacy y GPSpedia/CATALOG
 - Corregido con límites exactos `function handleCreateUser(` y `function handleUpdateUser(`. Solo test.
 - Commit: e76df60f9100066bf3228d79ac557d567dd54b4b. Checkpoint actualizado en ea07c52937baebaa3f587267eb0246f272fa8128.
 - CI continúa sin evidencia visible (combined status vacío); no declarar PASS. Próximo: verificar suite y Code Review antes de cerrar DATA-97.
+
+
+## GOS-DATA-97 — verificación estática posterior a las correcciones
+- Revisados los 18 módulos activos listados por el test: solo services/gos/gos-core.js contiene llamadas directas a SpreadsheetApp/DriveApp/PropertiesService/LockService; CATALOG y Legacy conservan sus accesos separados; no se detectaron imports desde el flujo activo.
+- Recalculado el inventario: 17 hojas initializeSystem, 24 nombres literales locales, destinos Auditoria/Logs, 10 tablas fijas de BackupManager, una llamada Database.getTableValues, 27 tablas locales y 28 filas de registro; el conjunto de nombres concuerda y Usuarios permanece auxiliar.
+- Verificados manualmente los 13 predicados del tercer caso: todos true, incluidos Users externo, escrituras, consumidores y validaciones de rol. Diff del commit e76df60 contiene solo tests/gos/data97-active-storage-inventory.test.js (+3/-1).
+- Esta comprobación se ejecutó mediante inspección de fuentes remotas y evaluación equivalente de las aserciones; no equivale a ejecutar npm test. Combined status sigue vacío y el conector no expone la ejecución push del workflow. CI y Code Review formal pendientes.
+- No cerrar DATA-97 ni avanzar a cambios productivos hasta obtener CI y revisión. H-101/H-102, D96, Gate 0/F-33 y Beta permanecen bloqueados.
