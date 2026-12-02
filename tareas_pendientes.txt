@@ -4143,3 +4143,14 @@ GOS-DATA-110 — PRUEBA RUNTIME DE SEEDS USUARIO-SECTOR DE DEMOSTRACIÓN (2026-1
 - Solo harness/documentación; sin cambios productivos/mocks compartidos/usuarios reales. Relación F33-SEED-02/03.
 - Estado: PRUEBA PREPARADA; CI PENDIENTE. Retirada de seeds de personas depende del contrato de bootstrap/identidad.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-111 — PRUEBA RUNTIME DE CATÁLOGO PARCIAL NO COMPLETADO (2026-12-02)
+================================================================================
+- Expediente: auditoria_catalogo_parcial_no_reparado_GOS_DATA111_2026-12-02.md.
+- Hallazgo: initializeSystem omite todos los seeds de Estados si existe al menos una fila, aunque falten claves aprobadas.
+- Test: tests/gos/data111-partial-catalog-seeds-not-repaired-runtime.test.js. Estados contiene solo EST001; bootstrap success pero EST002/EST011 no se crean.
+- Solo harness/documentación; sin cambios productivos/mocks compartidos/datos reales. Relación F33-SEED-03/04.
+- Estado: PRUEBA PREPARADA; CI PENDIENTE. Reparación idempotente requiere contrato de claves F-33.
+================================================================================

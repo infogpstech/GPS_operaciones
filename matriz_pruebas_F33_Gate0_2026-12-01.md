@@ -193,3 +193,8 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## Evidencia de caracterización — DATA-110 (2026-12-02)
 - F33-SEED-02/03: `tests/gos/data110-bootstrap-seeds-demo-user-sector-runtime.test.js` confirma que bootstrap vacío agrega tres mapeos de usuarios de demostración y que segunda ejecución no duplica.
 - Estado: caracterización pendiente de CI; la idempotencia no satisface el requisito de no sembrar personas. No modifica código.
+
+
+## Evidencia de caracterización — DATA-111 (2026-12-02)
+- F33-SEED-03/04: `tests/gos/data111-partial-catalog-seeds-not-repaired-runtime.test.js` verifica que bootstrap con Estados parcialmente poblada devuelve success y no agrega claves faltantes.
+- Estado: caracterización pendiente de CI; no modifica initializer ni aprueba la no reparación.

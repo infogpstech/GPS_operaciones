@@ -2492,3 +2492,20 @@ Prueba DATA-110: bootstrap vacío, verificar tres filas de demostración y segun
 
 Relación: F33-SEED-02/03 y contrato de identidad/sector. Gate 0/F-33/Beta bloqueados.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-111 — AUDITORÍA INICIAL: BOOTSTRAP NO COMPLETA CATÁLOGO PARCIAL (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; PRUEBA RUNTIME TEST-ONLY PREPARADA; CI PENDIENTE.
+Expediente: auditoria_catalogo_parcial_no_reparado_GOS_DATA111_2026-12-02.md.
+
+Hallazgo H-BOOTSTRAP-PARTIAL-CATALOG:
+- initializeSystem solo siembra Estados cuando getLastRow() <= 1.
+- Una hoja con encabezado y una fila existente omite todos los valores seed faltantes y devuelve success.
+- F33-SEED-04 requiere completar solo claves faltantes sin duplicar ni sobrescribir.
+
+Prueba DATA-111: crear Estados con solo EST001, ejecutar bootstrap y verificar que EST002/EST011 siguen ausentes. Solo test/documentación; no modificar initializer, schema ni datos reales.
+
+Relación: F33-SEED-03/04 y SchemaRegistry/MigrationRegistry. Gate 0/F-33/Beta bloqueados.
+================================================================================

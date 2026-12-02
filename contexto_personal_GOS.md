@@ -877,3 +877,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test nuevo: tests/gos/data110-bootstrap-seeds-demo-user-sector-runtime.test.js; verifica tres filas y repetición idempotente.
 - Test-only; no se modificó producción. Retirada de seeds depende de contrato F-33/identidad.
 - Siguiente: comprobar CI DATA-110 y continuar con otras tareas de bootstrap sin esperar.
+
+
+## GOS-DATA-111 — catálogo parcial sin reparación (2026-12-02)
+- initializeSystem solo carga Estados si getLastRow <=1; con EST001 ya presente devuelve success y deja EST002..EST011 ausentes.
+- Test nuevo: tests/gos/data111-partial-catalog-seeds-not-repaired-runtime.test.js; crea hoja parcial y verifica no reparación.
+- Test-only; F33-SEED-03/04; reparación por claves aprobadas bloqueada por contrato F-33.
+- Siguiente: comprobar DATA-110/111 y continuar con otras pruebas de bootstrap.
