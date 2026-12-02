@@ -1430,3 +1430,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - DATA-151 CI 46914717236 SUCCESS, 235/235; reassignNextJob reasigna y desplaza evento con headers reordenados.
 - DATA-152 CI 46914919532 SUCCESS, 236/236; rama de almuerzo con técnico alterno reasigna y desplaza evento.
 - Code Review y comparación aprobados; solo caracterización local, sin cambios productivos.
+
+
+## Continuidad DATA-153/154 — 2026-12-02
+- DATA-153 consolidó F33-COMP-03: lectores DATA-116/129 y escritores DATA-147..152 de Historial_Estados. Los tests locales confirman problemas posicionales; no hay corrección productiva.
+- DATA-154 revisa F33-SCH-12. Hallazgos: falta ID propio e idempotencia; relación OI/OT sin decidir; ownership GOS-Orders no reconciliado con productores de otros dominios; actor/origen y timestamp/secuencia incompletos; fallos parciales y retención sin política.
+- Expediente: auditoria_contrato_eventos_historial_estados_F33_SCH12_GOS_DATA154_2026-12-02.md.
+- DATA-154 queda PARCIAL / BLOQUEADA POR CONTRATO. No implementar ni migrar esquema, no tocar datos reales, GPSpedia/CATALOG ni deployments.
+- Próximo: resolver ownership/identidad de eventos y continuar F33-COMP-01/H-101, sin exportar cuentas ni modificar Users externo.
+- Rama exclusiva v1_work; main protegida e intacta. Gate 0/F-33/Beta siguen bloqueados.
