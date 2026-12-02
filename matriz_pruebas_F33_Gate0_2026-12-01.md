@@ -618,3 +618,10 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - DATA-126: handleChangePassword; CI 46871283251 SUCCESS, 205/205.
 - DATA-93/94 cubren flujos de horas extras que consumen getUserRole; DATA-120 caracteriza el helper de lectura.
 - Cobertura de consumidores directos completada en harness. No se corrige el código posicional ni se migra Users externo. F33-COMP-01 global permanece PARCIAL/BLOQUEADO por H-101 y propiedad de identidad. No se ejecutó nueva CI en DATA-155.
+
+
+## DATA-158 — simulación de migración de identidad (2026-12-02)
+- Test aislado: tests/gos/data158-user-credentials-migration-simulation.test.js; R1 commit 12e76610db7a8ef04d2e8e0df6242280d1d38fc3.
+- Node 22 local: 7/7 PASS, 0 FAIL. Primer intento 5/6; fixture corregido y prueba de credenciales duplicadas añadida.
+- GitHub Actions: sin runs/combined status para el commit; CI pendiente. No se ejecutó npm test del repositorio por falta de resolución DNS para github.com al intentar clonar.
+- Test-only sintético; no libera F-33/H-101 ni autoriza migración real.
