@@ -46,3 +46,10 @@ La búsqueda es estática sobre el snapshot v1_work. No demuestra qué código e
 - Test: tests/gos/data97-active-storage-inventory.test.js; cubre límite de módulos activos, reconciliación de 17 hojas initializeSystem + 24 nombres literales + Auditoria/Logs + 10 tablas fijas BackupManager, y marcador H-101/H-102.
 - El test codifica el conflicto externo Users y los checks de rol como hallazgo normativo conocido, no como comportamiento aprobado.
 - CI pendiente.
+
+
+## Revisión del test DATA-97 (2026-12-01)
+- Revisión del tercer caso encontró patrones de aserción que no coincidían con la redacción real de Instrucciones.md/README.MD y una selección de función por prefijo que podía capturar handleUpdateUserSector.
+- Se corrigieron las expresiones para comprobar el texto normativo vigente, se delimitaron handlers por nombre exacto y se añadieron aserciones de getUserRole y handleGetOvertimeReport.
+- La corrección es exclusivamente test-only; no modifica el hallazgo H-101/H-102 ni aprueba el comportamiento observado.
+- CI y Code Review continúan pendientes; no declarar la prueba validada hasta obtener evidencia reproducible.
