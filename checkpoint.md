@@ -2088,3 +2088,14 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Code Review y comparación aprobados; DATA-152 caracterización local, H-152-01 confirmado.
 - DATA-147..152 cubren escritores principales de Historial_Estados identificados en gos-core.js. No se modifica producción ni mocks compartidos.
 - Próximo: consolidar F33-COMP-03 y revisar contratos pendientes de eventos (ID propio, idempotencia, FSM, propiedad). Gate 0/F-33/Beta bloqueados.
+
+
+## GOS-DATA-153 — cierre y continuidad (2026-12-02)
+- HEAD verificado de la rama de trabajo antes de este registro: a273fd93e460586b69ff51bf5616ccb2b510bc73 (commit docs(gos): consolidate Historial_Estados writers).
+- DATA-153 consolidó los lectores DATA-116/129 y escritores DATA-147..152 de Historial_Estados; expediente auditoria_historial_estados_inventory_F33_COMP03_GOS_DATA153_2026-12-02.md.
+- H-147-01..H-152-01 confirmados en caracterizaciones FakeSpreadsheet; appendRow posicional desplaza eventos con encabezados reordenados. El contrato sigue sin ID de evento, idempotency key ni FSM aprobada.
+- CI de referencia: DATA-151 46914717236 SUCCESS (235/235); DATA-152 46914919532 SUCCESS (236/236). El commit DATA-153 es documental y no tiene status checks asociados (combined status vacío).
+- main protegida: be1d051e85f2eb296171e88a5b08a6b9144b5dec; comparación main..v1_work: ahead 1073, behind 0. No se modificó main.
+- Normativa leída completa: Instrucciones.md (510 líneas). README.MD, tareas_pendientes.txt, checkpoint.md, Auditoria.txt, plan_de_trabajo_gos.md, Instrucciones.txt, arquitectura_estructura_GOS.md, ChangesLogs.txt, pruebas_beta.md y documentos específicos se consultaron para continuidad; queda pendiente terminar lectura integral de los documentos extensos según protocolo.
+- Siguiente etapa: DATA-154, revisión documental/contractual de F33-SCH-12 para Historial_Estados y su coherencia con SchemaRegistry, propuesta DATA-42 y caracterización DATA-98. No implementar ni migrar hasta aprobar ID propio, FK OI/OT, idempotencia, transiciones y ownership.
+- Restricciones vigentes: v1_work exclusivamente; sin producción, datos reales, GPSpedia/CATALOG ni despliegues; Gate 0/F-33/Beta siguen bloqueados.
