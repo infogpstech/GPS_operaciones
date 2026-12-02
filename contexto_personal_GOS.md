@@ -687,3 +687,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## GOS-DATA-93 — siguiente
 - Verificar acceso global de Administrador/Desarrollador y denegación de un usuario Técnico no autorizado en getOvertimeReport.
 - Auditoría inicial registrada; test runtime pendiente. Users solo sintético; no cambiar política de roles.
+
+
+## GOS-DATA-93 — prueba runtime añadida
+- Test: tests/gos/data93-overtime-report-admin-global-and-role-denial-runtime.test.js. Verifica Admin global y denegación de Técnico sin leer/crear hojas GOS.
+- Dos Users sintéticos en harness; locks liberados. Sin cambios productivos/mocks. CI pendiente.

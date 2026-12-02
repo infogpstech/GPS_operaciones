@@ -1046,3 +1046,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Complementa DATA-92: Administrador/Desarrollador debe poder consultar todos los sectores; Técnico sin rol autorizado debe recibir error antes de leer/persistir reporte.
 - Siguiente: test runtime de ambos extremos con Users sintético y comprobación de ausencia de Reporte_Horas_Extras para usuario no autorizado.
 - Restricciones: test-only, sin cambios productivos/mocks ni GPSpedia real/Beta.
+
+
+## GOS-DATA-93 — prueba runtime añadida (2026-12-02)
+- Test: tests/gos/data93-overtime-report-admin-global-and-role-denial-runtime.test.js; dos casos independientes.
+- Assertions: Administrador recibe técnicos A+B de sectores distintos; Técnico no autorizado recibe error antes de crear Ordenes/Historial_Estados/Reporte_Horas_Extras; ambos ScriptLock liberados.
+- Users sintético en harness; solo test y registros. CI pendiente.

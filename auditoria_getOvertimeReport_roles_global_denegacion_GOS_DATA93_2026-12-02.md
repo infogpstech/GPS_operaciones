@@ -27,3 +27,9 @@ Verificar liberación de ScriptLock en ambos casos.
 - CI PASS, Code Review aprobado y diff limitado a test/registros.
 
 **Estado: AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.**
+
+## Prueba runtime añadida (2026-12-02)
+- Test: tests/gos/data93-overtime-report-admin-global-and-role-denial-runtime.test.js; contiene dos casos independientes.
+- Administrador sintético: obtiene Técnicos A+B en sectores distintos y ambos quedan en Reporte_Horas_Extras.
+- Técnico sintético: recibe error de permisos; no se crean Ordenes, Historial_Estados ni Reporte_Horas_Extras.
+- En ambos casos ScriptLock se libera. Users solo sintético en harness. CI pendiente.

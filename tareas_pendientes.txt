@@ -3881,3 +3881,9 @@ Restricciones: solo test runtime y documentación; Users externo exclusivamente 
 
 Criterios: Admin ve todos los sectores; Técnico no autorizado recibe error y no hay persistencia; ambos locks liberados; CI PASS y Code Review aprobado.
 ================================================================================
+
+
+## GOS-DATA-93 — prueba runtime añadida (2026-12-02)
+- Test: tests/gos/data93-overtime-report-admin-global-and-role-denial-runtime.test.js.
+- Caso Administrador: respuesta/reporte incluyen técnicos de sectores A y B. Caso Técnico: error de permisos antes de crear/leer hojas GOS de negocio.
+- Ambos ScriptLock liberados; Users solo sintético en harness. Sin cambios productivos ni mocks compartidos. CI pendiente.
