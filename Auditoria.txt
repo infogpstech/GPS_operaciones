@@ -2634,3 +2634,20 @@ Todas las tareas DATA-98..115 son caracterizaciones test-only; no equivalen a co
 
 Siguiente paso exacto: continuar con el siguiente subrequisito F-33 pendiente, manteniendo test-first y trabajo paralelo; solo implementar producción tras investigación específica, contratos aprobados y cierre de dependencias. Mantener CI independiente por SHA y registrar checkpoint en cada commit.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-116 — AUDITORÍA INICIAL: HORAS EXTRAS DEPENDEN DE COLUMNAS POSICIONALES (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; PRUEBA RUNTIME TEST-ONLY PREPARADA; CI PENDIENTE.
+Expediente: auditoria_overtime_header_posicional_GOS_DATA116_2026-12-02.md.
+
+Hallazgo H-OVERTIME-HISTORY-POSITIONAL:
+- handleGetOvertimeReport lee Historial_Estados mediante row[0]/row[1]/row[2]/row[4], no por encabezado.
+- Con orden canónico, 17:30 Instalando → 18:30 Finalizada produce una hora extra.
+- Reordenar encabezados sin cambiar datos hace que el mismo handler interprete estado/fecha/hora incorrectamente y devuelva reporte vacío.
+
+Prueba DATA-116: comparar entorno canónico y entorno con columnas reordenadas, usando mocks sintéticos; verificar 1 hora vs. respuesta vacía. Solo test/documentación; no modificar handler ni decisiones DATA-96.
+
+Relación: F33-COMP-03. Gate 0/F-33 y DATA-96 siguen bloqueados.
+================================================================================

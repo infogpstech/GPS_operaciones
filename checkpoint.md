@@ -1354,3 +1354,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Cambios de código: tests/gos/data98 y data100..data115, con correcciones de DATA-100/101 y DATA-104; .github/workflows/gos-static-audit.yml. Resto de cambios son auditorías, tareas, matriz, changelog y contexto. No se modificó código productivo ni mocks compartidos.
 - DATA-98..115 son caracterizaciones, no correcciones funcionales ni aceptación del comportamiento. Gate 0/F-33 sigue bloqueado por H-101/H-102 y decisiones D96; no Beta ni despliegue.
 - Siguiente: continuar con el próximo subrequisito F-33 no cubierto, test-first; investigar antes de cualquier implementación y no detener trabajo independiente por espera de CI.
+
+
+## GOS-DATA-116 — checkpoint (2026-12-02)
+- HEAD de partida: 1111911433650672f91775b8978284a93c7ac4cc; tree 22554f9bd9a127a3c3a0333924c23092e5aad326; main intacta.
+- DATA-97..115 CI SUCCESS; DATA-115 run 46798011016 194/194 PASS. Detalle consolidado en Auditoria.txt.
+- Respaldos Git: Auditoria.txt 37e303f8a8d03cd93a8ddb42e9830f99757bf86e; tareas_pendientes.txt cd9b8b0eb6f7de2f190945c4f6625433ff45ae29; ChangesLogs.txt e8f97611ff51a00bc7ba9b4f90ba2e3765f8bbba; contexto_personal_GOS.md 0a99cfe780df631c770ca05c2ac80f1c8b6cb04f; checkpoint.md 3cda75221ccc8736bd4bb4f454acc21274d23a16; matriz F-33 bbc458fbf8d86d3e44566f7b81acc78f8d698321.
+- DATA-116: test runtime para compatibilidad posicional de Historial_Estados en getOvertimeReport; solo test/documentación, sin cambios productivos.
+- Estado: CI pendiente; F33-COMP-03 y decisiones DATA-96 no liberadas.
+- Siguiente: revisar Actions DATA-116 y continuar con siguiente consumidor posicional del inventario.

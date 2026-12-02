@@ -922,3 +922,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - HEAD antes de checkpoint: e6fa7fcadd2665c5cfc8eaab9ea242bcb412ae0f. main permanece intacta y v1_work 998 commits adelante, 0 detrás.
 - Gate 0/F-33 sigue bloqueado por H-101/H-102, D96 y contratos de ownership/IDs/relaciones. No ejecutar Beta ni despliegues.
 - Siguiente: continuar siguiente subrequisito F-33 con investigación específica y pruebas; implementar producción solo cuando dependencias/contratos se aprueben. No detener el desarrollo por espera de CI.
+
+
+## GOS-DATA-116 — horas extras y orden de columnas (2026-12-02)
+- handleGetOvertimeReport usa row[0]/[1]/[2]/[4] para Historial_Estados. Al reordenar columnas, el mismo evento no se interpreta y el reporte queda vacío.
+- Test nuevo: tests/gos/data116-overtime-report-history-header-reorder-runtime.test.js; canónico produce 1 hora extra, reordenado produce lista vacía.
+- Test-only; F33-COMP-03 y DATA-96; no se cambió handler ni se aprobaron decisiones de contrato.
+- Siguiente: verificar CI DATA-116 y seguir con compatibilidad de otros consumidores posicionales.

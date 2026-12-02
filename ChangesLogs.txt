@@ -833,3 +833,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - GitHub Actions SUCCESS en DATA-97..115. Último run DATA-115: 194/194 PASS, 0 fail, 0 skipped. DATA-100/101 y DATA-104 tuvieron fallos iniciales de tests, corregidos y reejecutados con éxito.
 - DATA-99 separa concurrency.group por commit SHA; las ejecuciones de commits distintos completan sin cancelarse.
 - No hay cambios productivos/mocks compartidos; solo tests/documentación y workflow CI.
+
+
+[2026-12-02] — GOS-DATA-116 prueba de compatibilidad de columnas en horas extras
+- Añadida caracterización runtime de dependencia posicional: el mismo historial produce 1 hora extra con columnas canónicas y vacío al reordenarlas.
+- Solo test nuevo y expediente; sin cambios productivos. CI pendiente.

@@ -4207,3 +4207,14 @@ GOS-DATA-115 — PRUEBA RUNTIME DE USUARIO DESCONOCIDO CON SECTOR PREDETERMINADO
 - Los cambios DATA-98..115 son test-only y documentación; no alteran producción. Code Review manual del alcance sin cambios productivos; revisión independiente externa no registrada.
 - Gate 0/F-33, H-101/H-102 y D96 siguen pendientes; Beta/despliegues no autorizados.
 - Continuar siguiente subrequisito F-33 test-first mientras los runs independientes se ejecutan; no esperar resultados para avanzar en tareas sin dependencia.
+
+
+================================================================================
+GOS-DATA-116 — PRUEBA RUNTIME DE DEPENDENCIA POSICIONAL EN HORAS EXTRAS (2026-12-02)
+================================================================================
+- Expediente: auditoria_overtime_header_posicional_GOS_DATA116_2026-12-02.md.
+- Hallazgo: handleGetOvertimeReport usa posiciones fijas en Historial_Estados; al reordenar columnas, el mismo evento deja de generar horas extras.
+- Test: tests/gos/data116-overtime-report-history-header-reorder-runtime.test.js. Orden canónico produce 1 hora; columnas reordenadas producen lista vacía.
+- Solo harness/documentación; sin cambios productivos/mocks compartidos. Relación F33-COMP-03; DATA-96 no aprobada.
+- Estado: PRUEBA PREPARADA; CI PENDIENTE.
+================================================================================
