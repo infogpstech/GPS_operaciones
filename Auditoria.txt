@@ -3183,3 +3183,14 @@ GOS-DATA-132-R1 — CORRECCIÓN DE ASERCIÓN TRAS CI (2026-12-02)
 - auditoria_reconciliacion_normativa_H101_H102_GOS_DATA132_2026-12-02.md: 230c77fc267181b24f8cba6c03369e819ef167f6
 - Reejecutar CI y revisar diff/Code Review antes de cerrar.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-132 — CIERRE TRAS CI Y CODE REVIEW (2026-12-02)
+================================================================================
+- CI run 46875181620: SUCCESS; 213/213 PASS, 0 FAIL, 0 skipped.
+- DATA-132: las tres pruebas estáticas pasan; verifica política frontend/servidor, dependencia y escrituras Users externas y clasificación de role lookups heredados.
+- Code Review manual: revisados test, expediente, cambio de título DATA-97 y diff R1. El único fallo inicial fue una frase de aserción incorrecta, corregida en R1; assertions restantes intactas. No se encontraron defectos adicionales que requieran cambios.
+- Comparación con respaldo: los cambios son documentales append-only, expediente nuevo y tests estáticos; DATA-97 solo cambia el título. No se modificaron servicios productivos, configuración ni mocks compartidos.
+- Dictamen: H-101 permanece bloqueador; H-102 no autoriza añadir RBAC servidor y se clasifica como legado no conforme. Gate 0/F-33 y Beta siguen bloqueados.
+================================================================================

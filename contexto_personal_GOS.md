@@ -1113,3 +1113,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Run 46874925464: 212/213; falla textual del assert sobre requestorUsername, no comportamiento ni producción.
 - Aserción alineada al texto exacto de DATA-36; solo test.
 - CI/Code Review R1 pendientes.
+
+
+## GOS-DATA-132 — cierre (2026-12-02)
+- CI 46875181620: 213/213 PASS; Code Review y comparación aprobados.
+- H-101 sigue bloqueador; H-102 no autoriza más controles de servidor. getUserRole heredado se debe retirar al migrar Usuarios/Credenciales GOS.
+- DATA-132 test-only/documental; no cambios productivos ni mocks compartidos.
+- Siguiente: continuar revalidación test-first de consumidores restantes y completar lectura documental integral.
