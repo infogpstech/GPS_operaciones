@@ -5212,3 +5212,13 @@ DATA-158-R2 (2026-12-02): se alinearon los enums sintéticos con DATA-36 (perfil
 
 
 DATA-158-R3 (2026-12-02): se añadieron casos de credencial faltante, sector sin ID estable y múltiples sectores activos sin selección arbitraria. Commit 264aea4092e8fdb17dc6e0ae662d416b933f8cad. Reejecución local Node 22: 10/10 PASS. CI y suite global pendientes.
+
+
+================================================================================
+GOS-DATA-159 — CLASIFICACIÓN DE HASH LEGACY Y PROCEDENCIA (2026-12-02)
+================================================================================
+- Expediente: auditoria_ambiguedad_hash_legacy_GOS_DATA159_2026-12-02.md.
+- hashPassword produce SHA-256 hex de 64 caracteres; verifyPassword admite hash o texto plano. Users A:H no tiene HashVersion ni procedencia, por lo que el patrón 64-hex no demuestra que el valor sea hash.
+- Ajuste requerido: DATA-158 test-only debe exigir clasificación explícita proveniente de un manifiesto controlado; 64-hex sin clasificación -> ResetRequerido. Sin cambios productivos ni migración real.
+- Siguiente: DATA-158-R4; endurecer simulación y añadir caso de 64-hex no clasificado.
+================================================================================
