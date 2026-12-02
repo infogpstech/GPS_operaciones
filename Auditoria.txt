@@ -2509,3 +2509,20 @@ Prueba DATA-111: crear Estados con solo EST001, ejecutar bootstrap y verificar q
 
 Relación: F33-SEED-03/04 y SchemaRegistry/MigrationRegistry. Gate 0/F-33/Beta bloqueados.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-112 — AUDITORÍA INICIAL: CARPETA DE ORDEN PARCIAL NO SE REPARA EN REINTENTO (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; PRUEBA RUNTIME TEST-ONLY PREPARADA; CI PENDIENTE.
+Expediente: auditoria_carpeta_orden_parcial_reintento_GOS_DATA112_2026-12-02.md.
+
+Hallazgo H-DRIVE-ORDER-FOLDER-PARTIAL:
+- handleGetOrCreateOrderFolder crea las cuatro subcarpetas solo al crear una carpeta de orden nueva.
+- Si falla una subcarpeta después de crear la carpeta de orden, la operación devuelve error pero conserva el árbol parcial.
+- En el reintento detecta la carpeta existente, omite subestructura y devuelve success sin verificar/reparar carpetas faltantes.
+
+Prueba DATA-112: inyectar fallo sintético al crear PDF; comprobar primer error y subcarpeta Fotografías existente; reintentar y verificar success con estructura todavía incompleta. Solo mocks/test; sin Drive real.
+
+Relación: F33-DRV-04/F33-REC-01/02. No implementar reparación de Drive sin contrato de fases/idempotencia. Gate 0/Beta bloqueados.
+================================================================================

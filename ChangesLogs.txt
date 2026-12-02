@@ -807,3 +807,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-111 prueba de catálogo parcial
 - Añadida caracterización runtime: bootstrap no completa Estados cuando hay encabezado y un único seed; devuelve success con entradas faltantes.
 - Solo test nuevo y expediente; sin cambios productivos/mocks compartidos. CI pendiente.
+
+
+[2026-12-02] — GOS-DATA-112 prueba de reintento de carpeta Drive
+- Añadida caracterización runtime: fallo intermedio deja carpeta parcial y el reintento devuelve success sin reparar subcarpetas faltantes.
+- Solo test nuevo y expediente; sin Drive real ni cambios productivos. CI pendiente.

@@ -4154,3 +4154,14 @@ GOS-DATA-111 — PRUEBA RUNTIME DE CATÁLOGO PARCIAL NO COMPLETADO (2026-12-02)
 - Solo harness/documentación; sin cambios productivos/mocks compartidos/datos reales. Relación F33-SEED-03/04.
 - Estado: PRUEBA PREPARADA; CI PENDIENTE. Reparación idempotente requiere contrato de claves F-33.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-112 — PRUEBA RUNTIME DE CARPETA DE ORDEN PARCIAL EN REINTENTO (2026-12-02)
+================================================================================
+- Expediente: auditoria_carpeta_orden_parcial_reintento_GOS_DATA112_2026-12-02.md.
+- Hallazgo: tras fallo intermedio al crear subcarpetas, el reintento reutiliza carpeta existente y devuelve success sin reparar PDF/Documentación/Evidencias.
+- Test: tests/gos/data112-drive-order-folder-partial-retry-runtime.test.js. Falla PDF una vez; verifica primer error, carpeta parcial y segundo success incompleto.
+- Solo mocks/documentación; sin Drive real ni cambios productivos/mocks compartidos. Relación F33-DRV-04/F33-REC-01/02.
+- Estado: PRUEBA PREPARADA; CI PENDIENTE. Reparación de árbol requiere contrato F-33.
+================================================================================

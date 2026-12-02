@@ -884,3 +884,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test nuevo: tests/gos/data111-partial-catalog-seeds-not-repaired-runtime.test.js; crea hoja parcial y verifica no reparación.
 - Test-only; F33-SEED-03/04; reparación por claves aprobadas bloqueada por contrato F-33.
 - Siguiente: comprobar DATA-110/111 y continuar con otras pruebas de bootstrap.
+
+
+## GOS-DATA-112 — reintento de carpeta de orden (2026-12-02)
+- handleGetOrCreateOrderFolder crea subcarpetas solo al crear folder nuevo. Si falla PDF, retry encuentra folder y devuelve success sin reparar PDF/Documentación/Evidencias.
+- Test nuevo: tests/gos/data112-drive-order-folder-partial-retry-runtime.test.js; fallo inyectado en FakeFolder, verifica estructura parcial y falso éxito en retry.
+- Test-only; F33-DRV-04/F33-REC-01/02; no Drive real ni cambios productivos.
+- Siguiente: revisar CI DATA-110/111/112 y continuar con pruebas de bootstrap/Drive.

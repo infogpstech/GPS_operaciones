@@ -198,3 +198,8 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## Evidencia de caracterización — DATA-111 (2026-12-02)
 - F33-SEED-03/04: `tests/gos/data111-partial-catalog-seeds-not-repaired-runtime.test.js` verifica que bootstrap con Estados parcialmente poblada devuelve success y no agrega claves faltantes.
 - Estado: caracterización pendiente de CI; no modifica initializer ni aprueba la no reparación.
+
+
+## Evidencia de caracterización — DATA-112 (2026-12-02)
+- F33-DRV-04/F33-REC-01/02: `tests/gos/data112-drive-order-folder-partial-retry-runtime.test.js` inyecta fallo en PDF; reintento reutiliza folder parcial y devuelve success sin completar subcarpetas.
+- Estado: caracterización pendiente de CI; no se modifica Drive ni se aprueba recuperación.
