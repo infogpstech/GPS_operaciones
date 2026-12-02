@@ -1238,3 +1238,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - DATA-104: test runtime para llamadas repetidas a Notificaciones sin ID/operationId; solo test/documentación, sin cambios productivos.
 - Estado: CI pendiente; F-33-SCH-11/12 bloqueados para implementación funcional.
 - Siguiente: verificar Actions DATA-103/104 y continuar con caracterizaciones independientes.
+
+
+## GOS-DATA-105 — checkpoint (2026-12-02)
+- HEAD de partida: 7658fc8f97a07cce33de344bd8810d7c813e44f3; tree 35304da4b99c254aabe7181f4bb955e93703953f; main intacta.
+- DATA-103 run 46796244603 SUCCESS 182/182 PASS. DATA-104 CI en curso/pendiente de localizar al preparar esta actividad.
+- Respaldos Git: Auditoria.txt 50249ede116509ae1ce9ca52ac0e72aa15575913; tareas_pendientes.txt 1fdb50762c7421c5dd145ee57e666a86ff685115; ChangesLogs.txt a5455aa96c649f10bf1219f0db31d48af82193a1; contexto_personal_GOS.md 47dddb29f0e73cf843e7858f6d13df2fb075d4bf; checkpoint.md 668aab95a4050fe69b04bc1e997f9c3271ba09b8; matriz F-33 bd59e3e61b2e3f0ae3b78311bce818689522c42e.
+- DATA-105: test runtime para colisión de firmas por nombre normalizado; solo test/documentación, sin cambios productivos ni mocks compartidos.
+- Estado: CI DATA-105 pendiente; F-33-SCH-11/F33-REL-03 siguen bloqueados.
+- Siguiente: revisar CI DATA-104/105, Code Review y seguir con más caracterizaciones independientes.

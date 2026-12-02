@@ -830,3 +830,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test nuevo: tests/gos/data104-notification-retry-duplicates-runtime.test.js; dos llamadas sintéticas y comprobación de filas duplicadas.
 - Test-only; F33-SCH-11/12; política de deduplicación/owner bloqueados por F-33. No se tocó producción ni mocks compartidos.
 - Siguiente: revisar CI DATA-103/104 y continuar con otra caracterización de entidad sin ID.
+
+
+## GOS-DATA-105 — firmas de técnicos por nombre (2026-12-02)
+- Firmas_Tecnicos solo tiene Tecnico/Firma. save/get/delete buscan por nombre en minúsculas; dos identidades con el mismo nombre normalizado colisionan y se sobrescriben.
+- Test nuevo: tests/gos/data105-technician-signature-name-collision-runtime.test.js; verifica colisión sintética sin asumir homónimos reales.
+- Test-only; F33-SCH-11/F33-REL-03; ID técnico/FK/migración pendientes de contrato F-33.
+- Siguiente: verificar CI DATA-104/105 y continuar con la siguiente prueba de esquema/relación.

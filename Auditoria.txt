@@ -2383,3 +2383,20 @@ Prueba DATA-104: dos invocaciones con payload sintético idéntico; verificar su
 
 Relación: F33-SCH-11/SCH-12. No crear ID ni deduplicación antes de aprobación de F-33. Gate 0/Beta bloqueados.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-105 — AUDITORÍA INICIAL: FIRMAS_TECNICOS SIN ID Y COLISIÓN POR NOMBRE (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; PRUEBA RUNTIME TEST-ONLY PREPARADA; CI PENDIENTE.
+Expediente: auditoria_firmas_tecnicos_colision_nombre_GOS_DATA105_2026-12-02.md.
+
+Hallazgo H-TECH-SIGNATURE-NAME-KEY:
+- Firmas_Tecnicos declara solo Tecnico/Firma; no tiene ID propio ni FK a Tecnicos.ID.
+- handleSaveTechnicianSignature busca por nombre en minúsculas y actualiza la primera coincidencia; la consulta/eliminación también dependen del nombre.
+- Dos identidades con mismo nombre normalizado no pueden conservar firmas separadas; el segundo guardado sobrescribe el primero.
+
+Prueba DATA-105: guardar firmas sintéticas para Alex Rivera/alex rivera; verificar una sola fila y sobrescritura. No se afirma que existan homónimos reales. Solo test/documentación; sin cambios productivos/mocks compartidos ni datos reales.
+
+Relación: F33-SCH-11/F33-REL-03. Requiere ID técnico/FK y migración aprobados antes de implementación. Gate 0/Beta bloqueados.
+================================================================================

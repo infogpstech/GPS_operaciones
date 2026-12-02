@@ -4072,3 +4072,14 @@ GOS-DATA-104 — PRUEBA RUNTIME DE NOTIFICACIONES REPETIDAS SIN ID DE EVENTO (20
 - Solo harness/documentación; sin cambios productivos/mocks compartidos/servicios reales. Relación F33-SCH-11/12.
 - Estado: PRUEBA PREPARADA; CI PENDIENTE. La semántica de deduplicación y owner requieren contrato F-33.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-105 — PRUEBA RUNTIME DE COLISIÓN DE FIRMAS POR NOMBRE (2026-12-02)
+================================================================================
+- Expediente: auditoria_firmas_tecnicos_colision_nombre_GOS_DATA105_2026-12-02.md.
+- Hallazgo: Firmas_Tecnicos solo tiene Tecnico/Firma; save/get/delete usan nombre normalizado, no Tecnicos.ID. Dos nombres iguales ignorando mayúsculas colisionan y el segundo guardado sobrescribe el primero.
+- Test: tests/gos/data105-technician-signature-name-collision-runtime.test.js. Dos firmas sintéticas Alex Rivera/alex rivera; verifica una fila y sobrescritura.
+- Solo harness/documentación; sin cambios productivos/mocks compartidos/firmas reales. Relación F33-SCH-11/F33-REL-03.
+- Estado: PRUEBA PREPARADA; CI PENDIENTE. Migración de identidad bloqueada por F-33.
+================================================================================
