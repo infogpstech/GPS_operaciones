@@ -1217,3 +1217,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - DATA-142 confirma IDs HVE repetidos con Configuracion reordenada durante asignación especial; rotación Ana→Beto se mantiene.
 - DATA-143 confirma snapshot crudo de Configuracion y ausencia de ruta restoreBackup en GOS_CORE.
 - Code Review y comparación aprobados; sin cambios productivos ni mocks compartidos. Gate 0/F-33/Beta continúan bloqueados.
+
+
+[2026-12-02] — GOS-DATA-144, consumidores indirectos de Configuracion
+- Añadida prueba positiva de handleGetAgendaConfig y handleGetOrCreateOrderFolder con encabezados canónicos/reordenados.
+- Verifica lectura de valores semánticos y uso de RootFolderId en FakeDrive; sin cambios productivos/mocks compartidos. CI pendiente.

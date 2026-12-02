@@ -4953,3 +4953,15 @@ GOS-DATA-143 — CERRADA COMO CARACTERIZACIÓN (2026-12-02)
 - DATA-143 IMPLEMENTADA (validación local), no se implementa RestoreManager. Gate 0/F-33/Beta siguen bloqueados.
 - Próximo: DATA-144, revisar consumidores indirectos de handleGetSystemConfig (handleGetAgendaConfig y handleGetOrCreateOrderFolder) y cerrar inventario F33-COMP-05.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-144 — CONSUMIDORES INDIRECTOS DE HANDLEGETSYSTEMCONFIG (2026-12-02)
+================================================================================
+- Objetivo: verificar compatibilidad por encabezados en handleGetAgendaConfig y handleGetOrCreateOrderFolder.
+- Alcance: HoraTurno, CantidadTecnicos y RootFolderId semánticamente alineados en layouts canónico/reordenado.
+- Test: tests/gos/data144-indirect-system-config-consumers-header-reorder-runtime.test.js.
+- Estado: AUDITORÍA COMPLETADA; PRUEBA PREPARADA; CI PENDIENTE.
+- Restricciones: test-only, sin producción/mocks compartidos/Drive real. Gate 0/F-33/Beta bloqueados.
+- Próximo: CI, Code Review y reconciliación de inventario completo F33-COMP-05.
+================================================================================

@@ -1958,3 +1958,13 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Code Review manual y comparación aprobados; solo test/documentación. H-143-01 confirmado: no hay ciclo de recuperación certificado ni RestoreManager definido.
 - DATA-143 IMPLEMENTADA (caracterización local); no acredita Drive real/restauración. Gate 0/F-33/Beta continúan bloqueados.
 - Próximo: revisar consumidores indirectos de handleGetSystemConfig (agenda y carpeta Drive) y cerrar inventario F33-COMP-05; después revisar dependencias de SchemaRegistry/IDs/relaciones/ownership antes de cambios productivos.
+
+
+## GOS-DATA-144 — checkpoint inicial y prueba preparada (2026-12-02)
+- HEAD base: de28e087f2c824601bc7ba86b656625e6fb7eae4; rama v1_work; main intacta.
+- Se auditaron consumidores indirectos de handleGetSystemConfig: handleGetAgendaConfig (HoraTurno/CantidadTecnicos) y handleGetOrCreateOrderFolder (RootFolderId).
+- Nuevo test: tests/gos/data144-indirect-system-config-consumers-header-reorder-runtime.test.js; compara valores semánticos en layouts canónico/reordenado y valida uso de raíz alterna en FakeDrive.
+- Nuevo expediente: auditoria_consumidores_indirectos_config_GOS_DATA144_2026-12-02.md.
+- DATA-139 cubre bootstrap posicional desde hoja vacía; DATA-113 cubre override de raíz en layout canónico. DATA-144 comprueba ambos consumidores indirectos con filas semánticamente alineadas.
+- Solo test/documentación; CI pendiente; sin producción, mocks compartidos ni Google Drive real.
+- Siguiente: CI y revisión; después cerrar inventario F33-COMP-05 o registrar brechas adicionales antes de SchemaRegistry. Gate 0/F-33/Beta bloqueados.

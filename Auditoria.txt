@@ -3760,3 +3760,13 @@ GOS-DATA-143 — CIERRE DE CARACTERIZACIÓN (2026-12-02)
 - H-143-01 confirmado: snapshot no es ciclo de recuperación certificado. Diseño RestoreManager/round-trip permanece pendiente de F-33.
 - DATA-143 IMPLEMENTADA (caracterización local); Gate 0/F-33/Beta siguen bloqueados.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-144 — CONSUMIDORES INDIRECTOS DE CONFIGURACION (2026-12-02)
+================================================================================
+- Se revisan handleGetAgendaConfig y handleGetOrCreateOrderFolder, ambos consumidores indirectos de handleGetSystemConfig.
+- La agenda lee HoraTurno/CantidadTecnicos; la carpeta de orden lee RootFolderId y selecciona la raíz operativa.
+- Prueba positiva test-only con valores semánticos equivalentes en encabezados canónicos/reordenados; CI pendiente.
+- No cambia producción ni mocks compartidos; no usa Drive real. Gate 0/F-33/Beta bloqueados.
+================================================================================

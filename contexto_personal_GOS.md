@@ -1354,3 +1354,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - CI R2 46911014602 SUCCESS, 228/228 PASS. BackupManager conserva Configuracion como matriz cruda; doPost no tiene restoreBackup.
 - Snapshot no equivale a recuperación. RestoreManager queda pendiente de contrato F-33.
 - Próximo: revisar consumidores indirectos de handleGetSystemConfig y cerrar inventario Configuracion.
+
+
+## GOS-DATA-144 — prueba preparada
+- Se comparan handleGetAgendaConfig y handleGetOrCreateOrderFolder con Configuracion canónica/reordenada y filas semánticamente alineadas.
+- Esperado: turnos/cantidad de técnicos equivalentes y uso de RootFolderId alterno en FakeDrive.
+- Test-only; CI pendiente, sin producción ni Drive real.

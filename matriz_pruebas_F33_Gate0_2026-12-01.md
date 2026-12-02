@@ -531,3 +531,8 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## Cierre de evidencia — DATA-143 (2026-12-02)
 - CI R2 46911014602 SUCCESS: 228/228 PASS; Code Review y comparación aprobados.
 - BackupManager preserva Configuracion como matriz cruda y GOS_CORE no ofrece restauración. H-143-01 sigue pendiente de diseño F-33.
+
+
+## Evidencia de caracterización — DATA-144 (2026-12-02)
+- F33-COMP-05: prueba positiva de consumidores indirectos handleGetAgendaConfig y handleGetOrCreateOrderFolder con Configuracion canónica/reordenada.
+- Verifica lectura de HoraTurno/CantidadTecnicos y RootFolderId; CI pendiente. No corrige DATA-139 ni valida Drive real.
