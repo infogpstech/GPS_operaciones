@@ -3307,3 +3307,21 @@ Respaldos R1:
 - contexto_personal_GOS.md: 320cd8d046b18824f532e85c0484336945ca9eed
 - tareas_pendientes.txt: 909d941b76d6ee58728d054c43745932a8d2467f
 ================================================================================
+
+
+================================================================================
+GOS-DATA-135-R2 — CORRECCIÓN DE ASERCIONES TEXTUALES TRAS CI (2026-12-02)
+================================================================================
+- CI inicial run 46877212343: 216/218 PASS. Fallaron dos aserciones textuales, no la política ni el contenido de los documentos.
+- Primera: el test esperaba "No implementar..." mientras el addendum expresa la misma decisión como "Esos diseños no son tareas vigentes".
+- Segunda: el test esperaba "identifica checks heredados" y la matriz usa "identifica legado de roles en servidor".
+- Se ajustan únicamente los patrones para comprobar el texto real. No cambia el alcance normativo ni los documentos ni código productivo.
+- Respaldos R2: - tests/gos/data135-normative-security-plan-docs.test.js: c5db2dc615183fc90d2ab1b713891e6211f556b6
+- Auditoria.txt: ed1e68fc4244838a4d8db5f3179b3d39672530ca
+- ChangesLogs.txt: c2e60331b90f5837c83d34a93d11743438dd000b
+- checkpoint.md: 656fc86d46c4c38980f5eb4e48a2a79412b57468
+- contexto_personal_GOS.md: c0e6a75c7da4e30d10660c1c9f42740519829989
+- tareas_pendientes.txt: a5f87660eec16d421abd63d16efe0ea163fabc5e
+- auditoria_normativa_security_plan_H102_disambiguation_GOS_DATA135_2026-12-02.md: 88f52e81bee1b62d6a6d6bd8d38d1c7ed8133be9
+- Reejecutar CI y revisión final.
+================================================================================

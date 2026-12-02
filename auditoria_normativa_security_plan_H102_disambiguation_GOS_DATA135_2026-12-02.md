@@ -43,3 +43,9 @@ No se ejecutan Apps Script, Google Sheets/Drive ni Beta.
 ## 5. Límites
 
 Solo documentación y test estático. No se modifican handlers, frontend, configuración, datos ni mocks compartidos. Gate 0/F-33 y BETA-GOS-001..009 permanecen bloqueados.
+
+
+## 6. Revisión R2 de CI
+- CI inicial 46877212343: 216/218 PASS; dos asserts usaban formulaciones diferentes de los addenda.
+- Los documentos ya expresaban las decisiones correctas; se ajustaron los patrones del test a "Esos diseños no son tareas vigentes" y "legado de roles en servidor".
+- No se altera la política, la documentación ni el código productivo. R2 requiere CI SUCCESS y Code Review.

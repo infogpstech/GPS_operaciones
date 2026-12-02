@@ -1160,3 +1160,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Eliminados restos de autorización de gateway/sesión de baja latencia en arquitectura/plan.
 - Riesgo de llamada directa queda documentado como limitación del modelo; no se agregan controles backend.
 - Test DATA-135 ampliado; CI pendiente.
+
+
+## GOS-DATA-135-R2 — corrección de test
+- CI 46877212343: 216/218 por dos aserciones textuales no coincidentes.
+- Ajustadas a las frases reales de plan/matriz; solo test. CI pendiente.

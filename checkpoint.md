@@ -1648,3 +1648,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - plan_de_trabajo_gos.md elimina la frase de controles sensibles en puntos de entrada.
 - Test DATA-135 agrega asserts negativos para estas frases. Respaldos: arquitectura_servicios_GOS.md=8058de8d2f5b42ca0136475d083fcb4981072a9e; plan_de_trabajo_gos.md=d452fcfa52e7aa17c563e79e7ca98b17838fb4d0; tests/gos/data135-normative-security-plan-docs.test.js=1bf6652f44ce63232f9bb0ca489e24a06111c593; Auditoria.txt=dbd1caf28e766c5f1346a3a582f2aa6fa5da55a6; ChangesLogs.txt=f12628f9e78ad3e0d0fa5ff0c603a38600913530; checkpoint.md=48eab6a78209e57e5831ab91c98f330898490a8f; contexto_personal_GOS.md=320cd8d046b18824f532e85c0484336945ca9eed; tareas_pendientes.txt=909d941b76d6ee58728d054c43745932a8d2467f.
 - CI y Code Review final R1 pendientes.
+
+
+## GOS-DATA-135-R2 — checkpoint de test
+- Base: 437e262722d8e81813a145c1c29c49edda62e3b9; CI 46877212343: 216/218; dos aserciones textuales del test DATA-135 no coincidían con la redacción vigente de addenda.
+- Alineadas a "Esos diseños no son tareas vigentes" y "legado de roles en servidor". Solo test.
+- Respaldos R2: tests/gos/data135-normative-security-plan-docs.test.js=c5db2dc615183fc90d2ab1b713891e6211f556b6; Auditoria.txt=ed1e68fc4244838a4d8db5f3179b3d39672530ca; ChangesLogs.txt=c2e60331b90f5837c83d34a93d11743438dd000b; checkpoint.md=656fc86d46c4c38980f5eb4e48a2a79412b57468; contexto_personal_GOS.md=c0e6a75c7da4e30d10660c1c9f42740519829989; tareas_pendientes.txt=a5f87660eec16d421abd63d16efe0ea163fabc5e; auditoria_normativa_security_plan_H102_disambiguation_GOS_DATA135_2026-12-02.md=88f52e81bee1b62d6a6d6bd8d38d1c7ed8133be9.
+- Próximo: revisar diff y CI R2 antes de cerrar DATA-135.

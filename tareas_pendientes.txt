@@ -4606,3 +4606,11 @@ GOS-DATA-135-R1 — AJUSTE DE CODE REVIEW (2026-12-02)
 - Reemplazados por riesgo residual documentado y validaciones técnicas mínimas; GOS-Auth no mantiene sesión de servidor.
 - Test DATA-135 agrega aserciones negativas. CI R1 pendiente.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-135-R2 — AJUSTE DE ASSERTS (2026-12-02)
+================================================================================
+- CI 46877212343: 216/218 PASS; dos asserts esperaban frases distintas de las usadas en los addenda.
+- Patrones alineados a las formulaciones reales; solo test estático. CI R2 pendiente.
+================================================================================

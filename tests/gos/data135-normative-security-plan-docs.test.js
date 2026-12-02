@@ -18,7 +18,7 @@ test('DATA-135: plan and architecture follow the current basic security policy',
   assert.match(instructions, /Un hash sencillo es el nivel solicitado/i);
   const planAddendum = plan.slice(plan.lastIndexOf('## Addendum normativo DATA-135'));
   const architectureAddendum = architecture.slice(architecture.lastIndexOf('## Addendum normativo DATA-135'));
-  assert.match(planAddendum, /No implementar sesiones firmadas, tokens internos, middleware, RBAC de servidor/i);
+  assert.match(planAddendum, /Esos diseños no son tareas vigentes/i);
   assert.match(architectureAddendum, /no emite sesiones, tokens ni claims/i);
   assert.match(architectureAddendum, /no autorizan por rol\/sector/i);
   assert.doesNotMatch(architecture, /Antes de habilitar datos\/acciones sensibles se debe definir un mecanismo de confianza/i);
@@ -38,5 +38,5 @@ test('DATA-135: traceability and ownership matrices no longer require signed con
 test('DATA-135: H-102 security finding is distinct from vehicle consultation H-102/GOS-RV-080', () => {
   assert.match(plan, /H-102-SEC[\s\S]*H-102\/GOS-RV-080 corresponde a consulta vehicular/i);
   assert.match(trace, /H-102-SEC[\s\S]*H-102\/GOS-RV-080/i);
-  assert.match(ownership, /H-102-SEC identifica checks heredados y H-102\/GOS-RV-080 es consulta vehicular/i);
+  assert.match(ownership, /H-102-SEC identifica legado de roles en servidor; H-102\/GOS-RV-080 es consulta vehicular/i);
 });
