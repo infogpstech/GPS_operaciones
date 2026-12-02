@@ -1199,3 +1199,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — DATA-142-R1
 - CI 46910319024 falló 226/227 por expectativa incorrecta de cantidad de filas: dos llamadas especiales agregan dos contadores HVE desalineados.
 - Ajuste exclusivo de aserción getLastRow 3→4; no se cambian assertions de IDs repetidos ni código productivo. CI R1 pendiente.
+
+
+[2026-12-02] — GOS-DATA-143, respaldo Configuracion
+- Añadida prueba mock para verificar que BackupManager conserva la matriz Configuracion en su orden original y que restoreBackup no está expuesto por doPost.
+- Documentada la diferencia entre snapshot y recuperación; no se implementa RestoreManager ni se modifican servicios productivos/mocks.
+- CI pendiente; Gate 0/F-33/Beta bloqueados.

@@ -1333,3 +1333,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## GOS-DATA-142 — R1
 - CI inicial falló solo por esperar 3 filas; dos asignaciones especiales crean dos contadores HVE desplazados, por eso son 4 filas incluyendo encabezado y LastTechnicianIndex.
 - Ajustada la expectativa 3→4; se mantienen asserts de IDs repetidos y rotación. CI R1 pendiente.
+
+
+## GOS-DATA-143 — prueba preparada
+- BackupManager preserva Configuracion como matriz cruda; la prueba compara layouts canónico/reordenado y confirma que doPost no expone restoreBackup.
+- H-143-01: hay snapshot, no ciclo de recuperación certificado. RestoreManager queda pendiente de F-33.
+- Test-only; CI pendiente, sin producción ni recursos reales.

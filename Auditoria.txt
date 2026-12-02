@@ -3720,3 +3720,14 @@ GOS-DATA-142 — R1: AJUSTE DE EXPECTATIVA TRAS CI (2026-12-02)
 - La evidencia confirma el comportamiento investigado; la expectativa del test no contaba el segundo append. Se ajusta únicamente 3→4, sin debilitar la detección de ID repetido ni modificar producción.
 - CI R1 pendiente; mantener DATA-142 abierta hasta resultado y revisión.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-143 — AUDITORÍA DE BACKUPMANAGER / CONFIGURACION (2026-12-02)
+================================================================================
+- BackupManager incluye Configuracion entre las diez tablas y obtiene sus valores mediante Database.getTableValues; serializa la matriz sin interpretación semántica de encabezados.
+- No se localizó una acción restoreBackup en el dispatcher de gos-core.js; la acción sintética devuelve “Acción no soportada”. main.js y Utilidades/api-config.js tampoco contienen referencias de backup/restore.
+- Se prepara prueba mock para comprobar preservación exacta de matrices canónicas/reordenadas y ausencia de endpoint de restauración.
+- Hallazgo H-143-01: snapshot no equivale a ciclo de recuperación certificado. Diseño de RestoreManager queda pendiente de F-33.
+- Solo test/documentación; sin producción ni recursos reales. CI pendiente; Gate 0/F-33/Beta bloqueados.
+================================================================================

@@ -4911,3 +4911,16 @@ GOS-DATA-142-R1 — AJUSTE DE EXPECTATIVA TRAS CI (2026-12-02)
 - Corregida solo la expectativa getLastRow 3→4; se conservan las aserciones de IDs repetidos y rotación.
 - Estado: CI R1 PENDIENTE; DATA-142 no se cierra hasta CI y revisión.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-143 — BACKUPMANAGER Y RECUPERACIÓN DE CONFIGURACION (2026-12-02)
+================================================================================
+- Objetivo: comprobar preservación de Configuracion en backup y existencia de ruta de restauración.
+- Evidencia: BackupManager guarda matriz cruda de Database.getTableValues; doPost no registra restoreBackup.
+- Test: tests/gos/data143-backup-config-raw-matrix-no-restore-runtime.test.js.
+- Hallazgo H-143-01: snapshot no es recuperación; diseño RestoreManager/round-trip pendiente de F-33 y propiedad/esquema.
+- Estado: AUDITORÍA COMPLETADA; PRUEBA PREPARADA; CI PENDIENTE.
+- Restricciones: test-only; sin producción, mocks compartidos ni Google runtime. Gate 0/F-33/Beta bloqueados.
+- Próximo: cerrar CI DATA-142-R1 y DATA-143; continuar inventario F33-COMP-05.
+================================================================================

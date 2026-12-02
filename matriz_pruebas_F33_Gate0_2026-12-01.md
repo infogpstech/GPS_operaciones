@@ -512,3 +512,8 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## DATA-142-R1 — ajuste de prueba (2026-12-02)
 - CI inicial 46910319024: 226/227; fallo por expectativa de filas incorrecta, no por resultado funcional.
 - Dos llamadas HVE agregan dos contadores desplazados; se ajusta getLastRow de 3 a 4. CI R1 pendiente.
+
+
+## Evidencia de caracterización — DATA-143 (2026-12-02)
+- F33-COMP-05/BackupManager: prueba de preservación de Configuracion como matriz cruda en layouts canónico/reordenado.
+- El dispatcher GOS_CORE no expone restoreBackup; H-143-01 registra snapshot sin ciclo de recuperación certificado. CI pendiente.

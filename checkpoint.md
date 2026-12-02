@@ -1925,3 +1925,14 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Reauditado el flujo: cada llamada especial vuelve a agregar una fila malformada al no reconocer el contador anterior. Se ajustó solo getLastRow 3→4; aserciones de IDs repetidos, rotación Ana→Beto y escrituras se conservan.
 - Commit R1 en preparación; no se modifica producción ni mocks compartidos. CI R1 pendiente.
 - Próximo: validar R1 y, en paralelo, continuar auditoría independiente BackupManager/recuperación.
+
+
+## GOS-DATA-143 — checkpoint inicial y prueba preparada (2026-12-02)
+- HEAD base: ab7e5d634a71be483637ba670587cc1ded4b2202; rama v1_work. main intacta.
+- Se auditó BackupManager.generateBackup: Configuracion se incluye como matriz cruda de Database.getTableValues y se serializa sin mapear columnas.
+- No se encontró acción restoreBackup en doPost de gos-core.js; la acción de prueba devuelve “Acción no soportada”. main.js y api-config.js no contienen rutas de backup/restore.
+- Nuevo test: tests/gos/data143-backup-config-raw-matrix-no-restore-runtime.test.js; compara matriz canónica/reordenada y comprueba ausencia de restauración expuesta.
+- Nuevo expediente: auditoria_backup_config_no_restore_GOS_DATA143_2026-12-02.md.
+- H-143-01: snapshot no equivale a recuperación certificada. No se diseña ni implementa RestoreManager hasta resolver F-33/propiedad/esquema/migraciones.
+- Solo test/documentación; CI pendiente; sin cambios productivos/mocks compartidos ni Google runtime.
+- Siguiente: resolver CI DATA-142-R1 y DATA-143; después seguir inventario F33-COMP-05 y las dependencias de recuperación.
