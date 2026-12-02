@@ -2225,3 +2225,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## ChangesLogs — DATA-156 (2026-12-02)
 - ChangesLogs.txt registra el inventario frontend/API de identidad y su alcance estático.
 - Commit: 1c0b3a1916debb851caa7a6f857d8f4521a4d087.
+
+
+## Contexto personal — DATA-156 (2026-12-02)
+- contexto_personal_GOS.md incorpora el mapa frontend/API de identidad y las limitaciones de migración.
+- Commit: 2bee396190f2e1de6f74bdd5f90dac9db49a10c7.
