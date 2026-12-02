@@ -709,3 +709,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Se corrigieron los patrones que no coincidían con Instrucciones.md/README.MD, la delimitación exacta de handleUpdateUser y las aserciones de roles en servidor.
 - Registros actualizados en Instrucciones.txt, tareas_pendientes.txt, Auditoria.txt y expediente DATA-97. Sin cambios productivos ni mocks compartidos.
 - get_commit_combined_status para el commit de test devolvió statuses vacío; no se declara CI ejecutado/aprobado. Code Review pendiente. Gate 0/F-33 y Beta siguen bloqueados por H-101/H-102 y decisiones D96.
+
+
+[2026-12-01] — GOS-DATA-97 segundo ajuste del test
+- Detectado y corregido el selector de handleCreateUser, que podía terminar en handleUpdateUserSector por búsqueda de prefijo. Se usan nombres exactos de funciones.
+- Test-only: commit e76df60f9100066bf3228d79ac557d567dd54b4b; checkpoint ea07c52937baebaa3f587267eb0246f272fa8128.
+- CI/Code Review siguen pendientes; combined status sin estados visibles. Sin cambios productivos ni Beta.
