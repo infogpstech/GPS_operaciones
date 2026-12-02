@@ -2306,3 +2306,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## DATA-158-R2 — tareas_pendientes (2026-12-02)
 - tareas_pendientes.txt registra R2, commit y resultado local 7/7 PASS; CI pendiente.
 - Commit: cc54a0f81cf43634aeeeee7517d6370e55d39fa8.
+
+
+## Matriz F-33 — DATA-158-R2 (2026-12-02)
+- La matriz incorpora la alineación de estados y el resultado local 7/7; CI y suite global pendientes.
+- Commit: de93c0a69a3402126fada6787a75d6db0734276c.
