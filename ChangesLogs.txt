@@ -1159,3 +1159,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - CI R1 46897608615 SUCCESS: 222/222 PASS. La falla inicial fue una aserción cross-realm, corregida sin tocar producción.
 - Code Review y comparación aprobados; bootstrap de Configuracion reordenada deja los defaults ilegibles.
 - Correctivo productivo pendiente de F-33; test aislado con FakeSpreadsheet y stub local.
+
+
+[2026-12-02] — Inicio GOS-DATA-140
+- Auditoría de LastTechnicianIndex en handleAutoAssignTechnical: appendRow fijo al crear el contador y actualización por índice derivado del header-map.
+- Se prepara caracterización canónica/reordenada; sin cambios productivos.

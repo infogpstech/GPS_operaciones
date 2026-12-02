@@ -1858,3 +1858,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - HEAD de prueba: ef0f6ab4c82858ad4fd48243c23e6d5b683a9778; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec, intacta. Gate 0/F-33/Beta siguen bloqueados; H-101 pendiente.
 - Documentación: Instrucciones.md completa; README.MD recuperado completo; no se ha completado lectura integral de checkpoint, plan_de_trabajo, tareas, Auditoria, Instrucciones.txt, arquitectura_estructura y ChangesLogs según protocolo. Mantenerlo como pendiente explícito.
 - Próximo: continuar F33-COMP-05 con rutas de Configuracion aún no caracterizadas y completar lectura documental integral antes de cualquier cambio productivo.
+
+
+## GOS-DATA-140 — checkpoint inicial (2026-12-02)
+- HEAD base: 007a3bc3fb6e640bb8586b4e5681fdff6e00faa6; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec. Solo v1_work.
+- DATA-139 cerrada como caracterización local: CI R1 46897608615 SUCCESS, 222/222; H-139-01 confirma bootstrap de Configuracion posicional.
+- H-140-01: handleAutoAssignTechnical agrega LastTechnicianIndex por appendRow fijo y después actualiza la columna Valor según header-map; con Configuracion reordenada la fila queda semánticamente inválida.
+- Auditoría: auditoria_last_technician_index_header_GOS_DATA140_2026-12-02.md. Fuente gos-core.js blob 449a04adc4856778168fab3ad1b6830be3473185.
+- Respaldos: Auditoria.txt 28d720682362b1483d46a467c08e7d7e112856c0; ChangesLogs.txt 9ed115040810da0266b0690985ce223649e91f21; checkpoint.md 653a1ce3a6a3a871565a10dc5779b955af9f3750; contexto_personal_GOS.md 52be4673b6b66bbcb3e9cb92a4a356c92c442110; tareas_pendientes.txt e8bc3c0858372bf236b64b87a2b0060fcd613825.
+- Estado: auditoría completada; test runtime test-only pendiente. Sin producción/mocks compartidos; Gate 0/F-33/Beta bloqueados.

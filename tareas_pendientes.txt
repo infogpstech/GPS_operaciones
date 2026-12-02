@@ -4835,3 +4835,13 @@ GOS-DATA-139 — CERRADA COMO CARACTERIZACIÓN (2026-12-02)
 - DATA-139 IMPLEMENTADA (validación local); H-139-01 confirmado. Correctivo productivo pendiente de F-33; no liberar Gate 0/Beta.
 - Próximo: continuar F33-COMP-05 con rutas de Configuracion pendientes y completar lectura documental integral.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-140 — PRUEBA LASTTECHNICIANINDEX CON HEADERS REORDENADOS (2026-12-02)
+================================================================================
+- H-140-01: handleAutoAssignTechnical crea LastTechnicianIndex con appendRow canónico aunque Configuracion esté reordenada; el update posterior no repara la fila.
+- Preparar test runtime canónico/reordenado con dos técnicos y orden local sintética.
+- Restricciones: test-only; sin producción/mocks compartidos ni recursos reales. Gate 0/F-33/Beta bloqueados.
+- Estado: AUDITORÍA COMPLETADA; TEST PENDIENTE.
+================================================================================

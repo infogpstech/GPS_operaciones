@@ -1291,3 +1291,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - CI R1 46897608615 SUCCESS, 222/222 PASS; Code Review y comparación aprobados.
 - Confirmado que handleGetSystemConfig siembra defaults posicionalmente y devuelve configuración vacía con headers reordenados. Solo caracterización local; correctivo productivo pendiente de F-33.
 - Próximo: continuar F33-COMP-05 y protocolo documental integral.
+
+
+## GOS-DATA-140 — continuidad
+- H-140-01: handleAutoAssignTechnical crea LastTechnicianIndex mediante appendRow posicional y luego actualiza por header-map; con Configuracion reordenada deja la fila inválida.
+- Siguiente: test mock canónico/reordenado para asignación local; no tocar producción ni mocks compartidos.
