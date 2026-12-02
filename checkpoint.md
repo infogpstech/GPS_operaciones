@@ -1832,3 +1832,11 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Auditoría: auditoria_system_config_seed_header_GOS_DATA139_2026-12-02.md. Fuente gos-core.js blob 449a04adc4856778168fab3ad1b6830be3473185.
 - Respaldos: Auditoria.txt c49adbffbf3214fac71b040c4cbb34c98c345a61; ChangesLogs.txt 63332c36b0d454ad63da0b78d9ecc1d30cddba63; checkpoint.md cf868df96bd934bd267ee91f20bb14c6020f74ee; contexto_personal_GOS.md 0be67882f6551623f3912524f0200872f23933bc; tareas_pendientes.txt 77d53fc41c7f05de8dc9577c71521d118fb37afe.
 - Estado: auditoría completada; test runtime test-only pendiente. No modificar producción/mocks compartidos ni liberar Gate 0/F-33/Beta.
+
+
+## GOS-DATA-139 — prueba preparada (2026-12-02)
+- Test: tests/gos/data139-system-config-seed-header-reorder-runtime.test.js.
+- Canónico: valida defaults Sistema/Agenda por encabezado y ocho filas sembradas. Reordenado: appendRow agrega las mismas filas físicas, pero getHeaderMap no reconoce Estado Activo y devuelve data vacía.
+- initializeSystem sustituido localmente; solo FakeSpreadsheet, sin producción/mocks compartidos. CI pendiente.
+- Respaldos y auditoría inicial en commit 7e97520a5c1419e5c06efdf8df6f2a6691ba0a71.
+- Próximo: CI, comparación y Code Review; no liberar F-33/Gate 0/Beta.

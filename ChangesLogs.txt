@@ -1142,3 +1142,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — Inicio GOS-DATA-139
 - Auditoría de handleGetSystemConfig: seeds iniciales se agregan por appendRow canónico, aunque la lectura posterior usa getHeaderMap.
 - Se preparará test aislado para Configuracion vacía con headers reordenados; sin cambios productivos.
+
+
+[2026-12-02] — GOS-DATA-139 prueba runtime
+- Añadido test test-only de handleGetSystemConfig con Configuracion canónica/reordenada.
+- Aísla initializeSystem y verifica el resultado vacío cuando las semillas se agregan en posiciones canónicas sobre encabezados reordenados.
+- CI pendiente; sin cambios productivos ni mocks compartidos.

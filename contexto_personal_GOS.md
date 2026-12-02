@@ -1275,3 +1275,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## GOS-DATA-139 — continuidad (2026-12-02)
 - H-139-01: handleGetSystemConfig siembra Configuracion con appendRow posicional cuando la hoja solo tiene encabezados; headers reordenados pueden volver ilegibles los defaults.
 - Siguiente: prueba mock canónica/reordenada con initializeSystem sustituido localmente; sin cambios productivos.
+
+
+## GOS-DATA-139 — prueba preparada
+- Test-only de handleGetSystemConfig: canónico devuelve seeds Sistema/Agenda; reordenado deja defaults ilegibles y la respuesta vacía. initializeSystem está aislado con stub local.
+- CI pendiente; sin cambios productivos ni mocks compartidos.

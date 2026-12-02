@@ -4808,3 +4808,12 @@ GOS-DATA-139 — PRUEBA DE SEMILLAS CONFIGURACION CON HEADERS REORDENADOS (2026-
 - Restricciones: test-only, sin producción/mocks compartidos ni recursos reales. F-33/Gate 0/Beta bloqueados.
 - Estado: AUDITORÍA COMPLETADA; TEST PENDIENTE.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-139 — PRUEBA RUNTIME PREPARADA (2026-12-02)
+================================================================================
+- Test: tests/gos/data139-system-config-seed-header-reorder-runtime.test.js.
+- Canónico: ocho defaults válidos. Reordenado: appendRow posicional deja filas desplazadas y handleGetSystemConfig devuelve objeto vacío.
+- initializeSystem aislado localmente; test-only, CI pendiente. Sin producción/mocks compartidos.
+================================================================================

@@ -42,3 +42,7 @@ Flujo: handleGetSystemConfig → findOrCreateSheet(Configuracion) → appendRow 
 - services/gos/gos-core.js: 449a04adc4856778168fab3ad1b6830be3473185
 
 **Dictamen:** auditoría inicial; sin implementación. Gate 0/F-33/Beta permanecen bloqueados.
+
+## 6. Prueba preparada
+
+Se añadió tests/gos/data139-system-config-seed-header-reorder-runtime.test.js. Verifica ocho defaults en el esquema canónico y respuesta vacía en el reordenado; sustituye initializeSystem localmente para evitar bootstrap de hojas no relacionadas. Solo FakeSpreadsheet; CI pendiente.

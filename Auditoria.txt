@@ -3620,3 +3620,12 @@ GOS-DATA-139 — AUDITORÍA INICIAL: SEMILLAS DE CONFIGURACION REORDENADA (2026-
 - Respaldos: checkpoint cf868df96bd934bd267ee91f20bb14c6020f74ee; tareas 77d53fc41c7f05de8dc9577c71521d118fb37afe; código 449a04adc4856778168fab3ad1b6830be3473185.
 - Estado: auditoría inicial; test pendiente. Gate 0/F-33/Beta bloqueados.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-139 — PRUEBA RUNTIME PREPARADA (2026-12-02)
+================================================================================
+- Test: tests/gos/data139-system-config-seed-header-reorder-runtime.test.js.
+- Canónico: valida ocho seeds y parámetros Sistema/Agenda por encabezado. Reordenado: valida que se agregan las mismas filas físicas, pero la respuesta de configuración queda vacía por columnas desplazadas.
+- initializeSystem sustituido localmente para aislar el flujo; FakeSpreadsheet; sin producción/mocks compartidos. CI pendiente.
+================================================================================
