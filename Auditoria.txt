@@ -3580,3 +3580,12 @@ GOS-DATA-138 — AUDITORÍA INICIAL: GETNEXTID CON CONFIGURACION REORDENADA (202
 - Respaldos: checkpoint 338eedf31063e4d21a9026c37e810f68a1054083; tareas dbaa40b3ca9915c60d8f29b3164303ee5bdb38bc; código 449a04adc4856778168fab3ad1b6830be3473185.
 - Estado: auditoría inicial; test pendiente. Gate 0/F-33/Beta bloqueados.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-138 — PRUEBA RUNTIME PREPARADA (2026-12-02)
+================================================================================
+- Test: tests/gos/data138-getnextid-counter-header-reorder-runtime.test.js.
+- Canónico: dos llamadas incrementan Counter_TST y generan sufijos 000001/000002. Reordenado: las dos llamadas no encuentran el contador insertado, repiten 000001 y crean dos filas desalineadas.
+- FakeSpreadsheet; test-only, sin producción/mocks compartidos. CI pendiente.
+================================================================================

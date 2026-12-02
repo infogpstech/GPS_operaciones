@@ -1796,3 +1796,11 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Auditoría: auditoria_getnextid_counter_header_GOS_DATA138_2026-12-02.md. Fuente gos-core.js blob 449a04adc4856778168fab3ad1b6830be3473185.
 - Respaldos: Auditoria.txt a692fcf7d8f2211a0b5b1fb6366247292712127c; ChangesLogs.txt b7355516725de169e0f92246219864b7c5548d70; checkpoint.md 338eedf31063e4d21a9026c37e810f68a1054083; contexto_personal_GOS.md b913f2d548366c349a94d5bb1bdd9a00c8115207; tareas_pendientes.txt dbaa40b3ca9915c60d8f29b3164303ee5bdb38bc.
 - Estado: auditoría completada; test runtime test-only pendiente. No tocar producción/mocks compartidos ni liberar Gate 0/F-33/Beta.
+
+
+## GOS-DATA-138 — prueba preparada (2026-12-02)
+- Test: tests/gos/data138-getnextid-counter-header-reorder-runtime.test.js.
+- Canónico: dos llamadas crean/incrementan Counter_TST y generan 000001/000002. Reordenado: appendRow posiciona mal Clave/Valor; la segunda llamada no encuentra la clave y repite 000001, creando otra fila.
+- Solo test/documentación; sin cambios productivos ni mocks compartidos. CI pendiente.
+- Respaldos previos y auditoría registrados en commit f5bbd04dd41c9b1a1085310941ae0c3bca0d780e.
+- Próximo: CI, Code Review y comparación; no liberar F-33/Gate 0/Beta.

@@ -4770,3 +4770,12 @@ GOS-DATA-138 — PRUEBA GETNEXTID CON HEADERS REORDENADOS (2026-12-02)
 - Restricciones: test-only; no modificar producción/mocks compartidos ni recursos reales. F-33/Gate 0/Beta bloqueados.
 - Estado: AUDITORÍA COMPLETADA; TEST PENDIENTE.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-138 — PRUEBA RUNTIME PREPARADA (2026-12-02)
+================================================================================
+- Test: tests/gos/data138-getnextid-counter-header-reorder-runtime.test.js.
+- Canónico: secuencia 000001/000002. Reordenado: appendRow desplaza Clave/Valor, el contador queda invisible, se repite 000001 y se duplican filas.
+- Test-only; CI pendiente, sin cambios productivos ni mocks compartidos.
+================================================================================

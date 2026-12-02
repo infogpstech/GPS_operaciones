@@ -1120,3 +1120,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — Inicio GOS-DATA-138
 - Auditoría de getNextId: la creación de contadores usa appendRow posicional aunque la lectura utiliza getHeaderMap.
 - Se prepara caracterización test-only para Configuracion canónica/reordenada; sin cambios productivos.
+
+
+[2026-12-02] — GOS-DATA-138 prueba runtime
+- Añadido test para getNextId con Configuracion canónica/reordenada.
+- El caso reordenado caracteriza contador invisible, duplicación de filas y repetición del ID generado.
+- CI pendiente; sin cambios productivos ni mocks compartidos.

@@ -40,3 +40,7 @@ Fuente services/gos/gos-core.js, blob 449a04adc4856778168fab3ad1b6830be3473185, 
 - services/gos/gos-core.js: 449a04adc4856778168fab3ad1b6830be3473185
 
 **Dictamen:** auditoría inicial; sin implementación. Gate 0/F-33/Beta permanecen bloqueados.
+
+## 6. Prueba preparada
+
+Se añadió tests/gos/data138-getnextid-counter-header-reorder-runtime.test.js. El caso canónico confirma incremento; el reordenado demuestra que la clave no queda almacenada bajo Clave, que una segunda llamada vuelve a 000001 y que agrega otra fila. Solo FakeSpreadsheet; CI pendiente.

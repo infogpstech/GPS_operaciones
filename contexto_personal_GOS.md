@@ -1254,3 +1254,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## GOS-DATA-138 — continuidad (2026-12-02)
 - H-138-01: getNextId crea Counter_<prefix> mediante appendRow posicional aunque lee Configuracion por encabezados; headers reordenados pueden desalinear la nueva fila.
 - Siguiente: test mock canónico/reordenado para contador faltante; no cambiar producción ni mocks compartidos.
+
+
+## GOS-DATA-138 — prueba preparada
+- Test canónico/reordenado de getNextId. El caso reordenado confirma que Counter_TST queda invisible y las llamadas sucesivas repiten el mismo ID mientras agregan filas desplazadas.
+- CI pendiente; no hay cambios productivos ni mocks compartidos.
