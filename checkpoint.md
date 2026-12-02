@@ -2279,3 +2279,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## Auditoria.txt — DATA-158 (2026-12-02)
 - Auditoria.txt registra el test sintético, resultado local 7/7 y límites de CI/entorno.
 - Commit: 9380dabab0e826f9d7610271e0a453208de3e187.
+
+
+## ChangesLogs — DATA-157/158 (2026-12-02)
+- ChangesLogs.txt registra las brechas DATA-157 y la simulación DATA-158 con resultado local y CI pendiente.
+- Commit: dc47494147bbd193e79830298b2e5ae416c41268.
