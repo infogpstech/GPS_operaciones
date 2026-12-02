@@ -5162,3 +5162,14 @@ GOS-DATA-154 — AUDITORÍA DOCUMENTAL COMPLETADA (2026-12-02)
 - Commit del expediente en v1_work: a8ecac1eba45084d335db064f1b05130d06d1eaf. Checkpoint actualizado después.
 - Próximo: completar reconciliación de ownership/contratos de eventos y continuar F33-COMP-01/H-101, sin exportar ni modificar Users externo.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-155 — INVENTARIO DE CONSUMIDORES USERS EXTERNO (2026-12-02)
+================================================================================
+- Expediente: auditoria_cobertura_F33_COMP01_users_GOS_DATA155_2026-12-02.md.
+- DATA-120/123/124/125/126 caracterizan en FakeSpreadsheet lectura/listado, actualización, eliminación/verificación, creación y cambio de contraseña. DATA-93/94 cubren el uso indirecto de getUserRole en horas extras.
+- CI históricos registrados: 199/199, 202/202, 203/203, 204/204 y 205/205 PASS.
+- Dictamen: consumidores directos caracterizados; F33-COMP-01 global PARCIAL/BLOQUEADO por H-101. No se corrigen handlers ni se modifica Users externo.
+- Próximo: contrato/migración Usuarios y Credenciales GOS, mapa de consumidores frontend/API y pruebas sintéticas de migración/rollback; exportación real requiere autorización.
+================================================================================
