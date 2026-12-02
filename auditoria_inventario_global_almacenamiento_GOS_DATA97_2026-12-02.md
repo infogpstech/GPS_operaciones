@@ -53,3 +53,7 @@ La búsqueda es estática sobre el snapshot v1_work. No demuestra qué código e
 - Se corrigieron las expresiones para comprobar el texto normativo vigente, se delimitaron handlers por nombre exacto y se añadieron aserciones de getUserRole y handleGetOvertimeReport.
 - La corrección es exclusivamente test-only; no modifica el hallazgo H-101/H-102 ni aprueba el comportamiento observado.
 - CI y Code Review continúan pendientes; no declarar la prueba validada hasta obtener evidencia reproducible.
+
+
+### Ajuste adicional de delimitación
+La segunda revisión detectó que el selector de handleCreateUser todavía terminaba en la primera coincidencia del prefijo handleUpdateUser, que corresponde a handleUpdateUserSector. Se cambió a límites exactos con paréntesis. La corrección solo afecta tests/gos/data97-active-storage-inventory.test.js; CI/Code Review siguen pendientes.
