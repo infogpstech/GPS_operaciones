@@ -943,3 +943,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test nuevo: tests/gos/data118-technician-reassignment-header-reorder-runtime.test.js; valida lectura y escritura correcta en columnas reordenadas.
 - Test-only; F33-COMP-04; no se cambió código productivo.
 - Siguiente: verificar DATA-117/118 y continuar con otros consumidores posicionales.
+
+
+## GOS-DATA-119 — vínculo OI–OT por encabezado (2026-12-02)
+- Auditado handleCreateOT: la deduplicación usa otData[i][1] en vez del índice del encabezado OI_ID.
+- Prueba nueva tests/gos/data119-create-ot-oi-id-header-reorder-runtime.test.js; escenario canónico recupera OT y reordenado caracteriza append duplicado.
+- Solo test/documentación; F33-COMP-02/F33-REL-01. Sin cambios productivos ni mocks compartidos.
+- Siguiente: validar CI/Code Review y continuar consumidores posicionales.

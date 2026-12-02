@@ -2681,3 +2681,31 @@ Expediente: auditoria_reasignacion_tecnico_header_GOS_DATA118_2026-12-02.md.
 - Solo harness/documentación; sin cambios productivos ni datos reales. Relación F33-COMP-04.
 - Estado pendiente de CI y Code Review; no cubre asignación automática ni IDs de persona.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-119 — AUDITORÍA INICIAL: VÍNCULO OI–OT DEPENDIENTE DE LA COLUMNA B (2026-12-02)
+================================================================================
+Estado: AUDITORÍA Y DISEÑO DE PRUEBA COMPLETADOS; IMPLEMENTACIÓN TEST-ONLY.
+Solicitud: continuar desde DATA-118, conservar exclusivamente v1_work, registrar checkpoint en cada commit y avanzar por los consumidores posicionales pendientes.
+
+Hallazgo H-F33-COMP-02:
+- Archivo: services/gos/gos-core.js, función handleCreateOT.
+- La búsqueda de una OT existente compara otData[i][1] con oiId, asumiendo que OI_ID siempre ocupa la segunda columna.
+- El mismo handler crea la hoja con un esquema encabezado que identifica explícitamente ID, OI_ID y Estado, pero no utiliza getHeaderMap para la deduplicación.
+- Si OI_ID se mueve a otra columna, la búsqueda no encuentra el vínculo existente y puede insertar una OT duplicada; además el appendRow mantiene el orden físico canónico y puede dejar valores bajo encabezados incorrectos.
+- Dependencia: Ordenes_Trabajo, Ordenes.ID/VIN, Configuracion (numeración) y handleUpdateOrderStatus posterior.
+- Riesgo: duplicación OI/OT y desalineación de datos; la prueba aislará la búsqueda/append con datos sintéticos y numeración manual.
+- Alcance: caracterizar F33-COMP-02 mediante prueba runtime mock pareada (orden canónico frente a OI_ID reordenado). No corregir producción, no aprobar esquema/IDs/FK, no acceder a Sheets/Drive reales ni ejecutar Beta.
+- Criterios: con OI_ID en B recuperar OT existente sin append; con OI_ID reordenado detectar el comportamiento posicional actual, sin alterar datos reales.
+
+Respaldos íntegros previos a edición (blob SHA):
+- Instrucciones.txt: 47d1e243e16e5ee4d68d289d14d1640fe6916f3b
+- Auditoria.txt: 0ada0dd746cdb97317e9d203f88beb15c14581d4
+- ChangesLogs.txt: a2d7968d0569b005c50d74b1a930431707292c59
+- checkpoint.md: d7547378b3dbed756b2403cd8622a4f492b4df18
+- contexto_personal_GOS.md: 2f726c7467b409be113dbab273b0e47ebf493fb0
+- matriz_pruebas_F33_Gate0_2026-12-01.md: f58d011a747c19483a71da8e8bfb365c543e565a
+- tareas_pendientes.txt: 6a873418a4ca1453065795f82941147624fa074b
+El nuevo expediente y test son archivos nuevos; no sustituyen ni modifican archivos previos.
+================================================================================

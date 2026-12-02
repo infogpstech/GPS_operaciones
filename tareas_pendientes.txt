@@ -4239,3 +4239,15 @@ GOS-DATA-118 — PRUEBA RUNTIME DE COMPATIBILIDAD DE REASIGNACIÓN DE TÉCNICOS 
 - Solo harness/documentación; sin cambios productivos/mocks compartidos/datos reales. Relación F33-COMP-04.
 - Estado: PRUEBA PREPARADA; CI PENDIENTE.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-119 — PRUEBA RUNTIME DE COMPATIBILIDAD OI–OT CON OI_ID REORDENADO (2026-12-02)
+================================================================================
+- Expediente: auditoria_oi_ot_header_posicional_GOS_DATA119_2026-12-02.md.
+- Hallazgo: handleCreateOT deduplica Ordenes_Trabajo mediante otData[i][1], suponiendo OI_ID en la columna B.
+- Test: tests/gos/data119-create-ot-oi-id-header-reorder-runtime.test.js. Compara el esquema canónico ID/OI_ID/Estado con ID/Estado/OI_ID usando una OI y OT sintéticas.
+- El test verifica recuperación de la OT existente en el orden canónico y caracteriza el append duplicado cuando OI_ID se desplaza.
+- Solo harness/documentación; sin cambios productivos, mocks compartidos, hojas reales ni Drive real. Relación F33-COMP-02/F33-REL-01.
+- Estado: PRUEBA PREPARADA; CI PENDIENTE. Gate 0/F-33 continúa bloqueado.
+================================================================================

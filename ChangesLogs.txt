@@ -848,3 +848,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-118 prueba de compatibilidad de reasignación
 - Añadida prueba positiva: handleGetTechnicians y handleUpdateOrderTechnician deben mantener campos correctos con encabezados reordenados.
 - Solo test nuevo y expediente; sin cambios productivos. CI pendiente.
+
+
+[2026-12-02] — GOS-DATA-119 prueba de compatibilidad OI–OT
+- Añadida auditoría y prueba runtime mock que compara la deduplicación de handleCreateOT con OI_ID en la columna canónica B y desplazado a C.
+- Se caracteriza que la posición física B provoca append duplicado cuando cambia el orden de encabezados.
+- Solo test/documentación; sin cambios productivos, mocks compartidos ni datos reales. CI pendiente.

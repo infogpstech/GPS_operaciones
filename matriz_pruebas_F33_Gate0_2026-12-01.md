@@ -238,3 +238,9 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## Evidencia de caracterización — DATA-118 (2026-12-02)
 - F33-COMP-04: `tests/gos/data118-technician-reassignment-header-reorder-runtime.test.js` valida lectura de técnicos y reasignación por encabezado con columnas reordenadas.
 - Estado: prueba de conformidad pendiente de CI; no cubre asignación automática ni relación por ID.
+
+
+## Evidencia de caracterización — DATA-119 (2026-12-02)
+- F33-COMP-02/F33-REL-01: `tests/gos/data119-create-ot-oi-id-header-reorder-runtime.test.js` compara la deduplicación OI–OT con OI_ID en B y reordenado a C.
+- Resultado esperado de caracterización: el orden canónico recupera la OT existente; el orden reordenado provoca append duplicado por lectura posicional.
+- Estado: CI pendiente; no modifica handler ni define el contrato final de cardinalidad/IDs.
