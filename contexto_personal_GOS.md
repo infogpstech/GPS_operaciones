@@ -1134,3 +1134,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - handleDeleteUser deja Usuarios_Sectores Activo si Usuario no está en columna A; test-only, sin producción.
 - F33-COMP-01 continúa parcial; H-101 bloquea migración.
 - Siguiente: continuar revalidación de consumidores y documentación pendiente.
+
+
+## GOS-DATA-134 — Usuarios_Sectores lookup/update (2026-12-02)
+- Test positivo preparado para handleGetUserSector/handleUpdateUserSector con headers canónicos y reordenados; ambos usan getHeaderMap.
+- Complementa DATA-109 duplicados y DATA-133 delete posicional.
+- Solo FakeSpreadsheet GOS; CI pendiente.

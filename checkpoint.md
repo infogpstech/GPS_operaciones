@@ -1612,3 +1612,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Sin cambios productivos, configuración, mocks compartidos, Google real ni Beta.
 - HEAD para siguiente etapa: 80991e3757e227fb4971761f4ef47cf68b6281ab; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec, intacta.
 - Siguiente: continuar inventario/revalidación de consumidores y protocolo documental pendiente; Gate 0/F-33 no se libera.
+
+
+## GOS-DATA-134 — checkpoint inicial (2026-12-02)
+- HEAD base: 5f9206edbc2ba5265c52c9fe9ccde40171b85c7a; tree 6e3a1901f840efe2b30707192b38d768853487be; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec. Solo v1_work.
+- DATA-134 cubre lookup/update de Usuarios_Sectores: ambos handlers usan getHeaderMap; DATA-109 solo probó duplicados canónicos; DATA-133 cubre delete posicional.
+- Test positivo compara Usuario/Sector/Estado y Estado/Sector/Usuario; lookup y update deben mantener la columna correcta sin append.
+- Respaldos: Auditoria.txt=08eb92f0502699916c661540aab2334f304e3892; ChangesLogs.txt=99089e7fc9d97cde5c576994efa5bc9fa757e815; checkpoint.md=c14089f76c63ef262433de653a8c0c2954c79aeb; contexto_personal_GOS.md=a6bf239a3160661d185b1b628797b05c8c6832e1; matriz_pruebas_F33_Gate0_2026-12-01.md=38521db02aed5fcb6824327615bf8ae50d67e244; tareas_pendientes.txt=820c43de26bdaaac009d7d6151b9a3a00f30fb34.
+- Sin cambios productivos ni mocks compartidos; CI pendiente.
+- Próximo: CI/Code Review DATA-134 y continuar.

@@ -4567,3 +4567,13 @@ GOS-DATA-133 — CERRADA COMO CARACTERIZACIÓN (2026-12-02)
 - Solo test/documentación; sin cambios productivos, mocks compartidos ni datos reales.
 - F33-COMP-01 sigue parcial y H-101 continúa bloqueando migración.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-134 — PRUEBA DE COMPATIBILIDAD DE LOOKUP/UPDATE USUARIOS_SECTORES CON HEADERS REORDENADOS (2026-12-02)
+================================================================================
+- Expediente: auditoria_user_sector_lookup_update_header_GOS_DATA134_2026-12-02.md.
+- DATA-109 cubre duplicados en layout canónico; DATA-133 confirma que deleteUser sigue siendo posicional.
+- handleGetUserSector/handleUpdateUserSector usan getHeaderMap; test DATA-134 comprueba lookup y actualización correcta con Usuario/Sector/Estado canónicos y Estado/Sector/Usuario reordenados.
+- Solo FakeSpreadsheet GOS local; sin producción, Users externo, mocks compartidos ni datos reales. CI pendiente.
+================================================================================
