@@ -2237,3 +2237,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Commit: 72939aaaf72e93c480b2210947cd8426a8465692.
 - DATA-43 cubre resolución genérica y rollback sintético; DATA-48 cubre duplicidad/relaciones sectoriales aisladas. Falta simulación específica que separe Usuarios/Credenciales, clasifique hashes legacy, aisle duplicados, preserve compatibilidad UI y pruebe rollback de identidad.
 - Dictamen: se permite preparar test-only aislado con IDs inyectados; no migración real ni cambios de producción.
+
+
+## DATA-157/158 — registro de siguiente prueba (2026-12-02)
+- tareas_pendientes.txt registra DATA-157 y abre DATA-158 como simulación sintética de migración de Usuarios/Credenciales/Usuarios_Sectores.
+- Commit: 214b29c82de2d58fd7763ba9e7f7113a4e80754e.
+- DATA-158 debe usar IDs inyectados y datos ficticios; no aprobar formato de ID, esquema ni migración real.
