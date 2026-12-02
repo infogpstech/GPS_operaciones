@@ -1986,3 +1986,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Code Review manual y comparación aprobados; solo test/documentación. DATA-144 IMPLEMENTADA (validación local), no valida Drive real ni corrige bootstrap posicional DATA-139.
 - DATA-145 consolidó el inventario estático F33-COMP-05; con DATA-144 queda cubierta la última ruta indirecta identificada.
 - Siguiente: pasar al siguiente grupo de compatibilidad F-33 según matriz y dependencias; conservar bloqueos Gate 0/F-33/Beta y no corregir producción hasta aprobar contrato.
+
+
+## GOS-DATA-146 — checkpoint inicial y prueba preparada (2026-12-02)
+- HEAD base: dde46d18822f9a7a9b9071e68b7e5c11b2bef70e; rama v1_work; main intacta.
+- DATA-144 cerrada: CI 46911571866 SUCCESS, 229/229. F33-COMP-05 inventariado en DATA-145.
+- Siguiente brecha F33-COMP-06: handleGetOvertimeReport detecta Mes por columna A y escribe Reporte_Horas_Extras mediante appendRow posicional. DATA-130 cubre detección; DATA-146 cubre la escritura de Técnico/Horas Extras/Fecha Generación.
+- Nuevo test: tests/gos/data146-overtime-report-write-header-reorder-runtime.test.js. Nuevo expediente: auditoria_overtime_report_write_header_GOS_DATA146_2026-12-02.md.
+- Test-only; CI pendiente; sin producción/mocks compartidos ni datos reales.
+- Próximo: ejecutar CI, revisar resultados, comparar diff y Code Review; mantener Gate 0/F-33/Beta bloqueados.

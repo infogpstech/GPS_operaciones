@@ -4988,3 +4988,16 @@ GOS-DATA-144 — CERRADA (2026-12-02)
 - F33-COMP-05: inventario estático consolidado en DATA-145 y consumidores caracterizados en DATA-122/131/138-144. Los defectos identificados siguen sin corrección productiva y F-33 no se libera.
 - Próximo: continuar siguiente grupo de compatibilidad F-33 según matriz de dependencias y tareas abiertas.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-146 — ESCRITURA DE REPORTE_HORAS_EXTRAS CON HEADERS REORDENADOS (2026-12-02)
+================================================================================
+- Objetivo: completar F33-COMP-06 más allá de la detección de Mes cubierta por DATA-130.
+- Alcance: persistencia de Técnico, Horas Extras y Fecha Generación con columnas intercambiadas/desplazadas.
+- Evidencia: handleGetOvertimeReport usa appendRow posicional [Mes, Técnico, Horas Extras, Fecha Generación].
+- Test: tests/gos/data146-overtime-report-write-header-reorder-runtime.test.js.
+- Estado: AUDITORÍA COMPLETADA; PRUEBA PREPARADA; CI PENDIENTE.
+- Restricciones: test-only; no modificar producción/mocks compartidos ni recursos reales. Gate 0/F-33/Beta bloqueados.
+- Próximo: CI, comparación y Code Review; después revisar consumidores restantes F33-COMP-06 y contrato de Historial_Estados.
+================================================================================

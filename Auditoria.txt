@@ -3791,3 +3791,14 @@ GOS-DATA-144 — CIERRE DE CARACTERIZACIÓN (2026-12-02)
 - Code Review manual y comparación aprobados; test-only, sin producción/mocks compartidos ni Drive real.
 - DATA-144 IMPLEMENTADA (validación local); prueba positiva de consumidores indirectos. DATA-139 bootstrap posicional permanece como hallazgo separado.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-146 — ESCRITURA DE REPORTE_HORAS_EXTRAS REORDENADO (2026-12-02)
+================================================================================
+- DATA-130 cubre detección de Mes por columna A; se audita ahora la escritura de Técnico/Horas Extras/Fecha Generación.
+- handleGetOvertimeReport persiste appendRow posicional [Mes, Técnico, Horas Extras, Fecha Generación] sin mapear headers.
+- Test DATA-146 compara layout canónico, intercambio Técnico/Horas Extras y Fecha Generación en A; valida valores por encabezado.
+- Hallazgo H-146-01: persistencia semánticamente corrupta con columnas reordenadas; CI pendiente.
+- Solo test/documentación; sin producción/mocks compartidos/recursos reales. Gate 0/F-33/Beta bloqueados.
+================================================================================

@@ -1373,3 +1373,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Agenda y carpeta Drive consumen correctamente valores semánticos de Configuracion reordenada en el harness.
 - DATA-144 caracterizada como compatible para filas alineadas; no corrige bootstrap posicional DATA-139 ni valida Drive real.
 - F33-COMP-05 queda inventariado en todos los consumidores detectados, no corregido productivamente.
+
+
+## GOS-DATA-146 — prueba preparada
+- DATA-130 cubre Mes fuera de A; DATA-146 comprueba persistencia con Técnico/Horas Extras intercambiados y Fecha Generación desplazada.
+- handleGetOvertimeReport calcula 2 horas para la OI sintética, pero appendRow fijo desplaza los campos en layouts reordenados.
+- Test-only; CI pendiente, sin producción ni mocks compartidos.

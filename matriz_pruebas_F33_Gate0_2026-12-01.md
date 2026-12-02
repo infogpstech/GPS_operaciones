@@ -550,3 +550,8 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## Cierre de inventario F33-COMP-05 — DATA-145 (2026-12-02)
 - Accesos directos/indirectos de Configuracion asociados a DATA-122/131/138/139/140/141/142/143/144.
 - Inventario estático y caracterización local; defectos posicionales siguen sin corregir y Gate 0 permanece bloqueado.
+
+
+## Evidencia de caracterización — DATA-146 (2026-12-02)
+- F33-COMP-06: prueba de escritura de Reporte_Horas_Extras con Técnico/Horas Extras intercambiados y Fecha Generación desplazada.
+- handleGetOvertimeReport calcula correctamente pero agrega filas por orden físico fijo; CI pendiente. No modifica producción.
