@@ -922,3 +922,14 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-126 prueba de cambio de contraseña
 - Añadida caracterización mock de handleChangePassword con username/password en columnas canónicas y reordenadas.
 - Solo Users sintética; sin datos reales ni cambios productivos/mocks compartidos. CI pendiente.
+
+
+[2026-12-02] — GOS-DATA-125-R1 cierre
+- CI 46871073191 SUCCESS: 204/204 PASS; Code Review aprobó la aserción corregida.
+
+[2026-12-02] — GOS-DATA-126 validación
+- CI 46871283251 SUCCESS: 205/205 PASS; Code Review y comparación aprobados.
+
+[2026-12-02] — GOS-DATA-127 reasignación automática
+- Añadida auditoría y prueba mock de handleReassignNextJob con Nombre/Sector de Técnicos reordenados.
+- Complementa DATA-118; solo test/documentación, sin cambios productivos. CI pendiente.

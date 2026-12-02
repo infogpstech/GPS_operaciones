@@ -1487,3 +1487,19 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test mock canónico/reordenado con Users sintética; verifyPassword sustituido localmente. Sin datos reales ni cambios productivos.
 - Respaldos previos: Auditoria.txt=743907921e32c8f24effc180d977ba0723eaf0f1; ChangesLogs.txt=7bffb22814b66ac7c3da5e06f35764889bdbd282; checkpoint.md=86508e4fa2204d2736681e28bae81418ba8bdbd2; contexto_personal_GOS.md=a12409dd1dd628d1d21b1e6e9c666d162a3935a7; matriz_pruebas_F33_Gate0_2026-12-01.md=8b7d9e10896077fb9987e8a994eac017276dcbdc; tareas_pendientes.txt=3400c08da70acc20b6d43e6eb8d3b4022de5d371.
 - Siguiente: revisar CI DATA-125-R1 y DATA-126; Code Review y continuar. Gate 0/F-33 y Beta siguen bloqueados.
+
+
+## GOS-DATA-125-R1 — cierre (2026-12-02)
+- Commit: d216bd4100ecd993c750902220f8b4afc4da07b5; CI run 46871073191 SUCCESS, 204/204 PASS.
+- Code Review final aprobó la aserción no tautológica y comparación con respaldo. DATA-125 cerrada.
+
+## GOS-DATA-126 — cierre (2026-12-02)
+- Commit: fe543a12960fa3387e0e91a6c838fadc56a49264; CI run 46871283251 SUCCESS, 205/205 PASS.
+- Code Review y comparación aprobados; test-only sin cambios productivos.
+
+## GOS-DATA-127 — checkpoint (2026-12-02)
+- HEAD antes de cambios: fe543a12960fa3387e0e91a6c838fadc56a49264; tree b03479f482d09f1fa3e850059e5aab38e922c24e; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec. Solo v1_work; main intacta.
+- DATA-127 audita handleReassignNextJob: usa techData[k][1]/[5] en lugar de encabezados Nombre/Sector.
+- Test mock canónico/reordenado para verificar selección del técnico disponible; complementa DATA-118. Sin cambios productivos ni mocks compartidos.
+- Respaldos previos: Auditoria.txt=074754f5e7344cad317d6a524bc0add438cd4b00; ChangesLogs.txt=cb57f86836f57fed4d822e603f50c919d63308d4; checkpoint.md=a8e3518f1872993ee572f473d0c6ea7a62e6e292; contexto_personal_GOS.md=d6346f4f60ef7131a00f25f47e72e0f5339d2fc5; matriz_pruebas_F33_Gate0_2026-12-01.md=bebd8d5b5d119dfee01d069ee19bc41f32665d99; tareas_pendientes.txt=f2094cd8a2d7b792b1eeb8f72f9b7403e48cb5c4.
+- Siguiente: revisar CI DATA-127 y Code Review; continuar otros consumidores posicionales. Gate 0/F-33 y Beta siguen bloqueados.

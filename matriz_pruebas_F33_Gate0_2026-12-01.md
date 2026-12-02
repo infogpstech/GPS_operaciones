@@ -317,3 +317,15 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## Evidencia de caracterización — DATA-126 (2026-12-02)
 - F33-COMP-01: test mock para handleChangePassword con username/password en orden canónico y reordenado.
 - Estado: CI pendiente; sin escritura en GPSpedia real.
+
+
+## Cierre de evidencia — DATA-125-R1 (2026-12-02)
+- CI 46871073191 SUCCESS, 204/204 PASS; aserción corregida y Code Review final aprobado.
+
+## Cierre de evidencia — DATA-126 (2026-12-02)
+- F33-COMP-01: CI 46871283251 SUCCESS, 205/205 PASS; Code Review y comparación aprobados.
+
+## Evidencia de caracterización — DATA-127 (2026-12-02)
+- F33-COMP-04: test mock de handleReassignNextJob ante columnas Nombre/Sector canónicas y reordenadas.
+- Complementa DATA-118 (listado y reasignación directa); no cubre producción ni IDs/FK.
+- Estado: CI pendiente.

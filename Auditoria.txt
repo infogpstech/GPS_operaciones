@@ -2953,3 +2953,42 @@ Respaldos íntegros previos:
 - tareas_pendientes.txt: 3400c08da70acc20b6d43e6eb8d3b4022de5d371
 El expediente y test DATA-126 son nuevos.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-125-R1 — CIERRE TRAS CI Y CODE REVIEW (2026-12-02)
+================================================================================
+- CI del commit corregido d216bd4100ecd993c750902220f8b4afc4da07b5, run 46871073191: SUCCESS, 204/204 PASS, 0 FAIL, 0 skipped.
+- Code Review final: la aserción ya valida hash no vacío y distinto de la contraseña en claro; desapareció la tautología.
+- Comparación con respaldo R1: solo se modificó la aserción documentada; no se alteró el alcance ni el test funcional.
+- DATA-125 queda cerrada como caracterización de createUser en mocks, sin cambios productivos.
+
+================================================================================
+GOS-DATA-126 — CIERRE DE CARACTERIZACIÓN CHANGE PASSWORD (2026-12-02)
+================================================================================
+- CI run 46871283251: SUCCESS, 205/205 PASS, 0 FAIL, 0 skipped.
+- Code Review manual: test verifica actualización canónica y rechazo de búsqueda en layout reordenado; solo FakeSpreadsheet, sin producción ni mocks compartidos.
+- Comparación con respaldo: cambios previos append-only; expediente/test nuevos. Sin diferencias fuera del alcance.
+- DATA-126 queda caracterizada; H-101 y F-33 siguen bloqueando migración/corrección productiva.
+
+================================================================================
+GOS-DATA-127 — AUDITORÍA INICIAL: REASIGNACIÓN AUTOMÁTICA USA ÍNDICES DE TÉCNICOS (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; PRUEBA RUNTIME TEST-ONLY PREPARADA.
+Hallazgo H-F33-COMP-04-AUTO:
+- Archivo: services/gos/gos-core.js, función handleReassignNextJob.
+- El handler obtiene el nombre del técnico desde techData[k][1] y el sector desde techData[k][5], asumiendo el orden ID/Nombre/Lat/Lng/UltimaAct/Sector.
+- Aunque handleGetTechnicians y handleUpdateOrderTechnician fueron caracterizados con headers reordenados por DATA-118, este flujo de reasignación automática conserva accesos posicionales y no está cubierto por ese test.
+- Dependencias: Ordenes (ID/Fecha/Hora/Técnico Asignado/Estado/Sector), Tecnicos (ID/Nombre/Sector) y Historial_Estados si force=true.
+- Riesgo: no encontrar técnicos elegibles o seleccionar incorrectamente al reordenar Nombre/Sector.
+- Alcance: prueba mock pareada de reasignación forzada con un técnico disponible; sin producción, sin mocks compartidos ni datos reales.
+- Criterios: esquema canónico reasigna al técnico disponible; esquema con Nombre/Sector reordenados reproduce no_tech_available.
+Respaldos íntegros previos:
+- Auditoria.txt: 074754f5e7344cad317d6a524bc0add438cd4b00
+- ChangesLogs.txt: cb57f86836f57fed4d822e603f50c919d63308d4
+- checkpoint.md: a8e3518f1872993ee572f473d0c6ea7a62e6e292
+- contexto_personal_GOS.md: d6346f4f60ef7131a00f25f47e72e0f5339d2fc5
+- matriz_pruebas_F33_Gate0_2026-12-01.md: bebd8d5b5d119dfee01d069ee19bc41f32665d99
+- tareas_pendientes.txt: f2094cd8a2d7b792b1eeb8f72f9b7403e48cb5c4
+El expediente y test DATA-127 son nuevos.
+================================================================================

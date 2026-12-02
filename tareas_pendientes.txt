@@ -4389,3 +4389,28 @@ GOS-DATA-126 — PRUEBA RUNTIME DE CHANGE PASSWORD CON HEADERS REORDENADOS (2026
 - Solo FakeSpreadsheet externo; verifyPassword sustituido localmente; sin datos reales, cambios productivos ni mocks compartidos. F33-COMP-01/H-101.
 - Estado: PRUEBA PREPARADA; CI PENDIENTE.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-125-R1 — CERRADA (2026-12-02)
+================================================================================
+- CI 46871073191 SUCCESS: 204/204 PASS, 0 FAIL, 0 skipped.
+- Code Review final aprobado: aserción tautológica reemplazada por verificación del hash; comparación con respaldo correcta.
+- DATA-125 queda cerrada como caracterización test-only.
+
+================================================================================
+GOS-DATA-126 — CERRADA: CHANGE PASSWORD (2026-12-02)
+================================================================================
+- CI 46871283251 SUCCESS: 205/205 PASS, 0 FAIL, 0 skipped.
+- Code Review manual y comparación aprobados; test-only sobre Users sintética, sin cambios productivos.
+- F33-COMP-01 caracterizado parcialmente; H-101 sigue bloqueando migración.
+
+================================================================================
+GOS-DATA-127 — PRUEBA RUNTIME DE REASIGNACIÓN AUTOMÁTICA CON HEADERS DE TÉCNICOS REORDENADOS (2026-12-02)
+================================================================================
+- Expediente: auditoria_reassign_next_job_technicians_header_GOS_DATA127_2026-12-02.md.
+- Hallazgo: handleReassignNextJob usa techData[k][1] y techData[k][5] para Nombre/Sector.
+- Test: tests/gos/data127-reassign-next-job-technician-header-runtime.test.js. Compara selección de técnico disponible con esquema canónico y Nombre/Sector reordenados.
+- Complementa DATA-118; no cambia producción ni mocks compartidos. Relación F33-COMP-04.
+- Estado: PRUEBA PREPARADA; CI PENDIENTE.
+================================================================================

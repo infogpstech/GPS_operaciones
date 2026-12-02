@@ -1032,3 +1032,16 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test nuevo tests/gos/data126-change-password-header-reorder-runtime.test.js; solo Users sintética.
 - F33-COMP-01/H-101; sin cambios productivos.
 - Siguiente: validar CI y Code Review.
+
+
+## GOS-DATA-125-R1 — cierre (2026-12-02)
+- CI 46871073191: 204/204 PASS; Code Review aprobó hash assertion corregida.
+
+## GOS-DATA-126 — cierre (2026-12-02)
+- CI 46871283251: 205/205 PASS; cambio de contraseña caracterizado, sin producción.
+
+## GOS-DATA-127 — reasignación automática (2026-12-02)
+- handleReassignNextJob usa techData[k][1]/[5] para Nombre/Sector.
+- Test nuevo tests/gos/data127-reassign-next-job-technician-header-runtime.test.js compara esquema canónico y reordenado.
+- F33-COMP-04; complementa DATA-118, sin cambios productivos.
+- Siguiente: validar CI/Code Review y continuar.
