@@ -5209,3 +5209,6 @@ GOS-DATA-158 — SIMULACIÓN SINTÉTICA DE USUARIOS/CREDENCIALES (2026-12-02)
 
 
 DATA-158-R2 (2026-12-02): se alinearon los enums sintéticos con DATA-36 (perfil/relación Activo; credencial Activa). Commit 6e3f7a9c8b7c934879742063ce3fba9ebd42f562. Reejecución local Node 22: 7/7 PASS. CI sigue pendiente; no se afirma suite completo.
+
+
+DATA-158-R3 (2026-12-02): se añadieron casos de credencial faltante, sector sin ID estable y múltiples sectores activos sin selección arbitraria. Commit 264aea4092e8fdb17dc6e0ae662d416b933f8cad. Reejecución local Node 22: 10/10 PASS. CI y suite global pendientes.
