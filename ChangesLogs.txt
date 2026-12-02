@@ -1321,3 +1321,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 
 
 [2026-12-02] — DATA-158-R2: estados sintéticos alineados con DATA-36 (Activo/Activa/ResetRequerido); 7/7 PASS local Node 22. CI y suite global pendientes.
+
+
+[2026-12-02] — DATA-158-R3: cobertura adicional de credenciales y sectores
+- Se añaden pruebas para credencial faltante, sector sin ID estable y múltiples sectores activos sin selección arbitraria.
+- Node 22 local: 10/10 PASS; CI y suite completo pendientes.
