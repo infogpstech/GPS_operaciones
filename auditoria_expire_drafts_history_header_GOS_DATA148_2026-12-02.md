@@ -36,3 +36,8 @@ No prueba el invocador doPost/getOrders, la concurrencia ni la expiración de lo
 ## 6. Criterios
 
 CI SUCCESS, comparación y Code Review aprobados; mantener Gate 0/F-33/Beta bloqueados.
+
+
+## 7. Cierre
+
+CI 46913027838 SUCCESS: 232/232 PASS, 0 FAIL, 0 skipped. Code Review manual y comparación aprobados. La orden se marca Expirada; el evento de Historial_Estados queda semánticamente correcto solo en layout canónico. DATA-148 queda IMPLEMENTADA (caracterización local), H-148-01 confirmado.

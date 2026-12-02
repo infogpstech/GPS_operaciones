@@ -33,3 +33,8 @@ Archivo: `tests/gos/data149-job-delay-history-write-header-reorder-runtime.test.
 ## 5. Límites
 
 No prueba el invocador getOrders ni concurrencia; DATA-90/129 cubren efectos de consulta y lectura. No define FSM, idempotencia ni ID de evento. No corrige producción ni libera Gate 0/F-33/Beta.
+
+
+## 7. Cierre
+
+CI 46913310685 SUCCESS: 233/233 PASS, 0 FAIL, 0 skipped. Code Review manual y comparación aprobados. La orden se marca Trabajo retrasado; el evento se desplaza en headers reordenados. DATA-149 queda IMPLEMENTADA (caracterización local), H-149-01 confirmado.

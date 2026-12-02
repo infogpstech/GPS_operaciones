@@ -1407,3 +1407,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - handleLunchAndRescheduling cambia el horario de la orden, pero appendRow del evento Historial_Estados usa posiciones fijas.
 - Test usa un único técnico para aislar la rama de reajuste; horario cambia a 13:00–13:30 y el evento se desplaza con headers reordenados.
 - CI pendiente, test-only.
+
+
+## GOS-DATA-147/148/149 — cierres
+- DATA-147 CI 46912801966 SUCCESS, 231/231; updateOrderStatus escribe Historial_Estados por posición.
+- DATA-148 CI 46913027838 SUCCESS, 232/232; expiración escribe evento por posición.
+- DATA-149 CI 46913310685 SUCCESS, 233/233; retraso escribe evento por posición y reordena campos.
+- Revisión manual aprobada; solo caracterización local. Próximo DATA-150 y demás escritores de historial.

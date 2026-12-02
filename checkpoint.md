@@ -2040,3 +2040,18 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Nuevo test: tests/gos/data150-lunch-rescheduling-history-header-reorder-runtime.test.js. Nuevo expediente: auditoria_lunch_rescheduling_history_header_GOS_DATA150_2026-12-02.md.
 - Test-only; CI pendiente; sin producción ni mocks compartidos.
 - Próximo: CI/Review; después probar rama con técnico alterno y handleReassignNextJob. Gate 0/F-33/Beta bloqueados.
+
+
+## GOS-DATA-147 — cierre (2026-12-02)
+- CI 46912801966 SUCCESS: 231/231 PASS, 0 FAIL, 0 skipped.
+- Code Review manual y comparación aprobados. handleUpdateOrderStatus actualiza Ordenes pero appendRow desplaza Historial_Estados reordenada. H-147-01 confirmado; DATA-147 caracterización local.
+
+## GOS-DATA-148 — cierre (2026-12-02)
+- CI 46913027838 SUCCESS: 232/232 PASS, 0 FAIL, 0 skipped.
+- Code Review y comparación aprobados. checkAndExpireDrafts expira Ordenes; evento se escribe bien solo en layout canónico. H-148-01 confirmado; DATA-148 caracterización local.
+
+## GOS-DATA-149 — cierre (2026-12-02)
+- CI 46913310685 SUCCESS: 233/233 PASS, 0 FAIL, 0 skipped.
+- Code Review y comparación aprobados. checkAndUpdateJobDelays marca retraso; evento de historial queda desplazado con headers reordenados. H-149-01 confirmado; DATA-149 caracterización local.
+- Sin cambios productivos ni mocks compartidos en DATA-147/148/149. Gate 0/F-33/Beta continúan bloqueados.
+- Próximo: DATA-150 CI; después caracterizar rama de reasignación por técnico alterno en handleLunchAndRescheduling y handleReassignNextJob.

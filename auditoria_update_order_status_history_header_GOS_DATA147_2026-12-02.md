@@ -37,3 +37,8 @@ No se caracteriza todavía checkAndExpireDrafts, checkAndUpdateJobDelays, handle
 ## 6. Criterios
 
 CI SUCCESS, revisión manual y comparación del diff; mantener test-only y continuar con los escritores restantes.
+
+
+## 7. Cierre
+
+CI 46912801966 SUCCESS: 231/231 PASS, 0 FAIL, 0 skipped. Code Review manual y comparación aprobados. El estado de Ordenes se actualiza; la fila de historial se desplaza con encabezados reordenados. DATA-147 queda IMPLEMENTADA (caracterización local), H-147-01 confirmado; sin cambios productivos/mocks.

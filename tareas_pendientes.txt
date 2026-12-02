@@ -5065,3 +5065,27 @@ GOS-DATA-150 — ESCRITURA DE HISTORIAL EN COMPENSACIÓN DE ALMUERZO (2026-12-02
 - Restricciones: test-only, sin producción/mocks compartidos/recursos reales. Gate 0/F-33/Beta bloqueados.
 - Próximo: CI/Review; después rama de reasignación alternativa y handleReassignNextJob.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-147 — CERRADA COMO CARACTERIZACIÓN (2026-12-02)
+================================================================================
+- CI 46912801966 SUCCESS: 231/231 PASS; Code Review y comparación aprobados.
+- H-147-01 confirmado: updateOrderStatus actualiza Ordenes, pero appendRow desplaza el evento con headers reordenados.
+================================================================================
+
+================================================================================
+GOS-DATA-148 — CERRADA COMO CARACTERIZACIÓN (2026-12-02)
+================================================================================
+- CI 46913027838 SUCCESS: 232/232 PASS; Code Review y comparación aprobados.
+- H-148-01 confirmado: checkAndExpireDrafts expira la orden, pero el evento queda desplazado con headers reordenados.
+================================================================================
+
+================================================================================
+GOS-DATA-149 — CERRADA COMO CARACTERIZACIÓN (2026-12-02)
+================================================================================
+- CI 46913310685 SUCCESS: 233/233 PASS; Code Review y comparación aprobados.
+- H-149-01 confirmado: checkAndUpdateJobDelays marca retraso, pero el evento queda desplazado con headers reordenados.
+- Todas son pruebas test-only; sin correcciones productivas. Gate 0/F-33/Beta bloqueados.
+- Próximo: cerrar DATA-150; luego rama de técnico alterno en handleLunchAndRescheduling y handleReassignNextJob.
+================================================================================

@@ -1265,3 +1265,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-150, compensación de almuerzo
 - Añadida prueba de reajuste de horario y escritura Historial_Estados con headers canónicos/reordenados.
 - Horario cambia correctamente; evento se desplaza por appendRow posicional. Sin cambios productivos/mocks compartidos. CI pendiente.
+
+
+[2026-12-02] — Cierre GOS-DATA-147/148/149
+- DATA-147 CI 46912801966 SUCCESS: 231/231 PASS; escritor handleUpdateOrderStatus caracterizado.
+- DATA-148 CI 46913027838 SUCCESS: 232/232 PASS; checkAndExpireDrafts caracterizado.
+- DATA-149 CI 46913310685 SUCCESS: 233/233 PASS; checkAndUpdateJobDelays caracterizado.
+- Code Review y comparación aprobados; solo pruebas y documentación, sin producción/mocks compartidos.

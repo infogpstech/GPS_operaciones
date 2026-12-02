@@ -3852,3 +3852,28 @@ GOS-DATA-150 — ESCRITURA HISTORIAL_ESTADOS DESDE LUNCHANDRESCHEDULING (2026-12
 - H-150-01: evento desplazado con headers reordenados aunque el horario cambie correctamente a 13:00–13:30.
 - Test-only; CI pendiente, sin producción/mocks compartidos/recursos reales. Gate 0/F-33/Beta bloqueados.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-147 — CIERRE DE CARACTERIZACIÓN (2026-12-02)
+================================================================================
+- CI 46912801966 SUCCESS: 231/231 PASS, 0 FAIL, 0 skipped.
+- handleUpdateOrderStatus actualiza Ordenes, pero el evento de Historial_Estados queda desplazado en headers reordenados.
+- Code Review manual y comparación aprobados; test-only, sin producción/mocks compartidos. H-147-01 confirmado.
+================================================================================
+
+================================================================================
+GOS-DATA-148 — CIERRE DE CARACTERIZACIÓN (2026-12-02)
+================================================================================
+- CI 46913027838 SUCCESS: 232/232 PASS, 0 FAIL, 0 skipped.
+- checkAndExpireDrafts cambia Ordenes a Expirada; el evento se escribe correctamente solo en headers canónicos.
+- Code Review manual y comparación aprobados; test-only. H-148-01 confirmado.
+================================================================================
+
+================================================================================
+GOS-DATA-149 — CIERRE DE CARACTERIZACIÓN (2026-12-02)
+================================================================================
+- CI 46913310685 SUCCESS: 233/233 PASS, 0 FAIL, 0 skipped.
+- checkAndUpdateJobDelays marca la orden Trabajo retrasado; el evento nuevo queda desplazado con Historial_Estados reordenada.
+- Code Review manual y comparación aprobados; test-only. H-149-01 confirmado.
+================================================================================
