@@ -4343,3 +4343,21 @@ GOS-DATA-124 — PRUEBA RUNTIME DE DELETE/VERIFY USER CON HEADERS REORDENADOS (2
 - Solo FakeSpreadsheet externo; sin datos reales, cambios productivos ni mocks compartidos. Relación F33-COMP-01/H-101.
 - Estado: PRUEBA PREPARADA; CI PENDIENTE.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-124 — CERRADA: DELETE/VERIFY USERS (2026-12-02)
+================================================================================
+- CI 46870653442 SUCCESS: 203/203 PASS, 0 FAIL, 0 skipped.
+- Code Review manual y comparación aprobados; test-only con Users sintética, sin datos reales ni cambios productivos.
+- F33-COMP-01 amplía su caracterización de lectura/eliminación; H-101 continúa bloqueando migración.
+
+================================================================================
+GOS-DATA-125 — PRUEBA RUNTIME DE CREATE USER Y DUPLICADOS CON HEADERS REORDENADOS (2026-12-02)
+================================================================================
+- Expediente: auditoria_users_create_header_posicional_GOS_DATA125_2026-12-02.md.
+- Hallazgo: handleCreateUser comprueba duplicados mediante row[1] y agrega un registro con orden fijo A:H.
+- Test: tests/gos/data125-create-user-header-reorder-runtime.test.js. El esquema canónico rechaza username duplicado; el reordenado lo deja pasar y agrega fila desalineada.
+- Helpers de rol/sector/actualización de sector sustituidos localmente. Solo FakeSpreadsheet externo; no GPSpedia real, producción ni mocks compartidos.
+- Relación F33-COMP-01/H-101. Estado: PRUEBA PREPARADA; CI PENDIENTE.
+================================================================================

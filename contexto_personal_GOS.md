@@ -1005,3 +1005,14 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test nuevo tests/gos/data124-users-delete-verify-header-reorder-runtime.test.js con Users sintética; helpers locales aislados.
 - F33-COMP-01/H-101; no escribir en GPSpedia ni cambiar producción.
 - Siguiente: validar CI/Code Review y continuar.
+
+
+## GOS-DATA-124 — cierre (2026-12-02)
+- CI 46870653442: 203/203 PASS; Code Review y comparación aprobados.
+- Delete/verify Users caracterizados en mocks; sin cambios productivos.
+
+## GOS-DATA-125 — creación de Users (2026-12-02)
+- handleCreateUser comprueba duplicados en row[1] y agrega filas con orden A:H fijo.
+- Test nuevo tests/gos/data125-create-user-header-reorder-runtime.test.js: canónico rechaza duplicado; reordenado lo agrega y desplaza campos.
+- F33-COMP-01/H-101; solo Users sintética, no GPSpedia real.
+- Siguiente: validar CI/Code Review y continuar.

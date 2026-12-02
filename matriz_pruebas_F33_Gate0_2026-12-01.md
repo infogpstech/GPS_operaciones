@@ -293,3 +293,13 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - F33-COMP-01: test mock para handleDeleteUser/handleVerifyPassword con username/password canónicos y reordenados.
 - Solo Spreadsheet externo sintético; no se escribe en GPSpedia. H-101 sigue bloqueando migración.
 - Estado: CI pendiente.
+
+
+## Cierre de evidencia — DATA-124 (2026-12-02)
+- F33-COMP-01: CI 46870653442 SUCCESS, 203/203 PASS. Code Review manual y comparación aprobados.
+- Delete/verify Users caracterizados con hoja sintética; no se modifica GPSpedia.
+
+## Evidencia de caracterización — DATA-125 (2026-12-02)
+- F33-COMP-01: test mock de handleCreateUser ante duplicado y encabezados A:H reordenados.
+- Caracteriza que la comprobación row[1] no detecta el usuario si B deja de ser username y el append fijo desalinearía campos.
+- Estado: CI pendiente; H-101 bloquea cambios productivos.

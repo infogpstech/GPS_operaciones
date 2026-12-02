@@ -899,3 +899,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-124 prueba de delete/verify Users
 - Añadida caracterización mock de handleDeleteUser/handleVerifyPassword ante username/password reordenados.
 - Solo FakeSpreadsheet externo y helpers aislados; sin escrituras GPSpedia ni cambios productivos. CI pendiente.
+
+
+[2026-12-02] — GOS-DATA-124 validación de CI y Code Review
+- Workflow GOS static audit 46870653442 SUCCESS: 203/203 PASS, 0 FAIL, 0 skipped.
+- Revisión manual y comparación aprobadas; delete/verify Users caracterizados con hoja sintética.
+
+[2026-12-02] — GOS-DATA-125 prueba de creación de Users
+- Añadida caracterización mock de detección de duplicados y append A:H de handleCreateUser con encabezados reordenados.
+- Solo FakeSpreadsheet externo; sin escrituras GPSpedia ni cambios productivos/mocks compartidos. CI pendiente.

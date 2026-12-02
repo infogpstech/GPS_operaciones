@@ -1454,3 +1454,16 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test mock canónico/reordenado con Users sintética; helpers locales sustituidos. Sin datos reales ni cambios productivos.
 - Respaldos previos: Auditoria.txt=7efd4c4ac02bf927fa88942fc8c375253aadc681; ChangesLogs.txt=26b16f387b4c763af6d8aa2775c949c8c0e009a7; checkpoint.md=5e8a0d59ee3bcdee30ea158d477c5761d1499dbe; contexto_personal_GOS.md=2984ab03524c939df8e2f421242139dde84f60b4; matriz_pruebas_F33_Gate0_2026-12-01.md=d0a06d7407adc3327b20f4202e85bf12036363d9; tareas_pendientes.txt=875f381a43244accfb8e51845ae5bc44f0b5b626.
 - Siguiente: revisar CI DATA-124 y Code Review; continuar caracterizaciones independientes. Gate 0/F-33 y Beta siguen bloqueados.
+
+
+## GOS-DATA-124 — cierre (2026-12-02)
+- Commit: 2f0d1ae813fb60ec3515e2b568daca2f6a369169; CI run 46870653442 SUCCESS, 203/203 PASS, 0 FAIL, 0 skipped.
+- Code Review manual y comparación aprobados; test-only con Users sintética.
+- F33-COMP-01 amplía su caracterización; no se modifica ni migra Users.
+
+## GOS-DATA-125 — checkpoint (2026-12-02)
+- HEAD antes de cambios: 2f0d1ae813fb60ec3515e2b568daca2f6a369169; tree dcbc1226d5640efaf25b485c74fdf04201c5dbe2; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec. Solo v1_work; main intacta.
+- DATA-125 audita handleCreateUser: detección de duplicados por row[1] y append fijo A:H.
+- Test mock compara duplicado canónico y encabezados reordenados; helpers de rol/sector aislados. Sin datos reales ni cambios productivos.
+- Respaldos previos: Auditoria.txt=c11cebb77cb9cf69803fc01faf05e7a76e54cc6d; ChangesLogs.txt=72fb1d45ccd2c4de5c7d57ae5bf72b5c63fc5319; checkpoint.md=800e3b6c323b4f0e545d2587373b971b3338a07b; contexto_personal_GOS.md=6a295eacf50cd5e8e1e2b02edf3eba62bb2900c1; matriz_pruebas_F33_Gate0_2026-12-01.md=ed6df19225f847d65c6b0d406afdcfc1bd619032; tareas_pendientes.txt=f4992569bfbd4b3acdc5688fca34ad5b78200847.
+- Siguiente: revisar CI DATA-125 y Code Review; continuar con otras brechas F-33 independientes. Gate 0/F-33 y Beta siguen bloqueados.

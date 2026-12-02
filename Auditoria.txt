@@ -2865,3 +2865,34 @@ Respaldos íntegros previos a edición:
 - tareas_pendientes.txt: 875f381a43244accfb8e51845ae5bc44f0b5b626
 El expediente y test DATA-124 son nuevos.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-124 — CIERRE DE CARACTERIZACIÓN F33-COMP-01 (2026-12-02)
+================================================================================
+- CI GOS static audit run 46870653442: SUCCESS; 203 pruebas, 203 PASS, 0 FAIL, 0 skipped.
+- Code Review manual: test de verificación/eliminación con Users sintética; helpers locales aislados; sin cambios productivos ni mocks compartidos.
+- Comparación con respaldo: registros previos modificados únicamente por adición; expediente y test nuevos. Sin diferencias fuera del alcance.
+- H-F33-COMP-01 amplía su caracterización de lectura/eliminación; no modifica ni migra Users.
+
+================================================================================
+GOS-DATA-125 — AUDITORÍA INICIAL: CREACIÓN DE USERS USA ÍNDICES A:H (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; PRUEBA RUNTIME TEST-ONLY PREPARADA.
+Hallazgo H-F33-COMP-01-CREATE:
+- Archivo: services/gos/gos-core.js, función handleCreateUser.
+- La comprobación de duplicados usa data[i][1] como username; el append construye la fila en orden físico fijo ID, username, password, privilegios, teléfono, correo, nombre completo y campo vacío.
+- Con encabezados reordenados, la comprobación puede no detectar un username existente (si B contiene privilegios), permitir duplicado y anexar valores bajo columnas semánticamente equivocadas.
+- Dependencias: Users externo, getUserRole, handleGetUserSector, handleUpdateUserSector, hashPassword y logToSheet; helpers de sector/rol se sustituyen localmente en el test.
+- Riesgo: duplicados y desalineación de datos; H-101 impide ejecutar cualquier escritura contra GPSpedia real.
+- Alcance: test mock con fila sintética duplicada; canónico frente a reordenado; no datos reales, no producción, no mocks compartidos, no despliegue.
+- Criterios: canónico rechaza duplicado; reordenado no lo detecta y agrega fila en orden fijo, demostrando el defecto.
+Respaldos íntegros previos a edición:
+- Auditoria.txt: c11cebb77cb9cf69803fc01faf05e7a76e54cc6d
+- ChangesLogs.txt: 72fb1d45ccd2c4de5c7d57ae5bf72b5c63fc5319
+- checkpoint.md: 800e3b6c323b4f0e545d2587373b971b3338a07b
+- contexto_personal_GOS.md: 6a295eacf50cd5e8e1e2b02edf3eba62bb2900c1
+- matriz_pruebas_F33_Gate0_2026-12-01.md: ed6df19225f847d65c6b0d406afdcfc1bd619032
+- tareas_pendientes.txt: f4992569bfbd4b3acdc5688fca34ad5b78200847
+El expediente y test DATA-125 son nuevos.
+================================================================================
