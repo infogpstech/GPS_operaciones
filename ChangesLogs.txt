@@ -1255,3 +1255,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-148, expiración de borradores
 - Añadida caracterización de checkAndExpireDrafts con Historial_Estados canónica/reordenada.
 - Estado de Ordenes cambia a Expirada, pero el evento se desplaza por appendRow posicional. Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+[2026-12-02] — GOS-DATA-149, retrasos e historial
+- Añadida prueba de checkAndUpdateJobDelays para persistencia de evento Trabajo retrasado con Historial_Estados reordenada.
+- Orden se marca retrasada, pero el evento queda desplazado por appendRow posicional. Sin cambios productivos/mocks compartidos. CI pendiente.

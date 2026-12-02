@@ -3832,3 +3832,13 @@ GOS-DATA-148 — ESCRITURA HISTORIAL_ESTADOS DESDE CHECKANDEXPIREDRAFTS (2026-12
 - H-148-01: evento desplazado cuando Historial_Estados está reordenada. CI pendiente.
 - Solo test/documentación; sin producción/mocks compartidos/recursos reales. Gate 0/F-33/Beta bloqueados.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-149 — ESCRITURA HISTORIAL_ESTADOS DESDE CHECKANDUPDATEJOBDELAYS (2026-12-02)
+================================================================================
+- DATA-129 cubre lectura posicional y fallback; DATA-149 comprueba además la escritura del evento Trabajo retrasado.
+- Con fecha programada vencida, la orden se marca Trabajo retrasado en ambos layouts; appendRow escribe correctamente solo con headers canónicos.
+- H-149-01: lectura y escritura posicionales combinadas alteran evento/fallback con historial reordenado. CI pendiente.
+- Solo test/documentación; sin producción/mocks compartidos/recursos reales. Gate 0/F-33/Beta bloqueados.
+================================================================================

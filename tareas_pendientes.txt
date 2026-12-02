@@ -5039,3 +5039,16 @@ GOS-DATA-148 — ESCRITURA DE HISTORIAL DESDE CHECKANDEXPIREDRAFTS (2026-12-02)
 - Restricciones: test-only; sin producción/mocks compartidos/recursos reales. Gate 0/F-33/Beta bloqueados.
 - Próximo: CI/Review; después checkAndUpdateJobDelays, handleLunchAndRescheduling y reassignNextJob.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-149 — ESCRITURA DE EVENTO DE RETRASO EN HISTORIAL_ESTADOS (2026-12-02)
+================================================================================
+- Objetivo: complementar DATA-129 verificando la escritura de checkAndUpdateJobDelays.
+- Alcance: orden Instalando con inicio sintético vencido; comprobar cambio Trabajo retrasado y evento en layout canónico/reordenado.
+- Test: tests/gos/data149-job-delay-history-write-header-reorder-runtime.test.js.
+- Hallazgo H-149-01: lectura y appendRow posicionales pueden combinar fallback y evento desplazado.
+- Estado: AUDITORÍA COMPLETADA; PRUEBA PREPARADA; CI PENDIENTE.
+- Restricciones: test-only; sin producción/mocks compartidos/recursos reales. Gate 0/F-33/Beta bloqueados.
+- Próximo: CI/Review; después handleLunchAndRescheduling y reassignNextJob.
+================================================================================

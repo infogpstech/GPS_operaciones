@@ -1396,3 +1396,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## GOS-DATA-148 — prueba preparada
 - checkAndExpireDrafts cambia la orden a Expirada por encabezado, pero appendRow del evento usa orden físico fijo.
 - Test canónico/reordenado; CI pendiente, sin cambios productivos/mocks.
+
+
+## GOS-DATA-149 — prueba preparada
+- Complementa DATA-129: checkAndUpdateJobDelays lee historial por posición y, al marcar retraso, también escribe por appendRow fijo.
+- Orden queda Trabajo retrasado; evento se desplaza con headers reordenados. CI pendiente.

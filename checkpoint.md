@@ -2022,3 +2022,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Verifica que Ordenes cambia Borrador→Expirada y que Historial_Estados recibe evento posicionalmente desplazado con headers reordenados.
 - Solo test/documentación; CI pendiente; sin producción/mocks compartidos.
 - Próximo: CI/Review y continuar checkAndUpdateJobDelays, handleLunchAndRescheduling y reassignNextJob como escritores de historial. Gate 0/F-33/Beta bloqueados.
+
+
+## GOS-DATA-149 — checkpoint inicial y prueba preparada (2026-12-02)
+- HEAD base: 0f579fa4dac14b79b7a5fd474172c898a0bb4935; rama v1_work; main intacta.
+- DATA-147/148 continúan con CI/Review; se caracteriza además la escritura de checkAndUpdateJobDelays, complementando DATA-129.
+- Nuevo test: tests/gos/data149-job-delay-history-write-header-reorder-runtime.test.js. Nuevo expediente: auditoria_job_delay_history_write_GOS_DATA149_2026-12-02.md.
+- Orden sintética pasa a Trabajo retrasado en ambos layouts; Historial_Estados recibe el evento correctamente solo en canónico.
+- Test-only; CI pendiente; sin producción/mocks compartidos.
+- Próximo: CI/Review; después caracterizar handleLunchAndRescheduling y reassignNextJob como escritores restantes. Gate 0/F-33/Beta bloqueados.
