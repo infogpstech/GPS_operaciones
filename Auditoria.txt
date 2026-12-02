@@ -3930,8 +3930,12 @@ GOS-DATA-154 — AUDITORÍA CONTRACTUAL F33-SCH-12 (2026-12-02)
 - H-154-01: Historial_Estados no tiene ID propio; el ID OI no identifica eventos 1:N.
 - H-154-02: DATA-98 reproduce duplicados ante repetición; no hay scope/ventana/contrato de idempotencia.
 - H-154-03: FK solo candidata a OI; el alcance OI/OT y cardinalidad no están definidos.
-- H-154-04: GOS-Orders figura como owner propuesto, pero existen productores de despacho/agenda; falta imponer escritor único y contrato entre servicios.
+- H-154-04 (precisado): la matriz de propiedad ya asigna GOS-Orders como escritor único; falta mapear productores heredados a comandos Orders y materializar límites interservicio.
 - H-154-05: actor/origen, timestamp canónico, zona horaria y secuencia no están definidos; Usuario no representa identidad verificada.
 - H-154-06: fallo parcial, compensación/reconciliación, inmutabilidad y retención pendientes.
 - Dictamen: F33-SCH-12 PARCIAL / BLOQUEADO POR CONTRATO. Solo auditoría documental; no modificar handlers, esquema, mocks compartidos ni datos reales. Gate 0/F-33/Beta bloqueados.
 ================================================================================
+
+
+[DATA-154 — precisión de ownership, 2026-12-02]
+La matriz de propiedad y arquitectura de servicios ya definen GOS-Orders como único escritor de Historial_Estados. Se corrige la interpretación previa: el problema pendiente es la ruta de los productores heredados del monolito hacia el propietario y la falta de despliegues/comandos interservicio implementados; no la ausencia de una propuesta de propietario.
