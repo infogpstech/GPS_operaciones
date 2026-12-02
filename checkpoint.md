@@ -2215,3 +2215,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## DATA-156 — tarea registrada (2026-12-02)
 - tareas_pendientes.txt incorpora el inventario de consumidores frontend/API de identidad y su dictamen estático.
 - Commit: c79b1642be4177bccd2cc4a76ce43c3198b53b61.
+
+
+## Auditoria.txt — DATA-156 (2026-12-02)
+- Auditoria.txt registra las rutas frontend/API de identidad, el perfil legacy y el fallback de sector.
+- Commit: edf9894153306bdbd853f163c191650d0b59f397.
