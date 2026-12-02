@@ -2441,3 +2441,20 @@ Prueba DATA-107: inicializar el mock y registrar un evento Auditoria y otro Logs
 
 Relación: F33-SCH-11 y contrato de eventos/auditoría. La identidad, owner, privacidad y retención requieren definición F-33. Gate 0/Beta bloqueados.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-108 — AUDITORÍA INICIAL: CLAVES DE CONTADOR DUPLICADAS (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; PRUEBA RUNTIME TEST-ONLY PREPARADA; CI PENDIENTE.
+Expediente: auditoria_contador_config_duplicado_GOS_DATA108_2026-12-02.md.
+
+Hallazgo H-CONFIG-COUNTER-DUPLICATE:
+- getNextId busca Counter_<prefix> en Configuracion y se detiene en la primera coincidencia.
+- No detecta claves Counter duplicadas ni verifica colisión del ID generado en la tabla destino.
+- Configuracion.Clave es candidata a clave natural, sin restricción única implementada.
+
+Prueba DATA-108: preparar dos filas Counter_TST con valores distintos; invocar getNextId y verificar que incrementa la primera, deja la segunda y devuelve el ID de la primera. Solo test/documentación; sin cambios productivos/mocks compartidos/datos reales.
+
+Relación: F33-SCH-02/03/11. Contrato de contador/ID y reparación de duplicados no aprobado. Gate 0/Beta bloqueados.
+================================================================================

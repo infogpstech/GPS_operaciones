@@ -1272,3 +1272,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - DATA-107: prueba runtime para Auditoria/Logs sin ID de evento y actor SISTEMA; solo test/documentación, sin cambios productivos.
 - Estado: CI pendiente; F-33 continúa bloqueado.
 - Siguiente: verificar Actions DATA-107 y continuar con el siguiente hallazgo de identidad/eventos.
+
+
+## GOS-DATA-108 — checkpoint (2026-12-02)
+- HEAD de partida: 97ffde7b6ce2a4d4fb4ac3a8b96e849362d7670a; tree 77182ff371b5ef7b365fe5a0cb4951aa1ce6a77a; main intacta.
+- DATA-104 corregida 184/184 PASS; DATA-105 test PASS en la misma suite. DATA-106 185/185 PASS. DATA-107 run 46796916700 en progreso al iniciar DATA-108.
+- Respaldos Git: Auditoria.txt 0fc33e64029289abd407d8cc5fcd05f22738ce3d; tareas_pendientes.txt f2ead5e8355a683ffa338153a9e7535ec71a5553; ChangesLogs.txt a638c15cefd3b06cfb46eb77dd54e57a4b12c1d4; contexto_personal_GOS.md c659b7e3e8d2fe84b2dfe0524f93db1a9bfb4b35; checkpoint.md 23909ceb723e8e4e690e6b7a46cba8186ac53393; matriz F-33 25f2bf7344aa05e43caf37ad051e5dd528009c91.
+- DATA-108: test runtime de claves de contador duplicadas; solo test/documentación, sin cambios productivos.
+- Estado: CI pendiente; F-33-SCH-02/03/11 bloqueados.
+- Siguiente: revisar Actions DATA-107/108 y continuar con otra caracterización independiente.

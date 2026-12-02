@@ -856,3 +856,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test nuevo: tests/gos/data107-audit-log-event-id-runtime.test.js; inicializa mocks y verifica headers, actor y contenido.
 - Test-only; no añadir auth/RBAC servidor. Contrato de ID, actor, owner, privacidad y retención pendiente F-33.
 - Siguiente: comprobar CI DATA-107 y seguir con más caracterizaciones de eventos.
+
+
+## GOS-DATA-108 — contador duplicado en Configuracion (2026-12-02)
+- getNextId detiene búsqueda en primera coincidencia Counter_<prefix>; no detecta duplicados ni colisión destino.
+- Test nuevo: tests/gos/data108-duplicate-config-counter-key-runtime.test.js; dos claves iguales con valores distintos, verifica incremento de la primera.
+- Test-only; F33-SCH-02/03/11; contrato ID/UK/reparación bloqueado por F-33.
+- Siguiente: comprobar CI DATA-107/108 y continuar con otras pruebas de integridad.

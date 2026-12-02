@@ -4110,3 +4110,14 @@ GOS-DATA-107 — PRUEBA RUNTIME DE AUDITORIA/LOGS SIN ID DE EVENTO (2026-12-02)
 - Solo harness/documentación; sin cambios productivos/mocks compartidos/datos reales. Relación F33-SCH-11.
 - Estado: PRUEBA PREPARADA; CI PENDIENTE. Contrato de identidad/owner/retención sigue pendiente.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-108 — PRUEBA RUNTIME DE CLAVES DE CONTADOR DUPLICADAS (2026-12-02)
+================================================================================
+- Expediente: auditoria_contador_config_duplicado_GOS_DATA108_2026-12-02.md.
+- Hallazgo: getNextId utiliza primera coincidencia Counter_<prefix> y no detecta duplicados ni colisión destino.
+- Test: tests/gos/data108-duplicate-config-counter-key-runtime.test.js. Dos Counter_TST sintéticos con valores distintos; verifica incremento del primero y permanencia del segundo.
+- Solo harness/documentación; sin cambios productivos/mocks compartidos/datos reales. Relación F33-SCH-02/03/11.
+- Estado: PRUEBA PREPARADA; CI PENDIENTE. Contrato de IDs/clave única sigue bloqueado por F-33.
+================================================================================

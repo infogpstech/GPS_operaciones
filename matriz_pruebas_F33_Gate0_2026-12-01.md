@@ -178,3 +178,8 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## Evidencia de caracterización — DATA-107 (2026-12-02)
 - F33-SCH-11: `tests/gos/data107-audit-log-event-id-runtime.test.js` verifica que Auditoria/Logs se inicializan sin ID de evento y que logToSheet usa el actor fijo SISTEMA.
 - Estado: caracterización pendiente de CI; no define identidad de actor ni política de retención. No introduce autorización de servidor.
+
+
+## Evidencia de caracterización — DATA-108 (2026-12-02)
+- F33-SCH-02/03/11: `tests/gos/data108-duplicate-config-counter-key-runtime.test.js` prepara dos claves Counter_<prefix> iguales y verifica que getNextId incrementa solo la primera sin informar duplicidad.
+- Estado: caracterización pendiente de CI; no define convención ni reparación de IDs. F-33 sigue bloqueado.
