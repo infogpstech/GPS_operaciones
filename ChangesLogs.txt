@@ -743,3 +743,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-100 prueba de respaldo parcial
 - Añadida caracterización runtime: si falla lectura de Ordenes, BackupManager omite esa tabla, guarda las nueve restantes y devuelve success; registra warning.
 - Solo test nuevo y expediente; no se modificó BackupManager, mocks compartidos ni Drive real. CI pendiente.
+
+
+[2026-12-02] — GOS-DATA-101 prueba de fallo de destino Drive
+- Añadida caracterización runtime de fallo en el destino oficial de BackupManager: devuelve error, no usa fallback y registra diagnóstico.
+- Solo test nuevo y expediente; no se modificó código productivo, configuración, mocks compartidos ni Drive real. CI pendiente.

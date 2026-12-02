@@ -2301,3 +2301,23 @@ Alcance:
 
 Criterios: reproducción, aislamiento mock, CI SUCCESS, diff acotado y Code Review aprobado. Solución funcional de manifiesto/checksum/retry/restore requiere contrato F-33 y permanece bloqueada. Sin Beta ni despliegue.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-101 — AUDITORÍA INICIAL: FALLO DEL DESTINO OFICIAL DE BACKUP (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; PRUEBA RUNTIME TEST-ONLY PREPARADA; CI PENDIENTE.
+Expediente: auditoria_fallo_destino_backup_GOS_DATA101_2026-12-02.md.
+
+Evidencia:
+- BackupStorageDestination.save solicita CONFIG.ROOT_FOLDER_ID mediante DriveApp.getFolderById. Ante error, registra console.error y devuelve false.
+- BackupManager.generateBackup convierte el resultado false en error y registra el mensaje en Logs. No existe fallback explícito a otra carpeta.
+- El mock Apps Script permite exclusivamente el destino sintético configurado y puede inyectar fallo local en DriveApp.getFolderById.
+
+Prueba DATA-101:
+- Inyectar excepción en getFolderById para el ID sintético; verificar status error, ID solicitado una sola vez, ausencia de Backups en cualquier destino alternativo y registro en console/Logs.
+- Solo test nuevo. No cambiar BackupStorageDestination, BackupManager, configuración, mocks compartidos, Drive real ni CATALOG.
+- Relación: F33-BKP-03 y F33-DRV-03/05. No valida permisos ni restauración en entorno real.
+
+Criterios: fallo reproducible, fail-closed, sin fallback, CI SUCCESS y Code Review aprobado. Gate 0/F-33 y Beta permanecen bloqueados.
+================================================================================

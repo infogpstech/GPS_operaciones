@@ -796,3 +796,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test nuevo: tests/gos/data100-backup-partial-read-failure-success-runtime.test.js. Ordenes FakeSheet falla lectura; esperado: status success, archivo parcial con nueve tablas, Ordenes ausente, warning y fuente intacta.
 - Solo test/documentación; sin cambios en BackupManager/mocks compartidos/Drive real. Relacionado F33-BKP-01/02; corrección productiva bloqueada por F-33.
 - Siguiente: obtener CI DATA-100 mientras se continúa con más pruebas independientes; verificar que las ejecuciones por commit ya no se cancelen entre sí.
+
+
+## GOS-DATA-101 — fallo del destino de respaldo (2026-12-02)
+- BackupStorageDestination.save falla de forma explícita si DriveApp.getFolderById no puede acceder al destino; BackupManager devuelve error y registra Logs. No hay fallback alternativo en el código inspeccionado.
+- Test nuevo: tests/gos/data101-backup-destination-failure-runtime.test.js; inyecta error en el mock y verifica destino único, ausencia de carpeta alternativa y logs.
+- Test-only; F33-BKP-03/F33-DRV-03/05; CI pendiente. No se tocó Drive real ni configuración.
+- Siguiente: verificar DATA-100/101 en Actions y continuar con la siguiente prueba de recuperación/backup mientras las ejecuciones independientes avanzan.

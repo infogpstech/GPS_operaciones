@@ -4023,3 +4023,13 @@ GOS-DATA-100 — PRUEBA RUNTIME DE BACKUP PARCIAL ANTE ERROR DE LECTURA (2026-12
 - Alcance test-only; sin cambios productivos, mocks compartidos, Drive real ni CATALOG. Relacionado F33-BKP-01/02.
 - Estado: PRUEBA PREPARADA; CI PENDIENTE. No aprobar ni implementar política de respaldo incompleto sin contrato F-33.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-101 — PRUEBA RUNTIME DE FALLO DEL DESTINO OFICIAL DE BACKUP (2026-12-02)
+================================================================================
+- Expediente: auditoria_fallo_destino_backup_GOS_DATA101_2026-12-02.md.
+- Test: tests/gos/data101-backup-destination-failure-runtime.test.js. Inyecta fallo de DriveApp.getFolderById solo en el contexto mock y verifica status error, ID destino solicitado una sola vez, ausencia de fallback/carpeta alternativa y log en consola/Logs.
+- Solo test/documentación; sin cambios productivos, mocks compartidos ni Drive real. Relación F33-BKP-03/F33-DRV-03/05.
+- Estado: PRUEBA PREPARADA; CI PENDIENTE. Gate 0/Beta continúan bloqueados.
+================================================================================

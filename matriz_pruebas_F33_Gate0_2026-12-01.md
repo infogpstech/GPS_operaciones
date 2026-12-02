@@ -143,3 +143,8 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## Evidencia de caracterización — DATA-100 (2026-12-02)
 - F33-BKP-01/02: test `tests/gos/data100-backup-partial-read-failure-success-runtime.test.js` preparado para caracterizar fallo de lectura por tabla. BackupManager puede guardar un snapshot parcial y devolver success; la prueba verifica omisión de Ordenes, nueve tablas restantes, warning y preservación de datos.
 - Estado: caracterización pendiente de CI; no satisface aceptación F-33 ni aprueba cobertura/checksum/restauración. Destino real no utilizado.
+
+
+## Evidencia de caracterización — DATA-101 (2026-12-02)
+- F33-BKP-03 / F33-DRV-03 / F33-DRV-05: test `tests/gos/data101-backup-destination-failure-runtime.test.js` preparado para simular inaccesibilidad del destino oficial. Verifica error explícito, sin fallback ni carpeta alternativa, y registro de diagnóstico.
+- Estado: caracterización pendiente de CI; no acredita permisos ni despliegue real. Beta continúa bloqueada.
