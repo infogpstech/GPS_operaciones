@@ -2124,3 +2124,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - matriz_pruebas_F33_Gate0_2026-12-01.md incorpora el cierre de DATA-153 y la revisión contractual DATA-154.
 - Commit: 585147852ac20e356bdb48f4a1e3d3aa3335295a.
 - F33-SCH-12 sigue bloqueado; las decisiones abiertas se conservan como pendientes, no como contrato aprobado.
+
+
+## Changelog — commit 08eb5259 (2026-12-02)
+- ChangesLogs.txt registra DATA-153/154 y su alcance documental.
+- Commit: 08eb52590e7633b7457ce1fdcb51802f55f8dbb0.
