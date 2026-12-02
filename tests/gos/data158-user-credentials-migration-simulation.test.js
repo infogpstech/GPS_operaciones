@@ -5,8 +5,10 @@ function normalize(value) {
   return String(value ?? '').trim().toLowerCase();
 }
 
-function isRecognizedSha256(value) {
-  return typeof value === 'string' && /^[a-f0-9]{64}$/i.test(value.trim());
+function isRecognizedSha256(record) {
+  return record?.classification === 'SHA-256' &&
+    typeof record.value === 'string' &&
+    /^[a-f0-9]{64}$/i.test(record.value.trim());
 }
 
 function migrateIdentity(snapshot, createId) {
@@ -65,7 +67,7 @@ function migrateIdentity(snapshot, createId) {
     );
     const legacyCredential = matchingCredentials.length === 1 ? matchingCredentials[0] : null;
     const storedValue = legacyCredential?.value;
-    const recognized = matchingCredentials.length === 1 && isRecognizedSha256(storedValue);
+    const recognized = matchingCredentials.length === 1 && isRecognizedSha256(legacyCredential);
     credentials.push({
       id: createId('credential', index),
       userId,
@@ -153,7 +155,7 @@ function createIdFactory() {
 test('DATA-158: separates profile and recognized credential without exposing hash in profile', () => {
   const snapshot = {
     users: [{ username: 'alice', fullName: 'Alice Demo', role: 'Tecnico', status: 'Activo' }],
-    credentials: [{ username: 'alice', value: 'a'.repeat(64) }],
+    credentials: [{ username: 'alice', value: 'a'.repeat(64), classification: 'SHA-256' }],
     userSectors: [{ username: 'alice', sector: 'North', status: 'Active' }],
     sectors: [{ id: 'SEC-1', name: 'North' }]
   };
@@ -181,12 +183,14 @@ test('DATA-158: plaintext, empty and unknown credentials require reset and are n
     users: [
       { username: 'plain' },
       { username: 'empty' },
-      { username: 'unknown' }
+      { username: 'unknown' },
+      { username: 'hex-unclassified' }
     ],
     credentials: [
       { username: 'plain', value: 'demo-plaintext-secret' },
       { username: 'empty', value: '' },
-      { username: 'unknown', value: 'legacy-format-v9' }
+      { username: 'unknown', value: 'legacy-format-v9' },
+      { username: 'hex-unclassified', value: 'f'.repeat(64) }
     ],
     userSectors: [],
     sectors: []
@@ -194,15 +198,16 @@ test('DATA-158: plaintext, empty and unknown credentials require reset and are n
   const result = migrateIdentity(snapshot, createIdFactory());
   assert.deepEqual(
     result.migrated.credentials.map((item) => item.status),
-    ['ResetRequerido', 'ResetRequerido', 'ResetRequerido']
+    ['ResetRequerido', 'ResetRequerido', 'ResetRequerido', 'ResetRequerido']
   );
   assert.deepEqual(
     result.migrated.credentials.map((item) => item.passwordHash),
-    [null, null, null]
+    [null, null, null, null]
   );
   assert.equal(JSON.stringify(result.migrated).includes('demo-plaintext-secret'), false);
   assert.equal(JSON.stringify(result.exceptions).includes('demo-plaintext-secret'), false);
   assert.equal(JSON.stringify(result.migrated).includes('legacy-format-v9'), false);
+  assert.equal(JSON.stringify(result.migrated).includes('f'.repeat(64)), false);
 });
 
 test('DATA-158: normalized duplicate usernames are isolated without selecting a winner', () => {
@@ -224,8 +229,8 @@ test('DATA-158: missing or ambiguous sectors remain unresolved without a default
   const snapshot = {
     users: [{ username: 'alice' }, { username: 'bob' }],
     credentials: [
-      { username: 'alice', value: 'd'.repeat(64) },
-      { username: 'bob', value: 'e'.repeat(64) }
+      { username: 'alice', value: 'd'.repeat(64), classification: 'SHA-256' },
+      { username: 'bob', value: 'e'.repeat(64), classification: 'SHA-256' }
     ],
     userSectors: [
       { username: 'alice', sector: 'Missing' },
@@ -250,7 +255,7 @@ test('DATA-158: missing or ambiguous sectors remain unresolved without a default
 test('DATA-158: source is immutable and rollback restores the exact identity snapshot', () => {
   const snapshot = {
     users: [{ username: 'alice', fullName: 'Alice', role: 'Tecnico' }],
-    credentials: [{ username: 'alice', value: 'c'.repeat(64) }],
+    credentials: [{ username: 'alice', value: 'c'.repeat(64), classification: 'SHA-256' }],
     userSectors: [{ username: 'alice', sector: 'North', status: 'Active' }],
     sectors: [{ id: 'SEC-1', name: 'North' }],
     metadata: { version: 3, untouched: true }
@@ -285,8 +290,8 @@ test('DATA-158: duplicate legacy credential rows are ambiguous and never selecte
   const snapshot = {
     users: [{ username: 'alice' }],
     credentials: [
-      { username: 'alice', value: 'f'.repeat(64) },
-      { username: ' ALICE ', value: 'e'.repeat(64) }
+      { username: 'alice', value: 'f'.repeat(64), classification: 'SHA-256' },
+      { username: ' ALICE ', value: 'e'.repeat(64), classification: 'SHA-256' }
     ],
     userSectors: [],
     sectors: []
@@ -327,7 +332,7 @@ test('DATA-158: a unique sector without a stable ID is not linked', () => {
 test('DATA-158: multiple active sector relations do not select a default legacy sector', () => {
   const snapshot = {
     users: [{ username: 'alice' }],
-    credentials: [{ username: 'alice', value: 'e'.repeat(64) }],
+    credentials: [{ username: 'alice', value: 'e'.repeat(64), classification: 'SHA-256' }],
     userSectors: [
       { username: 'alice', sector: 'North', status: 'Activo' },
       { username: 'alice', sector: 'South', status: 'Activo' }
