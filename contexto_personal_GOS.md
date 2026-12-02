@@ -842,3 +842,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## DATA-104 — ajuste de conteo del test (2026-12-02)
 - Run 46796364402 falló porque el test esperaba getLastRow=2 para dos registros; FakeSheet cuenta encabezado + registros, total 3.
 - Corregido el valor esperado a 3; las comprobaciones de ambas notificaciones duplicadas se mantienen. Sin cambios productivos/mocks compartidos.
+
+
+## GOS-DATA-106 — clave de agregación Estadisticas (2026-12-02)
+- handleUpdateStatistics busca por Marca/Modelo/Técnico/Tipo Trabajo, omitiendo Zona y Servicio aunque ambos campos están en la hoja. Diferentes dimensiones se agregan y conservan los valores del primer registro.
+- Test nuevo: tests/gos/data106-statistics-key-omits-zone-service-runtime.test.js; dos mediciones 60/90 min, misma clave cuatro campos y Zona/Servicio diferentes.
+- Solo test/documentación; no se cambia el motor. Contrato de granularidad pendiente.
+- Siguiente: verificar DATA-104/105/106 en Actions y continuar con el siguiente hallazgo de datos.

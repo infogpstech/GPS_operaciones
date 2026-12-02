@@ -777,3 +777,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 
 [2026-12-02] — ajuste de DATA-104
 - Corregido conteo esperado de Notificaciones: dos registros más encabezado son tres filas físicas. No cambia comportamiento ni producción.
+
+
+[2026-12-02] — GOS-DATA-106 prueba de granularidad de Estadisticas
+- Añadida caracterización runtime: dos mediciones de distintas zonas/servicios se agregan por clave de cuatro campos y conservan los atributos del primer registro.
+- Solo test nuevo y expediente; sin cambios productivos/mocks compartidos. CI pendiente.

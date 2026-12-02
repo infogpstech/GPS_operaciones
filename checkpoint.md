@@ -1254,3 +1254,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Run inicial 46796364402 FAILURE; causa exacta: off-by-one en getLastRow por incluir encabezado. Backup del test: c7e102d2e08f375e05377d03d7b1050ec541e24b; Auditoria.txt b189861bbb003424ede7c92277f6490bb6e471e0; tareas_pendientes.txt 85b4b787d98ab63646d33ba0580c558f67a201ce; ChangesLogs.txt dcbcb28fc210aee9c028d89b2d417a60280cc7d4; contexto_personal_GOS.md ad575212fb892194c0923db5552eb41f1054f934; checkpoint.md b976cbdccf3643c48313aa8caf388f69b8bab80e.
 - Corrección: expectativa de tres filas físicas (header + dos notificaciones), sin debilitar asserts de contenido ni cambiar producción.
 - Siguiente: CI corregido y continuar con el resto de pruebas.
+
+
+## GOS-DATA-106 — checkpoint (2026-12-02)
+- HEAD de partida: 35a40d92b6f795d58fe9c383096f84b5704d3960; tree 2489ec56c717fde864722abddc4f5719f060e1bf; main intacta.
+- DATA-103 run 46796244603 SUCCESS 182/182 PASS. DATA-104 primera ejecución 46796364402 falló por getLastRow esperado 2 vs real 3 (header+2); corrección publicada en 35a40d92b6f795d58fe9c383096f84b5704d3960, CI pendiente. DATA-105 run 46796505428 falló por la aserción previa de DATA-104; su subtest DATA-105 fue PASS.
+- Respaldos Git: Auditoria.txt da6b9d53581196a969e7e03efba699a45dc76d79; tareas_pendientes.txt 80b60b29774531cc629d12b9fdf16723df0e5c95; ChangesLogs.txt 24d316f49d2cfa0157667427cf33f4ff81e98018; contexto_personal_GOS.md c6c7ac958f56a5bd765511b29fee21a4a1899ad4; checkpoint.md 4ac6702a9715e334d5db29cac2d1b79aea477290; matriz F-33 804aab824e0e38bcdf99aeb9f68f1566a921dfb6.
+- DATA-106: prueba runtime de granularidad de Estadisticas añadida; solo test/documentación, sin cambios productivos.
+- Estado: CI pendiente; decisión de granularidad y clave compuesta no aprobada.
+- Siguiente: revisar runs DATA-104/105/106; continuar caracterizaciones independientes.

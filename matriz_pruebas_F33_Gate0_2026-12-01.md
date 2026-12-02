@@ -168,3 +168,8 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## Evidencia de caracterización — DATA-105 (2026-12-02)
 - F33-SCH-11/F33-REL-03: `tests/gos/data105-technician-signature-name-collision-runtime.test.js` prepara dos firmas sintéticas con mismo nombre normalizado y verifica que se sobrescribe la primera por ausencia de ID/FK.
 - Estado: caracterización pendiente de CI; no se infiere homónimo real ni se aprueba clave por nombre. F-33 sigue bloqueado.
+
+
+## Evidencia de caracterización — DATA-106 (2026-12-02)
+- Prueba `tests/gos/data106-statistics-key-omits-zone-service-runtime.test.js`: dos mediciones con igual Marca/Modelo/Técnico/Tipo Trabajo y Zona/Servicio distintos se consolidan en una fila; promedio 75 y atributos de primera fila retenidos.
+- Estado: caracterización pendiente de CI; no define la granularidad aprobada ni cambia el esquema.

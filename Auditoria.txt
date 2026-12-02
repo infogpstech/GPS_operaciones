@@ -2407,3 +2407,20 @@ GOS-DATA-104 — CORRECCIÓN DE CONTEO EN TEST (2026-12-02)
 ================================================================================
 El run 46796364402 detectó un error en la propia aserción: FakeSheet.getLastRow cuenta también la fila de encabezados. Dos notificaciones equivalentes producen tres filas físicas (1 header + 2 registros), no dos. La prueba ya verificaba correctamente las filas 1 y 2 de datos; se corrige únicamente el conteo esperado a 3. No es un fallo del handler ni requiere cambio productivo.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-106 — AUDITORÍA INICIAL: CLAVE DE ESTADÍSTICAS OMITE ZONA/SERVICIO (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; PRUEBA RUNTIME TEST-ONLY PREPARADA; CI PENDIENTE.
+Expediente: auditoria_clave_estadisticas_zona_servicio_GOS_DATA106_2026-12-02.md.
+
+Hallazgo H-STATISTICS-KEY-OMITS-DIMENSIONS:
+- handleUpdateStatistics declara Marca/Modelo/Técnico/Tipo Trabajo/Cantidad/Promedio/Última Act/Zona/Servicio.
+- La búsqueda de fila usa solo Marca+Modelo+Técnico+Tipo Trabajo; Zona y Servicio no forman parte de la clave ni se actualizan al agregar una medición.
+- Mediciones de Zona A/Básico y Zona B/Full se consolidan y conservan las dimensiones del primer registro.
+
+Prueba DATA-106: insertar dos mediciones sintéticas con las mismas cuatro claves y diferentes Zona/Servicio; comprobar una fila, cantidad 2, promedio 75 y atributos de primera fila retenidos. Solo test/documentación; no cambiar agregación ni esquema.
+
+Criterios: CI SUCCESS y Code Review. La decisión de granularidad de estadísticas/clave compuesta requiere contrato; no se implementa aquí. Gate 0/F-33 sigue bloqueado.
+================================================================================

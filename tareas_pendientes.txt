@@ -4088,3 +4088,14 @@ GOS-DATA-105 — PRUEBA RUNTIME DE COLISIÓN DE FIRMAS POR NOMBRE (2026-12-02)
 ## DATA-104 — corrección de aserción
 - CI inicial 46796364402 falló por conteo: getLastRow incluye encabezado, por lo que 2 registros + header = 3 filas.
 - Ajustada la aserción de getLastRow de 2 a 3; los asserts de ambos registros permanecen. Solo test y registros; CI corregido pendiente.
+
+
+================================================================================
+GOS-DATA-106 — PRUEBA RUNTIME DE CLAVE DE ESTADÍSTICAS INCOMPLETA (2026-12-02)
+================================================================================
+- Expediente: auditoria_clave_estadisticas_zona_servicio_GOS_DATA106_2026-12-02.md.
+- Hallazgo: handleUpdateStatistics usa Marca/Modelo/Técnico/Tipo Trabajo como clave; Zona/Servicio quedan fuera y se conserva el primer valor al agregar métricas de otra zona/servicio.
+- Test: tests/gos/data106-statistics-key-omits-zone-service-runtime.test.js. Dos mediciones 60 min Zona A/Básico y 90 min Zona B/Full; verifica una fila, cantidad 2, promedio 75 y valores de primera medición.
+- Solo harness/documentación; sin cambios productivos/mocks compartidos/datos reales.
+- Estado: PRUEBA PREPARADA; CI PENDIENTE. Granularidad y clave compuesta pendientes de contrato.
+================================================================================
