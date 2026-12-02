@@ -324,3 +324,44 @@ Sigue con la siguiente etapa. Cuando termines continua automáticamente con la s
 Checkpoint commit y continua con la siguiente sin detenerte.
 ================================================================================
 Interpretación registrada: continuar automáticamente desde DATA-60, auditar el flujo de logging de éxito de recepción y la respuesta API tras persistencia, preservar Gate 0/F-33 y no modificar producción. Ejecutar caracterización aislada, revisar fallos y continuar con la siguiente tarea sin esperar nueva confirmación.
+
+
+================================================================================
+SOLICITUD DE CONTINUIDAD — GOS-DATA-97 (2026-12-01)
+================================================================================
+CONTINUIDAD DE DESARROLLO — GOS
+
+@GitHub
+
+Repositorio: "infogpstech/GPS_operaciones"
+Rama de trabajo: "v1_work"
+Rama base protegida: "main" (NO MODIFICAR).
+
+Instrucciones obligatorias
+
+1. Lee completamente "Instrucciones.md". Es la única fuente normativa vigente del proyecto y debes cumplirla estrictamente.
+2. Lee "README.md" y "tareas_pendientes.txt" para comprender la arquitectura y las condiciones particulares del proyecto.
+3. Lee completamente "tareas_pendientes.txt" para recuperar el estado y el punto exacto donde terminó la sesión anterior.
+4. Consulta el registro de tareas pendientes ("tareas_pendientes.txt" o equivalente), auditorías y lista de pruebas Beta para identificar las actividades por realizar.
+
+Crea un archivo para tu contexto personal en donde registrarlas avances, el trabajo que hiciste y cuál es tu siguiente paso.
+
+También debes registrar ese checkpoint en cada commit que hagas.
+
+Continuidad y ejecución
+
+Verifica el estado real de GitHub y contrástalo con el checkpoint. Después, continúa inmediatamente desde la tarea y el paso exacto donde quedó el trabajo anterior.
+
+Si esa tarea ya está completada, continúa con la siguiente pendiente según su prioridad y dependencias.
+
+Trabaja directamente en el repositorio y exclusivamente en la rama de trabajo. No reinicies tareas, no te limites a elaborar planes ni te detengas ante el primer obstáculo: busca alternativas, resuelve los problemas y ejecuta las pruebas disponibles.
+
+Al terminar cada actividad, actualiza los registros y "checkpoint.md" para conservar la continuidad.
+
+Al finalizar, informa los cambios realizados, pruebas y resultados, commits, pendientes y el siguiente paso de trabajo.
+
+Sigue con la siguiente etapa. Cuando termines continua automáticamente con la siguiente no te detengas hasta terminas todas las etapas.
+
+Checkpoint commit y continua con la siguiente sin detenerte.
+================================================================================
+Interpretación: retomar el test estático DATA-97 desde su estado real en v1_work; mantener main intacta, corregir únicamente defectos demostrables del test, registrar auditoría/checkpoint en cada commit, no modificar handlers ni datos reales, y no ejecutar Beta mientras Gate 0/F-33 siga bloqueado.
