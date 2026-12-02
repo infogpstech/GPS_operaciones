@@ -973,3 +973,11 @@
 - Test añadido: tests/gos/data89-get-orders-expires-drafts-runtime.test.js. Fecha/hora de Borrador relativa a Date.now()-2h; invoca getOrders.
 - Assertions: respuesta success con Expirada, fila Ordenes mutada, Historial_Estados con transición Borrador→Expirada y lock liberado.
 - Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.
+
+
+## GOS-DATA-89 — cierre validado
+- CI 46775154045 SUCCESS: 167/167 PASS; DATA-89 test 79 PASS.
+- Confirmado que getOrders modifica Borrador→Expirada y agrega historial durante consulta. Sin cambios productivos.
+
+## GOS-DATA-90 — siguiente auditoría
+- getOrders también llama checkAndUpdateJobDelays; puede cambiar Estado a Trabajo retrasado, agregar historial y crear Notificaciones. Siguiente: test runtime.

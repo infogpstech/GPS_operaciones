@@ -3763,3 +3763,16 @@ getOrders ejecuta checkAndExpireDrafts/checkAndUpdateJobDelays antes de leer; ca
 - Test: tests/gos/data89-get-orders-expires-drafts-runtime.test.js. Inserta OI Borrador con fecha/hora 2 horas antes de Date.now y ejecuta getOrders.
 - Comprueba respuesta success con Estado Expirada, mutación de Ordenes, transición Borrador→Expirada en Historial_Estados y lock liberado.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+================================================================================
+GOS-DATA-89 — CIERRE CI (2026-12-02)
+================================================================================
+CI 46775154045 SUCCESS: 167/167 PASS, 0 FAIL, 0 skipped. DATA-89 test 79 PASS. getOrders cambia Borrador a Expirada y agrega historial durante lectura. Code Review aprobado; sin cambios productivos.
+
+GOS-DATA-90 — AUDITORÍA INICIAL retrasos/notificaciones por getOrders
+================================================================================
+Estado: AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.
+Expediente: auditoria_getOrders_retrasos_notificaciones_GOS_DATA90_2026-12-02.md.
+getOrders llama checkAndUpdateJobDelays; si excede duración estimada cambia Estado a Trabajo retrasado, agrega Historial_Estados y crea Notificaciones. Caracterizar con OI Instalando de 3 horas. Test-only.
+================================================================================

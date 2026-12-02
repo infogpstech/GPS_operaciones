@@ -625,3 +625,10 @@
 - Test: tests/gos/data89-get-orders-expires-drafts-runtime.test.js. Inserta OI Borrador con fecha/hora 2 horas antes de Date.now y ejecuta getOrders.
 - Comprueba respuesta success con Estado Expirada, mutación de Ordenes, transición Borrador→Expirada en Historial_Estados y lock liberado.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-89 — cierre validado
+- CI 46775154045: 167/167 PASS; test 79 PASS. getOrders expira borradores y registra historial.
+
+## GOS-DATA-90 — siguiente
+- Caracterizar cambios de estado y notificaciones por retraso generados durante getOrders.

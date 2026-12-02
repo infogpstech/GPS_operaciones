@@ -626,3 +626,7 @@
 
 [2026-12-01] — GOS-DATA-89 caracterización runtime
 - Añadida prueba que confirma que getOrders modifica estado Borrador a Expirada y agrega historial durante consulta. Sin cambios productivos; CI pendiente.
+
+
+[2026-12-02] — cierre GOS-DATA-89 / inicio DATA-90
+- CI 46775154045 SUCCESS, 167/167 PASS. Confirmada expiración Borrador desde getOrders. Nueva prueba de retrasos/notificaciones por consulta.
