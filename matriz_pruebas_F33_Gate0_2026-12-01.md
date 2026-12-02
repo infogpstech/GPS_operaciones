@@ -631,3 +631,8 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - Se alinean los estados con DATA-36: perfil/relación Activo y credencial Activa; ResetRequerido para credenciales no migrables.
 - Commit R2: 6e3f7a9c8b7c934879742063ce3fba9ebd42f562.
 - Node 22 local: 7/7 PASS tras R2. CI sin runs; suite completo pendiente.
+
+
+### DATA-158-R3 — casos límite adicionales (2026-12-02)
+- Credencial faltante -> ResetRequerido; sector sin ID estable -> no se vincula; múltiples sectores activos -> adaptador legacy no elige un sector por defecto.
+- Commit R3: 264aea4092e8fdb17dc6e0ae662d416b933f8cad. Node 22 local: 10/10 PASS. CI y suite global pendientes.
