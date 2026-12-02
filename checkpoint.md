@@ -2369,3 +2369,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## DATA-159/158-R4 — siguiente paso registrado (2026-12-02)
 - tareas_pendientes.txt registra H-159-01 y abre R4 para endurecer la simulación frente a 64-hex sin procedencia.
 - Commit: 038c10e4a44989a42d7ab2f47c7e7e046dceeb90.
+
+
+## DATA-158-R4 — clasificación con procedencia explícita (2026-12-02)
+- Test actualizado para migrar como SHA-256 solo credenciales con clasificación explícita del manifiesto; 64-hex sin clasificación queda ResetRequerido.
+- Commit de ajuste: 1791e0e1d5bf82988181ada96f89f9ca24143407 (R4 test commit base: 29d1b54646aa8803b83c31ecbe843c504a8bdfaf).
+- Reejecución local Node 22: 10/10 PASS, 0 FAIL. CI GitHub y suite global siguen pendientes.
+- La clasificación explícita es un fixture/resultado de auditoría, no un campo existente en Users externo ni autorización para migrar datos.
