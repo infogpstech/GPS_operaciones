@@ -1444,3 +1444,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ### Precisión DATA-154 — ownership de Historial_Estados (2026-12-02)
 - La matriz de propiedad ya asigna GOS-Orders como único escritor de Historial_Estados. No volver a describir el propietario como decisión ausente.
 - Pendiente real: mapear los productores legacy de despacho/agenda a comandos del propietario y materializar los límites entre los ocho deployments; la arquitectura propuesta no prueba que estén desplegados.
+
+
+## DATA-155 — F33-COMP-01 Users (2026-12-02)
+- DATA-120/123/124/125-R1/126 cubren en FakeSpreadsheet los consumidores directos de Users externo: lectura/listado, actualización, eliminación/verificación, creación y cambio de contraseña.
+- DATA-93/94 cubren el uso indirecto de getUserRole en horas extras. CI históricos: 199/199, 202/202, 203/203, 204/204 y 205/205 PASS.
+- F33-COMP-01 queda caracterizado a nivel de consumidores directos, pero globalmente PARCIAL/BLOQUEADO por H-101: Users externo sigue como fuente y recibe escrituras heredadas. No exportar ni migrar datos reales.
+- Próximo: definir y validar el contrato de migración Usuarios/Credenciales GOS con la política simple vigente; revisar consumers frontend/API y pruebas sintéticas reversibles.
