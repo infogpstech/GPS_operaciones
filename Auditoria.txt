@@ -2741,3 +2741,34 @@ Respaldos íntegros previos a edición (blob SHA):
 - tareas_pendientes.txt: d87740eef48ac3a9815c5ab3c6ac557c316358cf
 El expediente y test DATA-120 son archivos nuevos.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-120 — CIERRE DE CARACTERIZACIÓN F33-COMP-01 (2026-12-02)
+================================================================================
+- CI GOS static audit run 46869608357: SUCCESS; Node.js ejecutó 199 pruebas, 199 PASS, 0 FAIL, 0 skipped.
+- Code Review manual: el test solo consulta el Spreadsheet externo sintético de createAppsScriptEnvironment; el diff no modifica producción ni mocks compartidos. Los casos canónico, reordenado y sin encabezado de privilegios cubren los criterios documentados.
+- Comparación con respaldo: registros modificados únicamente por adición; expediente y test son archivos nuevos. Sin cambios fuera del alcance.
+- H-F33-COMP-01 queda PARCIALMENTE CARACTERIZADO; no se modifica ni migra Users. H-101 sigue bloqueando cualquier cambio productivo.
+
+================================================================================
+GOS-DATA-121 — AUDITORÍA INICIAL: LECTURA Y ELIMINACIÓN DE FIRMAS DEPENDEN DE A/B (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; PRUEBA RUNTIME TEST-ONLY PREPARADA.
+Hallazgo H-F33-COMP-05-SIGNATURE-READ:
+- Archivo: services/gos/gos-core.js, funciones handleGetTechnicianSignature, handleGetSavedSignatures y handleDeleteTechnicianSignature.
+- Los tres consumidores leen el técnico desde data[i][0]; handleGetTechnicianSignature devuelve data[i][1] como firma y delete elimina por coincidencia en la columna A.
+- Si los encabezados Firmas_Tecnicos se reordenan a Firma/Tecnico, la lectura devuelve null, el listado devuelve el contenido de firma como nombre y la eliminación no encuentra el técnico.
+- Dependencia: hoja Firmas_Tecnicos; saveTechnicianSignature ya fue caracterizada por DATA-117, que detectó append incorrecto al reordenar.
+- Riesgo: lectura incorrecta y eliminación ineficaz; no se evaluará autorización ni identidad de técnico.
+- Alcance: prueba mock pareada con headers canónicos y reordenados; datos sintéticos. Sin producción, sin cambios en mocks compartidos, sin firmas reales ni despliegue.
+- Criterios: lectura/listado/eliminación correctos en orden canónico; comportamiento posicional reproducido al reordenar; Code Review y CI.
+Respaldos íntegros previos a edición:
+- Auditoria.txt: 4b57170cf690873f3283a1dd6a0bb95931055b1b
+- ChangesLogs.txt: 27a15608e1b0002514094e46440e27798b97f98b
+- checkpoint.md: a0a1d7674b7ca8cc9970f73c63dbe243f382a169
+- contexto_personal_GOS.md: e3ff31d71e66f7d29b98cfee62ac57742c2b521f
+- matriz_pruebas_F33_Gate0_2026-12-01.md: 48b81a3054667bf27cee0ec48d6ff45ff4068118
+- tareas_pendientes.txt: 7e5fc8c548885803bb63f67d6ffa71d7a40be004
+El expediente y test DATA-121 son nuevos.
+================================================================================

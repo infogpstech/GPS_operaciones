@@ -863,3 +863,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-120 prueba de compatibilidad Users
 - Añadida auditoría y prueba mock de dependencia posicional en getUserRole/handleGetUsersList para encabezados reordenados y campo de privilegios ausente.
 - Solo lectura sobre Spreadsheet externo sintético; no se escriben recursos GPSpedia ni se modifica producción. CI pendiente.
+
+
+[2026-12-02] — GOS-DATA-120 validación de CI y Code Review
+- Workflow GOS static audit 46869608357 SUCCESS: 199/199 PASS, 0 FAIL, 0 skipped.
+- Revisión manual y comparación aprobadas; lectura mock de Users externo, sin escrituras ni migración.
+
+[2026-12-02] — GOS-DATA-121 prueba de lectura/listado/eliminación de firmas
+- Añadida caracterización mock de handleGetTechnicianSignature, handleGetSavedSignatures y handleDeleteTechnicianSignature ante columnas reordenadas.
+- Complementa DATA-117 (guardado); solo test/documentación, sin firmas reales ni cambios productivos. CI pendiente.

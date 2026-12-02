@@ -254,3 +254,13 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - F33-COMP-01: test mock para getUserRole/handleGetUsersList ante encabezados Users reordenados y campo de privilegios ausente.
 - Usa exclusivamente el Spreadsheet externo sintético del harness y solo lectura; no implica migración ni escritura en GPSpedia.
 - Estado: CI pendiente; H-101 y propiedad de Usuarios siguen bloqueando cambios productivos.
+
+
+## Cierre de evidencia — DATA-120 (2026-12-02)
+- F33-COMP-01: CI 46869608357 SUCCESS, 199/199 PASS. Code Review manual y comparación aprobados.
+- Resultado parcial: lectores Users externos dependen de índices físicos; no se migra ni modifica GPSpedia. H-101 sigue abierto.
+
+## Evidencia de caracterización — DATA-121 (2026-12-02)
+- F33-COMP-05/F33-REL-03: test mock de lectura, listado y eliminación de Firmas_Tecnicos con encabezados canónicos y reordenados.
+- Complementa DATA-117 (guardado); no define ID/FK de técnico ni autoriza corrección productiva.
+- Estado: CI pendiente; Gate 0 continúa bloqueado.

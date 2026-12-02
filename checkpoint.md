@@ -1402,3 +1402,16 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - No se modifica producción, mocks compartidos, usuarios reales ni recursos GPSpedia. H-101 sigue bloqueando migración.
 - Respaldos previos: Auditoria.txt=4950bf5a49583d4d71a746b4253c0fb782ac710a; ChangesLogs.txt=92de1a728f544e46bcb077a61caea29f9d9ca64a; checkpoint.md=073479dd8065682173a0bc582aa7ad07590c0a9b; contexto_personal_GOS.md=df5bdbad572faea5839eaf3e09d52c74acf50970; matriz_pruebas_F33_Gate0_2026-12-01.md=579bd83cc5c542808f363d1402170a60227f5e6d; tareas_pendientes.txt=d87740eef48ac3a9815c5ab3c6ac557c316358cf.
 - Siguiente paso inmediato: revisar CI DATA-120 y Code Review; continuar con la siguiente caracterización F-33 independiente. Gate 0/F-33 y Beta siguen bloqueados.
+
+
+## GOS-DATA-120 — cierre (2026-12-02)
+- Commit: 997a721f63c8fbd7c61a1deac7cfe2acd0379645; CI run 46869608357 SUCCESS, 199/199 PASS, 0 FAIL, 0 skipped.
+- Code Review manual y comparación aprobados; test-only y lectura de Spreadsheet externo sintético, sin escrituras GPSpedia.
+- F33-COMP-01 parcialmente caracterizado; H-101 bloquea migración y cambios productivos.
+
+## GOS-DATA-121 — checkpoint (2026-12-02)
+- HEAD antes de cambios: 997a721f63c8fbd7c61a1deac7cfe2acd0379645; tree d2f14c69595d3d82e519b3bf168445b752032e77; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec. Solo v1_work; main intacta.
+- DATA-121 audita lectura/listado/eliminación de Firmas_Tecnicos: los handlers usan data[i][0]/data[i][1] en lugar de encabezados.
+- Test mock pareado canónico/reordenado; complementa DATA-117 sobre guardado. No modifica producción ni mocks compartidos.
+- Respaldos previos: Auditoria.txt=4b57170cf690873f3283a1dd6a0bb95931055b1b; ChangesLogs.txt=27a15608e1b0002514094e46440e27798b97f98b; checkpoint.md=a0a1d7674b7ca8cc9970f73c63dbe243f382a169; contexto_personal_GOS.md=e3ff31d71e66f7d29b98cfee62ac57742c2b521f; matriz_pruebas_F33_Gate0_2026-12-01.md=48b81a3054667bf27cee0ec48d6ff45ff4068118; tareas_pendientes.txt=7e5fc8c548885803bb63f67d6ffa71d7a40be004.
+- Siguiente: revisar CI DATA-121 y Code Review; continuar con los consumidores posicionales restantes. Gate 0/F-33 y Beta siguen bloqueados.

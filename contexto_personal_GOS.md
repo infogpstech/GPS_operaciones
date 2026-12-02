@@ -961,3 +961,14 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test nuevo tests/gos/data120-users-header-reorder-runtime.test.js con hoja Users sintética, solo lectura.
 - F33-COMP-01/H-101; no escribir en GPSpedia ni cambiar producción.
 - Siguiente: revisar CI/Code Review y continuar consumidores posicionales.
+
+
+## GOS-DATA-120 — cierre (2026-12-02)
+- CI 46869608357: 199/199 PASS; revisión manual y comparación aprobadas.
+- F33-COMP-01 parcialmente caracterizado; no se migró Users ni se escribió en GPSpedia.
+
+## GOS-DATA-121 — firmas técnicas (2026-12-02)
+- handleGetTechnicianSignature, handleGetSavedSignatures y handleDeleteTechnicianSignature usan posiciones A/B.
+- Test nuevo tests/gos/data121-technician-signature-read-delete-header-runtime.test.js compara esquema canónico y reordenado.
+- F33-COMP-05/F33-REL-03; complementa DATA-117; sin cambios productivos ni firmas reales.
+- Siguiente: validar CI/Code Review y continuar.

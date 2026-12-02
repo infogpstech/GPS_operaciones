@@ -4270,3 +4270,21 @@ GOS-DATA-120 — PRUEBA RUNTIME DE COMPATIBILIDAD DE USERS EXTERNO (2026-12-02)
 - Solo lectura/test/documentación; sin escrituras a GPSpedia, cambios productivos, mocks compartidos ni datos reales. Relación F33-COMP-01; H-101 permanece bloqueante.
 - Estado: PRUEBA PREPARADA; CI PENDIENTE. Gate 0/F-33 continúa bloqueado.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-120 — CERRADA: CARACTERIZACIÓN F33-COMP-01 (2026-12-02)
+================================================================================
+- CI 46869608357 SUCCESS: 199/199 PASS, 0 FAIL, 0 skipped.
+- Code Review manual y comparación aprobados; solo test/documentación, lectura del Spreadsheet externo sintético, sin escrituras a GPSpedia.
+- F33-COMP-01 queda parcialmente caracterizado; H-101 y la propiedad de Usuarios siguen bloqueando migración/cambios productivos.
+
+================================================================================
+GOS-DATA-121 — PRUEBA RUNTIME DE LECTURA/LISTADO/ELIMINACIÓN DE FIRMAS (2026-12-02)
+================================================================================
+- Expediente: auditoria_firmas_read_delete_header_GOS_DATA121_2026-12-02.md.
+- Hallazgo: handleGetTechnicianSignature, handleGetSavedSignatures y handleDeleteTechnicianSignature usan columnas A/B por posición.
+- Test: tests/gos/data121-technician-signature-read-delete-header-runtime.test.js. Compara lectura, listado y eliminación con encabezados Tecnico/Firma y Firma/Tecnico.
+- Solo harness/documentación; sin firmas reales, cambios productivos ni mocks compartidos. Relación F33-COMP-05/F33-REL-03; DATA-117 cubre save.
+- Estado: PRUEBA PREPARADA; CI PENDIENTE. Gate 0/F-33 continúa bloqueado.
+================================================================================
