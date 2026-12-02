@@ -721,3 +721,9 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - Paquete paquete_decisiones_aprobacion_F33_GOS_DATA167_2026-12-02.md preparado para aprobación de ownership y límites cross-owner.
 - BETA-GOS-001 corregido: login básico sin sesión/actor/RBAC backend; BETA-GOS-006 portal QR F-44 por orden; BETA-GOS-009 contratos/ownership sin middleware.
 - No hay pruebas Beta ejecutadas. H-101 y H-166-01 siguen abiertos; Gate 0/F-33 no se libera.
+
+
+## DATA-168 — readiness SchemaRegistry (2026-12-02)
+- 28 recursos: 27 tablas locales + Users externo; Usuarios local auxiliar; cuatro entidades candidatas.
+- Faltan tipos/nullability/defaults, PK/UK/FK/cardinalidad, event IDs/idempotencia, sensibilidad/retención y bootstrap por owner.
+- SchemaRegistry sigue borrador no aprobado; Gate 0/F-33/H-101 permanecen bloqueados.

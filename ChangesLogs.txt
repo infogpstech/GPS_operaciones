@@ -1417,3 +1417,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — Ajuste de filas Beta DATA-167
 - BETA-GOS-001/006/009 reescritos en la tabla principal conforme a Instrucciones.md.
 - Sin ejecución de Beta ni despliegues.
+
+
+[2026-12-02] — GOS-DATA-168, readiness SchemaRegistry
+- Revisión estática de 28 recursos, cuatro entidades candidatas y hoja auxiliar Usuarios.
+- Se documentan gaps de claves, cardinalidad, tipos, nullability, idempotencia, sensibilidad/retención y bootstrap.
+- SchemaRegistry continúa borrador no aprobado. Próximo DATA-169, decisiones de cardinalidad/IDs.

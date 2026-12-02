@@ -2536,3 +2536,14 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Se actualizaron directamente las filas BETA-GOS-001/006/009; no quedan textos principales que exijan sesión/actor/RBAC backend.
 - BETA-006 se limita a F-44: token no predecible por orden, anti-enumeración/manipulación y privacidad por campos; no se agregan caducidad/revocación global ni sesión.
 - Ninguna prueba Beta ejecutada; Gate 0/F-33 sigue bloqueado.
+
+
+## Continuidad — DATA-168 SchemaRegistry auditado (2026-12-02)
+- Rama: v1_work. HEAD antes de este commit: 7ff015756a3789b72361af96a07e0940b7a6b6e8. main permanece intacta.
+- DATA-168: expediente auditoria_readiness_schema_F33_GOS_DATA168_2026-12-02.md; auditoría estática de SchemaRegistry y matriz de propiedad.
+- Inventario: 28 recursos (27 tablas locales + Users externo), hoja Usuarios local auxiliar fuera del conteo, cuatro entidades candidatas.
+- Gaps: tipos/nullability/defaults; PK/UK no verificadas; FK/cardinalidad; event IDs/idempotencia; sensibilidad/retención; bootstrap/backup por owner.
+- Relaciones críticas: OI↔OT, Reception↔OI/OT, Usuario↔Sector, Role↔Permission, Tecnico↔Sector, Clientes sin PK y logs/eventos sin ID.
+- SchemaRegistry continúa BORRADOR NO APROBADO. No se consultaron hojas reales ni se modificó esquema.
+- DATA-167 requiere aprobación explícita de ownership/límites F-33 y autorización separada para migración restringida.
+- Próximo DATA-169: cerrar cardinalidad/IDs/constraints después de la aprobación; luego SchemaRegistry v1 y pruebas mock.

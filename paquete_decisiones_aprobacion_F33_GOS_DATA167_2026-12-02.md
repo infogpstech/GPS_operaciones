@@ -89,3 +89,7 @@ Hallazgo H-166-01:
 ## 9. Solicitud de decisión
 
 El paquete no aplica cambios productivos. Para avanzar a la siguiente etapa se requiere aprobación explícita de las propuestas de ownership y límites de servicio de las secciones 3 y 4, y autorización separada del plan de migración restringida de la sección 6. La arquitectura de ocho servicios y el router central ya constan como decisiones del proyecto; esta aprobación se refiere a los detalles F-33 aún no cerrados.
+
+
+## Addendum DATA-168 — readiness del SchemaRegistry
+La auditoría auditoria_readiness_schema_F33_GOS_DATA168_2026-12-02.md detalla los gaps de las 28 tablas, cuatro entidades candidatas y hoja auxiliar Usuarios. No se aprobará SchemaRegistry hasta cerrar tipos/nullability/defaults, PK/UK/FK/cardinalidad, event IDs/idempotencia, sensibilidad/retención, bootstrap y backup/restore. DATA-169 deberá resolver cardinalidad/IDs después de aprobación explícita de ownership. No se validaron hojas live ni se exportaron datos.

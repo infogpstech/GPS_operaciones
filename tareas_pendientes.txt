@@ -5374,3 +5374,15 @@ DATA-167 — AJUSTE FINAL DE TEXTO BETA (2026-12-02)
 - BETA-GOS-006 acotado a F-44: token no predecible por orden, enumeración/manipulación y privacidad; sin añadir caducidad/revocación no aprobadas.
 - BETA-GOS-009 centrado en contratos/ownership/idempotencia/fallos parciales, sin middleware.
 - No se ejecutaron pruebas Beta. La aprobación F-33 sigue pendiente.
+
+
+================================================================================
+GOS-DATA-168 — READINESS SCHEMAREGISTRY F-33 (2026-12-02)
+================================================================================
+- Expediente: auditoria_readiness_schema_F33_GOS_DATA168_2026-12-02.md.
+- Estado: AUDITORÍA ESTÁTICA COMPLETADA; SchemaRegistry continúa BORRADOR NO APROBADO.
+- 28 recursos: 27 tablas locales + Users externo; Usuarios local auxiliar fuera del conteo; cuatro entidades candidatas.
+- Faltan tipos/nullability/defaults, PK/UK, FK/cardinalidad, event IDs/idempotencia, sensibilidad/retención y bootstrap por owner.
+- DATA-169: decisiones de cardinalidad/IDs/constraints, condicionado a aprobación DATA-167. DATA-170 SchemaRegistry v1 y tests sintéticos; DATA-171 bootstrap/backup/restore.
+- No se consultaron Sheets/Drive reales ni se modificó esquema.
+================================================================================

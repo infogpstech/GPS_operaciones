@@ -4146,3 +4146,14 @@ GOS-DATA-167 — PAQUETE DE DECISIONES F-33 / GATE 0 (2026-12-02)
 - Se actualizaron directamente las filas BETA-GOS-001/006/009 para que no mantengan texto operativo contradictorio con Instrucciones.md.
 - BETA-006 queda limitado a F-44; no se exigen caducidad/revocación global ni sesión.
 - Sin ejecución Beta ni deployments.
+
+
+================================================================================
+GOS-DATA-168 — READINESS DEL SCHEMAREGISTRY F-33 (2026-12-02)
+================================================================================
+- Expediente: auditoria_readiness_schema_F33_GOS_DATA168_2026-12-02.md.
+- Inventario: 28 recursos (27 tablas locales + Users externo), hoja Usuarios local auxiliar fuera del conteo, cuatro entidades candidatas no aprobadas.
+- Bloqueos: tipos/nullability/defaults no definidos; PK/UK no probadas; FK/cardinalidad textual; eventos sin ID/idempotencia; sensibilidad/retención; bootstrap multi-owner; snapshot Users sin autorización.
+- Gaps críticos: OI↔OT y Reception↔OI/OT; Usuario↔Sector; Role↔Permission; Tecnico↔Sector; Clientes sin PK; Historial_Estados/Notificaciones/Logs/Auditoria sin event ID; Log_Rendimiento usa OI_ID como ID.
+- DATA-168 cierra auditoría estática; SchemaRegistry sigue BORRADOR NO APROBADO. No hojas live ni datos reales.
+- Próximo DATA-169: cerrar decisiones de cardinalidad/IDs/constraints tras aprobación DATA-167.

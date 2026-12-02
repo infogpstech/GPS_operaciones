@@ -1574,3 +1574,11 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Se actualizaron las filas principales BETA-GOS-001/006/009 para que no contradigan la política simple ni F-44.
 - BETA-006 no exige caducidad/revocación global ni sesión; solo token no predecible por orden, anti-enumeración/manipulación y privacidad.
 - No se ejecutaron pruebas Beta.
+
+
+## GOS-DATA-168 — SchemaRegistry (2026-12-02)
+- Auditoría auditoria_readiness_schema_F33_GOS_DATA168_2026-12-02.md; inventario 28 recursos (27 locales + Users externo), Usuarios local auxiliar y cuatro entidades candidatas.
+- Gaps: tipos/nullability/defaults, PK/UK/FK/cardinalidad, event IDs/idempotencia, sensibilidad/retención, bootstrap multi-owner y rollback.
+- OI↔OT, Reception↔OI/OT, Usuario↔Sector, Role↔Permission, Tecnico↔Sector y Clientes requieren claves estables.
+- SchemaRegistry sigue borrador no aprobado. No se leyeron hojas reales.
+- Próximo DATA-169: decisiones de cardinalidad/IDs/constraints tras aprobación del paquete DATA-167.
