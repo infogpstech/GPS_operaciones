@@ -1259,3 +1259,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## GOS-DATA-138 — prueba preparada
 - Test canónico/reordenado de getNextId. El caso reordenado confirma que Counter_TST queda invisible y las llamadas sucesivas repiten el mismo ID mientras agregan filas desplazadas.
 - CI pendiente; no hay cambios productivos ni mocks compartidos.
+
+
+## GOS-DATA-138-R1
+- CI inicial 46896474957 falló 220/221 por una expectativa incorrecta en el test: segunda fila también tiene Clave física=1.
+- Test corregido; CI R1 pendiente. El hallazgo de producción permanece caracterizado y no se modificó código productivo.

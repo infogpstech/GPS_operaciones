@@ -1804,3 +1804,11 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Solo test/documentación; sin cambios productivos ni mocks compartidos. CI pendiente.
 - Respaldos previos y auditoría registrados en commit f5bbd04dd41c9b1a1085310941ae0c3bca0d780e.
 - Próximo: CI, Code Review y comparación; no liberar F-33/Gate 0/Beta.
+
+
+## GOS-DATA-138-R1 — checkpoint de corrección de test (2026-12-02)
+- Base: 116ad2f5bbcbc3195dd9ffb8b79835dcde203f29; CI 46896474957: 220/221 PASS, DATA-138 falló por expectativa errónea Clave=2 en segunda fila reordenada.
+- Evidencia de logs: la segunda llamada repite el append posicional con nextVal=1; ambas filas tienen Clave física=1. El fallo es del test, no evidencia de una regresión adicional del producto.
+- Corrección: expectativa de segunda fila Clave=1. Mantiene verificación de repetición de ID y filas desalineadas.
+- Respaldos R1: Auditoria.txt 4a27394163a6d9739dcd02943def7409a9a60929; ChangesLogs.txt db71f827b50ec354ffa1a44847a71e5c739beb88; checkpoint.md c7edd93099bcb737bfce421dffcbac16c09f8288; contexto_personal_GOS.md 752f88ba9c31477e3c364ed828aba514b097aa0f; tareas_pendientes.txt 787ec4f7d0f779eeda9f603b4ebba2f2167f126c; test 5b2d1a9d6bc96c4d632399376ff8502de2c52565.
+- CI R1, comparación y Code Review pendientes. No modificar producción ni mocks compartidos.

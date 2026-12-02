@@ -3589,3 +3589,12 @@ GOS-DATA-138 — PRUEBA RUNTIME PREPARADA (2026-12-02)
 - Canónico: dos llamadas incrementan Counter_TST y generan sufijos 000001/000002. Reordenado: las dos llamadas no encuentran el contador insertado, repiten 000001 y crean dos filas desalineadas.
 - FakeSpreadsheet; test-only, sin producción/mocks compartidos. CI pendiente.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-138-R1 — CORRECCIÓN DE EXPECTATIVA DE TEST (2026-12-02)
+================================================================================
+- CI 46896474957: 220/221 PASS; DATA-138 falló en la aserción de la segunda fila reordenada (esperaba Clave=2, el appendRow posicional repite Clave=1).
+- La expectativa se corrige a 1; el comportamiento caracterizado permanece: contador invisible, ID repetido y fila duplicada.
+- No se modifica producción ni mocks compartidos. Se repite CI, comparación y Code Review desde la auditoría de la prueba.
+================================================================================

@@ -1126,3 +1126,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Añadido test para getNextId con Configuracion canónica/reordenada.
 - El caso reordenado caracteriza contador invisible, duplicación de filas y repetición del ID generado.
 - CI pendiente; sin cambios productivos ni mocks compartidos.
+
+
+[2026-12-02] — GOS-DATA-138-R1
+- Corregida aserción del test: la segunda fila malformada vuelve a contener Clave=1 porque getNextId reinicia el contador al no encontrar la clave semántica.
+- No se modifica producción ni mocks compartidos; CI R1 pendiente.

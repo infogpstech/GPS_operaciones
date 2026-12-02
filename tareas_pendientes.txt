@@ -4779,3 +4779,12 @@ GOS-DATA-138 — PRUEBA RUNTIME PREPARADA (2026-12-02)
 - Canónico: secuencia 000001/000002. Reordenado: appendRow desplaza Clave/Valor, el contador queda invisible, se repite 000001 y se duplican filas.
 - Test-only; CI pendiente, sin cambios productivos ni mocks compartidos.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-138-R1 — CORRECCIÓN DE EXPECTATIVA (2026-12-02)
+================================================================================
+- CI 46896474957: 220/221; aserción errónea esperaba Clave=2 en segunda fila. El appendRow vuelve a escribir 1 porque la clave sigue invisible para getNextId.
+- Corregida la expectativa a 1. El test sigue demostrando ID repetido y dos filas malformadas.
+- Solo test/documentación; sin cambios productivos/mocks compartidos. CI R1 pendiente.
+================================================================================

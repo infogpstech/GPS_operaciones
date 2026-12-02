@@ -40,6 +40,6 @@ test('DATA-138 runtime: getNextId creates counters by physical position when Con
   assert.equal(reordered.config.getLastRow(), 3);
   assert.equal(valueByHeader(reordered.config, reorderedHeaders, 1, 'Clave'), 1);
   assert.equal(valueByHeader(reordered.config, reorderedHeaders, 1, 'Valor'), 'Sistema');
-  assert.equal(valueByHeader(reordered.config, reorderedHeaders, 2, 'Clave'), 2);
+  assert.equal(valueByHeader(reordered.config, reorderedHeaders, 2, 'Clave'), 1);
   assert.equal(valueByHeader(reordered.config, reorderedHeaders, 2, 'Valor'), 'Sistema');
 });

@@ -44,3 +44,8 @@ Fuente services/gos/gos-core.js, blob 449a04adc4856778168fab3ad1b6830be3473185, 
 ## 6. Prueba preparada
 
 Se añadió tests/gos/data138-getnextid-counter-header-reorder-runtime.test.js. El caso canónico confirma incremento; el reordenado demuestra que la clave no queda almacenada bajo Clave, que una segunda llamada vuelve a 000001 y que agrega otra fila. Solo FakeSpreadsheet; CI pendiente.
+
+
+## 7. Revisión R1
+
+El CI inicial 46896474957 registró 220/221 PASS. La aserción de la segunda fila esperaba Clave=2, pero el código vuelve a ejecutar appendRow con nextVal=1 porque no encuentra Counter_TST bajo la columna Clave reordenada. Se corrigió únicamente la expectativa del test a 1. No cambia el alcance ni el hallazgo H-138-01. CI R1 y nueva revisión pendientes.
