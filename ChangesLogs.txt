@@ -1412,3 +1412,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Preparado paquete de decisiones y aprobación para ownership, límites entre ocho servicios, bootstrap, backup, portal F-44 y migración de identidad.
 - Alineado pruebas_beta.md con seguridad simple: BETA-001 sin sesión/actor/RBAC backend; BETA-006 token QR por orden; BETA-009 sin middleware.
 - Ninguna prueba Beta ejecutada. Aprobación explícita pendiente antes de modificar contrato/producción.
+
+
+[2026-12-02] — Ajuste de filas Beta DATA-167
+- BETA-GOS-001/006/009 reescritos en la tabla principal conforme a Instrucciones.md.
+- Sin ejecución de Beta ni despliegues.

@@ -2529,3 +2529,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - CI más reciente DATA-166: run 46977801876 SUCCESS, 260/260 PASS. GitHub Pages run 46977796254 SUCCESS. No Apps Script deployment.
 - H-101/F33-COMP-01 y H-166-01 (fallback tok_<orderId> predecible) siguen abiertos. Gate 0/F-33/Beta no se libera.
 - Bloqueo actual: aprobación explícita de detalles de ownership F-33 y autorización separada de migración restringida antes de actualizar contratos o tocar producción.
+
+
+## DATA-167 — alineación final de tabla Beta (2026-12-02)
+- Rama: v1_work. HEAD antes de este commit: 0d1d3c16ff276ca3f6188d27b7ca3e84ce890032. main permanece intacta.
+- Se actualizaron directamente las filas BETA-GOS-001/006/009; no quedan textos principales que exijan sesión/actor/RBAC backend.
+- BETA-006 se limita a F-44: token no predecible por orden, anti-enumeración/manipulación y privacidad por campos; no se agregan caducidad/revocación global ni sesión.
+- Ninguna prueba Beta ejecutada; Gate 0/F-33 sigue bloqueado.

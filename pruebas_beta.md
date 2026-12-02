@@ -35,15 +35,15 @@ Estos casos se registran como pendientes de diseño detallado y ejecución. No r
 
 | ID | Alcance | Servicio(s) Apps Script | Objetivo principal | Estado |
 |---|---|---|---|---|
-| BETA-GOS-001 | Contrato de entrada y autenticación GOS | GOS-Auth y servicios consumidores | Validar sesión, actor de servidor, roles y rechazo de identidad manipulada | PENDIENTE — Gate 0 |
+| BETA-GOS-001 | Login básico y credenciales GOS | GOS-Auth y GOS-Admin | Validar hash sencillo, separación de Credenciales/perfil y ausencia de credenciales en respuestas; sin sesión, actor firmado, token de identidad ni RBAC backend | PENDIENTE — Gate 0 |
 | BETA-GOS-002 | Persistencia y esquema F-33 | Servicio propietario de persistencia | Validar esquema, encabezados, IDs, relaciones, inicialización idempotente y ausencia de hojas duplicadas | PENDIENTE — Gate 0 |
 | BETA-GOS-003 | OI/OT y recepción | GOS-Orders / GOS-Reception | Validar creación, recepción, duplicados, idempotencia, fallos parciales y compensación | PENDIENTE — Gate 0 |
 | BETA-GOS-004 | Agenda y bloqueos | GOS-Scheduler / GOS-Dispatch | Validar concurrencia, propiedad de reservas, sector y rotación | PENDIENTE — Gate 0 |
 | BETA-GOS-005 | Archivos, Drive y respaldos | GOS-Files | Validar destino aislado, permisos, backup íntegro, restauración y recuperación | PENDIENTE — Gate 0 |
-| BETA-GOS-006 | Portal QR | GOS-Orders / GOS-Files (según propiedad final) | Validar token aleatorio, alcance de una orden, caducidad, revocación, enumeración, privacidad y XSS | PENDIENTE — Gate 0 |
+| BETA-GOS-006 | Portal QR F-44 | GOS-Orders / GOS-Reception / GOS-Files según proyección | Validar token no predecible limitado a una orden, protección contra enumeración/manipulación y privacidad por campos autorizados; no es sesión ni token de usuario | PENDIENTE — Gate 0 |
 | BETA-GOS-007 | Reportes y métricas | GOS-Reports | Validar filtros sectoriales, agregaciones, consistencia e idempotencia | PENDIENTE — Gate 0 |
 | BETA-GOS-008 | Integración CATALOG read-only | Adaptador GOS-ReadOnly | Validar contrato real, minimización de campos, errores y ausencia de escrituras en GPSpedia | PENDIENTE — Gate 0 |
-| BETA-GOS-009 | Integración entre los ocho servicios | Ocho servicios GOS | Validar contratos, límites de confianza, coordinación de escrituras y fallos entre deployments | PENDIENTE — Gate 0 |
+| BETA-GOS-009 | Integración entre los ocho servicios | Ocho servicios GOS | Validar contratos, ownership único, idempotencia, coordinación de escrituras y fallos parciales; sin sesión, claims, middleware ni RBAC backend | PENDIENTE — Gate 0 |
 
 ## Historial de ejecución
 

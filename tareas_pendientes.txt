@@ -5365,3 +5365,12 @@ GOS-DATA-167 — PAQUETE DE DECISIONES Y APROBACIÓN F-33 (2026-12-02)
 - CI local/estática 260/260 PASS; no equivale a Beta ni cierre Gate 0.
 - Próximo: recibir aprobación de decisiones F-33; después actualizar matriz/SchemaRegistry/arquitectura de forma consistente. No modificar producción antes.
 ================================================================================
+
+
+================================================================================
+DATA-167 — AJUSTE FINAL DE TEXTO BETA (2026-12-02)
+================================================================================
+- BETA-GOS-001 actualizado para quitar requisitos supersedidos de sesión/actor/RBAC backend.
+- BETA-GOS-006 acotado a F-44: token no predecible por orden, enumeración/manipulación y privacidad; sin añadir caducidad/revocación no aprobadas.
+- BETA-GOS-009 centrado en contratos/ownership/idempotencia/fallos parciales, sin middleware.
+- No se ejecutaron pruebas Beta. La aprobación F-33 sigue pendiente.

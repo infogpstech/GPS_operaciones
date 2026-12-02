@@ -4140,3 +4140,9 @@ GOS-DATA-167 — PAQUETE DE DECISIONES F-33 / GATE 0 (2026-12-02)
 - Se actualizó pruebas_beta.md para aclarar BETA-GOS-001/006/009; no se ejecutó Beta.
 - Paquete propone ownership/límites de servicios, bootstrap por owner, backup federado, recepción/OT/Files y token QR.
 - Requiere aprobación explícita de detalles F-33 antes de actualizar contrato definitivo o modificar producción.
+
+
+[2026-12-02] DATA-167 — alineación final de tabla Beta
+- Se actualizaron directamente las filas BETA-GOS-001/006/009 para que no mantengan texto operativo contradictorio con Instrucciones.md.
+- BETA-006 queda limitado a F-44; no se exigen caducidad/revocación global ni sesión.
+- Sin ejecución Beta ni deployments.

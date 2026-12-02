@@ -1568,3 +1568,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - pruebas_beta.md alineado: BETA-001 no exige sesión/actor/RBAC backend; BETA-006 token QR por orden; BETA-009 contratos/ownership sin middleware.
 - H-166-01 fallback tok_<orderId> sigue abierto. CI 260/260 no es Beta.
 - Próximo: aprobación explícita de detalles F-33; no cambiar producción/endpoints/schema hasta entonces.
+
+
+## Ajuste Beta DATA-167 (2026-12-02)
+- Se actualizaron las filas principales BETA-GOS-001/006/009 para que no contradigan la política simple ni F-44.
+- BETA-006 no exige caducidad/revocación global ni sesión; solo token no predecible por orden, anti-enumeración/manipulación y privacidad.
+- No se ejecutaron pruebas Beta.
