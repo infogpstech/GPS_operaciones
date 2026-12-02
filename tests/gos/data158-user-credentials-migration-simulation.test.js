@@ -156,7 +156,7 @@ test('DATA-158: separates profile and recognized credential without exposing has
   const snapshot = {
     users: [{ username: 'alice', fullName: 'Alice Demo', role: 'Tecnico', status: 'Activo' }],
     credentials: [{ username: 'alice', value: 'a'.repeat(64), classification: 'SHA-256' }],
-    userSectors: [{ username: 'alice', sector: 'North', status: 'Active' }],
+    userSectors: [{ username: 'alice', sector: 'North', status: 'Activo' }],
     sectors: [{ id: 'SEC-1', name: 'North' }]
   };
   const result = migrateIdentity(snapshot, createIdFactory());
@@ -256,7 +256,7 @@ test('DATA-158: source is immutable and rollback restores the exact identity sna
   const snapshot = {
     users: [{ username: 'alice', fullName: 'Alice', role: 'Tecnico' }],
     credentials: [{ username: 'alice', value: 'c'.repeat(64), classification: 'SHA-256' }],
-    userSectors: [{ username: 'alice', sector: 'North', status: 'Active' }],
+    userSectors: [{ username: 'alice', sector: 'North', status: 'Activo' }],
     sectors: [{ id: 'SEC-1', name: 'North' }],
     metadata: { version: 3, untouched: true }
   };
