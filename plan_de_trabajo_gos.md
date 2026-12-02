@@ -143,7 +143,7 @@ Resultado: evitar asignaciones incorrectas, estados GPS falsos y daño a otra PW
 - Verificar Spreadsheet y Drive efectivos.
 - Diseñar esquema Usuarios GOS.
 - Preparar migración reversible; no cambiar fuente hasta tener plan probado.
-- Hash+salt y bloqueo temporal.
+- Hash sencillo de contraseña según Instrucciones.md; no KDF costosa, salt obligatorio ni sesiones de servidor.
 - No tokens complejos ni revalidaciones repetidas.
 Resultado: GOS administra sus cuentas sin bloquear usuarios existentes.
 
@@ -417,7 +417,7 @@ La primera pasada amplia confirma que el proyecto requiere correcciones transver
 ## Orden de trabajo actualizado
 
 0. Gate 0 — cerrar trazabilidad histórica PRIMERO–VEINTICINCOAVO; completar evidencia por subrequisito y convertir brechas en tareas.
-1. Seguridad operativa básica: retirar secretos de logs; completar hash+salt/bloqueo y login GOS propio; mantener sesión simple sin revalidación repetitiva; minimizar DTOs y corregir XSS.
+1. Seguridad operativa básica: retirar secretos de logs; completar flujo de contraseña con hash sencillo y migración a Usuarios GOS; frontend organiza roles/permisos; no hay sesión ni RBAC de servidor; minimizar DTOs y corregir XSS.
 2. F-33 — esquema declarativo: inventario total de tablas/columnas/consumidores; contrato de IDs y relaciones; SchemaRegistry, FindOrCreate, migraciones, configuración y pruebas mock.
 3. Integridad OI/OT y estados: transiciones permitidas, historial de eventos con ID y consistencia multihoja de recepción.
 4. Agenda y despacho: corregir cupos/propietarios, motor de elegibilidad y asignación, sector/skills/disponibilidad, tiempos y consola de despacho.

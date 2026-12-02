@@ -4622,3 +4622,12 @@ GOS-DATA-135-R3 — AJUSTE DE ASSERT (2026-12-02)
 - CI 46877595774: 217/218 PASS; un assert textual no coincidía con la frase real del addendum.
 - Alineado a "Ningún servicio valida sesión, identidad, rol o sector del solicitante por petición". Solo test; CI pendiente.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-135-R4 — REVISIÓN DE RESIDUOS HISTÓRICOS (2026-12-02)
+================================================================================
+- Reemplazadas secciones antiguas de contexto firmado/claims/RBAC en arquitectura_servicios_GOS.md; actualizado hash+salt/sesión en plan y matriz de trazabilidad.
+- Test DATA-135 añade aserciones negativas para impedir que regresen.
+- Solo documentación/test; CI R4 pendiente.
+================================================================================

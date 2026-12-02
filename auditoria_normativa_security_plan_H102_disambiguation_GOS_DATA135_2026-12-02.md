@@ -54,3 +54,7 @@ Solo documentación y test estático. No se modifican handlers, frontend, config
 ## 7. Revisión R3 de CI
 - CI R2 46877595774: 217/218 PASS; un patrón esperaba "no autorizan por rol/sector" y el addendum expresa "Ningún servicio valida sesión, identidad, rol o sector del solicitante por petición".
 - Se ajusta solo el patrón a la frase exacta del documento. R3 requiere CI SUCCESS y revisión final.
+
+
+## 8. Revisión R4 — residuos históricos en documentos
+Se detectaron secciones históricas adicionales en arquitectura_servicios_GOS.md que todavía proponían emisor de contexto firmado, verificación local de claims, autorización de puntos de entrada y hash+salt. También plan_de_trabajo_gos.md conservaba hash+salt/bloqueo temporal y sesión simple, y la matriz de trazabilidad etiquetaba hash+salt como requisito no cumplido. Estas secciones fueron sustituidas por la política vigente de Instrucciones.md. DATA-135 ahora incluye asserts negativos para evitar que reaparezcan.

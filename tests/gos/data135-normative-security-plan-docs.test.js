@@ -24,6 +24,13 @@ test('DATA-135: plan and architecture follow the current basic security policy',
   assert.doesNotMatch(architecture, /Antes de habilitar datos\/acciones sensibles se debe definir un mecanismo de confianza/i);
   assert.doesNotMatch(architecture, /debe evaluarse una validación única en el gateway/i);
   assert.doesNotMatch(plan, /GOS-RV-040 debe cerrar el mecanismo de baja latencia/i);
+  assert.doesNotMatch(architecture, /contexto firmado y autorización de acción\/alcance/i);
+  assert.doesNotMatch(architecture, /GOS-Auth es el único emisor del contexto de sesión/i);
+  assert.doesNotMatch(architecture, /puntos de entrada sensibles sí aplican autorización apropiada/i);
+  assert.doesNotMatch(architecture, /hash\+salt obligatorio/i);
+  assert.doesNotMatch(plan, /Hash\+salt y bloqueo temporal/i);
+  assert.doesNotMatch(plan, /mantener sesión simple sin revalidación repetitiva/i);
+  assert.doesNotMatch(trace, /Hash\+salt\/bloqueo \| No cumplido/i);
 });
 
 test('DATA-135: traceability and ownership matrices no longer require signed context or claims', () => {

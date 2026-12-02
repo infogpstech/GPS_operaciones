@@ -426,3 +426,9 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - H-101 sigue bloqueo de propiedad Users externo.
 - H-102-SEC = role lookups heredados DATA-97; H-102/GOS-RV-080 = consulta resumida de vehículos.
 - Test estático DATA-135 pendiente; sin cambios productivos.
+
+
+## DATA-135-R4 — consistencia normativa
+- Reemplazadas referencias históricas activas a hash+salt/sesión y autorización en puntos de entrada en plan/arquitectura/matriz de trazabilidad.
+- Política vigente: frontend organiza roles; servidores no gestionan sesiones ni RBAC; hash sencillo.
+- CI R4 pendiente.

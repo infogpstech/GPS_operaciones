@@ -1038,3 +1038,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-135-R3
 - CI R2 46877595774: 217/218; único fallo de literal en test de documentación.
 - Patrón alineado con la frase normativa real; solo test.
+
+
+[2026-12-02] — GOS-DATA-135-R4
+- Code Review detectó residuos de contexto firmado, autorización de gateway, hash+salt y sesión simple en secciones históricas.
+- Se sustituyen por política simple vigente; test agrega asserts negativos. CI pendiente.

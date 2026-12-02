@@ -3342,3 +3342,21 @@ GOS-DATA-135-R3 — AJUSTE FINAL DE ASSERT DE POLÍTICA (2026-12-02)
 - auditoria_normativa_security_plan_H102_disambiguation_GOS_DATA135_2026-12-02.md: 478a362f30b6b2122f1cd6d8f2ff91338d8b14e2
 - CI R3 pendiente.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-135-R4 — REVISIÓN COMPLETA DE SECCIONES HISTÓRICAS DE AUTENTICACIÓN (2026-12-02)
+================================================================================
+- Code Review ampliado encontró más instrucciones antiguas dentro de arquitectura_servicios_GOS.md (emisión/verificación de contexto firmado, hash+salt, autorización en punto de entrada y GOS-RV-040 pendiente) y dos referencias obsoletas en plan/matriz de trazabilidad.
+- Se sustituyeron las secciones antiguas por la política vigente, no solo se añadió una nota al final: sin sesión/token/claims/RBAC servidor; hash sencillo; roles/visibilidad frontend; riesgo de endpoint directo documentado.
+- Se ampliaron aserciones negativas DATA-135 para detectar regresiones de esos textos.
+- Solo documentos y test; sin cambios de código productivo, datos ni mocks compartidos.
+Respaldos R4:
+- Auditoria.txt: 8ea51873b637a8dcd63a38cca5c8050a97b29926
+- ChangesLogs.txt: af3cfa434208c2a9b6a966024d92deaed17e58a5
+- checkpoint.md: c3d901255dfc4eeaa80c8badfa75126be1f46975
+- contexto_personal_GOS.md: 3bb073ec2a02ae438b18728ff1db0cf2f7e2b199
+- tareas_pendientes.txt: 4837a79d45b42972ea5bcfcb7eda1aff77059ba6
+- matriz_pruebas_F33_Gate0_2026-12-01.md: 89ba77773b40482309e310c769c5c5d2ab561ba0
+- auditoria_normativa_security_plan_H102_disambiguation_GOS_DATA135_2026-12-02.md: 84754f3aa6c644bdfe970aba68f4c1e1d74df24a
+================================================================================

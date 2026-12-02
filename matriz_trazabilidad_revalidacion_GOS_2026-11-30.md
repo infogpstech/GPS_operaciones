@@ -43,7 +43,7 @@
 | Manifest e iconos | Parcial | PNG declarados no existen; SVG sí | GOS-RV-012 |
 | Duplicados y limpieza | Parcial | Dos despachadores idénticos; \`portal.html\` raíz es wrapper necesario; hay .bkp | GOS-RV-019, 022 |
 | LockService | Parcial | \`doPost\` bloquea casi todas las acciones 10 s, incluso lecturas | GOS-RV-051 |
-| Hash+salt/bloqueo | No cumplido | SHA-256 sin salt, fallback plano, AUTH registra payload/contraseña | GOS-RV-001, 002 |
+| Hash de contraseña | Parcial/no conforme | SHA-256 simple actual y fallback plaintext; la política vigente exige hash sencillo y no exponer texto claro, no KDF/salt obligatorio | GOS-RV-001, 002 |
 | Evidencias | No cumplido | Fotos/firmas Base64 en Sheets, sin archivo real en Drive GOS | GOS-RV-014, 029 |
 | Asignación | Defectuoso | Score no comparado; fallback a técnico no disponible; backend usa listas globales | GOS-RV-007 |
 | AgendaEngine | No implementado | Exporta solo \`name\` | GOS-RV-019 |

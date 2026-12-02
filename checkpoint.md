@@ -1662,3 +1662,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Ajustado el test a la formulación exacta "Ningún servicio valida sesión, identidad, rol o sector del solicitante por petición".
 - Respaldos R3: tests/gos/data135-normative-security-plan-docs.test.js=29ef7bc6755b27eac9d348db034360831c02c6df; Auditoria.txt=38ea745bf82bf46132f7a58055013541e3de8868; ChangesLogs.txt=5292668a5767b9f4ed51e57302200ef2c24ea3c2; checkpoint.md=0dc2a86ffb3fba6d37a2c7f5c32cc3b89676cefe; contexto_personal_GOS.md=b0b21c0c88894b78b807508c3d970bf14856bce1; tareas_pendientes.txt=9409f0f9c5d2988ff82325c0971fa41158017d1b; auditoria_normativa_security_plan_H102_disambiguation_GOS_DATA135_2026-12-02.md=478a362f30b6b2122f1cd6d8f2ff91338d8b14e2.
 - Siguiente: CI R3 y Code Review final.
+
+
+## GOS-DATA-135-R4 — checkpoint
+- Base: 102779c326bbc1d8a51cc34321f83d0decef4ca9; R4 actualiza arquitectura_servicios_GOS.md (secciones GOS-Auth, GOS-RV-040/045, criterios de aceptación), plan_de_trabajo_gos.md (hash+salt/sesión) y matriz_trazabilidad_revalidacion_GOS (hash+salt).
+- El test DATA-135 agrega asserts negativos para frases antiguas de contexto firmado, emisor de claims, autorización en punto de entrada y hash+salt.
+- Respaldos R4: Auditoria.txt=8ea51873b637a8dcd63a38cca5c8050a97b29926; ChangesLogs.txt=af3cfa434208c2a9b6a966024d92deaed17e58a5; checkpoint.md=c3d901255dfc4eeaa80c8badfa75126be1f46975; contexto_personal_GOS.md=3bb073ec2a02ae438b18728ff1db0cf2f7e2b199; tareas_pendientes.txt=4837a79d45b42972ea5bcfcb7eda1aff77059ba6; matriz_pruebas_F33_Gate0_2026-12-01.md=89ba77773b40482309e310c769c5c5d2ab561ba0; auditoria_normativa_security_plan_H102_disambiguation_GOS_DATA135_2026-12-02.md=84754f3aa6c644bdfe970aba68f4c1e1d74df24a.
+- No hay cambios productivos ni mocks compartidos. CI/Code Review final pendientes.

@@ -49,13 +49,13 @@ Esta estructura recupera y desarrolla la propuesta previa de Auditoria.txt. La d
 - Consultar AUTH/USERS de GPSpedia.
 - Consultar la hoja Users de GPSpedia.
 - Repetir validaciones de identidad innecesarias entre cada módulo.
-- Introducir tokens, refresh o revocación distribuida hasta resolver la decisión pendiente GOS-RV-040 y las instrucciones de seguridad vigentes.
+- No introducir tokens, refresh, sesiones ni revocación distribuida; la política vigente de Instrucciones.md excluye estos mecanismos.
 
 **Origen actual que debe migrarse**
 - `main.js`: acción `AUTH/login`.
 - `services/gos/gos-core.js`: `handleVerifyPassword`, `handleChangePassword` y dependencias de `getGpsPediaUsersSheet`.
 
-**Persistencia objetivo:** credenciales y estado de autenticación en el repositorio propio de GOS, con el esquema de F-33.
+**Persistencia objetivo:** credenciales propias GOS con hash sencillo y metadatos mínimos definidos en F-33; no se almacena sesión ni contexto firmado.
 
 ### 3.2 GOS-Admin — usuarios, roles, permisos y sectores
 
@@ -259,7 +259,7 @@ Secuencia de migración, sin cambiar la topología final:
 2. Completar F-33 y establecer los contratos de esquema, IDs, relaciones y migraciones.
 3. Definir los ocho contratos de servicio, propietario de cada entidad/acción, formato de errores, idempotencia y operaciones entre dominios.
 4. Diseñar y probar la coordinación de operaciones multi-entidad sin depender de locks compartidos entre proyectos.
-5. Preparar los ocho proyectos/deployments independientes y su configuración; no habilitar mutaciones sensibles hasta resolver GOS-RV-040.
+5. Preparar los ocho proyectos/deployments independientes y su configuración solo tras Gate 0/F-33; GOS-RV-040 queda resuelto por la política simple, no requiere mecanismo de autorización backend.
 6. Implementar el ServiceRouter central y migrar consumidores por dominio, manteniendo compatibilidad temporal con GOS_CORE.
 7. Retirar rutas heredadas solo cuando no existan consumidores y las pruebas de regresión hayan pasado.
 
@@ -320,7 +320,7 @@ La asignación siguiente es preliminar y sirve para preparar contratos. No autor
 ## 9. Dependencias y orden de ejecución
 
 1. Cerrar Gate 0 y completar la revalidación histórica.
-2. Resolver las decisiones de seguridad/RBAC, en particular GOS-RV-040 y la migración GOS-RV-045.
+2. Aplicar la política simple de Instrucciones.md y resolver la migración de usuarios GOS-RV-045; no implementar RBAC de servidor.
 3. Completar F-33: SchemaRegistry, IDs, relaciones, migraciones, FindOrCreate y pruebas mock.
 4. Cerrar integridad OI/OT, FSM, concurrencia e idempotencia.
 5. Implementar los módulos de dominio y sus contratos compartidos, sin duplicar fuentes de verdad.
@@ -358,7 +358,7 @@ La asignación siguiente es preliminar y sirve para preparar contratos. No autor
 
 **Decisiones pendientes**
 - Cierre de Gate 0 y F-33.
-- Resolver GOS-RV-040 sobre el límite de seguridad/RBAC sin introducir revalidación repetitiva.
+- Aplicar GOS-RV-040 según Instrucciones.md: roles/visibilidad en frontend, sin sesión ni RBAC de servidor.
 - Definir los contratos y propietarios de configuración, notificaciones y operaciones compartidas.
 - Confirmar consumidores/deployments de services/GPSpedia/catalog.js antes de retirarlo.
 - Aprobar la estrategia de coordinación de escrituras antes de separar despliegues.
@@ -395,9 +395,9 @@ Esta decisión del usuario complementa y reemplaza cualquier propuesta anterior 
 1. Existe un único módulo central frontend que mantiene las URLs y enruta las acciones.
 2. Ningún componente de UI ni motor de negocio usa URLs hardcodeadas de servicios.
 3. Cada servicio tiene deployment, URL y ciclo de versión independientes.
-4. Las llamadas entre servicios no realizan autenticaciones/tokens redundantes en cada salto.
-5. Los puntos de entrada sensibles sí aplican autorización apropiada, sin exponer secretos en frontend.
-6. Se prueba latencia y número de round-trips antes/después, además de permisos y aislamiento.
+4. Los servicios no implementan autenticación, sesión ni autorización por rol/sector; el frontend organiza roles y acciones visibles.
+5. Las pruebas verifican la presentación de roles en UI y la integridad técnica de payload/datos, sin exigir autorización backend.
+6. Se prueba latencia, número de round-trips, aislamiento de datos y ausencia de exposición de secretos.
 7. CATALOG permanece read-only y no se mezcla con los ocho servicios GOS.
 8. La persistencia compartida respeta propietario único, integridad e idempotencia.
 
@@ -406,20 +406,20 @@ Esta decisión del usuario complementa y reemplaza cualquier propuesta anterior 
 
 
 
-## Resolución técnica del conflicto de autenticación — H-61 / GOS-RV-040 (2026-11-30)
+## Política vigente de seguridad simple — H-61 / GOS-RV-040 (2026-12-02)
 
-La instrucción VEINTEAVO se interpreta junto con la decisión arquitectónica posterior de ocho servicios independientes:
-- El frontend conserva la sesión y los privilegios para navegación/experiencia de usuario; no debe realizar consultas repetidas de validación ni llamadas de autenticación entre saltos internos.
-- El frontend no es una frontera de seguridad: ningún servicio confía en un nombre, rol o sector que llegue sin prueba de integridad desde el navegador.
-- Cada deployment público constituye un punto de entrada independiente. El servicio de entrada aplica una sola verificación local del contexto firmado y autorización de acción/alcance. No consulta GOS-Auth ni GPSpedia para introspección en cada llamada, no encadena servicios de autenticación y no realiza revalidaciones internas redundantes.
-- GOS-Auth es el único emisor del contexto de sesión; GOS-Admin administra roles, permisos y sectores. Los demás servicios consumen claims verificables y aplican únicamente el permiso necesario para su acción.
-- El mecanismo criptográfico concreto debe probarse con APIs soportadas por Apps Script antes de implementarse. No colocar claves privadas/secretos de firma en frontend. No se introducen refresh tokens, sesiones distribuidas ni rondas de autorización servicio-a-servicio.
-- La sesión frontend es una ayuda de UX; la autorización efectiva para operaciones sensibles se deriva de claims verificados y de las reglas del servicio propietario.
+Instrucciones.md sustituye las propuestas históricas de contexto firmado, sesiones y autorización backend:
+- El frontend organiza roles, privilegios, permisos y visibilidad de acciones.
+- Los servidores no gestionan sesiones, autentican usuarios ni validan roles/sector/autorización por petición.
+- GOS-Auth se limita a verificación/cambio de contraseña con hash sencillo y sin exposición de texto claro.
+- No se emiten tokens, claims ni contextos firmados; no se añade middleware ni validación de identidad en gateway.
+- Las llamadas directas a endpoints pueden eludir controles visuales. Se documenta como riesgo residual del modelo, sin prometer protección criptográfica ni implementar mecanismos que contradigan la política.
+- Las comprobaciones técnicas mínimas de estructura, tipos e integridad de datos siguen siendo válidas.
 
-Esta interpretación resuelve la contradicción entre "no revalidar sesión entre servicios" y "no confiar en el navegador": elimina round-trips de autenticación, pero conserva una verificación local en el límite de cada request público. Política resuelta; implementación técnica pendiente de prueba.
+Las decisiones anteriores de H-61/GOS-RV-040 que exigían contexto firmado, verificación local de claims o autorización por punto de entrada quedan **SUPERSEDIDAS**. GOS-RV-040 está resuelto a nivel de política; no hay implementación de seguridad backend pendiente.
 
 ## Revalidación de GOS-RV-045 — propiedad de usuarios y credenciales
-- GOS-Auth será propietario exclusivo de credenciales, login, hash+salt y bloqueo temporal.
+- GOS-Auth será propietario exclusivo del flujo básico de credenciales con hash sencillo; no gestiona sesiones, tokens ni claims.
 - GOS-Admin será propietario del CRUD de usuarios, roles, permisos y sectores; no almacena ni verifica contraseñas.
 - Ningún servicio GOS usará AUTH/USERS/WRITE/FEEDBACK de GPSpedia ni leerá/escribirá la hoja Users externa después de la migración.
 - Migración no destructiva y controlada; preservar IDs/relaciones/sectores. No cortar AUTH heredado ni bloquear cuentas hasta probar login de cuentas de prueba y completar el plan de transición.
@@ -440,7 +440,7 @@ La propuesta identifica entidades nuevas Credenciales, Archivos, Reservas y Even
 
 El contrato de perfiles, credenciales, sesiones y migración desde Users externo está detallado en plan_migracion_usuarios_GOS_AUTH_ADMIN_2026-12-01.md.
 
-Regla: GOS-Admin es propietario del perfil/rol/permiso/sector; GOS-Auth es propietario exclusivo de credenciales y emite el contexto firmado. El frontend no es autoridad; routeAction debe adjuntar contexto verificable. Cada deployment verifica localmente firma, expiración, audiencia y permiso sin introspección ni refresh entre servicios. La KDF y firma se deben probar con APIs reales de Apps Script antes de aprobar implementación.
+Regla vigente: GOS-Admin es propietario del perfil/rol/permiso/sector; GOS-Auth es propietario del flujo básico de contraseña con hash sencillo. No se emite contexto firmado ni se verifica identidad/rol en servidores. El frontend organiza la visibilidad y acciones según Instrucciones.md.
 
 La migración se realiza por exportación controlada read-only, carga en entorno aislado, conciliación de cuentas, prueba de todos los roles y corte reversible. No se escribe ni se elimina información en GPSpedia. Usuarios local actual y Users externo no se redirigen directamente sin plan de migración.
 
