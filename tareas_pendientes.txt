@@ -5173,3 +5173,14 @@ GOS-DATA-155 — INVENTARIO DE CONSUMIDORES USERS EXTERNO (2026-12-02)
 - Dictamen: consumidores directos caracterizados; F33-COMP-01 global PARCIAL/BLOQUEADO por H-101. No se corrigen handlers ni se modifica Users externo.
 - Próximo: contrato/migración Usuarios y Credenciales GOS, mapa de consumidores frontend/API y pruebas sintéticas de migración/rollback; exportación real requiere autorización.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-156 — INVENTARIO FRONTEND/API DE IDENTIDAD (2026-12-02)
+================================================================================
+- Expediente: auditoria_consumidores_frontend_identidad_GOS_DATA156_2026-12-02.md.
+- Se mapearon AUTH/login, GOS_CORE/getUserSector, getUsersList/createUser/updateUser/deleteUser/changePassword/verifyPassword, perfil AppState/localStorage y RBAC de interfaz.
+- Hallazgos: perfil legacy requerido por main.js; verifyPassword se usa para firma guardada; fallback San Pedro Sula oculta sector incompleto; ServiceRouter de ocho servicios aún no está en uso.
+- Solo auditoría estática; no se modifican main.js, api-config.js ni servicios. GOS-RV-045/H-101 y Gate 0/F-33/Beta siguen bloqueados.
+- Próximo: reconciliar plan de migración con Instrucciones.md y preparar pruebas sintéticas de perfil/credenciales/rollback.
+================================================================================
