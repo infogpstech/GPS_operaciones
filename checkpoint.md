@@ -2134,3 +2134,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## Contexto personal — commit 8f99c4e8 (2026-12-02)
 - contexto_personal_GOS.md actualizado con DATA-153/154, bloqueos y siguiente paso.
 - Commit: 8f99c4e8023d664d365aa3454700c270f5cebdd2.
+
+
+## Instrucción de continuidad — commit a8ee0baa (2026-12-02)
+- Instrucciones.txt conserva la solicitud de continuidad recibida y su interpretación DATA-153/154.
+- Commit: a8ee0baa14c308e7127e18c0f8331c270c02ac58.
