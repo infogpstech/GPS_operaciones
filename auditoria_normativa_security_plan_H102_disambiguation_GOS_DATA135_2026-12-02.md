@@ -70,3 +70,7 @@ Se encontró una referencia residual en la matriz de trazabilidad que mantenía 
 
 ## 11. Revisión R7 — sintaxis del test
 CI R6 46878550902 (215/216) indicó SyntaxError por slash escapada doble en una regex literal. Se sustituyó por una comprobación string includes para el fragmento exacto de la matriz. No cambia los documentos ni la política.
+
+
+## 12. Revisión R8 — documentos de arquitectura y migración
+Se actualizó arquitectura_estructura_GOS.md y el estado final de plan_migracion_usuarios_GOS_AUTH_ADMIN: GOS-RV-040 queda resuelto por política simple y GOS-RV-045 sigue pendiente por migración de Usuarios GOS. La migración reversible no se ejecuta ni se exportan cuentas.

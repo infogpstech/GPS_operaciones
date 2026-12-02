@@ -4656,3 +4656,12 @@ GOS-DATA-135-R7 — CORRECCIÓN DE SINTAXIS DE TEST (2026-12-02)
 - CI 46878550902: 215/216; DATA-135 falló al cargar por regex literal mal escapada.
 - Reemplazada por includes sobre el texto exacto. Solo test; CI pendiente.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-135-R8 — ACTUALIZACIÓN DE DEPENDENCIAS DE MIGRACIÓN (2026-12-02)
+================================================================================
+- arquitectura_estructura_GOS: GOS-RV-040 resuelto por política simple; GOS-RV-045 sigue pendiente.
+- plan_migracion_usuarios: mismo estado; no se alteran cuentas ni se ejecuta migración.
+- Test DATA-135 cubre los dos documentos. CI pendiente.
+================================================================================

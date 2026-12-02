@@ -228,7 +228,7 @@ La definición de dominios y sus responsabilidades se documenta en `arquitectura
 - Infraestructura compartida de datos, esquema, migraciones, locking, configuración, auditoría, logs y notificaciones.
 - Estado actual del monolito GOS_CORE y migración por fases.
 
-La topología aprobada exige ocho servicios GOS independientes, cada uno con su propio deployment de Apps Script y configuración. No se afirma que ya estén desplegados. El frontend centralizará las URLs en un único ServiceRouter; CATALOG será una integración externa read-only y no un noveno servicio. La independencia física no se pospone: la integridad se protege asignando un único servicio escritor por entidad y definiendo idempotencia/compensaciones para operaciones entre dominios, porque ScriptLock no se comparte entre proyectos. Gate 0, F-33 y GOS-RV-040/045 son dependencias previas a habilitar operaciones productivas.
+La topología aprobada exige ocho servicios GOS independientes, cada uno con su propio deployment de Apps Script y configuración. No se afirma que ya estén desplegados. El frontend centralizará las URLs en un único ServiceRouter; CATALOG será una integración externa read-only y no un noveno servicio. La independencia física no se pospone: la integridad se protege asignando un único servicio escritor por entidad y definiendo idempotencia/compensaciones para operaciones entre dominios, porque ScriptLock no se comparte entre proyectos. Gate 0, F-33 y GOS-RV-045 (migración de usuarios) son dependencias previas a habilitar operaciones productivas; GOS-RV-040 está resuelto a nivel de política simple.
 
 
 ## 13. Revalidación del árbol y esquema estático (2026-12-01)

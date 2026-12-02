@@ -1690,3 +1690,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Aserción reemplazada por includes de string exacto. Solo test.
 - Respaldos R7: tests/gos/data135-normative-security-plan-docs.test.js=860f64f82c0b4781a08ddf65b74852eccee0979a; Auditoria.txt=cb0db4837333379f54bd23f62e5e7bdeda46769d; ChangesLogs.txt=8629e46bc11bd7c98e1a59c3a577fddd32ab7914; checkpoint.md=3f4f3746fd55fef212c1f779ddfcbdab8b072b31; contexto_personal_GOS.md=05c60b81bd9f5235d009cc587bdd5aa69d8ef538; tareas_pendientes.txt=8b578e7eafbd7e59ee47936fab37fce094f7a951; auditoria_normativa_security_plan_H102_disambiguation_GOS_DATA135_2026-12-02.md=976797bf55eb5f4f6d6dc797d97074778c25023b.
 - CI R7 pendiente.
+
+
+## GOS-DATA-135-R8 — checkpoint
+- Base: bb54e89cb29cb0dfc6cbcf7545139154e5df78ad.
+- Se actualizan arquitectura_estructura_GOS.md y plan_migracion_usuarios_GOS_AUTH_ADMIN_2026-12-01.md: RV-040 resuelto por política simple, RV-045 continúa pendiente por Users externo/F-33.
+- DATA-135 test incluye verificación de ambos documentos y addendum de migración.
+- Respaldos de registros: Auditoria.txt=825282fbf8db53c7b87f426f587fb0bfba9dbafc; ChangesLogs.txt=d1e531c77885ca558a80fae6a77f4878bd84a1fe; checkpoint.md=1b699390adaf2189a00ddd1cddaee31050bdd30d; contexto_personal_GOS.md=6eb513acc20fbe440398dc0316ace106f4941c07; tareas_pendientes.txt=826b888d08428f98f90403dbd46c46dd68a83862; matriz_pruebas_F33_Gate0_2026-12-01.md=747b489914230805264edfd259513bf15ae82fad; auditoria_normativa_security_plan_H102_disambiguation_GOS_DATA135_2026-12-02.md=6f89e3aa105e2b3f2619e9e50181757d0e4175ca.
+- Respaldos adicionales: arquitectura_estructura=505826780277ec718d041ffc567dc0d54e46869e; plan_migracion=47fc1c1fc6e5af26442a51a7921331b335409524; test=73864ed4b0ebee352e6063747a4e0c39feb7b27a.
+- CI R8 pendiente.

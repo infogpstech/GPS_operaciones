@@ -1058,3 +1058,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-135-R7
 - CI R6 46878550902: 215/216 por SyntaxError en regex de test.
 - Sustituido regex literal por includes; sin cambio de política ni producción.
+
+
+[2026-12-02] — GOS-DATA-135-R8
+- Separado GOS-RV-040 (política resuelta) de GOS-RV-045 (migración pendiente) en arquitectura_estructura y plan_migracion_usuarios.
+- Test DATA-135 ampliado; solo docs/test.

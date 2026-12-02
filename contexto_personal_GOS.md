@@ -1190,3 +1190,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## GOS-DATA-135-R7 — corrección de sintaxis
 - Test DATA-135 tenía regex literal con slash mal escapada; reemplazada por includes.
 - Solo test; CI pendiente.
+
+
+## GOS-DATA-135-R8 — dependencias migración
+- GOS-RV-040 se declara resuelto a nivel de política simple; GOS-RV-045 sigue bloqueado por migración de usuarios.
+- Arquitectura estructural y plan de migración alineados; test actualizado.

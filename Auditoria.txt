@@ -3415,3 +3415,22 @@ Respaldos R7:
 - tareas_pendientes.txt: 8b578e7eafbd7e59ee47936fab37fce094f7a951
 - auditoria_normativa_security_plan_H102_disambiguation_GOS_DATA135_2026-12-02.md: 976797bf55eb5f4f6d6dc797d97074778c25023b
 ================================================================================
+
+
+================================================================================
+GOS-DATA-135-R8 — RECONCILIACIÓN DE ARQUITECTURA ESTRUCTURAL Y PLAN DE MIGRACIÓN (2026-12-02)
+================================================================================
+- Se detectó que arquitectura_estructura_GOS.md mantenía GOS-RV-040/045 como dependencias pendientes; se separa RV-040 (política simple resuelta) de RV-045 (migración de usuarios pendiente).
+- plan_migracion_usuarios_GOS_AUTH_ADMIN mantenía en el estado final ambos requisitos como bloqueados; se actualiza el estado sin cambiar el diseño de migración reversible.
+- DATA-135 incorpora comprobaciones para ambos documentos y el addendum de migración.
+- Solo documentación/test; no producción ni mocks compartidos.
+Respaldos R8:
+- Auditoria.txt: 825282fbf8db53c7b87f426f587fb0bfba9dbafc
+- ChangesLogs.txt: d1e531c77885ca558a80fae6a77f4878bd84a1fe
+- checkpoint.md: 1b699390adaf2189a00ddd1cddaee31050bdd30d
+- contexto_personal_GOS.md: 6eb513acc20fbe440398dc0316ace106f4941c07
+- tareas_pendientes.txt: 826b888d08428f98f90403dbd46c46dd68a83862
+- matriz_pruebas_F33_Gate0_2026-12-01.md: 747b489914230805264edfd259513bf15ae82fad
+- auditoria_normativa_security_plan_H102_disambiguation_GOS_DATA135_2026-12-02.md: 6f89e3aa105e2b3f2619e9e50181757d0e4175ca
+Respaldos R8 adicionales: arquitectura_estructura_GOS.md=505826780277ec718d041ffc567dc0d54e46869e; plan_migracion_usuarios_GOS_AUTH_ADMIN_2026-12-01.md=47fc1c1fc6e5af26442a51a7921331b335409524; test DATA-135=73864ed4b0ebee352e6063747a4e0c39feb7b27a.
+================================================================================

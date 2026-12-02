@@ -161,7 +161,7 @@ Todos los comandos mutadores requieren contexto verificado, permiso, alcance, va
 
 ## 8. Dictamen
 
-La separación de propiedad GOS-Auth/GOS-Admin y el plan de migración quedan documentados. No se exportaron ni migraron usuarios reales. La KDF, firma, expiración y cutover deben demostrarse con harness y pruebas aisladas. **GOS-RV-040/GOS-RV-045 y Gate 0/F-33 siguen bloqueados para implementación funcional.**
+La separación de propiedad GOS-Auth/GOS-Admin y el plan de migración quedan documentados. No se exportaron ni migraron usuarios reales. La KDF, firma, expiración y cutover deben demostrarse con harness y pruebas aisladas. **GOS-RV-040 está resuelto a nivel de política simple. GOS-RV-045 (migración de usuarios) y Gate 0/F-33 siguen bloqueados para implementación funcional.**
 
 
 ---

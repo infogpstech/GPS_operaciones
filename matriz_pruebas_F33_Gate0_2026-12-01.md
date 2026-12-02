@@ -437,3 +437,9 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## DATA-135-R6 — estado GOS-RV-040/045
 - GOS-RV-040: política de seguridad simple resuelta, sin backend RBAC.
 - GOS-RV-045: migración Users externo a propiedad GOS pendiente de F-33/H-101.
+
+
+## DATA-135-R8 — dependencias
+- GOS-RV-040: política simple resuelta.
+- GOS-RV-045: migración de Users externo sigue pendiente.
+- No hay autorización de migración ni de despliegue; Gate 0/F-33 bloqueado.

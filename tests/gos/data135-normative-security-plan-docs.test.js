@@ -11,6 +11,8 @@ const architecture = read('arquitectura_servicios_GOS.md');
 const trace = read('matriz_trazabilidad_revalidacion_GOS_2026-11-30.md');
 const ownership = read('matriz_propiedad_tablas_servicios_GOS_F33_2026-12-01.md');
 const revalidation = read('auditoria_revalidacion_integral_2026-11-30.md');
+const migration = read('plan_migracion_usuarios_GOS_AUTH_ADMIN_2026-12-01.md');
+const structure = read('arquitectura_estructura_GOS.md');
 
 test('DATA-135: plan and architecture follow the current basic security policy', () => {
   assert.match(instructions, /Los servidores GOS funcionan como una capa ligera de comunicación con Google Sheets/i);
@@ -41,6 +43,10 @@ test('DATA-135: traceability and ownership matrices no longer require signed con
   assert.match(traceAddendum, /quedan supersedidas por Instrucciones.md/i);
   assert.match(ownershipAddendum, /no hay entidad Sesiones, tokens, claims/i);
   assert.match(revalidationAddendum, /quedan supersedidas por la política simple de Instrucciones.md/i);
+  const migrationAddendum = migration.slice(migration.lastIndexOf('## Addendum'));
+  assert.match(migrationAddendum, /no KDF costosa, salt obligatorio, bloqueo avanzado/i);
+  assert.ok(migration.includes('GOS-RV-040 está resuelto a nivel de política simple'));
+  assert.ok(structure.includes('GOS-RV-040 está resuelto a nivel de política simple'));
 });
 
 test('DATA-135: H-102 security finding is distinct from vehicle consultation H-102/GOS-RV-080', () => {
