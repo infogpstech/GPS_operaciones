@@ -2193,3 +2193,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - La matriz F33 registra cobertura DATA-120/123/124/125-R1/126 y los CI históricos; se aclara que la cobertura de consumidores directos está completada en harness pero H-101 bloquea la conformidad global.
 - Commit: dd6388462d2a84bc5a8b7e322d9b151331af2a16.
 - DATA-155 no ejecutó CI nuevo ni modificó pruebas/código.
+
+
+## ChangesLogs — DATA-155 (2026-12-02)
+- ChangesLogs.txt registra el inventario F33-COMP-01 y su límite H-101.
+- Commit: 7b5a2d8506b25b57b9a17ddd28aef3d10a12bf0c.
