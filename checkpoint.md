@@ -2441,3 +2441,13 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Alcance solo test Node/FakeSpreadsheet; sin producción, mocks compartidos, servicios Google, datos reales ni despliegues.
 - CI y Code Review de DATA-161 pendientes. DATA-158-R4 conserva CI SUCCESS 246/246 y revisión aprobada.
 - Siguiente: ejecutar CI, revisar diff y resultados; después DATA-162, auditar rutas y consumidores antes de cualquier cutover.
+
+
+## Continuidad — DATA-161 CI y Code Review cerrados (2026-12-02)
+- Rama de trabajo: v1_work. HEAD antes de este commit de registro: 592140fbe9fad56def638e0f67625fc5cc1da568. main: 203f3c36b7ca41bdbab8b9001a2e2905a8ef7a40; no se hicieron escrituras a main.
+- DATA-161 CI: GOS static audit run 46974872779 / ejecución 200, commit 592140fbe9fad56def638e0f67625fc5cc1da568, SUCCESS. Node 22: 250/250 PASS, 0 FAIL, 0 skipped; cuatro pruebas nuevas DATA-161 PASS.
+- Code Review del diff: APROBADO; solo test aislado y documentación, sin producción, frontend, endpoints ni mocks compartidos.
+- GitHub Pages build/deploy automático run 46974870712: SUCCESS. No se desplegó Apps Script.
+- DATA-161 cerrada como caracterización test-only. Los casos de sector predeterminado y currentPassword omitida son riesgos legacy, no criterios aceptados.
+- DATA-160 cerrada documentalmente; H-160-01..08 permanecen registrados. F33-COMP-01/H-101, GOS-RV-045, F-33, Gate 0 y Beta continúan bloqueados.
+- Siguiente: DATA-162, mapa integral de rutas API/consumidores legacy AUTH/USERS/WRITE/FEEDBACK/GOS_CORE, verificando rutas de login, perfil, CRUD, credenciales, firma, agenda y reportes. Solo inspección estática; no cambiar endpoints ni contactar deployments.

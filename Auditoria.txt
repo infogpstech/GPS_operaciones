@@ -4032,3 +4032,15 @@ GOS-DATA-161 — PRUEBAS SINTÉTICAS DE PROYECCIÓN DE IDENTIDAD (2026-12-02)
 - Las dos últimas pruebas son baseline risk markers del comportamiento legacy, no aceptación del comportamiento objetivo.
 - Solo Node built-in + FakeSpreadsheet; no cambios a gos-core.js, main.js, api-config.js ni mocks compartidos. CI y Code Review pendientes.
 - No exportar/modificar Users real ni ejecutar despliegues. H-101, F-33, Gate 0 y Beta siguen bloqueados.
+
+
+================================================================================
+GOS-DATA-161 — CIERRE CI / CODE REVIEW (2026-12-02)
+================================================================================
+- Commit de prueba: 592140fbe9fad56def638e0f67625fc5cc1da568.
+- GitHub Actions GOS static audit run 46974872779 / ejecución 200: SUCCESS; Node 22; 250/250 PASS, 0 FAIL, 0 skipped.
+- DATA-161: cuatro pruebas nuevas PASS (tests 69–72): proyección administrativa sin credenciales, perfil login legacy, fallback de sector y cambio de contraseña sin currentPassword.
+- Code Review aprobado: el diff añade un test aislado y registros; no modifica handlers, frontend, endpoints ni mocks compartidos.
+- GitHub Pages build/deploy automático run 46974870712: SUCCESS. No hubo despliegue Apps Script.
+- Dictamen: DATA-161 CERRADA COMO CARACTERIZACIÓN TEST-ONLY. Los dos baseline risk markers documentan defectos legacy, no los aprueban.
+- Siguiente: DATA-162, auditoría integral de rutas API y consumidores legacy antes del cutover. H-101/F-33/Gate 0/Beta siguen bloqueados.

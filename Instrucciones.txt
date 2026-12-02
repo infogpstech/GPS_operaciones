@@ -503,3 +503,15 @@ Sigue con la siguiente etapa. Cuando termines continua automáticamente con la s
 Checkpoint commit y continua con la siguiente sin detenerte.
 ================================================================================
 Interpretación: se recuperó DATA-158-R4, se verificó el CI global y se realizó Code Review. Continuar con la siguiente dependencia prioritaria F33-COMP-01/H-101, sin exportar ni modificar Users externo, sin migración real y sin liberar Gate 0/F-33/Beta.
+
+
+================================================================================
+CIERRE GOS-DATA-161 — PRUEBAS DE PROYECCIÓN DE IDENTIDAD (2026-12-02)
+================================================================================
+- Test: tests/gos/data161-identity-ui-projection-and-legacy-contract.test.js.
+- CI GOS static audit run 46974872779 / ejecución 200: SUCCESS, Node 22, 250/250 PASS, 0 FAIL, 0 skipped.
+- Code Review: aprobado; solo nuevo test y documentación, sin producción ni mocks compartidos.
+- GitHub Pages build/deploy automático run 46974870712: SUCCESS. No se desplegó Apps Script.
+- Dos pruebas registran riesgos legacy (sector predeterminado y cambio de contraseña sin currentPassword); no son comportamiento aceptado.
+- Siguiente: DATA-162, mapa integral de rutas API/consumidores y dependencias legacy antes del cutover, sujeto a F-33/H-101.
+================================================================================

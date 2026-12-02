@@ -1503,3 +1503,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Cubre proyección de listado administrativo sin credenciales, compatibilidad del perfil mínimo y dos riesgos legacy: sector predeterminado y cambio de contraseña sin currentPassword.
 - Los riesgos se caracterizan, no se aprueban. Test-only; sin handlers/frontend/mocks compartidos ni datos reales.
 - Pendiente: CI GitHub Actions y Code Review. Siguiente DATA-162: auditoría de rutas y consumidores para el futuro cutover.
+
+
+## Cierre DATA-161 y siguiente etapa (2026-12-02)
+- Commit de prueba 592140fbe9fad56def638e0f67625fc5cc1da568: GitHub Actions run 46974872779 SUCCESS, 250/250 PASS; cuatro pruebas DATA-161 PASS.
+- Code Review aprobado; solo test y documentación. Baseline markers confirman que el handler acepta cambio sin currentPassword y getUserSector devuelve sector predeterminado; no son comportamientos aprobados.
+- GitHub Pages build/deploy automático run 46974870712 SUCCESS; no se desplegó Apps Script.
+- Próximo DATA-162: auditar rutas API y consumidores legacy AUTH/USERS/WRITE/FEEDBACK/GOS_CORE, sin cambios de endpoints ni servicios reales. H-101/F-33 siguen bloqueados.

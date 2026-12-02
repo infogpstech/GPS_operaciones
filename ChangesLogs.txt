@@ -1352,3 +1352,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Añadida caracterización de la proyección administrativa sin credenciales y del perfil de login legacy.
 - Se agregan baseline risk markers para sector predeterminado cuando no hay relación y cambio de contraseña sin currentPassword.
 - Solo test nuevo; sin cambios productivos ni mocks compartidos. CI/Code Review pendientes.
+
+
+[2026-12-02] — Cierre GOS-DATA-161
+- CI run 46974872779 / ejecución 200: SUCCESS, 250/250 PASS.
+- Code Review aprobado. Cuatro casos nuevos de proyección y riesgos legacy.
+- GitHub Pages build/deploy automático run 46974870712: SUCCESS; no hubo deployment Apps Script.
+- Próximo: DATA-162, auditoría de rutas API y consumidores antes del cutover.

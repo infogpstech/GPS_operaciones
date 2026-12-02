@@ -663,3 +663,10 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - Prueba sintética preparada: tests/gos/data161-identity-ui-projection-and-legacy-contract.test.js.
 - Comprueba proyección administrativa sin credenciales y perfil login legacy; caracteriza fallback de sector y cambio de contraseña sin currentPassword.
 - Baseline risk markers no equivalen a aceptación. CI/Review pendientes. F33-COMP-01/H-101 y Gate 0 continúan bloqueados.
+
+
+## DATA-161 — resultado CI y revisión (2026-12-02)
+- CI run 46974872779: SUCCESS, 250/250 PASS; cuatro pruebas DATA-161 PASS.
+- Code Review aprobado; solo test aislado. GitHub Pages build/deploy automático SUCCESS; no Apps Script deployment.
+- Se confirman como riesgos legacy (no aceptados) el fallback de sector y el cambio de contraseña sin currentPassword.
+- Próximo DATA-162: mapa de rutas API y consumidores legacy previo al cutover. H-101/F-33/Gate 0/Beta siguen bloqueados.
