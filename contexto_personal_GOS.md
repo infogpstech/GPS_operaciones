@@ -905,3 +905,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test nuevo: tests/gos/data114-bootstrap-inside-doPost-single-lock-runtime.test.js; verifica bootstrap, timeout 10000 y una adquisición/liberación.
 - Test-only; F33-LOCK-03; no se modificó dispatcher/lock. Concurrencia entre deployments sigue pendiente.
 - Siguiente: verificar DATA-112/113/114 y seguir con pruebas de integridad.
+
+
+## GOS-DATA-115 — fallback de sector para usuario desconocido (2026-12-02)
+- handleGetUserSector devuelve success/San Pedro Sula cuando no encuentra username en Usuarios_Sectores ni Tecnicos. F33-SCH-13/AUTH-02 esperan error, no default silencioso.
+- Test nuevo: tests/gos/data115-unknown-user-default-sector-runtime.test.js; username sintético y hojas sin filas.
+- Test-only; no se modificó handler ni se añadió RBAC servidor. Contrato identidad/sector bloqueado por F-33.
+- Siguiente: verificar DATA-112/113/114/115 y continuar con más casos de integridad.

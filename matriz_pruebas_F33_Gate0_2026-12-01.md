@@ -213,3 +213,8 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## Evidencia de caracterización — DATA-114 (2026-12-02)
 - F33-LOCK-03: `tests/gos/data114-bootstrap-inside-doPost-single-lock-runtime.test.js` verifica que getSystemConfig inicia bootstrap bajo un único ScriptLock de doPost y que finally lo libera.
 - Estado: caracterización pendiente de CI; no acredita concurrencia real ni lock distribuido entre servicios.
+
+
+## Evidencia de caracterización — DATA-115 (2026-12-02)
+- F33-SCH-13/F33-AUTH-02: `tests/gos/data115-unknown-user-default-sector-runtime.test.js` verifica que un username inexistente, sin mapeo ni técnico, recibe status success y San Pedro Sula por defecto.
+- Estado: caracterización pendiente de CI; no implementa autenticación ni cambia el contrato.

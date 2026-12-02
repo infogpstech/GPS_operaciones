@@ -822,3 +822,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-114 prueba de bootstrap/ScriptLock
 - Añadida caracterización runtime: getSystemConfig dispara initializeSystem dentro de doPost bajo una sola adquisición de ScriptLock, liberada en finally.
 - Solo test nuevo y expediente; sin cambios productivos. CI pendiente.
+
+
+[2026-12-02] — GOS-DATA-115 prueba de sector default
+- Añadida caracterización runtime de username inexistente que recibe sector San Pedro Sula aunque no haya mapeo ni técnico.
+- Solo test nuevo y expediente; sin cambios productivos ni USERS real. CI pendiente.

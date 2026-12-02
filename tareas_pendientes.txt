@@ -4187,3 +4187,14 @@ GOS-DATA-114 — PRUEBA RUNTIME DE BOOTSTRAP DENTRO DE doPost CON LOCK ÚNICO (2
 - Solo harness/documentación; sin cambios productivos/mocks compartidos. Relación F33-LOCK-03.
 - Estado: PRUEBA PREPARADA; CI PENDIENTE. Concurrencia real/ownership entre deployments siguen pendientes.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-115 — PRUEBA RUNTIME DE USUARIO DESCONOCIDO CON SECTOR PREDETERMINADO (2026-12-02)
+================================================================================
+- Expediente: auditoria_usuario_desconocido_sector_default_GOS_DATA115_2026-12-02.md.
+- Hallazgo: handleGetUserSector devuelve success/San Pedro Sula si no existe mapeo activo ni técnico coincidente.
+- Test: tests/gos/data115-unknown-user-default-sector-runtime.test.js. Username sintético inexistente; hojas sin filas y respuesta con sector default.
+- Solo harness/documentación; sin cambios productivos/mocks compartidos/USERS real. Relación F33-SCH-13/F33-AUTH-02.
+- Estado: PRUEBA PREPARADA; CI PENDIENTE. Resolución de identidad/sector requiere contrato F-33.
+================================================================================
