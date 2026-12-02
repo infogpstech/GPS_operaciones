@@ -4976,3 +4976,15 @@ GOS-DATA-145 — CONSOLIDACIÓN DEL INVENTARIO F33-COMP-05 (2026-12-02)
 - Estado: INVENTARIO ESTÁTICO CONSOLIDADO; no implica conformidad F-33 ni corrección productiva.
 - Próximo: cerrar DATA-144 (CI/Review); luego continuar siguiente grupo F-33 por prioridad/dependencias.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-144 — CERRADA (2026-12-02)
+================================================================================
+- CI 46911571866 SUCCESS: 229/229 PASS, 0 FAIL, 0 skipped; Pages SUCCESS.
+- Code Review manual y comparación aprobados; test-only y documentación.
+- handleGetAgendaConfig y handleGetOrCreateOrderFolder consumen HoraTurno/CantidadTecnicos/RootFolderId por encabezados en layouts canónico/reordenado semánticamente alineados.
+- DATA-144 IMPLEMENTADA (validación local); no valida Drive real ni corrige bootstrap DATA-139.
+- F33-COMP-05: inventario estático consolidado en DATA-145 y consumidores caracterizados en DATA-122/131/138-144. Los defectos identificados siguen sin corrección productiva y F-33 no se libera.
+- Próximo: continuar siguiente grupo de compatibilidad F-33 según matriz de dependencias y tareas abiertas.
+================================================================================

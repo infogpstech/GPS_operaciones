@@ -45,3 +45,8 @@ No se modifica código productivo ni se autoriza reordenar hojas reales. No se e
 1. Cerrar DATA-144 con CI, comparación y Code Review.
 2. Revisar el siguiente grupo de consumidores de F-33 según dependencias, manteniendo la caracterización test-first.
 3. No iniciar correcciones productivas ni liberar Gate 0/F-33/Beta.
+
+
+## 6. Cierre de la última ruta indirecta
+
+DATA-144 CI 46911571866 SUCCESS: 229/229 PASS, 0 FAIL, 0 skipped. Los consumidores indirectos Agenda y carpeta Drive leen correctamente valores semánticos con headers reordenados cuando las filas están alineadas. El inventario estático de Configuracion queda consolidado para el código revisado. Esto no declara F33-COMP-05 conforme ni autoriza corrección productiva: las caracterizaciones DATA-122/131/138/139/140/141/142 siguen demostrando riesgos que dependen del contrato F-33.

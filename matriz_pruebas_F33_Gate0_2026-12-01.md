@@ -541,3 +541,12 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## Consolidación F33-COMP-05 — DATA-145 (2026-12-02)
 - Inventario estático Configuracion enlazado con DATA-122/131/138/139/140/141/142/143; DATA-144 pendiente CI al momento del corte.
 - Los hallazgos de appendRow posicional y contadores permanecen como defectos caracterizados, no corregidos. Gate 0 sigue bloqueado.
+
+
+## Cierre de evidencia — DATA-144 (2026-12-02)
+- CI 46911571866 SUCCESS: 229/229 PASS; Code Review y comparación aprobados.
+- Agenda y carpeta Drive leen correctamente Configuracion semánticamente alineada en headers canónicos/reordenados; solo mock, sin runtime real.
+
+## Cierre de inventario F33-COMP-05 — DATA-145 (2026-12-02)
+- Accesos directos/indirectos de Configuracion asociados a DATA-122/131/138/139/140/141/142/143/144.
+- Inventario estático y caracterización local; defectos posicionales siguen sin corregir y Gate 0 permanece bloqueado.

@@ -1228,3 +1228,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Consolidado el inventario de Configuracion y su cobertura DATA-122/131/138-144.
 - F33-COMP-05 queda inventariado estáticamente, no corregido ni liberado; DATA-144 aún pendiente de CI.
 - Solo documentación, sin cambios de producción.
+
+
+[2026-12-02] — Cierre GOS-DATA-144
+- CI 46911571866 SUCCESS: 229/229 PASS, 0 FAIL, 0 skipped.
+- Consumidores indirectos Agenda y carpeta Drive leen los valores semánticos con encabezados canónicos/reordenados.
+- Code Review y comparación aprobados; solo test/documentación, sin producción ni Drive real.

@@ -3781,3 +3781,13 @@ GOS-DATA-145 — CONSOLIDACIÓN DEL INVENTARIO F33-COMP-05 (2026-12-02)
 - Dictamen: inventario estático consolidado; F33-COMP-05 no es conforme ni corregido en producción. Hallazgos posicionales continúan sujetos a contrato F-33.
 - Solo documentación; no cambios productivos, mocks ni recursos reales. Gate 0/F-33/Beta bloqueados.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-144 — CIERRE DE CARACTERIZACIÓN (2026-12-02)
+================================================================================
+- CI 46911571866 SUCCESS: 229/229 PASS, 0 FAIL, 0 skipped.
+- handleGetAgendaConfig devuelve turnos/cantidad correctos y handleGetOrCreateOrderFolder utiliza RootFolderId alterno con Configuracion canónica/reordenada semánticamente alineada.
+- Code Review manual y comparación aprobados; test-only, sin producción/mocks compartidos ni Drive real.
+- DATA-144 IMPLEMENTADA (validación local); prueba positiva de consumidores indirectos. DATA-139 bootstrap posicional permanece como hallazgo separado.
+================================================================================

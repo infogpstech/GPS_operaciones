@@ -1977,3 +1977,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Hallazgos posicionales de contador, seeds y LastTechnicianIndex siguen sin corrección productiva. BackupManager guarda matriz cruda, sin restaurador.
 - DATA-145 es documentación de cobertura; no modifica código ni mocks. Gate 0/F-33/Beta siguen bloqueados.
 - Siguiente: cerrar DATA-144 con CI/Review; después seguir inventario F-33 según dependencias y completar decisiones SchemaRegistry/IDs/relaciones/ownership.
+
+
+## GOS-DATA-144 — cierre (2026-12-02)
+- Commit de prueba: b6f4538f8eca684eeb4ae5336dd2b5e4190ae971.
+- CI 46911571866 SUCCESS: 229/229 PASS, 0 FAIL, 0 skipped; Pages 46911568363 SUCCESS.
+- handleGetAgendaConfig devuelve HoraTurno/CantidadTecnicos correctamente en ambos layouts; handleGetOrCreateOrderFolder utiliza RootFolderId alterno en FakeDrive con headers reordenados semánticamente alineados.
+- Code Review manual y comparación aprobados; solo test/documentación. DATA-144 IMPLEMENTADA (validación local), no valida Drive real ni corrige bootstrap posicional DATA-139.
+- DATA-145 consolidó el inventario estático F33-COMP-05; con DATA-144 queda cubierta la última ruta indirecta identificada.
+- Siguiente: pasar al siguiente grupo de compatibilidad F-33 según matriz y dependencias; conservar bloqueos Gate 0/F-33/Beta y no corregir producción hasta aprobar contrato.

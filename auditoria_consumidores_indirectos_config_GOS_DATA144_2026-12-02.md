@@ -32,3 +32,8 @@ Los dos consumidores deben producir los mismos resultados en ambos layouts. Esto
 ## 5. Criterios
 
 CI SUCCESS, revisión manual y comparación aprobadas. Gate 0/F-33/Beta permanecen bloqueados.
+
+
+## 6. Cierre
+
+CI 46911571866 SUCCESS: 229/229 PASS, 0 FAIL, 0 skipped. Code Review manual y comparación aprobados. Los dos consumidores indirectos devuelven resultados equivalentes con encabezados canónicos y reordenados cuando las filas están semánticamente alineadas. DATA-144 queda IMPLEMENTADA (validación local); no certifica Google Drive real ni corrige la inicialización posicional DATA-139.

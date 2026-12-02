@@ -1366,3 +1366,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Inventario estático de Configuracion consolidado con pruebas DATA-122/131/138-144.
 - F33-COMP-05 queda caracterizado, no corregido ni liberado. DATA-144 CI pendiente.
 - Próximo: cerrar DATA-144 y continuar F-33 por dependencias.
+
+
+## GOS-DATA-144 — cierre
+- CI 46911571866 SUCCESS, 229/229 PASS; Code Review y comparación aprobados.
+- Agenda y carpeta Drive consumen correctamente valores semánticos de Configuracion reordenada en el harness.
+- DATA-144 caracterizada como compatible para filas alineadas; no corrige bootstrap posicional DATA-139 ni valida Drive real.
+- F33-COMP-05 queda inventariado en todos los consumidores detectados, no corregido productivamente.
