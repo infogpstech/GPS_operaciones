@@ -2342,3 +2342,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## Matriz F-33 — DATA-158-R3 (2026-12-02)
 - La matriz incorpora los casos de credencial faltante, sector sin ID y múltiples sectores activos; resultado local 10/10.
 - Commit: 169ceaf315c69a97b7897325393733160a154a3c.
+
+
+## Auditoria.txt — DATA-158-R3 (2026-12-02)
+- Auditoria.txt registra los casos límite adicionales y el resultado local 10/10 PASS.
+- Commit: 83335e7cff5396ae7356879cbfdaaf9d95cc4bc3.
