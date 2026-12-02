@@ -2386,3 +2386,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## Matriz F-33 — DATA-158-R4 (2026-12-02)
 - La matriz registra la exigencia de procedencia explícita para SHA-256 y el resultado local 10/10; CI pendiente.
 - Commit: b2dcc0785d449c7f68162e6bf03d70ae7897ab3a.
+
+
+## Auditoria.txt — DATA-159/R4 (2026-12-02)
+- Auditoria.txt registra H-159-01 y la corrección de procedencia de DATA-158-R4.
+- Commit: 9ec5e5ce45f8666cb9e15ce4167572a81d9ee275.
