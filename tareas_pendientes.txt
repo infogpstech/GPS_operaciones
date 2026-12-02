@@ -5206,3 +5206,6 @@ GOS-DATA-158 — SIMULACIÓN SINTÉTICA DE USUARIOS/CREDENCIALES (2026-12-02)
 - GitHub Actions: sin workflow runs y combined status vacío para R1; CI pendiente. No se pudo clonar repo para suite completo por DNS github.com no resoluble.
 - Alcance test-only; no producción, mocks compartidos, Google ni datos reales. No autoriza migración ni esquema final.
 ================================================================================
+
+
+DATA-158-R2 (2026-12-02): se alinearon los enums sintéticos con DATA-36 (perfil/relación Activo; credencial Activa). Commit 6e3f7a9c8b7c934879742063ce3fba9ebd42f562. Reejecución local Node 22: 7/7 PASS. CI sigue pendiente; no se afirma suite completo.
