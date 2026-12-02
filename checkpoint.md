@@ -2210,3 +2210,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Commit: 3e8723e6f18b8b2790750403f863ed5f3d262c95.
 - Hallazgos: login AUTH, CRUD/verificación en GOS_CORE, perfil AppState/localStorage, propiedades legacy usadas por UI, verifyPassword para firma, fallback de sector y ausencia de ServiceRouter de ocho servicios.
 - Dictamen: auditoría estática; GOS-RV-045/H-101 bloqueado. No se modificó frontend ni servicios, no se ejecutó runtime.
+
+
+## DATA-156 — tarea registrada (2026-12-02)
+- tareas_pendientes.txt incorpora el inventario de consumidores frontend/API de identidad y su dictamen estático.
+- Commit: c79b1642be4177bccd2cc4a76ce43c3198b53b61.
