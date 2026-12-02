@@ -1299,3 +1299,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-155: inventario F33-COMP-01
 - Revisada cobertura de Users externo: DATA-120/123/124/125-R1/126 caracterizan lectura/listado, actualización, eliminación/verificación, creación y cambio de contraseña; DATA-93/94 cubren el uso indirecto de getUserRole.
 - Consumidores directos caracterizados en harness; F33-COMP-01 global continúa parcial por H-101 y migración pendiente. Sin cambios de producción, datos reales ni nueva ejecución de CI.
+
+
+[2026-12-02] — GOS-DATA-156: inventario frontend/API de identidad
+- Mapeadas las rutas AUTH/login, GOS_CORE de usuarios/credenciales, campos de perfil consumidos por main.js, verificación para firma guardada y fallback de sector.
+- Se confirma que api-config conserva rutas legacy y no hay ServiceRouter de ocho servicios evidenciado en el frontend inspeccionado.
+- Solo documentación; no se modifican archivos funcionales ni se ejecutan endpoints reales.
