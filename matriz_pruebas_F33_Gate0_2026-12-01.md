@@ -601,3 +601,10 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - DATA-151 CI 46914717236 SUCCESS, 235/235; reassignNextJob reasigna a técnico alterno y escribe historial por posición.
 - DATA-152 CI 46914919532 SUCCESS, 236/236; compensación de almuerzo con técnico alterno escribe historial por posición.
 - Code Review y comparación aprobados; solo caracterizaciones locales.
+
+
+## Consolidación y revisión contractual — DATA-153/154 (2026-12-02)
+- DATA-153 consolida lectores DATA-116/129 y escritores DATA-147..152 de Historial_Estados; las caracterizaciones confirman defectos posicionales, no los corrigen.
+- DATA-154 revisa F33-SCH-12 frente a SchemaRegistry, DATA-42 y DATA-98.
+- Hallazgos abiertos: PK propia del evento, idempotency key, alcance OI/OT, FSM/transiciones, actor/origen, timestamp/orden, ownership único y consistencia ante fallos parciales/retención.
+- F33-SCH-12 permanece PARCIAL / BLOQUEADO POR CONTRATO. No se modifica esquema ni producción; Gate 0/F-33/Beta siguen bloqueados.
