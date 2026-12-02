@@ -1208,3 +1208,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Plan de trabajo ya no exige controles de acceso en puntos sensibles ni RBAC backend; frontend organiza roles/visibilidad.
 - F-33 mantiene ownership, SchemaRegistry, FSM y migración reversible.
 - CI pendiente.
+
+
+## GOS-DATA-135-R10 — política histórica
+- Plan corregido: hash sencillo, sin salt/KDF/bloqueo avanzado; roles en frontend.
+- Drive oficial GOS permitido para evidencias/backups; CATALOG read-only.
+- Test DATA-135 ampliado; CI pendiente.

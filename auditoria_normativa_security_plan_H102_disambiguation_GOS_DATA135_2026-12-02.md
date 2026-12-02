@@ -82,3 +82,7 @@ CI 46879018880 SUCCESS: 218/218 PASS, 0 FAIL, 0 skipped. Code Review y comparaci
 
 ## 14. Revisión R9 — referencias residuales del plan
 Se actualizaron las referencias a "controles de acceso en límites sensibles" y "ownership/RBAC" en el plan. La política de frontend-only se mantiene, mientras Gate 0/F-33 sigue exigiendo ownership, SchemaRegistry, FSM, proyecciones y migración reversible, sin RBAC de servidor.
+
+
+## 15. Revisión R10 — seguridad básica y Drive GOS
+La sección histórica de repriorización todavía exigía salt por usuario/bloqueo temporal y una sección de autonomía mantenía prohibición general de Drive. Se actualizó a la política simple de Instrucciones.md y a la aclaración vigente: Drive oficial GOS sí se utiliza para evidencias y respaldos; CATALOG/GPSpedia nunca recibe escrituras. El test verifica ambos sentidos.

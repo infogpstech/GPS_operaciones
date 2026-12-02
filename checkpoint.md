@@ -1718,3 +1718,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Gate F-33 conserva ownership/SchemaRegistry/FSM/migración reversible; no requiere RBAC de servidor.
 - DATA-135 añade asserts negativos. Respaldos R9: plan_de_trabajo_gos.md=47f08e948d064d6f0498b99f83939bf22ba19e0f; tests/gos/data135-normative-security-plan-docs.test.js=60e3e9a0f604bacee910359e36a77436fbae7cdd; Auditoria.txt=c1b59218a21ceef7acba71cdcdcd1e32719c4788; ChangesLogs.txt=9fecb560176784a17bb0e91466a0d50881bce51b; checkpoint.md=c39c31917eb32140aa0f48218b0ac14f4bcf1c5d; contexto_personal_GOS.md=86871a3b90e8729f7119fc826f52331884507ecb; tareas_pendientes.txt=9f6dde735103808036a5b9fbd30b4ee1bbbe3fb1; auditoria_normativa_security_plan_H102_disambiguation_GOS_DATA135_2026-12-02.md=ee6d882c59012328baaccc9846f8afb540ef3a80.
 - CI R9 pendiente.
+
+
+## GOS-DATA-135-R10 — checkpoint
+- Base: 6f9ff274459ddf064289f11a688710be1841cb28; se corrigen requisitos históricos de salt/bloqueo avanzado, sesión/RBAC backend y prohibición general de Drive en plan_de_trabajo_gos.md.
+- Política actual: hash sencillo, roles/visibilidad frontend, sin sesión/RBAC servidor; Drive oficial GOS permitido para archivos/backups, CATALOG read-only.
+- Respaldos R10: plan_de_trabajo_gos.md=4c047ef4be55d8a58e3eee660e2694061f3da812; tests/gos/data135-normative-security-plan-docs.test.js=5d2c9704b5e31c737546ff47d1b6457bf80ebf7b; Auditoria.txt=29d543fcf4bb65df56fe13abc0c0a1977cd54bff; ChangesLogs.txt=967304b8419ddc61c270eb949d663cdd6333fd02; checkpoint.md=650a156c2a67af1d6133d7f9d34e8a431f209fc7; contexto_personal_GOS.md=bbd60a9e6dd1b16e9c1d966590070da90545d048; tareas_pendientes.txt=d4a284af39edbfe4ac34f42a86e8a9caf57219a4; auditoria_normativa_security_plan_H102_disambiguation_GOS_DATA135_2026-12-02.md=5c4c44100efce6787c983bf3fec6aef9e1e289c1.
+- CI R10 pendiente.

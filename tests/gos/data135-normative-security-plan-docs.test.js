@@ -29,6 +29,10 @@ test('DATA-135: plan and architecture follow the current basic security policy',
   assert.ok(!trace.includes('Vincular con F-33 y GOS-RV-040/045'));
   assert.ok(!plan.includes('mantener controles de acceso en los límites sensibles'));
   assert.ok(!plan.includes('ownership/RBAC'));
+  assert.ok(!plan.includes('hash unidireccional con salt por usuario'));
+  assert.ok(!plan.includes('manteniendo la prohibición de Drive'));
+  assert.ok(!plan.includes('Deshabilitar escritura de archivos Drive'));
+  assert.ok(plan.includes('los servicios GOS pueden guardar documentos/archivos en la carpeta oficial GOS'));
   assert.doesNotMatch(architecture, /contexto firmado y autorización de acción\/alcance/i);
   assert.doesNotMatch(architecture, /GOS-Auth es el único emisor del contexto de sesión/i);
   assert.doesNotMatch(architecture, /puntos de entrada sensibles sí aplican autorización apropiada/i);

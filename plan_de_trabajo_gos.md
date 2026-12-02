@@ -76,8 +76,8 @@ Dependencias: contratos de motores y APIs.
 ### Seguridad básica (sin autenticación redundante)
 1. Mapear el login existente y su origen de usuarios.
 2. Planificar migración reversible de cuentas desde Users externo a almacenamiento propio GOS, sin bloquear usuarios.
-3. Aplicar hash unidireccional con salt por usuario y bloqueo temporal tras varios intentos fallidos.
-4. Mantener rol/privilegios cargados al iniciar sesión; retirar solo revalidaciones repetitivas en servicios cuando se identifiquen. Conservar validación de datos e integridad.
+3. Aplicar hash sencillo de contraseña y evitar texto claro/logs; no exigir salt, KDF costosa ni bloqueo avanzado.
+4. El frontend organiza roles/privilegios y visibilidad; los servidores no validan rol/identidad por solicitud. Conservar validaciones técnicas de datos e integridad.
 5. No construir tokens complejos, refresh, revocación distribuida ni llamadas de autenticación entre servicios.
 
 ### GPSpedia read-only
@@ -149,7 +149,7 @@ Resultado: GOS administra sus cuentas sin bloquear usuarios existentes.
 
 ### Fase 2 — Backend por dominios
 - Definir contratos y propietarios de datos/acciones para los ocho servicios independientes.
-- Preparar los proyectos/deployments separados y el ServiceRouter central, respetando Gate 0, F-33 y GOS-RV-040/045.
+- Preparar los proyectos/deployments separados y el ServiceRouter central, respetando Gate 0, F-33 y GOS-RV-045; GOS-RV-040 ya está resuelto a nivel de política simple.
 - Asignar un único servicio escritor por entidad; definir idempotencia, coordinación y compensación para operaciones entre dominios. No asumir locks compartidos entre proyectos.
 - Clasificar lecturas puras vs mutaciones; retirar lock de lecturas puras y mover efectos secundarios a comandos de mantenimiento.
 Resultado: modularidad real sin colisiones ni autenticación encadenada.
@@ -214,7 +214,7 @@ No ampliar a combustible, facturación o telemetría completa sin decisión expr
 
 
 ## VEINTIDOSAVO: nuevos requisitos
-Dashboard en vivo aprobado. Spreadsheet ID: [identificador omitido]. Folder ID indicado [identificador omitido], sin guardar documentos/archivos desde servicios. FindOrCreate de hojas y columnas, encabezados normalizados, filtros, negrita +2px, tablas. Relaciones referenciales. ID compacto con prefijo y contador seguro. Rol Desarrollador. UI compacta uniforme, iconos expandibles, sombras grises, botones '+' normalizados. CSS central ui y una definición por selector; JS funciones únicas, módulos por función. Estructura tipo Android Studio, HTML por dominio, servicios Apps Script dedicados. CATALOG solo Cortes read-only. Deshabilitar escritura de archivos Drive y revisar backups.
+Dashboard en vivo aprobado. Spreadsheet ID: [identificador omitido]. Folder ID indicado [identificador omitido]. Aclaración vigente: los servicios GOS pueden guardar documentos/archivos en la carpeta oficial GOS; nunca en CATALOG/GPSpedia. FindOrCreate de hojas y columnas, encabezados normalizados, filtros, negrita +2px, tablas. Relaciones referenciales. ID compacto con prefijo y contador seguro. Rol Desarrollador. UI compacta uniforme, iconos expandibles, sombras grises, botones '+' normalizados. CSS central ui y una definición por selector; JS funciones únicas, módulos por función. Estructura tipo Android Studio, HTML por dominio, servicios Apps Script dedicados. CATALOG solo Cortes read-only. No deshabilitar Drive propio GOS; verificar que BackupManager escriba solo en la carpeta oficial GOS y nunca en CATALOG/GPSpedia.
 
 
 ## Requisito adicional (2026-11-30): no exponer enlaces ni IDs de recursos
@@ -237,7 +237,7 @@ Dashboard en vivo aprobado. Spreadsheet ID: [identificador omitido]. Folder ID i
 3. Verificar/planificar una hoja dedicada a CONFIGURACIÓN; identificar constantes operativas dispersas y migrarlas en fases, con validación y trazabilidad.
 4. Evaluar motores propios y componentes OSS para OCR, rutas, asignación, reglas, datos, evidencias y sincronización, procurando que funciones críticas no dependan de proveedores pagados.
 5. Comparar licencias, costos, cuotas, privacidad, seguridad, mantenimiento, rendimiento móvil, self-hosting y posibilidad de reemplazo.
-6. Resolver política de almacenamiento de evidencias, manteniendo la prohibición de Drive.
+6. Resolver almacenamiento de evidencias en la carpeta oficial Drive de GOS; CATALOG/GPSpedia permanece read-only y nunca recibe archivos.
 7. Actualizar documentación, checkpoint, auditoría y changelog tras cada cambio estructural y cotejar con el estado real.
 
 
@@ -267,7 +267,7 @@ Principios:
 ### Etapa 0 — Cimientos
 0.1 Validar continuidad, rama y normativa.
 0.2 Completar saneamiento PWA/rutas y consumidores.
-0.3 Seguridad básica de sesión y permisos conforme a decisiones vigentes.
+0.3 Seguridad básica de credenciales; roles/permisos en frontend, sin sesión ni RBAC de servidor.
 0.4 Resolver política de persistencia de evidencias antes de implementar almacenamiento; no Base64 en Sheets.
 0.5 Completar F-33: SchemaRegistry, FindOrCreate idempotente, validación, migración, CONFIGURACIÓN y pruebas con hoja vacía.
 

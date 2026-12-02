@@ -3468,3 +3468,23 @@ Respaldos R9:
 - tareas_pendientes.txt: 9f6dde735103808036a5b9fbd30b4ee1bbbe3fb1
 - auditoria_normativa_security_plan_H102_disambiguation_GOS_DATA135_2026-12-02.md: ee6d882c59012328baaccc9846f8afb540ef3a80
 ================================================================================
+
+
+================================================================================
+GOS-DATA-135-R10 — RECONCILIACIÓN DE SEGURIDAD Y DRIVE EN EL PLAN HISTÓRICO (2026-12-02)
+================================================================================
+- La lectura de plan_de_trabajo_gos.md reveló que la sección "Repriorización por requisito del usuario" aún exigía salt por usuario/bloqueo temporal y una fase antigua mantenía prohibición general de Drive.
+- Se actualiza a hash sencillo sin KDF/salt obligatorio ni bloqueo avanzado; roles/visibilidad frontend, sin sesión/RBAC servidor.
+- Se aclara que los servicios GOS pueden escribir evidencias/respaldos en la carpeta oficial GOS; CATALOG/GPSpedia sigue read-only y no recibe escrituras.
+- GOS-RV-040 queda resuelto por política; GOS-RV-045 sigue pendiente.
+- Test DATA-135 añade aserciones negativas y positivas. Solo docs/test, sin producción.
+Respaldos R10:
+- plan_de_trabajo_gos.md: 4c047ef4be55d8a58e3eee660e2694061f3da812
+- tests/gos/data135-normative-security-plan-docs.test.js: 5d2c9704b5e31c737546ff47d1b6457bf80ebf7b
+- Auditoria.txt: 29d543fcf4bb65df56fe13abc0c0a1977cd54bff
+- ChangesLogs.txt: 967304b8419ddc61c270eb949d663cdd6333fd02
+- checkpoint.md: 650a156c2a67af1d6133d7f9d34e8a431f209fc7
+- contexto_personal_GOS.md: bbd60a9e6dd1b16e9c1d966590070da90545d048
+- tareas_pendientes.txt: d4a284af39edbfe4ac34f42a86e8a9caf57219a4
+- auditoria_normativa_security_plan_H102_disambiguation_GOS_DATA135_2026-12-02.md: 5c4c44100efce6787c983bf3fec6aef9e1e289c1
+================================================================================

@@ -4686,3 +4686,12 @@ GOS-DATA-135-R9 — AJUSTE FINAL DE PLAN Y GATE F-33 (2026-12-02)
 - "ownership/RBAC" se reemplaza por ownership y roles/permisos frontend; no se exige RBAC servidor.
 - Test DATA-135 añade aserciones negativas. CI pendiente.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-135-R10 — ACTUALIZACIÓN DE REQUISITOS HISTÓRICOS (2026-12-02)
+================================================================================
+- Hash sencillo sin salt/KDF obligatorio ni bloqueo avanzado; frontend organiza roles; sin sesión/RBAC backend.
+- Drive oficial GOS permitido para evidencias y backups; CATALOG/GPSpedia permanece read-only.
+- GOS-RV-040 resuelto; GOS-RV-045 pendiente. Test DATA-135 actualizado; CI pendiente.
+================================================================================
