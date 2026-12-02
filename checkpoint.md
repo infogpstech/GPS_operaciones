@@ -2357,3 +2357,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## Contexto personal — DATA-158-R3 (2026-12-02)
 - contexto_personal_GOS.md registra los tres casos límite R3 y el resultado local 10/10 PASS.
 - Commit: 39179fbc3c2158e29b642ac7baa3b9434f75d2f8.
+
+
+## GOS-DATA-159 — ambigüedad de hash legacy (2026-12-02)
+- Expediente: auditoria_ambiguedad_hash_legacy_GOS_DATA159_2026-12-02.md.
+- Commit: ec643a1673714a43daf718c493adb3829a0aa699.
+- hashPassword genera SHA-256 de 64 hex; verifyPassword acepta hash o texto plano. Users no contiene HashVersion/procedencia, por lo que 64 hex no prueba por sí solo que el valor sea hash.
+- DATA-158 debe endurecerse en test-only para requerir clasificación de procedencia explícita; sin ella, ResetRequerido. No migrar datos reales.
