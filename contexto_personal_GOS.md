@@ -743,3 +743,13 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## GOS-DATA-97 — test estático añadido
 - Test: tests/gos/data97-active-storage-inventory.test.js. Protege el inventario de almacenamiento, los 28 recursos registrados y documenta H-101/H-102.
 - CI pendiente; no modificar producción. Users externo sigue siendo una dependencia read/write no conforme; roles de servidor también contradicen la norma.
+
+
+## GOS-DATA-97 — corrección del test estático (2026-12-01)
+- Estado remoto inicial verificado: v1_work e9ecfa05aa8afe3ca42fc907d2390ab8abed9759; main be1d051e85f2eb296171e88a5b08a6b9144b5dec; rama de trabajo 953 commits adelante, 0 detrás.
+- La tarea DATA-97 estaba en test estático añadido, CI pendiente. Se detectaron tres regex incompatibles con el texto literal normativo y una búsqueda de handleUpdateUser por prefijo que podía seleccionar handleUpdateUserSector.
+- Corregido tests/gos/data97-active-storage-inventory.test.js: regex alineadas a Instrucciones.md/README.MD, selección exacta de handlers y comprobaciones explícitas de getUserRole/handleGetOvertimeReport.
+- Commits: checkpoint 87a2cac360a0551254e7252d11eb63798ff488e6; test 35dfe3e270678402b7bff9c812dcc9ef7a431e04; registro de solicitud 644d9ffb4b468a991961162b9b9d2f8c5c367b20; tareas 15e9ff58e3cd29d008a64b9f25cdb9a457cbdd92; auditoría af56a64a47f62c0b87f2f9392d0cdda007aeae69; expediente e3b61b7720d12ac0cc33ed449dfa85680c1a1c91; changelog 51a29d59fc09edacff782433bdde4ddbfa92094b.
+- No se modificó producción, mocks compartidos ni datos reales. H-101/H-102 siguen siendo bloqueadores normativos; D96 no aprobado; Gate 0/F-33 y Beta bloqueados.
+- Estado de CI: la consulta de combined status al commit de test devolvió statuses vacío; no hay evidencia verificable de npm test completado. Code Review pendiente.
+- Siguiente paso: inspeccionar el resultado de GitHub Actions mediante los checks disponibles y validar las aserciones restantes. No cerrar DATA-97 ni avanzar a cambios productivos hasta CI/Code Review; continuar con auditorías test-only compatibles con las restricciones.
