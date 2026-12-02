@@ -1459,3 +1459,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - verifyPassword se usa para aplicar una firma guardada. changePassword requiere currentPassword en UI, pero el handler heredado permite omitirlo.
 - getUserSector asigna San Pedro Sula como fallback; no convertir ese fallback en sector real cuando falte relación.
 - La UI organiza visibilidad con Privilegios/Sector; no agregar tokens/sesiones/RBAC servidor. GOS-RV-045/H-101 permanece bloqueado.
+
+
+## DATA-157/158 — migración sintética de identidad (2026-12-02)
+- DATA-157 documentó que DATA-43/48 no cubrían separación completa Usuarios/Credenciales, clasificación de hash legacy, perfiles duplicados ni rollback integral de identidad.
+- DATA-158 creó tests/gos/data158-user-credentials-migration-simulation.test.js. R1 local Node 22: 7/7 PASS. CI GitHub sin runs; suite completo no ejecutado por DNS al clonar.
+- El test usa IDs inyectados, datos sintéticos, no copia plaintext/formatos desconocidos, marca ResetRequerido, aísla duplicados, no inventa sector y conserva rollback. No representa esquema aprobado ni migración real.
+- Próximo: completar pruebas de migración/rollback con el contrato F-33 aprobado y obtener CI; no exportar ni tocar Users real hasta autorización.
