@@ -86,3 +86,7 @@ Se actualizaron las referencias a "controles de acceso en límites sensibles" y 
 
 ## 15. Revisión R10 — seguridad básica y Drive GOS
 La sección histórica de repriorización todavía exigía salt por usuario/bloqueo temporal y una sección de autonomía mantenía prohibición general de Drive. Se actualizó a la política simple de Instrucciones.md y a la aclaración vigente: Drive oficial GOS sí se utiliza para evidencias y respaldos; CATALOG/GPSpedia nunca recibe escrituras. El test verifica ambos sentidos.
+
+
+## 16. Cierre R10
+CI 46879865308 SUCCESS: 218/218 PASS; GitHub Pages 46879863473 SUCCESS. Code Review y comparación aprobados. GOS-RV-040 queda resuelto a nivel de política; GOS-RV-045/H-101 siguen pendientes. La tarea GOS-UI-SEC-01 se conserva para la última etapa.
