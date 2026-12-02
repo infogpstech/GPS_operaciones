@@ -3679,3 +3679,14 @@ GOS-DATA-140 — CIERRE DE CARACTERIZACIÓN (2026-12-02)
 - La asignación local elige Beto en ambos layouts. Canónico conserva LastTechnicianIndex/Valor=1; reordenado deja Clave=0, Estado=LastTechnicianIndex y Valor=1 por appendRow posicional.
 - H-140-01 confirmado; DATA-140 IMPLEMENTADA (caracterización local), correctivo productivo pendiente de F-33.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-141 — AUDITORÍA DE PROPAGACIÓN DE CONTADORES (2026-12-02)
+================================================================================
+- Se auditan los consumidores de getNextId: createOrder (OI), autoAssignTechnical (HVE), saveVehicleReception (REC) y saveSavedLocation (LOC).
+- La fila de contador se agrega en orden físico fijo. Con Configuracion reordenada, el contador no queda bajo la clave semántica y puede repetirse el ID.
+- DATA-141 prepara pruebas mock para OI, REC y LOC; HVE se vincula a DATA-137 y queda sujeto a comprobación específica si persiste brecha.
+- BackupManager incluye Configuracion como matriz cruda; no se encontró restaurador. Compatibilidad de backup/restore queda separada.
+- Solo test/documentación; sin producción, mocks compartidos, Drive, CATALOG ni Apps Script real. CI pendiente. Gate 0/F-33/Beta bloqueados.
+================================================================================

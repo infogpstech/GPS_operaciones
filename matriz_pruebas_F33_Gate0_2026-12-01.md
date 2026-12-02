@@ -490,3 +490,9 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - F33-COMP-05: CI 46898207540 SUCCESS, 223/223 PASS; Code Review y comparación aprobados.
 - handleAutoAssignTechnical asigna correctamente en el mock, pero la creación de LastTechnicianIndex deja la fila malformada en Configuracion reordenada.
 - Caracterización local; correctivo productivo pendiente de F-33.
+
+
+## Evidencia de caracterización — DATA-141 (2026-12-02)
+- F33-COMP-05/F33-SCH-03: pruebas mock de consumidores getNextId en createOrder/OI, saveVehicleReception/REC y saveSavedLocation/LOC.
+- Los IDs se repiten en Configuracion reordenada porque Counter_<prefix> queda desplazado; el esquema canónico mantiene secuencias.
+- HVE se relaciona con DATA-137; CI pendiente. No modifica producción ni autoriza corrección productiva.

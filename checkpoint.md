@@ -1886,3 +1886,15 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - HEAD de prueba: 4d696bb78d5a08899c1046c9327d6fd792475689; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec, intacta. Gate 0/F-33/Beta siguen bloqueados; H-101 pendiente.
 - Lectura documental: Instrucciones.md completa; README.MD recuperado; restantes documentos base no leídos íntegramente según el protocolo, pendiente explícito.
 - Próximo: continuar inventario F33-COMP-05 de consumidores Configuracion y completar lectura integral documental antes de cualquier corrección productiva.
+
+
+## GOS-DATA-141 — checkpoint inicial y prueba preparada (2026-12-02)
+- HEAD base: 1afa7927db18696f6ecffce10021ea1aa7b1974b; rama exclusiva v1_work. main permanece protegida y fuera de las operaciones de escritura.
+- Se completó auditoría estática de los consumidores de getNextId: OI/createOrder, HVE/autoAssignTechnical, REC/saveVehicleReception y LOC/saveSavedLocation.
+- Nuevo test: tests/gos/data141-getnextid-callers-config-header-reorder-runtime.test.js; compara esquemas canónico/reordenado y caracteriza propagación de IDs repetidos en OI, REC y LOC.
+- Nuevo expediente: auditoria_getnextid_callers_config_header_GOS_DATA141_2026-12-02.md.
+- BackupManager lee Configuracion como matriz cruda; no se encontró restaurador en gos-core.js. Recuperación/round-trip permanece como brecha separada.
+- Solo test/documentación; no se modifican producción ni mocks compartidos, no se usan recursos reales, Drive, CATALOG ni Apps Script desplegado.
+- Documentación consultada en esta continuidad: Instrucciones.md (incluye protocolo y política simple), README.MD, tareas_pendientes.txt, checkpoint.md, plan_de_trabajo_gos.md, Auditoria.txt, Instrucciones.txt, arquitectura_estructura_GOS.md, ChangesLogs.txt, pruebas_beta.md, contexto_personal_GOS.md, plantilla_investigacion_implementacion.md y matriz F-33. Se inspeccionaron además los tests y mocks del harness relacionados. Las bases se obtuvieron desde v1_work; el README real es README.MD.
+- Estado: CI pendiente; no declarar DATA-141 cerrada hasta CI, comparación y Code Review.
+- Siguiente: CI; después completar auditoría HVE y el flujo de BackupManager sin restaurador, seguir inventario F33-COMP-05 y mantener Gate 0/F-33/Beta bloqueados.

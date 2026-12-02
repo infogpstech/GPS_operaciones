@@ -1176,3 +1176,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - CI 46898207540 SUCCESS: 223/223 PASS; Code Review y comparación aprobados.
 - Caracterizada la creación defectuosa de LastTechnicianIndex en Configuracion reordenada; la asignación de la orden local sigue seleccionando Beto.
 - Solo test/documentación; sin producción ni mocks compartidos. Correctivo pendiente de F-33.
+
+
+[2026-12-02] — GOS-DATA-141, prueba de consumidores getNextId
+- Añadida caracterización mock de creación OI, recepción REC y ubicación LOC con Configuracion canónica/reordenada.
+- Los casos reordenados reproducen IDs repetidos por contador semánticamente desplazado; sin cambios productivos ni mocks compartidos.
+- CI y Code Review pendientes; Gate 0/F-33/Beta continúan bloqueados.

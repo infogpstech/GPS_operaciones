@@ -1307,3 +1307,11 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - CI 46898207540 SUCCESS, 223/223 PASS; Code Review y comparación aprobados.
 - Confirmado que handleAutoAssignTechnical deja LastTechnicianIndex malformado con Configuracion reordenada, aunque la orden local se asigna a Beto. Solo caracterización local; correctivo pendiente de F-33.
 - Próximo: continuar F33-COMP-05 y protocolo documental integral.
+
+
+## GOS-DATA-141 — prueba preparada
+- Se caracterizan consumidores reales de getNextId: createOrder/OI, saveVehicleReception/REC y saveSavedLocation/LOC.
+- Con Configuracion canónica los IDs avanzan; con headers reordenados se repite el ID por fila de contador desalineada.
+- HVE queda relacionado con DATA-137; BackupManager conserva Configuracion como matriz cruda y no se encontró restaurador en gos-core.js.
+- Test-only; CI pendiente, sin producción ni mocks compartidos.
+- Próximo: CI, Code Review, ampliar revisión de HVE y BackupManager y continuar F33-COMP-05.

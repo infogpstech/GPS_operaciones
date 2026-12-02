@@ -4864,3 +4864,16 @@ GOS-DATA-140 — CERRADA COMO CARACTERIZACIÓN (2026-12-02)
 - DATA-140 IMPLEMENTADA (validación local); H-140-01 confirmado. Correctivo productivo pendiente de F-33; Gate 0/Beta no se libera.
 - Próximo: continuar F33-COMP-05 y completar lectura documental integral.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-141 — PROPAGACIÓN DE GETNEXTID A OPERACIONES CONSUMIDORAS (2026-12-02)
+================================================================================
+- Objetivo: verificar que el defecto de getNextId con Configuracion reordenada se propaga a operaciones que crean IDs.
+- Alcance: pruebas runtime mock para createOrder/OI, saveVehicleReception/REC y saveSavedLocation/LOC; HVE se relaciona con DATA-137.
+- Evidencia: getNextId crea Counter_<prefix> mediante appendRow posicional; el contador queda invisible por encabezados y puede repetir el ID.
+- Restricciones: test-only; no modificar producción, mocks compartidos, datos reales, Drive, CATALOG ni Apps Script desplegado. Gate 0/F-33/Beta bloqueados.
+- Test: tests/gos/data141-getnextid-callers-config-header-reorder-runtime.test.js.
+- Estado: AUDITORÍA COMPLETADA; PRUEBA PREPARADA; CI PENDIENTE.
+- Próximo: ejecutar CI, revisar todos los resultados, comparar diff y realizar Code Review; después continuar la ruta HVE/BackupManager y consumidores restantes F33-COMP-05.
+================================================================================
