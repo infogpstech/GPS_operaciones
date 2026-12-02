@@ -1090,3 +1090,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Cubre fuente de sector, owner/esquema de locks, scope, ownership de unlock, TTL, headers ausentes, query/command, consistencia mensual, errores de persistencia, fuente de horas extras, visibilidad e idempotencia.
 - No se modificó producción ni mocks. Gate 0/F-33 y Beta siguen bloqueados.
 - Siguiente: completar registro de DATA-95/96 y preparar lista breve de aprobaciones requeridas; no implementar decisiones no aprobadas.
+
+
+## GOS-DATA-95/96 — registros sincronizados
+- Auditoria.txt y ChangesLogs.txt actualizados con la consolidación DATA-95 y el paquete de decisiones DATA-96.
+- El commit anterior agregó D96-01..D96-12 al paquete DATA-82. Ninguna decisión está aprobada.
+- Próximo: presentar decisiones abiertas y continuar únicamente con actividades que no requieran aprobación; no modificar handlers/esquema ni ejecutar Beta.

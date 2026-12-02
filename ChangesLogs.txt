@@ -690,3 +690,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 
 [2026-12-02] — GOS-DATA-94 caracterización runtime
 - Añadida prueba de fallo sintético appendRow en reporte mensual; el handler devuelve success con datos calculados pese a no persistir. Sin cambios productivos; CI pendiente.
+
+
+
+[2026-12-02] — GOS-DATA-95/96
+- Consolidación de DATA-84..94 en matriz F-33 (32 casos nuevos en bloque DATA-61..80 + DATA-84..94; suite 173/173).
+- Paquete de contrato extendido con 12 decisiones de locks/agenda/horas extras, pendientes de aprobación. Sin cambios productivos.

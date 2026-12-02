@@ -2145,3 +2145,9 @@ Criterios: fallo appendRow reproducible; respuesta, log y ausencia de persistenc
 - Test: tests/gos/data94-overtime-report-save-failure-success-runtime.test.js. Users sintético admin, datos de horas extra y appendRow de Reporte_Horas_Extras falla solo en instancia FakeSheet del test.
 - Comprueba respuesta success con reportList, ausencia de fila persistida, console.error y ScriptLock liberado.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-95/96 — registro de cierre (2026-12-02)
+- DATA-95 consolidó DATA-84..94 en matriz F-33: 32 casos nuevos en DATA-61..80 + DATA-84..94; suite global 173/173 PASS.
+- DATA-96 agregó D96-01..D96-12 al paquete de decisiones contractuales; todas siguen pendientes de aprobación.
+- No se modificó producción, mocks compartidos ni SchemaRegistry contractual. Gate 0/F-33 y Beta siguen bloqueados.
