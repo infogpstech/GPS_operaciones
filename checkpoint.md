@@ -2381,3 +2381,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## DATA-158-R4 — registro en tareas (2026-12-02)
 - tareas_pendientes.txt registra la clasificación por procedencia explícita y el resultado local 10/10; CI pendiente.
 - Commit: 48862ef766057208ac1e8148dfc9c62c7dbd454d.
+
+
+## Matriz F-33 — DATA-158-R4 (2026-12-02)
+- La matriz registra la exigencia de procedencia explícita para SHA-256 y el resultado local 10/10; CI pendiente.
+- Commit: b2dcc0785d449c7f68162e6bf03d70ae7897ab3a.
