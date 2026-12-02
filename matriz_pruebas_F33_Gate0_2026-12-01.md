@@ -522,3 +522,12 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## DATA-142-R2 — ajuste de aserciones (2026-12-02)
 - CI R1 46910627418: 226/227; la prueba inspeccionaba el índice físico equivocado en Configuracion reordenada.
 - Aserciones ajustadas para comprobar LastTechnicianIndex y los dos append Counter_HVE desplazados por separado. CI R2 pendiente.
+
+
+## Cierre de evidencia — DATA-142 (2026-12-02)
+- CI R2 46911014602 SUCCESS: 228/228 PASS; Code Review y comparación aprobados.
+- La ruta HVE desde asignación especial hereda IDs repetidos con Configuracion reordenada; rotación de técnicos se mantiene.
+
+## Cierre de evidencia — DATA-143 (2026-12-02)
+- CI R2 46911014602 SUCCESS: 228/228 PASS; Code Review y comparación aprobados.
+- BackupManager preserva Configuracion como matriz cruda y GOS_CORE no ofrece restauración. H-143-01 sigue pendiente de diseño F-33.

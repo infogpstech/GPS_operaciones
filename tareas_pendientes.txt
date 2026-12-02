@@ -4934,3 +4934,22 @@ GOS-DATA-142-R2 — CORRECCIÓN DE ASERCIONES DE POSICIÓN (2026-12-02)
 - Corregidas aserciones para revisar cada fila/índice real. Se mantienen asserts de IDs repetidos y rotación.
 - Estado: CI R2 PENDIENTE. No cerrar DATA-142 hasta CI y Code Review.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-142 — CERRADA COMO CARACTERIZACIÓN (2026-12-02)
+================================================================================
+- CI R2 46911014602 SUCCESS: 228/228 PASS, 0 FAIL, 0 skipped.
+- Code Review manual y comparación aprobados. Dos asignaciones especiales mantienen rotación Ana→Beto; Configuracion reordenada repite HVE-000001 y agrega contadores desplazados.
+- DATA-142 IMPLEMENTADA (validación local); H-142-01 confirmado, no corregido en producción. Gate 0/F-33/Beta siguen bloqueados.
+================================================================================
+
+================================================================================
+GOS-DATA-143 — CERRADA COMO CARACTERIZACIÓN (2026-12-02)
+================================================================================
+- CI R2 46911014602 SUCCESS: 228/228 PASS, 0 FAIL, 0 skipped.
+- BackupManager conserva la matriz cruda de Configuracion; no existe restoreBackup en el dispatcher GOS_CORE.
+- Code Review manual y comparación aprobados; H-143-01 confirmado: snapshot sin recuperación certificada.
+- DATA-143 IMPLEMENTADA (validación local), no se implementa RestoreManager. Gate 0/F-33/Beta siguen bloqueados.
+- Próximo: DATA-144, revisar consumidores indirectos de handleGetSystemConfig (handleGetAgendaConfig y handleGetOrCreateOrderFolder) y cerrar inventario F33-COMP-05.
+================================================================================

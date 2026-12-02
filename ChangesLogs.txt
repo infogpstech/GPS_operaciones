@@ -1210,3 +1210,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — DATA-142-R2
 - CI R1 46910627418 falló por aserción en índice equivocado de fila Configuracion reordenada.
 - Ajustadas aserciones para distinguir la fila LastTechnicianIndex de los dos append Counter_HVE desplazados; sin cambios productivos ni reducción de cobertura. CI R2 pendiente.
+
+
+[2026-12-02] — Cierre GOS-DATA-142 y DATA-143
+- CI R2 46911014602 SUCCESS: 228/228 PASS, 0 FAIL, 0 skipped.
+- DATA-142 confirma IDs HVE repetidos con Configuracion reordenada durante asignación especial; rotación Ana→Beto se mantiene.
+- DATA-143 confirma snapshot crudo de Configuracion y ausencia de ruta restoreBackup en GOS_CORE.
+- Code Review y comparación aprobados; sin cambios productivos ni mocks compartidos. Gate 0/F-33/Beta continúan bloqueados.

@@ -47,3 +47,8 @@ CI inicial 46910319024 falló 226/227 por una expectativa incorrecta de cantidad
 ## 8. Revisión R2
 
 CI R1 46910627418 falló 226/227 por aserción sobre índice físico incorrecto. En el layout reordenado, la primera fila de datos es LastTechnicianIndex y las dos filas siguientes son Counter_HVE agregados por ambas llamadas. Se corrigieron las comprobaciones para inspeccionar filas/índices reales; se mantienen las aserciones de IDs repetidos y rotación. CI R2 pendiente.
+
+
+## 9. Cierre
+
+CI R2 46911014602 SUCCESS: 228/228 PASS, 0 FAIL, 0 skipped. La primera ejecución falló por conteo de filas y R1 por inspección de índice físico incorrecto; ambos ajustes fueron limitados a expectativas del test. Se conservan las aserciones de rotación y colisión de ID. Code Review manual y comparación aprobados; sin cambios productivos ni mocks compartidos. DATA-142 queda IMPLEMENTADA (caracterización local); H-142-01 confirmado.

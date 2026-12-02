@@ -3740,3 +3740,23 @@ GOS-DATA-142 — R2: CORRECCIÓN DE ÍNDICES DE ASERCIÓN (2026-12-02)
 - Se corrigen las aserciones para verificar por índice físico correcto: Clave de LastTechnicianIndex permanece en posición 3 y los dos append HVE guardan el valor 1 en esa misma posición desplazada.
 - No se cambia la expectativa de IDs repetidos, rotación, ni código productivo. CI R2 pendiente.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-142 — CIERRE DE CARACTERIZACIÓN (2026-12-02)
+================================================================================
+- CI R2 46911014602 SUCCESS: 228/228 PASS, 0 FAIL, 0 skipped.
+- Dos asignaciones especiales sintéticas seleccionan Ana y luego Beto. Configuracion canónica genera HVE-000001/000002; reordenada repite HVE-000001 y agrega dos filas Counter_HVE desalineadas.
+- CI inicial y R1 fallaron por expectativas de test; R2 corrigió únicamente cantidad de filas e índices físicos tras inspección de resultados. Code Review y comparación manual aprobados.
+- DATA-142 IMPLEMENTADA (caracterización local); H-142-01 confirmado. No modifica producción ni mocks compartidos. Gate 0/F-33/Beta siguen bloqueados.
+================================================================================
+
+================================================================================
+GOS-DATA-143 — CIERRE DE CARACTERIZACIÓN (2026-12-02)
+================================================================================
+- CI R2 46911014602 SUCCESS: 228/228 PASS, 0 FAIL, 0 skipped.
+- BackupManager conserva exactamente la matriz de Configuracion en layouts canónico/reordenado; doPost no ofrece restoreBackup.
+- Code Review manual y comparación aprobados; solo test y documentación, sin cambios productivos/mocks.
+- H-143-01 confirmado: snapshot no es ciclo de recuperación certificado. Diseño RestoreManager/round-trip permanece pendiente de F-33.
+- DATA-143 IMPLEMENTADA (caracterización local); Gate 0/F-33/Beta siguen bloqueados.
+================================================================================

@@ -1344,3 +1344,13 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## GOS-DATA-142 — R2
 - CI R1 falló por leer el índice equivocado: Configuracion reordenada conserva LastTechnicianIndex en fila 1 y agrega Counter_HVE en filas 2 y 3.
 - Ajustadas aserciones a las posiciones correctas; CI R2 pendiente.
+
+
+## GOS-DATA-142 — cierre
+- CI R2 46911014602 SUCCESS, 228/228 PASS. Asignación especial conserva rotación Ana→Beto; contador HVE se repite con Configuracion reordenada.
+- DATA-142 caracterizada, no corregida en producción. Revisión manual aprobada.
+
+## GOS-DATA-143 — cierre
+- CI R2 46911014602 SUCCESS, 228/228 PASS. BackupManager conserva Configuracion como matriz cruda; doPost no tiene restoreBackup.
+- Snapshot no equivale a recuperación. RestoreManager queda pendiente de contrato F-33.
+- Próximo: revisar consumidores indirectos de handleGetSystemConfig y cerrar inventario Configuracion.

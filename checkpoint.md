@@ -1943,3 +1943,18 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Se corrigen las aserciones para revisar los índices físicos correctos: la clave LastTechnicianIndex y ambos valores Counter_HVE=1 desplazados. Se mantienen aserciones de IDs HVE repetidos y rotación Ana→Beto.
 - DATA-143 se añadió de forma independiente y CI está pendiente.
 - R2 pendiente de CI; no modificar producción ni mocks compartidos.
+
+
+## GOS-DATA-142 — cierre (2026-12-02)
+- Commits de prueba/R1/R2: b9990a663e49bef0314893b23acb68c8b17e0f10, ab7e5d634a71be483637ba670587cc1ded4b2202 y eb52d28817bd0762b50b2cec69a9e9cc1021382e.
+- CI R2 46911014602 SUCCESS: 228/228 PASS, 0 FAIL, 0 skipped.
+- Dos asignaciones especiales conservan rotación Ana→Beto; canónico genera IDs HVE distintos, reordenado repite HVE-000001 y agrega dos contadores desalineados.
+- Los fallos inicial/R1 se debieron a expectativas incorrectas del test (conteo e índice físico); R2 corrige solo esas aserciones. Code Review y comparación manual aprobados.
+- DATA-142 IMPLEMENTADA (caracterización local); H-142-01 confirmado. Sin cambios productivos/mocks compartidos.
+
+## GOS-DATA-143 — cierre (2026-12-02)
+- Commit de prueba: e103fd350da3d3d26e85848d2d81bff02c815d20; CI R2 46911014602 SUCCESS: 228/228 PASS.
+- BackupManager preserva Configuracion como matriz cruda en ambos layouts; restoreBackup no está registrado en doPost.
+- Code Review manual y comparación aprobados; solo test/documentación. H-143-01 confirmado: no hay ciclo de recuperación certificado ni RestoreManager definido.
+- DATA-143 IMPLEMENTADA (caracterización local); no acredita Drive real/restauración. Gate 0/F-33/Beta continúan bloqueados.
+- Próximo: revisar consumidores indirectos de handleGetSystemConfig (agenda y carpeta Drive) y cerrar inventario F33-COMP-05; después revisar dependencias de SchemaRegistry/IDs/relaciones/ownership antes de cambios productivos.
