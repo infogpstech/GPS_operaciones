@@ -5194,3 +5194,15 @@ GOS-DATA-157 — AUDITORÍA DE SIMULACIÓN DE MIGRACIÓN DE USUARIOS (2026-12-02
 - Dictamen: se permite preparar prueba test-only independiente con IDs inyectados; no migración real ni cambios productivos. Gate 0/F-33/H-101/GOS-RV-045/Beta bloqueados.
 - Siguiente: GOS-DATA-158, simulación sintética de Usuarios/Credenciales/Usuarios_Sectores, sin Google ni datos reales.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-158 — SIMULACIÓN SINTÉTICA DE USUARIOS/CREDENCIALES (2026-12-02)
+================================================================================
+- Test: tests/gos/data158-user-credentials-migration-simulation.test.js.
+- Commit de prueba: ce2e3c61cfa1dacdb7280425d3937d510fca7386; corrección R1: 12e76610db7a8ef04d2e8e0df6242280d1d38fc3.
+- Cobertura: perfil/credencial separados; SHA-256 sintético reconocido; plaintext/vacío/desconocido -> ResetRequerido sin copiar valor; usernames y credenciales duplicadas ambiguos; sectores ausentes/duplicados no se resuelven; IDs inyectados; adaptador legacy sin hash; fuente inmutable y rollback exacto.
+- Resultado local Node 22: 7/7 PASS. El primer intento 5/6 detectó un fixture que mezclaba excepciones de credenciales vacías con el caso sectorial; corregido en R1.
+- GitHub Actions: sin workflow runs y combined status vacío para R1; CI pendiente. No se pudo clonar repo para suite completo por DNS github.com no resoluble.
+- Alcance test-only; no producción, mocks compartidos, Google ni datos reales. No autoriza migración ni esquema final.
+================================================================================
