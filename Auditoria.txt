@@ -2196,3 +2196,14 @@ Riesgos y bloqueos:
 
 Criterios de cierre: CI npm test SUCCESS, diff comparado con los respaldos, Code Review sin observaciones que requieran cambios y registros sincronizados. No declarar DATA-97 completada hasta satisfacerlos.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-97 — SEGUNDA CORRECCIÓN DEL TEST (2026-12-01)
+================================================================================
+Durante la revisión del primer ajuste se detectó otro corte por prefijo en el tercer caso: el final de handleCreateUser se buscaba con `function handleUpdateUser`, pero el archivo contiene antes `function handleUpdateUserSector`; el bloque resultante podía quedar vacío.
+
+Corrección: delimitar create con `function handleCreateUser(` y `function handleUpdateUser(` exactos. El selector de update ya utiliza la misma técnica. Se mantiene el alcance test-only, sin cambios productivos ni mocks compartidos.
+
+Commit de corrección: e76df60f9100066bf3228d79ac557d567dd54b4b. Checkpoint: ea07c52937baebaa3f587267eb0246f272fa8128. Combined status consultado sin estados; CI y Code Review siguen pendientes. No declarar DATA-97 validada.
+================================================================================
