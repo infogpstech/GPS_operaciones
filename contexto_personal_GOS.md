@@ -1471,3 +1471,7 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ### DATA-158-R2 — estados de dominio (2026-12-02)
 - Los enums sintéticos se alinearon con DATA-36: perfil y relación Activo, credencial Activa, y ResetRequerido para hash no reconocido/ausente/ambiguo.
 - R2: 7/7 PASS local Node 22. GitHub Actions sin runs; suite completo pendiente.
+
+
+### DATA-158-R3 — casos límite (2026-12-02)
+- Prueba ampliada: credencial faltante, sector sin ID estable y múltiples sectores activos sin seleccionar uno para el perfil legacy. Node 22 local: 10/10 PASS; CI/suite global pendientes.
