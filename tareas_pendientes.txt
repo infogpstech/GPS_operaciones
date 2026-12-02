@@ -3776,3 +3776,9 @@ Estado: AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.
 Expediente: auditoria_getOrders_retrasos_notificaciones_GOS_DATA90_2026-12-02.md.
 getOrders llama checkAndUpdateJobDelays; si excede duración estimada cambia Estado a Trabajo retrasado, agrega Historial_Estados y crea Notificaciones. Caracterizar con OI Instalando de 3 horas. Test-only.
 ================================================================================
+
+
+## GOS-DATA-90 — prueba runtime añadida (2026-12-02)
+- Test: tests/gos/data90-getOrders-delay-notification-runtime.test.js. Ejecuta getOrders con orden Instalando/Instalación nueva cuya fecha/hora supera la duración estimada.
+- Comprueba cambio a Trabajo retrasado en Ordenes/respuesta, transición Historial_Estados y Notificaciones de tipo Retraso para el técnico; ScriptLock liberado.
+- Sin cambios productivos ni mocks compartidos. CI pendiente.

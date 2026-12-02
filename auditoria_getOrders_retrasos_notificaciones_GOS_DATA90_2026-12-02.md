@@ -25,3 +25,9 @@ Test-only; sin cambios productivos/mocks compartidos, sin servicios reales ni Be
 3. CI PASS, diff limitado y Code Review aprobado.
 
 **Estado:** AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.
+
+## Prueba runtime añadida (2026-12-02)
+- Test: tests/gos/data90-getOrders-delay-notification-runtime.test.js.
+- Prepara una orden Instalando, tipo Instalación nueva, con fecha/hora 3 horas antes y técnico asignado; ejecuta getOrders mediante doPost.
+- Verifica Estado Trabajo retrasado en fila y respuesta, transición Historial_Estados y Notificación de tipo Retraso dirigida al técnico. ScriptLock liberado.
+- Sin cambios productivos/mocks compartidos. CI pendiente.

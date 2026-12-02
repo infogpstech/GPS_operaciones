@@ -630,3 +630,8 @@
 
 [2026-12-02] — cierre GOS-DATA-89 / inicio DATA-90
 - CI 46775154045 SUCCESS, 167/167 PASS. Confirmada expiración Borrador desde getOrders. Nueva prueba de retrasos/notificaciones por consulta.
+
+
+
+[2026-12-02] — GOS-DATA-90 caracterización runtime
+- Añadida prueba de getOrders que cambia orden atrasada a Trabajo retrasado y genera historial/notificación. Sin cambios productivos; CI pendiente.
