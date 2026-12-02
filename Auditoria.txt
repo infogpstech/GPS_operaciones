@@ -3951,3 +3951,15 @@ GOS-DATA-155 — INVENTARIO F33-COMP-01 / USERS EXTERNO (2026-12-02)
 - Dictamen: consumidores directos caracterizados en harness; F33-COMP-01 global PARCIAL/BLOQUEADO por H-101. H-102-SEC no autoriza RBAC de servidor y es distinto de H-101.
 - Expediente: auditoria_cobertura_F33_COMP01_users_GOS_DATA155_2026-12-02.md.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-156 — CONSUMIDORES FRONTEND/API DE IDENTIDAD (2026-12-02)
+================================================================================
+- Expediente: auditoria_consumidores_frontend_identidad_GOS_DATA156_2026-12-02.md.
+- main.js usa AUTH/login; GOS_CORE/getUserSector, getUsersList, createUser, updateUser, deleteUser, changePassword y verifyPassword. La verificación de contraseña también se usa para aplicar firma guardada.
+- AppState/localStorage y la UI consumen Nombre_Usuario, Nombre_Completo, Privilegios, Sector e ID; la migración debe preservar el perfil mediante adaptador temporal.
+- api-config conserva AUTH/CATALOG/WRITE/USERS/FEEDBACK/GOS_CORE; no se verifica ServiceRouter de ocho servicios.
+- El fallback de getUserSector asigna San Pedro Sula si falla la consulta; no debe perpetuarse como dato válido.
+- Dictamen estático: GOS-RV-045/H-101 bloqueado. Sin cambios frontend/servicios ni runtime.
+================================================================================
