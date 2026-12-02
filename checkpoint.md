@@ -2187,3 +2187,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## Auditoria.txt — DATA-155 (2026-12-02)
 - Se añadió el inventario F33-COMP-01 y el dictamen parcial por H-101.
 - Commit: bc8598c1ad3520ba7478e4cb91fb7f81b8e659ab.
+
+
+## Matriz F-33 — DATA-155 (2026-12-02)
+- La matriz F33 registra cobertura DATA-120/123/124/125-R1/126 y los CI históricos; se aclara que la cobertura de consumidores directos está completada en harness pero H-101 bloquea la conformidad global.
+- Commit: dd6388462d2a84bc5a8b7e322d9b151331af2a16.
+- DATA-155 no ejecutó CI nuevo ni modificó pruebas/código.
