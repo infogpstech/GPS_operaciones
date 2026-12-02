@@ -2161,3 +2161,38 @@ Criterios: fallo appendRow reproducible; respuesta, log y ausencia de persistenc
 - Esto contradice README.MD (GOS independiente y no escritura en USERS heredado) e Instrucciones.md §3 (el servidor no autentica ni valida roles/permisos por solicitud). Hallazgos H-101 EXTERNAL-USERS-WRITE y H-102 SERVER-ROLE-CHECKS.
 - Las pruebas DATA-92/93 solo caracterizan el comportamiento actual; no lo aprueban. No se modificó código ni se accedió a GPSpedia real.
 - El texto preliminar de DATA-97 que describía Users externo como read-only queda corregido por este addendum.
+
+
+================================================================================
+GOS-DATA-97 — REVISIÓN DEL TEST ESTÁTICO (2026-12-01)
+================================================================================
+Estado: CORRECCIÓN TEST-ONLY REGISTRADA; CI Y CODE REVIEW PENDIENTES.
+
+Alcance auditado:
+- tests/gos/data97-active-storage-inventory.test.js, tercer caso de verificación de H-101/H-102.
+- Instrucciones.md §3, README.MD addendum de independencia GOS y handlers relacionados en services/gos/gos-core.js.
+
+Hallazgos:
+1. El patrón /no autentica usuarios/ no coincide con la norma real: «No deben gestionar sesiones, autenticar usuarios, validar roles…».
+2. El patrón /no valida roles/ tampoco coincide con la redacción normativa «validar roles».
+3. El patrón README omitía los prefijos AUTH, WRITE y FEEDBACK y la conjunción «y» presente en el texto vigente; por tanto no encontraba el requisito aunque sí estaba documentado.
+4. La búsqueda por prefijo `function handleUpdateUser` podía seleccionar `handleUpdateUserSector` en vez de `handleUpdateUser`.
+5. El título del caso promete detectar controles de rol de servidor, pero faltaban aserciones explícitas para getUserRole y handleGetOvertimeReport.
+
+Corrección aplicada:
+- Alinear las expresiones regulares con el texto literal vigente de Instrucciones.md y README.MD.
+- Delimitar handleUpdateUser y handleDeleteUser por el nombre exacto seguido de paréntesis.
+- Verificar getUserRole, el acceso a Users externo y los controles de rol de handleCreateUser, handleUpdateUser, handleDeleteUser y handleGetOvertimeReport.
+- Mantener el alcance exclusivamente estático/test-only. No cambiar handlers, mocks compartidos, endpoints, datos reales ni servicios externos.
+
+Línea base: v1_work HEAD e9ecfa05aa8afe3ca42fc907d2390ab8abed9759; main be1d051e85f2eb296171e88a5b08a6b9144b5dec. v1_work estaba 953 commits adelante y 0 detrás. Respaldos de los cuatro archivos editados registrados en checkpoint.md mediante sus blob SHA.
+
+Riesgos y bloqueos:
+- H-101: GOS lee y escribe actualmente Users externo heredado, contrario al contrato de independencia.
+- H-102: hay validaciones de roles en handlers de servidor, contrarias a Instrucciones.md §3.
+- H-101/H-102 y decisiones D96 mantienen Gate 0/F-33 bloqueado. DATA-92/93 son caracterizaciones, no aprobación.
+- La suite npm test no se declara ejecutada localmente. El estado de checks de GitHub consultado para el commit de corrección no devolvió estados; CI queda pendiente de evidencia verificable.
+- No ejecutar Beta ni desplegar Apps Script; no se dispone de autorización para resolver D96 ni de acceso a un entorno aislado live.
+
+Criterios de cierre: CI npm test SUCCESS, diff comparado con los respaldos, Code Review sin observaciones que requieran cambios y registros sincronizados. No declarar DATA-97 completada hasta satisfacerlos.
+================================================================================
