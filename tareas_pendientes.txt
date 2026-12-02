@@ -4012,3 +4012,14 @@ GOS-DATA-99 — CONCURRENCIA INDEPENDIENTE DE PRUEBAS GITHUB ACTIONS (2026-12-02
 - Objetivo: continuar el desarrollo sin perder resultados de pruebas anteriores. Verificar que run DATA-98 y la nueva ejecución coexistan.
 - Estado: IMPLEMENTACIÓN EN WORKFLOW; CI Y CODE REVIEW PENDIENTES.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-100 — PRUEBA RUNTIME DE BACKUP PARCIAL ANTE ERROR DE LECTURA (2026-12-02)
+================================================================================
+- Expediente: auditoria_backup_parcial_GOS_DATA100_2026-12-02.md.
+- Hallazgo: BackupManager captura fallos de lectura por tabla, omite la tabla y puede devolver success si guarda el resto del respaldo.
+- Test: tests/gos/data100-backup-partial-read-failure-success-runtime.test.js. Falla getDataRange solo en FakeSheet de Ordenes; verifica archivo parcial de nueve tablas, warning, status success y datos fuente intactos.
+- Alcance test-only; sin cambios productivos, mocks compartidos, Drive real ni CATALOG. Relacionado F33-BKP-01/02.
+- Estado: PRUEBA PREPARADA; CI PENDIENTE. No aprobar ni implementar política de respaldo incompleto sin contrato F-33.
+================================================================================

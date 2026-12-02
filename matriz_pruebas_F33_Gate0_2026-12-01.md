@@ -138,3 +138,8 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - DATA-39: dos títulos de test corregidos; CI 87/87.
 
 **Gate 0/F-33 sigue BLOQUEADO.** Ver `revalidacion_gate0_F33_GOS_DATA40_2026-12-01.md`.
+
+
+## Evidencia de caracterización — DATA-100 (2026-12-02)
+- F33-BKP-01/02: test `tests/gos/data100-backup-partial-read-failure-success-runtime.test.js` preparado para caracterizar fallo de lectura por tabla. BackupManager puede guardar un snapshot parcial y devolver success; la prueba verifica omisión de Ordenes, nueve tablas restantes, warning y preservación de datos.
+- Estado: caracterización pendiente de CI; no satisface aceptación F-33 ni aprueba cobertura/checksum/restauración. Destino real no utilizado.

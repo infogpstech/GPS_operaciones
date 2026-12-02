@@ -738,3 +738,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Detectado que concurrency.group por rama cancelaba pruebas de commits anteriores al publicar cambios nuevos.
 - Se amplía el grupo con github.sha para aislar las ejecuciones por commit; se conserva cancelación de duplicados del mismo SHA.
 - Verificación de coexistencia de DATA-98 pendiente.
+
+
+[2026-12-02] — GOS-DATA-100 prueba de respaldo parcial
+- Añadida caracterización runtime: si falla lectura de Ordenes, BackupManager omite esa tabla, guarda las nueve restantes y devuelve success; registra warning.
+- Solo test nuevo y expediente; no se modificó BackupManager, mocks compartidos ni Drive real. CI pendiente.

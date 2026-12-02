@@ -1184,3 +1184,13 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Respaldos Git antes de editar: workflow 0f1a718b68ef4d0bcf5ce93211918ef574e9758c; Auditoria.txt ac4f33063a8c4e4bce58adbaed07ec18a157e791; tareas_pendientes.txt 3a60ded946f996ac9126f9e0eb13c61beca74f68; ChangesLogs.txt 271cee2cbb3b6ae1cfff440afc749bb3c161ba78; contexto_personal_GOS.md 625c1596a53a0fa6068de9325ca59e8f5362a438; checkpoint.md b3bccc428c9f53346c9e9bb826eb81719323e5d2.
 - Cambio: concurrency.group ahora incluye github.sha además de github.ref. Esto evita cancelar el run de un commit anterior al publicar otro commit; se conserva cancel-in-progress para duplicados del mismo SHA.
 - No se altera npm test, permisos, rutas del workflow ni código de producción. Siguiente: confirmar DATA-98 no cancelado y DATA-99 workflow SUCCESS; luego seguir con prueba DATA-100.
+
+
+## GOS-DATA-100 — checkpoint (2026-12-02)
+- HEAD de partida: c6d4a77b870531d9d0025243c6e0e3ec6dcac4f5; tree adfe30dfb603927dd1c86b8d4c587bc744e718f7. Rama main intacta.
+- DATA-98 CI: run 46795091842 SUCCESS; log confirma 178/178 PASS, 0 FAIL, 0 skipped. Incluye los dos casos DATA-98.
+- DATA-99 workflow: run 46795236468 en progreso al iniciar DATA-100; concurrency.group incluye github.sha para aislar commits.
+- Respaldos Git de los archivos editados: Auditoria.txt 42edf0d2677d8ed84ddcb3b5aead8a17c6794260; tareas_pendientes.txt 7df3a3995b0c3c4beacb2643180a88fecaffb0c4; ChangesLogs.txt 11d949345e859a95ceb2d9a428550db32ea3dfc5; contexto_personal_GOS.md e1ef35b1c5d574e4a24cbd4dafaedc08bdf7d394; checkpoint.md ebeaa0b194a3692ce7890ad97feae13c9dca80e8; matriz_pruebas_F33_Gate0_2026-12-01.md 50dc97e47186d25134cca428f7806e7c28792213.
+- DATA-100: hallazgo de respaldo parcial por fallo de lectura; test runtime aislado añadido; expediente y matriz F-33 actualizados. Sin cambio productivo ni uso de Drive real.
+- Estado: DATA-100 CI pendiente; F-33-BKP-01/02 siguen bloqueados para implementación funcional.
+- Siguiente: comprobar Actions DATA-100; continuar con la siguiente caracterización test-only mientras se ejecutan las pruebas por commit.

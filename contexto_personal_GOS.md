@@ -789,3 +789,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Ajuste aplicado: añadir github.sha al grupo para mantener un run por commit; se conservan los mismos pasos/permisos/filtros y cancelación de ejecuciones duplicadas del mismo SHA.
 - DATA-98 run 46795091842 estaba en progreso al iniciar este ajuste; verificar que no sea cancelado por el nuevo push.
 - Siguiente: revisar coexistencia y CI del workflow actualizado; continuar DATA-100 (fallo parcial de BackupManager) sin esperar los resultados.
+
+
+## GOS-DATA-100 — BackupManager respaldo parcial (2026-12-02)
+- Evidencia: BackupManager usa try/catch por tabla; ante error getDataRange registra warning y sigue. Si save de archivo funciona, devuelve success con datos incompletos.
+- Test nuevo: tests/gos/data100-backup-partial-read-failure-success-runtime.test.js. Ordenes FakeSheet falla lectura; esperado: status success, archivo parcial con nueve tablas, Ordenes ausente, warning y fuente intacta.
+- Solo test/documentación; sin cambios en BackupManager/mocks compartidos/Drive real. Relacionado F33-BKP-01/02; corrección productiva bloqueada por F-33.
+- Siguiente: obtener CI DATA-100 mientras se continúa con más pruebas independientes; verificar que las ejecuciones por commit ya no se cancelen entre sí.

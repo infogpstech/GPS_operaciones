@@ -2281,3 +2281,23 @@ Cambio acotado:
 
 Criterios: diff limitado al workflow; Actions para DATA-98 y commits posteriores deben poder coexistir; revisar estado de ejecución anterior y nueva; Code Review manual. No modifica producción ni desbloquea Gate 0/F-33.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-100 — AUDITORÍA INICIAL: BACKUPMANAGER CON RESPALDO PARCIAL (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; PRUEBA RUNTIME TEST-ONLY PREPARADA; CI PENDIENTE.
+Expediente: auditoria_backup_parcial_GOS_DATA100_2026-12-02.md.
+
+Hallazgo H-BACKUP-PARTIAL-SNAPSHOT:
+- BackupManager.generateBackup recorre diez tablas y captura excepciones de lectura por tabla de forma individual.
+- Si una lectura falla, registra console.warn y continúa; si el archivo se guarda, devuelve success aunque el objeto backupData.data omita esa tabla.
+- El test runtime existente confirma que la lista cubre solo diez recursos de los 28 inventariados; DATA-100 caracteriza además la omisión silenciosa de una tabla fallida.
+
+Alcance:
+- Test nuevo con fallo sintético en getDataRange de una instancia FakeSheet de Ordenes; verificar respuesta success, archivo con nueve tablas, ausencia de Ordenes, warning y preservación de la hoja fuente.
+- Solo harness y documentación. No modificar BackupManager, Drive, destino oficial, mocks compartidos ni recursos reales.
+- Relación: F33-BKP-01 (cobertura) y F33-BKP-02 (respaldo incompleto/recuperación). No equivale a aceptación de respaldo.
+
+Criterios: reproducción, aislamiento mock, CI SUCCESS, diff acotado y Code Review aprobado. Solución funcional de manifiesto/checksum/retry/restore requiere contrato F-33 y permanece bloqueada. Sin Beta ni despliegue.
+================================================================================
