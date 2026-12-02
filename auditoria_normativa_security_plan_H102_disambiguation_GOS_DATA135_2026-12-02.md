@@ -62,3 +62,7 @@ Se detectaron secciones históricas adicionales en arquitectura_servicios_GOS.md
 
 ## 9. Revisión R5 — precisión de aserción
 El patrón negativo anterior también coincidía con la frase que documenta la supersesión histórica de hash+salt. Se acotó para buscar la regla activa completa de GOS-Auth. No cambia la política ni el expediente.
+
+
+## 10. Revisión R6 — estado de GOS-RV-040/045
+Se encontró una referencia residual en la matriz de trazabilidad que mantenía ambos requisitos como pendientes. Se separan: GOS-RV-040 queda resuelto por política simple; GOS-RV-045 continúa pendiente por migración de usuarios, bloqueada por F-33/H-101.

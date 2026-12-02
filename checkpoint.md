@@ -1676,3 +1676,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Se acota al texto de la regla activa anterior; solo test.
 - Respaldos R5: tests/gos/data135-normative-security-plan-docs.test.js=02b513e92ccdf4e0a6842d64d274c454b35594b4; Auditoria.txt=d9f84c55740b5c5e352264f2f51c9eadf6e7c4fe; ChangesLogs.txt=3c1855e22171e3c6b7cbb0b8d2d1cf80daf33365; checkpoint.md=99c5b3a9086f0fde833f62932b49e42c9ac9c233; contexto_personal_GOS.md=f017fc86434933226fc5ed4f08fce6d27158d148; tareas_pendientes.txt=7cefba6b42453171316daf90ee0bc9baee071b00; auditoria_normativa_security_plan_H102_disambiguation_GOS_DATA135_2026-12-02.md=c81210ce5a8cdcc888ab89e06c89255b035263c0.
 - CI R5 pendiente.
+
+
+## GOS-DATA-135-R6 — checkpoint
+- Base: 26d8e96c38cf1b8b9d51449d51847d62dcad5130; se corrige última referencia que agrupaba GOS-RV-040/045 como requisitos pendientes en matriz de trazabilidad.
+- GOS-RV-040 queda resuelto a nivel de política; GOS-RV-045 sigue pendiente por migración Users/F-33.
+- Test DATA-135 añade assert negativo. Respaldos R6: matriz_trazabilidad_revalidacion_GOS_2026-11-30.md=9e00d178b4350467fe53ff4e11ee41b0e07eca54; tests/gos/data135-normative-security-plan-docs.test.js=7842ec47f35da43e29ea950957349b984c8d6c8d; Auditoria.txt=616b3cb8f98d3d9893c5fc6d62d94bad454b231b; ChangesLogs.txt=7d2a5258c258074e5318f40367d20308064697fc; checkpoint.md=2e975142419849e8417f1c723953cb62df16eb13; contexto_personal_GOS.md=39dc2b4a3d46402284aa9dac5f959701422c35ef; tareas_pendientes.txt=90ff7b6a1f53ee6b1b06245c3a4f7da9763dfe2d; matriz_pruebas_F33_Gate0_2026-12-01.md=0836a6089ff0f7ec3c95172c8368a1d6ccf9f2a8; auditoria_normativa_security_plan_H102_disambiguation_GOS_DATA135_2026-12-02.md=1fe0c8741ad355eace8b9de79d2bba09a65cd2c3.
+- CI R6 pendiente.

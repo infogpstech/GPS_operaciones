@@ -432,3 +432,8 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - Reemplazadas referencias históricas activas a hash+salt/sesión y autorización en puntos de entrada en plan/arquitectura/matriz de trazabilidad.
 - Política vigente: frontend organiza roles; servidores no gestionan sesiones ni RBAC; hash sencillo.
 - CI R4 pendiente.
+
+
+## DATA-135-R6 — estado GOS-RV-040/045
+- GOS-RV-040: política de seguridad simple resuelta, sin backend RBAC.
+- GOS-RV-045: migración Users externo a propiedad GOS pendiente de F-33/H-101.

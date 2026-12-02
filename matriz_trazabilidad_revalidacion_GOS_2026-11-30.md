@@ -315,7 +315,7 @@ Se añade la referencia `matriz_pruebas_F33_Gate0_2026-12-01.md`, que desglosa e
 
 
 ## Adenda — bootstrap y consumidores F-33 (2026-12-01)
-Revalidación estática documenta initializeSystem parcial, creación de hojas dispersa, seeds distribuidas, getHeaderMap sin detección de colisiones/encabezados vacíos, getNextId sin comprobación final de unicidad, bootstrap condicionado a Configuración vacía y consumidores posicionales de usuarios externos. Vincular con F-33 y GOS-RV-040/045; requisitos/tests pendientes, no duplicar tareas ni cerrar gate.
+Revalidación estática documenta initializeSystem parcial, creación de hojas dispersa, seeds distribuidas, getHeaderMap sin detección de colisiones/encabezados vacíos, getNextId sin comprobación final de unicidad, bootstrap condicionado a Configuración vacía y consumidores posicionales de usuarios externos. Vincular con F-33 y GOS-RV-045; GOS-RV-040 se resuelve por política simple vigente; requisitos/tests pendientes, no duplicar tareas ni cerrar gate.
 
 
 ## Gate 0 — conciliación preliminar del inventario de tablas (2026-12-01)

@@ -3377,3 +3377,23 @@ Respaldos R5:
 - tareas_pendientes.txt: 7cefba6b42453171316daf90ee0bc9baee071b00
 - auditoria_normativa_security_plan_H102_disambiguation_GOS_DATA135_2026-12-02.md: c81210ce5a8cdcc888ab89e06c89255b035263c0
 ================================================================================
+
+
+================================================================================
+GOS-DATA-135-R6 — CIERRE DE REFERENCIA RESIDUAL GOS-RV-040 (2026-12-02)
+================================================================================
+- La revisión cruzada encontró una última frase en matriz_trazabilidad_revalidacion_GOS que mantenía GOS-RV-040/045 como requisitos pendientes.
+- Se actualiza: GOS-RV-040 está resuelto a nivel de política simple; GOS-RV-045 (migración de usuarios) permanece pendiente por F-33/H-101.
+- DATA-135 agrega assert negativo para evitar reabrir GOS-RV-040 como mecanismo backend.
+- CI R6 pendiente; sin cambios productivos.
+Respaldos R6:
+- matriz_trazabilidad_revalidacion_GOS_2026-11-30.md: 9e00d178b4350467fe53ff4e11ee41b0e07eca54
+- tests/gos/data135-normative-security-plan-docs.test.js: 7842ec47f35da43e29ea950957349b984c8d6c8d
+- Auditoria.txt: 616b3cb8f98d3d9893c5fc6d62d94bad454b231b
+- ChangesLogs.txt: 7d2a5258c258074e5318f40367d20308064697fc
+- checkpoint.md: 2e975142419849e8417f1c723953cb62df16eb13
+- contexto_personal_GOS.md: 39dc2b4a3d46402284aa9dac5f959701422c35ef
+- tareas_pendientes.txt: 90ff7b6a1f53ee6b1b06245c3a4f7da9763dfe2d
+- matriz_pruebas_F33_Gate0_2026-12-01.md: 0836a6089ff0f7ec3c95172c8368a1d6ccf9f2a8
+- auditoria_normativa_security_plan_H102_disambiguation_GOS_DATA135_2026-12-02.md: 1fe0c8741ad355eace8b9de79d2bba09a65cd2c3
+================================================================================

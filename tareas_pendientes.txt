@@ -4639,3 +4639,12 @@ GOS-DATA-135-R5 — AJUSTE DE ASSERT NEGATIVO (2026-12-02)
 - Se evita confundir una mención histórica supersedida en el addendum con una instrucción activa.
 - El test busca la antigua regla activa de GOS-Auth/hash+salt/bloqueo. Solo test; CI pendiente.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-135-R6 — ACTUALIZACIÓN DE MATRIZ DE TRAZABILIDAD (2026-12-02)
+================================================================================
+- GOS-RV-040 se marca resuelto a nivel de política; GOS-RV-045 sigue pendiente por migración de Usuarios GOS.
+- Se añade assert para evitar referencia de ambos como pendientes.
+- Solo documentación/test; CI pendiente.
+================================================================================
