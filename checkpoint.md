@@ -2169,3 +2169,11 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## Contexto personal — precisión DATA-154 (2026-12-02)
 - contexto_personal_GOS.md aclara que GOS-Orders ya es el owner propuesto de Historial_Estados; falta mapear productores legacy a comandos y verificar los límites interservicio.
 - Commit: 9bfe89ab4d5ac719ad1cd8f60eaa2af21a7be82f.
+
+
+## GOS-DATA-155 — F33-COMP-01 Users (2026-12-02)
+- Expediente creado: auditoria_cobertura_F33_COMP01_users_GOS_DATA155_2026-12-02.md.
+- Commit: 607f2f2049f13b855bc0d23f337701ab77da1045.
+- Revisión de consumidores directos: getUserRole/handleGetUsersList (DATA-120), handleUpdateUser (DATA-123), handleDeleteUser/handleVerifyPassword (DATA-124), handleCreateUser (DATA-125), handleChangePassword (DATA-126). getOvertimeReport usa getUserRole (DATA-93/94; helper caracterizado en DATA-120).
+- CI históricos confirmados en matriz: 199/199, 202/202, 203/203, 204/204 y 205/205 SUCCESS, respectivamente.
+- Dictamen: caracterización directa completada en harness; F33-COMP-01 global sigue PARCIAL/BLOQUEADO por H-101. No tocar Users externo ni migrar cuentas.
