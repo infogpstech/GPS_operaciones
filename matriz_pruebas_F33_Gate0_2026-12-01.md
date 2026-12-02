@@ -587,3 +587,7 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - DATA-148: CI 46913027838 SUCCESS, 232/232; checkAndExpireDrafts escribe historial por posición.
 - DATA-149: CI 46913310685 SUCCESS, 233/233; checkAndUpdateJobDelays escribe historial por posición.
 - Code Review y comparación aprobados; caracterizaciones locales, sin cambios productivos.
+
+
+## Evidencia de caracterización — DATA-151 (2026-12-02)
+- F33-COMP-03: handleReassignNextJob reasigna a técnico alterno y agrega evento con appendRow posicional; CI pendiente.

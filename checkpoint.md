@@ -2055,3 +2055,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Code Review y comparación aprobados. checkAndUpdateJobDelays marca retraso; evento de historial queda desplazado con headers reordenados. H-149-01 confirmado; DATA-149 caracterización local.
 - Sin cambios productivos ni mocks compartidos en DATA-147/148/149. Gate 0/F-33/Beta continúan bloqueados.
 - Próximo: DATA-150 CI; después caracterizar rama de reasignación por técnico alterno en handleLunchAndRescheduling y handleReassignNextJob.
+
+
+## GOS-DATA-151 — checkpoint inicial y prueba preparada (2026-12-02)
+- HEAD base: 8c7b2b1c727b7bfa2aa2925c319ae2519912ab06; rama v1_work; main intacta.
+- DATA-150 cerrada: CI 46913604506 SUCCESS, 234/234 PASS.
+- Nuevo test: tests/gos/data151-reassign-next-job-history-header-reorder-runtime.test.js. Nuevo expediente: auditoria_reassign_next_job_history_header_GOS_DATA151_2026-12-02.md.
+- handleReassignNextJob con dos técnicos sintéticos reasigna la siguiente orden a Beto; se comprueba el evento Historial_Estados con headers canónicos/reordenados.
+- H-151-01 esperado: appendRow posicional desplaza el evento. Test-only; CI pendiente.
+- Próximo: CI/Review; después revisar rama alterna de handleLunchAndRescheduling y consolidar F33-COMP-03. Gate 0/F-33/Beta bloqueados.

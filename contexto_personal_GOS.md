@@ -1414,3 +1414,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - DATA-148 CI 46913027838 SUCCESS, 232/232; expiración escribe evento por posición.
 - DATA-149 CI 46913310685 SUCCESS, 233/233; retraso escribe evento por posición y reordena campos.
 - Revisión manual aprobada; solo caracterización local. Próximo DATA-150 y demás escritores de historial.
+
+
+## GOS-DATA-151 — prueba preparada
+- handleReassignNextJob reasigna la orden siguiente a Beto, pero appendRow del evento usa orden físico fijo.
+- CI pendiente; test-only, sin producción/mocks compartidos.

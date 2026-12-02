@@ -5089,3 +5089,14 @@ GOS-DATA-149 — CERRADA COMO CARACTERIZACIÓN (2026-12-02)
 - Todas son pruebas test-only; sin correcciones productivas. Gate 0/F-33/Beta bloqueados.
 - Próximo: cerrar DATA-150; luego rama de técnico alterno en handleLunchAndRescheduling y handleReassignNextJob.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-151 — REASIGNACIÓN A TÉCNICO ALTERNO E HISTORIAL (2026-12-02)
+================================================================================
+- Objetivo: caracterizar handleReassignNextJob con dos técnicos y headers reordenados en Historial_Estados.
+- Test: tests/gos/data151-reassign-next-job-history-header-reorder-runtime.test.js.
+- H-151-01: reasignación operativa correcta, evento posicionalmente desplazado.
+- Estado: AUDITORÍA COMPLETADA; PRUEBA PREPARADA; CI PENDIENTE.
+- Próximo: CI/Review; luego rama alterna de handleLunchAndRescheduling y consolidar F33-COMP-03.
+================================================================================

@@ -3877,3 +3877,12 @@ GOS-DATA-149 — CIERRE DE CARACTERIZACIÓN (2026-12-02)
 - checkAndUpdateJobDelays marca la orden Trabajo retrasado; el evento nuevo queda desplazado con Historial_Estados reordenada.
 - Code Review manual y comparación aprobados; test-only. H-149-01 confirmado.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-151 — REASIGNACIÓN A TÉCNICO ALTERNO (2026-12-02)
+================================================================================
+- handleReassignNextJob selecciona técnico alterno y actualiza la orden por encabezado, pero agrega Historial_Estados con appendRow posicional.
+- Test canónico/reordenado con dos técnicos y orden posterior; CI pendiente.
+- H-151-01: evento desplazado con headers reordenados. Solo test/documentación; Gate 0/F-33/Beta bloqueados.
+================================================================================

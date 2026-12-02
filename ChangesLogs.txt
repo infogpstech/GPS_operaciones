@@ -1272,3 +1272,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - DATA-148 CI 46913027838 SUCCESS: 232/232 PASS; checkAndExpireDrafts caracterizado.
 - DATA-149 CI 46913310685 SUCCESS: 233/233 PASS; checkAndUpdateJobDelays caracterizado.
 - Code Review y comparación aprobados; solo pruebas y documentación, sin producción/mocks compartidos.
+
+
+[2026-12-02] — Preparación GOS-DATA-151
+- Añadida prueba de reasignación de orden a técnico alterno; Historial_Estados se escribe por posición.
+- CI pendiente; sin cambios productivos ni mocks compartidos.
