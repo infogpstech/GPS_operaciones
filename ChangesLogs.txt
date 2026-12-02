@@ -1392,3 +1392,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Propuestas: Config global/Notificaciones en Admin, OTConfig en Orders, bootstrap por servicio, backup por exports de owners, recepción solicita comandos a Orders, firma metadata Reception/binario Files, Drive config local Files.
 - F-44 portal QR se distingue de sesión/token de usuario y permanece limitado a una orden.
 - Solo auditoría; sin cambios productivos. Próximo DATA-166: pruebas sintéticas de límites de propiedad.
+
+
+[2026-12-02] — GOS-DATA-166, caracterización de ownership y F-44
+- Añadidos tests estáticos para bootstrap multi-owner, recepción cross-write, backup cross-owner, firma binaria, configuración Files y token QR.
+- Detectado fallback predecible tok_<orderId> cuando falta token en main.js; UUID server-side es default, pero se acepta payload.token.
+- Solo test-only; CI/Review pendientes.

@@ -5328,3 +5328,15 @@ GOS-DATA-165 — RECONCILIACIÓN DE OWNERSHIP F-33 (2026-12-02)
 - Propuesta: Admin dueño de Config global/Notificaciones/Auditoria/Logs; Orders dueño de OTConfig/OT; bootstrap por servicio; Backup por export de cada owner y almacenamiento Files; Reception→Orders por comandos; metadata firma Reception/binario Files; config Drive local Files.
 - Siguiente: DATA-166, pruebas sintéticas de límites de propiedad en bootstrap/backup/recepción. No modificar handlers ni mocks compartidos.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-166 — TESTS DE LÍMITES DE PROPIEDAD Y PORTAL (2026-12-02)
+================================================================================
+- Test: tests/gos/data166-f33-cross-owner-and-portal-token-baseline.test.js.
+- Casos: initializeSystem multi-owner; saveVehicleReception cross-write a Orders/OT; BackupManager cross-owner; firma binaria en Reception; validación del token por orden; fallback predecible tok_<orderId>; Files consulta Config global.
+- H-166-01: fallback tok_<orderId> predecible contradice F-44. createOrder genera UUID si no se envía token, pero acepta token enviado en payload.
+- Los casos cross-owner son baseline risk markers, no aceptación del diseño actual.
+- Estado: PRUEBA PREPARADA; CI/Code Review pendientes. Sin cambios productivos ni mocks compartidos.
+- Siguiente: CI/Review; después DATA-167, consolidar matriz de decisiones F-33 y solicitar aprobación explícita antes de modificar handlers/esquema.
+================================================================================

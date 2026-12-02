@@ -1546,3 +1546,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Propuesta: GOS-Admin posee Config global/Notificaciones/Auditoria/Logs; GOS-Orders posee OTConfig/OT; bootstrap dividido por deployment; backup requiere exports de cada owner y almacenamiento Files; Reception no escribe OT/Ordenes; metadata de firma Reception y binario Files; RootFolderId local a Files.
 - F-44: token QR es capacidad por orden, distinto de sesión/token de usuario; conservarlo solo en Orders para portal limitado.
 - No se modificó código/schema. Próximo DATA-166: pruebas sintéticas de límites de propiedad.
+
+
+## GOS-DATA-166 — pruebas preparadas (2026-12-02)
+- Nuevo test tests/gos/data166-f33-cross-owner-and-portal-token-baseline.test.js; caracteriza límites de propiedad y F-44.
+- H-166-01: UI usa fallback predecible tok_<orderId> si falta token; handleCreateOrder genera UUID por defecto pero permite token enviado en payload. El portal verifica token contra la orden.
+- Token QR es por orden, no sesión de usuario. Los casos cross-owner son baseline risks, no aprobación.
+- Sin cambios productivos/mocks compartidos. CI/Review pendientes.

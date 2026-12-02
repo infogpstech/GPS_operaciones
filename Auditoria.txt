@@ -4107,3 +4107,13 @@ GOS-DATA-165 — HUECOS DE OWNERSHIP Y ACCIONES F-33 (2026-12-02)
 - H-165-08: token QR F-44 es capacidad limitada por orden, distinto de sesión/token de usuario; mantener en Orders.
 - Solo auditoría estática; no handlers, schema, URLs, datos ni deployments modificados.
 - Próximo DATA-166: pruebas sintéticas de límites de propiedad para bootstrap, backup y recepción, sin producción/mocks compartidos.
+
+
+================================================================================
+GOS-DATA-166 — CARACTERIZACIÓN TEST-ONLY DE LÍMITES F-33 Y PORTAL F-44 (2026-12-02)
+================================================================================
+- Test nuevo: tests/gos/data166-f33-cross-owner-and-portal-token-baseline.test.js.
+- Caracteriza bootstrap multi-owner, Reception que escribe OT/Ordenes, BackupManager cross-owner, firma binaria en Reception, lectura RootFolderId desde Config global y token QR F-44.
+- Nuevo riesgo: main.js conserva fallback predecible `tok_<orderId>` cuando falta token; createOrder usa UUID por defecto pero permite payload.token. Contradice F-44 cuando se usa el fallback.
+- El token QR se mantiene como capacidad por orden; no es sesión/token de usuario.
+- Solo tests estáticos; CI/Review pendientes. Sin handlers, mocks compartidos, endpoints, Drive/Sheets ni deployments.

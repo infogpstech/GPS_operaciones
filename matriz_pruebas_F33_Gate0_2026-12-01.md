@@ -702,3 +702,9 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - Se registran ocho huecos: Config/OTConfig/Notifications, bootstrap multi-owner, Backup cross-owner, Reception→Orders, firma metadata/binario, config Drive Files y token QR F-44.
 - Propuesta: Admin para global/Notificaciones, Orders para OTConfig/OT, bootstrap por owner, Files para binarios/backups, Reception coordina con Orders.
 - Token QR F-44 es por orden, no sesión de usuario. Sin cambios productivos; F-33/H-101/Gate 0 bloqueados.
+
+
+## DATA-166 — límites de propiedad y F-44 (2026-12-02)
+- Tests preparados para bootstrap multi-owner, Reception→Orders, backup cross-owner, firma binaria, Files config y portal QR.
+- H-166-01: fallback tok_<orderId> predecible si falta token; revisar bajo F-44. UUID server-side existe como default, pero payload.token puede sobrescribirlo.
+- Casos cross-owner son baseline risk markers; CI/Review pendientes. Sin cambios productivos.

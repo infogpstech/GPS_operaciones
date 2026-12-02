@@ -2500,3 +2500,13 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - F-44: token QR de portal es capacidad limitada por orden, no sesión/token de usuario; conservar su alcance y privacidad.
 - No se modificó producción, SchemaRegistry, endpoints, URLs ni deployments. F-33 requiere aprobación antes de implementar.
 - Siguiente: DATA-166, pruebas sintéticas de límites de propiedad en bootstrap/backup/recepción, test-only.
+
+
+## Continuidad — DATA-166 pruebas F-33/F-44 preparadas (2026-12-02)
+- Rama: v1_work. HEAD antes de este commit: cd1cbae09dd731971de95772ad83c90d10b551e6. main protegida, sin escrituras.
+- DATA-165 completada como auditoría de ownership. DATA-166 añade tests/gos/data166-f33-cross-owner-and-portal-token-baseline.test.js.
+- Cobertura: bootstrap multi-owner, Reception cross-write, BackupManager cross-owner, firma binaria en Reception, token QR por orden, fallback tok_<orderId> y configuración Files desde Config global.
+- H-166-01: fallback tok_<orderId> predecible contradice F-44. createOrder genera UUID si no se envía token, pero permite payload.token. No corregir producción hasta Gate 0/F-33/aprobación.
+- Token QR F-44 es capacidad por orden, distinta de sesión/token de usuario.
+- CI/Code Review pendientes; sin cambios de handlers, frontend, mocks compartidos, URLs, Drive/Sheets ni deployments.
+- Siguiente: ejecutar CI y revisar; después DATA-167, consolidar decisiones F-33 y solicitar aprobación antes de cambios productivos.
