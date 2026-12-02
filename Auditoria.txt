@@ -2223,3 +2223,19 @@ Límites de evidencia:
 - get_commit_combined_status devolvió statuses vacío. El conector disponible no expone la lista de ejecuciones push del workflow; CI real y Code Review independiente siguen pendientes.
 - No cerrar DATA-97. No desplegar, no ejecutar Beta y no modificar producción mientras Gate 0/F-33 siga bloqueado por H-101/H-102 y decisiones D96.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-97 — CODE REVIEW MANUAL Y PRUEBA ALTERNATIVA (2026-12-01)
+================================================================================
+Code Review del diff e76df60f9100066bf3228d79ac557d567dd54b4b:
+- Alcance: únicamente tests/gos/data97-active-storage-inventory.test.js; +3/-1 líneas respecto al commit previo de test.
+- Se revisó el selector exacto de handleCreateUser/handleUpdateUser y los asserts añadidos para getUserRole/handleGetOvertimeReport. Las verificaciones equivalentes sobre las fuentes actuales resultaron verdaderas.
+- No se observan cambios fuera de alcance, debilitamiento de asserts ni alteración de producción. Resultado de revisión manual: APROBADO, sin observaciones que requieran cambios.
+
+Prueba alternativa:
+- Se intentó clonar v1_work para ejecutar npm test localmente, pero el entorno de ejecución no pudo resolver github.com (DNS/network unavailable). No se pudo obtener checkout local.
+- Combined status para el commit de test devolvió statuses vacío; fetch_commit_workflow_runs no devuelve ejecuciones push. No hay evidencia accesible para confirmar CI.
+
+Dictamen: Code Review manual completado; CI sigue PENDIENTE. DATA-97 no se cierra hasta obtener resultado npm test verificable. Mantener H-101/H-102 y D96 como bloqueadores; no tocar producción ni ejecutar Beta.
+================================================================================
