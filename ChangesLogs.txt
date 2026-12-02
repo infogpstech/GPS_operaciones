@@ -1294,3 +1294,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - DATA-153 consolida las caracterizaciones de lectores/escritores de Historial_Estados.
 - DATA-154 revisa F33-SCH-12 frente a SchemaRegistry, DATA-42 y DATA-98; identifica brechas de identidad, idempotencia, agregado OI/OT, ownership, tiempo/secuencia y fallos parciales.
 - Solo documentación. No se modifican handlers, esquema, mocks compartidos ni datos reales. Gate 0/F-33/Beta permanecen bloqueados.
+
+
+[2026-12-02] — GOS-DATA-155: inventario F33-COMP-01
+- Revisada cobertura de Users externo: DATA-120/123/124/125-R1/126 caracterizan lectura/listado, actualización, eliminación/verificación, creación y cambio de contraseña; DATA-93/94 cubren el uso indirecto de getUserRole.
+- Consumidores directos caracterizados en harness; F33-COMP-01 global continúa parcial por H-101 y migración pendiente. Sin cambios de producción, datos reales ni nueva ejecución de CI.
