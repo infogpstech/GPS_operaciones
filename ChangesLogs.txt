@@ -1318,3 +1318,6 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Se revirtió el contenido añadido con el commit 203f3c36 en main. Comparación del árbol de main contra el SHA protegido original be1d051e: 0 archivos distintos; el historial conserva ambos commits (alta y reversión).
 - El expediente se recreó correctamente en v1_work (commit a8ecac1). No se realizaron más escrituras en main.
 - Prevención: especificar branch=v1_work en cada operación de escritura y verificar el commit/ref inmediatamente.
+
+
+[2026-12-02] — DATA-158-R2: estados sintéticos alineados con DATA-36 (Activo/Activa/ResetRequerido); 7/7 PASS local Node 22. CI y suite global pendientes.
