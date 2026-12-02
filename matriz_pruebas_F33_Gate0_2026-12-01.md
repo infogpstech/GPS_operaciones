@@ -361,3 +361,13 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## Evidencia de caracterización — DATA-130 (2026-12-02)
 - F33-COMP-06: test mock de handleGetOvertimeReport con Mes en A y desplazado a B.
 - Estado: CI pendiente; no modifica producción.
+
+
+## Cierre de evidencia — DATA-130 (2026-12-02)
+- F33-COMP-06: CI 46872430161 SUCCESS, 209/209 PASS; Code Review y comparación aprobados.
+- Dedupe mensual caracterizado ante Mes reordenado.
+
+## Evidencia de caracterización — DATA-131 (2026-12-02)
+- F33-COMP-05: test mock de handleCreateOT con Clave/Valor de Configuracion canónicos e invertidos.
+- Caracteriza lectura del default 1000 y append de contador duplicado cuando el contador real 2400 está en columnas reordenadas.
+- Estado: CI pendiente.

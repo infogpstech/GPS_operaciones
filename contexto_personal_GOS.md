@@ -1078,3 +1078,14 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test nuevo tests/gos/data130-overtime-report-month-header-reorder-runtime.test.js verifica append duplicado al mover Mes de A.
 - F33-COMP-06; sin cambios productivos ni mocks compartidos.
 - Siguiente: validar CI/Code Review y continuar.
+
+
+## GOS-DATA-130 — cierre (2026-12-02)
+- CI 46872430161: 209/209 PASS; Code Review y comparación aprobados.
+- Dedupe de Reporte_Horas_Extras caracterizado.
+
+## GOS-DATA-131 — createOT/Configuracion (2026-12-02)
+- handleCreateOT lee Clave/Valor en B/C; reordenamiento puede generar OT-1001 en vez de usar base 2400 y agregar clave duplicada.
+- Test nuevo tests/gos/data131-create-ot-config-header-reorder-runtime.test.js.
+- F33-COMP-05; solo FakeSpreadsheet, sin cambios productivos.
+- Siguiente: validar CI/Code Review y continuar.

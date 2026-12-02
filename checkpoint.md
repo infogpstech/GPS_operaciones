@@ -1540,3 +1540,15 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test mock canónico/reordenado con overtime sintético e historial canónico; sin producción ni mocks compartidos.
 - Respaldos previos: Auditoria.txt=8cd6ff48912f01625cf559505451ce9a174528cf; ChangesLogs.txt=d80f5c2b61687e485ca340457d9be418e0f64923; checkpoint.md=b73b0174189ca193d5c11b97e7b0fd58fa521558; contexto_personal_GOS.md=2c4d16fdf5bf7e31d1e62b1d0096e8fab49e018d; matriz_pruebas_F33_Gate0_2026-12-01.md=0ffc2e37ab7836f88cd6d4ba5e2ff867fcdd74fd; tareas_pendientes.txt=5e683aa011164b61ae626a5e7325109868050e29.
 - Siguiente: revisar CI DATA-130 y Code Review; continuar otros consumidores posicionales. Gate 0/F-33 y Beta siguen bloqueados.
+
+
+## GOS-DATA-130 — cierre (2026-12-02)
+- Commit: 504aeb01bc6b30e63919bb04ac8547511ee224fd; CI run 46872430161 SUCCESS, 209/209 PASS.
+- Code Review y comparación aprobados; F33-COMP-06 caracterizado sin cambios productivos.
+
+## GOS-DATA-131 — checkpoint (2026-12-02)
+- HEAD antes de cambios: 504aeb01bc6b30e63919bb04ac8547511ee224fd; tree bd004332d7efc4b69d38e2f2bb483e3d705c2517; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec. Solo v1_work; main intacta.
+- DATA-131 audita handleCreateOT: lee Configuracion B/C por posición y puede ignorar base configurada si Clave/Valor se reordenan.
+- Test mock con base 2400; canónico genera OT-2401 y reordenado genera OT-1001/append duplicado. Sin producción ni mocks compartidos.
+- Respaldos previos: Auditoria.txt=6ea66b57325e3bc687c6e0dfb41adcad746f5cb3; ChangesLogs.txt=e62b6dd60330e326673c08fd518649853d0766c0; checkpoint.md=5e11bcdce2c23ac6bedf8ed3eea0d7ea3981efd4; contexto_personal_GOS.md=e392180bd58ed4f008a0892f5e6fbd0d02dcd350; matriz_pruebas_F33_Gate0_2026-12-01.md=b1d6c7bb4516ec9cebf7932bfdeb2a3247c9d4b8; tareas_pendientes.txt=aa3649671de1ebe69135493cb98237606c4c6bf7.
+- Siguiente: revisar CI DATA-131 y Code Review; continuar consumidores posicionales restantes. Gate 0/F-33 y Beta siguen bloqueados.

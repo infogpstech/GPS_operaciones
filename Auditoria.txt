@@ -3083,3 +3083,33 @@ Respaldos íntegros previos:
 - tareas_pendientes.txt: 5e683aa011164b61ae626a5e7325109868050e29
 El expediente y test DATA-130 son nuevos.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-130 — CIERRE DE CARACTERIZACIÓN F33-COMP-06 (2026-12-02)
+================================================================================
+- CI run 46872430161: SUCCESS; 209/209 PASS, 0 FAIL, 0 skipped.
+- Code Review manual: test produce horas extras mediante eventos canónicos y compara Mes en A/B; el caso reordenado duplica fila como se esperaba. Solo FakeSpreadsheet y helpers locales.
+- Comparación con respaldo: adiciones documentales y archivos nuevos; sin cambios fuera del alcance.
+- DATA-130 caracteriza la deduplicación mensual, sin corregir handleGetOvertimeReport.
+
+================================================================================
+GOS-DATA-131 — AUDITORÍA INICIAL: CREATE OT LEE CONFIGURACIÓN POR B/C (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; PRUEBA RUNTIME TEST-ONLY PREPARADA.
+Hallazgo H-F33-COMP-05-CREATEOT:
+- Archivo: services/gos/gos-core.js, función handleCreateOT.
+- El handler lee Clave/Valor de Configuracion con configData[i][1]/[2] y actualiza OT_Base_Number escribiendo físicamente en columna C.
+- Al reordenar Clave/Valor, ignora los valores existentes, usa defaults (base 1000) y agrega otra fila OT_Base_Number; puede generar un ID de OT incorrecto aunque exista un contador configurado.
+- Dependencias: Ordenes (ID/VIN), Configuracion (OT_Auto_Numeration, OT_Generation_Method, OT_Base_Number), Ordenes_Trabajo y actualización posterior de OI.
+- Alcance: test mock pareado con base configurada 2400; canónico genera OT-2401 y actualiza contador; reordenado reproduce OT-1001 y append duplicado. handleUpdateOrderStatus sustituido localmente.
+- Sin cambios productivos, mocks compartidos ni recursos reales.
+Respaldos íntegros previos:
+- Auditoria.txt: 6ea66b57325e3bc687c6e0dfb41adcad746f5cb3
+- ChangesLogs.txt: e62b6dd60330e326673c08fd518649853d0766c0
+- checkpoint.md: 5e11bcdce2c23ac6bedf8ed3eea0d7ea3981efd4
+- contexto_personal_GOS.md: e392180bd58ed4f008a0892f5e6fbd0d02dcd350
+- matriz_pruebas_F33_Gate0_2026-12-01.md: b1d6c7bb4516ec9cebf7932bfdeb2a3247c9d4b8
+- tareas_pendientes.txt: aa3649671de1ebe69135493cb98237606c4c6bf7
+El expediente y test DATA-131 son nuevos.
+================================================================================

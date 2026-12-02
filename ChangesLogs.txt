@@ -960,3 +960,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-130 reporte mensual
 - Añadida caracterización mock de deduplicación de Reporte_Horas_Extras con columna Mes reordenada.
 - Nueva brecha F33-COMP-06; solo test/documentación, sin cambios productivos. CI pendiente.
+
+
+[2026-12-02] — GOS-DATA-130 validación
+- CI 46872430161 SUCCESS: 209/209 PASS; Code Review y comparación aprobados.
+- Dedupe de Reporte_Horas_Extras caracterizado ante Mes reordenado.
+
+[2026-12-02] — GOS-DATA-131 createOT/configuración
+- Añadida prueba mock de lectura/actualización de OT_Base_Number con Clave/Valor canónicos e invertidos.
+- Caracteriza generación de OT incorrecta y contador duplicado con headers reordenados. CI pendiente.

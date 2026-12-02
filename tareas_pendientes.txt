@@ -4468,3 +4468,21 @@ GOS-DATA-130 — PRUEBA RUNTIME DE DEDUPLICACIÓN DE REPORTE MENSUAL REORDENADO 
 - Historial canónico y overtime sintético; solo FakeSpreadsheet, sin producción/mocks compartidos.
 - Nueva brecha F33-COMP-06 (Reporte_Horas_Extras); CI pendiente.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-130 — CERRADA: DEDUPLICACIÓN DE REPORTE MENSUAL (2026-12-02)
+================================================================================
+- CI 46872430161 SUCCESS: 209/209 PASS, 0 FAIL, 0 skipped.
+- Code Review manual y comparación aprobados; test-only, sin producción ni mocks compartidos.
+- Nueva F33-COMP-06 caracterizada; no corregida.
+
+================================================================================
+GOS-DATA-131 — PRUEBA RUNTIME DE CREATE OT CON CONFIGURACIÓN REORDENADA (2026-12-02)
+================================================================================
+- Expediente: auditoria_create_ot_config_header_GOS_DATA131_2026-12-02.md.
+- Hallazgo: handleCreateOT lee Clave/Valor en configData[i][1]/[2] y actualiza columna C.
+- Test: tests/gos/data131-create-ot-config-header-reorder-runtime.test.js. Compara base 2400 canónico frente a Clave/Valor invertidos; el segundo genera OT-1001 y agrega contador duplicado.
+- Solo FakeSpreadsheet; handleUpdateOrderStatus sustituido localmente; sin producción ni mocks compartidos. Relación F33-COMP-05.
+- Estado: PRUEBA PREPARADA; CI PENDIENTE.
+================================================================================
