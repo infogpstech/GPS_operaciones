@@ -678,3 +678,8 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - GOS frontend usa AUTH/CATALOG/GOS_CORE; USERS/WRITE/FEEDBACK permanecen declarados pero sin llamadas GOS visibles. No retirar sin revisar consumidores externos.
 - Doce acciones del dispatcher no aparecen en main.js; requieren verificación de triggers/consumidores.
 - H-101/F33-COMP-01 sigue bloqueado; sin cambios de endpoint ni deployments.
+
+
+## DATA-163 — pruebas estáticas de rutas GOS (2026-12-02)
+- Prueba preparada para no reintroducir llamadas directas GOS a USERS/WRITE/FEEDBACK y comprobar dispatcher/portal.
+- No implica que endpoints GOS-Admin/GOS-Auth existan ni que el cutover esté aprobado. CI/Review pendientes; H-101/F-33/Gate 0 bloqueados.

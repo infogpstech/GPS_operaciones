@@ -4057,3 +4057,12 @@ GOS-DATA-162 — MAPA DE RUTAS API Y CONSUMIDORES LEGACY (2026-12-02)
 - H-162-01..05: AUTH compartido; GOS_CORE monolítico; ServiceRouter no existe; endpoints legacy declarados sin llamadas GOS visibles; acciones sin llamada frontend estática.
 - Solo auditoría estática; no endpoints, código, Legacy, datos ni deployments modificados/contactados.
 - Próximo: DATA-163, prueba estática de rutas GOS y cobertura de dispatcher.
+
+
+================================================================================
+GOS-DATA-163 — PRUEBAS ESTÁTICAS DE RUTAS GOS (2026-12-02)
+================================================================================
+- Test nuevo: tests/gos/data163-gos-api-route-contract.test.js.
+- Verifica que la PWA no llame directamente USERS/WRITE/FEEDBACK, que todas las acciones GOS_CORE solicitadas estén en doPost y que el portal use GOS_CORE/getClientPortalData.
+- No fija URLs ni altera endpoints; solo lee main.js, portal.html y gos-core.js.
+- Test-only; CI y Code Review pendientes. No cambios productivos ni despliegues.

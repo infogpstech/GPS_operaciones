@@ -1518,3 +1518,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - API_ENDPOINTS declara AUTH/CATALOG/WRITE/USERS/FEEDBACK/GOS_CORE; GOS activo usa AUTH/CATALOG/GOS_CORE. AUTH comparte endpoint configurado con GPSpedia Legacy; deployment no verificado.
 - GOS_CORE sigue alojando CRUD y credenciales. No hay ServiceRouter GOS-Admin/GOS-Auth.
 - DATA-162 completada. Próximo DATA-163: test estático de rutas GOS y cobertura del dispatcher. Sin cambios de endpoint ni servicios reales.
+
+
+## GOS-DATA-163 — pruebas de rutas preparadas (2026-12-02)
+- Nuevo test tests/gos/data163-gos-api-route-contract.test.js.
+- Comprueba que main.js/portal no llamen USERS/WRITE/FEEDBACK, que cada acción GOS_CORE esté declarada en doPost y que portal use getClientPortalData.
+- No fija URLs ni cambia router. CI y Code Review pendientes. Siguiente DATA-164: diseño lógico de ServiceRouter GOS-Admin/GOS-Auth, sin implementación hasta F-33.

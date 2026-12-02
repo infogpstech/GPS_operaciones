@@ -2462,3 +2462,11 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - H-162-01..05: login aún acoplado a AUTH; GOS_CORE monolítico; ServiceRouter GOS-Admin/GOS-Auth ausente; endpoints legacy declarados sin llamadas GOS visibles; acciones sin llamada estática frontend.
 - Sin cambios de código/configuración/Legacy ni contacto con deployments. H-101/F-33/Gate 0/Beta siguen bloqueados.
 - Siguiente: DATA-163, prueba estática de rutas para evitar llamadas GOS a USERS/WRITE/FEEDBACK y asegurar correspondencia de acciones con dispatcher.
+
+
+## Continuidad — DATA-163 pruebas de rutas preparadas (2026-12-02)
+- Rama: v1_work. HEAD antes de este commit: 78414b2f0e1db2aed2da054c3eaa8f1186cc633a. main protegida, sin escrituras.
+- DATA-162 cerrada como auditoría estática de rutas; expediente auditoria_rutas_api_consumidores_legacy_GOS_DATA162_2026-12-02.md. AUTH sigue compartido por configuración con GPSpedia Legacy; GOS_CORE monolítico; ServiceRouter ausente.
+- DATA-163: test nuevo tests/gos/data163-gos-api-route-contract.test.js; protege la ausencia de llamadas directas a USERS/WRITE/FEEDBACK, correspondencia de acciones GOS_CORE con doPost y ruta portal.
+- Test-only, sin producción, URLs, endpoints, servicios ni mocks compartidos. CI/Code Review pendientes.
+- Siguiente: ejecutar CI y revisar; después DATA-164, diseño lógico ServiceRouter GOS-Admin/GOS-Auth sujeto a F-33.

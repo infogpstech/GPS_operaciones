@@ -5282,3 +5282,14 @@ GOS-DATA-162 — MAPA DE RUTAS API / CONSUMIDORES (2026-12-02)
 - Sin cambios de endpoint/configuración/Legacy ni verificación de deployments.
 - Siguiente: DATA-163, prueba estática para impedir nuevas llamadas GOS a USERS/WRITE/FEEDBACK y verificar que cada acción GOS_CORE llamada esté en doPost. Test-only.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-163 — PRUEBAS ESTÁTICAS DE RUTAS API GOS (2026-12-02)
+================================================================================
+- Test: tests/gos/data163-gos-api-route-contract.test.js.
+- Cobertura: no llamadas GOS a USERS/WRITE/FEEDBACK; cada acción GOS_CORE solicitada debe existir en doPost; contrato del portal GOS_CORE/getClientPortalData y separación del router GPSpedia Legacy.
+- Estado: PRUEBA PREPARADA; CI Y CODE REVIEW PENDIENTES.
+- Restricciones: solo lectura de archivos y Node built-in; sin endpoints, URLs, servicios ni mocks compartidos.
+- Siguiente: CI/Review; después DATA-164, diseño lógico de ServiceRouter GOS-Admin/GOS-Auth condicionado a F-33.
+================================================================================

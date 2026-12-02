@@ -1366,3 +1366,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Se confirma que GOS utiliza AUTH/CATALOG/GOS_CORE; USERS/WRITE/FEEDBACK permanecen declarados sin llamadas GOS visibles.
 - AUTH comparte valor configurado con GPSpedia Legacy; su deployment no fue verificado. GOS_CORE conserva las operaciones de identidad.
 - Solo documentación; sin cambios de endpoints ni servicios. Próximo DATA-163: prueba estática de rutas.
+
+
+[2026-12-02] — GOS-DATA-163, pruebas estáticas de rutas
+- Añadido test para proteger el mapa de rutas GOS: servicios legacy no usados directamente, acciones GOS_CORE válidas y ruta del portal.
+- No fija URLs ni cambia configuración. Solo test nuevo; CI/Review pendientes.
