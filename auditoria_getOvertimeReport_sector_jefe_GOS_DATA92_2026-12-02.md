@@ -32,3 +32,11 @@ Crear Users externo sintético con usuario-jefe y rol Jefe; crear Usuarios_Secto
 - Prepara Users externo sintético con rol jefe, relación activa a Sector A en Usuarios_Sectores y órdenes/eventos de horas extra para Técnicos A/B en sectores A/B.
 - Ejecuta getOvertimeReport y verifica que respuesta y Reporte_Horas_Extras incluyen solo Técnico A; Técnico B queda excluido. ScriptLock liberado.
 - Sin cambios productivos/mocks compartidos. CI pendiente.
+
+
+## Resultado runtime y cierre — DATA-92 (2026-12-02)
+- Test: tests/gos/data92-overtime-report-sector-filter-runtime.test.js.
+- Con Users externo sintético rol jefe y relación activa a Sector A, getOvertimeReport devuelve y persiste solo Técnico A/Sector A; Técnico B/Sector B queda excluido.
+- CI 46776412769 SUCCESS: 170/170 PASS; DATA-92 test 82 PASS. Pages 46776409846 SUCCESS.
+- Code Review aprobado. Sin cambios productivos/mocks ni acceso a GPSpedia real.
+**Estado: CARACTERIZADA Y VALIDADA EN HARNESS; POLÍTICA DE ROLES NO MODIFICADA.**

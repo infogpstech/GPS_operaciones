@@ -678,3 +678,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## GOS-DATA-92 — prueba runtime añadida
 - Test: tests/gos/data92-overtime-report-sector-filter-runtime.test.js. Comprueba que un jefe asignado a Sector A solo recibe horas extras del Técnico A, no del Técnico B/Sector B.
 - Users sintético en harness; sin cambios productivos/mocks. CI pendiente.
+
+
+## GOS-DATA-92 — cierre validado
+- DATA-92 cerrada como caracterización test-only. CI 46776412769: 170/170 PASS; test 82 PASS; Pages 46776409846 SUCCESS; Code Review aprobado.
+- Jefe sintético de Sector A solo ve horas extras de su sector. Sin cambios productivos/mocks.
+
+## GOS-DATA-93 — siguiente
+- Verificar acceso global de Administrador/Desarrollador y denegación de un usuario Técnico no autorizado en getOvertimeReport.
+- Auditoría inicial registrada; test runtime pendiente. Users solo sintético; no cambiar política de roles.

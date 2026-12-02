@@ -3851,3 +3851,33 @@ Criterios: sector del solicitante resuelto por relación activa; respuesta/repor
 - Test: tests/gos/data92-overtime-report-sector-filter-runtime.test.js. Ejecuta getOvertimeReport con rol jefe sintético y relación activa Sector A, con técnicos A/B en sectores distintos.
 - Comprueba respuesta y reporte persistido solo con Técnico A/Sector A; excluye Técnico B/Sector B y libera ScriptLock.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+================================================================================
+GOS-DATA-92 — CIERRE CI (2026-12-02)
+================================================================================
+CI 46776412769 SUCCESS: 170/170 PASS, 0 FAIL, 0 skipped. DATA-92 test 82 PASS. Jefe sintético de Sector A solo recibe reporte del Técnico A/Sector A; excluye Sector B. Pages 46776409846 SUCCESS. Code Review aprobado; sin cambios productivos.
+
+
+================================================================================
+GOS-DATA-93 — AUDITORÍA INICIAL: ACCESO GLOBAL ADMIN Y DENEGACIÓN DE getOvertimeReport (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.
+
+Objetivo: complementar DATA-92 verificando los dos extremos del control existente: Administrador/Desarrollador puede consultar sectores globalmente y un usuario con rol no autorizado recibe error sin obtener datos ni crear el reporte.
+
+Evidencia estática:
+- handleGetOvertimeReport obtiene requestorRole desde Users externo.
+- isDev incluye Desarrollador y Administrador; para estos roles no aplica filtro sectorial.
+- Jefe/Jefe de división/Gerente son isJefe y quedan limitados a requestorSector (DATA-92).
+- Si no es isDev ni isJefe, el handler devuelve error de permisos antes de leer Ordenes/Historial_Estados o crear Reporte_Horas_Extras.
+
+Diseño de prueba:
+1. Caso Administrador: Users externo sintético con privilegios administrador; dos técnicos con horas extras en sectores A/B; respuesta y reporte deben incluir A+B.
+2. Caso Técnico: Users externo sintético con privilegios tecnico; invocar el mismo action y comprobar status error de permisos, sin crear Reporte_Horas_Extras ni leer/alterar hojas GOS de negocio.
+3. Comprobar ScriptLock liberado en ambos casos.
+
+Restricciones: solo test runtime y documentación; Users externo exclusivamente sintético en harness. No modificar handler, roles, mocks compartidos ni GPSpedia real. Sin servicios reales ni Beta. Gate 0/F-33 permanece bloqueado.
+
+Criterios: Admin ve todos los sectores; Técnico no autorizado recibe error y no hay persistencia; ambos locks liberados; CI PASS y Code Review aprobado.
+================================================================================

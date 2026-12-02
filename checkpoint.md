@@ -1034,3 +1034,15 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test: tests/gos/data92-overtime-report-sector-filter-runtime.test.js. Users sintético con rol jefe; relación activa en Usuarios_Sectores a Sector A; técnicos A/B con horas extra.
 - Assertions: getOvertimeReport devuelve/persiste solo Técnico A/Sector A; excluye Técnico B/Sector B; ScriptLock liberado.
 - Solo test nuevo y registros; producción/mocks intactos. CI pendiente.
+
+
+## GOS-DATA-92 — cierre validado (2026-12-02)
+- Test: tests/gos/data92-overtime-report-sector-filter-runtime.test.js; DATA-92 test 82 PASS.
+- CI 46776412769 SUCCESS: 170/170 PASS, 0 FAIL, 0 skipped. GitHub Pages 46776409846 SUCCESS.
+- Code Review aprobado; rol Jefe sintético con sector A solo obtiene horas extras de Sector A; B excluido. Users sintético en harness.
+- Sin cambios productivos/mocks ni acceso a GPSpedia real; Gate 0/F-33 y Beta siguen pendientes.
+
+## GOS-DATA-93 — auditoría inicial completada
+- Complementa DATA-92: Administrador/Desarrollador debe poder consultar todos los sectores; Técnico sin rol autorizado debe recibir error antes de leer/persistir reporte.
+- Siguiente: test runtime de ambos extremos con Users sintético y comprobación de ausencia de Reporte_Horas_Extras para usuario no autorizado.
+- Restricciones: test-only, sin cambios productivos/mocks ni GPSpedia real/Beta.

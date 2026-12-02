@@ -668,3 +668,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 
 [2026-12-02] — GOS-DATA-92 caracterización runtime
 - Añadida prueba del filtro sectorial de getOvertimeReport para rol jefe, con Users sintético y dos sectores. Sin cambios productivos; CI pendiente.
+
+
+
+[2026-12-02] — cierre GOS-DATA-92 / inicio DATA-93
+- DATA-92 validada: CI 46776412769, 170/170 PASS; filtro sectorial Jefe confirmado. Pages 46776409846 SUCCESS.
+- DATA-93 audita acceso global Admin/Developer y denegación de rol Técnico para getOvertimeReport; prueba runtime pendiente.
