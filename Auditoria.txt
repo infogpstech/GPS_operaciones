@@ -1905,3 +1905,38 @@ Test-only; sin cambios productivos/mocks compartidos, sin recursos reales ni Bet
 - Test: tests/gos/data88-lockslot-cross-sector-runtime.test.js. Prepara lock vigente Sector A y usuario-b asignado a Sector B; solicita mismo horario.
 - Comprueba success y dos locks simultáneos en sectores distintos, con IDs/sectores correctos y lock liberado.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-88 — cierre CI y Code Review (2026-12-01)
+- Commit de prueba: bf79bdfa66c021bebf49e18a581ccf5c924071a5.
+- CI GOS static audit 46774822162 SUCCESS: 166/166 PASS, 0 FAIL, 0 skipped. DATA-88 aparece como test 78 PASS.
+- Code Review manual: APROBADO. lockSlot acepta el mismo horario para Sector A y Sector B cuando Usuarios relaciona usuarios a sectores distintos; se guardan dos locks independientes. Sin cambios productivos/mocks.
+- H-LOCKSLOT-CROSS-SECTOR confirmado en harness. Combinado con DATA-86, unlockSlot borra ambos por fecha/hora; el contrato de desbloqueo sigue pendiente. Gate 0/F-33 y Beta pendientes.
+
+
+# Auditoría GOS-DATA-89 — mutaciones de estado durante getOrders (2026-12-01)
+
+## 1. Objetivo
+Caracterizar si la consulta getOrders ejecuta tareas de mantenimiento que modifican Ordenes/Historial_Estados antes de devolver los datos.
+
+## 2. Evidencia estática
+- handleGetOrders ejecuta checkAndExpireDrafts() y checkAndUpdateJobDelays() antes de leer y mapear las filas.
+- checkAndExpireDrafts cambia Borrador a Expirada después de 60 minutos y registra Historial_Estados; también elimina locks con LOCK_TS vencido.
+- checkAndUpdateJobDelays puede modificar Estado/Observaciones y registrar historial cuando detecta retrasos.
+- La acción nominalmente de lectura tiene efectos de comando/mantenimiento. DATA-32 documentó esta separación pendiente; DATA-89 la verifica runtime.
+
+## 3. Diseño
+- Preparar una OI en estado Borrador con fecha/hora más de 60 minutos en el pasado.
+- Ejecutar doPost getOrders.
+- Verificar que la respuesta success ya contiene Estado Expirada, que la fila fue mutada y que Historial_Estados contiene transición Borrador→Expirada.
+- Comprobar lock liberado.
+
+## 4. Restricciones
+Test-only; sin cambios productivos/mocks compartidos, sin servicios reales ni Beta. No cambiar umbral de 60 minutos ni separar QUERY/COMMAND en esta tarea. Gate 0/F-33 bloqueado.
+
+## 5. Criterios
+1. Estado previo/fecha reproducibles.
+2. Mutación por GET y evento histórico comprobados.
+3. CI PASS, diff limitado y Code Review aprobado.
+
+**Estado:** AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.

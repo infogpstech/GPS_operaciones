@@ -618,3 +618,7 @@
 
 [2026-12-01] — GOS-DATA-88 caracterización runtime
 - Añadida prueba que confirma que lockSlot permite mismo horario en sectores distintos cuando Usuarios define sectores diferentes. Sin cambios productivos; CI pendiente.
+
+
+[2026-12-01] — cierre GOS-DATA-88 / inicio DATA-89
+- CI 46774822162 SUCCESS, 166/166 PASS. Reservas cross-sector caracterizadas; nueva auditoría de efectos secundarios getOrders.

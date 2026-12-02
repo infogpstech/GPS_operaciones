@@ -959,3 +959,11 @@
 - Test añadido: tests/gos/data88-lockslot-cross-sector-runtime.test.js. Lock existente Sector A; usuario válido asignado a Sector B pide misma fecha/hora.
 - Assertions: API success, dos locks vigentes y separados por sector, IDs/sectores correctos y lock liberado.
 - Solo test nuevo y registros; producción/mocks compartidos intactos. CI pendiente.
+
+
+## GOS-DATA-88 — cierre validado
+- CI 46774822162 SUCCESS: 166/166 PASS; DATA-88 test 78 PASS.
+- Confirmado que lockSlot permite reservas en mismo horario para sectores distintos. unlockSlot sigue eliminando ambas por fecha/hora. Sin cambios productivos.
+
+## GOS-DATA-89 — siguiente auditoría
+- getOrders ejecuta expiración de borradores y actualización de retrasos antes de devolver datos. Caracterizar mutación e historial por consulta.

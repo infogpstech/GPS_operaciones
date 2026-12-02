@@ -3744,3 +3744,16 @@ lockSlot compara fecha/hora/sector; misma hora en sectores distintos puede reser
 - Test: tests/gos/data88-lockslot-cross-sector-runtime.test.js. Prepara lock vigente Sector A y usuario-b asignado a Sector B; solicita mismo horario.
 - Comprueba success y dos locks simultáneos en sectores distintos, con IDs/sectores correctos y lock liberado.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+================================================================================
+GOS-DATA-88 — CIERRE CI (2026-12-01)
+================================================================================
+CI 46774822162 SUCCESS: 166/166 PASS, 0 FAIL, 0 skipped. DATA-88 test 78 PASS. lockSlot permite mismo horario en sectores distintos. Combinado con DATA-86, unlockSlot elimina ambos por fecha/hora. Code Review aprobado; sin cambios productivos.
+
+GOS-DATA-89 — AUDITORÍA INICIAL getOrders CON EFECTOS SECUNDARIOS
+================================================================================
+Estado: AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.
+Expediente: auditoria_getOrders_mutaciones_lectura_GOS_DATA89_2026-12-01.md.
+getOrders ejecuta checkAndExpireDrafts/checkAndUpdateJobDelays antes de leer; caracterizar transición Borrador→Expirada e historial por una consulta. Test-only; sin cambios productivos.
+================================================================================

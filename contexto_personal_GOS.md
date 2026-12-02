@@ -612,3 +612,10 @@
 - Test: tests/gos/data88-lockslot-cross-sector-runtime.test.js. Prepara lock vigente Sector A y usuario-b asignado a Sector B; solicita mismo horario.
 - Comprueba success y dos locks simultáneos en sectores distintos, con IDs/sectores correctos y lock liberado.
 - Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+## GOS-DATA-88 — cierre validado
+- CI 46774822162: 166/166 PASS; DATA-88 test 78 PASS. Reservas cross-sector permitidas.
+
+## GOS-DATA-89 — siguiente
+- Caracterizar side effects de getOrders: expiración de Borrador y append de Historial_Estados durante lectura.
