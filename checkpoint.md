@@ -2264,3 +2264,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - El primer intento tuvo 5/6 PASS; se corrigió el fixture sectorial y se añadió caso de credenciales duplicadas. R1 pasó 7/7.
 - GitHub Actions para commit 12e76610db7a8ef04d2e8e0df6242280d1d38fc3: sin workflow runs y combined status vacío. No afirmar CI SUCCESS.
 - No fue posible clonar el repositorio para ejecutar el suite npm completo porque el entorno no resolvió github.com. La prueba local aislada no sustituye CI ni el suite del repositorio.
+
+
+## DATA-158 — tarea y evidencia registradas (2026-12-02)
+- tareas_pendientes.txt incorpora el test, commits base/R1, resultado local 7/7 y estado CI pendiente.
+- Commit: deaa4f90765f447cd22d0be87d9bb6dabb251d46.
