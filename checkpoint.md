@@ -2401,3 +2401,11 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## Contexto personal — DATA-159/R4 (2026-12-02)
 - contexto_personal_GOS.md registra que 64-hex no prueba procedencia SHA-256 debido al fallback plaintext; DATA-158 exige etiqueta de manifiesto y pasa lo no clasificado a ResetRequerido.
 - Commit: da1b2c8f8040da077ffb6f3b4a5c9ec43b8838a7.
+
+
+## Verificación final de continuidad — 2026-12-02
+- HEAD de trabajo antes de este cierre: eac26445d92ff15ab9ad708a4fa2e0d864f61ae4; rama v1_work.
+- HEAD de main: 203f3c36b7ca41bdbab8b9001a2e2905a8ef7a40. Comparación main contra la base original be1d051e85f2eb296171e88a5b08a6b9144b5dec: ahead 2, behind 0, 0 archivos diferentes. El árbol de contenido coincide, pero el historial conserva los commits de alta accidental/reversión; v1_work está behind 2 respecto de main. No hacer force-push ni más escrituras a main.
+- Comparación v1_work contra main: ahead 1181, behind 2. No crear PR hasta reconciliar la divergencia de historial.
+- DATA-158-R4 local Node 22: 10/10 PASS; no GitHub Actions, combined status vacío; suite completo pendiente por DNS github.com no resoluble.
+- Última tarea ejecutada: DATA-158-R4 con H-159-01; siguiente paso: conseguir ejecución CI/suite en entorno con acceso GitHub, luego revisar Code Review. H-101/GOS-RV-045, F-33 y Gate 0 siguen bloqueados para migración real.
