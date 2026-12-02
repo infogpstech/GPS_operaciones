@@ -696,3 +696,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-95/96
 - Consolidación de DATA-84..94 en matriz F-33 (32 casos nuevos en bloque DATA-61..80 + DATA-84..94; suite 173/173).
 - Paquete de contrato extendido con 12 decisiones de locks/agenda/horas extras, pendientes de aprobación. Sin cambios productivos.
+
+
+
+[2026-12-02] — corrección crítica DATA-97
+- H-101: GOS lee y escribe Users externo mediante handlers de usuarios; H-102: handlers realizan validación de roles en servidor. Ambos contradicen README.MD e Instrucciones.md §3.
+- DATA-92/93 son caracterizaciones del comportamiento existente, no aprobación. Sin cambios productivos ni acceso a GPSpedia real.

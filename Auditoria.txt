@@ -2151,3 +2151,13 @@ Criterios: fallo appendRow reproducible; respuesta, log y ausencia de persistenc
 - DATA-95 consolidó DATA-84..94 en matriz F-33: 32 casos nuevos en DATA-61..80 + DATA-84..94; suite global 173/173 PASS.
 - DATA-96 agregó D96-01..D96-12 al paquete de decisiones contractuales; todas siguen pendientes de aprobación.
 - No se modificó producción, mocks compartidos ni SchemaRegistry contractual. Gate 0/F-33 y Beta siguen bloqueados.
+
+
+
+## Corrección normativa DATA-97 — Users externo y roles de servidor (2026-12-02)
+- La revisión adicional encontró que Users externo NO es solo lectura. getGpsPediaUsersSheet es usado por getUserRole y por handlers de usuarios.
+- handleGetUsersList/handleVerifyPassword leen Users; handleCreateUser usa appendRow; handleUpdateUser y handleChangePassword usan setValue; handleDeleteUser usa deleteRow.
+- main.js contiene consumidores activos de getUsersList/createUser/updateUser/deleteUser/verifyPassword/changePassword y getOvertimeReport.
+- Esto contradice README.MD (GOS independiente y no escritura en USERS heredado) e Instrucciones.md §3 (el servidor no autentica ni valida roles/permisos por solicitud). Hallazgos H-101 EXTERNAL-USERS-WRITE y H-102 SERVER-ROLE-CHECKS.
+- Las pruebas DATA-92/93 solo caracterizan el comportamiento actual; no lo aprueban. No se modificó código ni se accedió a GPSpedia real.
+- El texto preliminar de DATA-97 que describía Users externo como read-only queda corregido por este addendum.

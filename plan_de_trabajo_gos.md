@@ -703,3 +703,9 @@ Añadir/ejecutar tests aislados con mocks de SpreadsheetApp, DriveApp, LockServi
 - DATA-95 consolida DATA-84..94 en matriz F-33; suite global 173/173 PASS.
 - DATA-96 agrega 12 decisiones contractuales pendientes sobre locks, agenda, query/command y horas extras. Ninguna aprobada ni implementada.
 - Siguiente: completar auditoría/changelog y solicitar aprobación explícita antes de modificar handlers/esquema. Gate 0/F-33 y Beta siguen bloqueados.
+
+
+## Bloqueadores normativos DATA-97 — 2026-12-02
+- H-101: handlers GOS leen/escriben Users externo (appendRow/setValue/deleteRow) y main.js los consume; contradice independencia GOS y no escritura en USERS heredado.
+- H-102: getUserRole y getOvertimeReport validan roles en servidor; contradice Instrucciones.md §3.
+- No cambiar producción sin resolver ownership de usuarios y ajustar el contrato; DATA-92/93 solo caracterizan el comportamiento actual.

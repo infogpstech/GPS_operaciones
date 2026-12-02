@@ -13,25 +13,31 @@ Resultado: services/gos/gos-core.js es el único módulo activo GOS inspeccionad
 - logToSheet recibe nombre dinámico, pero todos los call sites observados usan solo Auditoria o Logs.
 - Database acepta tableName dinámico; sus métodos se invocan desde BackupManager con una lista fija de 10 tablas. No se encontraron otros call sites que pasen nombres arbitrarios.
 - BackupManager lee únicamente las 10 hojas fijas configuradas; BackupStorageDestination escribe respaldos en la carpeta propia GOS, conforme a Instrucciones.md.
-- getUserRole lee Users desde el Spreadsheet externo GPSpedia; no se encontró escritura de GOS a esa hoja.
+- getUserRole lee Users desde el Spreadsheet externo GPSpedia. Además, handleGetUsersList/handleVerifyPassword leen esa hoja; handleCreateUser usa appendRow; handleUpdateUser/handleChangePassword usan setValue; handleDeleteUser usa deleteRow.
 - Unión de initializeSystem + nombres locales literales + logToSheet: 27 tablas locales registradas, más Users externo = 28 recursos del catálogo. Usuarios local es un recurso adicional auxiliar/no aprobado, ya caracterizado en DATA-84.
 
-## 4. Fuentes separadas del almacenamiento GOS
+## 4. Hallazgo normativo crítico — Users externo y roles de servidor
+- main.js consume activamente getUsersList/createUser/updateUser/deleteUser/verifyPassword/changePassword y getOvertimeReport.
+- GOS core lee y escribe Users externo mediante los handlers indicados; esto contradice README.MD, que exige independencia de GPSpedia y prohíbe convertir USERS heredado en dependencia de escritura.
+- getUserRole y getOvertimeReport aplican controles de rol en servidor; esto contradice Instrucciones.md §3, que indica que el servidor no autentica ni valida roles/permisos por solicitud.
+- H-101 EXTERNAL-USERS-WRITE y H-102 SERVER-ROLE-CHECKS son bloqueadores normativos. DATA-92/93 caracterizan el comportamiento actual, no lo aprueban. No se modificó código ni se accedió a GPSpedia real.
+
+## 5. Fuentes separadas del almacenamiento GOS
 - services/GPSpedia/catalog.js contiene acceso directo al Spreadsheet de GPSpedia/CATALOG y funciones de escritura del feed. No se encontró importación explícita desde los puntos de entrada/módulos activos de GOS.
 - La auditoría previa auditoria_fuentes_CATALOG_2026-11-30.md (H-99/H-100) confirma que el repositorio no identifica deployment ni manifiesto de CATALOG; su procedencia externa sigue sin verificarse. No atribuir sus hojas al SchemaRegistry GOS ni modificar/desplegar ese archivo.
 - Legacy/catalog, Legacy/users, Legacy/write, Legacy/auth, Legacy/feedback y Legacy/utilities contienen accesos directos a SpreadsheetApp/DriveApp, pero pertenecen a código Legacy. README.MD prohíbe convertir AUTH/WRITE/USERS/FEEDBACK heredados en dependencias de escritura de GOS. No se encontraron imports desde el flujo activo inspeccionado.
 - El único appsscript.json encontrado está en Legacy/imagen; no hay .clasp.json ni manifiesto/deployment de GOS/GPSpedia-CATALOG en el árbol revisado.
 
-## 5. Resultado frente al SchemaRegistry
+## 6. Resultado frente al SchemaRegistry
 No se encontraron nuevas hojas auxiliares dinámicas activas de GOS aparte de Usuarios local. Los nombres dinámicos actuales quedan acotados a initializeSystem, Auditoria/Logs y la lista fija de BackupManager. El wrapper Database sigue aceptando cualquier tableName, por lo que cualquier nuevo call site debe agregarse a la matriz antes de aprobar cambios.
 
-## 6. Límites
+## 7. Límites
 La búsqueda es estática sobre el snapshot v1_work. No demuestra qué código está desplegado en Apps Script, qué Script Properties/IDs están activos ni si hay consumidores externos. No se consultó Google Sheets/Drive real, no se verificaron triggers live y no se modificaron CATALOG/Legacy.
 
-## 7. Dictamen
+## 8. Dictamen
 - DATA-97 resuelve la búsqueda global de recursos activos en el repositorio: no hay hojas GOS adicionales no inventariadas, aparte de Usuarios local ya registrada como auxiliar no aprobada.
-- El SchemaRegistry conserva 28 recursos actuales (27 locales + Users externo) y 4 entidades candidatas; Usuarios local no se cuenta como tabla aprobada.
+- El SchemaRegistry conserva 28 recursos actuales (27 locales + Users externo) y 4 entidades candidatas; Usuarios local no se cuenta como tabla aprobada. El uso de Users externo no cumple el contrato normativo vigente.
 - H-99/H-100 de procedencia/deployment CATALOG siguen abiertos por depender de verificación externa.
-- Gate 0/F-33 permanece bloqueado; no implementar, desplegar ni ejecutar Beta.
+- Gate 0/F-33 permanece bloqueado por H-101/H-102 y las decisiones D96; no implementar, desplegar ni ejecutar Beta.
 
 **Estado: AUDITORÍA ESTÁTICA COMPLETADA; TEST DE INVENTARIO PENDIENTE.**
