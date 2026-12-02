@@ -753,3 +753,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — corrección DATA-100/101
 - Los primeros tests fallaron por invocar BackupManager como propiedad global del VM. Se sustituyó por la acción generateBackup vía doPost, reproduciendo el contrato público del harness.
 - Sin cambios productivos/mocks compartidos; reejecución CI pendiente.
+
+
+[2026-12-02] — GOS-DATA-102 prueba de archivado/reintento
+- Añadida caracterización runtime del fallo entre appendRow a Ordenes_Archivo y deleteRow de Ordenes; el reintento duplica la OI archivada.
+- Solo test nuevo y expediente; sin cambios productivos/mocks compartidos ni datos reales. CI pendiente.

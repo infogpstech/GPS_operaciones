@@ -809,3 +809,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - DATA-100 run 46795410731 y DATA-101 run 46795566021 fallaron porque BackupManager es const léxica del VM y no se expone como propiedad global.
 - Corregidos ambos casos para usar doPost action generateBackup y parsear ContentService. La modificación reproduce el punto de entrada real, sin tocar código productivo ni mocks compartidos.
 - Siguiente: revisar CI de corrección y continuar con más caracterizaciones independientes.
+
+
+## GOS-DATA-102 — reintento de archivado (2026-12-02)
+- handleArchiveOldOrders copia filas a Ordenes_Archivo y luego elimina origen. Si deleteRow falla tras appendRow, el reintento copia la misma OI otra vez y genera duplicado.
+- Test nuevo: tests/gos/data102-archive-retry-duplicates-runtime.test.js; fallo inyectado una vez, verifica fuente intacta tras fallo y duplicación en reintento.
+- Test-only; sin cambios productivos/mocks compartidos. F33-SCH-14/F33-REC-01/02; solución funcional bloqueada por F-33.
+- Siguiente: obtener CI de DATA-102 y continuar con más caracterizaciones independientes mientras los runs siguen su curso.

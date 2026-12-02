@@ -2330,3 +2330,21 @@ Los runs iniciales DATA-100 (46795410731) y DATA-101 (46795566021) fallaron ante
 
 Corrección: ambos tests invocan ahora la acción pública generateBackup mediante doPost y parsean ContentService.getContent(), reproduciendo el punto de entrada de la aplicación. Se mantiene el harness sintético; no se modifica código productivo ni mocks compartidos. CI de corrección pendiente.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-102 — AUDITORÍA INICIAL: ARCHIVADO DUPLICADO TRAS FALLO PARCIAL (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; PRUEBA RUNTIME TEST-ONLY PREPARADA; CI PENDIENTE.
+Expediente: auditoria_reintento_archivado_GOS_DATA102_2026-12-02.md.
+
+Hallazgo H-ARCHIVE-RETRY-DUPLICATE:
+- handleArchiveOldOrders copia filas antiguas Finalizada de Ordenes a Ordenes_Archivo y después elimina las filas de origen.
+- No se observa transaction/compensación ni comprobación de duplicado antes de appendRow.
+- Si deleteRow falla tras copiar, el origen permanece. El reintento vuelve a copiar y después borra el origen, dejando duplicada la OI en el archivo.
+- Ordenes_Archivo se crea sin encabezados cuando no existe.
+
+Alcance DATA-102: test runtime aislado con una OI sintética de 60 días, deleteRow falla una vez, se reintenta y se comprueba duplicado. Solo test y documentación; no modificar handlers, esquema, mocks compartidos ni datos reales.
+
+Relación: F33-SCH-14 y F33-REC-01/02. Contrato de ID/clave, headers, cardinalidad, retención y reversión no aprobado. No implementar corrección productiva antes de liberar F-33. Gate 0/Beta bloqueados.
+================================================================================

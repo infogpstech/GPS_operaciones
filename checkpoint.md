@@ -1211,3 +1211,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Respaldos Git: test100 b15f75f7d9dd941047a41203b0dd6aca51bd9a3c; test101 f432c5e23329ef484bb0fa988a4734fa560f203d; expediente100 eaf6caa39a9c095d156cd0b6366faa0a220260fe; expediente101 fbfad3c7994b74b518961c5afc45072034ffdf55; Auditoria.txt 833215962b417a742ff1909e61522b4891d2e9aa; tareas_pendientes.txt 1b378bc9238d44c5518b712b1f2ddc0a7ec5ca01; ChangesLogs.txt 2b4717b8397504ba328fcc3c9e653d37089a87d0; contexto_personal_GOS.md 989704fe77a2855ad0c627f7f51a4e9d44873830; checkpoint.md a8ddffdce7c2f1fe0266bf1fa926db5c9524184e.
 - Ambos tests actualizados para invocar generateBackup por doPost, sin cambios productivos/mocks. CI de corrección pendiente.
 - Siguiente: inspeccionar nuevos runs y continuar la siguiente caracterización independiente.
+
+
+## GOS-DATA-102 — checkpoint (2026-12-02)
+- HEAD de partida: dba76e8741fe25df706b450d13c1e74160f3f3bc; tree 9b5db591b3918b1bd8b0d6473b2a97fe60608aa4; main intacta.
+- DATA-98 CI PASS 178/178. DATA-99 workflow concurrency CI PASS. DATA-100/101 primeros runs fallaron por acceso incorrecto a BackupManager const en VM; corrección ya publicada en dba76e8741fe25df706b450d13c1e74160f3f3bc (invocación doPost); CI corregido pendiente.
+- Respaldos Git: Auditoria.txt d925db1297b7f5891fc2b18d3d3089536b92e675; tareas_pendientes.txt f19d3122ec2022fc6cdec1a7255449d421beeeab; ChangesLogs.txt 52a6a656f64828ca1c3a9edc2ecdf053bc513c9f; contexto_personal_GOS.md d53fe16447f1391a217e2d423db8aa095d646161; checkpoint.md 158a4d1e9bae3d034e2c12ae104ff9100c55c23a; matriz F-33 638429a791dd479af4e31197b14d4f8b6a2928a8.
+- DATA-102: auditoría y prueba runtime test-only añadidas para fallo parcial de archivado y duplicación al reintentar; no cambia producción.
+- Estado: CI DATA-102 pendiente; F-33-SCH-14 y F33-REC-01/02 no liberados.
+- Siguiente: revisar Actions de DATA-100/101/102; continuar con tareas test-only sin detenerse por espera.

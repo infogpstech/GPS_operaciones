@@ -4039,3 +4039,14 @@ GOS-DATA-101 — PRUEBA RUNTIME DE FALLO DEL DESTINO OFICIAL DE BACKUP (2026-12-
 - Runs iniciales 46795410731 y 46795566021 fallaron porque BackupManager es const léxica dentro del VM y no está expuesta como env.context.BackupManager.
 - Corregidos ambos tests para invocar generateBackup vía doPost y parsear la respuesta ContentService. Solo tests/expedientes/registros; sin cambios productivos/mocks compartidos.
 - Próximo: verificar CI de los commits corregidos; continuar tareas independientes mientras se ejecutan.
+
+
+================================================================================
+GOS-DATA-102 — PRUEBA RUNTIME DE REINTENTO DE ARCHIVADO (2026-12-02)
+================================================================================
+- Expediente: auditoria_reintento_archivado_GOS_DATA102_2026-12-02.md.
+- Hallazgo: handleArchiveOldOrders copia en Ordenes_Archivo y luego elimina Ordenes sin idempotency key; si deleteRow falla, el reintento vuelve a copiar y duplica la OI.
+- Test: tests/gos/data102-archive-retry-duplicates-runtime.test.js. OI sintética >30 días; deleteRow falla una vez; primer intento conserva origen y copia; segundo intento borra origen pero deja dos copias idénticas.
+- Solo harness/documentación; sin cambios productivos/mocks compartidos ni Drive real. Relación F33-SCH-14/F33-REC-01/02.
+- Estado: PRUEBA PREPARADA; CI PENDIENTE. No aprobar política de archivado ni modificar producción sin contrato F-33.
+================================================================================

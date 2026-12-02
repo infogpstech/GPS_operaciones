@@ -148,3 +148,8 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## Evidencia de caracterización — DATA-101 (2026-12-02)
 - F33-BKP-03 / F33-DRV-03 / F33-DRV-05: test `tests/gos/data101-backup-destination-failure-runtime.test.js` preparado para simular inaccesibilidad del destino oficial. Verifica error explícito, sin fallback ni carpeta alternativa, y registro de diagnóstico.
 - Estado: caracterización pendiente de CI; no acredita permisos ni despliegue real. Beta continúa bloqueada.
+
+
+## Evidencia de caracterización — DATA-102 (2026-12-02)
+- F33-SCH-14 / F33-REC-01/02: `tests/gos/data102-archive-retry-duplicates-runtime.test.js` preparado para fallo entre copia y eliminación de una OI. El reintento vuelve a copiar y deja duplicado en Ordenes_Archivo.
+- Estado: caracterización pendiente de CI; no valida esquema, ID propio, idempotencia ni restauración; F-33 sigue bloqueado.
