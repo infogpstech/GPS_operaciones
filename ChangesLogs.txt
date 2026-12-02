@@ -782,3 +782,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — GOS-DATA-106 prueba de granularidad de Estadisticas
 - Añadida caracterización runtime: dos mediciones de distintas zonas/servicios se agregan por clave de cuatro campos y conservan los atributos del primer registro.
 - Solo test nuevo y expediente; sin cambios productivos/mocks compartidos. CI pendiente.
+
+
+[2026-12-02] — GOS-DATA-107 prueba de eventos Auditoria/Logs
+- Añadida caracterización runtime de ausencia de ID de evento y actor fijo SISTEMA en logToSheet.
+- Solo test nuevo y expediente; sin cambios productivos/mocks compartidos ni datos reales. CI pendiente.

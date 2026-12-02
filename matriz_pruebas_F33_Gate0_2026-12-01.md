@@ -173,3 +173,8 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 ## Evidencia de caracterización — DATA-106 (2026-12-02)
 - Prueba `tests/gos/data106-statistics-key-omits-zone-service-runtime.test.js`: dos mediciones con igual Marca/Modelo/Técnico/Tipo Trabajo y Zona/Servicio distintos se consolidan en una fila; promedio 75 y atributos de primera fila retenidos.
 - Estado: caracterización pendiente de CI; no define la granularidad aprobada ni cambia el esquema.
+
+
+## Evidencia de caracterización — DATA-107 (2026-12-02)
+- F33-SCH-11: `tests/gos/data107-audit-log-event-id-runtime.test.js` verifica que Auditoria/Logs se inicializan sin ID de evento y que logToSheet usa el actor fijo SISTEMA.
+- Estado: caracterización pendiente de CI; no define identidad de actor ni política de retención. No introduce autorización de servidor.

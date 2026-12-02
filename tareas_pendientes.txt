@@ -4099,3 +4099,14 @@ GOS-DATA-106 — PRUEBA RUNTIME DE CLAVE DE ESTADÍSTICAS INCOMPLETA (2026-12-02
 - Solo harness/documentación; sin cambios productivos/mocks compartidos/datos reales.
 - Estado: PRUEBA PREPARADA; CI PENDIENTE. Granularidad y clave compuesta pendientes de contrato.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-107 — PRUEBA RUNTIME DE AUDITORIA/LOGS SIN ID DE EVENTO (2026-12-02)
+================================================================================
+- Expediente: auditoria_eventos_auditoria_logs_GOS_DATA107_2026-12-02.md.
+- Hallazgo: Auditoria/Logs tienen seis columnas sin ID; logToSheet usa actor fijo SISTEMA y appendRow.
+- Test: tests/gos/data107-audit-log-event-id-runtime.test.js. initializeSystem y logging sintético; verifica headers sin ID, actor SISTEMA y contenido.
+- Solo harness/documentación; sin cambios productivos/mocks compartidos/datos reales. Relación F33-SCH-11.
+- Estado: PRUEBA PREPARADA; CI PENDIENTE. Contrato de identidad/owner/retención sigue pendiente.
+================================================================================

@@ -2424,3 +2424,20 @@ Prueba DATA-106: insertar dos mediciones sintéticas con las mismas cuatro clave
 
 Criterios: CI SUCCESS y Code Review. La decisión de granularidad de estadísticas/clave compuesta requiere contrato; no se implementa aquí. Gate 0/F-33 sigue bloqueado.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-107 — AUDITORÍA INICIAL: AUDITORIA/LOGS SIN ID DE EVENTO (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; PRUEBA RUNTIME TEST-ONLY PREPARADA; CI PENDIENTE.
+Expediente: auditoria_eventos_auditoria_logs_GOS_DATA107_2026-12-02.md.
+
+Hallazgo H-AUDIT-LOG-NO-EVENT-ID:
+- initializeSystem declara Auditoria y Logs con seis columnas y sin ID propio.
+- logToSheet agrega filas con appendRow; el actor se fija como SISTEMA, sin contexto del usuario.
+- La ausencia de ID impide una referencia estable al evento; el actor fijo limita atribución. No se propone RBAC/validación de servidor ni identidad no confiable.
+
+Prueba DATA-107: inicializar el mock y registrar un evento Auditoria y otro Logs; comprobar headers sin ID, actor SISTEMA y contenido sintético. Solo test/documentación; sin cambios productivos/mocks compartidos ni datos reales.
+
+Relación: F33-SCH-11 y contrato de eventos/auditoría. La identidad, owner, privacidad y retención requieren definición F-33. Gate 0/Beta bloqueados.
+================================================================================

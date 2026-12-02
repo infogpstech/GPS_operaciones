@@ -849,3 +849,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test nuevo: tests/gos/data106-statistics-key-omits-zone-service-runtime.test.js; dos mediciones 60/90 min, misma clave cuatro campos y Zona/Servicio diferentes.
 - Solo test/documentación; no se cambia el motor. Contrato de granularidad pendiente.
 - Siguiente: verificar DATA-104/105/106 en Actions y continuar con el siguiente hallazgo de datos.
+
+
+## GOS-DATA-107 — eventos Auditoria/Logs (2026-12-02)
+- initializeSystem declara seis columnas en Auditoria/Logs sin ID. logToSheet añade filas con actor fijo SISTEMA.
+- Test nuevo: tests/gos/data107-audit-log-event-id-runtime.test.js; inicializa mocks y verifica headers, actor y contenido.
+- Test-only; no añadir auth/RBAC servidor. Contrato de ID, actor, owner, privacidad y retención pendiente F-33.
+- Siguiente: comprobar CI DATA-107 y seguir con más caracterizaciones de eventos.
