@@ -3502,3 +3502,27 @@ GOS-DATA-135 — CIERRE DEFINITIVO R10 (2026-12-02)
 - Lectura documental: Instrucciones.md, README.MD, Instrucciones.txt, arquitectura_estructura_GOS.md, pruebas_beta.md, plan_migracion_usuarios revisados completos; checkpoint.md y plan_de_trabajo_gos.md revisados por tramos completos; tareas_pendientes.txt, Auditoria.txt y ChangesLogs.txt revisados por secciones/índices, no se declara lectura íntegra de estos tres.
 - Siguiente: continuar con pruebas de compatibilidad F-33, comenzando por rotación de viajes especiales (Tecnicos/Historial_Viajes_Especiales); completar después la lectura documental integral pendiente.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-136 — ROTACIÓN DE VIAJES ESPECIALES CON HEADERS REORDENADOS (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; PRUEBA RUNTIME TEST-ONLY PREPARADA; CI PENDIENTE.
+Alcance: F33-COMP-04, compatibilidad de Tecnicos e Historial_Viajes_Especiales.
+Hallazgo de cobertura:
+- handleGetSpecialTravelHistory lee Tecnicos por getHeaderMap (Nombre/Sector) y delega en getNextRotationTechnician.
+- getNextRotationTechnician lee Historial_Viajes_Especiales por getHeaderMap (Técnico/Tipo Viaje/Fecha).
+- DATA-77 solo caracterizó el efecto de creación de hojas faltantes; DATA-118 cubre listado/reasignación de Tecnicos, pero no el cálculo de rotación con ambas hojas reordenadas.
+Prueba propuesta:
+- Canónico: dos técnicos en Norte, un viaje en moto para Ana y uno largo para Beto; verifica lastAssigned, counts y nextEligible.
+- Reordenado: Tecnicos [Estado, Nombre, Sector] y Historial_Viajes_Especiales [Tipo Viaje, Técnico, Fecha, OrdenID, Destino, ID]; resultados deben ser idénticos.
+- FakeSpreadsheet GOS local; sin producción, mocks compartidos, datos reales ni despliegues.
+Respaldos íntegros previos:
+- Auditoria.txt: da9492c7c8c81b2530646ef8ae1968a747e6d812
+- ChangesLogs.txt: 8784223a60321da4b289b03c521bd240a37647be
+- checkpoint.md: 7ace31d2737c0817dd84996ce2810dcacd08a24f
+- contexto_personal_GOS.md: abb44d4fe117aef7f953f41b27c735fc00bf43f6
+- matriz_pruebas_F33_Gate0_2026-12-01.md: 3eae6b9797ebab6e76c1708d7f66364d1784830c
+- tareas_pendientes.txt: 61958bf767b1aaf78ae6e91ba779c47c20bc7832
+Expediente y test DATA-136 nuevos.
+================================================================================

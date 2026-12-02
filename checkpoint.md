@@ -1735,3 +1735,13 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - main: be1d051e85f2eb296171e88a5b08a6b9144b5dec, sin cambios; GitHub reporta protected=false para main/v1_work, H-90 pendiente.
 - Lectura completa: Instrucciones.md, README.MD, Instrucciones.txt, arquitectura_estructura_GOS.md, pruebas_beta.md, plan_migracion_usuarios. checkpoint.md y plan_de_trabajo_gos.md revisados por tramos completos. tareas_pendientes, Auditoria y ChangesLogs revisados por secciones/índices, lectura integral todavía pendiente.
 - Próximo: DATA-136 caracterización positiva de rotación de viajes especiales con encabezados reordenados; después completar lectura integral pendiente. Gate 0/F-33/Beta no se libera.
+
+
+## GOS-DATA-136 — checkpoint inicial (2026-12-02)
+- HEAD base: 9c25de2dd13e951254a8bb587fe1998d4bb3a298; tree f208a62a74d3750511d2fb21c0b09feb28d30248; main: be1d051e85f2eb296171e88a5b08a6b9144b5dec. Solo v1_work.
+- DATA-136 cubre handleGetSpecialTravelHistory/getNextRotationTechnician con ambas hojas canónicas/reordenadas.
+- DATA-77 cubre creación de hojas ausentes; DATA-118 cubre listing/reassignment; no había test positivo de rotación con ambos headers reordenados.
+- Fixture: Ana/Beto en Norte; Ana viaje moto, Beto viaje largo; espera nextEligible opuesto, lastAssigned correcto y conteos 1/0.
+- Respaldos: Auditoria.txt=da9492c7c8c81b2530646ef8ae1968a747e6d812; ChangesLogs.txt=8784223a60321da4b289b03c521bd240a37647be; checkpoint.md=7ace31d2737c0817dd84996ce2810dcacd08a24f; contexto_personal_GOS.md=abb44d4fe117aef7f953f41b27c735fc00bf43f6; matriz_pruebas_F33_Gate0_2026-12-01.md=3eae6b9797ebab6e76c1708d7f66364d1784830c; tareas_pendientes.txt=61958bf767b1aaf78ae6e91ba779c47c20bc7832.
+- Solo test/documentación; sin producción/mocks compartidos. CI pendiente.
+- Próximo: ejecutar CI, Code Review y comparar diff; continuar inventario F-33.

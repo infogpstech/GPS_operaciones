@@ -4706,3 +4706,14 @@ GOS-DATA-135 — CERRADA DEFINITIVAMENTE (2026-12-02)
 - GOS-RV-040 resuelto; GOS-RV-045/H-101 pendiente; Gate 0/F-33 y Beta bloqueados.
 - GOS-UI-SEC-01 sigue reservada para la última etapa.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-136 — PRUEBA POSITIVA DE ROTACIÓN DE VIAJES ESPECIALES CON HEADERS REORDENADOS (2026-12-02)
+================================================================================
+- Expediente: auditoria_special_travel_rotation_header_GOS_DATA136_2026-12-02.md.
+- handleGetSpecialTravelHistory/getNextRotationTechnician usan getHeaderMap para Tecnicos y Historial_Viajes_Especiales.
+- DATA-77 solo cubre hojas ausentes; DATA-118 cubre listado/reasignación, no la rotación con ambos esquemas reordenados.
+- Test: tests/gos/data136-special-travel-rotation-header-reorder-runtime.test.js. Compara nextEligible, lastAssigned y counts en layout canónico/reordenado.
+- Solo FakeSpreadsheet; CI pendiente, sin producción/mocks compartidos/recursos reales.
+================================================================================

@@ -1221,3 +1221,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Política de seguridad simple y Drive oficial GOS reconciliados en documentos.
 - GOS-RV-040 resuelto; GOS-RV-045/H-101 pendientes; UI-SEC-01 reservada última etapa.
 - Siguiente: DATA-136 rotación de viajes especiales; continuar lectura integral de tareas/auditoría/changelog.
+
+
+## GOS-DATA-136 — rotación de viajes especiales (2026-12-02)
+- Test positivo preparado para handleGetSpecialTravelHistory con Tecnicos e Historial_Viajes_Especiales reordenados.
+- Verifica lastAssigned, nextEligible y counts iguales al layout canónico.
+- DATA-77 cubre hojas ausentes; DATA-118 lista/reasigna técnicos. CI pendiente.

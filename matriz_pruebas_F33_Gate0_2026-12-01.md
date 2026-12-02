@@ -455,3 +455,8 @@ F33-AUTH-03 se reemplaza por hash sencillo SHA-256, sin contraseñas en claro; l
 - CI 46879865308 SUCCESS 218/218; Pages 46879863473 SUCCESS.
 - Política simple: frontend roles/visibilidad, sin sesiones/RBAC backend; Drive oficial GOS permitido, CATALOG read-only.
 - GOS-RV-040 resuelto; GOS-RV-045/H-101 pendientes.
+
+
+## Evidencia de compatibilidad — DATA-136 (2026-12-02)
+- F33-COMP-04: getNextRotationTechnician/handleGetSpecialTravelHistory resuelven Tecnicos.Nombre/Sector y HVE.Técnico/Tipo Viaje/Fecha por encabezados.
+- Test positivo canónico/reordenado pendiente CI.
