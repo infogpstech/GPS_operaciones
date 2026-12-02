@@ -1296,3 +1296,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## GOS-DATA-140 — continuidad
 - H-140-01: handleAutoAssignTechnical crea LastTechnicianIndex mediante appendRow posicional y luego actualiza por header-map; con Configuracion reordenada deja la fila inválida.
 - Siguiente: test mock canónico/reordenado para asignación local; no tocar producción ni mocks compartidos.
+
+
+## GOS-DATA-140 — prueba preparada
+- Test de asignación local con LastTechnicianIndex ausente. El técnico asignado es Beto en ambos layouts, pero Configuracion reordenada deja el contador malformado.
+- CI pendiente; sin producción ni mocks compartidos.

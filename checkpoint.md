@@ -1867,3 +1867,11 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Auditoría: auditoria_last_technician_index_header_GOS_DATA140_2026-12-02.md. Fuente gos-core.js blob 449a04adc4856778168fab3ad1b6830be3473185.
 - Respaldos: Auditoria.txt 28d720682362b1483d46a467c08e7d7e112856c0; ChangesLogs.txt 9ed115040810da0266b0690985ce223649e91f21; checkpoint.md 653a1ce3a6a3a871565a10dc5779b955af9f3750; contexto_personal_GOS.md 52be4673b6b66bbcb3e9cb92a4a356c92c442110; tareas_pendientes.txt e8bc3c0858372bf236b64b87a2b0060fcd613825.
 - Estado: auditoría completada; test runtime test-only pendiente. Sin producción/mocks compartidos; Gate 0/F-33/Beta bloqueados.
+
+
+## GOS-DATA-140 — prueba preparada (2026-12-02)
+- Test: tests/gos/data140-last-technician-index-header-reorder-runtime.test.js.
+- Ambos layouts asignan Beto a la orden local. Canónico persiste LastTechnicianIndex con Valor=1; reordenado deja Clave=0 y Estado=LastTechnicianIndex por appendRow posicional y update en la columna física Valor.
+- Solo test/documentación; sin producción/mocks compartidos. CI pendiente.
+- Respaldos y auditoría inicial en commit 0082be02902f0c5c3f295407544a52d04666303d.
+- Próximo: CI, comparación y Code Review; no liberar F-33/Gate 0/Beta.

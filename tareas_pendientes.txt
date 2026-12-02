@@ -4845,3 +4845,12 @@ GOS-DATA-140 — PRUEBA LASTTECHNICIANINDEX CON HEADERS REORDENADOS (2026-12-02)
 - Restricciones: test-only; sin producción/mocks compartidos ni recursos reales. Gate 0/F-33/Beta bloqueados.
 - Estado: AUDITORÍA COMPLETADA; TEST PENDIENTE.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-140 — PRUEBA RUNTIME PREPARADA (2026-12-02)
+================================================================================
+- Test: tests/gos/data140-last-technician-index-header-reorder-runtime.test.js.
+- Canónico persiste LastTechnicianIndex/Valor=1. Reordenado asigna Beto, pero deja Clave=0 y Estado=LastTechnicianIndex; contador inválido.
+- Test-only; CI pendiente, sin producción/mocks compartidos.
+================================================================================

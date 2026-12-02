@@ -41,3 +41,7 @@ handleAutoAssignTechnical → getHeaderMap(Configuracion) → búsqueda LastTech
 - services/gos/gos-core.js: 449a04adc4856778168fab3ad1b6830be3473185
 
 **Dictamen:** auditoría inicial; sin implementación. Gate 0/F-33/Beta permanecen bloqueados.
+
+## 6. Prueba preparada
+
+Se añadió tests/gos/data140-last-technician-index-header-reorder-runtime.test.js. Compara asignación local canónica/reordenada y verifica los valores semánticos de LastTechnicianIndex. El test aísla el flujo con FakeSpreadsheet; CI pendiente.

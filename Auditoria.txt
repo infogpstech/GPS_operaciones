@@ -3660,3 +3660,12 @@ GOS-DATA-140 — AUDITORÍA INICIAL: LASTTECHNICIANINDEX REORDENADO (2026-12-02)
 - Respaldos: checkpoint 653a1ce3a6a3a871565a10dc5779b955af9f3750; tareas e8bc3c0858372bf236b64b87a2b0060fcd613825; código 449a04adc4856778168fab3ad1b6830be3473185.
 - Estado: auditoría inicial; test pendiente. Gate 0/F-33/Beta bloqueados.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-140 — PRUEBA RUNTIME PREPARADA (2026-12-02)
+================================================================================
+- Test: tests/gos/data140-last-technician-index-header-reorder-runtime.test.js.
+- Ambos layouts asignan Beto a la orden local. Canónico persiste Clave=LastTechnicianIndex/Valor=1; reordenado caracteriza la fila malformada: Clave=0, Valor=1, Estado=LastTechnicianIndex.
+- FakeSpreadsheet; test-only, sin producción/mocks compartidos. CI pendiente.
+================================================================================

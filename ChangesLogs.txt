@@ -1164,3 +1164,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 [2026-12-02] — Inicio GOS-DATA-140
 - Auditoría de LastTechnicianIndex en handleAutoAssignTechnical: appendRow fijo al crear el contador y actualización por índice derivado del header-map.
 - Se prepara caracterización canónica/reordenada; sin cambios productivos.
+
+
+[2026-12-02] — GOS-DATA-140 prueba runtime
+- Añadido test de handleAutoAssignTechnical para LastTechnicianIndex ausente en Configuracion canónica/reordenada.
+- La asignación continúa seleccionando Beto, pero la fila del contador queda semánticamente inválida en el layout reordenado.
+- CI pendiente; sin cambios productivos ni mocks compartidos.
