@@ -2177,3 +2177,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Revisión de consumidores directos: getUserRole/handleGetUsersList (DATA-120), handleUpdateUser (DATA-123), handleDeleteUser/handleVerifyPassword (DATA-124), handleCreateUser (DATA-125), handleChangePassword (DATA-126). getOvertimeReport usa getUserRole (DATA-93/94; helper caracterizado en DATA-120).
 - CI históricos confirmados en matriz: 199/199, 202/202, 203/203, 204/204 y 205/205 SUCCESS, respectivamente.
 - Dictamen: caracterización directa completada en harness; F33-COMP-01 global sigue PARCIAL/BLOQUEADO por H-101. No tocar Users externo ni migrar cuentas.
+
+
+## DATA-155 — tarea registrada (2026-12-02)
+- tareas_pendientes.txt incorpora la caracterización de consumidores Users y su dictamen parcial por H-101.
+- Commit: 96626bdebedb0bcfe0cd97c2a311ecb91af6dd36.
