@@ -33,3 +33,11 @@ Verificar liberación de ScriptLock en ambos casos.
 - Administrador sintético: obtiene Técnicos A+B en sectores distintos y ambos quedan en Reporte_Horas_Extras.
 - Técnico sintético: recibe error de permisos; no se crean Ordenes, Historial_Estados ni Reporte_Horas_Extras.
 - En ambos casos ScriptLock se libera. Users solo sintético en harness. CI pendiente.
+
+
+## Resultado runtime y cierre — DATA-93 (2026-12-02)
+- Test: tests/gos/data93-overtime-report-admin-global-and-role-denial-runtime.test.js.
+- Caso Administrador: getOvertimeReport devuelve técnicos A+B de sectores distintos y los persiste. Caso Técnico: error de permisos antes de crear/leer Ordenes, Historial_Estados o Reporte_Horas_Extras.
+- CI 46776748811 SUCCESS: 172/172 PASS; casos 83 y 84 PASS. Pages 46776747688 SUCCESS.
+- Code Review aprobado. Users solo sintético en harness; sin cambios productivos/mocks ni acceso a GPSpedia real.
+**Estado: CARACTERIZADA Y VALIDADA EN HARNESS; POLÍTICA DE ROLES NO MODIFICADA.**

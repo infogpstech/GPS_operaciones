@@ -1,0 +1,27 @@
+# Auditoría GOS-DATA-94 — error de persistencia absorbido en getOvertimeReport (2026-12-02)
+
+## 1. Objetivo
+Verificar si un fallo al guardar Reporte_Horas_Extras se propaga al cliente o queda absorbido mientras el handler devuelve success con el cálculo en memoria.
+
+## 2. Evidencia estática
+- handleGetOvertimeReport calcula reportList antes de persistir.
+- La escritura en Reporte_Horas_Extras está dentro de try/catch.
+- El catch solo ejecuta console.error y no modifica un indicador de error.
+- El handler devuelve success con reportList después del catch, aunque appendRow no haya persistido los datos.
+
+## 3. Diseño de prueba
+Preparar Users externo sintético con rol administrador y datos de Ordenes/Historial_Estados que generen horas extras. Crear Reporte_Horas_Extras con encabezados y sustituir appendRow en esa instancia FakeSheet por una función que lance Error sintético. Ejecutar getOvertimeReport. Verificar status success y reportList calculado, ausencia de filas persistidas, log console.error y liberación de ScriptLock.
+
+## 4. Restricciones
+- Inyectar el fallo solo en la instancia FakeSheet local del test.
+- No modificar mocks compartidos, handlers ni política de roles.
+- Users solo sintético; sin acceso a GPSpedia real, Sheets/Drive reales ni Beta.
+- Gate 0/F-33 permanece bloqueado.
+
+## 5. Criterios de aceptación
+- appendRow falla de forma reproducible.
+- Respuesta success/data, ausencia de persistencia y log de error verificados.
+- ScriptLock liberado.
+- CI PASS, Code Review aprobado y diff limitado a test/registros.
+
+**Estado: AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.**

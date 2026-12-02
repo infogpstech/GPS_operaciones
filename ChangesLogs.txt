@@ -679,3 +679,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 
 [2026-12-02] — GOS-DATA-93 caracterización runtime
 - Añadidos dos casos para getOvertimeReport: acceso global de administrador y denegación de técnico no autorizado sin crear hojas de negocio. Sin cambios productivos; CI pendiente.
+
+
+
+[2026-12-02] — cierre GOS-DATA-93 / inicio DATA-94
+- DATA-93 validada: CI 46776748811, 172/172 PASS; Admin global y denegación Técnico confirmados. Pages 46776747688 SUCCESS.
+- DATA-94 audita persistencia de reporte y respuesta success pese a fallo appendRow; test runtime pendiente.

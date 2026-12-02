@@ -1052,3 +1052,16 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Test: tests/gos/data93-overtime-report-admin-global-and-role-denial-runtime.test.js; dos casos independientes.
 - Assertions: Administrador recibe técnicos A+B de sectores distintos; Técnico no autorizado recibe error antes de crear Ordenes/Historial_Estados/Reporte_Horas_Extras; ambos ScriptLock liberados.
 - Users sintético en harness; solo test y registros. CI pendiente.
+
+
+## GOS-DATA-93 — cierre validado (2026-12-02)
+- Test: tests/gos/data93-overtime-report-admin-global-and-role-denial-runtime.test.js; casos 83 y 84 PASS.
+- CI 46776748811 SUCCESS: 172/172 PASS, 0 FAIL, 0 skipped. GitHub Pages 46776747688 SUCCESS.
+- Code Review aprobado; Administrador sintético obtiene ambos sectores; Técnico no autorizado recibe error antes de leer/crear hojas de negocio. Ambos ScriptLock liberados.
+- Sin cambios productivos/mocks ni acceso a GPSpedia real; Gate 0/F-33 y Beta siguen pendientes.
+
+## GOS-DATA-94 — auditoría inicial completada
+- Expediente: auditoria_getOvertimeReport_save_failure_GOS_DATA94_2026-12-02.md.
+- handleGetOvertimeReport absorbe fallos de findOrCreateSheet/appendRow en try/catch, registra console.error y devuelve success con reportList aunque no persista.
+- Siguiente: test runtime con appendRow fallando en una instancia FakeSheet aislada; comprobar respuesta success, log, ausencia de fila y ScriptLock.
+- Restricciones: solo test; sin cambios productivos/mocks ni acceso a GPSpedia real/Beta.

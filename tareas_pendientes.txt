@@ -3887,3 +3887,32 @@ Criterios: Admin ve todos los sectores; Técnico no autorizado recibe error y no
 - Test: tests/gos/data93-overtime-report-admin-global-and-role-denial-runtime.test.js.
 - Caso Administrador: respuesta/reporte incluyen técnicos de sectores A y B. Caso Técnico: error de permisos antes de crear/leer hojas GOS de negocio.
 - Ambos ScriptLock liberados; Users solo sintético en harness. Sin cambios productivos ni mocks compartidos. CI pendiente.
+
+
+================================================================================
+GOS-DATA-93 — CIERRE CI (2026-12-02)
+================================================================================
+CI 46776748811 SUCCESS: 172/172 PASS, 0 FAIL, 0 skipped. DATA-93 casos 83/84 PASS. Administrador obtiene ambos sectores; Técnico recibe error antes de crear/leer hojas GOS. Pages 46776747688 SUCCESS. Users sintético; Code Review aprobado; sin cambios productivos.
+
+
+================================================================================
+GOS-DATA-94 — AUDITORÍA INICIAL: ERROR DE PERSISTENCIA ABSORBIDO EN getOvertimeReport (2026-12-02)
+================================================================================
+Estado: AUDITORÍA COMPLETADA; TEST RUNTIME PENDIENTE.
+
+Hallazgo preliminar H-OVERTIME-REPORT-SAVE-ERROR-ABSORBED:
+- handleGetOvertimeReport calcula reportList y luego intenta persistirlo en Reporte_Horas_Extras dentro de un try/catch.
+- Si findOrCreateSheet o appendRow falla, el handler escribe el error en console.error pero no cambia el estado de la respuesta.
+- Después del catch devuelve { status: 'success', data: reportList }, por lo que el cliente puede recibir un reporte calculado aunque la persistencia no haya ocurrido.
+
+Objetivo de la prueba:
+1. Preparar Users externo sintético con rol Administrador.
+2. Preparar Ordenes/Historial_Estados para un técnico con horas extras.
+3. Crear Reporte_Horas_Extras con encabezados y sustituir appendRow solo en esa instancia de test por una función que lance error sintético.
+4. Ejecutar getOvertimeReport y verificar si devuelve success con reportList pese a que no se persiste ninguna fila.
+5. Comprobar log de error y liberación de ScriptLock.
+
+Restricciones: test-only; inyectar fallo solo sobre la instancia FakeSheet del test, sin modificar mocks compartidos ni código productivo. Users sintético; no acceder a GPSpedia real. Sin servicios reales ni Beta. Gate 0/F-33 bloqueado.
+
+Criterios: fallo appendRow reproducible; respuesta, log y ausencia de persistencia verificados; CI PASS y Code Review aprobado.
+================================================================================
