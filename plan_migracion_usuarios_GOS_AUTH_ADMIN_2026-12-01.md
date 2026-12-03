@@ -1,3 +1,5 @@
+> **AVISO NORMATIVO — SUPERSEDIDO EL 2026-12-03:** Este plan se conserva como inventario histórico. Las fases de inspección, exportación, importación, conciliación o corte desde Users GPSpedia quedan CANCELADAS. GOS tendrá usuarios/perfiles propios en GOS-Admin y credenciales propias en GOS-Auth. La única integración externa permitida es CATALOG read-only.
+
 # Plan de migración de identidad, usuarios y credenciales GOS — GOS-Auth / GOS-Admin
 
 **Fecha:** 2026-12-01  
@@ -168,3 +170,10 @@ Este addendum prevalece sobre las secciones anteriores que contradigan `Instrucc
 9. El token del portal público es un enlace de alcance limitado, no una sesión interna; sigue bajo su auditoría específica.
 
 El expediente `reconciliacion_usuarios_seguridad_simple_GOS_DATA36_2026-12-01.md` contiene el contrato actualizado.
+
+
+## DIRECTIVA VIGENTE — IDENTIDAD PROPIA GOS; USERS GPSpedia EXCLUIDO (2026-12-03)
+El usuario aclaró: «el servicio de user externo ya no debe estar, la plataforma debe de tener su propio servicio de users, lo unico que debe de utilizar de gpspedia es el catalogo».
+GOS tendrá su propio subsistema con persistencia GOS: GOS-Admin administra Usuarios, perfiles, roles, permisos y sectores; GOS-Auth administra Credenciales y autenticación. No se crea un noveno deployment GOS-Users por inferencia. La única integración externa permitida es GPSpedia/CATALOG read-only; quedan excluidos AUTH, USERS, WRITE, FEEDBACK y la hoja Users.
+La selección inicial D23=A para inspección read-only queda REVOCADA/SUPERSEDIDA. Prohibido conectar, inspeccionar, consultar, exportar, copiar, importar, sincronizar, modificar, borrar o migrar Users de GPSpedia. Las cuentas se crearán nativamente en GOS, sin migración.
+H-101/GOS-RV-045 sigue abierto como deuda de código: retirar dependencias externas y sustituirlas por contratos GOS-Admin/GOS-Auth, incluyendo consumidores indirectos como lockSlot y reportes. No tocar GPSpedia ni datos reales; probar con fixtures sintéticos. No cerrar hasta demostrar cero dependencias externas.
