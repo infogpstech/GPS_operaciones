@@ -5462,3 +5462,10 @@ GOS-DATA-169 — AUDITORÍA DE IDENTIDAD NATIVA Y H-101 (2026-12-03)
 - H-101/GOS-RV-045 sigue ABIERTO. No modificar handlers/rutas hasta tener contratos nativos y secuencia coordinada; no tocar GPSpedia ni datos reales. No desplegar.
 - DATA-170 SchemaRegistry v1 y DATA-171 bootstrap/backup permanecen bloqueadas por cierre DATA-169/Gate 0/F-33.
 ================================================================================
+
+
+ADDENDUM DATA-169 — AUDITORÍA FRONTEND DE IDENTIDAD
+- main.js tiene 20 referencias al campo escalar Sector del perfil y 10 referencias a Privilegios; tres asignaciones de Sector incluyen dos fallbacks a San Pedro Sula.
+- D25-B (múltiples sectores activos) exigiría adaptar filtros, agenda, reservas, recepción, reportes y perfil. D25-A conserva el contrato escalar, pero no autoriza mantener fallbacks silenciosos.
+- Hallazgo H-169-06: perfil sectorial escalar y fallbacks distribuidos. H-169-07: perfil consume un único Privilegios/RoleID.
+- La auditoría ampliada se añadió a auditoria_DATA169_identidad_nativa_GOS_2026-12-03.md. Sin cambios funcionales ni pruebas runtime.
