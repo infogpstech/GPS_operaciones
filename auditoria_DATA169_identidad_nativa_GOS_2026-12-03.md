@@ -149,3 +149,20 @@ La recomendación A se basa en el contrato de UI actual y el comportamiento de l
 **Hallazgo H-169-07 — Proyección de roles.** Privilegios aparece como campo escalar en el perfil y alimenta la visibilidad frontend. La propuesta de esquema mantiene un RoleID por usuario y el adaptador devuelve el nombre de rol como Privilegios. No se observó una necesidad actual de múltiples roles por usuario.
 
 Esta ampliación no cambia la recomendación D25-A; la decisión sigue pendiente. La evidencia estática no demuestra el comportamiento de deployments ni autoriza cambios de código.
+
+
+## 8. Resolución D25 por el usuario — asignaciones temporales configurables (2026-12-03)
+
+La decisión del usuario reemplaza las opciones anteriores A/B/C. Cada técnico conserva un sector base permanente y puede recibir una asignación temporal configurable a otra división por ausencia/baja de personal u otra necesidad operativa.
+
+Modelo funcional aprobado:
+- GOS-Admin registra sector destino, fecha de inicio, fecha de fin y motivo.
+- Se admiten asignaciones futuras y se conserva historial.
+- El sector efectivo es el destino de la asignación temporal mientras esté vigente; al finalizar o cerrarse anticipadamente, vuelve al sector base sin modificarlo.
+- No se permiten períodos superpuestos por usuario ni dos sectores temporales efectivos a la vez.
+- El cierre anticipado registra fecha/hora y motivo.
+- Si falta sector base o existe conflicto, se informa; no se usa fallback.
+- El campo Sector del frontend sigue representando el sector efectivo; se agregan sector base y datos de vigencia.
+- Owner GOS-Admin; no se crea deployment adicional ni se añade RBAC backend.
+
+**Impacto en el diseño:** la propuesta de solo Usuarios_Sectores es insuficiente. Se requiere SectorBaseID en Usuarios y una entidad Asignaciones_Temporales_Sector con ID estable, UsuarioID, SectorDestinoID, FechaInicio, FechaFin, Estado, Motivo y metadatos de cierre. La regla de no solapamiento debe validarse con pruebas sintéticas. El esquema sigue BORRADOR hasta DATA-170/revisión.
