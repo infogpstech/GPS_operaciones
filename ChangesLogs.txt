@@ -1447,3 +1447,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 
 [2026-12-03] DIRECTIVA DEL USUARIO — USERS NATIVO GOS
 El usuario aclaró que Users externo no debe utilizarse, que GOS debe tener sus propios usuarios y que de GPSpedia solo se utilizará CATALOG. Se revoca/supersede la selección anterior D23=A de inspección read-only. No conectar, inspeccionar, consultar, exportar, copiar, importar, sincronizar, modificar, borrar ni migrar Users GPSpedia. GOS-Admin administra Usuarios/perfiles/roles/permisos/sectores; GOS-Auth administra Credenciales/autenticación, con persistencia GOS. CATALOG read-only es la única integración externa permitida; no AUTH/USERS/WRITE/FEEDBACK. H-101/GOS-RV-045 sigue abierto para retirar dependencias heredadas y validar contratos nativos con fixtures sintéticos. No tocar GPSpedia ni datos reales.
+
+ 
+ 
+[2026-12-03] — GOS-DATA-169, auditoría de identidad nativa
+- Auditoría estática confirma dependencias externas Users en GOS-CORE y login frontend en AUTH.
+- Identificados consumidores indirectos: getUserRole en reportes; fuente auxiliar Usuarios en lockSlot; Usuarios_Sectores sin ID, duplicados, seeds demostrativos y fallbacks de sector.
+- SchemaRegistry recibe addendum candidato para Usuarios/GOS-Admin, Credenciales/GOS-Auth y Usuarios_Sectores/GOS-Admin; no aprobado.
+- Se agrega D25 para cardinalidad Usuario-Sector; recomendación un sector activo por usuario, pendiente de respuesta.
+- Sin cambios funcionales, datos reales, accesos externos ni deployments. H-101/GOS-RV-045 sigue abierto.
