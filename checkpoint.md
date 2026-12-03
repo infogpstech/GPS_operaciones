@@ -2547,3 +2547,14 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - SchemaRegistry continúa BORRADOR NO APROBADO. No se consultaron hojas reales ni se modificó esquema.
 - DATA-167 requiere aprobación explícita de ownership/límites F-33 y autorización separada para migración restringida.
 - Próximo DATA-169: cerrar cardinalidad/IDs/constraints después de la aprobación; luego SchemaRegistry v1 y pruebas mock.
+
+
+## Continuidad — DATA-169 bloqueada por aprobación F-33 (2026-12-03)
+- HEAD de v1_work antes de este registro: fcd55d307d86aea1a8694bddc2d8635c2bc0a699 (commit de contexto personal de esta sesión). main: 203f3c36b7ca41bdbab8b9001a2e2905a8ef7a40; no se realizaron escrituras en main.
+- Comparación verificada al iniciar: v1_work 1196 commits ahead / 2 behind main; merge base be1d051e85f2eb296171e88a5b08a6b9144b5dec. Divergencia de historial sin reconciliar; prohibido force-push, merge o PR hasta resolverla.
+- Protocolo de sesión: Instrucciones.md y README.MD leídos; checkpoint.md, tareas_pendientes.txt y pruebas_beta.md inspeccionados; expedientes DATA-167, DATA-168 y DATA-154 contrastados. README.md minúsculas no existe; README.MD es el archivo real.
+- DATA-168 está cerrada como auditoría estática. SchemaRegistry continúa BORRADOR NO APROBADO. DATA-169 (cardinalidad, IDs y constraints) depende expresamente de aprobación del paquete DATA-167; no se encontró aprobación explícita en los registros consultados.
+- No decidir por inferencia cardinalidades, PK/UK/FK, nullability, defaults, event IDs o relaciones. No tocar esquema/handlers/endpoints, Users externo, datos reales ni deployments mientras siga Gate 0/F-33 bloqueado. La migración de Users exige autorización separada.
+- Se actualizó contexto_personal_GOS.md en commit fcd55d307d86aea1a8694bddc2d8635c2bc0a699.
+- Resultado de esta sesión: DATA-169 queda BLOQUEADA POR APROBACIÓN, sin cambios funcionales, pruebas Beta ni despliegue. H-101/GOS-RV-045, F-33, Gate 0 y Beta continúan bloqueados.
+- Siguiente paso habilitante: aprobación explícita de ownership y límites interservicio de las secciones 3 y 4 del paquete_decisiones_aprobacion_F33_GOS_DATA167_2026-12-02.md. Después, reabrir DATA-169 y definir cardinalidades/IDs/constraints con evidencia, documentar, probar y revisar.
