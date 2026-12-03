@@ -2597,3 +2597,5 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - CATALOG read-only es la única integración externa. H-101/GOS-RV-045 permanece abierto hasta retirar call sites externos y probar contratos nativos con fixtures sintéticos.
 - DATA-169 debe definir esquema Usuarios/Credenciales/Usuarios_Sectores y relaciones con IDs estables; no diseñar flujo de importación ni inspección externa. Las cuentas se crean nativamente.
 - HEAD previo a este addendum: fae0f41f778001ef4f0ac96a0b58dd57400db2e5. main permanece intacta.
+
+- Actualización documental confirmada en diez archivos; HEAD de v1_work tras estos cambios: dbef76aa8fdda330a004157c7ba6b1b40a905a97. HEAD main verificado: 203f3c36b7ca41bdbab8b9001a2e2905a8ef7a40 (sin cambios).
