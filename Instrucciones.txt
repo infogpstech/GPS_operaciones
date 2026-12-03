@@ -548,3 +548,11 @@ c ( ) pero pasa z
 registrar este procedimiento en el procedimdiento de trabajo para que el agente no se quede bloqueado y permita al usuario tomar desicisiones de manera efectiva
 ================================================================================
 Interpretación: preparar un formulario de aprobación por decisión, con alternativas mutuamente excluyentes cuando corresponda, consecuencias técnicas/operativas, recomendación justificada y opción explícita de aplazar. Incorporar al procedimiento normativo una puerta de decisiones del usuario que permita aprobaciones parciales, registre el alcance exacto, no infiera consentimiento y mantenga avanzando las tareas independientes mientras las bloqueadas esperan respuesta.
+
+
+================================================================================
+RESPUESTA DEL USUARIO — APROBACIÓN DATA-167 (2026-12-03)
+================================================================================
+«a todas selecciono la respuesta que recomiendas»
+Interpretación registrada: opción A en cada decisión D01-D24 del formulario. D23 queda estrictamente limitada a inspección read-only de Users externo; no se autoriza exportar, copiar, modificar, migrar, escribir ni borrar. D24 aprueba propuestas A de D01-D22 para documentación/diseño, no migración, despliegues, escrituras productivas ni cierre de Gate 0/F-33/Beta. DATA-169 queda habilitada para resolver cardinalidades, IDs y constraints con evidencia propia.
+================================================================================

@@ -1600,3 +1600,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Formulario persistente formulario_aprobacion_GOS_DATA167.md: D01-D11 ownership; D12-D20 límites; D21-D22 F-44; D23 Users autorización separada; D24 alcance general.
 - Las respuestas todavía no se han recibido. No inferir aprobación ni marcar Gate 0/F-33/Beta liberados. DATA-169 sigue bloqueada para cardinalidad/IDs hasta aprobación de ownership.
 - No se tocó código, SchemaRegistry, datos reales, Users externo ni deployments.
+
+
+## DATA-167 — aprobación del usuario (2026-12-03)
+- Usuario seleccionó opción A para D01-D24. Ownership D01-D11 y límites D12-D20 aprobados para diseño/documentación; F-44 D21-D22 aprobado dentro del alcance definido.
+- D23 autoriza exclusivamente inspección restringida read-only de Users externo. No autoriza exportar/copiar/modificar/migrar/escribir/borrar. No se accedió a datos reales.
+- D24 aprueba propuestas A de D01-D22 para documentación/diseño, no despliegues, migración ni escrituras productivas. Gate 0/F-33/Beta no se cierran automáticamente.
+- DATA-169 habilitada: investigar cardinalidades, IDs y constraints con evidencia propia; la aprobación de ownership no resuelve por sí sola esas decisiones.

@@ -4172,3 +4172,14 @@ GOS-DATA-169 / PROCEDIMIENTO DE DECISIONES DEL USUARIO — AUDITORÍA (2026-12-0
 - Riesgos: opciones alternativas deben presentarse como deliberación, no como decisiones previamente aprobadas; aprobación de ownership no implica autorización de migración ni liberación de Gate 0/F-33/Beta.
 - Verificación: revisar consistencia normativa, claridad de consecuencias, estados pendientes y referencias; confirmar que todas las escrituras se limitan a v1_work.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-169 — REGISTRO Y AUDITORÍA DE APROBACIÓN (2026-12-03)
+================================================================================
+Evidencia de autorización: respuesta explícita del usuario en esta conversación: «a todas selecciono la respuesta que recomiendas».
+Interpretación: opción A para cada decisión D01-D24 del formulario.
+Resultado: D01-D11 ownership aprobado; D12-D20 límites interservicio aprobados; D21-D22 F-44 aprobado; D23 inspección Users externo solo read-only autorizada con límites; D24 propuestas A de D01-D22 aprobadas para diseño/documentación.
+Restricciones conservadas: D23 no autoriza exportación, copia, escritura, modificación, borrado o migración. No se accedió a Users externo ni a datos reales. D24 no autoriza deployments, escrituras productivas, migración ni cierre automático de Gate 0/F-33/Beta.
+DATA-169 queda habilitada para resolver cardinalidades/IDs/constraints con evidencia; ownership aprobado no determina automáticamente PK/FK/cardinalidad. Próxima auditoría: revisar relaciones OI-OT, recepción-OI/OT, Usuario-Sector, Roles-Permisos, Técnico-Sector y claves/eventos, contrastando todos los consumidores y pruebas sintéticas.
+================================================================================

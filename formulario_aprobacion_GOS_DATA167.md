@@ -3,7 +3,7 @@
 **Fecha:** 2026-12-03  
 **Repositorio:** infogpstech/GPS_operaciones  
 **Rama de trabajo:** v1_work  
-**Estado:** PENDIENTE DE RESPUESTA DEL USUARIO
+**Estado:** RESPUESTA RECIBIDA — D01-D24 opción A; alcance sensible D23 limitado a read-only
 
 ## Instrucciones para responder
 - Marca una sola opción por decisión (A, B o C), salvo las condiciones de seguridad de D23 que son controles acumulativos.
@@ -156,3 +156,20 @@ Escribe aquí cambios, condiciones o alternativas por ID. Una opción no contemp
 - Tareas habilitadas:
 - Tareas que permanecen bloqueadas:
 - Commit de registro:
+
+
+## Registro de respuesta del usuario — 2026-12-03
+
+**Respuesta recibida:** «a todas selecciono la respuesta que recomiendas».
+
+**Interpretación inequívoca:** el usuario selecciona la opción A en todas las decisiones D01-D24. La selección se registra como aprobación expresa de las propuestas A enumeradas en el formulario, no como autorización ilimitada.
+
+- D01-D11: APROBADAS — ownership propuesto para los ocho servicios según DATA-167.
+- D12-D20: APROBADAS — límites interservicio, bootstrap por propietario, comandos Reception→Orders, separación metadata/binarios, backup por exports de owners, configuración local Files y contratos Auth/Admin/Orders/CATALOG.
+- D21-D22: APROBADAS — F-44: token QR aleatorio/no predecible generado por servidor y limitado a una orden/campos autorizados. H-166-01 sigue pendiente de corrección y pruebas.
+- D23: APROBADA CON ALCANCE LIMITADO — inspección restringida de Users externo exclusivamente read-only para estudiar estructura. No autoriza exportar, copiar, modificar, migrar, escribir ni borrar datos. La ejecución de cualquier acceso real queda condicionada a disponer de entorno y conexión restringidos verificables; no se accedió a datos en este registro.
+- D24: APROBADA — propuestas A de D01-D22, habilitando actualización documental y avance de diseño dentro de ese alcance. No libera Gate 0/F-33/Beta ni autoriza despliegues, escrituras productivas, migración ni operaciones destructivas.
+
+**Responsable:** usuario del proyecto, mediante respuesta explícita en esta conversación. **Fecha:** 2026-12-03.
+
+**Siguiente actividad habilitada:** reabrir DATA-169 para resolver con evidencia las cardinalidades, IDs, PK/UK/FK, tipos, nullability, defaults e idempotencia pendientes. La aprobación de ownership no predetermina esas decisiones de esquema; cada decisión que no tenga evidencia suficiente se mantendrá pendiente y se presentará al usuario.

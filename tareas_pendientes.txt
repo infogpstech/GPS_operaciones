@@ -5400,3 +5400,17 @@ GOS-DATA-169 — FORMULARIO DE DECISIONES Y PROCEDIMIENTO DE APROBACIÓN (2026-1
 - Dependencias: DATA-169 (cardinalidad/IDs/constraints) requiere ownership aprobado. DATA-170/171, Gate 0, F-33 y Beta siguen condicionados. Las tareas independientes de auditoría/documentación y pruebas sintéticas autorizadas pueden continuar.
 - No hubo cambios funcionales, acceso a Users, exportación, pruebas Beta ni despliegues.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-169 — RESPUESTA DEL USUARIO RECIBIDA (2026-12-03)
+================================================================================
+- El usuario seleccionó explícitamente la opción A para todas las decisiones D01-D24 del formulario DATA-167.
+- D01-D11 ownership: APROBADO conforme a la propuesta de ocho servicios.
+- D12-D20 límites interservicio: APROBADOS conforme a las propuestas DATA-167.
+- D21-D22 F-44: APROBADOS; token QR server-side no predecible, limitado a una orden/campos autorizados. H-166-01 sigue pendiente de corrección y pruebas.
+- D23 Users externo: autorización restringida exclusivamente a inspección read-only. No permite exportar/copiar/modificar/migrar/escribir/borrar. No se realizó acceso real; requiere entorno restringido verificable.
+- D24: aprobadas las propuestas A de D01-D22 para actualización documental y diseño. No autoriza migración, despliegues, escrituras productivas ni cierra Gate 0/F-33/Beta.
+- DATA-169 queda HABILITADA para resolver cardinalidades, IDs, PK/UK/FK, tipos/nullability/defaults e idempotencia mediante evidencia estática/sintética. No inferir decisiones de esquema no aprobadas.
+- DATA-170 SchemaRegistry v1 y DATA-171 bootstrap/backup siguen condicionadas al cierre verificable de DATA-169; Beta/Gate 0 continúan bloqueados hasta sus criterios.
+================================================================================

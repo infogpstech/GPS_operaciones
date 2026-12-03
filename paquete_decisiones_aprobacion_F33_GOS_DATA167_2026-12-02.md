@@ -97,3 +97,16 @@ La auditoría auditoria_readiness_schema_F33_GOS_DATA168_2026-12-02.md detalla l
 
 ## 10. Formulario de decisiones y registro de aprobación (2026-12-03)
 El formulario detallado se conserva en `formulario_aprobacion_GOS_DATA167.md`. Contiene D01-D11 (ownership), D12-D20 (límites entre servicios), D21-D22 (F-44), D23 (Users, autorización separada) y D24 (alcance general). Las opciones A reflejan las propuestas de este paquete; las opciones B/C son alternativas de deliberación, no decisiones preaprobadas. Se permiten respuestas parciales por ID. El silencio no constituye consentimiento. La aprobación de ownership no autoriza acceso, exportación o migración de Users, despliegues ni escrituras en producción. Registrar cada respuesta y su alcance antes de actualizar contratos.
+
+
+## 11. Registro de aprobación del usuario (2026-12-03)
+
+El usuario respondió: «a todas selecciono la respuesta que recomiendas». Se interpreta como selección de opción A en cada decisión D01-D24 del formulario `formulario_aprobacion_GOS_DATA167.md`.
+
+- D01-D11: ownership aprobado conforme a la matriz propuesta.
+- D12-D20: límites interservicio aprobados conforme a las propuestas del paquete.
+- D21-D22: F-44 aprobado: token QR generado por servidor, no predecible, limitado a una orden y a campos autorizados. La corrección H-166-01 y su validación siguen pendientes.
+- D23: autorización limitada a inspección externa read-only. No autoriza exportación, copia, escritura, modificación, borrado ni migración. No se ha realizado acceso a datos reales; cualquier inspección requiere un entorno restringido verificable.
+- D24: aprobación de las propuestas A de D01-D22 para actualizar documentación y avanzar diseño. No autoriza migración, despliegues, escrituras productivas ni libera Gate 0/F-33/Beta.
+
+**Efecto:** se habilita DATA-169 para trabajar cardinalidades, IDs y constraints con evidencia propia. No se asumen cardinalidades ni constraints por esta aprobación.

@@ -2578,3 +2578,13 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Comparación actualizada: v1_work 1199 commits ahead / 2 behind main; merge base be1d051e85f2eb296171e88a5b08a6b9144b5dec. No merge, force-push ni PR.
 - Revisión documental: procedimiento insertado después del bloque normativo inicial y antes de Regla Final; formulario contiene D01-D24. Solicitud original registrada en Instrucciones.txt. No se modificó código ni datos operativos.
 - Resultado: formulario y procedimiento publicados en v1_work; decisiones del usuario aún pendientes. Gate 0/F-33/Beta y Users externo continúan sin autorización.
+
+
+## Continuidad — DATA-167 aprobada y DATA-169 habilitada (2026-12-03)
+- Rama: v1_work. HEAD base verificado: 9da5f0addbce45bb9ca20cfad12da53560dd1429. main: 203f3c36b7ca41bdbab8b9001a2e2905a8ef7a40; no modificar. Divergencia histórica previa: 1200 ahead / 2 behind, merge base be1d051e85f2eb296171e88a5b08a6b9144b5dec; no merge/force-push/PR.
+- El usuario respondió: «a todas selecciono la respuesta que recomiendas»; se registran D01-D24 = A.
+- D01-D11 ownership aprobado; D12-D20 límites interservicio aprobados; D21-D22 F-44 aprobados. D23 autoriza únicamente inspección restringida read-only de Users externo; no exportar/copiar/modificar/migrar/escribir/borrar. No se accedió a datos reales.
+- D24 aprueba propuestas A de D01-D22 para documentación y diseño; no autoriza migración, deployments, escrituras productivas ni libera Gate 0/F-33/Beta.
+- DATA-169 queda habilitada para resolver cardinalidad, IDs, PK/UK/FK, tipos, nullability/defaults e idempotencia con evidencia estática y pruebas sintéticas. No inferir constraints por la aprobación de ownership.
+- Próximo paso: auditar relaciones y claves en el código y expedientes (OI↔OT, Reception↔OI/OT, Usuario↔Sector, Roles↔Permisos, Técnico↔Sector, clientes, eventos, configuración y reportes); preparar decisiones adicionales solo donde la evidencia no sea concluyente.
+- No se han modificado handlers/esquema/endpoints ni accedido a Sheets/Drive/Users reales. No pruebas Beta ni deployments.

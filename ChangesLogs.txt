@@ -1430,3 +1430,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Se creó formulario_aprobacion_GOS_DATA167.md con 24 decisiones para ownership, límites interservicio, F-44, Users y alcance de aprobación.
 - Se registró la solicitud original en Instrucciones.txt y los hallazgos en Auditoria.txt; tareas y checkpoint actualizados.
 - No se modificó código, esquema, endpoints, datos reales ni deployments. Las decisiones del usuario siguen pendientes.
+
+
+[2026-12-03] — Respuesta DATA-167 recibida
+- Usuario selecciona opción A para D01-D24.
+- Ownership y límites interservicio aprobados para diseño/documentación; F-44 aprobado dentro del alcance de DATA-167.
+- Users externo: solo inspección read-only autorizada; sin exportación, copia, modificación, escritura, borrado o migración. No se accedió a datos reales.
+- Se habilita DATA-169 para cardinalidades/IDs/constraints con evidencia propia; Gate 0/F-33/Beta no se declaran cerrados.
