@@ -1462,3 +1462,10 @@ El usuario aclaró que Users externo no debe utilizarse, que GOS debe tener sus 
 - Cuantificadas referencias del perfil: 20 usos de Sector y 10 de Privilegios en main.js.
 - Confirmados dos fallbacks de login a San Pedro Sula y consumidores de sector en agenda, formularios, asignación y recepción.
 - Se documentan H-169-06/H-169-07; D25 continúa pendiente. Sin cambios de código ni pruebas runtime.
+
+
+[2026-12-03] — GOS-DATA-169, decisión D25 resuelta
+- Se aprueba sector base permanente más asignaciones temporales configurables por GOS-Admin.
+- Sector efectivo cambia al destino temporal durante el intervalo y vuelve al sector base al vencer/cerrar.
+- Historial, fechas, motivo, cierre anticipado y prevención de solapamientos.
+- Se actualizan normas, formulario, SchemaRegistry preliminar, arquitectura, auditoría y checkpoint. No se cambia código funcional.
