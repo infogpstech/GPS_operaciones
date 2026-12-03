@@ -2656,3 +2656,11 @@ H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas
 - Hallazgos H-169-08..13 registrados. No se modificó código funcional ni esquema; no acceso a datos reales, GPSpedia o deployments.
 - DATA-169 abierta. Siguiente: DATA-169-R2 modelo lógico de catálogos dinámicos Sectores/Divisiones, Técnicos, Roles y Permisos UI; después inventario global, panel administrador y pruebas sintéticas. DATA-170 bloqueada hasta cierre revisado de DATA-169.
 - H-101/GOS-RV-045 abierto. D25 se conserva. Gate 0/F-33/Beta no liberados; no desplegar ni tocar main.
+
+
+## DATA-169-R2 — modelo lógico de catálogos (2026-12-03)
+- Commit anterior de requisito: 63c6ea8b66f19671f5bf5f511c1318cca802f382 (cinco documentos actualizados en un solo commit).
+- Se amplía SchemaRegistry y arquitectura con Sectores/Divisiones, Técnicos, Roles y Permisos UI configurables; GOS-Admin es fuente de verdad.
+- Se mantienen pendientes de evidencia Técnico↔Usuario y FK canónica para D25 (UsuarioID/TecnicoID); no imponer constraints por inferencia.
+- Panel administrador gestiona catálogos y asignaciones; panel desarrollador mantiene herramientas técnicas. Perfiles separados; sin privilegios automáticos ni RBAC backend.
+- Siguiente: DATA-169-R3 inventario global de consumidores, nombres hardcodeados, seeds y fallbacks; luego R4 paneles y R5 pruebas sintéticas.

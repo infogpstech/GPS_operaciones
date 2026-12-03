@@ -200,3 +200,30 @@ La expiración no dependerá de un trigger ni de una tarea programada. El sector
 14. DTO de perfil: mantiene Sector efectivo y no expone información de Credenciales.
 
 Estas son pruebas de contrato propuestas, no resultados ejecutados. La implementación y las pruebas automatizadas quedan pendientes de DATA-170/H-101 y revisión de servicios.
+
+
+## 8. DATA-169-R2 — contrato lógico de catálogos configurables
+
+Se propone una sola fuente de verdad GOS-Admin para Sectores/Divisiones, perfiles de técnicos, Roles y Permisos de UI. El catálogo «Sectores» cubre la división operativa actual; no crear una segunda entidad División hasta que se demuestre que sus atributos/ciclo de vida son diferentes.
+
+Relaciones candidatas:
+- Sector 1:N Técnico por SectorBaseID.
+- Usuario N:1 Rol por RoleID, alineado con el perfil escalar actual.
+- Rol 1:N Permiso UI por RoleID+Módulo+Acción.
+- Técnico↔Usuario: cardinalidad sin resolver; UsuarioID opcional/único candidato hasta completar inventario de login y técnicos.
+- Asignación temporal D25: FK estable única aún por resolver entre UsuarioID y TecnicoID; no mantener dos fuentes de asignación.
+
+Ciclo de vida: catálogo activo seleccionable; inactivo no aparece para nuevas asignaciones, pero se conserva en historial y relaciones. Nuevos elementos se crean desde panel administrador y deben ser consumidos por las pantallas sin cambios de código. IDs opacos y relaciones por IDs.
+
+### Panel administrador vs panel desarrollador
+- Panel administrador: usuarios, técnicos, divisiones/sectores, roles, permisos de interfaz, asignación de roles y asignaciones temporales.
+- Panel desarrollador: herramientas técnicas de desarrollo/auditoría/configuración técnica existentes. No es el lugar para administrar personal o roles de operación.
+- Los perfiles no son equivalentes ni heredan privilegios entre sí. Los identificadores internos se mantienen estables aunque cambien etiquetas visibles.
+- Conforme a la política vigente, el panel organiza la UI; no se implementa control de acceso RBAC en backend.
+
+### Hallazgos adicionales de diseño
+- H-169-14: no se ha probado que TecnicoID y UsuarioID sean 1:1; evitar imponer FK UNIQUE sin inventario.
+- H-169-15: D25 está documentada con UsuarioID, pero el catálogo operativo Tecnicos tiene identidad propia candidata. Se debe reconciliar antes de fijar la FK.
+- H-169-16: centros geográficos fijos y sectores de texto pueden producir selección de coordenadas por defecto incorrecta; las coordenadas serán opcionales y se resolverá ausencia como «sin centro geográfico configurado».
+
+**Estado:** R2 en progreso, modelo lógico candidato registrado. No se modificó código funcional ni esquema desplegado. Siguiente: R3 inventario global de consumidores y relaciones Técnico/Usuario, luego cerrar constraints y diseñar pruebas.

@@ -145,3 +145,37 @@ La decisión D25 queda resuelta: no se manejarán varios sectores activos simult
 - Si hay múltiples asignaciones efectivas, usuario sin sector base o destino inválido, el servicio devuelve conflicto/error explícito; nunca selecciona la primera fila ni usa fallback.
 - El DTO de usuario conserva Sector (efectivo) y agrega SectorBase, EsAsignacionTemporal, SectorTemporal, FechaInicioTemporal, FechaFinTemporal y EstadoAsignacionTemporal.
 - Pruebas contractuales sintéticas propuestas en auditoria_DATA169_identidad_nativa_GOS_2026-12-03.md, sección 9. Aún no ejecutadas.
+
+
+## DATA-169-R2 — modelo lógico ampliado de catálogos (propuesta, no aprobada)
+
+### Sectores / divisiones
+- Entidad canónica propuesta: Sectores (SectorID PK estable, Nombre, Estado, timestamps; coordenadas/centro opcionales como metadatos).
+- «División» y «sector» se tratarán como el mismo catálogo operativo en la UI mientras no exista evidencia funcional de que son conceptos distintos. Evita mantener dos listas maestras paralelas.
+- Nombre normalizado único entre registros activos como constraint candidata; el ID es la FK. Desactivar no elimina historial ni referencias.
+- Los metadatos geográficos no son obligatorios: una división sin coordenadas puede operar y no se debe centrar el mapa en otra división por fallback.
+
+### Técnicos
+- Entidad de perfil operativo Tecnicos con TecnicoID estable, Nombre visible, Estado, SectorBaseID FK y atributos operativos existentes que se confirmen necesarios.
+- UsuarioID FK opcional/único es candidato, no aprobado: falta evidencia suficiente de que todo técnico deba tener una cuenta de usuario y que cada usuario técnico tenga exactamente un perfil operativo.
+- Referencias desde órdenes, indisponibilidad, firmas e historial deben migrar progresivamente a TecnicoID; etiquetas de nombre son proyecciones de lectura, no claves.
+- Asignaciones temporales D25 deben apuntar a una identidad estable única. DATA-169-R2 debe resolver si UsuarioID y TecnicoID se enlazan 1:1 o si la asignación referencia TecnicoID directamente; no duplicar asignaciones paralelas.
+
+### Usuarios y roles
+- Usuarios.UsuarioID PK; RoleID FK único en la proyección actual (N usuarios : 1 rol), pendiente de validar todos los formularios/consumidores antes de fijar constraint.
+- Roles.RoleID PK; Nombre configurable y Estado. No usar el nombre como código de lógica ni fijar nombres/alias en arrays.
+- Permisos UI: PermissionID PK; RoleID FK; Módulo/Acción/Estado; combinación RoleID+Módulo+Acción candidata UNIQUE.
+- El panel administrador gestiona catálogo de roles y asignaciones Usuario.RoleID. La UI obtiene la definición y la matriz visible de permisos desde GOS-Admin. Esta configuración no es autorización backend.
+- Administrador y desarrollador son dos perfiles diferenciados del catálogo, no alias. La configuración de UI debe mantener panel administrador y panel desarrollador separados; un cambio de nombre visible no debe cambiar la identidad interna RoleID.
+
+### Asignación temporal D25
+- Mantener SectorBaseID en la identidad operativa del técnico y una sola fuente de verdad de asignación temporal.
+- Contrato de intervalo, motivo, cierre anticipado, no solapamiento y resolución dinámica ya documentado. Pendiente decidir la FK canónica UsuarioID/TecnicoID con evidencia.
+
+### Restricciones comunes candidatas
+- IDs opacos generados por el owner; no data.length, número de fila ni concatenación de nombres.
+- No hard-delete de catálogos referenciados; usar Estado inactivo y conservar relaciones/historial.
+- No seeds de usuarios/técnicos/divisiones/roles/asignaciones personales de demostración dentro de initializeSystem. La estructura puede inicializarse vacía; cualquier catálogo de arranque debe ser dato de configuración fuera del código y aprobado.
+- Alta de un nuevo sector/técnico/rol debe ser una operación de datos desde Admin, no un cambio de fuente, HTML o JavaScript.
+
+**Pendiente para cierre R2:** confirmar cardinalidades Técnico↔Usuario y la FK temporal canónica; inventario de todos los consumidores antes de aprobar PK/FK/UK. SchemaRegistry permanece borrador.

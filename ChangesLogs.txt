@@ -1474,3 +1474,11 @@ El usuario aclaró que Users externo no debe utilizarse, que GOS debe tener sus 
 [2026-12-03] — DATA-169, contrato temporal detallado
 - Se especifica resolución dinámica de sector efectivo por fecha, sin trigger; fechas ISO inclusivas; no solapamiento y cierre anticipado con motivo.
 - Se documentan campos DTO y 14 pruebas sintéticas propuestas (no ejecutadas).
+
+
+[2026-12-03] — GOS-DATA-169-R2: modelo lógico candidato de catálogos
+- Se amplía SchemaRegistry preliminar con Sectores/Divisiones, Técnicos, Roles y Permisos UI configurables, IDs estables y ciclo de vida activo/inactivo.
+- Se propone GOS-Admin como única fuente de verdad; Dispatch/Scheduler/Orders consumen IDs sin catálogos paralelos.
+- Se registran incertidumbres Técnico↔Usuario y FK de asignación temporal D25 (UsuarioID vs TecnicoID); no se fijan constraints sin evidencia.
+- Se define separación funcional del panel administrador y panel desarrollador, sin RBAC backend.
+- R2 en progreso; sin cambios funcionales, datos reales ni despliegues.

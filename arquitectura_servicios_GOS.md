@@ -469,3 +469,10 @@ H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas
 ## Decisión D25 — asignación temporal de sector (2026-12-03)
 
 GOS-Admin mantiene un sector base permanente por usuario y administra asignaciones temporales a otros sectores. Cada asignación registra destino, inicio, fin y motivo; puede programarse y cerrarse anticipadamente. Durante su vigencia, el sector efectivo proyectado al frontend es el destino temporal; al terminar o cancelarse, vuelve el sector base. Se conserva historial y se prohíben intervalos superpuestos para el mismo usuario. La tabla Asignaciones_Temporales_Sector pertenece a GOS-Admin; no se crea otro deployment. La fecha final es inclusiva en la zona horaria operativa de GOS, que se precisará en contrato. Los servicios no ejecutan RBAC ni autorización por rol/sector por petición.
+
+
+## Addendum DATA-169-R2 — contratos de catálogo y perfil
+
+GOS-Admin mantiene la fuente de verdad de Sectores/Divisiones, perfiles de técnicos, Usuarios, Roles y Permisos de UI. Los IDs estables se comparten como referencias entre dominios. GOS-Dispatch consume TecnicoID/SectorID para elegibilidad y asignación; GOS-Scheduler consume SectorID para disponibilidad; GOS-Orders mantiene las referencias de técnicos/división asociadas a órdenes según el contrato de datos aprobado. Ningún consumidor crea su propio catálogo o convierte nombres visibles en identificadores.
+
+El vínculo TecnicoID↔UsuarioID queda como cardinalidad pendiente de evidencia. La asignación temporal D25 debe usar una sola identidad canónica y evitar duplicar sector base en Usuarios y Tecnicos. Se resolverá en DATA-169-R2/R3 antes de aprobar SchemaRegistry.
