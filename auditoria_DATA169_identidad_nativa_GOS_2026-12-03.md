@@ -1,0 +1,135 @@
+# GOS-DATA-169 — auditoría de identidad nativa y dependencias heredadas (2026-12-03)
+
+**Repositorio:** infogpstech/GPS_operaciones  
+**Rama auditada:** v1_work  
+**Estado:** auditoría estática parcial completada; contrato de identidad en borrador; H-101/GOS-RV-045 ABIERTO.  
+**Límites:** solo código y documentación del repositorio. No se consultaron hojas, propiedades, deployments ni datos reales. No se contactó ni modificó GPSpedia.
+
+## 1. Continuidad y restricciones
+
+- HEAD de trabajo verificado: c9af2f89d4d19733a0a3528dd1e1b53859426f83.
+- HEAD protegido main: 203f3c36b7ca41bdbab8b9001a2e2905a8ef7a40.
+- Comparación: v1_work 1,222 commits adelante y 2 detrás; ramas divergidas, merge base be1d051e85f2eb296171e88a5b08a6b9144b5dec.
+- No ejecutar merge, rebase, force-push, PR ni escrituras en main.
+- Se leyó la normativa vigente y se contrastaron README.MD, checkpoint, tareas, arquitectura, SchemaRegistry preliminar, formulario DATA-167 y auditorías DATA-84/92/93/109/110/115/120/123/124/125/134/155/156/160/168.
+- La directiva vigente supersede D23=A: Users externo no se inspecciona, consulta, exporta, copia, sincroniza, modifica ni migra. La única integración externa autorizada es CATALOG read-only.
+
+## 2. Dependencias externas confirmadas
+
+### H-169-01 — Fuente externa de Users incrustada en GOS-CORE
+
+**Archivo:** services/gos/gos-core.js  
+**Bloque:** líneas 10–11, 1427–1430 y 1433–1672.
+
+- CONFIG conserva GPSPEDIA_SPREADSHEET_ID y el helper getGpsPediaUsersSheet() abre la hoja Users externa.
+- getUserRole, handleGetUsersList, handleCreateUser, handleUpdateUser, handleDeleteUser, handleVerifyPassword y handleChangePassword dependen de ese helper.
+- Hay escrituras heredadas de alta, edición, baja física y cambio de contraseña. No se ejecutó ninguno de esos handlers contra recursos reales.
+- handleCreateUser genera el ID a partir de data.length y guarda perfil y hash juntos; el nuevo diseño debe separar perfil (GOS-Admin) y credenciales (GOS-Auth), con IDs estables.
+- handleChangePassword permite omitir currentPassword, aunque el contrato funcional de cambio propio requiere comprobarla.
+- El bloque contiene comprobaciones de rol/sector en servidor. La política vigente asigna visibilidad y organización de roles al frontend; no se debe reproducir RBAC ni autorización por rol/sector en los nuevos handlers.
+
+**Resultado:** dependencia externa confirmada estáticamente. No basta con borrar el helper: los contratos nativos deben existir y los consumidores frontend deben migrarse de forma coordinada.
+
+### H-169-02 — Login todavía utiliza AUTH externo
+
+**Archivo:** main.js, línea 2904; Utilidades/api-config.js, líneas 2–7.
+
+- El login llama routeAction('AUTH','login').
+- api-config.js declara AUTH, CATALOG, WRITE, USERS, FEEDBACK y GOS_CORE.
+- En las llamadas de main.js inspeccionadas, CATALOG se usa para consulta técnica y GOS_CORE para operaciones GOS; AUTH permanece como ruta de login.
+- La directiva actual excluye AUTH, USERS, WRITE y FEEDBACK. Solo CATALOG puede permanecer como integración GPSpedia read-only.
+- No hay evidencia en los archivos inspeccionados de que el frontend ya esté conectado al ServiceRouter de los ocho deployments independientes ni a deployments GOS-Admin/GOS-Auth.
+
+**Resultado:** el login necesita contrato GOS-Auth antes de retirar AUTH; no cambiar la ruta de forma aislada ni inventar URLs/deployments.
+
+### H-169-03 — Fuentes locales de sector fragmentadas
+
+**Archivo:** services/gos/gos-core.js, líneas 1077–1139, 1580–1624 y 2570–2636.
+
+- Usuarios_Sectores guarda Usuario, Sector y Estado como texto, sin ID de relación.
+- handleGetUserSector devuelve la primera relación activa; si no encuentra una, busca en Tecnicos y finalmente asigna San Pedro Sula.
+- handleUpdateUserSector actualiza solo la primera coincidencia y no detecta duplicados.
+- DATA-109 ya caracterizó dos relaciones activas duplicadas: la primera se actualiza y la segunda permanece.
+- initializeSystem agrega tres relaciones usuario-sector demostrativas al encontrar la tabla vacía (DATA-110).
+- handleLockSlot abre una hoja local Usuarios no declarada en initializeSystem, espera Nombre_Usuario/Sector y asigna San Pedro Sula si no encuentra el registro (DATA-84).
+- DATA-115 caracteriza el fallback de sector desconocido.
+- La UI consume un único campo Sector en el perfil. El comportamiento actual sugiere sector singular, pero no demuestra por sí solo que la regla de negocio deba ser singular.
+
+**Resultado:** eliminar la fuente auxiliar Usuarios y los fallbacks; unificar lookup y asignación en GOS-Admin/Usuarios_Sectores después de resolver D25.
+
+### H-169-04 — Reportes consumen indirectamente Users externo
+
+**Archivo:** services/gos/gos-core.js, líneas 1680–1693.
+
+- handleGetOvertimeReport usa getUserRole para clasificar solicitantes y filtrar por sector.
+- DATA-92/93 caracterizaron esos controles heredados.
+- Esta lógica es incompatible con la política actual de no validar rol/sector en servidor. El reporte debe consumir datos/proyecciones sin reconstruir RBAC backend; la interfaz organiza las opciones visibles.
+
+**Resultado:** reemplazar la dependencia indirecta al retirar getUserRole. Revisar y actualizar pruebas DATA-92/93 para que no perpetúen controles supersedidos.
+
+### H-169-05 — Contrato de frontend a preservar
+
+**Archivo:** main.js, líneas 2904–2929, 3434, 3974 y 4948–5076.
+
+- Login consume result.user y utiliza Nombre_Usuario, Nombre_Completo, Privilegios, Sector e ID.
+- El listado administrativo consume id, nombre_usuario, nombre_completo, privilegios, sector, telefono y correo_electronico.
+- Cambio de contraseña y verificación para firma guardada se enrutan hoy a GOS_CORE.
+- Alta/edición/baja se enrutan hoy a GOS_CORE.
+- Mantener adaptadores de respuesta temporales para no romper módulos existentes, sin devolver PasswordHash ni otros campos de credenciales.
+
+**Resultado:** contrato frontend pendiente de migración a GOS-Auth/GOS-Admin. No se ha probado compatibilidad runtime de los futuros servicios.
+
+## 3. Contrato nativo candidato (NO APROBADO)
+
+| Entidad | Owner | Identidad y restricciones candidatas |
+|---|---|---|
+| Usuarios | GOS-Admin | UsuarioID estable como PK; Nombre_Usuario normalizado único; Nombre_Completo, RoleID, Estado, Telefono, Correo_Electronico y timestamps mínimos. Sin password/hash. |
+| Credenciales | GOS-Auth | CredentialID PK; UsuarioID FK UNIQUE a Usuarios; PasswordHash, HashVersion/estado mínimo y Fecha_Cambio. Nunca incluir contraseña en claro, sesión, token o claims. |
+| Usuarios_Sectores | GOS-Admin | Relación con ID estable; UsuarioID FK y SectorID FK; Estado y fechas de asignación/fin; evitar nombres visibles como FK. Cardinalidad pendiente de D25. |
+| Roles | GOS-Admin | RoleID estable; Nombre único normalizado como clave de catálogo candidata. Un usuario mantiene un único RoleID en la proyección actual. |
+| Permisos | GOS-Admin | PermissionID estable; RoleID FK; Módulo y Acción; UNIQUE(RoleID, Módulo, Acción) candidata para impedir duplicados de catálogo. No convierte permisos en autorización backend. |
+| Sectores | GOS-Admin | SectorID estable; Nombre único normalizado como clave de catálogo candidata. |
+
+### Reglas candidatas basadas en evidencia
+
+1. IDs de texto opacos generados por el servicio propietario (UUID o equivalente), nunca por número de filas ni longitud de arreglos.
+2. Nombre_Usuario se compara actualmente con trim/lowercase; el contrato debe fijar una normalización única y probar colisiones antes de imponer unicidad.
+3. Credenciales separadas del perfil; relación UsuarioID única en Credenciales. Un usuario puede existir temporalmente sin credencial durante el alta coordinada, pero no puede iniciar sesión sin una credencial activa.
+4. Usuario→Rol: el perfil actual expone un único Privilegios y el formulario envía un único rol; propuesta N:1 (muchos usuarios por un rol), no se observó necesidad de una tabla Usuario_Roles.
+5. Rol→Permiso: un rol puede tener varios permisos; la combinación RoleID+Módulo+Acción es clave candidata.
+6. Usuarios_Sectores: UNIQUE(UsuarioID,SectorID) para impedir pares duplicados. Máximo de relaciones activas por usuario queda PENDIENTE D25.
+7. Sector ausente, usuario inexistente o relación ambigua no debe resolverse con Tecnicos ni con un sector predeterminado. La política DATA-36 exige resultado explícito sin fallback.
+8. GOS-Admin administra perfiles/roles/sectores; GOS-Auth administra credenciales. No crear un noveno deployment GOS-Users.
+9. No importar cuentas ni hashes de GPSpedia. Las cuentas se crean nativamente en GOS.
+10. No introducir sesiones, tokens, claims, KDF costosa, salt obligatorio, RBAC backend ni validación de rol/sector por petición.
+
+## 4. Decisión adicional pendiente — D25
+
+**Cardinalidad Usuario-Sector**
+
+- **A — Un solo sector activo por usuario (RECOMENDADA):** cada usuario puede tener como máximo una relación Activa; las relaciones anteriores pueden conservarse como Inactivas con fechas. Consecuencia: coincide con el perfil actual (un campo Sector), simplifica lockSlot y reportes, y evita selección arbitraria. Se valida unicidad del par UsuarioID/SectorID y la regla de máximo una relación activa.
+- **B — Varios sectores activos por usuario:** se permite N:M; el frontend deberá definir sector principal/sector actual y cómo cambiar contexto. Consecuencia: obliga a adaptar perfil, filtros, reportes, reservas y todos los consumidores que hoy esperan un solo Sector.
+- **C — Aplazar:** no aprobar cardinalidad ni constraints de Usuarios_Sectores; DATA-169 queda parcialmente pendiente y SchemaRegistry sigue borrador.
+
+La recomendación A se basa en el contrato de UI actual y el comportamiento de los handlers, no en una aprobación previa. No se aplica hasta que el usuario responda.
+
+## 5. Tareas y dependencias
+
+- DATA-169: continuar definición de identidad, IDs y constraints; pendiente D25 para cardinalidad Usuario-Sector.
+- H-101/GOS-RV-045: retirar dependencia externa de Users, reemplazar login/credenciales con GOS-Auth, CRUD/perfiles con GOS-Admin, resolver Usuarios_Sectores y eliminar la hoja auxiliar Usuarios. Sigue abierto.
+- H-169-06: reconciliar pruebas DATA-92/93 con política sin RBAC backend y agregar cobertura sintética de los contratos nuevos.
+- DATA-170: SchemaRegistry v1 y pruebas de encabezados/IDs/relaciones; bloqueada hasta cerrar DATA-169 y decisiones pendientes.
+- DATA-171: bootstrap/backup por propietario y pruebas aisladas; bloqueada por Gate 0/F-33.
+- Gate 0/F-33/Beta: continúan bloqueados. No hay autorización de despliegue ni escritura productiva.
+
+## 6. Criterios para cerrar H-101
+
+1. Búsqueda global de código y configuración demuestra cero llamadas a AUTH/USERS/WRITE/FEEDBACK y cero acceso a Users externo.
+2. Solo CATALOG permanece como integración GPSpedia read-only.
+3. Login, listado, alta, edición, baja lógica, cambio y verificación de contraseña utilizan GOS-Auth/GOS-Admin conforme a ownership.
+4. lockSlot, reportes y consumidores indirectos usan los contratos nativos; no hay tabla auxiliar Usuarios ni fallback de sector.
+5. Las respuestas mantienen compatibilidad de perfil y nunca exponen hashes.
+6. Pruebas sintéticas cubren duplicados, IDs, relaciones huérfanas, credenciales ausentes, sector ambiguo y fallos parciales entre Admin/Auth.
+7. Code Review aprobado; no se afirma cierre a partir de auditoría estática.
+
+**Dictamen:** H-101/GOS-RV-045 CONFIRMADO COMO DEUDA DE CÓDIGO. DATA-169 AVANZA EN DISEÑO, CON D25 PENDIENTE. SchemaRegistry sigue BORRADOR NO APROBADO. Sin cambios funcionales, acceso a datos reales ni despliegues.
