@@ -1469,3 +1469,8 @@ El usuario aclaró que Users externo no debe utilizarse, que GOS debe tener sus 
 - Sector efectivo cambia al destino temporal durante el intervalo y vuelve al sector base al vencer/cerrar.
 - Historial, fechas, motivo, cierre anticipado y prevención de solapamientos.
 - Se actualizan normas, formulario, SchemaRegistry preliminar, arquitectura, auditoría y checkpoint. No se cambia código funcional.
+
+
+[2026-12-03] — DATA-169, contrato temporal detallado
+- Se especifica resolución dinámica de sector efectivo por fecha, sin trigger; fechas ISO inclusivas; no solapamiento y cierre anticipado con motivo.
+- Se documentan campos DTO y 14 pruebas sintéticas propuestas (no ejecutadas).
