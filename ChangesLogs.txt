@@ -1443,3 +1443,7 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - El usuario revoca/supersede D23=A: queda prohibida toda inspección o migración de Users GPSpedia.
 - GOS tendrá Usuarios propios en GOS-Admin y Credenciales en GOS-Auth; GPSpedia se usa únicamente mediante CATALOG read-only.
 - H-101/GOS-RV-045 permanece abierto hasta eliminar dependencias externas y probar contratos GOS con datos sintéticos.
+
+
+[2026-12-03] DIRECTIVA DEL USUARIO — USERS NATIVO GOS
+El usuario aclaró que Users externo no debe utilizarse, que GOS debe tener sus propios usuarios y que de GPSpedia solo se utilizará CATALOG. Se revoca/supersede la selección anterior D23=A de inspección read-only. No conectar, inspeccionar, consultar, exportar, copiar, importar, sincronizar, modificar, borrar ni migrar Users GPSpedia. GOS-Admin administra Usuarios/perfiles/roles/permisos/sectores; GOS-Auth administra Credenciales/autenticación, con persistencia GOS. CATALOG read-only es la única integración externa permitida; no AUTH/USERS/WRITE/FEEDBACK. H-101/GOS-RV-045 sigue abierto para retirar dependencias heredadas y validar contratos nativos con fixtures sintéticos. No tocar GPSpedia ni datos reales.
