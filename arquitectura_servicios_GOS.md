@@ -447,3 +447,14 @@ La migración se realiza por exportación controlada read-only, carga en entorno
 
 ## Addendum normativo DATA-135 — responsabilidades de seguridad (2026-12-02)
 Instrucciones.md es la única fuente normativa. GOS-Auth administra únicamente el flujo básico de contraseña y hash sencillo; no emite sesiones, tokens ni claims. GOS-Admin es propietario de perfiles, roles, permisos y sectores; el frontend decide visibilidad/acciones. Ningún servicio valida sesión, identidad, rol o sector del solicitante por petición. Se permiten validaciones técnicas mínimas de estructura e integridad. Las secciones históricas que describan hash+salt obligatorio, claims firmadas o autorización en puntos de entrada quedan supersedidas. H-101 (Users externo) continúa como bloqueo de propiedad; H-102-SEC identifica checks heredados y H-102/GOS-RV-080 es consulta vehicular.
+
+
+## Aclaración normativa — identidad propia de GOS y exclusión de Users GPSpedia (2026-12-03)
+
+GOS debe operar con su propio subsistema de usuarios, sin dependencia de la hoja, servicio, autenticación ni credenciales de GPSpedia. GOS-Admin administra perfiles, altas/bajas, roles, permisos, sectores y relaciones; GOS-Auth administra credenciales y operaciones básicas de contraseña. Ambos son servicios propios de GOS y persisten exclusivamente en recursos GOS. No se crea un noveno deployment GOS-Users: la capacidad queda cubierta por Admin/Auth, salvo aprobación arquitectónica posterior.
+
+La única integración permitida con GPSpedia es CATALOG mediante GPSpedia-ReadOnly. Se excluyen AUTH, USERS, WRITE, FEEDBACK, la hoja Users y cualquier recurso de identidad de GPSpedia.
+
+La decisión anterior D23 que autorizaba inspección read-only de Users externo queda REVOCADA/SUPERSEDIDA por instrucción posterior del usuario. No inspeccionar, conectar, exportar, copiar, importar, sincronizar, modificar ni migrar cuentas desde GPSpedia. GOS creará sus propios usuarios mediante altas nativas; no habrá corte ni importación desde Users externo.
+
+H-101 sigue describiendo un incumplimiento del código actual, no una autorización de acceso. Su cierre requiere eliminar los call sites externos, establecer CRUD nativos GOS-Admin/GOS-Auth, resolver fuentes locales auxiliares y probar con fixtures sintéticos. No tocar GPSpedia ni sus datos. CATALOG continúa como única integración externa.
