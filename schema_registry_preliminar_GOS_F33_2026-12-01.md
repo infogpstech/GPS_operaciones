@@ -134,3 +134,14 @@ La decisión D25 queda resuelta: no se manejarán varios sectores activos simult
 - No se permite fallback automático a San Pedro Sula ni a Tecnicos cuando falte SectorBaseID o la relación temporal esté ambigua.
 
 **Restricción pendiente de formalización técnica:** prevenir solapamiento de intervalos por UsuarioID, normalizar fecha/hora y zona horaria, y definir la transición Programada→Activa→Finalizada sin depender de procesos de despliegue no aprobados. La regla funcional sí está aprobada; SchemaRegistry sigue borrador hasta DATA-170 y revisión.
+
+
+### Contrato de vigencia y validación de asignaciones temporales
+
+- La vigencia efectiva se calcula por fecha en lectura; no requiere trigger/batch para restaurar el sector base.
+- Inicio y fin se almacenan como fecha ISO inclusiva. La zona horaria se toma de configuración única de GOS; su valor concreto se confirma al cerrar DATA-170.
+- Se rechazan intervalos que se solapen para un mismo UsuarioID. Condición de solapamiento: InicioA <= FinB && InicioB <= FinA. Fechas contiguas sin día compartido son válidas.
+- Un registro cancelado/cerrado anticipadamente deja de ser efectivo; se conserva como historial.
+- Si hay múltiples asignaciones efectivas, usuario sin sector base o destino inválido, el servicio devuelve conflicto/error explícito; nunca selecciona la primera fila ni usa fallback.
+- El DTO de usuario conserva Sector (efectivo) y agrega SectorBase, EsAsignacionTemporal, SectorTemporal, FechaInicioTemporal, FechaFinTemporal y EstadoAsignacionTemporal.
+- Pruebas contractuales sintéticas propuestas en auditoria_DATA169_identidad_nativa_GOS_2026-12-03.md, sección 9. Aún no ejecutadas.
