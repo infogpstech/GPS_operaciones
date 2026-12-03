@@ -110,3 +110,12 @@ El usuario respondió: «a todas selecciono la respuesta que recomiendas». Se i
 - D24: aprobación de las propuestas A de D01-D22 para actualizar documentación y avanzar diseño. No autoriza migración, despliegues, escrituras productivas ni libera Gate 0/F-33/Beta.
 
 **Efecto:** se habilita DATA-169 para trabajar cardinalidades, IDs y constraints con evidencia propia. No se asumen cardinalidades ni constraints por esta aprobación.
+
+
+## 12. Addendum del usuario — usuarios nativos GOS (2026-12-03)
+
+El usuario aclaró que Users externo no debe formar parte de GOS; la plataforma debe tener sus propios usuarios y de GPSpedia solo utilizar CATALOG. Esta instrucción revoca/supersede el permiso anterior D23=A para inspección read-only. No conectar, inspeccionar, exportar, copiar, importar, sincronizar, modificar ni migrar Users de GPSpedia; tampoco usar AUTH/USERS/WRITE/FEEDBACK.
+
+GOS tendrá subsistema propio: GOS-Admin administra perfiles, CRUD, roles, permisos, sectores y relaciones; GOS-Auth administra credenciales y operaciones básicas de contraseña. Persistencia exclusiva GOS. No se añade un noveno deployment GOS-Users: el dominio queda dividido entre Admin y Auth según ownership aprobado, salvo decisión explícita futura.
+
+CATALOG read-only es la única integración con GPSpedia. H-101/GOS-RV-045 continúa como incumplimiento del código heredado; no se cierra hasta demostrar con búsqueda global y pruebas sintéticas que GOS ya no consume ni escribe Users externo. La fuente de verdad será Usuarios/Credenciales GOS creadas nativamente; no se migran cuentas.
