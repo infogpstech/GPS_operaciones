@@ -2613,3 +2613,14 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 El usuario indicó que Users externo no debe utilizarse; GOS debe tener su propio subsistema y de GPSpedia solo utilizar CATALOG. GOS-Admin administra Usuarios/perfiles/CRUD/roles/permisos/sectores; GOS-Auth administra Credenciales/autenticación. Persistencia exclusivamente GOS. No crear noveno deployment GOS-Users por inferencia. La única integración externa es GPSpedia/CATALOG read-only; no AUTH/USERS/WRITE/FEEDBACK.
 La aprobación inicial D23=A para inspección read-only queda REVOCADA/SUPERSEDIDA. Prohibido conectar, inspeccionar, consultar, exportar, copiar, importar, sincronizar, modificar, borrar o migrar Users GPSpedia. Las cuentas se crearán nativamente en GOS.
 H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas por contratos GOS-Admin/GOS-Auth, incluidos lockSlot, reportes y consumidores indirectos. No tocar GPSpedia ni datos reales. Probar con fixtures sintéticos; no cerrar hasta demostrar cero dependencias externas.
+
+ 
+ 
+## Continuidad — DATA-169 auditoría identidad nativa (2026-12-03)
+- Rama de trabajo: v1_work. HEAD verificado antes de estos registros: c9af2f89d4d19733a0a3528dd1e1b53859426f83. main protegida: 203f3c36b7ca41bdbab8b9001a2e2905a8ef7a40; comparación 1222 ahead / 2 behind; merge base be1d051e85f2eb296171e88a5b08a6b9144b5dec. No merge/rebase/force-push/PR.
+- Normativa vigente y documentos principales leídos; auditorías DATA-84/92/93/109/110/115/120/123/124/125/134/155/156/160/168 contrastadas.
+- Hallazgos: Users externo sigue en GOS-CORE; login sigue en AUTH; api-config declara AUTH/USERS/WRITE/FEEDBACK; getUserRole alimenta reporte; lockSlot usa Usuarios local auxiliar; Usuarios_Sectores permite duplicados y no tiene ID; hay seeds demo y fallbacks de sector.
+- H-101/GOS-RV-045 confirmado ABIERTO. No se accedió a Users/GPSpedia, Sheets/Drive reales ni deployments. No se modificó código funcional ni endpoints.
+- DATA-169: candidatos Usuarios (Admin), Credenciales (Auth), Usuarios_Sectores (Admin), IDs estables y constraints preliminares documentados; SchemaRegistry sigue BORRADOR NO APROBADO.
+- D25 PENDIENTE: cardinalidad Usuario-Sector. Recomendación: máximo una relación Activa por usuario; permitir historial inactivo. Esperar respuesta para aprobar constraint.
+- Siguiente: continuar auditoría de contratos y pruebas sintéticas independientes de D25; después de cerrar decisiones, DATA-170 SchemaRegistry v1. Gate 0/F-33/Beta no liberados.
