@@ -5469,3 +5469,12 @@ ADDENDUM DATA-169 — AUDITORÍA FRONTEND DE IDENTIDAD
 - D25-B (múltiples sectores activos) exigiría adaptar filtros, agenda, reservas, recepción, reportes y perfil. D25-A conserva el contrato escalar, pero no autoriza mantener fallbacks silenciosos.
 - Hallazgo H-169-06: perfil sectorial escalar y fallbacks distribuidos. H-169-07: perfil consume un único Privilegios/RoleID.
 - La auditoría ampliada se añadió a auditoria_DATA169_identidad_nativa_GOS_2026-12-03.md. Sin cambios funcionales ni pruebas runtime.
+
+
+ADDENDUM DATA-169 — D25 RESUELTA: SECTOR BASE + ASIGNACIÓN TEMPORAL
+- Decisión del usuario: técnicos conservan un sector base permanente y pueden asignarse temporalmente a otra división para cubrir bajas/ausencias.
+- GOS-Admin registra sector destino, fechas, motivo y cierre anticipado; conserva historial y permite programaciones futuras.
+- El sector efectivo durante la vigencia es el temporal; al vencer/cerrar vuelve al base. No solapar períodos del mismo usuario ni permitir dos sectores temporales efectivos.
+- La UI mantiene Sector como sector efectivo y muestra también sector base/vigencia. Sin fallback silencioso.
+- Se actualizan Instrucciones.md, formulario DATA-167, SchemaRegistry preliminar, arquitectura y auditoría DATA-169.
+- DATA-169 continúa con diseño técnico/contratos y pruebas sintéticas; DATA-170 sigue pendiente de cierre/revisión. H-101/GOS-RV-045 continúa abierto.
