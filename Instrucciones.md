@@ -579,3 +579,23 @@ El usuario aclaró: «el servicio de user externo ya no debe estar, la plataform
 GOS tendrá su propio subsistema con persistencia GOS: GOS-Admin administra Usuarios, perfiles, roles, permisos y sectores; GOS-Auth administra Credenciales y autenticación. No se crea un noveno deployment GOS-Users por inferencia. La única integración externa permitida es GPSpedia/CATALOG read-only; quedan excluidos AUTH, USERS, WRITE, FEEDBACK y la hoja Users.
 La selección inicial D23=A para inspección read-only queda REVOCADA/SUPERSEDIDA. Prohibido conectar, inspeccionar, consultar, exportar, copiar, importar, sincronizar, modificar, borrar o migrar Users de GPSpedia. Las cuentas se crearán nativamente en GOS, sin migración.
 H-101/GOS-RV-045 sigue abierto como deuda de código: retirar dependencias externas y sustituirlas por contratos GOS-Admin/GOS-Auth, incluyendo consumidores indirectos como lockSlot y reportes. No tocar GPSpedia ni datos reales; probar con fixtures sintéticos. No cerrar hasta demostrar cero dependencias externas.
+
+
+## Decisión funcional D25 — sector base y asignaciones temporales (2026-12-03)
+
+El usuario decidió que la asignación sectorial sea configurable para cubrir ausencias o bajas de personal en una división, permitiendo trasladar temporalmente un técnico desde su división habitual a otra.
+
+Reglas funcionales:
+- Cada usuario conserva una división/sector base permanente en GOS-Admin.
+- GOS-Admin puede registrar una asignación temporal del técnico a otro sector, con fecha de inicio, fecha de finalización y motivo operativo.
+- Durante el período temporal vigente, el sector efectivo para la organización de la interfaz y la operación es el sector temporal. Al terminar o cancelar la asignación, el usuario vuelve automáticamente a su sector base; no se modifica ni pierde su asignación permanente.
+- Se permite historial de asignaciones temporales y programar asignaciones futuras.
+- No deben existir períodos temporales superpuestos para el mismo usuario que produzcan dos sectores efectivos al mismo tiempo. Se admite como máximo una asignación temporal vigente por usuario.
+- Una asignación temporal puede finalizarse anticipadamente desde GOS-Admin; la fecha/hora de cierre debe quedar registrada. El motivo es obligatorio al crearla y al cerrarla anticipadamente.
+- La fecha de finalización se interpreta como inclusiva en la zona horaria operativa configurada para GOS. La regla exacta de zona horaria se documentará en el contrato técnico.
+- Si el usuario no tiene sector base, o existe un conflicto/ambigüedad de asignaciones, la interfaz debe informar el problema; nunca asignar un sector predeterminado silenciosamente.
+- El frontend mantiene la proyección escalar Sector como sector efectivo para compatibilidad con los flujos actuales. También debe poder mostrar el sector base y la vigencia de la asignación temporal en la gestión del usuario.
+- GOS-Admin es propietario de sectores y asignaciones; no crear un deployment adicional. Los servicios no implementan RBAC ni autorización de rol/sector por petición, conforme a la normativa general.
+- Las asignaciones temporales son una capacidad operativa y no autorizan por sí mismas acceso a recursos de otros sectores fuera de la organización de interfaz vigente.
+
+La decisión D25 queda RESUELTA con este modelo híbrido. Esta directiva reemplaza las alternativas previas de un único sector activo sin reasignación temporal o múltiples sectores activos simultáneos.
