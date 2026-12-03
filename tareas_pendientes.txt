@@ -5533,3 +5533,15 @@ GOS-DATA-169-R4 — PANEL ADMINISTRADOR VS DESARROLLADOR (2026-12-03)
 - La asignación de roles se realiza desde panel administrador. La configuración de UI no introduce RBAC backend.
 - Estado: auditoría completada; diseño de pantallas/contratos y pruebas pendientes. DATA-169 abierta.
 ================================================================================
+
+
+
+================================================================================
+GOS-DATA-169-R2/R5 — CAPACIDAD DINÁMICA Y PRUEBAS PROPUESTAS (2026-12-03)
+================================================================================
+- H-169-23: getDivisionTechniciansCount devuelve 4 como capacidad cuando Tecnicos está vacío y usa length || 4; debe derivarse de catálogo/configuración, nunca inventar cuatro técnicos.
+- handleGetTechnicians carga tabla dinámica pero requiere TecnicoID en DTO; autoasignación aún persiste nombres en órdenes.
+- FK de asignación temporal D25 sigue pendiente entre UsuarioID y TecnicoID; resolver vínculo real antes de constraint.
+- Pruebas R5 propuestas: división nueva sin cambio de código; desactivación conserva historial; técnico nuevo/renombrado por ID; rol nuevo asignado desde Admin; separación Admin/Developer; catálogos vacíos sin seeds/capacidad ficticia; mapa sin fallback; D25 temporal; referencias por ID; búsqueda final sin hardcodes.
+- R5 no ejecutado; inventario global aún parcial.
+================================================================================

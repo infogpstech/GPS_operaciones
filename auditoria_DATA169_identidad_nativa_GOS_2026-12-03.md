@@ -267,3 +267,23 @@ Estado R3: avance parcial, no cerrado. DATA-169-R2 mantiene pendientes cardinali
 - El inventario de rutas activas confirma index.html carga main.js; migracion.html es página separada. No se realizó navegación ni ejecución de la consola, ni llamadas de red.
 
 Estado R4: auditoría de situación actual completada; diseño detallado de pantallas/contratos y pruebas de integración pendiente. DATA-169 continúa abierta.
+
+
+
+## 11. DATA-169-R2/R5 — capacidad dinámica y criterios de aceptación
+- H-169-23: services/gos/gos-core.js, handleGetDivisionTechniciansCount (línea 2068) devuelve count=4 cuando Tecnicos está vacío y también usa totalTechs.length || 4. Esto inventa capacidad aunque no haya técnicos registrados. La capacidad debe derivarse de registros activos/configuración explícita; si no hay técnicos, devolver 0 o estado vacío, no un número fijo.
+- handleGetTechnicians (línea 2180) obtiene técnicos dinámicamente desde la tabla Tecnicos, pero el DTO no proyecta explícitamente un ID contractual normalizado y los consumidores operativos siguen usando nombre. Debe devolver TecnicoID y usarlo en relaciones.
+- handleAutoAssignTechnical (línea 683) consulta Tecnicos pero selecciona/almacena el nombre en Ordenes. La migración a TecnicoID debe abarcar selección, orden, disponibilidad, firmas, historial y métricas, conservando nombre como etiqueta histórica/proyección.
+- D25 se había documentado con UsuarioID, mientras que el catálogo Tecnicos ya posee ID propio y el modelo operativo asigna técnicos. No fijar FK de Asignaciones_Temporales_Sector hasta determinar si cada técnico tiene cuenta GOS y cómo se relacionan UsuarioID/TecnicoID. Propuesta de trabajo: una identidad canónica para asignaciones temporales y proyección al usuario asociado, si existe.
+- Pruebas sintéticas de aceptación propuestas:
+  1. Crear división nueva desde Admin y verla en formularios, agenda, filtros y asignaciones sin editar código.
+  2. Desactivar división: no aparece para nuevas asignaciones; el historial conserva su nombre/ID.
+  3. Crear técnico desde Admin y verlo en asignación/disponibilidad; cambiar su nombre no altera referencias por TecnicoID.
+  4. Crear rol nuevo, asignarlo desde Admin y cargar su configuración UI por RoleID sin agregar cadenas al código.
+  5. Administrador y desarrollador abren áreas distintas; uno no se convierte en el otro por alias ni comparte automáticamente sus privilegios.
+  6. Catálogo vacío no produce divisiones, usuarios, técnicos, roles o capacidad ficticia.
+  7. División sin coordenadas no usa centro de otra división.
+  8. Asignación temporal D25 resuelve sector efectivo y vuelve al sector base; no hay solapes ni fallback.
+  9. El frontend no depende de nombres visibles como claves de relación.
+  10. Búsqueda estática final no encuentra listas hardcodeadas de roles/divisiones ni seeds personales en código productivo.
+- R5 queda como diseño de pruebas; no se ejecutó runtime. La búsqueda global sigue parcial, por lo que no declarar ausencia total de hardcodes.

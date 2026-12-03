@@ -1497,3 +1497,10 @@ El usuario aclaró que Users externo no debe utilizarse, que GOS debe tener sus 
 - Se confirma que el formulario de usuario actual usa roles/sectores fijos y que la navegación Administración se muestra por comparaciones hardcodeadas.
 - migracion.html está identificado como Consola de Desarrollador y debe mantenerse independiente del panel administrador.
 - Añadidos H-169-21/22. Diseño de panel y pruebas pendientes; sin cambios funcionales.
+
+
+
+[2026-12-03] — GOS-DATA-169-R2/R5: capacidad de técnicos y pruebas propuestas
+- Se detecta default fijo de cuatro técnicos en getDivisionTechniciansCount; añadido H-169-23.
+- Se documenta DTO TecnicoID y migración de relaciones textuales; D25 requiere resolver identidad UsuarioID/TecnicoID.
+- Se proponen 10 pruebas sintéticas para catálogos dinámicos y separación de paneles. No ejecutadas.

@@ -2679,3 +2679,10 @@ H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas
 - El enlace Administración actual depende de cadenas de rol hardcodeadas; el formulario de usuario contiene listas fijas de roles/sectores.
 - migracion.html está rotulado como Consola de Desarrollador. Se mantiene separado del panel administrador; no fusionar funciones.
 - H-169-21/22 registrados. Siguiente: diseñar el panel administrador dinámico y completar inventario global de código/Legacy; DATA-169-R2/R3 siguen abiertos.
+
+
+
+## DATA-169-R2/R5 — técnico y capacidad dinámica (2026-12-03)
+- H-169-23: capacidad predeterminada 4 cuando no hay técnicos; no debe inventarse disponibilidad. handleGetTechnicians es dinámico pero las referencias de órdenes siguen por nombre.
+- FK de asignación temporal D25 UsuarioID/TecnicoID continúa sin resolver por falta de evidencia de cardinalidad.
+- Pruebas R5 diseñadas, no ejecutadas; inventario global no cerrado.
