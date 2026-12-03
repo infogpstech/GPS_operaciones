@@ -178,3 +178,14 @@ El usuario aclaró: «el servicio de user externo ya no debe estar, la plataform
 GOS tendrá su propio subsistema con persistencia GOS: GOS-Admin administra Usuarios, perfiles, roles, permisos y sectores; GOS-Auth administra Credenciales y autenticación. No se crea un noveno deployment GOS-Users por inferencia. La única integración externa permitida es GPSpedia/CATALOG read-only; quedan excluidos AUTH, USERS, WRITE, FEEDBACK y la hoja Users.
 La selección inicial D23=A para inspección read-only queda REVOCADA/SUPERSEDIDA. Prohibido conectar, inspeccionar, consultar, exportar, copiar, importar, sincronizar, modificar, borrar o migrar Users de GPSpedia. Las cuentas se crearán nativamente en GOS, sin migración.
 H-101/GOS-RV-045 sigue abierto como deuda de código: retirar dependencias externas y sustituirlas por contratos GOS-Admin/GOS-Auth, incluyendo consumidores indirectos como lockSlot y reportes. No tocar GPSpedia ni datos reales; probar con fixtures sintéticos. No cerrar hasta demostrar cero dependencias externas.
+
+ 
+## D25 — Cardinalidad Usuario-Sector (DATA-169)
+
+**Estado: PENDIENTE DE DECISIÓN.** D01-D24 no resolvieron esta cardinalidad. La auditoría DATA-169 encontró que el perfil frontend consume un solo campo Sector y los handlers devuelven la primera relación activa; también encontró duplicados posibles, por lo que el comportamiento actual no constituye una constraint válida.
+
+- [ ] **A. Un solo sector activo por usuario (RECOMENDADA).** Consecuencia: coincide con el perfil actual y simplifica reservas/reportes. Se permite conservar relaciones históricas inactivas; cada usuario puede tener como máximo una relación Activa.
+- [ ] **B. Varios sectores activos por usuario.** Consecuencia: requiere sector principal/contexto activo y adaptar perfil, reservas, filtros, reportes y consumidores que hoy esperan un único Sector.
+- [ ] **C. Aplazar.** Consecuencia: no se aprueba cardinalidad ni constraints; DATA-169 queda parcialmente pendiente.
+
+**Recomendación:** A, basada en el contrato actual de UI y handlers. No se aplica sin respuesta expresa del usuario.
