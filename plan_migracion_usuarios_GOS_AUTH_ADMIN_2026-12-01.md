@@ -2,7 +2,9 @@
 
 **Fecha:** 2026-12-01  
 **Base:** arquitectura_servicios_GOS.md, matriz RBAC, auditoría del backend y frontend.  
-**Estado:** contrato de migración propuesto; no se ha exportado ni migrado información real.
+**Estado:** PLAN HISTÓRICO PARCIALMENTE SUPERSEDIDO (2026-12-03). Se conserva como inventario de hallazgos y propuesta de identidad propia GOS; queda CANCELADA toda migración, inspección, exportación o importación desde Users de GPSpedia.
+
+> Directiva vigente: GOS tendrá usuarios propios. GOS-Admin será propietario de perfiles y administración; GOS-Auth será propietario de credenciales. No consultar ni migrar Users de GPSpedia. La única integración externa es CATALOG read-only. Las fases históricas de migración externa no deben ejecutarse.
 
 ## 1. Estado actual verificado
 
@@ -105,30 +107,15 @@ Si un usuario puede pertenecer a varios sectores, la relación será N:M y el co
 8. El tiempo de vida y la política de cambio de permisos deben limitar la ventana de claims antiguos. La revocación distribuida no se asume; el mecanismo criptográfico y la caducidad deben aprobarse en la prueba técnica de Apps Script.
 9. El mecanismo de firma no se implementa hasta demostrar en Apps Script la API criptográfica disponible, protección de secretos por ScriptProperties, verificación en los ocho proyectos y rotación segura. No poner secretos en frontend ni repositorio.
 
-## 5. Migración desde Users externo
+## 5. Creación nativa de usuarios GOS — reemplaza cualquier migración externa
 
-### Fase A — preparación sin escritura
-1. Obtener autorización y exportación controlada, de solo lectura, del origen Users y Usuarios_Sectores; no guardar contraseñas ni hashes en logs, commits ni informes.
-2. Capturar conteos, duplicados, usernames normalizados, IDs, roles, sectores y estado; los datos reales permanecen en un archivo/entorno restringido fuera del repositorio.
-3. Mapear privilegios heredados a Roles.ID y sector a Sectores.ID. Registros sin rol/sector inequívoco pasan a revisión manual; no asignar sector predeterminado.
-4. Clasificar credenciales heredadas: hash SHA-256 reconocible, texto plano, formato desconocido, vacía.
-5. Preparar una tabla de correspondencia legacy ID -> UsuarioID GOS, sin publicar valores.
-
-### Fase B — carga aislada
-1. Crear Usuarios, Credenciales, Usuarios_Sectores y catálogos GOS en un Spreadsheet aislado.
-2. Generar IDs GOS estables; no reutilizar data.length como ID.
-3. Migrar perfiles y relaciones; validar unicidad, FK, cardinalidad, estado y conteos.
-4. Para hashes SHA-256 heredados, permitir una verificación transitoria única y rehash con KDF nueva al login exitoso, si la compatibilidad se prueba. Para texto plano o formato desconocido, no copiar la contraseña en claro: marcar ResetRequerido y exigir restablecimiento seguro.
-5. Nunca copiar credenciales a Usuarios ni mantener dual-write con GPSpedia.
-6. Probar login, bloqueo, cambio propio, reset administrativo, usuario inactivo, rol/sector cambiado y cuentas duplicadas con datos sintéticos.
-
-### Fase C — corte
-1. Validar cuentas de prueba por cada rol y sector, incluyendo privilegios denegados.
-2. Hacer Code Review, comparación contra exportación restringida y confirmar respaldo/rollback.
-3. Cambiar ServiceRouter para que login vaya a GOS-Auth y CRUD vaya a GOS-Admin; no usar AUTH/USERS/WRITE/FEEDBACK.
-4. GOS-Auth y los otros siete deployments validan el contexto firmado localmente; routeAction adjunta el contexto a las acciones GOS.
-5. Mantener la fuente legacy intacta y fuera del flujo activo; no borrar ni modificar registros en GPSpedia.
-6. Si falla el corte, volver a la versión anterior de la aplicación como rollback controlado; no agregar fallback permanente a GPSpedia en el nuevo runtime.
+No existe fase de inspección, exportación, importación, sincronización ni corte desde Users de GPSpedia.
+1. Crear esquema Usuarios bajo GOS-Admin, Credenciales bajo GOS-Auth y Usuarios_Sectores bajo GOS-Admin, con IDs estables y constraints aprobadas en F-33/DATA-169.
+2. Definir contratos para alta inicial de administradores, creación de usuarios, asignación de rol/sector, cambio y restablecimiento de contraseña. Los registros se crean de nuevo dentro de GOS; no se importan perfiles ni hashes desde GPSpedia.
+3. Resolver handleLockSlot, reportes y consumidores que consultan Users externo o Usuarios auxiliar: usar el contrato GOS propietario correspondiente, sin fallback externo.
+4. Probar solo con fixtures sintéticos y Spreadsheet falso/aislado. No usar usuarios, contraseñas, hashes ni datos personales reales.
+5. Eliminar del runtime GOS helpers, endpoints, configuraciones y referencias a AUTH/USERS/WRITE/FEEDBACK de GPSpedia. CATALOG permanece separado y read-only.
+6. No cerrar H-101/GOS-RV-045 hasta demostrar mediante búsqueda global y pruebas que no queda consumidor de Users externo ni escritura a GPSpedia.
 
 ## 6. Contratos de API propuestos
 
