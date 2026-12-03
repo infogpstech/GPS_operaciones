@@ -3,7 +3,7 @@
 **Fecha:** 2026-12-03  
 **Repositorio:** infogpstech/GPS_operaciones  
 **Rama de trabajo:** v1_work  
-**Estado:** RESPUESTA RECIBIDA — D01-D24 opción A; alcance sensible D23 limitado a read-only
+**Estado:** D01-D22 y D24 aprobadas opción A. D23 SUPERSEDIDA/REVOCADA por instrucción del usuario del 2026-12-03.
 
 ## Instrucciones para responder
 - Marca una sola opción por decisión (A, B o C), salvo las condiciones de seguridad de D23 que son controles acumulativos.
@@ -123,19 +123,9 @@
 - [ ] B. Token multiorden. Consecuencia: mayor alcance y necesidad de rediseñar autorización/privacidad.
 - [ ] C. Aplazar. Consecuencia: BETA-GOS-006 bloqueada.
 
-## D23 — Users externo: autorización separada
-- [ ] A. Autorizar solo inspección restringida read-only. Consecuencia: permite estudiar estructura; NO autoriza exportar, copiar, modificar o migrar cuentas.
-- [ ] B. No autorizar acceso todavía. Consecuencia: H-101 sigue bloqueada; se continúa con documentación y pruebas sintéticas.
-- [ ] C. Solicitar preparación de piloto de migración. Consecuencia: NO autoriza ejecución. Antes se necesita autorización separada con entorno, datos, responsable, respaldo, rollback y pruebas definidos.
+## D23 — Users externo: decisión supersedida
 
-**Controles acumulativos obligatorios antes de migración real:**
-- [ ] No modificar ni eliminar información en GPSpedia.
-- [ ] No realizar dual-write.
-- [ ] No migrar credenciales sin procedencia verificable.
-- [ ] Duplicados y relaciones ambiguas pasan a revisión manual.
-- [ ] No guardar credenciales, hashes ni datos personales reales en GitHub.
-- [ ] Completar pruebas piloto y verificar rollback.
-- [ ] Obtener autorización específica para cada operación sobre datos reales.
+**Estado: REVOCADA / NO APLICABLE.** La respuesta inicial seleccionó A, pero el usuario aclaró el 2026-12-03 que GOS debe tener su propio servicio de usuarios y que de GPSpedia solo se utilizará CATALOG. No se autoriza inspección, conexión, exportación, copia, importación, sincronización, modificación ni migración de Users externo. GOS creará usuarios propios mediante GOS-Admin (perfiles) y GOS-Auth (credenciales).
 
 ## D24 — Alcance general de aprobación
 - [ ] A. Aprobar las propuestas A de D01-D22. Consecuencia: habilita actualización documental de matriz/arquitectura/contratos dentro de ese alcance; NO autoriza migración, acceso real, despliegue ni escrituras productivas.
@@ -173,3 +163,7 @@ Escribe aquí cambios, condiciones o alternativas por ID. Una opción no contemp
 **Responsable:** usuario del proyecto, mediante respuesta explícita en esta conversación. **Fecha:** 2026-12-03.
 
 **Siguiente actividad habilitada:** reabrir DATA-169 para resolver con evidencia las cardinalidades, IDs, PK/UK/FK, tipos, nullability, defaults e idempotencia pendientes. La aprobación de ownership no predetermina esas decisiones de esquema; cada decisión que no tenga evidencia suficiente se mantendrá pendiente y se presentará al usuario.
+
+
+## Addendum de alcance posterior (2026-12-03)
+La selección inicial D23=A queda expresamente revocada/supersedida. La única integración externa de GOS será GPSpedia/CATALOG read-only. Usuarios, perfiles y credenciales serán propios de GOS mediante GOS-Admin y GOS-Auth. No acceder a Users externo ni migrar cuentas. D01-D22 y D24 conservan su aprobación en el alcance ya registrado.
