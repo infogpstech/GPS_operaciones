@@ -556,3 +556,6 @@ RESPUESTA DEL USUARIO — APROBACIÓN DATA-167 (2026-12-03)
 «a todas selecciono la respuesta que recomiendas»
 Interpretación registrada: opción A en cada decisión D01-D24 del formulario. D23 queda estrictamente limitada a inspección read-only de Users externo; no se autoriza exportar, copiar, modificar, migrar, escribir ni borrar. D24 aprueba propuestas A de D01-D22 para documentación/diseño, no migración, despliegues, escrituras productivas ni cierre de Gate 0/F-33/Beta. DATA-169 queda habilitada para resolver cardinalidades, IDs y constraints con evidencia propia.
 ================================================================================
+
+
+ADDENDUM 2026-12-03 — Se revoca D23=A: no inspeccionar ni migrar Users externo. GOS tendrá Usuarios/perfiles propios en GOS-Admin y Credenciales en GOS-Auth. La única integración externa permitida es GPSpedia/CATALOG read-only. H-101 sigue abierto para eliminar dependencias heredadas sin acceder a GPSpedia.
