@@ -1456,3 +1456,9 @@ El usuario aclaró que Users externo no debe utilizarse, que GOS debe tener sus 
 - SchemaRegistry recibe addendum candidato para Usuarios/GOS-Admin, Credenciales/GOS-Auth y Usuarios_Sectores/GOS-Admin; no aprobado.
 - Se agrega D25 para cardinalidad Usuario-Sector; recomendación un sector activo por usuario, pendiente de respuesta.
 - Sin cambios funcionales, datos reales, accesos externos ni deployments. H-101/GOS-RV-045 sigue abierto.
+
+
+[2026-12-03] — DATA-169, ampliación de auditoría frontend
+- Cuantificadas referencias del perfil: 20 usos de Sector y 10 de Privilegios en main.js.
+- Confirmados dos fallbacks de login a San Pedro Sula y consumidores de sector en agenda, formularios, asignación y recepción.
+- Se documentan H-169-06/H-169-07; D25 continúa pendiente. Sin cambios de código ni pruebas runtime.
