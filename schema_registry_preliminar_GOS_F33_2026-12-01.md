@@ -109,3 +109,28 @@ La directiva del usuario revoca/supersede D23=A. Users externo de GPSpedia queda
 **Evidencia:** auditoría estática DATA-169 en auditoria_DATA169_identidad_nativa_GOS_2026-12-03.md. El código actual aún contiene llamadas externas y rutas AUTH; no se han eliminado.
 
 **Estado:** BORRADOR NO APROBADO. DATA-169 parcialmente avanzada; D25 pendiente. No implementar constraints ni cambiar handlers hasta cerrar cardinalidad y completar pruebas/Code Review.
+
+
+## Resolución DATA-169 / D25 — modelo sectorial temporal (2026-12-03)
+
+La decisión D25 queda resuelta: no se manejarán varios sectores activos simultáneos como membresías equivalentes. Se separa un sector base permanente de una asignación temporal efectiva.
+
+### Entidades candidatas
+
+- **Usuarios:** incorpora/referencia SectorBaseID (FK a Sectores) como asignación habitual del usuario. Owner GOS-Admin.
+- **Asignaciones_Temporales_Sector:** tabla nueva propiedad de GOS-Admin:
+  - AsignacionTemporalID PK estable.
+  - UsuarioID FK a Usuarios.
+  - SectorDestinoID FK a Sectores.
+  - FechaInicio, FechaFin (intervalo inclusivo en zona horaria operativa GOS).
+  - Estado (Programada, Activa, Finalizada, Cancelada).
+  - Motivo obligatorio.
+  - FechaCierre y MotivoCierre para terminación anticipada.
+  - CreatedAt, UpdatedAt.
+- El sector efectivo es el destino de la asignación temporal vigente; si no existe, es SectorBaseID.
+- Se conserva historial de asignaciones finalizadas/canceladas. Se permiten asignaciones futuras no superpuestas.
+- No se permiten intervalos superpuestos para el mismo usuario ni dos asignaciones temporales efectivas simultáneas.
+- El Sector del DTO frontend sigue siendo el sector efectivo para compatibilidad; agregar SectorBase, AsignacionTemporal y vigencia como campos complementarios.
+- No se permite fallback automático a San Pedro Sula ni a Tecnicos cuando falte SectorBaseID o la relación temporal esté ambigua.
+
+**Restricción pendiente de formalización técnica:** prevenir solapamiento de intervalos por UsuarioID, normalizar fecha/hora y zona horaria, y definir la transición Programada→Activa→Finalizada sin depender de procesos de despliegue no aprobados. La regla funcional sí está aprobada; SchemaRegistry sigue borrador hasta DATA-170 y revisión.
