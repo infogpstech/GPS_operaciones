@@ -5414,3 +5414,16 @@ GOS-DATA-169 — RESPUESTA DEL USUARIO RECIBIDA (2026-12-03)
 - DATA-169 queda HABILITADA para resolver cardinalidades, IDs, PK/UK/FK, tipos/nullability/defaults e idempotencia mediante evidencia estática/sintética. No inferir decisiones de esquema no aprobadas.
 - DATA-170 SchemaRegistry v1 y DATA-171 bootstrap/backup siguen condicionadas al cierre verificable de DATA-169; Beta/Gate 0 continúan bloqueados hasta sus criterios.
 ================================================================================
+
+
+================================================================================
+DIRECTIVA NUEVA — USERS NATIVO GOS (2026-12-03)
+================================================================================
+- REVOCADA/SUPERSEDIDA D23=A de DATA-167. No acceder, inspeccionar, exportar, copiar, importar, sincronizar, modificar ni migrar Users externo de GPSpedia.
+- GOS tendrá su propio subsistema: GOS-Admin = Usuarios/perfiles/CRUD/roles/permisos/sectores; GOS-Auth = Credenciales y operaciones básicas de contraseña. Persistencia solo en recursos GOS.
+- No crear un noveno deployment GOS-Users por inferencia; ownership divide la capacidad entre Admin y Auth. Un cambio de topología requiere decisión aparte.
+- Única integración externa permitida: GPSpedia/CATALOG read-only. No AUTH/USERS/WRITE/FEEDBACK.
+- Prioridad H-101/GOS-RV-045: retirar del runtime GOS call sites/helpers/configuración que acceden a Users externo y sustituirlos por contratos propios. Resolver Usuarios local auxiliar, lockSlot, reportes y consumidores indirectos. No tocar GPSpedia.
+- Definir Usuarios, Credenciales y Usuarios_Sectores en DATA-169 con IDs/constraints basados en evidencia. Cuentas creadas nativamente, sin migración.
+- Pruebas sintéticas; no datos reales. No cerrar H-101 hasta búsqueda global y pruebas demuestren cero dependencias externas.
+================================================================================
