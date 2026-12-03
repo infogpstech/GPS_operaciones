@@ -189,3 +189,22 @@ H-101/GOS-RV-045 sigue abierto como deuda de código: retirar dependencias exter
 - [ ] **C. Aplazar.** Consecuencia: no se aprueba cardinalidad ni constraints; DATA-169 queda parcialmente pendiente.
 
 **Recomendación:** A, basada en el contrato actual de UI y handlers. No se aplica sin respuesta expresa del usuario.
+
+
+## Resolución D25 — sector base y asignación temporal (2026-12-03)
+
+**RESUELTA POR INSTRUCCIÓN DEL USUARIO**
+
+El usuario indicó que el sistema debe permitir asignar temporalmente un técnico de una división a otra para cubrir una baja de personal.
+
+Se descartan las alternativas anteriores A/B/C. Se aprueba el siguiente modelo:
+1. Cada usuario conserva un único sector base permanente.
+2. GOS-Admin permite asignar temporalmente al técnico a otro sector con fecha de inicio, fecha de finalización y motivo operativo.
+3. Mientras la asignación temporal esté vigente, el sector efectivo es el sector destino temporal.
+4. Al vencer o cerrar anticipadamente la asignación, el sector efectivo vuelve al sector base automáticamente, sin alterar el registro permanente.
+5. Se conserva historial y se permiten asignaciones futuras. No se permiten períodos superpuestos para el mismo usuario ni más de una asignación temporal efectiva simultánea.
+6. Se puede cerrar anticipadamente, registrando fecha/hora y motivo.
+7. Si falta sector base o existe conflicto, se informa; no se aplica fallback silencioso.
+8. La UI conserva el campo Sector como proyección del sector efectivo y presenta también el sector base y el período temporal.
+
+**Owner:** GOS-Admin. **Estado:** decisión funcional aprobada; diseño técnico y pruebas siguen pendientes. No autoriza despliegue ni cambios en datos reales.
