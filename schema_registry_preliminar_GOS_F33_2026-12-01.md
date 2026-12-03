@@ -93,3 +93,19 @@
 - main.js consume los handlers de listado/alta/actualización/baja/verificación/cambio de contraseña y getOvertimeReport.
 - H-101: escritura GOS sobre Users externo heredado; H-102: autenticación/validación de roles en servidor. Ambos contradicen README.MD e Instrucciones.md y bloquean Gate 0/F-33.
 - Users externo sigue fuera del ownership de GOS; no ejecutar ni modificar estas rutas en datos reales. DATA-92/93 son solo caracterización del comportamiento actual, no aprobación normativa.
+
+ 
+## Addendum DATA-169 — identidad nativa GOS (2026-12-03)
+
+La directiva del usuario revoca/supersede D23=A. Users externo de GPSpedia queda excluido del inventario operativo y no se inspecciona, consulta, exporta, copia, sincroniza, modifica ni migra. CATALOG read-only es la única integración externa permitida.
+
+- Usuarios — GOS-Admin: entidad nativa candidata. UsuarioID estable como PK; Nombre_Usuario normalizado único; Nombre_Completo, RoleID, Estado, Telefono, Correo_Electronico y timestamps mínimos. No contiene credenciales.
+- Credenciales — GOS-Auth: entidad nativa candidata. CredentialID PK y UsuarioID FK UNIQUE a Usuarios; PasswordHash, estado/hash metadata mínimo y Fecha_Cambio. Sin sesión/token/claims ni mecanismos criptográficos avanzados.
+- Usuarios_Sectores — GOS-Admin: UsuarioID y SectorID como FKs estables; ID de relación; Estado y fechas. La cardinalidad activa queda pendiente de D25.
+- Roles/Permisos/Sectores: RoleID, PermissionID y SectorID son IDs estables candidatos; Permisos.RoleID referencia Roles y la combinación RoleID+Módulo+Acción es UNIQUE candidata.
+- El recurso local auxiliar Usuarios que usa lockSlot no tiene encabezados ni contrato; debe desaparecer como fuente independiente y reconciliarse con Usuarios/Usuarios_Sectores.
+- GOS crea cuentas nativamente; no existe proceso de migración de Users externo.
+
+**Evidencia:** auditoría estática DATA-169 en auditoria_DATA169_identidad_nativa_GOS_2026-12-03.md. El código actual aún contiene llamadas externas y rutas AUTH; no se han eliminado.
+
+**Estado:** BORRADOR NO APROBADO. DATA-169 parcialmente avanzada; D25 pendiente. No implementar constraints ni cambiar handlers hasta cerrar cardinalidad y completar pruebas/Code Review.
