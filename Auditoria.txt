@@ -4183,3 +4183,15 @@ Resultado: D01-D11 ownership aprobado; D12-D20 límites interservicio aprobados;
 Restricciones conservadas: D23 no autoriza exportación, copia, escritura, modificación, borrado o migración. No se accedió a Users externo ni a datos reales. D24 no autoriza deployments, escrituras productivas, migración ni cierre automático de Gate 0/F-33/Beta.
 DATA-169 queda habilitada para resolver cardinalidades/IDs/constraints con evidencia; ownership aprobado no determina automáticamente PK/FK/cardinalidad. Próxima auditoría: revisar relaciones OI-OT, recepción-OI/OT, Usuario-Sector, Roles-Permisos, Técnico-Sector y claves/eventos, contrastando todos los consumidores y pruebas sintéticas.
 ================================================================================
+
+
+================================================================================
+ADDENDUM — DIRECTIVA DEL USUARIO SOBRE USERS EXTERNO (2026-12-03)
+================================================================================
+El usuario aclaró que Users externo no debe formar parte de GOS; la plataforma debe tener su propio servicio de usuarios y de GPSpedia solo utilizar CATALOG.
+- Se REVOCA/SUPERSEDE la autorización previa D23=A para inspección read-only. No inspeccionar, conectar, exportar, copiar, importar, sincronizar, modificar ni migrar Users de GPSpedia.
+- GOS tendrá subsistema propio: GOS-Admin propietario de Usuarios/perfiles/CRUD/roles/permisos/sectores; GOS-Auth propietario de Credenciales y operaciones básicas de contraseña. Persistencia exclusiva GOS. No se crea un noveno deployment GOS-Users: capacidad distribuida Admin/Auth.
+- GPSpedia/CATALOG read-only es la única integración externa permitida. AUTH/USERS/WRITE/FEEDBACK y hoja Users externa quedan excluidos.
+- H-101/GOS-RV-045 sigue abierto como deuda de código: eliminar dependencias heredadas y sustituirlas por contratos GOS; probar con fixtures sintéticos. No acceder al origen ni migrar cuentas.
+- Los usuarios GOS se crean de forma nativa; no se importan desde GPSpedia.
+================================================================================
