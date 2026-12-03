@@ -167,3 +167,14 @@ Escribe aquí cambios, condiciones o alternativas por ID. Una opción no contemp
 
 ## Addendum de alcance posterior (2026-12-03)
 La selección inicial D23=A queda expresamente revocada/supersedida. La única integración externa de GOS será GPSpedia/CATALOG read-only. Usuarios, perfiles y credenciales serán propios de GOS mediante GOS-Admin y GOS-Auth. No acceder a Users externo ni migrar cuentas. D01-D22 y D24 conservan su aprobación en el alcance ya registrado.
+
+
+## Addendum de alcance — D23 revocada (2026-12-03)
+La selección inicial D23=A queda REVOCADA/SUPERSEDIDA por instrucción posterior del usuario. No se autoriza inspección, conexión, consulta, exportación, copia, importación, sincronización, modificación, borrado ni migración de Users GPSpedia. GOS tendrá Usuarios propios en GOS-Admin y Credenciales propias en GOS-Auth, con persistencia GOS. La única integración externa es CATALOG read-only. D01-D22 y D24 conservan su aprobación en el alcance previamente registrado.
+
+
+## DIRECTIVA VIGENTE — IDENTIDAD PROPIA GOS; USERS GPSpedia EXCLUIDO (2026-12-03)
+El usuario aclaró: «el servicio de user externo ya no debe estar, la plataforma debe de tener su propio servicio de users, lo unico que debe de utilizar de gpspedia es el catalogo».
+GOS tendrá su propio subsistema con persistencia GOS: GOS-Admin administra Usuarios, perfiles, roles, permisos y sectores; GOS-Auth administra Credenciales y autenticación. No se crea un noveno deployment GOS-Users por inferencia. La única integración externa permitida es GPSpedia/CATALOG read-only; quedan excluidos AUTH, USERS, WRITE, FEEDBACK y la hoja Users.
+La selección inicial D23=A para inspección read-only queda REVOCADA/SUPERSEDIDA. Prohibido conectar, inspeccionar, consultar, exportar, copiar, importar, sincronizar, modificar, borrar o migrar Users de GPSpedia. Las cuentas se crearán nativamente en GOS, sin migración.
+H-101/GOS-RV-045 sigue abierto como deuda de código: retirar dependencias externas y sustituirlas por contratos GOS-Admin/GOS-Auth, incluyendo consumidores indirectos como lockSlot y reportes. No tocar GPSpedia ni datos reales; probar con fixtures sintéticos. No cerrar hasta demostrar cero dependencias externas.
