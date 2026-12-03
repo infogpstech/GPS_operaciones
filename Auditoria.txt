@@ -4199,3 +4199,27 @@ El usuario aclaró que Users externo no debe formar parte de GOS; la plataforma 
 
 [2026-12-03] DIRECTIVA DEL USUARIO — USERS NATIVO GOS
 El usuario aclaró que Users externo no debe utilizarse, que GOS debe tener sus propios usuarios y que de GPSpedia solo se utilizará CATALOG. Se revoca/supersede la selección anterior D23=A de inspección read-only. No conectar, inspeccionar, consultar, exportar, copiar, importar, sincronizar, modificar, borrar ni migrar Users GPSpedia. GOS-Admin administra Usuarios/perfiles/roles/permisos/sectores; GOS-Auth administra Credenciales/autenticación, con persistencia GOS. CATALOG read-only es la única integración externa permitida; no AUTH/USERS/WRITE/FEEDBACK. H-101/GOS-RV-045 sigue abierto para retirar dependencias heredadas y validar contratos nativos con fixtures sintéticos. No tocar GPSpedia ni datos reales.
+
+ 
+ 
+================================================================================
+GOS-DATA-169 — AUDITORÍA ESTÁTICA DE IDENTIDAD NATIVA Y DEPENDENCIAS H-101 (2026-12-03)
+================================================================================
+**Solicitud de continuidad recibida:** «Continua». Se continúa DATA-169 y H-101 en v1_work, sin ampliar a migración ni a datos reales.
+
+**Evidencia revisada:** Instrucciones.md (incluido el procedimiento de decisiones y seguridad simple), README.MD, checkpoint.md, tareas_pendientes.txt, arquitectura_servicios_GOS.md, schema_registry_preliminar_GOS_F33_2026-12-01.md, formulario DATA-167 y auditorías DATA-84/92/93/109/110/115/120/123/124/125/134/155/156/160/168; código de services/gos/gos-core.js, main.js y Utilidades/api-config.js.
+
+**Hallazgos:**
+- H-169-01: CONFIG.GPSPEDIA_SPREADSHEET_ID/getGpsPediaUsersSheet conservan el acceso a Users externo. Listado, rol, alta, edición, baja, verifyPassword y changePassword dependen del helper; alta/edición/baja/cambio de contraseña escriben externamente.
+- H-169-02: main.js sigue enviando login a AUTH/login. api-config.js declara AUTH/USERS/WRITE/FEEDBACK. La directiva permite únicamente CATALOG como integración GPSpedia.
+- H-169-03: Usuarios_Sectores no tiene ID; lookup retorna primera relación activa; update modifica primera coincidencia; DATA-109 prueba duplicados. initializeSystem agrega mapeos demostrativos (DATA-110).
+- H-169-04: handleLockSlot crea/lee Usuarios local sin encabezados registrados y usa sector por defecto (DATA-84). handleGetUserSector también consulta Tecnicos y usa fallback San Pedro Sula (DATA-115).
+- H-169-05: handleGetOvertimeReport consume getUserRole; DATA-92/93 caracterizaron filtros/denegaciones por rol/sector en servidor, incompatibles con la política actual de no RBAC backend. Se deben sustituir, no reproducir.
+- H-169-06: contrato frontend requiere preservar campos del perfil y listado; no exponer PasswordHash. Login/CRUD/credenciales aún enrutan a AUTH/GOS_CORE.
+- IDs por data.length, credenciales junto al perfil, currentPassword opcional y baja física son defectos del modelo heredado; el nuevo diseño debe separar Admin/Auth, usar IDs estables y baja lógica.
+- El código actual espera un solo campo Sector, pero duplicados pueden coexistir. No hay evidencia suficiente para imponer cardinalidad; se crea D25.
+
+**Dictamen:** auditoría estática parcial completada. H-101/GOS-RV-045 confirmado ABIERTO; SchemaRegistry permanece BORRADOR NO APROBADO. No se modificó código funcional, esquema desplegado, endpoints, datos reales, GPSpedia ni Apps Script.
+
+**Plan:** continuar el diseño nativo de Usuarios/Credenciales/Usuarios_Sectores; conservar adaptadores de perfil; sustituir login por GOS-Auth y CRUD por GOS-Admin en una fase coordinada; retirar rutas prohibidas solo cuando existan los contratos propios; probar con fixtures sintéticos y Code Review. D25 se solicita por separado.
+================================================================================
