@@ -2639,3 +2639,10 @@ H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas
 - Cierre anticipado registra fecha/hora y motivo. Sin fallback silencioso si falta sector base o hay conflicto.
 - DTO frontend conserva Sector como sector efectivo y agrega sector base y vigencia.
 - D25 queda RESUELTA; DATA-169 continúa en diseño técnico y pruebas sintéticas. SchemaRegistry sigue BORRADOR. H-101 abierto; sin cambios funcionales ni despliegues.
+
+
+### DATA-169 — contrato temporal preliminar
+- Sector efectivo se calcula en lectura a partir de fechas; no necesita trigger para volver al sector base.
+- Intervalos ISO inclusivos; zona horaria única de GOS pendiente de confirmar. No solapar intervalos del mismo usuario; fechas consecutivas sin día compartido permitidas.
+- Cierre anticipado registra fecha y motivo. DTO conserva Sector efectivo y agrega SectorBase/indicadores de asignación temporal.
+- Se documentaron 14 pruebas contractuales sintéticas propuestas; aún no ejecutadas. SchemaRegistry continúa borrador.
