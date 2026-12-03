@@ -563,3 +563,12 @@ ADDENDUM 2026-12-03 — Se revoca D23=A: no inspeccionar ni migrar Users externo
 
 [2026-12-03] DIRECTIVA DEL USUARIO — USERS NATIVO GOS
 El usuario aclaró que Users externo no debe utilizarse, que GOS debe tener sus propios usuarios y que de GPSpedia solo se utilizará CATALOG. Se revoca/supersede la selección anterior D23=A de inspección read-only. No conectar, inspeccionar, consultar, exportar, copiar, importar, sincronizar, modificar, borrar ni migrar Users GPSpedia. GOS-Admin administra Usuarios/perfiles/roles/permisos/sectores; GOS-Auth administra Credenciales/autenticación, con persistencia GOS. CATALOG read-only es la única integración externa permitida; no AUTH/USERS/WRITE/FEEDBACK. H-101/GOS-RV-045 sigue abierto para retirar dependencias heredadas y validar contratos nativos con fixtures sintéticos. No tocar GPSpedia ni datos reales.
+
+ 
+ 
+================================================================================
+CONTINUIDAD SOLICITADA POR EL USUARIO — DATA-169 (2026-12-03)
+================================================================================
+«Continua»
+Interpretación: continuar de forma autónoma la auditoría estática y el diseño autorizado de identidad nativa GOS; registrar hallazgos y avanzar con tareas independientes. No implica autorización para consultar Users externo, modificar datos reales, desplegar ni tocar main.
+================================================================================
