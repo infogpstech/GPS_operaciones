@@ -2664,3 +2664,11 @@ H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas
 - Se mantienen pendientes de evidencia Técnico↔Usuario y FK canónica para D25 (UsuarioID/TecnicoID); no imponer constraints por inferencia.
 - Panel administrador gestiona catálogos y asignaciones; panel desarrollador mantiene herramientas técnicas. Perfiles separados; sin privilegios automáticos ni RBAC backend.
 - Siguiente: DATA-169-R3 inventario global de consumidores, nombres hardcodeados, seeds y fallbacks; luego R4 paneles y R5 pruebas sintéticas.
+
+
+
+## DATA-169-R3 — inventario estático parcial (2026-12-03)
+- Revisión de rutas activas: main.js, gos-core.js, api-config, index.html, portal.html, despachador y motores de negocio. Confirmadas listas de roles/divisiones, defaults, seeds y relaciones de técnicos por nombre.
+- Hallazgos H-169-17..20: referencias técnicas por nombre; fallback «Carlos Ruiz»; defaults de sector distribuidos; inventario global del árbol aún pendiente.
+- No se modificó código ni se ejecutaron pruebas runtime. No acceder a datos reales ni GPSpedia.
+- DATA-169-R2/R3 siguen abiertas; siguiente paso completar búsqueda global y clasificar referencias en pruebas/Legacy, sin tocar fuentes externas.

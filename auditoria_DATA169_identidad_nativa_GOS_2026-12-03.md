@@ -227,3 +227,29 @@ Ciclo de vida: catálogo activo seleccionable; inactivo no aparece para nuevas a
 - H-169-16: centros geográficos fijos y sectores de texto pueden producir selección de coordenadas por defecto incorrecta; las coordenadas serán opcionales y se resolverá ausencia como «sin centro geográfico configurado».
 
 **Estado:** R2 en progreso, modelo lógico candidato registrado. No se modificó código funcional ni esquema desplegado. Siguiente: R3 inventario global de consumidores y relaciones Técnico/Usuario, luego cerrar constraints y diseñar pruebas.
+
+
+
+## 9. DATA-169-R3 — inventario estático ampliado de consumidores (2026-12-03)
+
+Archivos activos revisados: main.js, services/gos/gos-core.js, Utilidades/api-config.js, index.html, portal.html, services/gos/despachador.js y Motores de negocio/{agenda,autenticacion,busqueda,consultas,despachador,planificacion,reportes}. Los módulos placeholder revisados no contienen catálogos ni nombres de roles/sectores. Esta revisión cubre rutas principales, no constituye aún búsqueda exhaustiva de los 152 archivos JS/HTML/CSS/JSON del árbol.
+
+Inventario adicional:
+- main.js líneas 14–40: comparaciones de rol en RBAC; línea 535, 1098–1099, 1741, 2946 y 3066 repiten arrays de nombres de rol/perfil. Línea 5007 mantiene lista fija de roles del formulario administrativo.
+- main.js líneas 1105, 5008 y 2196: catálogos de sectores y centros de mapa estáticos. Otras apariciones de «San Pedro Sula» se usan como defaults en formularios, agenda, cupos, recepción y proyecciones; deben eliminarse o transformarse en estado explícito «sin sector configurado» tras mapear cada flujo.
+- main.js línea 2722 contiene fallback de nombre «Carlos Ruiz» para Vendedor; no se considera técnico confirmado, pero es un nombre personal hardcodeado y debe eliminarse como identidad ficticia/default.
+- gos-core.js líneas 179–198: seeds de sectores y relaciones demostrativas; líneas 1451–1541 y otros handlers mantienen comparaciones por cadenas de rol. El backend conserva controles heredados por rol/sector incompatibles con la política vigente y no deben copiarse al nuevo GOS-Admin.
+- gos-core.js contiene consumidores de Tecnicos por nombre (órdenes, indisponibilidad, firmas, historial, reportes y despachador); los registros vienen de tabla, pero las referencias son textuales en varios recursos. Requiere migración a TecnicoID sin perder etiquetas históricas.
+- services/gos/despachador.js línea 141 compara lock.tecnico con tech.nombre; es dependencia por nombre y debe migrarse a ID estable.
+- index.html línea 73 solo define etiqueta/navegación de «Técnicos»; no contiene nombres de técnicos ni catálogos de divisiones.
+- Motores de negocio/agenda.js, autenticacion.js, busqueda.js, planificacion.js y reportes.js son placeholders sin listas de catálogos; consultas.js no presenta coincidencias de división/rol/técnico. portal.html tampoco presenta coincidencias.
+
+Límites: términos «Técnico» en etiquetas/encabezados no son nombres personales. Coordenadas de centros geográficos son configuración y deben trasladarse a metadatos opcionales. No asumir que cada técnico tiene cuenta de usuario; cardinalidad pendiente.
+
+Nuevos hallazgos:
+- H-169-17: referencias operativas a técnico almacenadas/contrastadas por nombre (despachador y tablas de órdenes/firmas/indisponibilidad/historial); riesgo de colisiones y renombres.
+- H-169-18: default personal «Carlos Ruiz» en main.js debe desaparecer; no usar personas ficticias como fallback de vendedor/actor.
+- H-169-19: defaults de sector aparecen en múltiples flujos; cada uno requiere tratamiento específico, sin reemplazar por otro sector fijo.
+- H-169-20: inventario no puede cerrarse solo con main.js/gos-core; queda búsqueda global del resto del árbol y clasificación de Legacy/plantillas antes de retirar rutas.
+
+Estado R3: avance parcial, no cerrado. DATA-169-R2 mantiene pendientes cardinalidad Técnico↔Usuario y FK temporal D25. No cambios funcionales, pruebas runtime, datos reales ni despliegues.

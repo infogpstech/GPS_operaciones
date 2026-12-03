@@ -5505,3 +5505,19 @@ Estado: requisito aprobado y registrado; auditoría estática inicial completada
 
 Siguiente tarea inmediata: DATA-169-R2, completar modelo lógico con evidencia y contrastar roles/sectores con arquitectura y esquema. DATA-170 sigue bloqueada hasta cierre revisado de DATA-169.
 ================================================================================
+
+
+
+================================================================================
+GOS-DATA-169-R3 — INVENTARIO ESTÁTICO AMPLIADO (2026-12-03)
+================================================================================
+Estado: PARCIAL; no cerrar inventario global.
+- Roles hardcodeados: main.js líneas 14–40, 535, 1098–1099, 1741, 2946, 3066 y formulario 5007; gos-core.js líneas 1451–1541 y handlers relacionados.
+- Divisiones y centros geográficos: main.js 1105, 2196, 5008; defaults de sector distribuidos por agenda, formularios, cupos y recepción.
+- Seeds: gos-core.js 179–198 agrega cinco sectores y tres relaciones demostrativas.
+- Técnicos: referencias por nombre en tablas de órdenes/firmas/indisponibilidad/historial; services/gos/despachador.js línea 141 compara nombre textual.
+- Nombre ficticio adicional: main.js línea 2722 usa «Carlos Ruiz» como fallback de Vendedor.
+- Módulos placeholder revisados sin listas fijas; index.html solo etiqueta navegación Técnicos.
+- H-169-17..20 añadidos al expediente. Queda búsqueda global del árbol y clasificación Legacy/fixtures. DATA-169-R2 pendiente de cardinalidad Técnico↔Usuario y FK temporal D25.
+- Sin cambios funcionales ni runtime. Próximo: completar inventario global, revisar tests/fixtures y resolver relaciones antes de SchemaRegistry v1.
+================================================================================
