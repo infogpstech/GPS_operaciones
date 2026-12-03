@@ -5444,3 +5444,21 @@ DIRECTIVA NUEVA — USERS NATIVO GOS (2026-12-03)
 El usuario indicó que Users externo no debe utilizarse; GOS debe tener su propio subsistema y de GPSpedia solo utilizar CATALOG. GOS-Admin administra Usuarios/perfiles/CRUD/roles/permisos/sectores; GOS-Auth administra Credenciales/autenticación. Persistencia exclusivamente GOS. No crear noveno deployment GOS-Users por inferencia. La única integración externa es GPSpedia/CATALOG read-only; no AUTH/USERS/WRITE/FEEDBACK.
 La aprobación inicial D23=A para inspección read-only queda REVOCADA/SUPERSEDIDA. Prohibido conectar, inspeccionar, consultar, exportar, copiar, importar, sincronizar, modificar, borrar o migrar Users GPSpedia. Las cuentas se crearán nativamente en GOS.
 H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas por contratos GOS-Admin/GOS-Auth, incluidos lockSlot, reportes y consumidores indirectos. No tocar GPSpedia ni datos reales. Probar con fixtures sintéticos; no cerrar hasta demostrar cero dependencias externas.
+
+ 
+ 
+================================================================================
+GOS-DATA-169 — AUDITORÍA DE IDENTIDAD NATIVA Y H-101 (2026-12-03)
+================================================================================
+- Expediente: auditoria_DATA169_identidad_nativa_GOS_2026-12-03.md.
+- Rama verificada: v1_work; HEAD base c9af2f89d4d19733a0a3528dd1e1b53859426f83. main protegida sin cambios; comparación 1222 ahead / 2 behind, ramas divergidas.
+- Auditoría estática: getGpsPediaUsersSheet y CONFIG.GPSPEDIA_SPREADSHEET_ID permanecen en services/gos/gos-core.js; getUserRole, getUsersList, createUser, updateUser, deleteUser, verifyPassword y changePassword dependen de Users externo.
+- main.js mantiene AUTH/login; api-config.js declara AUTH/USERS/WRITE/FEEDBACK. Solo CATALOG puede quedar como integración externa.
+- Fuentes locales fragmentadas: Usuarios_Sectores textual y sin ID; helper busca primera relación activa; update modifica solo la primera; initializeSystem añade seeds demo; handleLockSlot crea/lee Usuarios auxiliar y asigna sector predeterminado; getUserSector usa fallback Tecnicos/San Pedro Sula.
+- handleGetOvertimeReport usa getUserRole indirectamente. Las comprobaciones de rol/sector servidoras son legado incompatible con la política simple y no deben reproducirse en Admin/Auth.
+- Se conserva el contrato frontend de perfil: Nombre_Usuario, Nombre_Completo, Privilegios, Sector, ID; listado además usa teléfono/correo. Sin PasswordHash en respuestas.
+- DATA-169: candidatos Usuarios (GOS-Admin), Credenciales (GOS-Auth) y Usuarios_Sectores (GOS-Admin) documentados en auditoría y addendum SchemaRegistry. IDs estables; UsuarioID único en Credenciales; RoleID FK; UNIQUE(RoleID,Módulo,Acción) candidato.
+- D25 pendiente: un solo sector activo por usuario (recomendado) o varios sectores activos; el código actual no prueba la regla de negocio. Formulario actualizado.
+- H-101/GOS-RV-045 sigue ABIERTO. No modificar handlers/rutas hasta tener contratos nativos y secuencia coordinada; no tocar GPSpedia ni datos reales. No desplegar.
+- DATA-170 SchemaRegistry v1 y DATA-171 bootstrap/backup permanecen bloqueadas por cierre DATA-169/Gate 0/F-33.
+================================================================================
