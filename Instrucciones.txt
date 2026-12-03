@@ -527,3 +527,24 @@ CIERRE GOS-DATA-163 — PRUEBAS ESTÁTICAS DE RUTAS (2026-12-02)
 - GitHub Pages build/deploy automático run 46976102274: SUCCESS. No se desplegó Apps Script.
 - Siguiente: DATA-164, diseño lógico del ServiceRouter GOS-Admin/GOS-Auth, sin implementación/cutover hasta F-33.
 ================================================================================
+
+
+================================================================================
+SOLICITUD DEL USUARIO — FORMULARIO DE DECISIONES Y PROCEDIMIENTO DE APROBACIÓN (2026-12-03)
+================================================================================
+bueno, dame aqui un formulario con las desisiones que hay que autorizar y cada una con las opciones, y consecuencas correspondientes tipo check
+
+ejemplo 
+
+
+decision 1: tomar una desision entre a, b, c
+
+
+a (  ) pero pasa x
+b (  ) pero pasa y
+c ( ) pero pasa z
+
+
+registrar este procedimiento en el procedimdiento de trabajo para que el agente no se quede bloqueado y permita al usuario tomar desicisiones de manera efectiva
+================================================================================
+Interpretación: preparar un formulario de aprobación por decisión, con alternativas mutuamente excluyentes cuando corresponda, consecuencias técnicas/operativas, recomendación justificada y opción explícita de aplazar. Incorporar al procedimiento normativo una puerta de decisiones del usuario que permita aprobaciones parciales, registre el alcance exacto, no infiera consentimiento y mantenga avanzando las tareas independientes mientras las bloqueadas esperan respuesta.

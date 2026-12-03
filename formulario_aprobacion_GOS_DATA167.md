@@ -1,0 +1,158 @@
+# Formulario de decisiones GOS-DATA-167 — F-33 / Gate 0
+
+**Fecha:** 2026-12-03  
+**Repositorio:** infogpstech/GPS_operaciones  
+**Rama de trabajo:** v1_work  
+**Estado:** PENDIENTE DE RESPUESTA DEL USUARIO
+
+## Instrucciones para responder
+- Marca una sola opción por decisión (A, B o C), salvo las condiciones de seguridad de D23 que son controles acumulativos.
+- Puedes responder parcialmente usando IDs: `D01=A, D02=C, D12=A`. Las decisiones sin respuesta quedan pendientes.
+- A representa la propuesta del paquete DATA-167. B y C son alternativas para deliberación; no son decisiones ya aprobadas ni necesariamente el estado actual.
+- La recomendación no se considera seleccionada automáticamente. El silencio no significa aprobación.
+- Añade observaciones o solicita una alternativa si ninguna opción refleja tu decisión.
+- Aprobar ownership no autoriza por sí solo migración, acceso a Users real, despliegues ni cambios de producción.
+
+## D01 — Usuarios, Roles, Permisos, Sectores y Usuarios_Sectores
+- [ ] A. GOS-Admin (RECOMENDADA): Admin posee perfiles/roles/permisos/sectores; Auth solo credenciales. Consecuencia: separación clara de administración y autenticación.
+- [ ] B. GOS-Auth. Consecuencia: centraliza identidad, pero mezcla credenciales y administración; exige rediseñar contratos y matriz.
+- [ ] C. Aplazar. Consecuencia: ownership y esquema de identidad siguen bloqueados.
+
+## D02 — Credenciales
+- [ ] A. GOS-Auth (RECOMENDADA). Consecuencia: Auth es propietario exclusivo de credenciales; Admin no almacena contraseñas.
+- [ ] B. GOS-Admin. Consecuencia: centraliza identidad, pero cambia la separación Auth/Admin y obliga a revisar el diseño.
+- [ ] C. Aplazar. Consecuencia: esquema y migración de credenciales bloqueados.
+
+## D03 — Configuración global
+- [ ] A. GOS-Admin (RECOMENDADA). Consecuencia: un propietario para parámetros compartidos.
+- [ ] B. Configuración distribuida por servicio. Consecuencia: mayor independencia, pero exige separar parámetros compartidos y definir su sincronización.
+- [ ] C. Aplazar. Consecuencia: contrato global sin cerrar.
+
+## D04 — Configuración específica OI/OT
+- [ ] A. GOS-Orders (RECOMENDADA). Consecuencia: contadores y parámetros de órdenes quedan con su dominio.
+- [ ] B. GOS-Admin. Consecuencia: centraliza configuración, pero crea dependencia de Orders respecto de Admin.
+- [ ] C. Aplazar. Consecuencia: OTConfig sin propietario aprobado.
+
+## D05 — Notificaciones, Auditoría y Logs centrales
+- [ ] A. GOS-Admin (RECOMENDADA). Consecuencia: no se crean servicios adicionales; centraliza registros centrales.
+- [ ] B. Distribuir en servicios productores. Consecuencia: cada owner conserva sus eventos, pero se requiere consulta/consolidación interservicio.
+- [ ] C. Aplazar. Consecuencia: propiedad de estos recursos pendiente.
+
+## D06 — Reservas, Turnos e Indisponibilidad
+- [ ] A. GOS-Scheduler (RECOMENDADA). Consecuencia: planificación y disponibilidad en un solo dominio.
+- [ ] B. GOS-Dispatch. Consecuencia: concentra despacho y planificación, ampliando responsabilidades y acoplamiento.
+- [ ] C. Aplazar. Consecuencia: contrato de planificación bloqueado.
+
+## D07 — Técnicos, Ubicaciones y Viajes
+- [ ] A. GOS-Dispatch (RECOMENDADA). Consecuencia: concentra información operativa del despacho.
+- [ ] B. GOS-Admin. Consecuencia: mezcla administración de usuarios y operaciones de campo.
+- [ ] C. Aplazar. Consecuencia: propiedad de recursos operativos pendiente.
+
+## D08 — Órdenes, OI, OT, Historial de Estados y Clientes
+- [ ] A. GOS-Orders (RECOMENDADA). Consecuencia: ciclo de vida de órdenes y su historial bajo un mismo propietario.
+- [ ] B. Separar Clientes o Historial en otro servicio. Consecuencia: más contratos y reglas de integridad entre dominios.
+- [ ] C. Aplazar. Consecuencia: relaciones del esquema bloqueadas.
+
+## D09 — Recepción de Vehículos y Metadatos de Firmas
+- [ ] A. GOS-Reception (RECOMENDADA). Consecuencia: recepción y metadata quedan separadas de órdenes.
+- [ ] B. GOS-Orders. Consecuencia: reduce llamadas en algunos flujos, pero mezcla recepción y gestión de órdenes.
+- [ ] C. Aplazar. Consecuencia: contrato de recepción pendiente.
+
+## D10 — Archivos, Fotos, PDF, Firmas y Backup storage
+- [ ] A. GOS-Files (RECOMENDADA). Consecuencia: Reception conserva metadata y Files los binarios.
+- [ ] B. Cada servicio almacena sus archivos. Consecuencia: autonomía, pero exige estándar compartido de referencias, permisos y backup.
+- [ ] C. Aplazar. Consecuencia: contrato de almacenamiento sin cerrar.
+
+## D11 — Estadísticas, Rendimiento y Reportes de Horas Extras
+- [ ] A. GOS-Reports (RECOMENDADA). Consecuencia: un propietario de recursos analíticos.
+- [ ] B. Cada servicio administra sus reportes. Consecuencia: independencia, pero exige consolidar datos y métricas.
+- [ ] C. Aplazar. Consecuencia: propiedad analítica pendiente.
+
+## D12 — Inicialización de bases de datos
+- [ ] A. Cada servicio inicializa solo sus tablas (RECOMENDADA). Consecuencia: respeta ownership y evita escrituras cruzadas.
+- [ ] B. Inicializador central multi-owner. Consecuencia: arranque más simple, pero mantiene acceso cruzado.
+- [ ] C. Aplazar. Consecuencia: diseño de bootstrap bloqueado.
+
+## D13 — Recepción y actualización de órdenes
+- [ ] A. Reception envía comandos a Orders (RECOMENDADA). Consecuencia: Reception no escribe directamente tablas de Orders.
+- [ ] B. Reception escribe tablas de Orders. Consecuencia: menos llamadas, pero rompe aislamiento de propiedad.
+- [ ] C. Aplazar. Consecuencia: integración de recepción pendiente.
+
+## D14 — Historial de estados
+- [ ] A. Orders conserva historial (RECOMENDADA). Consecuencia: estado e historial bajo el mismo owner.
+- [ ] B. Reception conserva también los cambios. Consecuencia: posible duplicación/fuentes divergentes.
+- [ ] C. Aplazar. Consecuencia: integridad del historial sin resolver.
+
+## D15 — Almacenamiento de firmas
+- [ ] A. Reception gestiona metadata; Files almacena binarios (RECOMENDADA). Consecuencia: separación de metadatos y archivo físico.
+- [ ] B. Reception almacena también binarios. Consecuencia: simplifica el flujo, pero mezcla almacenamiento y recepción.
+- [ ] C. Aplazar. Consecuencia: contrato de firmas pendiente.
+
+## D16 — Backup y restauración
+- [ ] A. Cada owner exporta; Files coordina almacenamiento (RECOMENDADA). Consecuencia: cada servicio controla sus datos y el backup verifica componentes recibidos.
+- [ ] B. Un servicio central lee todas las tablas. Consecuencia: coordinación sencilla, pero acceso cruzado y dependencia entre owners.
+- [ ] C. Aplazar. Consecuencia: backup/restore no aprobados.
+
+## D17 — Configuración Drive
+- [ ] A. Configuración local en GOS-Files (RECOMENDADA). Consecuencia: Files no consulta configuración global en cada operación.
+- [ ] B. Configuración central en GOS-Admin. Consecuencia: centralización, pero dependencia de Admin.
+- [ ] C. Aplazar. Consecuencia: configuración Files pendiente.
+
+## D18 — Composición de historial y portal
+- [ ] A. Orders solicita proyecciones a Reception/Files (RECOMENDADA). Consecuencia: vista unificada sin apropiarse de sus tablas.
+- [ ] B. Orders copia los datos. Consecuencia: lecturas simples, pero duplicación y sincronización.
+- [ ] C. Aplazar. Consecuencia: vistas compuestas pendientes.
+
+## D19 — Perfil durante login
+- [ ] A. Auth verifica credenciales y solicita proyección mínima a Admin (RECOMENDADA). Consecuencia: Admin conserva propiedad del perfil; hay una consulta interservicio en login que debe probarse.
+- [ ] B. Auth mantiene copia local del perfil. Consecuencia: menos consultas, pero duplicación y riesgo de desactualización.
+- [ ] C. Aplazar. Consecuencia: contrato de login sin cerrar.
+
+## D20 — Consulta técnica de catálogo
+- [ ] A. CATALOG como adaptador externo read-only (RECOMENDADA). Consecuencia: consulta externa sin apropiarse de sus datos.
+- [ ] B. Catálogo interno propio. Consecuencia: independencia, pero exige sincronización y mantenimiento.
+- [ ] C. Aplazar. Consecuencia: contrato de consulta pendiente.
+
+## D21 — Generación de token QR (F-44)
+- [ ] A. Servidor genera token no predecible por orden; cliente no elige token (RECOMENDADA). Consecuencia: corrige fallback predecible y reduce manipulación.
+- [ ] B. Aceptar token del cliente. Consecuencia: riesgo de token débil/manipulado; exige controles adicionales y no satisface la propuesta F-44 por sí sola.
+- [ ] C. Mantener actual. Consecuencia: H-166-01 permanece abierto; F-44 no puede aprobarse.
+
+## D22 — Alcance portal QR
+- [ ] A. Capacidad limitada a una orden y campos autorizados (RECOMENDADA). Consecuencia: no es sesión de usuario ni habilita otras órdenes.
+- [ ] B. Token multiorden. Consecuencia: mayor alcance y necesidad de rediseñar autorización/privacidad.
+- [ ] C. Aplazar. Consecuencia: BETA-GOS-006 bloqueada.
+
+## D23 — Users externo: autorización separada
+- [ ] A. Autorizar solo inspección restringida read-only. Consecuencia: permite estudiar estructura; NO autoriza exportar, copiar, modificar o migrar cuentas.
+- [ ] B. No autorizar acceso todavía. Consecuencia: H-101 sigue bloqueada; se continúa con documentación y pruebas sintéticas.
+- [ ] C. Solicitar preparación de piloto de migración. Consecuencia: NO autoriza ejecución. Antes se necesita autorización separada con entorno, datos, responsable, respaldo, rollback y pruebas definidos.
+
+**Controles acumulativos obligatorios antes de migración real:**
+- [ ] No modificar ni eliminar información en GPSpedia.
+- [ ] No realizar dual-write.
+- [ ] No migrar credenciales sin procedencia verificable.
+- [ ] Duplicados y relaciones ambiguas pasan a revisión manual.
+- [ ] No guardar credenciales, hashes ni datos personales reales en GitHub.
+- [ ] Completar pruebas piloto y verificar rollback.
+- [ ] Obtener autorización específica para cada operación sobre datos reales.
+
+## D24 — Alcance general de aprobación
+- [ ] A. Aprobar las propuestas A de D01-D22. Consecuencia: habilita actualización documental de matriz/arquitectura/contratos dentro de ese alcance; NO autoriza migración, acceso real, despliegue ni escrituras productivas.
+- [ ] B. Aprobar solo las decisiones seleccionadas individualmente. Consecuencia: solo las dependencias de decisiones aprobadas avanzan.
+- [ ] C. No aprobar por ahora. Consecuencia: se mantienen propuestas pendientes y se continúa con tareas independientes.
+
+## Observaciones / alternativas del usuario
+
+Escribe aquí cambios, condiciones o alternativas por ID. Una opción no contemplada se registra como REQUIERE ACLARACIÓN hasta evaluar sus consecuencias.
+
+## Registro de respuesta (completar por el agente)
+- Fecha de respuesta:
+- Decisiones recibidas:
+- Decisiones aprobadas y alcance:
+- Decisiones rechazadas/aplazadas:
+- Aclaraciones pendientes:
+- Autorizaciones sensibles separadas:
+- Tareas habilitadas:
+- Tareas que permanecen bloqueadas:
+- Commit de registro:

@@ -2558,3 +2558,14 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Se actualizó contexto_personal_GOS.md en commit fcd55d307d86aea1a8694bddc2d8635c2bc0a699.
 - Resultado de esta sesión: DATA-169 queda BLOQUEADA POR APROBACIÓN, sin cambios funcionales, pruebas Beta ni despliegue. H-101/GOS-RV-045, F-33, Gate 0 y Beta continúan bloqueados.
 - Siguiente paso habilitante: aprobación explícita de ownership y límites interservicio de las secciones 3 y 4 del paquete_decisiones_aprobacion_F33_GOS_DATA167_2026-12-02.md. Después, reabrir DATA-169 y definir cardinalidades/IDs/constraints con evidencia, documentar, probar y revisar.
+
+
+## Continuidad — DATA-169 formulario de decisiones y procedimiento (2026-12-03)
+- Rama de trabajo: v1_work. HEAD base antes del commit documental: 7ccdf68bcc52671fcf928bea0f919c17e8d7356d. Rama protegida main sin escrituras.
+- Auditoría: se detectó que DATA-167 solicitaba aprobación genérica sin opciones, consecuencias, selección parcial ni un procedimiento para continuar tareas independientes. También se identificó la necesidad de separar ownership de autorizaciones para datos reales/migración.
+- Cambios: Instrucciones.md incorpora procedimiento normativo de decisiones; formulario_aprobacion_GOS_DATA167.md registra 24 decisiones con alternativas, consecuencias y recomendación; Instrucciones.txt conserva el prompt exacto; Auditoria.txt, tareas_pendientes.txt, ChangesLogs.txt y contexto personal actualizados.
+- Respuestas del usuario: TODAVÍA NO RECIBIDAS. No se aprueba ninguna opción por defecto. El formulario permite responder por ID y parcialmente.
+- Estado DATA-169: procedimiento documental registrado; definición de cardinalidad/IDs/constraints continúa condicionada a aprobación de ownership. DATA-170/171, Gate 0/F-33/Beta siguen condicionados.
+- D23 (Users) es autorización independiente. Ninguna opción habilita por sí sola exportación, migración, escritura en GPSpedia, despliegue o acceso a datos reales; se exige alcance y controles específicos.
+- No hubo cambios funcionales, acceso a Sheets/Drive/Users, pruebas Beta ni despliegues. main no se modificó.
+- Siguiente paso: recibir respuestas por ID; registrar cada selección y alcance; continuar inmediatamente con tareas independientes permitidas y habilitar solo dependencias aprobadas.

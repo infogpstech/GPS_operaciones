@@ -313,6 +313,60 @@ Está prohibido registrar, copiar o exponer en archivos de documentación, regla
 
 Los enlaces e identificadores deberán residir exclusivamente en los archivos de código, configuración o servicios que los requieran para operar. No se incluirán en documentación, evidencias textuales ni ejemplos. Antes de cerrar una tarea, revisar y sanear cualquier referencia documental existente. No eliminar ni alterar identificadores en código operativo durante este saneamiento.
 
+
+
+## Procedimiento obligatorio de decisiones y aprobaciones del usuario
+
+Este procedimiento evita que el agente quede detenido ante decisiones que corresponden al usuario y permite resolverlas de forma explícita, trazable y por partes. Se aplica a decisiones de arquitectura, ownership, alcance, seguridad, privacidad, migración, acceso a datos, operaciones irreversibles y cualquier otro punto que requiera autorización del usuario.
+
+### 1. Identificar y clasificar la decisión
+- Durante la auditoría y antes de implementar, identificar cada decisión pendiente, su motivo, evidencia, dependencias y qué actividad bloquea.
+- Distinguir entre: (a) decisión técnica que el agente puede resolver con evidencia dentro del alcance autorizado; (b) decisión de producto/negocio que corresponde al usuario; (c) autorización explícita para acceder, exportar, modificar, migrar o eliminar datos o sistemas reales.
+- No convertir una preferencia del agente ni una recomendación técnica en una decisión ya aprobada.
+
+### 2. Preparar el formulario de decisión
+Para cada decisión del usuario, presentar:
+- ID estable y título concreto de la decisión.
+- Contexto breve y por qué se necesita resolver ahora.
+- Evidencia y restricciones aplicables, con referencia al expediente correspondiente.
+- Opciones distinguibles (A/B/C u otras), sin opciones engañosas ni alternativas incompatibles presentadas como equivalentes.
+- Consecuencias de cada opción: impacto funcional/arquitectónico, propiedad de datos, seguridad/privacidad, compatibilidad, costo/operación, riesgos, reversibilidad y tareas habilitadas o bloqueadas, según corresponda.
+- Recomendación del agente y justificación basada en evidencia. La recomendación no se marca como seleccionada ni se interpreta como aprobación.
+- Opción explícita «Aplazar / mantener sin decisión», indicando qué queda bloqueado.
+- Indicar si la selección es única o múltiple. Usar selección única para alternativas excluyentes; selección múltiple solo para condiciones que puedan coexistir.
+- Permitir observaciones y una alternativa propuesta por el usuario. Si ninguna opción representa la decisión deseada, no forzar una selección: registrar «requiere alternativa» y evaluar sus consecuencias.
+
+### 3. Solicitar y registrar la respuesta
+- Agrupar en un solo formulario las decisiones independientes que puedan resolverse juntas. Numerar cada decisión y permitir que el usuario responda solo algunas; las no respondidas quedan pendientes.
+- Aceptar respuestas concisas por ID (por ejemplo: D01=A, D02=C) siempre que el alcance sea inequívoco. Si hay ambigüedad material, preguntar únicamente por la aclaración necesaria.
+- Registrar la opción elegida, texto/observaciones del usuario, fecha, alcance aprobado, decisiones aplazadas/rechazadas y responsable de la aprobación.
+- No inferir consentimiento por silencio, ausencia de objeciones, selección de una recomendación por parte del agente ni aprobación de otra decisión relacionada.
+- Una aprobación general solo cubre las decisiones enumeradas expresamente. La aprobación de arquitectura/documentación no autoriza automáticamente acceso a datos reales, exportación, migración, despliegue, borrado ni cambios destructivos.
+- Las autorizaciones sensibles (acceso a datos externos, migración, escrituras en producción, operaciones irreversibles) deben separarse y describir entorno, datos, alcance, límites, respaldo, rollback y condiciones previas. Si faltan estos detalles, pedir autorización específica antes de ejecutar.
+
+### 4. Continuar sin bloquear todo el trabajo
+- Una decisión pendiente bloquea únicamente las tareas que dependan de ella. El agente debe continuar con auditorías, documentación, pruebas sintéticas, análisis y otras tareas independientes que estén autorizadas.
+- No repetir ni reiniciar tareas ya completadas por el mero hecho de que exista una aprobación pendiente.
+- Mantener en el registro una matriz de decisión → dependencias → tareas habilitadas/bloqueadas.
+- Si una actividad independiente puede avanzar sin prejuzgar la decisión, ejecutarla y documentarla. Si todas las tareas restantes dependen de la decisión, dejar el estado bloqueado con el formulario concreto y el siguiente paso habilitante; no fabricar trabajo ni modificar componentes para sortear el bloqueo.
+
+### 5. Aplicar y verificar la decisión
+- Tras recibir la respuesta, contrastarla con las restricciones normativas, dependencias y evidencia. Si contradice una norma obligatoria o introduce un riesgo no explicado, detener solo la parte afectada, explicar el conflicto y presentar alternativas compatibles; no ejecutar la opción inválida.
+- Actualizar el expediente de decisiones, matriz de propiedad, arquitectura, SchemaRegistry, tareas, auditoría, changelog, contexto personal y checkpoint que correspondan. Conservar las decisiones previas y su historial; no sobrescribir silenciosamente.
+- Convertir cada decisión aprobada en requisitos, tareas y criterios de aceptación antes de implementar.
+- Verificar que los cambios se limitan al alcance aprobado y que las pruebas cubren las consecuencias identificadas.
+- Si nueva evidencia cambia materialmente las consecuencias, detener la implementación afectada y solicitar una nueva decisión informada.
+
+### 6. Estados obligatorios
+Usar estados inequívocos: PENDIENTE DE DECISIÓN, APROBADA (con alcance), RECHAZADA, APLAZADA, REQUIERE ACLARACIÓN, BLOQUEADA POR NORMA y APLICADA/VERIFICADA. No usar «aprobado» para una propuesta no contestada ni cerrar Gate 0/F-33/Beta por aprobar solo una parte.
+
+### 7. Aplicación a GOS-DATA-167 / F-33
+- Las decisiones de ownership y límites entre servicios de las secciones 3 y 4 del paquete DATA-167 se presentan por separado y pueden aprobarse parcialmente.
+- La arquitectura ya establecida de ocho servicios y el ServiceRouter central no se reabren salvo que el usuario solicite expresamente revisar esa decisión.
+- La aprobación de ownership/contratos permite actualizar documentos y avanzar en el diseño condicionado; no libera por sí sola Gate 0, F-33, Beta ni autoriza despliegues.
+- La migración o inspección de Users externo se tramita en una autorización independiente. No exportar ni modificar Users, GPSpedia, Sheets/Drive reales ni despliegues sin autorización específica y controles previos.
+- Las decisiones de cardinalidad, IDs, PK/UK/FK, tipos, nullability, defaults, idempotencia y retención de DATA-169 deben presentarse con evidencia propia; no se completan automáticamente por aprobar ownership.
+
 # Regla Final
 
 > **Si no se audita, no se modifica.**

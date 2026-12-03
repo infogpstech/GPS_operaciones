@@ -4157,3 +4157,18 @@ GOS-DATA-168 — READINESS DEL SCHEMAREGISTRY F-33 (2026-12-02)
 - Gaps críticos: OI↔OT y Reception↔OI/OT; Usuario↔Sector; Role↔Permission; Tecnico↔Sector; Clientes sin PK; Historial_Estados/Notificaciones/Logs/Auditoria sin event ID; Log_Rendimiento usa OI_ID como ID.
 - DATA-168 cierra auditoría estática; SchemaRegistry sigue BORRADOR NO APROBADO. No hojas live ni datos reales.
 - Próximo DATA-169: cerrar decisiones de cardinalidad/IDs/constraints tras aprobación DATA-167.
+
+
+================================================================================
+GOS-DATA-169 / PROCEDIMIENTO DE DECISIONES DEL USUARIO — AUDITORÍA (2026-12-03)
+================================================================================
+- Solicitud: proporcionar formulario con decisiones, alternativas tipo check y consecuencias; incorporar un procedimiento para que el agente no quede bloqueado y permita al usuario decidir eficazmente.
+- Evidencia auditada: Instrucciones.md; paquete_decisiones_aprobacion_F33_GOS_DATA167_2026-12-02.md; checkpoint.md; tareas_pendientes.txt; auditorías DATA-165/168 y lista Beta previamente inspeccionadas.
+- Estado: DATA-167 contiene propuestas de ownership y límites, pero no un mecanismo operativo de solicitud/respuesta parcial. DATA-169 sigue condicionada a ownership aprobado.
+- Hallazgo H-169-01: la aprobación se solicitaba de forma genérica, sin opciones enumeradas, consecuencias por alternativa, recomendación, aplazamiento ni registro granular; esto puede dejar al agente bloqueado o inducir aprobación ambigua.
+- Hallazgo H-169-02: deben separarse decisiones de arquitectura/ownership de autorizaciones sensibles para acceso a Users, exportación, migración, despliegue o escrituras reales.
+- Alcance: solo procedimiento y documentación; no cambiar código, SchemaRegistry, handlers, endpoints, datos reales, servicios externos ni deployments.
+- Cambio propuesto: puerta formal de decisiones en Instrucciones.md; formulario DATA-167 con 24 decisiones y consecuencias; permitir respuestas parciales por ID; registrar alcance exacto y continuar tareas independientes.
+- Riesgos: opciones alternativas deben presentarse como deliberación, no como decisiones previamente aprobadas; aprobación de ownership no implica autorización de migración ni liberación de Gate 0/F-33/Beta.
+- Verificación: revisar consistencia normativa, claridad de consecuencias, estados pendientes y referencias; confirmar que todas las escrituras se limitan a v1_work.
+================================================================================

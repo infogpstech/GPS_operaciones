@@ -5386,3 +5386,17 @@ GOS-DATA-168 — READINESS SCHEMAREGISTRY F-33 (2026-12-02)
 - DATA-169: decisiones de cardinalidad/IDs/constraints, condicionado a aprobación DATA-167. DATA-170 SchemaRegistry v1 y tests sintéticos; DATA-171 bootstrap/backup/restore.
 - No se consultaron Sheets/Drive reales ni se modificó esquema.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-169 — FORMULARIO DE DECISIONES Y PROCEDIMIENTO DE APROBACIÓN (2026-12-03)
+================================================================================
+- Estado: PROCEDIMIENTO DOCUMENTAL REGISTRADO; respuestas del usuario pendientes.
+- Se incorporó a Instrucciones.md una puerta de decisiones: opciones, consecuencias, recomendación no preseleccionada, aplazamiento, aprobación parcial, registro granular y continuidad de tareas independientes.
+- Formulario: formulario_aprobacion_GOS_DATA167.md, con 24 decisiones: ownership (D01-D11), límites interservicio (D12-D20), F-44 (D21-D22), autorización separada de Users (D23) y alcance general (D24).
+- Las opciones B/C son alternativas para deliberación y no representan decisiones aprobadas ni hechos del sistema. Las opciones A reflejan las propuestas del paquete DATA-167.
+- Respuestas pendientes: ownership D01-D11; límites D12-D20; F-44 D21-D22; autorización separada D23; alcance D24. El usuario puede responder parcialmente por ID. Ningún silencio se considera aprobación.
+- D23 distingue inspección read-only, no autorizar acceso y piloto de migración; la opción piloto no autoriza ejecución sin alcance y controles específicos.
+- Dependencias: DATA-169 (cardinalidad/IDs/constraints) requiere ownership aprobado. DATA-170/171, Gate 0, F-33 y Beta siguen condicionados. Las tareas independientes de auditoría/documentación y pruebas sintéticas autorizadas pueden continuar.
+- No hubo cambios funcionales, acceso a Users, exportación, pruebas Beta ni despliegues.
+================================================================================

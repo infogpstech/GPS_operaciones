@@ -1592,3 +1592,11 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Bloqueos: cardinalidad OI↔OT y Reception↔OI/OT; Usuario↔Sector; Role↔Permission; Tecnico↔Sector; claves de Clientes y eventos; tipos/nullability/defaults; idempotencia; sensibilidad/retención; bootstrap por propietario; H-101 sobre Users externo.
 - Decisión de continuidad: no inventar decisiones ni modificar esquema, handlers, endpoints, datos reales o deployments sin la aprobación exigida. Mantener DATA-169 bloqueada y no marcar Gate 0/F-33/Beta como aprobados. Siguiente acción habilitante: recibir aprobación explícita de ownership/límites de las secciones 3 y 4 del paquete DATA-167; la migración de Users requiere autorización separada.
 - Sin cambios de código, sin acceso a Sheets/Drive, sin exportación de Users, sin pruebas Beta y sin despliegue Apps Script en esta sesión.
+
+
+## DATA-169 — procedimiento de decisiones (2026-12-03)
+- El usuario solicitó un formulario tipo check con opciones y consecuencias y que el agente no quede bloqueado por decisiones pendientes.
+- Se incorporó un procedimiento normativo en Instrucciones.md: opciones con consecuencias, recomendación basada en evidencia, aplazamiento, respuestas parciales, registro explícito, separación de autorizaciones sensibles y continuidad de tareas independientes.
+- Formulario persistente formulario_aprobacion_GOS_DATA167.md: D01-D11 ownership; D12-D20 límites; D21-D22 F-44; D23 Users autorización separada; D24 alcance general.
+- Las respuestas todavía no se han recibido. No inferir aprobación ni marcar Gate 0/F-33/Beta liberados. DATA-169 sigue bloqueada para cardinalidad/IDs hasta aprobación de ownership.
+- No se tocó código, SchemaRegistry, datos reales, Users externo ni deployments.

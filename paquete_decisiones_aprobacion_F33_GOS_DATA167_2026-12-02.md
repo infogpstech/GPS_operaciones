@@ -93,3 +93,7 @@ El paquete no aplica cambios productivos. Para avanzar a la siguiente etapa se r
 
 ## Addendum DATA-168 — readiness del SchemaRegistry
 La auditoría auditoria_readiness_schema_F33_GOS_DATA168_2026-12-02.md detalla los gaps de las 28 tablas, cuatro entidades candidatas y hoja auxiliar Usuarios. No se aprobará SchemaRegistry hasta cerrar tipos/nullability/defaults, PK/UK/FK/cardinalidad, event IDs/idempotencia, sensibilidad/retención, bootstrap y backup/restore. DATA-169 deberá resolver cardinalidad/IDs después de aprobación explícita de ownership. No se validaron hojas live ni se exportaron datos.
+
+
+## 10. Formulario de decisiones y registro de aprobación (2026-12-03)
+El formulario detallado se conserva en `formulario_aprobacion_GOS_DATA167.md`. Contiene D01-D11 (ownership), D12-D20 (límites entre servicios), D21-D22 (F-44), D23 (Users, autorización separada) y D24 (alcance general). Las opciones A reflejan las propuestas de este paquete; las opciones B/C son alternativas de deliberación, no decisiones preaprobadas. Se permiten respuestas parciales por ID. El silencio no constituye consentimiento. La aprobación de ownership no autoriza acceso, exportación o migración de Users, despliegues ni escrituras en producción. Registrar cada respuesta y su alcance antes de actualizar contratos.

@@ -1423,3 +1423,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Revisión estática de 28 recursos, cuatro entidades candidatas y hoja auxiliar Usuarios.
 - Se documentan gaps de claves, cardinalidad, tipos, nullability, idempotencia, sensibilidad/retención y bootstrap.
 - SchemaRegistry continúa borrador no aprobado. Próximo DATA-169, decisiones de cardinalidad/IDs.
+
+
+[2026-12-03] — GOS-DATA-169: formulario de decisiones y procedimiento de aprobación
+- Se agregó a Instrucciones.md el procedimiento normativo para presentar opciones con consecuencias, recomendación, aplazamiento y respuestas parciales.
+- Se creó formulario_aprobacion_GOS_DATA167.md con 24 decisiones para ownership, límites interservicio, F-44, Users y alcance de aprobación.
+- Se registró la solicitud original en Instrucciones.txt y los hallazgos en Auditoria.txt; tareas y checkpoint actualizados.
+- No se modificó código, esquema, endpoints, datos reales ni deployments. Las decisiones del usuario siguen pendientes.
