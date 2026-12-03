@@ -253,3 +253,17 @@ Nuevos hallazgos:
 - H-169-20: inventario no puede cerrarse solo con main.js/gos-core; queda búsqueda global del resto del árbol y clasificación de Legacy/plantillas antes de retirar rutas.
 
 Estado R3: avance parcial, no cerrado. DATA-169-R2 mantiene pendientes cardinalidad Técnico↔Usuario y FK temporal D25. No cambios funcionales, pruebas runtime, datos reales ni despliegues.
+
+
+
+## 10. DATA-169-R4 — auditoría de paneles administrador/desarrollador
+- main.js línea 2947 controla la visibilidad del enlace «Administración» mediante una lista hardcodeada que incluye jefe, gerente, desarrollador y administrador. No existe una matriz dinámica consultada desde GOS-Admin.
+- main.js alrededor de línea 5007 implementa formulario de usuario con listas fijas de roles y sectores. No se encontró en el código revisado un flujo completo de CRUD de catálogos Sectores/Roles/Permisos desde persistencia.
+- index.html línea 73 define una entrada única «Administración»; su visibilidad depende del condicional hardcodeado. La sección actual está centrada en administración de usuarios.
+- migracion.html se presenta expresamente como «Módulo de Migración y Consola Técnica» y rotula «Consola de Desarrollador». Debe conservarse como área técnica separada; no convertirla en panel de administrador ni mezclar operaciones de personal con herramientas de desarrollo.
+- H-169-21: no se evidencia panel administrador con CRUD dinámico de divisiones, técnicos, roles y permisos; el formulario actual usa listas fijas.
+- H-169-22: el acceso a Administración se deriva de cadenas de roles y mezcla perfiles operativos/desarrollador; necesita consumir configuración de UI de GOS-Admin, manteniendo el panel de desarrollador separado.
+- Diseño requerido: área de administración con secciones independientes de usuarios/técnicos, divisiones/sectores, roles/permisos de UI y asignaciones temporales; panel de desarrollador independiente para diagnóstico y herramientas técnicas. Las asignaciones de roles se hacen desde administración. La UI no constituye RBAC backend.
+- El inventario de rutas activas confirma index.html carga main.js; migracion.html es página separada. No se realizó navegación ni ejecución de la consola, ni llamadas de red.
+
+Estado R4: auditoría de situación actual completada; diseño detallado de pantallas/contratos y pruebas de integración pendiente. DATA-169 continúa abierta.

@@ -1490,3 +1490,10 @@ El usuario aclaró que Users externo no debe utilizarse, que GOS debe tener sus 
 - Confirmadas listas hardcodeadas de roles/sectores, centros geográficos, seeds demostrativos, defaults y referencias de técnicos por nombre.
 - Añadidos H-169-17..20; inventario global y revisión de Legacy/fixtures siguen pendientes.
 - Sin cambios funcionales ni pruebas runtime.
+
+
+
+[2026-12-03] — GOS-DATA-169-R4: auditoría de separación de paneles
+- Se confirma que el formulario de usuario actual usa roles/sectores fijos y que la navegación Administración se muestra por comparaciones hardcodeadas.
+- migracion.html está identificado como Consola de Desarrollador y debe mantenerse independiente del panel administrador.
+- Añadidos H-169-21/22. Diseño de panel y pruebas pendientes; sin cambios funcionales.

@@ -5521,3 +5521,15 @@ Estado: PARCIAL; no cerrar inventario global.
 - H-169-17..20 añadidos al expediente. Queda búsqueda global del árbol y clasificación Legacy/fixtures. DATA-169-R2 pendiente de cardinalidad Técnico↔Usuario y FK temporal D25.
 - Sin cambios funcionales ni runtime. Próximo: completar inventario global, revisar tests/fixtures y resolver relaciones antes de SchemaRegistry v1.
 ================================================================================
+
+
+
+================================================================================
+GOS-DATA-169-R4 — PANEL ADMINISTRADOR VS DESARROLLADOR (2026-12-03)
+================================================================================
+- Hallazgo H-169-21: no se evidencia CRUD dinámico de catálogos en el panel actual; formulario de usuario usa listas fijas de roles/sectores.
+- Hallazgo H-169-22: visibilidad de Administración usa cadenas de roles e incluye desarrollador/administrador en una lista común. migracion.html es la consola técnica de desarrollador y debe permanecer separada.
+- Diseño requerido: administración de usuarios/técnicos, divisiones/sectores, roles/permisos UI y asignaciones temporales; consola de desarrollador separada.
+- La asignación de roles se realiza desde panel administrador. La configuración de UI no introduce RBAC backend.
+- Estado: auditoría completada; diseño de pantallas/contratos y pruebas pendientes. DATA-169 abierta.
+================================================================================

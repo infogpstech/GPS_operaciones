@@ -2672,3 +2672,10 @@ H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas
 - Hallazgos H-169-17..20: referencias técnicas por nombre; fallback «Carlos Ruiz»; defaults de sector distribuidos; inventario global del árbol aún pendiente.
 - No se modificó código ni se ejecutaron pruebas runtime. No acceder a datos reales ni GPSpedia.
 - DATA-169-R2/R3 siguen abiertas; siguiente paso completar búsqueda global y clasificar referencias en pruebas/Legacy, sin tocar fuentes externas.
+
+
+
+## DATA-169-R4 — separación de paneles (2026-12-03)
+- El enlace Administración actual depende de cadenas de rol hardcodeadas; el formulario de usuario contiene listas fijas de roles/sectores.
+- migracion.html está rotulado como Consola de Desarrollador. Se mantiene separado del panel administrador; no fusionar funciones.
+- H-169-21/22 registrados. Siguiente: diseñar el panel administrador dinámico y completar inventario global de código/Legacy; DATA-169-R2/R3 siguen abiertos.
