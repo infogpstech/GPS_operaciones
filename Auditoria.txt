@@ -4223,3 +4223,9 @@ GOS-DATA-169 — AUDITORÍA ESTÁTICA DE IDENTIDAD NATIVA Y DEPENDENCIAS H-101 (
 
 **Plan:** continuar el diseño nativo de Usuarios/Credenciales/Usuarios_Sectores; conservar adaptadores de perfil; sustituir login por GOS-Auth y CRUD por GOS-Admin en una fase coordinada; retirar rutas prohibidas solo cuando existan los contratos propios; probar con fixtures sintéticos y Code Review. D25 se solicita por separado.
 ================================================================================
+
+
+ADDENDUM DE EVIDENCIA FRONTEND — DATA-169
+- Conteo estático de main.js: 20 referencias al campo Sector del perfil y 10 a Privilegios; tres asignaciones directas de Sector en login, dos con fallback a San Pedro Sula.
+- El campo Sector alimenta filtros, agenda, formularios, asignación y recepción. Permitir varios sectores activos requiere definir sector principal/contexto y adaptar todos los consumidores.
+- H-169-06: perfil sectorial escalar y fallbacks distribuidos. H-169-07: perfil de rol escalar. D25 sigue pendiente; no se cambia esquema.
