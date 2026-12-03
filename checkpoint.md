@@ -2588,3 +2588,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - DATA-169 queda habilitada para resolver cardinalidad, IDs, PK/UK/FK, tipos, nullability/defaults e idempotencia con evidencia estática y pruebas sintéticas. No inferir constraints por la aprobación de ownership.
 - Próximo paso: auditar relaciones y claves en el código y expedientes (OI↔OT, Reception↔OI/OT, Usuario↔Sector, Roles↔Permisos, Técnico↔Sector, clientes, eventos, configuración y reportes); preparar decisiones adicionales solo donde la evidencia no sea concluyente.
 - No se han modificado handlers/esquema/endpoints ni accedido a Sheets/Drive/Users reales. No pruebas Beta ni deployments.
+
+
+## Corrección de alcance — Users nativo GOS (2026-12-03)
+- El usuario aclaró que Users externo no debe utilizarse y que GOS tendrá sus propios usuarios; de GPSpedia solo se utilizará CATALOG.
+- Se revoca/supersede D23=A (inspección read-only). No inspeccionar, conectar, exportar, copiar, importar, sincronizar, modificar ni migrar Users GPSpedia.
+- Identidad nativa GOS: GOS-Admin administra Usuarios/perfiles/roles/permisos/sectores; GOS-Auth administra Credenciales/operaciones básicas de contraseña. Ambos usan persistencia GOS. No se crea noveno deployment GOS-Users por inferencia.
+- CATALOG read-only es la única integración externa. H-101/GOS-RV-045 permanece abierto hasta retirar call sites externos y probar contratos nativos con fixtures sintéticos.
+- DATA-169 debe definir esquema Usuarios/Credenciales/Usuarios_Sectores y relaciones con IDs estables; no diseñar flujo de importación ni inspección externa. Las cuentas se crean nativamente.
+- HEAD previo a este addendum: fae0f41f778001ef4f0ac96a0b58dd57400db2e5. main permanece intacta.
