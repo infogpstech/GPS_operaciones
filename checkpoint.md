@@ -2624,3 +2624,10 @@ H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas
 - DATA-169: candidatos Usuarios (Admin), Credenciales (Auth), Usuarios_Sectores (Admin), IDs estables y constraints preliminares documentados; SchemaRegistry sigue BORRADOR NO APROBADO.
 - D25 PENDIENTE: cardinalidad Usuario-Sector. Recomendación: máximo una relación Activa por usuario; permitir historial inactivo. Esperar respuesta para aprobar constraint.
 - Siguiente: continuar auditoría de contratos y pruebas sintéticas independientes de D25; después de cerrar decisiones, DATA-170 SchemaRegistry v1. Gate 0/F-33/Beta no liberados.
+
+
+## DATA-169 — ampliación de evidencia frontend (2026-12-03)
+- main.js: 20 referencias al campo Sector del perfil, 10 referencias a Privilegios y tres asignaciones directas de Sector durante login (dos fallbacks a San Pedro Sula).
+- El modelo actual consume un único sector; permitir múltiples sectores exige sector principal/contexto y adaptación de agenda, filtros, reservas, recepción y reportes.
+- H-169-06 perfil sectorial escalar/fallbacks; H-169-07 rol escalar. D25 permanece pendiente.
+- No se modificó código ni se ejecutaron pruebas runtime; solo auditoría estática.
