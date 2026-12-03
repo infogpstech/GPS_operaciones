@@ -1607,3 +1607,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - D23 autoriza exclusivamente inspección restringida read-only de Users externo. No autoriza exportar/copiar/modificar/migrar/escribir/borrar. No se accedió a datos reales.
 - D24 aprueba propuestas A de D01-D22 para documentación/diseño, no despliegues, migración ni escrituras productivas. Gate 0/F-33/Beta no se cierran automáticamente.
 - DATA-169 habilitada: investigar cardinalidades, IDs y constraints con evidencia propia; la aprobación de ownership no resuelve por sí sola esas decisiones.
+
+
+## Directiva de identidad del usuario — 2026-12-03
+- Users externo no debe existir como dependencia: GOS tendrá usuarios propios; de GPSpedia solo se utilizará CATALOG.
+- D23=A de inspección read-only queda revocada/supersedida. Prohibido inspeccionar, conectar, exportar, copiar, importar, sincronizar, modificar o migrar Users de GPSpedia.
+- GOS-Admin administra Usuarios/perfiles/roles/permisos/sectores; GOS-Auth administra Credenciales y operaciones básicas de contraseña. Persistencia GOS. No añadir noveno deployment GOS-Users sin decisión explícita.
+- GPSpedia/CATALOG read-only es la única integración externa. H-101/GOS-RV-045 sigue abierto hasta retirar consumidores legacy y probar con datos sintéticos.
