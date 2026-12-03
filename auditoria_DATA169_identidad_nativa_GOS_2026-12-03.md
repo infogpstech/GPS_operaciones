@@ -133,3 +133,19 @@ La recomendación A se basa en el contrato de UI actual y el comportamiento de l
 7. Code Review aprobado; no se afirma cierre a partir de auditoría estática.
 
 **Dictamen:** H-101/GOS-RV-045 CONFIRMADO COMO DEUDA DE CÓDIGO. DATA-169 AVANZA EN DISEÑO, CON D25 PENDIENTE. SchemaRegistry sigue BORRADOR NO APROBADO. Sin cambios funcionales, acceso a datos reales ni despliegues.
+
+
+## 7. Ampliación de auditoría frontend — cardinalidad sectorial y proyecciones
+
+**Archivo:** main.js. Se revisaron todas las referencias de perfil en el archivo:
+
+- 20 referencias a user.Sector / AppState.user.Sector, incluyendo filtros, agenda, asignación, formularios, recepción y perfil del técnico.
+- 10 referencias a user.Privilegios / AppState.user.Privilegios, usadas por el organizador de visibilidad frontend y presentación.
+- Tres asignaciones directas de Sector durante el login: el valor recibido, y dos ramas de fallback a San Pedro Sula.
+- El frontend mantiene un único campo Sector en AppState.user y lo utiliza en múltiples flujos operativos.
+
+**Hallazgo H-169-06 — Perfil frontend escalar y fallbacks distribuidos.** La opción B de D25 (múltiples sectores activos) no se limita a cambiar Usuarios_Sectores: requiere adaptar las 20 referencias, definir sector principal/contexto y revisar cada filtro/operación. La opción A conserva la proyección escalar, pero igualmente requiere retirar los fallbacks silenciosos de San Pedro Sula y gestionar sector ausente explícitamente.
+
+**Hallazgo H-169-07 — Proyección de roles.** Privilegios aparece como campo escalar en el perfil y alimenta la visibilidad frontend. La propuesta de esquema mantiene un RoleID por usuario y el adaptador devuelve el nombre de rol como Privilegios. No se observó una necesidad actual de múltiples roles por usuario.
+
+Esta ampliación no cambia la recomendación D25-A; la decisión sigue pendiente. La evidencia estática no demuestra el comportamiento de deployments ni autoriza cambios de código.
