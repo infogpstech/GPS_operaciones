@@ -5427,3 +5427,20 @@ DIRECTIVA NUEVA — USERS NATIVO GOS (2026-12-03)
 - Definir Usuarios, Credenciales y Usuarios_Sectores en DATA-169 con IDs/constraints basados en evidencia. Cuentas creadas nativamente, sin migración.
 - Pruebas sintéticas; no datos reales. No cerrar H-101 hasta búsqueda global y pruebas demuestren cero dependencias externas.
 ================================================================================
+
+
+================================================================================
+DIRECTIVA NUEVA — USERS NATIVO GOS (2026-12-03)
+================================================================================
+- D23=A queda REVOCADA/SUPERSEDIDA. Prohibido acceder, inspeccionar, exportar, copiar, importar, sincronizar, modificar, borrar o migrar Users GPSpedia.
+- GOS tendrá subsistema propio: GOS-Admin = Usuarios/perfiles/CRUD/roles/permisos/sectores; GOS-Auth = Credenciales/autenticación. Persistencia solo GOS. No crear noveno deployment GOS-Users sin decisión expresa.
+- Única integración externa: GPSpedia/CATALOG read-only. No AUTH/USERS/WRITE/FEEDBACK.
+- H-101/GOS-RV-045 sigue abierto: retirar dependencias externas y sustituirlas por contratos nativos GOS. Revisar lockSlot/reportes. Probar con fixtures sintéticos.
+- DATA-169 define esquema Usuarios/Credenciales/Usuarios_Sectores con IDs y constraints basados en evidencia. Cuentas creadas nativamente; sin importación.
+================================================================================
+
+
+## DIRECTIVA VIGENTE — USERS NATIVO GOS (2026-12-03)
+El usuario indicó que Users externo no debe utilizarse; GOS debe tener su propio subsistema y de GPSpedia solo utilizar CATALOG. GOS-Admin administra Usuarios/perfiles/CRUD/roles/permisos/sectores; GOS-Auth administra Credenciales/autenticación. Persistencia exclusivamente GOS. No crear noveno deployment GOS-Users por inferencia. La única integración externa es GPSpedia/CATALOG read-only; no AUTH/USERS/WRITE/FEEDBACK.
+La aprobación inicial D23=A para inspección read-only queda REVOCADA/SUPERSEDIDA. Prohibido conectar, inspeccionar, consultar, exportar, copiar, importar, sincronizar, modificar, borrar o migrar Users GPSpedia. Las cuentas se crearán nativamente en GOS.
+H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas por contratos GOS-Admin/GOS-Auth, incluidos lockSlot, reportes y consumidores indirectos. No tocar GPSpedia ni datos reales. Probar con fixtures sintéticos; no cerrar hasta demostrar cero dependencias externas.
