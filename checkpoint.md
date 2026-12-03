@@ -2599,3 +2599,17 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - HEAD previo a este addendum: fae0f41f778001ef4f0ac96a0b58dd57400db2e5. main permanece intacta.
 
 - Actualización documental confirmada en diez archivos; HEAD de v1_work tras estos cambios: dbef76aa8fdda330a004157c7ba6b1b40a905a97. HEAD main verificado: 203f3c36b7ca41bdbab8b9001a2e2905a8ef7a40 (sin cambios).
+
+
+## Corrección de alcance — Users nativo GOS (2026-12-03)
+- El usuario aclaró que Users externo no debe utilizarse; GOS tendrá su propio subsistema y de GPSpedia solo utilizará CATALOG.
+- D23=A (inspección read-only) queda revocada/supersedida. No inspeccionar, conectar, exportar, copiar, importar, sincronizar, modificar, borrar ni migrar Users GPSpedia.
+- GOS-Admin administra Usuarios/perfiles/roles/permisos/sectores; GOS-Auth administra Credenciales/autenticación. Persistencia GOS. No crear noveno deployment GOS-Users sin decisión explícita.
+- CATALOG read-only es la única integración externa. H-101/GOS-RV-045 sigue abierto hasta retirar todos los consumidores externos y probar con datos sintéticos.
+- DATA-169 debe definir esquema y relaciones nativas GOS; no diseñar flujo de importación externa. Las cuentas se crean nativamente.
+
+
+## DIRECTIVA VIGENTE — USERS NATIVO GOS (2026-12-03)
+El usuario indicó que Users externo no debe utilizarse; GOS debe tener su propio subsistema y de GPSpedia solo utilizar CATALOG. GOS-Admin administra Usuarios/perfiles/CRUD/roles/permisos/sectores; GOS-Auth administra Credenciales/autenticación. Persistencia exclusivamente GOS. No crear noveno deployment GOS-Users por inferencia. La única integración externa es GPSpedia/CATALOG read-only; no AUTH/USERS/WRITE/FEEDBACK.
+La aprobación inicial D23=A para inspección read-only queda REVOCADA/SUPERSEDIDA. Prohibido conectar, inspeccionar, consultar, exportar, copiar, importar, sincronizar, modificar, borrar o migrar Users GPSpedia. Las cuentas se crearán nativamente en GOS.
+H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas por contratos GOS-Admin/GOS-Auth, incluidos lockSlot, reportes y consumidores indirectos. No tocar GPSpedia ni datos reales. Probar con fixtures sintéticos; no cerrar hasta demostrar cero dependencias externas.
