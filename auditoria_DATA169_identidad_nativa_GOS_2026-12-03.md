@@ -166,3 +166,37 @@ Modelo funcional aprobado:
 - Owner GOS-Admin; no se crea deployment adicional ni se añade RBAC backend.
 
 **Impacto en el diseño:** la propuesta de solo Usuarios_Sectores es insuficiente. Se requiere SectorBaseID en Usuarios y una entidad Asignaciones_Temporales_Sector con ID estable, UsuarioID, SectorDestinoID, FechaInicio, FechaFin, Estado, Motivo y metadatos de cierre. La regla de no solapamiento debe validarse con pruebas sintéticas. El esquema sigue BORRADOR hasta DATA-170/revisión.
+
+
+## 9. Contrato técnico preliminar para asignaciones temporales (DATA-169)
+
+La expiración no dependerá de un trigger ni de una tarea programada. El sector efectivo se resolverá por fechas cada vez que GOS-Admin entregue el perfil o la asignación:
+- Si la fecha operativa actual está dentro de [FechaInicio, FechaFin] y el registro no está cancelado/cerrado, el sector efectivo es SectorDestinoID.
+- Si aún no inicia, se informa como Programada y no altera el sector efectivo.
+- Si FechaFin ya pasó, la asignación deja de ser efectiva y el sector efectivo vuelve al SectorBaseID, aunque el registro histórico conserve su estado de cierre administrativo original.
+- El cierre anticipado guarda FechaCierre y MotivoCierre; a partir de ese momento deja de ser efectiva.
+- Fechas de inicio/fin serán valores de fecha ISO (YYYY-MM-DD), inclusivos. La zona horaria operativa debe venir de la configuración única de GOS; no codificar offsets locales en handlers. La zona concreta queda pendiente de confirmar en la configuración del proyecto.
+- Para dos intervalos del mismo UsuarioID hay solapamiento si InicioA <= FinB y InicioB <= FinA. GOS-Admin debe rechazar el segundo intervalo cuando se solape, incluidos los límites del mismo día.
+- No se requiere proceso batch para devolver al sector base al vencer el plazo; la proyección del sector efectivo se calcula al leer. La limpieza/cambio de estado histórico puede ser una tarea separada, no necesaria para la operación.
+- El destino temporal debe ser diferente del SectorBaseID vigente al crear la asignación. Si el sector base cambia durante una asignación futura, GOS-Admin debe volver a validar el conflicto antes de activarla.
+- Si existe más de una asignación efectiva por corrupción de datos, el resolver devuelve conflicto explícito y no elige la primera fila ni un sector por defecto.
+- El DTO de perfil debe incluir: Sector (efectivo, compatibilidad), SectorBase, EsAsignacionTemporal, SectorTemporal, FechaInicioTemporal, FechaFinTemporal y EstadoAsignacionTemporal. No incluye hashes ni datos de credenciales.
+
+### Pruebas sintéticas de aceptación propuestas
+
+1. Sin asignación temporal: Sector = SectorBase.
+2. Asignación futura: se conserva SectorBase hasta FechaInicio.
+3. Primer día de vigencia: Sector = SectorDestino.
+4. Último día de vigencia: Sector = SectorDestino.
+5. Día posterior a FechaFin: Sector = SectorBase sin trigger.
+6. Cierre anticipado: retorno a SectorBase desde la fecha/hora de cierre y motivo registrado.
+7. Intervalos consecutivos sin solapamiento: permitidos cuando el siguiente comienza el día posterior al fin anterior.
+8. Intervalos con un día compartido: rechazados.
+9. Dos asignaciones temporales simultáneas: conflicto explícito; no seleccionar arbitrariamente.
+10. Usuario sin SectorBase: error funcional claro; no fallback.
+11. Destino igual al sector base: rechazo o no-op explícito, sin crear registro redundante.
+12. Asignación cancelada antes de iniciar: no modifica el sector efectivo.
+13. Sector destino inexistente: rechazo por integridad referencial.
+14. DTO de perfil: mantiene Sector efectivo y no expone información de Credenciales.
+
+Estas son pruebas de contrato propuestas, no resultados ejecutados. La implementación y las pruebas automatizadas quedan pendientes de DATA-170/H-101 y revisión de servicios.
