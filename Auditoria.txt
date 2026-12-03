@@ -4237,3 +4237,31 @@ El usuario decidió que el sistema permita asignar temporalmente un técnico de 
 
 DETALLE TÉCNICO PRELIMINAR D25
 La vigencia temporal se resolverá en cada lectura, sin trigger de expiración. Fechas ISO inclusivas y zona horaria central de GOS pendiente de confirmar. Se rechazan intervalos superpuestos por usuario; intervalos consecutivos sin día compartido son válidos. Se proponen 14 pruebas sintéticas, todavía no ejecutadas. Ver sección 9 del expediente DATA-169.
+
+
+================================================================================
+GOS-DATA-169 — AUDITORÍA: CATÁLOGOS DINÁMICOS Y ROLES CONFIGURABLES (2026-12-03)
+================================================================================
+Solicitud original: «ninguna división debe estar jarcodiado en el código sino que deben ser configurables para poder agregar más divisiones en el futuro igualmente los nombre de los técnicos los roles todo eso no deben estar harcodeados directamente en el código verdad la asignación de roles tiene que ser configurable desde un panel administrador no confundir administrador con desarrollador».
+
+Alcance: lectura estática de main.js, services/gos/gos-core.js, Utilidades/api-config.js, SchemaRegistry y arquitectura. Sin acceso a hojas, Drive, propiedades, datos reales ni servicios externos; sin cambios funcionales.
+
+Hallazgos:
+- H-169-08 Roles hardcodeados y perfiles mezclados: main.js líneas 14–40 define RBAC por arrays de cadenas; isDev() incluye «desarrollador» y «administrador» como equivalentes. Línea 1098 vuelve a clasificar por cadenas y línea 5007 contiene lista fija de roles del formulario. gos-core.js contiene arrays de roles y mezcla administrador/desarrollador en handlers heredados. Contradice la distinción requerida.
+- H-169-09 Divisiones/sectores hardcodeados: main.js líneas 1105, 5008 y 2196 contiene listas de sectores y centros geográficos fijos. Se repiten en agenda, formularios y paneles. Se encontraron 30 coincidencias de «San Pedro Sula» en main.js y 13 en gos-core.js; hay fallbacks que afectan la lógica y deben clasificarse antes de retirarlos.
+- H-169-10 Seeds demostrativos: gos-core.js líneas 179–186 inserta cinco sectores predeterminados; líneas 192–198 inserta relaciones Usuarios_Sectores de demostración. No deben introducirse divisiones ni asignaciones personales ficticias. La inicialización crea estructura vacía o carga catálogos aprobados fuera del código.
+- H-169-11 Relaciones por nombres: Usuarios_Sectores y flujos operativos relacionan personas/sectores mediante texto. Usar IDs estables; nombres solo como etiquetas.
+- H-169-12 Configuración geográfica fija: centros de mapa en main.js línea 2196 obligan a editar código para agregar divisiones. Definir metadatos geográficos opcionales en catálogo GOS; no inventar ubicación si no existe.
+- H-169-13 Paneles/ownership: GOS-Admin gestiona divisiones/sectores, técnicos/usuarios, roles y asignaciones. Panel administrador y panel desarrollador son áreas/perfiles distintos, no fusionables.
+
+Requisito: ningún nombre de división/sector, técnico o rol hardcodeado en listas, condicionales, defaults o seeds funcionales. Catálogos persistidos y administrables por GOS-Admin; consumidores dinámicos. IDs estables, no nombres como claves. Administrador y desarrollador distintos. Permisos organizan UI/frontend; no introducir RBAC backend.
+
+Tareas derivadas:
+1. DATA-169-R2: modelo de Sectores/Divisiones, Técnicos, Roles y Permisos UI con IDs, estados, relaciones y ownership.
+2. DATA-169-R3: inventario global de listas, defaults, seeds, comparaciones por nombre y fallbacks; coordenadas de mapa como metadatos configurables.
+3. DATA-169-R4: especificar panel administrador separado del panel desarrollador y flujos de gestión/asignación.
+4. DATA-169-R5: pruebas sintéticas de división/técnico/rol nuevos sin cambios de código; distinción administrador/desarrollador; IDs estables y ausencia de seeds ficticios.
+5. Reconciliar con D25 (sector base/asignación temporal) y GOS-Admin/GOS-Dispatch/GOS-Scheduler.
+
+Dictamen: auditoría estática inicial confirma hardcodes. DATA-169 sigue abierta; DATA-170 bloqueada hasta cierre revisado. H-101 abierto. No código funcional, datos reales, GPSpedia, despliegues ni main.
+================================================================================

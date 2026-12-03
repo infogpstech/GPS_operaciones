@@ -5486,3 +5486,22 @@ DATA-169 — DETALLE DE CONTRATO TEMPORAL
 - Rechazar intervalos solapados del mismo UsuarioID (InicioA <= FinB && InicioB <= FinA); permitir intervalos consecutivos sin día compartido.
 - Cierre anticipado conserva fecha/motivo; futuras asignaciones no afectan sector actual.
 - DTO mantiene Sector efectivo y agrega SectorBase/datos de vigencia. Pruebas contractuales sintéticas están especificadas en la auditoría, todavía no ejecutadas.
+
+
+================================================================================
+GOS-DATA-169-R2..R5 — CATÁLOGOS CONFIGURABLES Y PANEL ADMINISTRADOR (2026-12-03)
+================================================================================
+Estado: requisito aprobado y registrado; auditoría estática inicial completada; diseño/modelo y pruebas pendientes.
+
+- Ninguna división/sector, técnico ni rol debe estar hardcodeado. Catálogos y asignaciones configurables desde GOS-Admin.
+- Administrador y desarrollador son perfiles distintos, con paneles y privilegios no intercambiables automáticamente. Mantener política de interfaz frontend; no introducir RBAC backend.
+- DATA-169-R2: contrato de Sectores/Divisiones, Técnicos, Roles y Permisos UI con IDs estables, ownership, estados y relaciones.
+- DATA-169-R3: inventario de listas hardcodeadas, seeds, defaults, comparaciones por nombre y fallbacks; metadatos geográficos configurables.
+- DATA-169-R4: panel administrador separado del panel desarrollador y flujos de gestión.
+- DATA-169-R5: pruebas sintéticas de alta dinámica de división, técnico y rol sin cambios de código; separación de perfiles; IDs estables; ausencia de datos ficticios.
+- GOS-Admin owner de usuarios, perfiles operativos, divisiones/sectores, roles/permisos UI y asignaciones temporales. GOS-Dispatch/Scheduler consumen catálogos por ID sin duplicar fuente de verdad.
+- Integrar D25: sector base + asignación temporal con fechas/motivo/historial; sector efectivo dinámico.
+- No crear deployments por inferencia. No modificar código funcional, datos reales ni desplegar antes de cerrar diseño/contratos DATA-169 y Gate 0/F-33.
+
+Siguiente tarea inmediata: DATA-169-R2, completar modelo lógico con evidencia y contrastar roles/sectores con arquitectura y esquema. DATA-170 sigue bloqueada hasta cierre revisado de DATA-169.
+================================================================================

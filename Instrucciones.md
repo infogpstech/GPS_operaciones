@@ -599,3 +599,20 @@ Reglas funcionales:
 - Las asignaciones temporales son una capacidad operativa y no autorizan por sí mismas acceso a recursos de otros sectores fuera de la organización de interfaz vigente.
 
 La decisión D25 queda RESUELTA con este modelo híbrido. Esta directiva reemplaza las alternativas previas de un único sector activo sin reasignación temporal o múltiples sectores activos simultáneos.
+
+
+## Requisito transversal — catálogos dinámicos y roles configurables (2026-12-03)
+
+El usuario indicó: «ninguna división debe estar jarcodiado en el código sino que deben ser configurables para poder agregar más divisiones en el futuro igualmente los nombre de los técnicos los roles todo eso no deben estar harcodeados directamente en el código verdad la asignación de roles tiene que ser configurable desde un panel administrador no confundir administrador con desarrollador».
+
+- Ninguna división/sector operativo puede depender de listas, opciones, condiciones, valores predeterminados o catálogos incrustados en el código. El catálogo debe leerse de persistencia GOS y administrarse desde el panel administrador, permitiendo altas, edición y activación/desactivación sin cambiar código.
+- Los nombres y registros de técnicos proceden de datos GOS administrables; no mantener nombres de técnicos en arrays, seeds demostrativos ni condiciones. Relacionar técnicos mediante IDs estables, no por nombre visible.
+- Roles como catálogo configurable de GOS-Admin. El panel administrador permite crear/editar/desactivar roles, asignarlos a usuarios y configurar opciones/acciones visibles de la interfaz.
+- No codificar listas de nombres de roles para decidir su significado funcional. La interfaz consume RoleID y permisos desde GOS-Admin, en lugar de comparar cadenas de nombres dispersas.
+- Administrador y desarrollador son perfiles distintos: administrador gestiona usuarios, técnicos, divisiones/sectores, roles y asignaciones desde el panel administrador; desarrollador conserva herramientas técnicas del panel de desarrollador. No fusionar perfiles ni compartir privilegios automáticamente.
+- Mantener la política de seguridad vigente: roles/permisos organizan la interfaz frontend; no introducir RBAC, middleware, sesión, claims ni autorización de rol/sector en backend. No describir la configuración de UI como barrera frente a manipulación del cliente.
+- Altas/cambios de catálogos deben reflejarse dinámicamente en formularios, agenda, filtros, mapas, reportes, disponibilidad y asignaciones. No requerir cambios de código al agregar divisiones, técnicos o roles.
+- IDs de división/sector, técnico, usuario y rol estables y opacos; relaciones por IDs. Esquema final sujeto a DATA-169/DATA-170 y evidencia.
+- GOS-Admin es propietario de usuarios, perfiles operativos de técnicos, divisiones/sectores, roles, permisos UI y asignaciones temporales. No crear deployments adicionales por inferencia.
+
+Requisito aprobado por instrucción explícita del usuario. No autoriza despliegues, acceso a datos reales ni cambios en main.

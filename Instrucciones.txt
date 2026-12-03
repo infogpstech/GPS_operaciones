@@ -572,3 +572,11 @@ CONTINUIDAD SOLICITADA POR EL USUARIO — DATA-169 (2026-12-03)
 «Continua»
 Interpretación: continuar de forma autónoma la auditoría estática y el diseño autorizado de identidad nativa GOS; registrar hallazgos y avanzar con tareas independientes. No implica autorización para consultar Users externo, modificar datos reales, desplegar ni tocar main.
 ================================================================================
+
+
+================================================================================
+REQUISITO DEL USUARIO — CATÁLOGOS Y ROLES CONFIGURABLES (2026-12-03)
+================================================================================
+«Bien también como requisito técnico ninguna división debe estar jarcodiado en el código sino que deben ser configurables para poder agregar más divisiones en el futuro igualmente los nombre de los técnicos los roles todo eso no deben estar harcodeados directamente en el código verdad la asignación de roles tiene que ser configurable desde un panel administrador no confundir administrador con desarrollador registra estos detalles y continúa con la siguiente tarea»
+Interpretación: ningún nombre de división/sector, técnico o rol debe estar hardcodeado. Los catálogos y asignaciones se administran desde el panel administrador y se persisten en GOS. Administrador y desarrollador son perfiles distintos; no compartir privilegios automáticamente. Aplicar a servicios, esquema, frontend, formularios, mapas, agenda, reportes, pruebas y documentación. Mantener la política de seguridad vigente: la configuración de roles organiza la interfaz y no introduce RBAC/autorización por rol o sector en backend. No se autoriza despliegue ni acceso a datos reales.
+================================================================================

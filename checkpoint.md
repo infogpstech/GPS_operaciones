@@ -2646,3 +2646,13 @@ H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas
 - Intervalos ISO inclusivos; zona horaria única de GOS pendiente de confirmar. No solapar intervalos del mismo usuario; fechas consecutivas sin día compartido permitidas.
 - Cierre anticipado registra fecha y motivo. DTO conserva Sector efectivo y agrega SectorBase/indicadores de asignación temporal.
 - Se documentaron 14 pruebas contractuales sintéticas propuestas; aún no ejecutadas. SchemaRegistry continúa borrador.
+
+
+## Continuidad — requisito de catálogos configurables (2026-12-03)
+- HEAD inicial verificado de v1_work: 2565dde66f9440c2abf71fbd1dc2e45bbc0fddf6. main: 203f3c36b7ca41bdbab8b9001a2e2905a8ef7a40. Sin escrituras en main.
+- Requisito registrado en Instrucciones.md, Instrucciones.txt, Auditoria.txt y tareas_pendientes.txt.
+- Ninguna división/sector, técnico o rol debe estar hardcodeado; GOS-Admin gestiona catálogos y asignaciones. Administrador y desarrollador son perfiles y paneles distintos; no compartir privilegios por inferencia.
+- Auditoría estática: main.js listas de roles (líneas 14–40 y 5007), divisiones (1105 y 5008), centros geográficos (2196), múltiples fallbacks a San Pedro Sula; gos-core.js seeds de cinco sectores y tres relaciones demostrativas (179–198), arrays de roles y fallbacks.
+- Hallazgos H-169-08..13 registrados. No se modificó código funcional ni esquema; no acceso a datos reales, GPSpedia o deployments.
+- DATA-169 abierta. Siguiente: DATA-169-R2 modelo lógico de catálogos dinámicos Sectores/Divisiones, Técnicos, Roles y Permisos UI; después inventario global, panel administrador y pruebas sintéticas. DATA-170 bloqueada hasta cierre revisado de DATA-169.
+- H-101/GOS-RV-045 abierto. D25 se conserva. Gate 0/F-33/Beta no liberados; no desplegar ni tocar main.
