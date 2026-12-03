@@ -5478,3 +5478,11 @@ ADDENDUM DATA-169 — D25 RESUELTA: SECTOR BASE + ASIGNACIÓN TEMPORAL
 - La UI mantiene Sector como sector efectivo y muestra también sector base/vigencia. Sin fallback silencioso.
 - Se actualizan Instrucciones.md, formulario DATA-167, SchemaRegistry preliminar, arquitectura y auditoría DATA-169.
 - DATA-169 continúa con diseño técnico/contratos y pruebas sintéticas; DATA-170 sigue pendiente de cierre/revisión. H-101/GOS-RV-045 continúa abierto.
+
+
+DATA-169 — DETALLE DE CONTRATO TEMPORAL
+- Resolver sector efectivo por fecha en cada lectura; no depender de triggers para restaurar sector base.
+- Fechas ISO inclusivas, zona horaria única configurada en GOS (valor por confirmar al cerrar DATA-170).
+- Rechazar intervalos solapados del mismo UsuarioID (InicioA <= FinB && InicioB <= FinA); permitir intervalos consecutivos sin día compartido.
+- Cierre anticipado conserva fecha/motivo; futuras asignaciones no afectan sector actual.
+- DTO mantiene Sector efectivo y agrega SectorBase/datos de vigencia. Pruebas contractuales sintéticas están especificadas en la auditoría, todavía no ejecutadas.
