@@ -1614,3 +1614,13 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - D23=A de inspección read-only queda revocada/supersedida. Prohibido inspeccionar, conectar, exportar, copiar, importar, sincronizar, modificar o migrar Users de GPSpedia.
 - GOS-Admin administra Usuarios/perfiles/roles/permisos/sectores; GOS-Auth administra Credenciales y operaciones básicas de contraseña. Persistencia GOS. No añadir noveno deployment GOS-Users sin decisión explícita.
 - GPSpedia/CATALOG read-only es la única integración externa. H-101/GOS-RV-045 sigue abierto hasta retirar consumidores legacy y probar con datos sintéticos.
+
+ 
+ 
+## GOS-DATA-169 — auditoría de identidad nativa (2026-12-03)
+- Continuidad en v1_work; rama main protegida e intacta. Divergencia actual registrada: 1222 ahead / 2 behind.
+- Confirmado por inspección estática que GOS-CORE todavía usa Users externo en listado/CRUD/rol/verificación/cambio de contraseña; main.js todavía usa AUTH/login y api-config declara servicios legacy prohibidos.
+- Se identificó uso indirecto de getUserRole en reportes, hoja Usuarios auxiliar en lockSlot, Usuarios_Sectores sin ID/duplicados, seeds demo y fallbacks de sector.
+- Identidad nativa propuesta: Usuarios/GOS-Admin, Credenciales/GOS-Auth, Usuarios_Sectores/GOS-Admin; mantener perfil UI compatible y no exponer hash.
+- DATA-169 continúa parcialmente pendiente por D25 (un sector activo vs múltiples); recomendación un sector activo, con historial inactivo.
+- No hubo cambios funcionales, acceso a datos reales, consultas externas ni despliegues. H-101/GOS-RV-045 sigue abierto.
