@@ -458,3 +458,9 @@ La única integración permitida con GPSpedia es CATALOG mediante GPSpedia-ReadO
 La decisión anterior D23 que autorizaba inspección read-only de Users externo queda REVOCADA/SUPERSEDIDA por instrucción posterior del usuario. No inspeccionar, conectar, exportar, copiar, importar, sincronizar, modificar ni migrar cuentas desde GPSpedia. GOS creará sus propios usuarios mediante altas nativas; no habrá corte ni importación desde Users externo.
 
 H-101 sigue describiendo un incumplimiento del código actual, no una autorización de acceso. Su cierre requiere eliminar los call sites externos, establecer CRUD nativos GOS-Admin/GOS-Auth, resolver fuentes locales auxiliares y probar con fixtures sintéticos. No tocar GPSpedia ni sus datos. CATALOG continúa como única integración externa.
+
+
+## DIRECTIVA VIGENTE — USERS NATIVO GOS (2026-12-03)
+El usuario indicó que Users externo no debe utilizarse; GOS debe tener su propio subsistema y de GPSpedia solo utilizar CATALOG. GOS-Admin administra Usuarios/perfiles/CRUD/roles/permisos/sectores; GOS-Auth administra Credenciales/autenticación. Persistencia exclusivamente GOS. No crear noveno deployment GOS-Users por inferencia. La única integración externa es GPSpedia/CATALOG read-only; no AUTH/USERS/WRITE/FEEDBACK.
+La aprobación inicial D23=A para inspección read-only queda REVOCADA/SUPERSEDIDA. Prohibido conectar, inspeccionar, consultar, exportar, copiar, importar, sincronizar, modificar, borrar o migrar Users GPSpedia. Las cuentas se crearán nativamente en GOS.
+H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas por contratos GOS-Admin/GOS-Auth, incluidos lockSlot, reportes y consumidores indirectos. No tocar GPSpedia ni datos reales. Probar con fixtures sintéticos; no cerrar hasta demostrar cero dependencias externas.
