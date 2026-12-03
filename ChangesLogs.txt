@@ -1437,3 +1437,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Ownership y límites interservicio aprobados para diseño/documentación; F-44 aprobado dentro del alcance de DATA-167.
 - Users externo: solo inspección read-only autorizada; sin exportación, copia, modificación, escritura, borrado o migración. No se accedió a datos reales.
 - Se habilita DATA-169 para cardinalidades/IDs/constraints con evidencia propia; Gate 0/F-33/Beta no se declaran cerrados.
+
+
+[2026-12-03] — Addendum de arquitectura de identidad
+- El usuario revoca/supersede D23=A: queda prohibida toda inspección o migración de Users GPSpedia.
+- GOS tendrá Usuarios propios en GOS-Admin y Credenciales en GOS-Auth; GPSpedia se usa únicamente mediante CATALOG read-only.
+- H-101/GOS-RV-045 permanece abierto hasta eliminar dependencias externas y probar contratos GOS con datos sintéticos.
