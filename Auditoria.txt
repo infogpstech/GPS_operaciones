@@ -4229,3 +4229,7 @@ ADDENDUM DE EVIDENCIA FRONTEND — DATA-169
 - Conteo estático de main.js: 20 referencias al campo Sector del perfil y 10 a Privilegios; tres asignaciones directas de Sector en login, dos con fallback a San Pedro Sula.
 - El campo Sector alimenta filtros, agenda, formularios, asignación y recepción. Permitir varios sectores activos requiere definir sector principal/contexto y adaptar todos los consumidores.
 - H-169-06: perfil sectorial escalar y fallbacks distribuidos. H-169-07: perfil de rol escalar. D25 sigue pendiente; no se cambia esquema.
+
+
+RESOLUCIÓN D25 — SECTOR BASE Y ASIGNACIONES TEMPORALES (2026-12-03)
+El usuario decidió que el sistema permita asignar temporalmente un técnico de su división habitual a otra división para cubrir bajas de personal. Se conserva sector base; GOS-Admin registra destino, inicio, fin y motivo; durante el período se usa el sector temporal y al finalizar se vuelve al base. Se conserva historial, se permiten programaciones futuras y cierre anticipado con motivo. No se permiten períodos superpuestos por usuario. El frontend conserva Sector como sector efectivo y muestra sector base/vigencia. Sin fallback silencioso. Diseño técnico y pruebas pendientes.
