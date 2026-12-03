@@ -2631,3 +2631,11 @@ H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas
 - El modelo actual consume un único sector; permitir múltiples sectores exige sector principal/contexto y adaptación de agenda, filtros, reservas, recepción y reportes.
 - H-169-06 perfil sectorial escalar/fallbacks; H-169-07 rol escalar. D25 permanece pendiente.
 - No se modificó código ni se ejecutaron pruebas runtime; solo auditoría estática.
+
+
+## DATA-169 — resolución D25 (2026-12-03)
+- El usuario decidió asignaciones sectoriales temporales configurables para cubrir bajas/ausencias: cada técnico conserva sector base permanente; GOS-Admin puede asignarlo a otro sector con fechas y motivo.
+- Mientras esté vigente, el sector efectivo es el temporal; al vencer o cerrarse anticipadamente vuelve al sector base. Historial conservado; asignaciones futuras permitidas; intervalos por usuario no pueden solaparse.
+- Cierre anticipado registra fecha/hora y motivo. Sin fallback silencioso si falta sector base o hay conflicto.
+- DTO frontend conserva Sector como sector efectivo y agrega sector base y vigencia.
+- D25 queda RESUELTA; DATA-169 continúa en diseño técnico y pruebas sintéticas. SchemaRegistry sigue BORRADOR. H-101 abierto; sin cambios funcionales ni despliegues.
