@@ -1582,3 +1582,13 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - OI↔OT, Reception↔OI/OT, Usuario↔Sector, Role↔Permission, Tecnico↔Sector y Clientes requieren claves estables.
 - SchemaRegistry sigue borrador no aprobado. No se leyeron hojas reales.
 - Próximo DATA-169: decisiones de cardinalidad/IDs/constraints tras aprobación del paquete DATA-167.
+
+
+## Continuidad de sesión — DATA-169 / revisión de Gate 0 (2026-12-03)
+- Rama verificada: v1_work, HEAD observado: 0da86ea34bafb324a71ba2aebf79f1ebe5a46c54. Rama protegida main: 203f3c36b7ca41bdbab8b9001a2e2905a8ef7a40.
+- Comparación actual: v1_work tiene 1196 commits exclusivos respecto de main y está 2 commits detrás; merge base be1d051e85f2eb296171e88a5b08a6b9144b5dec. La divergencia de historial continúa; no hacer merge, force-push ni PR sin reconciliación.
+- Leídos Instrucciones.md, README.MD, checkpoint.md, tareas_pendientes.txt, pruebas_beta.md y expedientes DATA-167/168/154. README.md en minúsculas no existe; el documento canónico presente es README.MD.
+- DATA-168 confirma SchemaRegistry BORRADOR NO APROBADO. DATA-169 (cardinalidad, IDs y constraints) depende de aprobación explícita del paquete DATA-167, que no consta en los registros consultados.
+- Bloqueos: cardinalidad OI↔OT y Reception↔OI/OT; Usuario↔Sector; Role↔Permission; Tecnico↔Sector; claves de Clientes y eventos; tipos/nullability/defaults; idempotencia; sensibilidad/retención; bootstrap por propietario; H-101 sobre Users externo.
+- Decisión de continuidad: no inventar decisiones ni modificar esquema, handlers, endpoints, datos reales o deployments sin la aprobación exigida. Mantener DATA-169 bloqueada y no marcar Gate 0/F-33/Beta como aprobados. Siguiente acción habilitante: recibir aprobación explícita de ownership/límites de las secciones 3 y 4 del paquete DATA-167; la migración de Users requiere autorización separada.
+- Sin cambios de código, sin acceso a Sheets/Drive, sin exportación de Users, sin pruebas Beta y sin despliegue Apps Script en esta sesión.
