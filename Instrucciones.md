@@ -364,7 +364,7 @@ Usar estados inequívocos: PENDIENTE DE DECISIÓN, APROBADA (con alcance), RECHA
 - Las decisiones de ownership y límites entre servicios de las secciones 3 y 4 del paquete DATA-167 se presentan por separado y pueden aprobarse parcialmente.
 - La arquitectura ya establecida de ocho servicios y el ServiceRouter central no se reabren salvo que el usuario solicite expresamente revisar esa decisión.
 - La aprobación de ownership/contratos permite actualizar documentos y avanzar en el diseño condicionado; no libera por sí sola Gate 0, F-33, Beta ni autoriza despliegues.
-- La migración o inspección de Users externo se tramita en una autorización independiente. No exportar ni modificar Users, GPSpedia, Sheets/Drive reales ni despliegues sin autorización específica y controles previos.
+- GOS debe tener su propio subsistema de usuarios: GOS-Admin administra perfiles/roles/permisos/sectores y GOS-Auth administra credenciales. No depender de AUTH/USERS/WRITE/FEEDBACK ni de la hoja Users de GPSpedia. La única integración externa permitida es CATALOG read-only. Queda prohibido inspeccionar, exportar, copiar, importar, sincronizar, modificar o migrar Users externo. Consultar la aclaración normativa del 2026-12-03.
 - Las decisiones de cardinalidad, IDs, PK/UK/FK, tipos, nullability, defaults, idempotencia y retención de DATA-169 deben presentarse con evidencia propia; no se completan automáticamente por aprobar ownership.
 
 # Regla Final
@@ -561,3 +561,14 @@ Como tarea de la última etapa de implementación de GOS, evaluar e incorporar u
 - Si una técnica interfiere con depuración legítima, accesibilidad o funciones normales, descartarla o limitarla; no provocar cierres, recargas repetitivas ni falsos positivos.
 - Esta medida es únicamente disuasoria. El código entregado al navegador y los datos ya recibidos pueden inspeccionarse por otros medios; no garantiza impedir DevTools, impedir llamadas directas ni proteger información sensible. No usarla como control de acceso ni como justificación para exponer datos que no deban llegar al cliente.
 - Implementar solo en la etapa final, después de estabilizar los flujos principales, y verificar expresamente que las demás opciones del menú contextual sigan funcionando.
+
+
+## Aclaración normativa — identidad propia de GOS y exclusión de Users GPSpedia (2026-12-03)
+
+GOS debe operar con su propio subsistema de usuarios, sin dependencia de la hoja, servicio, autenticación ni credenciales de GPSpedia. GOS-Admin administra perfiles, altas/bajas, roles, permisos, sectores y relaciones; GOS-Auth administra credenciales y operaciones básicas de contraseña. Ambos son servicios propios de GOS y persisten exclusivamente en recursos GOS. No se crea un noveno deployment GOS-Users: la capacidad queda cubierta por Admin/Auth, salvo aprobación arquitectónica posterior.
+
+La única integración permitida con GPSpedia es CATALOG mediante GPSpedia-ReadOnly. Se excluyen AUTH, USERS, WRITE, FEEDBACK, la hoja Users y cualquier recurso de identidad de GPSpedia.
+
+La decisión anterior D23 que autorizaba inspección read-only de Users externo queda REVOCADA/SUPERSEDIDA por instrucción posterior del usuario. No inspeccionar, conectar, exportar, copiar, importar, sincronizar, modificar ni migrar cuentas desde GPSpedia. GOS creará sus propios usuarios mediante altas nativas; no habrá corte ni importación desde Users externo.
+
+H-101 sigue describiendo un incumplimiento del código actual, no una autorización de acceso. Su cierre requiere eliminar los call sites externos, establecer CRUD nativos GOS-Admin/GOS-Auth, resolver fuentes locales auxiliares y probar con fixtures sintéticos. No tocar GPSpedia ni sus datos. CATALOG continúa como única integración externa.
