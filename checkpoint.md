@@ -2569,3 +2569,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - D23 (Users) es autorización independiente. Ninguna opción habilita por sí sola exportación, migración, escritura en GPSpedia, despliegue o acceso a datos reales; se exige alcance y controles específicos.
 - No hubo cambios funcionales, acceso a Sheets/Drive/Users, pruebas Beta ni despliegues. main no se modificó.
 - Siguiente paso: recibir respuestas por ID; registrar cada selección y alcance; continuar inmediatamente con tareas independientes permitidas y habilitar solo dependencias aprobadas.
+
+
+## Registro del commit — procedimiento de decisiones DATA-169 (2026-12-03)
+- Commit de documentación y formulario: 2da8f29d236916c73d9c8f7e5c2717fec85704a2.
+- Archivos incluidos en ese commit: Instrucciones.md, Instrucciones.txt, Auditoria.txt, tareas_pendientes.txt, ChangesLogs.txt, checkpoint.md, contexto_personal_GOS.md, paquete_decisiones_aprobacion_F33_GOS_DATA167_2026-12-02.md y formulario_aprobacion_GOS_DATA167.md.
+- Verificación posterior: los nueve archivos se recuperaron desde v1_work con sus nuevos SHA; HEAD v1_work=2da8f29d236916c73d9c8f7e5c2717fec85704a2; HEAD main=203f3c36b7ca41bdbab8b9001a2e2905a8ef7a40.
+- Comparación actualizada: v1_work 1199 commits ahead / 2 behind main; merge base be1d051e85f2eb296171e88a5b08a6b9144b5dec. No merge, force-push ni PR.
+- Revisión documental: procedimiento insertado después del bloque normativo inicial y antes de Regla Final; formulario contiene D01-D24. Solicitud original registrada en Instrucciones.txt. No se modificó código ni datos operativos.
+- Resultado: formulario y procedimiento publicados en v1_work; decisiones del usuario aún pendientes. Gate 0/F-33/Beta y Users externo continúan sin autorización.
