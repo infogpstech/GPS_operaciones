@@ -5724,3 +5724,7 @@ GOS-DATA-169-R3/R4 — CONTINUIDAD (2026-12-07)
 - Cubre sector efectivo/base, vigencia inclusiva, solapamiento por TecnicoID, independencia entre técnicos, cierre anticipado y motivo obligatorio, retorno al sector base, falta de sector base y ambigüedad.
 - Se corrigió la lectura del estado/fechas de cierre para que las asignaciones cerradas anticipadamente liberen fechas posteriores y las canceladas no bloqueen nuevas asignaciones.
 - El harness no define zona horaria ni integra Sheets/runtime; solo recibe fechas ISO ya normalizadas. Pendiente confirmar CI antes de marcarlo aprobado.
+
+
+## CI aprobado — D25 contrato TecnicoID — 2026-12-07
+- Run `47929980616` sobre commit `1efa7d7f137b82754da5d98b9874a97f99399fcd`: SUCCESS; el paso `npm test` completó correctamente con el nuevo harness D25.
