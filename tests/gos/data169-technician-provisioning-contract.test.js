@@ -18,7 +18,8 @@ async function provisionTechnician(input, password, ports) {
     username: input.username,
     fullName: input.fullName,
     technicianId: input.technicianId,
-    baseSectorId: input.baseSectorId
+    baseSectorId: input.baseSectorId,
+    tecnicoRoleId: input.tecnicoRoleId
   });
 
   // Password crosses only the GOS-Auth adapter boundary, never GOS-Admin.
@@ -263,4 +264,13 @@ test('DATA-169: credential material is never included in Admin commands', async 
   };
   await provisionTechnician(request, 'synthetic-password', fixture.ports);
   assert.equal(JSON.stringify(adminCommand).includes('synthetic-password'), false);
+});
+
+test('DATA-169: changing the catalog RoleID under the same key is rejected', async () => {
+  const fixture = createProvisioningFixture();
+  await provisionTechnician(request, 'synthetic-password', fixture.ports);
+  await assert.rejects(
+    provisionTechnician({ ...request, tecnicoRoleId: 'ROLE-OTHER' }, 'synthetic-password', fixture.ports),
+    /IDEMPOTENCY_KEY_REUSED/
+  );
 });
