@@ -5637,3 +5637,12 @@ GOS-DATA-169-R3/R4 — CONTINUIDAD (2026-12-07)
 - COMPLETADO: revisión de los 36 archivos JS/HTML fuera de tests/ (36 fuentes) y clasificación de los 111 archivos bajo tests/ como fixtures/caracterizaciones separadas.
 - Hallazgos: main.js y gos-core.js contienen hardcodes/fallbacks/seeds operativos; Legacy y CATALOG se mantienen fuera de la fuente de verdad GOS.
 - Pendiente: implementación dinámica de catálogos, eliminación de hardcodes, y pruebas de aceptación; dependen de DATA-170/F-33 y D26 donde aplique.
+
+
+## D26 — DECISIÓN APROBADA (2026-12-07)
+- Usuario confirma opción A con precisión: todo técnico debe tener una cuenta GOS y la cuenta debe tener rol `Tecnico`.
+- Relación obligatoria 1:1: Tecnicos.UsuarioID NOT NULL + UNIQUE + FK a Usuarios/identidad canónica GOS (owner y nombre final de entidad sujetos a SchemaRegistry).
+- Cada cuenta con rol Tecnico debe corresponder a un perfil Tecnicos único; rol asignado mediante RoleID en catálogo nativo GOS.
+- TecnicoID permanece como identidad operativa canónica. Asignaciones_Temporales_Sector deben referenciar TecnicoID (FK), no UsuarioID.
+- Requiere contratos PK/FK/UK/NOT NULL, flujo coordinado Admin/Auth, idempotencia, migración de referencias textuales y pruebas de integridad. No materializar esquema hasta revisión DATA-169.
+- D26 resuelta; DATA-169-R2 puede completar el modelo lógico con esta decisión. DATA-170/171, Gate 0, F-33 y Beta siguen bloqueados hasta cierre revisado.

@@ -1688,3 +1688,10 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Se revisaron todos los 36 archivos JS/HTML fuera de tests/. Los 111 archivos de tests se clasifican como fixtures/caracterizaciones, no catálogos productivos.
 - Hallazgos de código activo: main.js y gos-core.js mantienen roles/sectores/fallbacks/seeds por nombre. CATALOG/Legacy se mantienen aislados.
 - Inventario de fuentes R3 completado; implementación de catálogos dinámicos pendiente de DATA-170/F-33 y D26.
+
+
+## D26 aprobada — 2026-12-07
+- Todos los técnicos deben tener cuenta GOS y rol Tecnico.
+- Relación obligatoria 1:1; UsuarioID obligatorio y único en Tecnicos.
+- TecnicoID es la identidad operativa. Asignaciones temporales D25 utilizan TecnicoID como FK.
+- La decisión está aprobada; aún faltan contrato de esquema, flujo Admin/Auth, migración y pruebas de integridad.

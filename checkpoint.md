@@ -2772,3 +2772,12 @@ H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas
 - Persisten hardcodes en main.js/gos-core.js que requieren modelo y contratos aprobados antes de migrar. Legacy y CATALOG externos se clasificaron y no se modifican.
 - Las pruebas existentes son fixtures/caracterizaciones; falta diseñar/ejecutar aceptación de catálogos dinámicos.
 - DATA-169 global sigue abierto por D26, migración de IDs, eliminación de hardcodes y R5. DATA-170/F-33 no liberados.
+
+
+## D26 — decisión de negocio recibida y registrada (2026-12-07)
+- Usuario aprobó opción A: todo técnico debe tener cuenta GOS con rol `Tecnico`.
+- Relación obligatoria 1:1: UsuarioID obligatorio y único en Tecnicos; una cuenta con rol Tecnico corresponde a un único perfil técnico.
+- Precisión explícita: Asignaciones_Temporales_Sector utiliza TecnicoID como FK/identidad operativa, no UsuarioID.
+- No se materializan constraints ni cambios de esquema todavía. DATA-169-R2 debe documentar owners, PK/FK/UK/NOT NULL, flujo coordinado Admin/Auth, idempotencia, migración de datos y pruebas de integridad.
+- D26 deja de estar pendiente como decisión de negocio. DATA-169 sigue abierta; DATA-170/171, Gate 0, F-33 y Beta continúan bloqueados.
+- Siguiente paso: actualizar modelo lógico DATA-169-R2 y contrastar entidades/owners existentes antes de preparar SchemaRegistry.

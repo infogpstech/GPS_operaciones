@@ -214,26 +214,26 @@ Se descartan las alternativas anteriores A/B/C. Se aprueba el siguiente modelo:
 
 ## D26 — Identidad canónica para técnicos y asignaciones temporales D25 (2026-12-07)
 
-**Estado:** PENDIENTE DE DECISIÓN. Selección única.
+**Estado: APROBADA — opción A, con precisión expresa del usuario.**
 
-**Contexto y evidencia:** el catálogo Tecnicos tiene ID propio; las órdenes, indisponibilidad, firmas e historial todavía contienen referencias textuales. Una operación de ubicación pasa AppState.user.ID como tecnicoId y lo compara con Tecnicos.ID, pero esto no prueba que todos los técnicos tengan cuenta GOS. El contrato D25 exige que el sector base y la asignación temporal correspondan al técnico operativo. No se debe fijar una FK por inferencia.
+**Respuesta del usuario:** todos los técnicos deben tener una cuenta de usuario GOS y esa cuenta debe tener el rol `Tecnico`.
 
-**A. Relación obligatoria 1:1**
-- Cada técnico debe tener exactamente una cuenta GOS y cada cuenta de técnico un único perfil Tecnicos.
-- UsuarioID sería obligatorio y único en Tecnicos; la asignación temporal podría relacionarse por UsuarioID.
-- Consecuencia: impide técnicos operativos sin credenciales; simplifica perfil/sector, pero exige altas coordinadas de cuenta y técnico.
+**Contrato aprobado:**
+1. Relación obligatoria 1:1 entre el perfil `Tecnicos` y la cuenta GOS: cada técnico tiene exactamente una cuenta y cada cuenta con rol `Tecnico` corresponde a un único perfil técnico.
+2. `TecnicoID` es la identidad canónica del técnico en los procesos operativos.
+3. `UsuarioID` es obligatorio y único en `Tecnicos`; referencia la cuenta GOS correspondiente mediante FK.
+4. Toda cuenta vinculada a un técnico debe tener asignado el rol `Tecnico`. El rol se gestiona mediante el modelo nativo de roles/permisos GOS, no mediante comparaciones de nombre dispersas en el código.
+5. Las asignaciones temporales D25 pertenecen al técnico operativo y deben referenciar `TecnicoID` como FK. No deben utilizar `UsuarioID` como identidad de la asignación.
+6. Alta, modificación y baja lógica de la cuenta y el perfil técnico deben mantener la relación obligatoria consistente; no se permite dejar técnicos operativos sin cuenta GOS ni cuentas con rol `Tecnico` sin perfil técnico.
 
-**B. Relación opcional 1:1 (recomendación técnica)**
-- Un técnico puede existir sin cuenta; si tiene cuenta, el vínculo UsuarioID es único y opcional.
-- TecnicoID es la identidad canónica del perfil operativo y de D25; UsuarioID solo vincula acceso cuando existe.
-- Consecuencia: admite técnicos sin login, evita duplicar perfiles y permite asignaciones temporales sin depender de credenciales.
+**Precisión que prevalece sobre el texto original de la opción A:** aunque la opción A contemplaba que las asignaciones temporales pudieran relacionarse por `UsuarioID`, el usuario especificó expresamente que deben utilizar `TecnicoID`. Esta precisión forma parte de la aprobación.
 
-**C. Relación múltiple**
-- Una cuenta puede asociarse con varios perfiles técnicos o un perfil técnico con varias cuentas, mediante tabla de relación independiente.
-- Consecuencia: mayor complejidad de identidad, sincronización y permisos; solo tiene sentido si se requiere compartir perfiles o cuentas.
+**Consecuencias y validaciones requeridas antes de materializar el esquema:**
+- Definir PK, FK, UNIQUE, NOT NULL, tipos, estados y reglas de baja lógica en DATA-169/SchemaRegistry.
+- Definir el flujo transaccional/idempotente de alta de cuenta GOS y perfil técnico, con compensación o recuperación ante fallo parcial entre owners GOS-Admin y GOS-Auth.
+- Validar que el rol `Tecnico` exista como catálogo configurable GOS y que la asignación sea por RoleID; no hardcodear nombres/IDs en consumidores.
+- Migrar referencias operativas textuales hacia `TecnicoID` con mapeo verificable y sin inferencias por nombre.
+- Revisar que ningún técnico existente quede huérfano y que no haya cuentas con rol `Tecnico` sin perfil asociado.
+- Mantener D25: sector base y asignaciones temporales pertenecen al técnico identificado por `TecnicoID`.
 
-**Recomendación:** B, porque la evidencia no demuestra obligatoriedad universal de cuenta y D25 describe una asignación del técnico operativo. No se considera aprobada hasta respuesta explícita.
-
-**Aplazar / mantener sin decisión:** no fijar UsuarioID/TecnicoID como FK definitiva para Asignaciones_Temporales_Sector; continuar únicamente con tareas independientes.
-
-**Observaciones / alternativa:** el usuario puede proponer otra cardinalidad o aclarar que todos los técnicos necesariamente inician sesión.
+**Alcance:** D26 queda resuelta como decisión de negocio. Esto no aprueba automáticamente el SchemaRegistry, DATA-170/171, Gate 0, F-33, despliegues ni Beta. DATA-169 debe incorporar los contratos y pasar revisión antes de liberar sus dependencias.

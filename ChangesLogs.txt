@@ -1559,3 +1559,10 @@ El usuario aclaró que Users externo no debe utilizarse, que GOS debe tener sus 
 - Revisados 36/36 archivos JS/HTML no pertenecientes a tests/. Tests/ se clasifican como fixtures.
 - Hallazgos de hardcodes en main.js y gos-core.js; CATALOG/Legacy no se modifican.
 - Pendiente sustituir hardcodes mediante contratos y esquema aprobados.
+
+
+## 2026-12-07 — D26 aprobada
+- Registrada relación obligatoria 1:1 Técnico↔Cuenta GOS.
+- Cuenta obligatoria con rol Tecnico.
+- UsuarioID NOT NULL + UNIQUE; asignaciones temporales D25 referencian TecnicoID.
+- Pendiente incorporar al modelo DATA-169 y revisar antes de SchemaRegistry.

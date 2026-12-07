@@ -4368,3 +4368,14 @@ CIERRE DEL INVENTARIO DE FUENTES R3 (2026-12-07)
 - services/GPSpedia/catalog.js y archivos Legacy conservan sus propios roles/usuarios, pero se clasifican como integración CATALOG externa y código legado; no modificarlos ni reutilizarlos como fuente GOS.
 - Los tests quedan clasificados como fixtures/caracterizaciones separados del catálogo productivo; falta validar exhaustivamente que los nuevos tests de aceptación reflejen el requisito de configuración dinámica.
 - R3: INVENTARIO DE FUENTES COMPLETADO; eliminación de hardcodes y validación de catálogos siguen pendientes de DATA-170/F-33 y de la decisión D26.
+
+
+================================================================================
+D26 — DECISIÓN APROBADA Y PRECISIÓN DE FK TEMPORAL (2026-12-07)
+================================================================================
+El usuario confirma que todo técnico debe tener cuenta GOS y rol Tecnico.
+- Tecnicos.UsuarioID: obligatorio, único y FK a la identidad GOS.
+- Relación técnico-cuenta: 1:1 obligatoria.
+- Toda cuenta con rol Tecnico debe tener un único perfil Tecnicos.
+- Asignaciones temporales D25: FK a TecnicoID; nunca UsuarioID como identidad operativa.
+- D26 resuelta como decisión. Pendiente documentar y revisar contratos de esquema, owners Admin/Auth, flujo transaccional/idempotente y migración antes de implementar.
