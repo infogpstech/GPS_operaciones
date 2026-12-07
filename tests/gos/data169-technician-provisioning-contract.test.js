@@ -51,7 +51,21 @@ function validateRequest(input, password) {
   if (typeof password !== 'string' || !password) throw new Error('PASSWORD_REQUIRED');
 }
 
+function assertSingleRolePerAccount(admin) {
+  for (const user of admin.users.values()) {
+    if (Object.hasOwn(user, 'roleIds') || Object.hasOwn(user, 'roles')) {
+      throw new Error('ACCOUNT_ROLE_COLLECTION_NOT_ALLOWED');
+    }
+    if (user.status === 'PROVISIONING' && user.roleId == null) continue;
+    if (typeof user.roleId !== 'string' || !user.roleId.trim()) {
+      throw new Error('ACTIVE_ACCOUNT_REQUIRES_SINGLE_ROLE');
+    }
+  }
+  return true;
+}
+
 function assertD26Integrity(admin, tecnicoRoleId) {
+  assertSingleRolePerAccount(admin);
   const technicianByUser = new Map();
   for (const technician of admin.technicians.values()) {
     if (!technician.usuarioId || !admin.users.has(technician.usuarioId)) {
@@ -381,5 +395,31 @@ test('DATA-169 D27: integrity contract rejects a role collection', async () => {
   const fixture = createProvisioningFixture();
   await provisionTechnician(request, 'synthetic-password', fixture.ports);
   fixture.admin.users.get('USR-1').roleId = ['ROLE-TECNICO', 'ROLE-OTHER'];
-  assert.throws(() => assertD26Integrity(fixture.admin, 'ROLE-TECNICO'), /TECHNICIAN_ACCOUNT_MISSING_TECHNICO_ROLE/);
+  assert.throws(() => assertD26Integrity(fixture.admin, 'ROLE-TECNICO'), /ACCOUNT_ROLE_COLLECTION_NOT_ALLOWED/);
+});
+
+
+test('DATA-169 D27: every active account must have exactly one scalar RoleID', () => {
+  const fixture = createProvisioningFixture();
+  fixture.admin.users.set('USR-NO-ROLE', {
+    usuarioId: 'USR-NO-ROLE', username: 'no-role', status: 'ACTIVE', roleId: null
+  });
+  assert.throws(() => assertSingleRolePerAccount(fixture.admin), /ACTIVE_ACCOUNT_REQUIRES_SINGLE_ROLE/);
+});
+
+test('DATA-169 D27: provisioning account may temporarily have no RoleID', () => {
+  const fixture = createProvisioningFixture();
+  fixture.admin.users.set('USR-PENDING', {
+    usuarioId: 'USR-PENDING', username: 'pending', status: 'PROVISIONING', roleId: null
+  });
+  assert.equal(assertSingleRolePerAccount(fixture.admin), true);
+});
+
+test('DATA-169 D27: rejects legacy role collections on any account', () => {
+  const fixture = createProvisioningFixture();
+  fixture.admin.users.set('USR-MULTI', {
+    usuarioId: 'USR-MULTI', username: 'multi', status: 'ACTIVE',
+    roleId: 'ROLE-A', roleIds: ['ROLE-A', 'ROLE-B']
+  });
+  assert.throws(() => assertSingleRolePerAccount(fixture.admin), /ACCOUNT_ROLE_COLLECTION_NOT_ALLOWED/);
 });
