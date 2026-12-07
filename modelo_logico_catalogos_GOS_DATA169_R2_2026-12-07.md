@@ -142,3 +142,17 @@ El harness valida explícitamente ambos sentidos de D26:
 - Cada cuenta que contiene el RoleID Tecnico debe tener exactamente un perfil técnico.
 - Una cuenta no puede estar vinculada a más de un perfil; tampoco se acepta perfil huérfano, cuenta técnica huérfana o perfil con rol distinto.
 - Las validaciones se ejecutan con IDs sintéticos mediante `assertD26Integrity`; no simulan constraints físicas de Sheets ni sustituyen la validación transaccional local que deberá implementar GOS-Admin.
+
+
+## 10. Contrato ejecutable D25 — asignaciones temporales por TecnicoID
+
+Se añadió `tests/gos/data169-temporary-sector-assignment-contract.test.js` como harness sintético:
+- El sujeto de la asignación es exclusivamente `TecnicoID`; no se usa UsuarioID ni nombre visible.
+- El rango de fechas es inclusivo y los solapamientos se calculan por el mismo TecnicoID.
+- Se permiten períodos coincidentes para técnicos diferentes.
+- El sector efectivo se proyecta desde SectorBaseID o desde la asignación temporal vigente; al finalizar/cerrar vuelve al sector base sin modificarlo.
+- Cierre anticipado exige fecha dentro del rango y motivo; la fecha de cierre limita el intervalo real y libera fechas posteriores para nuevas asignaciones.
+- Ausencia de sector base y múltiples sectores efectivos producen error explícito; no hay sector predeterminado.
+- La zona horaria no se decide en este harness: las fechas ISO se consideran previamente normalizadas a la zona operativa que se apruebe.
+
+El harness no crea tablas ni modifica runtime/Sheets. Los contratos físicos y la integración siguen sujetos a DATA-169, SchemaRegistry y Gate 0/F-33.
