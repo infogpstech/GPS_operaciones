@@ -57,7 +57,10 @@ function assertD26Integrity(admin, tecnicoRoleId) {
     if (!technician.usuarioId || !admin.users.has(technician.usuarioId)) {
       throw new Error('TECHNICIAN_WITHOUT_GOS_ACCOUNT');
     }
-    if (!admin.users.get(technician.usuarioId).roleIds.includes(tecnicoRoleId)) {\n      throw new Error('TECHNICIAN_ACCOUNT_MISSING_TECHNICO_ROLE');\n    }\n    if (technicianByUser.has(technician.usuarioId)) {
+    if (!admin.users.get(technician.usuarioId).roleIds.includes(tecnicoRoleId)) {
+      throw new Error('TECHNICIAN_ACCOUNT_MISSING_TECHNICO_ROLE');
+    }
+    if (technicianByUser.has(technician.usuarioId)) {
       throw new Error('MULTIPLE_TECHNICIANS_FOR_ACCOUNT');
     }
     technicianByUser.set(technician.usuarioId, technician.tecnicoId);
