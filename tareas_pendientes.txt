@@ -5612,3 +5612,10 @@ GOS-DATA-169-R3/R4 — CONTINUIDAD (2026-12-07)
 - Cuatro nuevos tests fallan por deepStrictEqual entre objeto Node y objeto VM; normalizar a aserciones por status/count.
 - Test existente DATA-80 espera count=4 con catálogo vacío; actualizar expectativa a 0 porque el fallback era el defecto corregido.
 - No cambiar lógica productiva por estos errores; corregir pruebas y reejecutar CI.
+
+
+### DATA-169-R5 — corrección aplicada tras CI
+- Se normalizaron las cuatro aserciones de los tests nuevos para no comparar prototipos de distintos contextos VM.
+- DATA-80 actualizada para esperar capacidad 0 cuando Tecnicos está vacío; el test de getUserSector no se alteró.
+- Backups: data169 capacity test 170b10abc0dceecdc289d0b8dd347726cbfba31e; DATA-80 test ee1ce0280cfdcdd66182adbdf26fddfe7ea4dcae.
+- Próximo: reejecutar CI y revisar todos los fallos restantes.

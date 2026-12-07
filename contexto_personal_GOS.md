@@ -1663,3 +1663,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - CI run 47904133356: 260/265 PASS; cinco fallos de pruebas, no de cálculo productivo.
 - Cuatro aserciones deepStrictEqual cruzan VM/Node; una prueba DATA-80 conserva expectativa histórica de capacidad 4.
 - Próxima acción: respaldar y corregir únicamente los dos archivos de pruebas; luego reejecutar CI. No modificar lógica productiva por estas causas.
+
+
+## Pruebas R5 — corrección tras CI
+- Se corrigieron cuatro aserciones VM/Node y la expectativa obsoleta de DATA-80 (capacidad vacía 4→0).
+- Backups completos guardados como Git blobs y documentados en checkpoint.
+- No se tocó producción; reejecución CI pendiente.

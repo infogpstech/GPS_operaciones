@@ -4334,3 +4334,12 @@ Causas identificadas:
 No se identificó fallo funcional de la nueva lógica de capacidad: el log muestra valores reales esperados (0, 0, 0, 2). Los cinco fallos son cuatro incompatibilidades de aserción VM y una expectativa histórica obsoleta.
 Procedimiento: reiniciar ciclo de auditoría/registro/tarea/respaldo/corrección/comparación/prueba/revisión conforme a Instrucciones.md. No editar producción para ocultar el fallo.
 Backups de los tests se registrarán en el siguiente checkpoint antes de editar.
+
+
+================================================================================
+CORRECCIÓN DE PRUEBAS R5 TRAS CI (2026-12-07)
+================================================================================
+- Backup de ambos archivos antes de editar registrado en checkpoint.
+- Se corrigieron aserciones cross-realm del test nuevo y expectativa histórica count=4 de DATA-80 a count=0.
+- El test de sector predeterminado en DATA-80 se dejó intacto porque corresponde a otro hallazgo de D25, fuera del cambio de capacidad.
+- Sin cambios en producción.

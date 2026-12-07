@@ -1538,3 +1538,8 @@ El usuario aclaró que Users externo no debe utilizarse, que GOS debe tener sus 
 ## 2026-12-07 — ajuste requerido por CI DATA-169
 - CI reportó 260/265 PASS; 4 tests nuevos con comparación de prototipos VM y 1 test antiguo con expectativa count=4.
 - Corregir comparaciones y actualizar expectativa a cero; no se cambia producción.
+
+
+## 2026-12-07 — corrección de tests DATA-169
+- Normalizadas aserciones cross-realm y expectativa DATA-80 para capacidad cero.
+- No hubo cambios de producción. CI de confirmación pendiente.

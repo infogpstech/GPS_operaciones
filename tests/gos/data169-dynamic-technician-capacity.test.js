@@ -26,7 +26,8 @@ function createCapacityEnvironment(technicians = [], unavailability = []) {
 test('DATA-169 capacity: an empty technician catalog returns zero, never a fictitious default', () => {
   const env = createCapacityEnvironment();
   const result = env.context.handleGetDivisionTechniciansCount({ sector: 'Sector Nuevo' });
-  assert.deepEqual(result, { status: 'success', count: 0 });
+  assert.equal(result.status, 'success');
+  assert.equal(result.count, 0);
 });
 
 test('DATA-169 capacity: a sector without registered technicians returns zero', () => {
@@ -34,7 +35,8 @@ test('DATA-169 capacity: a sector without registered technicians returns zero', 
     ['T-001', 'Técnico A', '', '', '', 'Sector Existente']
   ]);
   const result = env.context.handleGetDivisionTechniciansCount({ sector: 'Sector Nuevo' });
-  assert.deepEqual(result, { status: 'success', count: 0 });
+  assert.equal(result.status, 'success');
+  assert.equal(result.count, 0);
 });
 
 test('DATA-169 capacity: all technicians unavailable for the requested slot returns zero', () => {
@@ -47,7 +49,8 @@ test('DATA-169 capacity: all technicians unavailable for the requested slot retu
     date: '2026-12-08',
     slot: '08:00 - 10:00'
   });
-  assert.deepEqual(result, { status: 'success', count: 0 });
+  assert.equal(result.status, 'success');
+  assert.equal(result.count, 0);
 });
 
 test('DATA-169 capacity: an available technician contributes exactly one slot', () => {
@@ -60,7 +63,8 @@ test('DATA-169 capacity: an available technician contributes exactly one slot', 
     date: '2026-12-08',
     slot: '08:00 - 10:00'
   });
-  assert.deepEqual(result, { status: 'success', count: 2 });
+  assert.equal(result.status, 'success');
+  assert.equal(result.count, 2);
 });
 
 test('DATA-169 frontend: capacity fallbacks do not invent four technicians or one available slot', () => {

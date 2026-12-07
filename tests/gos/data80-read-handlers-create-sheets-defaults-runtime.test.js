@@ -7,7 +7,7 @@ const { createAppsScriptEnvironment } = require('./mocks/apps-script');
 const root = path.resolve(__dirname, '../..');
 const core = fs.readFileSync(path.join(root, 'services/gos/gos-core.js'), 'utf8');
 
-test('DATA-80 runtime: remaining read handlers create sheets and return defaults', () => {
+test('DATA-80 runtime: remaining read handlers create sheets and return empty catalog values', () => {
   const invoke = (action, payload) => {
     const env = createAppsScriptEnvironment(core);
     const response = JSON.parse(env.context.doPost({
@@ -41,7 +41,7 @@ test('DATA-80 runtime: remaining read handlers create sheets and return defaults
 
   const countResult = invoke('getDivisionTechniciansCount', { sector: 'Sector sintético' });
   assert.equal(countResult.response.status, 'success');
-  assert.equal(countResult.response.count, 4);
+  assert.equal(countResult.response.count, 0);
   assert.equal(countResult.env.gos.getSheetByName('Tecnicos').getLastRow(), 0);
   assert.equal(countResult.env.gos.getSheetByName('Tecnicos').getLastColumn(), 0);
 

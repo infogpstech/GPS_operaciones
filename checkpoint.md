@@ -2739,3 +2739,11 @@ H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas
 - La lógica productiva reportó 0,0,0,2 según los casos; no se detectó defecto de cálculo en ese log.
 - Antes de corregir: auditar y respaldar tests/gos/data169-dynamic-technician-capacity.test.js y tests/gos/data80-read-handlers-create-sheets-defaults-runtime.test.js.
 - Estado: R5 no aprobado; reejecutar GOS static audit tras corrección.
+
+
+## Respaldo y corrección de pruebas — 2026-12-07
+- Respaldos íntegros previos a editar:
+  - tests/gos/data169-dynamic-technician-capacity.test.js: blob 170b10abc0dceecdc289d0b8dd347726cbfba31e.
+  - tests/gos/data80-read-handlers-create-sheets-defaults-runtime.test.js: blob ee1ce0280cfdcdd66182adbdf26fddfe7ea4dcae.
+- Corrección: cuatro deepStrictEqual sustituidos por comparaciones explícitas status/count; DATA-80 ahora espera count=0 para Tecnicos vacío y conserva su comprobación independiente de getUserSector.
+- No se modificó código de producción. Reejecución de GOS static audit pendiente.
