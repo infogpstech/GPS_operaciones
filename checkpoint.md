@@ -2955,3 +2955,10 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 
 - Commit de contrato sintético: `75b9148836158e77cfb52dd0bf54a11def5955fd`; documentación normativa/modelo/R4: `e6fd42ce262601665c1ef630188086b7e75c41da`.
 - El harness de provisión ahora representa roleId escalar y añade cuatro pruebas D27. CI pendiente.
+
+
+## D27 — corrección de CI del contrato de rol único (2026-12-07)
+- Primer CI del harness D27: run `47933109193` FAILURE, 303/305 PASS.
+- Code Review identificó error de precedencia en la condición de integridad: `!roleId === tecnicoRoleId` no equivale a `roleId !== tecnicoRoleId`; provocó que dos pruebas no detectaran roles distintos/arreglos.
+- Corrección aplicada en commit `5aaf6edee98d9a8f20e689cab266663d9ffd54c7`: comparación escalar estricta `roleId !== tecnicoRoleId`.
+- La primera versión y el fallo quedan registrados; no se marca aprobado hasta CI posterior.

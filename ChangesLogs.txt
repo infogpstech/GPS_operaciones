@@ -1622,3 +1622,10 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - Backend entrega RoleID y no realiza RBAC/revalidación de rol por llamada. Frontend organiza la UI con permisos configurables.
 - Prioridad de rendimiento: evitar consultas repetidas, roundtrips y lecturas innecesarias; obtener RoleID junto al perfil y reutilizarlo en el estado frontend.
 - D27 resuelve la cardinalidad de roles. R2 conserva pendientes de contratos Admin/Auth, constraints, idempotencia/recuperación, integridad y migración.
+
+
+## D27 — corrección de CI del contrato de rol único (2026-12-07)
+- Primer CI del harness D27: run `47933109193` FAILURE, 303/305 PASS.
+- Code Review identificó error de precedencia en la condición de integridad: `!roleId === tecnicoRoleId` no equivale a `roleId !== tecnicoRoleId`; provocó que dos pruebas no detectaran roles distintos/arreglos.
+- Corrección aplicada en commit `5aaf6edee98d9a8f20e689cab266663d9ffd54c7`: comparación escalar estricta `roleId !== tecnicoRoleId`.
+- La primera versión y el fallo quedan registrados; no se marca aprobado hasta CI posterior.
