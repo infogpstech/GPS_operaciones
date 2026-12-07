@@ -1791,3 +1791,7 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - CI run `47934062577` sobre `5ba5808f664184266012d78a85d13a86687e0fb2`: SUCCESS; `npm test` 311/311 PASS, 0 FAIL.
 - El harness sigue siendo contrato sintético, no implementación conectada a runtime. No modificar main.js/gos-core.js ni crear endpoints hasta completar DATA-169, DATA-170, F-33 y Gate 0 según la norma.
 - Próximo R2: terminar conciliación final de ownership/contratos Admin-Auth, claves y restricciones conceptuales; revisión cruzada con matriz de propiedad y SchemaRegistry antes de declarar R2 cerrada.
+
+
+## Continuidad DATA-169-R2 — auditoría focalizada Admin/Auth (2026-12-07)
+Auditoría focalizada completada y documentada. D27 no se reabre. H-R2-01: falta validar RoleID contra catálogo activo; H-R2-02: faltan invariantes completas de credenciales; H-R2-03: allowlists/DTO requieren aserciones; H-R2-04: falta rol desactivado durante provisión y recuperación; H-R2-05: constraints lógicas/normalización sin cerrar. Plan en plan_implementacion_DATA169_R2_Admin_Auth_2026-12-07.md. Próxima implementación solo harness sintético; no tocar Users externo, GPSpedia ni runtime mientras Gate 0/F-33 siga bloqueado.

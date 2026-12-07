@@ -3010,3 +3010,10 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - Auditoria.txt actualizada con hallazgos H-R2-01..06 y referencia al expediente focalizado.
 - Trabajo actual: iniciar implementación controlada Fases 1 y 2 del plan, solo harness sintético.
 - Pendiente: actualizar tareas, changelog, modelo R2, plan general y contexto personal; implementar RoleID activo e invariantes Admin/Auth; ejecutar CI, comparar backups y Code Review.
+
+
+## Registros de tareas y continuidad — DATA-169-R2 (2026-12-07)
+- tareas_pendientes.txt incorpora R2-T01..T06 y dependencias.
+- ChangesLogs.txt registra auditoría y diseño por fases.
+- contexto_personal_GOS.md actualizado con hallazgos y siguiente paso.
+- Próximo: modificar únicamente tests/gos/data169-technician-provisioning-contract.test.js; primero respaldar blob; luego catálogo Roles activo, validación Admin, integridad Admin/Auth y allowlists; después CI y Code Review.
