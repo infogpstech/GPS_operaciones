@@ -51,6 +51,25 @@ function validateRequest(input, password) {
   if (typeof password !== 'string' || !password) throw new Error('PASSWORD_REQUIRED');
 }
 
+function assertD26Integrity(admin, tecnicoRoleId) {
+  const technicianByUser = new Map();
+  for (const technician of admin.technicians.values()) {
+    if (!technician.usuarioId || !admin.users.has(technician.usuarioId)) {
+      throw new Error('TECHNICIAN_WITHOUT_GOS_ACCOUNT');
+    }
+    if (technicianByUser.has(technician.usuarioId)) {
+      throw new Error('MULTIPLE_TECHNICIANS_FOR_ACCOUNT');
+    }
+    technicianByUser.set(technician.usuarioId, technician.tecnicoId);
+  }
+  for (const user of admin.users.values()) {
+    if (user.roleIds.includes(tecnicoRoleId) && !technicianByUser.has(user.usuarioId)) {
+      throw new Error('TECHNICO_ROLE_WITHOUT_PROFILE');
+    }
+  }
+  return true;
+}
+
 function createProvisioningFixture(options = {}) {
   const admin = {
     users: new Map(),
@@ -272,5 +291,49 @@ test('DATA-169: changing the catalog RoleID under the same key is rejected', asy
   await assert.rejects(
     provisionTechnician({ ...request, tecnicoRoleId: 'ROLE-OTHER' }, 'synthetic-password', fixture.ports),
     /IDEMPOTENCY_KEY_REUSED/
+  );
+});
+
+test('DATA-169 D26: validates both directions of the mandatory 1:1 relationship', async () => {
+  const fixture = createProvisioningFixture();
+  await provisionTechnician(request, 'synthetic-password', fixture.ports);
+  assert.equal(assertD26Integrity(fixture.admin, request.tecnicoRoleId), true);
+});
+
+test('DATA-169 D26: rejects an account with Tecnico role but no technician profile', () => {
+  const fixture = createProvisioningFixture();
+  fixture.admin.users.set('USR-ORPHAN', {
+    usuarioId: 'USR-ORPHAN', username: 'orphan', status: 'ACTIVE',
+    roleIds: ['ROLE-TECNICO'], requestId: 'REQ-ORPHAN'
+  });
+  assert.throws(
+    () => assertD26Integrity(fixture.admin, 'ROLE-TECNICO'),
+    /TECHNICO_ROLE_WITHOUT_PROFILE/
+  );
+});
+
+test('DATA-169 D26: rejects a technician profile without a linked GOS account', () => {
+  const fixture = createProvisioningFixture();
+  fixture.admin.technicians.set('TEC-ORPHAN', {
+    tecnicoId: 'TEC-ORPHAN', usuarioId: 'USR-MISSING',
+    status: 'ACTIVE', requestId: 'REQ-ORPHAN'
+  });
+  assert.throws(
+    () => assertD26Integrity(fixture.admin, 'ROLE-TECNICO'),
+    /TECHNICIAN_WITHOUT_GOS_ACCOUNT/
+  );
+});
+
+test('DATA-169 D26: rejects two technician profiles linked to the same account', () => {
+  const fixture = createProvisioningFixture();
+  fixture.admin.users.set('USR-1', {
+    usuarioId: 'USR-1', username: 'user', status: 'ACTIVE',
+    roleIds: ['ROLE-TECNICO'], requestId: 'REQ-1'
+  });
+  fixture.admin.technicians.set('TEC-1', { tecnicoId: 'TEC-1', usuarioId: 'USR-1' });
+  fixture.admin.technicians.set('TEC-2', { tecnicoId: 'TEC-2', usuarioId: 'USR-1' });
+  assert.throws(
+    () => assertD26Integrity(fixture.admin, 'ROLE-TECNICO'),
+    /MULTIPLE_TECHNICIANS_FOR_ACCOUNT/
   );
 });
