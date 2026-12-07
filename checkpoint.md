@@ -2790,3 +2790,12 @@ H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas
 - Actualizado modelo_logico_catalogos_GOS_DATA169_R2_2026-12-07.md con contrato y límites pendientes.
 - R2 no está cerrada: faltan owners/contratos definitivos, regla inversa, cardinalidad de roles adicionales, alta coordinada Admin/Auth, idempotencia/compensación, migración de referencias históricas y pruebas.
 - Próximo paso: contrastar el modelo actualizado con los contratos actuales de GOS-Admin/GOS-Auth y consumidores Tecnicos; después terminar R2. No modificar SchemaRegistry ni runtime hasta completar revisión.
+
+
+## R2/R4 — contraste con implementación actual (2026-12-07)
+- Commit anterior: f5339759687d36aff3c9f3e642e5ae8d01435ffa.
+- Se inspeccionaron handlers de usuarios, técnicos, autoasignación, ubicación y formulario Admin en main.js.
+- Confirmado: handlers actuales de usuarios leen/escriben Users externo; no reutilizar. Tecnicos runtime tiene ID/Nombre/Lat/Lng/UltimaAct/Sector, sin UsuarioID ni SectorBaseID. No existe Asignaciones_Temporales_Sector ni IDs nuevos en runtime.
+- Hay relaciones operativas por nombre de técnico y el frontend envía Usuario.ID como tecnicoId. Se documentó la brecha y migración requerida; no se modificó código funcional ni datos.
+- Diseño R4 actualizado para cuenta obligatoria + rol Tecnico y asignación temporal por TecnicoID.
+- Siguiente paso: diseñar el comando de alta coordinada GOS-Admin/GOS-Auth con idempotencia/recuperación y cerrar reglas de rol/constraints. No tocar el monolito ni rutas externas; Gate 0/F-33 siguen bloqueados.

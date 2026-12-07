@@ -25,11 +25,13 @@ Crear un panel de administración operativo para gestionar catálogos y perfiles
 - Credenciales se crean/cambian exclusivamente mediante GOS-Auth; nunca exponer hash o contraseña.
 
 ### 3.2 Técnicos
-- CRUD de perfiles operativos de técnico, separados del registro de credenciales.
-- Identificación por TecnicoID estable.
+- CRUD de perfiles operativos de técnico, vinculados obligatoriamente a una cuenta de usuario GOS.
+- Identificación operativa por TecnicoID estable; el vínculo de acceso se realiza mediante UsuarioID obligatorio y único (relación 1:1).
+- Toda cuenta vinculada a un perfil técnico debe tener asignado el rol Tecnico mediante RoleID del catálogo GOS-Admin; todo usuario con ese rol debe tener exactamente un perfil técnico.
+- Alta de técnico: crear perfil de usuario en GOS-Admin, crear credenciales mediante GOS-Auth y registrar perfil Tecnicos con UsuarioID, usando operación coordinada idempotente y recuperación ante fallos parciales.
 - Datos de disponibilidad y sector base desde GOS-Admin.
-- Relación opcional con UsuarioID solo si D26 la aprueba; no duplicar perfiles ni asumir que todo técnico debe iniciar sesión.
-- Renombrar un técnico no altera órdenes, firmas, indisponibilidad ni historial.
+- Renombrar un técnico no altera órdenes, firmas, indisponibilidad ni historial; las relaciones usan TecnicoID.
+- Desactivar/baja lógica debe conservar el vínculo y el historial; no permitir que una cuenta pierda el rol Tecnico ni que el perfil quede huérfano sin un flujo explícito de retiro coordinado.
 
 ### 3.3 Divisiones / sectores
 - CRUD de Sectores desde persistencia GOS.
@@ -47,7 +49,8 @@ Crear un panel de administración operativo para gestionar catálogos y perfiles
 - Administrador y desarrollador se mantienen como perfiles distintos y áreas separadas. No compartir privilegios automáticamente.
 
 ### 3.5 Asignaciones temporales D25
-- Formulario de asignación temporal con sujeto técnico, sector destino, fecha inicio/fin, motivo.
+- Formulario de asignación temporal con sujeto técnico identificado por TecnicoID, sector destino, fecha inicio/fin y motivo.
+- La FK del sujeto es TecnicoID; nunca UsuarioID. La asignación sobrevive a cambios de username o credenciales.
 - Vista de vigentes, programadas e históricas.
 - Cierre anticipado con motivo y fecha/hora.
 - Validación de no solapamiento, sector base requerido y error explícito ante ambigüedad.
@@ -88,8 +91,8 @@ Estos nombres son propuestas de interfaz, no endpoints existentes. El panel no d
 
 ## 7. Dependencias y bloqueos
 
-- DATA-169-R2: D26 pendiente para Usuario↔Técnico y FK D25.
-- DATA-169-R3: inventario global de consumidores y seeds todavía parcial.
+- DATA-169-R2: D26 aprobada; relación obligatoria Técnico↔Cuenta GOS 1:1, rol Tecnico requerido y FK temporal por TecnicoID. R2 sigue en revisión de contratos, IDs, constraints y flujo coordinado.
+- DATA-169-R3: inventario de fuentes completado; eliminación de hardcodes y migración permanecen pendientes.
 - DATA-170: SchemaRegistry v1 y contratos de tipos/constraints.
 - DATA-171: bootstrap inicial de roles/perfiles sin cuentas externas.
 - H-101/GOS-RV-045: retirar rutas legacy de Users/AUTH/WRITE/FEEDBACK y completar GOS-Admin/GOS-Auth.
@@ -97,4 +100,23 @@ Estos nombres son propuestas de interfaz, no endpoints existentes. El panel no d
 
 ## 8. Dictamen
 
-R4 queda diseñado a nivel de pantallas, responsabilidades y contratos conceptuales, pero no implementado. No modificar main.js para agregar paneles hasta cerrar modelo, ServiceRouter y bootstrap. La siguiente actividad independiente es completar R3 y pruebas sintéticas; tras resolver D26 se podrá cerrar R2 y avanzar a DATA-170.
+R4 queda diseñado a nivel de pantallas, responsabilidades y contratos conceptuales, pero no implementado. No modificar main.js para agregar paneles hasta cerrar modelo, ServiceRouter y bootstrap. D26 ya está resuelta; R2 continúa con revisión de contratos y esquema antes de avanzar a DATA-170.
+
+
+## 9. Actualización tras aprobación D26 y contraste con runtime (2026-12-07)
+
+### Contrato de panel confirmado
+- Todo perfil Tecnicos se crea asociado a una cuenta GOS con rol Tecnico; UsuarioID obligatorio/único.
+- TecnicoID es la clave operativa y la FK de Asignaciones_Temporales_Sector.
+- El panel de técnicos debe orquestar el alta coordinada Admin/Auth y no exponer credenciales.
+- El catálogo Roles y los permisos de UI siguen siendo configurables; no se codifica el nombre/ID en consumidores.
+
+### Brecha verificada en el runtime actual
+- services/gos/gos-core.js aún tiene handlers de usuarios que leen/escriben la hoja Users externa de GPSpedia; no se deben reutilizar. H-101/GOS-RV-045 sigue abierto.
+- La hoja Tecnicos actual se inicializa con columnas ID, Nombre, Lat, Lng, UltimaAct, Sector; no contiene UsuarioID ni SectorBaseID.
+- El backend no contiene referencias a UsuarioID, TecnicoID, SectorBaseID ni Asignaciones_Temporales_Sector.
+- handleAutoAssignTechnical y varias órdenes conservan nombres visibles de técnicos, no TecnicoID.
+- main.js envía AppState.user.ID como tecnicoId para ubicación; el handler compara contra Tecnicos.ID. Esta convención heredada no constituye contrato válido para el modelo aprobado.
+- main.js mantiene listas hardcodeadas de roles y sectores y un formulario de usuario acoplado a GOS_CORE; no representa el futuro panel Admin configurable.
+
+**Dictamen:** diseño R4 actualizado, pero no implementado. No cambiar esos handlers ni crear tablas en el monolito GOS_CORE: la implementación depende de los contratos y servicios propietarios GOS-Admin/GOS-Auth, DATA-169, F-33 y Gate 0. Mantener CATALOG read-only y no consultar Users externo.

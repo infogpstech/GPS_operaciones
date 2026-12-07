@@ -1701,3 +1701,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - D26 aprobada: todo técnico tiene cuenta GOS con rol Tecnico, relación 1:1 obligatoria; UsuarioID obligatorio y único en Tecnicos.
 - Asignaciones temporales D25 referencian TecnicoID.
 - Modelo lógico actualizado; aún no se cierra R2 ni se modifica SchemaRegistry/runtime. Próximo: contrastar contratos Admin/Auth, regla inversa, roles, alta coordinada e integridad de IDs.
+
+
+## Evidencia técnica R2/R4 — 2026-12-07
+- Runtime aún está en transición: Users externo en handlers legacy; Tecnicos sin UsuarioID/SectorBaseID; asignaciones/órdenes usan nombres; no existe D25 temporal en código.
+- El panel Admin actualizado exige cuenta obligatoria, rol Tecnico y TecnicoID para asignaciones.
+- No cambiar runtime hasta contratos Admin/Auth, Gate 0 y F-33. Próximo: especificar alta coordinada idempotente y reglas de integridad.

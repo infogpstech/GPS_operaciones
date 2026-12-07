@@ -1572,3 +1572,9 @@ El usuario aclaró que Users externo no debe utilizarse, que GOS debe tener sus 
 - D26 incorporada: cuenta GOS obligatoria con rol Tecnico, vínculo 1:1 y UsuarioID único/no nulo.
 - Asignaciones temporales D25 por TecnicoID.
 - Modelo lógico actualizado; SchemaRegistry y runtime sin cambios.
+
+
+## 2026-12-07 — actualización de R4 y contraste de runtime
+- Diseño Admin corregido según D26: técnico con cuenta GOS obligatoria, rol Tecnico y asignaciones D25 por TecnicoID.
+- Registradas brechas de runtime: handlers legacy Users externo, Tecnicos sin UsuarioID/SectorBaseID, relaciones por nombre.
+- Sin cambios funcionales; pendiente contrato Admin/Auth y cierre R2.

@@ -5653,3 +5653,12 @@ GOS-DATA-169-R3/R4 — CONTINUIDAD (2026-12-07)
 - Modelo lógico actualizado en modelo_logico_catalogos_GOS_DATA169_R2_2026-12-07.md.
 - R2 aún no se cierra: faltan conciliación de ownership/contratos Admin-Auth, PK/FK completas, regla inversa cuenta Tecnico↔perfil, cardinalidad de roles adicionales, idempotencia/recuperación de alta coordinada, migración de referencias históricas y pruebas.
 - DATA-170/171, Gate 0, F-33 y Beta permanecen bloqueados hasta revisión/cierre DATA-169.
+
+
+## Contraste R2/R4 con código activo — 2026-12-07
+- Evidencia: gos-core.js conserva create/list/update/delete user contra Users externo GPSpedia; no reutilizar. H-101 sigue abierto.
+- Tecnicos runtime usa columnas ID, Nombre, Lat, Lng, UltimaAct, Sector; no contiene UsuarioID ni SectorBaseID. No existen UsuarioID/TecnicoID/Asignaciones_Temporales_Sector en main.js ni gos-core.js.
+- Autoasignación, órdenes, indisponibilidad, firmas e historial usan nombre visible de técnico en varios puntos; requieren migración controlada a TecnicoID.
+- main.js aún envía AppState.user.ID como tecnicoId para ubicación, y el handler compara contra Tecnicos.ID. Es una convención heredada que debe reemplazarse con TecnicoID y el vínculo explícito UsuarioID.
+- R4 actualizado con D26 obligatoria y flujo de alta coordinado Admin/Auth. No implementar en GOS_CORE monolítico ni reutilizar rutas externas.
+- Siguiente: mapear contrato de alta GOS-Admin/GOS-Auth y su flujo idempotente; revisar roles adicionales y constraints de integridad inversa antes de cerrar R2.

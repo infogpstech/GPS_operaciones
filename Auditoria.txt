@@ -4389,3 +4389,11 @@ DATA-169-R2 — MODELO LÓGICO ACTUALIZADO TRAS D26 (2026-12-07)
 - El modelo lógico fue actualizado. No se ha modificado runtime ni SchemaRegistry.
 - Riesgos que aún requieren diseño: asegurar la regla inversa cuenta con rol Tecnico→perfil Tecnicos; cardinalidad de roles adicionales; alta coordinada GOS-Admin/GOS-Auth, idempotencia y recuperación; referencias históricas textuales.
 - R2 permanece en revisión y DATA-169 abierta.
+
+
+## Evidencia de runtime tras D26 (2026-12-07)
+- gos-core.js handlers de usuario siguen acoplados a Users externo GPSpedia; prohibido reutilizarlos.
+- Tecnicos actual: ID, Nombre, Lat, Lng, UltimaAct, Sector. Sin UsuarioID/SectorBaseID.
+- Sin referencias runtime a TecnicoID, UsuarioID o Asignaciones_Temporales_Sector.
+- Autoasignación/órdenes y otras áreas usan nombres de técnicos. Ubicación compara AppState.user.ID con Tecnicos.ID.
+- Se documenta migración futura a TecnicoID; no se alteró código por Gate 0/F-33 y ausencia de servicios Admin/Auth contractuales.
