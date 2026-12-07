@@ -3032,3 +3032,11 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - Nueva aserción assertAdminAuthIntegrity: ACTIVE requiere credencial activa; PROVISIONING puede esperar; credencial huérfana y clave UsuarioID incorrecta se rechazan. Pruebas de proyección sin secretos.
 - Estado: implementación preparada; CI, comparación manual con backup y Code Review pendientes. No se modificó runtime, SchemaRegistry físico, endpoints ni datos reales.
 - Próximo: revisar diff, ejecutar npm test por Actions, corregir cualquier fallo y actualizar registros con resultado.
+
+
+## Code Review interno — ajuste de modelo CredentialID/UsuarioID (2026-12-07)
+- Revisión del primer diff detectó que el test asumía incorrectamente que la clave interna del Map de credenciales debía ser UsuarioID. El modelo lógico establece CredentialID como PK y UsuarioID como FK UNIQUE; no deben confundirse.
+- Corrección: el auditor transversal valida unicidad de UsuarioID recorriendo credenciales, sin imponer que CredentialID sea igual a UsuarioID. Se mantiene detección de credenciales duplicadas para una misma cuenta.
+- Se añadió prueba de credencial INACTIVE asociada a cuenta ACTIVE.
+- Backup previo de test: blob SHA `f04fe1898075a99421cb8df206b5feccc3abc74b`; backup previo checkpoint: `d0941a41e2dc2adeb9f08e6886948a5050454b44`.
+- CI del commit anterior 73615d4 pendiente/puede terminar; no usarlo como resultado final. Nueva ejecución se disparará al publicar esta corrección.

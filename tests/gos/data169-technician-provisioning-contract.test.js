@@ -67,9 +67,8 @@ function assertSingleRolePerAccount(admin) {
 function assertAdminAuthIntegrity(admin, auth) {
   assertSingleRolePerAccount(admin);
   const seenCredentialUsers = new Set();
-  for (const [credentialKey, credential] of auth.credentials.entries()) {
+  for (const credential of auth.credentials.values()) {
     if (!admin.users.has(credential.usuarioId)) throw new Error('CREDENTIAL_WITHOUT_ACCOUNT');
-    if (credentialKey !== credential.usuarioId) throw new Error('CREDENTIAL_USER_ID_MISMATCH');
     if (seenCredentialUsers.has(credential.usuarioId)) throw new Error('MULTIPLE_CREDENTIALS_FOR_ACCOUNT');
     seenCredentialUsers.add(credential.usuarioId);
   }
@@ -556,7 +555,7 @@ test('DATA-169 R2: rejects credentials whose UsuarioID has no Admin account', ()
   assert.throws(() => assertAdminAuthIntegrity(fixture.admin, fixture.auth), /CREDENTIAL_WITHOUT_ACCOUNT/);
 });
 
-test('DATA-169 R2: rejects credential keys that differ from their UsuarioID', () => {
+test('DATA-169 R2: rejects multiple credentials associated with one UsuarioID', () => {
   const fixture = createProvisioningFixture();
   fixture.admin.users.set('USR-1', {
     usuarioId: 'USR-1', username: 'user', status: 'PROVISIONING', roleId: null
@@ -564,7 +563,7 @@ test('DATA-169 R2: rejects credential keys that differ from their UsuarioID', ()
   fixture.auth.credentials.set('CRED-1', {
     usuarioId: 'USR-1', passwordDigest: 'synthetic:digest', status: 'ACTIVE'
   });
-  assert.throws(() => assertAdminAuthIntegrity(fixture.admin, fixture.auth), /CREDENTIAL_USER_ID_MISMATCH/);
+  assert.throws(() => assertAdminAuthIntegrity(fixture.admin, fixture.auth), /MULTIPLE_CREDENTIALS_FOR_ACCOUNT/);
 });
 
 test('DATA-169 R2: rejects multiple credentials associated with one UsuarioID', () => {
@@ -574,7 +573,18 @@ test('DATA-169 R2: rejects multiple credentials associated with one UsuarioID', 
   });
   fixture.auth.credentials.set('CRED-1', { usuarioId: 'USR-1', passwordDigest: 'synthetic:one', status: 'ACTIVE' });
   fixture.auth.credentials.set('CRED-2', { usuarioId: 'USR-1', passwordDigest: 'synthetic:two', status: 'ACTIVE' });
-  assert.throws(() => assertAdminAuthIntegrity(fixture.admin, fixture.auth), /CREDENTIAL_USER_ID_MISMATCH/);
+  assert.throws(() => assertAdminAuthIntegrity(fixture.admin, fixture.auth), /MULTIPLE_CREDENTIALS_FOR_ACCOUNT/);
+});
+
+test('DATA-169 R2: ACTIVE account rejects an inactive credential', () => {
+  const fixture = createProvisioningFixture();
+  fixture.admin.users.set('USR-1', {
+    usuarioId: 'USR-1', username: 'user', status: 'ACTIVE', roleId: 'ROLE-OTHER'
+  });
+  fixture.auth.credentials.set('USR-1', {
+    usuarioId: 'USR-1', passwordDigest: 'synthetic:digest', status: 'INACTIVE'
+  });
+  assert.throws(() => assertAdminAuthIntegrity(fixture.admin, fixture.auth), /ACTIVE_ACCOUNT_REQUIRES_ACTIVE_CREDENTIAL/);
 });
 
 test('DATA-169 R2: frontend RoleID projection never exposes credential material', async () => {
