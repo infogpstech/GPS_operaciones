@@ -124,7 +124,6 @@ function buildTechnicianMigrationPreview(technicians, references, options = {}) 
 
   const resolved = [];
   const quarantine = [];
-  const seen = new Set();
 
   for (const reference of references) {
     const referenceId = String(reference?.[referenceIdField] || '').trim();
@@ -133,14 +132,11 @@ function buildTechnicianMigrationPreview(technicians, references, options = {}) 
       continue;
     }
     if ((counts.get(referenceId) || 0) > 1) {
-      if (!seen.has(referenceId)) {
-        quarantine.push({
-          ...reference,
-          motivo: 'DUPLICATE_REFERENCE_ID',
-          candidatos: []
-        });
-        seen.add(referenceId);
-      }
+      quarantine.push({
+        ...reference,
+        motivo: 'DUPLICATE_REFERENCE_ID',
+        candidatos: []
+      });
       continue;
     }
 
@@ -184,8 +180,9 @@ test('DATA-169 migration preview: duplicate source reference IDs are quarantined
   );
   assert.equal(preview.mode, 'DRY_RUN');
   assert.equal(preview.writesPerformed, 0);
-  assert.deepEqual(preview.summary, { total: 2, resolved: 0, quarantined: 1 });
-  assert.equal(preview.quarantine[0].motivo, 'DUPLICATE_REFERENCE_ID');
+  assert.deepEqual(preview.summary, { total: 2, resolved: 0, quarantined: 2 });
+  assert.ok(preview.quarantine.every(row => row.motivo === 'DUPLICATE_REFERENCE_ID'));
+  assert.deepEqual(preview.quarantine.map(row => row.estado), ['A', 'B']);
 });
 
 test('DATA-169 migration preview: missing reference IDs are quarantined', () => {

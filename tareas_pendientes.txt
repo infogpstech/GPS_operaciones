@@ -5749,3 +5749,10 @@ GOS-DATA-169-R3/R4 — CONTINUIDAD (2026-12-07)
 - Backup previo del archivo de pruebas: blob `40de2c3532f66ce4f75f152c44ed2ecf263b86ee`.
 - Pruebas nuevas: IDs duplicados, ID ausente, campos personalizados y no mutación de datos. CI pendiente.
 - DATA-169-R2 continúa abierto por cardinalidad de roles y conciliación de contratos/ownership; DATA-170, Gate 0, F-33 y Beta siguen bloqueados.
+
+
+## Revisión de preflight DATA-169 — conservación de duplicados (2026-12-07)
+- Code Review local detectó que la primera versión agrupaba referencias con ID duplicado en una sola fila de cuarentena, omitiendo la representación explícita de las filas adicionales.
+- Corrección: cada fila fuente duplicada se conserva individualmente en cuarentena con motivo `DUPLICATE_REFERENCE_ID`; se actualiza la prueba para verificar ambas filas y sus campos.
+- Backup previo del test: blob `c2ff6283f58e3ac11c350b02ed1b57d007f75786`. Commit de implementación revisado: `70a6ccaa25fa142ff5cbd94555a41578dc3002cd`.
+- Se reinicia el ciclo de revisión para esta corrección; CI posterior pendiente.

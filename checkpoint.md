@@ -2909,3 +2909,18 @@ H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas
 - Archivos documentales actualizados: tareas, auditoría, changelog, contexto personal y modelo lógico. Sin cambios de runtime, endpoints, Apps Script ni datos reales.
 - Siguiente paso: recoger CI, revisar diff completo y corregir si procede; después continuar cierre DATA-169-R2, especialmente evidencia de cardinalidad de roles y conciliación de contratos Admin/Auth.
 - Este checkpoint forma parte del commit que contiene la implementación; SHA verificable como HEAD de `v1_work` tras publicarse.
+
+
+## Revisión de preflight DATA-169 — conservación de duplicados (2026-12-07)
+- Code Review local detectó que la primera versión agrupaba referencias con ID duplicado en una sola fila de cuarentena, omitiendo la representación explícita de las filas adicionales.
+- Corrección: cada fila fuente duplicada se conserva individualmente en cuarentena con motivo `DUPLICATE_REFERENCE_ID`; se actualiza la prueba para verificar ambas filas y sus campos.
+- Backup previo del test: blob `c2ff6283f58e3ac11c350b02ed1b57d007f75786`. Commit de implementación revisado: `70a6ccaa25fa142ff5cbd94555a41578dc3002cd`.
+- Se reinicia el ciclo de revisión para esta corrección; CI posterior pendiente.
+
+
+## Corrección de Code Review — preflight DATA-169 (2026-12-07)
+- Commit revisado: `70a6ccaa25fa142ff5cbd94555a41578dc3002cd`.
+- Hallazgo: al agrupar IDs duplicados, la vista previa retenía solo una fila de cuarentena y no representaba cada registro fuente.
+- Corrección aplicada: todas las filas con el mismo ID duplicado se conservan individualmente en cuarentena. La prueba ahora valida cantidad, motivo y campos originales de ambas filas.
+- Backup del test antes de la corrección: blob `c2ff6283f58e3ac11c350b02ed1b57d007f75786`.
+- CI de la corrección pendiente; no declarar la actividad cerrada hasta revisar el resultado.
