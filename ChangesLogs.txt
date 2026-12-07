@@ -1583,3 +1583,8 @@ El usuario aclaró que Users externo no debe utilizarse, que GOS debe tener sus 
 ## 2026-12-07 — Instrucciones D26/D25
 - Incorporada al documento normativo la cuenta GOS obligatoria para técnicos, rol Tecnico, relación 1:1 y FK temporal por TecnicoID.
 - No hubo cambios funcionales.
+
+
+## 2026-12-07 — addendum SchemaRegistry D26
+- Incorporado modelo conceptual de cuenta GOS obligatoria, TecnicoID operativo y asignación temporal por TecnicoID.
+- Sin cambios en hojas, datos reales ni runtime; SchemaRegistry sigue en borrador.

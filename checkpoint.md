@@ -2806,3 +2806,10 @@ H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas
 - D25 ahora identifica sujeto y solapamientos por TecnicoID; sector base pertenece al técnico.
 - La cuenta GOS obligatoria tiene rol Tecnico por RoleID; Tecnicos.UsuarioID NOT NULL + UNIQUE; asignaciones temporales FK TecnicoID.
 - R2 sigue abierto para flujo coordinado Admin/Auth, idempotencia/recuperación, regla inversa de integridad, roles adicionales y migración de referencias.
+
+
+## SchemaRegistry preliminar — addendum D26 (2026-12-07)
+- Añadida propuesta conceptual al schema_registry_preliminar_GOS_F33_2026-12-01.md (blob 2be7a4ae72f324ac6ec885fb459ab78f9839569a).
+- Incluye Usuarios GOS, Tecnicos.UsuarioID NOT NULL+UNIQUE, SectorBaseID, Asignaciones_Temporales_Sector con TecnicoID, Credenciales GOS-Auth y validación de la regla inversa.
+- Sigue siendo borrador no aprobado; no se crearon hojas ni se modificaron datos/runtime.
+- R2 pendiente: idempotencia/recuperación de alta Admin/Auth, cardinalidad de roles adicionales, contratos finales y pruebas de integridad/migración.

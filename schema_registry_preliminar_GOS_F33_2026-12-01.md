@@ -179,3 +179,55 @@ La decisión D25 queda resuelta: no se manejarán varios sectores activos simult
 - Alta de un nuevo sector/técnico/rol debe ser una operación de datos desde Admin, no un cambio de fuente, HTML o JavaScript.
 
 **Pendiente para cierre R2:** confirmar cardinalidades Técnico↔Usuario y la FK temporal canónica; inventario de todos los consumidores antes de aprobar PK/FK/UK. SchemaRegistry permanece borrador.
+
+
+## Addendum de propuesta — D26 técnico/cuenta y D25 temporal por TecnicoID (2026-12-07)
+
+**Estado: PROPUESTA CONCEPTUAL NO APROBADA.** Este addendum registra el impacto de la decisión de negocio D26. No autoriza crear hojas, aplicar migraciones, ejecutar seeds ni modificar datos reales. El inventario histórico de Users externo se conserva solo como evidencia de una dependencia prohibida; no forma parte del modelo GOS.
+
+### GOS-Admin — Usuarios
+- Entidad nativa GOS propuesta: Usuarios.
+- UsuarioID: PK estable.
+- Perfil de acceso: nombre de usuario único, nombre completo, estado y datos de contacto permitidos.
+- Rol asignado mediante RoleID FK a Roles.ID; el rol funcional Tecnico debe estar asignado a toda cuenta vinculada a un perfil Tecnicos.
+- No almacenar credenciales, hash ni contraseña en esta entidad.
+- Owner GOS-Admin. No leer ni escribir Users de GPSpedia.
+
+### GOS-Admin — Tecnicos
+- Renombrar conceptualmente la clave actual ID a TecnicoID en el modelo objetivo, conservando un mapeo de migración verificable desde el campo histórico ID.
+- TecnicoID: PK estable.
+- UsuarioID: NOT NULL, UNIQUE, FK a Usuarios.UsuarioID. Materializa la relación obligatoria 1:1 aprobada por D26.
+- SectorBaseID: FK a Sectores.SectorID para el sector base D25.
+- Nombre visible y atributos operativos/ubicación deben separarse de claves relacionales; nombres no se utilizan como FK.
+- Owner GOS-Admin. No duplicar Usuarios ni credenciales en GOS-Dispatch.
+
+### GOS-Admin — Asignaciones_Temporales_Sector
+Entidad nueva propuesta, fuera del inventario actual de 28 tablas:
+- AsignacionTemporalID: PK estable.
+- TecnicoID: NOT NULL, FK a Tecnicos.TecnicoID; identidad del sujeto y clave para anti-solapamiento.
+- SectorDestinoID: NOT NULL, FK a Sectores.SectorID.
+- FechaInicio, FechaFin inclusiva, Motivo, Estado.
+- FechaHoraCierre y MotivoCierre para cierre anticipado.
+- Timestamps de creación/actualización y actor administrativo conforme al contrato de auditoría.
+- Regla: no solapar intervalos del mismo TecnicoID; permitir programación futura; resolver SectorEfectivo desde SectorBaseID más asignación vigente. No almacenar UsuarioID como FK del sujeto.
+- Owner GOS-Admin. No se implementa lógica en GOS-CORE monolítico.
+
+### GOS-Auth — Credenciales
+- CredencialID: PK estable.
+- UsuarioID: NOT NULL, UNIQUE, FK lógica a Usuarios.UsuarioID; owner de credenciales GOS-Auth.
+- Campos de secreto/hash y metadatos conforme a política normativa vigente; nunca proyectarlos al frontend ni a GOS-Admin.
+- GOS-Auth no administra perfil, rol, técnico ni sector.
+
+### Integridad de la relación obligatoria
+- Tecnicos.UsuarioID UNIQUE + NOT NULL impide perfiles sin cuenta y evita que una cuenta se asocie a varios técnicos.
+- La regla inversa —toda cuenta con rol Tecnico debe tener un perfil Tecnicos— debe validarse en el comando coordinado de alta/cambio de rol y en el SchemaInitializer/auditoría de integridad. No asumir CHECK cross-sheet, triggers o transacciones distribuidas no soportadas.
+- La operación de alta debe ser idempotente por una clave de solicitud estable y dejar estados de provisión/reintento observables hasta completar perfil, rol y credencial. La estrategia exacta de coordinación/compensación queda pendiente de revisión técnica de DATA-169.
+- D26 no determina si los usuarios pueden tener roles adicionales al rol Tecnico. No fijar cardinalidad de Usuarios↔Roles ni crear tabla puente por inferencia.
+
+### Brechas runtime verificadas
+- La hoja Tecnicos actual usa ID, Nombre, Lat, Lng, UltimaAct, Sector; no contiene UsuarioID ni SectorBaseID.
+- No existen aún en el runtime referencias a UsuarioID, TecnicoID ni Asignaciones_Temporales_Sector.
+- Los handlers de usuarios aún consultan Users externo; deben reemplazarse por GOS-Admin/GOS-Auth, sin tocar GPSpedia.
+- Las órdenes y procesos operativos conservan referencias textuales a técnicos; migración requiere resolver cada referencia a TecnicoID con mapeo verificable y cuarentena de ambiguos.
+
+**Dictamen:** el impacto de D26 queda incorporado al borrador para completar DATA-169-R2. No es SchemaRegistry v1, no cierra DATA-169 y no libera DATA-170, DATA-171, Gate 0, F-33 ni Beta.

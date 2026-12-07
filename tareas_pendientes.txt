@@ -5668,3 +5668,9 @@ GOS-DATA-169-R3/R4 — CONTINUIDAD (2026-12-07)
 - Instrucciones.md actualizado como fuente normativa: cada técnico debe tener cuenta GOS y rol Tecnico; relación 1:1 obligatoria; UsuarioID NOT NULL/UNIQUE; asignaciones temporales identificadas por TecnicoID.
 - D25 precisada: sector base y solapamientos se calculan por técnico/TecnicoID, no por UsuarioID.
 - R2 debe definir contrato de alta coordinada Admin/Auth, idempotencia, recuperación, regla inversa de integridad y cardinalidad de roles adicionales antes de SchemaRegistry.
+
+
+## DATA-169-R2 — impacto de D26 en SchemaRegistry preliminar (2026-12-07)
+- Se añadió propuesta conceptual al schema_registry_preliminar_GOS_F33_2026-12-01.md: Usuarios, Tecnicos con UsuarioID obligatorio/único y SectorBaseID, Asignaciones_Temporales_Sector con FK TecnicoID, y Credenciales propiedad GOS-Auth.
+- Se documentó regla inversa de integridad, flujo idempotente de provisión y brechas runtime. El documento continúa como borrador no aprobado; no crear hojas ni migrar datos.
+- Pendiente para cerrar R2: resolver estrategia de alta coordinada Admin/Auth, regla de cardinalidad de roles adicionales, estados/IDs/tipos y pruebas de integridad/migración.

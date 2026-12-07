@@ -4403,3 +4403,10 @@ DATA-169-R2 — MODELO LÓGICO ACTUALIZADO TRAS D26 (2026-12-07)
 - Instrucciones.md incorpora la cuenta GOS obligatoria por técnico, rol Tecnico y vínculo 1:1.
 - La identidad de las asignaciones temporales y la regla anti-solape se fijan por TecnicoID.
 - Sin cambios en runtime ni SchemaRegistry.
+
+
+## DATA-169-R2 — addendum SchemaRegistry (2026-12-07)
+- Propuesta conceptual documentada para Usuarios, Tecnicos, Credenciales y Asignaciones_Temporales_Sector.
+- UsuarioID obligatorio/único en Tecnicos; FK temporal por TecnicoID; SectorBaseID.
+- Se separó regla inversa cuenta rol Tecnico→perfil técnico, que requiere validación coordinada.
+- SchemaRegistry continúa BORRADOR NO APROBADO; sin escrituras ni cambios runtime.

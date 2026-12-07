@@ -1713,3 +1713,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Cada técnico requiere cuenta GOS y rol Tecnico; UsuarioID obligatorio/único en perfil Tecnicos.
 - Asignaciones temporales usan TecnicoID; el anti-solape se valida por técnico.
 - Instrucciones.md fue actualizado. DATA-169-R2 sigue abierto para contratos y flujo de alta coordinada.
+
+
+## Modelo de esquema D26 — 2026-12-07
+- SchemaRegistry preliminar actualizado como propuesta, no aprobado: UsuarioID obligatorio/único en Tecnicos, asignaciones D25 por TecnicoID, Credenciales separadas en GOS-Auth.
+- Pendiente cerrar el flujo de alta coordinada e integridad inversa, roles adicionales y migración de IDs históricos.
