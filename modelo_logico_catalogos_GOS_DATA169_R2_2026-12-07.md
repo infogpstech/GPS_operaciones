@@ -133,3 +133,12 @@ Secuencia implementada en el harness:
 Cobertura añadida: alta exitosa, fallo/reintento Auth, reintento tras credencial creada, fallo/reintento de activación Admin, colisión de clave idempotente, campos requeridos, conflicto TecnicoID, RoleID de catálogo y aislamiento de contraseña.
 
 **Límite deliberado:** es un modelo ejecutable de contrato y pruebas sintéticas, no está conectado al runtime ni constituye aprobación de endpoints, despliegues, almacenamiento o transacciones distribuidas. La activación atómica descrita debe ser implementada dentro de GOS-Admin; el coordinador solo ordena llamadas entre propietarios. Gate 0/F-33 y aprobación DATA-169 siguen siendo obligatorios antes de integrar.
+
+
+### 9.1 Integridad bidireccional D26 materializada en el harness
+
+El harness valida explícitamente ambos sentidos de D26:
+- Cada perfil Tecnicos debe apuntar a un usuario existente, y ese usuario debe contener el RoleID Tecnico resuelto desde catálogo.
+- Cada cuenta que contiene el RoleID Tecnico debe tener exactamente un perfil técnico.
+- Una cuenta no puede estar vinculada a más de un perfil; tampoco se acepta perfil huérfano, cuenta técnica huérfana o perfil con rol distinto.
+- Las validaciones se ejecutan con IDs sintéticos mediante `assertD26Integrity`; no simulan constraints físicas de Sheets ni sustituyen la validación transaccional local que deberá implementar GOS-Admin.
