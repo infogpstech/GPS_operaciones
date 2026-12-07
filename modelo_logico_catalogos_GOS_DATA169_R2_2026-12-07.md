@@ -32,13 +32,15 @@ La aprobación de ownership D01-D11 permite documentar este reparto, pero no apr
 - Campos conceptuales: TecnicoID estable, Nombre visible, Estado y atributos operativos acreditados.
 - SectorBaseID es la referencia al sector base del técnico para D25.
 - Órdenes, indisponibilidad, firmas, viajes e historial deben migrar a TecnicoID; el nombre queda como proyección/etiqueta histórica, no clave relacional.
-- No asumir que todos los técnicos deben tener cuenta de acceso GOS.
+- Decisión D26 aprobada: todo técnico debe tener una cuenta GOS vinculada obligatoriamente y dicha cuenta debe tener asignado el rol Tecnico.
 
 ### 3.3 Usuarios y vínculo técnico
 - Usuarios pertenece a GOS-Admin; Credenciales a GOS-Auth.
 - La proyección de perfil mantiene compatibilidad frontend temporal con Nombre_Usuario, Nombre_Completo, Privilegios, Sector e ID; no expone hash.
-- La cardinalidad Usuario↔Técnico está pendiente de D26. No crear FK definitiva antes de la respuesta.
-- D26 recomienda relación opcional 1:1: TecnicoID como identidad operativa; UsuarioID opcional y único cuando el técnico tenga acceso. No se marca aprobada.
+- D26 aprobada: relación obligatoria 1:1 entre Tecnicos y Usuarios. Tecnicos.UsuarioID será NOT NULL, UNIQUE y FK a Usuarios.ID (nombre/owner final sujeto a conciliación con SchemaRegistry y contratos GOS-Admin/GOS-Auth).
+- Toda cuenta que tenga el rol Tecnico debe corresponder a exactamente un perfil Tecnicos; no puede existir perfil técnico sin cuenta ni cuenta con rol Tecnico sin perfil técnico.
+- La asignación del rol debe referenciar RoleID del catálogo Roles de GOS-Admin. El texto visible Tecnico identifica el rol funcional, pero los consumidores deben operar por ID estable.
+- TecnicoID continúa siendo la identidad canónica operativa; UsuarioID identifica la cuenta de acceso y el vínculo entre ambos perfiles.
 
 ### 3.4 Roles y permisos UI
 - Roles: RoleID estable, Nombre editable, Estado.
@@ -52,14 +54,14 @@ La aprobación de ownership D01-D11 permite documentar este reparto, pero no apr
 - Tabla conceptual Asignaciones_Temporales_Sector, propiedad GOS-Admin.
 - Identidad de asignación: AsignacionTemporalID estable.
 - Sector destino: SectorDestinoID.
-- La FK del sujeto se deja pendiente D26 (UsuarioID o TecnicoID).
+- FK del sujeto: TecnicoID → Tecnicos.TecnicoID (D26 aprobada). No utilizar UsuarioID como identidad de las asignaciones temporales.
 - Datos de negocio: fecha inicio, fecha fin inclusiva, motivo, estado, fecha/motivo de cierre anticipado y timestamps.
 - Resolver sector efectivo en lectura; no usar triggers para restaurar el sector base.
 - Rechazar solapamientos para la identidad canónica. Conflictos o ausencia de sector base deben producir error explícito.
 
 ## 4. Restricciones que NO se aprueban todavía
 
-- PK/UK/FK finales, cardinalidad Usuario↔Técnico y FK D25.
+- PK/UK/FK finales y tipos/nullability de cada columna, excepto la decisión conceptual D26 ya aprobada: relación 1:1 obligatoria y FK temporal por TecnicoID.
 - Unicidad del nombre de sector/rol.
 - Nullability/defaults y valores de estado.
 - Relación exacta de roles y permisos y si un usuario puede tener roles adicionales.
@@ -79,15 +81,39 @@ No implementar SchemaRegistry, migración ni cambios de datos reales por inferen
 - initializeSystem incluye seeds demostrativos de sectores y relaciones usuario-sector; su retiro requiere migración/bootstrap coordinado y pruebas, no se modifica en esta tarea.
 - handleGetDivisionTechniciansCount tenía capacidad ficticia 4/1. Se corrigió en este commit, con pruebas específicas.
 
-## 6. Decisión pendiente D26
+## 6. Decisión D26 — resuelta
 
-Ver formulario_aprobacion_GOS_DATA167.md, sección D26. Hasta que el usuario responda, no fijar la FK temporal ni declarar DATA-169-R2 cerrada.
+D26 fue aprobada por el usuario el 2026-12-07: todo técnico debe tener cuenta GOS y rol Tecnico; relación obligatoria 1:1; UsuarioID obligatorio y único en Tecnicos; las asignaciones temporales D25 referencian TecnicoID. Ver el formulario de aprobación para el registro completo. La decisión de negocio está resuelta, pero la materialización de constraints queda pendiente de revisión DATA-169 y SchemaRegistry.
 
 ## 7. Próximos pasos
 
-1. Revisar CI y el diff de la corrección de capacidad.
-2. Resolver D26.
-3. Completar inventario R3 en páginas HTML, módulos Legacy y consumidores indirectos; clasificar tests/fixtures separados del código operativo.
-4. Diseñar R4: CRUD de catálogos y separación de paneles.
+1. Incorporar D26 aprobada en el modelo lógico de identidad, técnicos y asignaciones temporales; verificar ownership y consistencia Admin/Auth.
+2. Completar y revisar R2: IDs, cardinalidades, PK/UK/FK, nullability, flujo de alta coordinada e idempotencia.
+3. Mantener R3 inventario de fuentes completado; planificar eliminación de hardcodes con contratos aprobados.
+4. Completar R4: CRUD de catálogos y separación de paneles administrador/desarrollador.
 5. Ejecutar R5 con fixtures sintéticos y CI.
 6. Cerrar DATA-169 mediante Code Review; solo entonces DATA-170 SchemaRegistry v1.
+
+
+## 8. Addendum de decisión aprobada D26 (2026-12-07)
+
+La decisión de negocio queda fijada así:
+
+| Relación | Contrato aprobado |
+|---|---|
+| Técnico ↔ cuenta GOS | 1:1 obligatoria |
+| Tecnicos.UsuarioID | NOT NULL + UNIQUE + FK a Usuarios.ID (candidato conceptual, owner GOS-Admin) |
+| Cuenta GOS de técnico | Debe tener el rol Tecnico mediante RoleID del catálogo GOS |
+| Cuenta con rol Tecnico ↔ perfil | Debe existir exactamente un perfil Tecnicos asociado |
+| Identidad operativa | TecnicoID |
+| Asignaciones_Temporales_Sector | FK TecnicoID → Tecnicos.TecnicoID |
+| UsuarioID en asignaciones temporales | No utilizar como FK del sujeto |
+
+### Implicaciones de implementación pendientes de validación
+- GOS-Admin mantiene el perfil Usuarios, el perfil Tecnicos, Roles y la relación; GOS-Auth mantiene exclusivamente credenciales. La creación de cuenta y perfil requiere un flujo coordinado con idempotencia y recuperación ante fallos parciales, sin transferir propiedad de datos entre servicios.
+- El esquema debe definir cómo asegurar la regla inversa: un usuario asignado al rol Tecnico debe tener perfil técnico. UNIQUE/NOT NULL en Tecnicos.UsuarioID asegura solo una dirección; la otra se valida mediante comando coordinado y pruebas de integridad, o una constraint compatible con el almacenamiento aprobado. No asumir triggers/transactions no soportados por Sheets.
+- La regla de rol único vs. roles adicionales por usuario no queda decidida por D26. El mínimo aprobado es que la cuenta técnica tenga asignado el rol Tecnico; revisar los consumidores y el modelo Roles/Permisos antes de fijar cardinalidad de asignaciones de roles.
+- Los técnicos y usuarios se crean nativamente en GOS. No consultar, exportar ni migrar datos de Users de GPSpedia.
+- Las referencias históricas por nombre se migrarán a TecnicoID mediante mapeo verificable; las coincidencias ambiguas deben quedar en cuarentena para resolución, nunca asignarse automáticamente por nombre.
+
+D26 resuelve la decisión de negocio, pero no aprueba el SchemaRegistry ni autoriza cambios sobre datos reales, deployments, Gate 0, F-33 o Beta.

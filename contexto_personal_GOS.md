@@ -1695,3 +1695,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Relación obligatoria 1:1; UsuarioID obligatorio y único en Tecnicos.
 - TecnicoID es la identidad operativa. Asignaciones temporales D25 utilizan TecnicoID como FK.
 - La decisión está aprobada; aún faltan contrato de esquema, flujo Admin/Auth, migración y pruebas de integridad.
+
+
+## Continuidad DATA-169-R2 — 2026-12-07
+- D26 aprobada: todo técnico tiene cuenta GOS con rol Tecnico, relación 1:1 obligatoria; UsuarioID obligatorio y único en Tecnicos.
+- Asignaciones temporales D25 referencian TecnicoID.
+- Modelo lógico actualizado; aún no se cierra R2 ni se modifica SchemaRegistry/runtime. Próximo: contrastar contratos Admin/Auth, regla inversa, roles, alta coordinada e integridad de IDs.

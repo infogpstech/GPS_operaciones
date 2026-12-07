@@ -5646,3 +5646,10 @@ GOS-DATA-169-R3/R4 — CONTINUIDAD (2026-12-07)
 - TecnicoID permanece como identidad operativa canónica. Asignaciones_Temporales_Sector deben referenciar TecnicoID (FK), no UsuarioID.
 - Requiere contratos PK/FK/UK/NOT NULL, flujo coordinado Admin/Auth, idempotencia, migración de referencias textuales y pruebas de integridad. No materializar esquema hasta revisión DATA-169.
 - D26 resuelta; DATA-169-R2 puede completar el modelo lógico con esta decisión. DATA-170/171, Gate 0, F-33 y Beta siguen bloqueados hasta cierre revisado.
+
+
+## DATA-169-R2 — actualización posterior a D26 (2026-12-07)
+- D26 ya no está pendiente: decisión aprobada. Todo técnico debe tener cuenta GOS con rol Tecnico; relación obligatoria 1:1; Tecnicos.UsuarioID NOT NULL + UNIQUE; las asignaciones temporales D25 usan TecnicoID como FK.
+- Modelo lógico actualizado en modelo_logico_catalogos_GOS_DATA169_R2_2026-12-07.md.
+- R2 aún no se cierra: faltan conciliación de ownership/contratos Admin-Auth, PK/FK completas, regla inversa cuenta Tecnico↔perfil, cardinalidad de roles adicionales, idempotencia/recuperación de alta coordinada, migración de referencias históricas y pruebas.
+- DATA-170/171, Gate 0, F-33 y Beta permanecen bloqueados hasta revisión/cierre DATA-169.

@@ -1566,3 +1566,9 @@ El usuario aclaró que Users externo no debe utilizarse, que GOS debe tener sus 
 - Cuenta obligatoria con rol Tecnico.
 - UsuarioID NOT NULL + UNIQUE; asignaciones temporales D25 referencian TecnicoID.
 - Pendiente incorporar al modelo DATA-169 y revisar antes de SchemaRegistry.
+
+
+## 2026-12-07 — actualización del modelo DATA-169-R2
+- D26 incorporada: cuenta GOS obligatoria con rol Tecnico, vínculo 1:1 y UsuarioID único/no nulo.
+- Asignaciones temporales D25 por TecnicoID.
+- Modelo lógico actualizado; SchemaRegistry y runtime sin cambios.

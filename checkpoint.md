@@ -2781,3 +2781,12 @@ H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas
 - No se materializan constraints ni cambios de esquema todavía. DATA-169-R2 debe documentar owners, PK/FK/UK/NOT NULL, flujo coordinado Admin/Auth, idempotencia, migración de datos y pruebas de integridad.
 - D26 deja de estar pendiente como decisión de negocio. DATA-169 sigue abierta; DATA-170/171, Gate 0, F-33 y Beta continúan bloqueados.
 - Siguiente paso: actualizar modelo lógico DATA-169-R2 y contrastar entidades/owners existentes antes de preparar SchemaRegistry.
+
+
+## Continuidad tras aprobación D26 — 2026-12-07
+- Commit de decisión: b9b484f1895aef4ae2c00f7089d3425fb32c413f.
+- D26 aprobada: cada técnico requiere cuenta GOS y rol Tecnico; relación obligatoria 1:1; UsuarioID obligatorio y único en Tecnicos.
+- Precisión expresa: las asignaciones temporales D25 referencian TecnicoID, no UsuarioID.
+- Actualizado modelo_logico_catalogos_GOS_DATA169_R2_2026-12-07.md con contrato y límites pendientes.
+- R2 no está cerrada: faltan owners/contratos definitivos, regla inversa, cardinalidad de roles adicionales, alta coordinada Admin/Auth, idempotencia/compensación, migración de referencias históricas y pruebas.
+- Próximo paso: contrastar el modelo actualizado con los contratos actuales de GOS-Admin/GOS-Auth y consumidores Tecnicos; después terminar R2. No modificar SchemaRegistry ni runtime hasta completar revisión.

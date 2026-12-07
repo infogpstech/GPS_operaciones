@@ -4379,3 +4379,13 @@ El usuario confirma que todo técnico debe tener cuenta GOS y rol Tecnico.
 - Toda cuenta con rol Tecnico debe tener un único perfil Tecnicos.
 - Asignaciones temporales D25: FK a TecnicoID; nunca UsuarioID como identidad operativa.
 - D26 resuelta como decisión. Pendiente documentar y revisar contratos de esquema, owners Admin/Auth, flujo transaccional/idempotente y migración antes de implementar.
+
+
+================================================================================
+DATA-169-R2 — MODELO LÓGICO ACTUALIZADO TRAS D26 (2026-12-07)
+================================================================================
+- D26 aprobada: Técnico↔cuenta GOS 1:1 obligatoria; cuenta debe tener rol Tecnico; Tecnicos.UsuarioID NOT NULL + UNIQUE.
+- D25: Asignaciones_Temporales_Sector usa TecnicoID como FK.
+- El modelo lógico fue actualizado. No se ha modificado runtime ni SchemaRegistry.
+- Riesgos que aún requieren diseño: asegurar la regla inversa cuenta con rol Tecnico→perfil Tecnicos; cardinalidad de roles adicionales; alta coordinada GOS-Admin/GOS-Auth, idempotencia y recuperación; referencias históricas textuales.
+- R2 permanece en revisión y DATA-169 abierta.
