@@ -5712,3 +5712,8 @@ GOS-DATA-169-R3/R4 — CONTINUIDAD (2026-12-07)
 - CI del commit `02296d4c648eb1ce9e42075aa58f5f082460c002`: FAILURE por secuencia de saltos de línea escapados insertada en el código de prueba; 266 pruebas pasaron y falló la carga sintáctica del nuevo archivo.
 - Corrección aplicada en `b2359d36c42c9e47ad511da2843584eef8b936bc`; CI de corrección aún pendiente de aparecer/confirmarse.
 - No se oculta el fallo ni se considera aprobada la integridad hasta que la nueva ejecución pase.
+
+
+## CI D26 bidireccional — corregido y aprobado — 2026-12-07
+- Run `47929768023` sobre `b2359d36c42c9e47ad511da2843584eef8b936bc`: SUCCESS; job `static-audit`, paso `npm test` completado.
+- La corrección de sintaxis quedó validada; los tests del repositorio pasan con el harness de integridad D26 incluido.
