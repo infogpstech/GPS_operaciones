@@ -2828,3 +2828,19 @@ H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas
 - DATA-169-R2 sigue abierto: falta cerrar estrategia técnica de alta coordinada Admin/Auth, idempotencia/recuperación, regla inversa de integridad, cardinalidad de roles adicionales y migración histórica de referencias por nombre a TecnicoID.
 - No se modificó runtime, Sheets reales ni GPSpedia. Gate 0/F-33, DATA-170/171 y Beta siguen bloqueados.
 - Siguiente actividad: completar el contrato de provisión técnico/cuenta con pruebas sintéticas de integridad e idempotencia; después Code Review R2 y solo entonces preparar SchemaRegistry v1.
+
+
+## Implementación de referencia DATA-169 — checkpoint 2026-12-07
+- HEAD previo: `76b6f008d7df0cb014c761bc86a8361518bccb91`.
+- Se implementó un harness Node.js aislado en `tests/gos/data169-technician-provisioning-contract.test.js`.
+- Secuencia bajo prueba: GOS-Admin prepara usuario+técnico como PROVISIONING; GOS-Auth asegura credencial idempotente; GOS-Admin asigna RoleID y activa ambos perfiles en una transición local.
+- Incluye reintentos tras fallo de Auth y tras fallo de activación Admin, colisiones idempotentes, conflicto TecnicoID, validación de campos/RoleID y aislamiento de contraseña.
+- No conectado a runtime, Apps Script, deployments ni Sheets reales. No se tocaron handlers externos ni la rama main.
+- Commits en orden:
+  - `6dfdd4e3afc5b48c2ef6790a108323ee1c0edd85` — harness de contrato y pruebas sintéticas.
+  - `496bbabf3db22e5606ec10b28b8ec7d5b1ebad0a` — documentación del contrato ejecutable en DATA-169-R2.
+  - `453a3a2fbc56cff27e5631e53856d86e738e982f` — registro en tareas pendientes.
+  - Este commit registra el checkpoint de los anteriores.
+- Pruebas: el harness contiene 9 casos Node.js. Ejecución en CI todavía pendiente de confirmación; no declarar PASS hasta recibir resultado.
+- Siguiente paso inmediato: verificar workflow del HEAD, ejecutar/recoger `npm test`, corregir cualquier fallo y continuar con el siguiente bloque implementable permitido por Gate 0/F-33.
+- DATA-169 permanece abierto; DATA-170/171 no se habilitan. No modificar `main`.
