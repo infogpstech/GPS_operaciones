@@ -4265,3 +4265,20 @@ Tareas derivadas:
 
 Dictamen: auditoría estática inicial confirma hardcodes. DATA-169 sigue abierta; DATA-170 bloqueada hasta cierre revisado. H-101 abierto. No código funcional, datos reales, GPSpedia, despliegues ni main.
 ================================================================================
+
+
+================================================================================
+GOS-DATA-169-R2/R5 — CORRECCIÓN DE CAPACIDAD FICTICIA (2026-12-07)
+================================================================================
+Solicitud: continuar desde v1_work, conservar main intacta, priorizar implementaciones, registrar contexto/checkpoint en cada commit y seguir tareas por dependencias.
+
+Auditoría focalizada previa a la modificación:
+- services/gos/gos-core.js, handleGetDivisionTechniciansCount (línea aproximada 2068): devolvía count=4 cuando Tecnicos estaba vacío; usaba totalTechs.length || 4 cuando no se consultaba fecha; y activeTechs.length || 1 cuando todos los técnicos estaban indisponibles.
+- main.js, carga de cupos (línea aproximada 1817): inicializaba maxTechCount=4 y solo reemplazaba el valor si count era truthy; count=0 mantenía capacidad ficticia.
+- main.js, validación de reserva (línea aproximada 2789): inicializaba maxTechCount=4 y aplicaba count || 4.
+- Riesgo: el sistema permitía aparentar capacidad aunque no existieran técnicos elegibles. Esto contradecía DATA-169-R2/R5 y podía sobreasignar.
+- Respaldo íntegro antes de editar: services/gos/gos-core.js blob 449a04adc4856778168fab3ad1b6830be3473185; main.js blob 2594c9dd6f18b24df6ed4a5875d09172835d4060.
+- Implementación acotada: devolver capacidad real cero en catálogos vacíos, sector sin técnicos y turnos sin técnicos disponibles; eliminar defaults 4/1 en frontend y respetar respuesta numérica cero.
+- No se modificó esquema, ownership, servicios, credenciales, Users externo, datos reales ni despliegues.
+- Hallazgo pendiente: el conteo actual todavía se basa en nombres/sector textual y no filtra un estado Activo del técnico porque el esquema de Tecnicos actual no presenta un campo de estado demostrado en este handler. La migración a TecnicoID/Estado queda condicionada a DATA-169.
+- Pruebas añadidas: catálogo vacío, sector sin técnicos, todos indisponibles, técnicos disponibles y ausencia de fallback en frontend. CI pendiente al momento del registro.

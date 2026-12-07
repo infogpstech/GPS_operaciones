@@ -1504,3 +1504,13 @@ El usuario aclaró que Users externo no debe utilizarse, que GOS debe tener sus 
 - Se detecta default fijo de cuatro técnicos en getDivisionTechniciansCount; añadido H-169-23.
 - Se documenta DTO TecnicoID y migración de relaciones textuales; D25 requiere resolver identidad UsuarioID/TecnicoID.
 - Se proponen 10 pruebas sintéticas para catálogos dinámicos y separación de paneles. No ejecutadas.
+
+
+================================================================================
+2026-12-07 — GOS-DATA-169-R2/R5
+================================================================================
+- Se eliminó la capacidad ficticia de cuatro técnicos en el backend y en los dos consumidores frontend.
+- Los resultados de capacidad cero se conservan; un sector sin técnicos o un turno sin técnicos disponibles no puede aparentar cupos.
+- Se añadieron cinco pruebas sintéticas en tests/gos/data169-dynamic-technician-capacity.test.js.
+- Sin cambios de esquema, endpoints, servicios externos, datos reales ni deployments.
+- CI y revisión final pendientes de ejecución posterior al commit.

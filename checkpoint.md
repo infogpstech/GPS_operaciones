@@ -2686,3 +2686,17 @@ H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas
 - H-169-23: capacidad predeterminada 4 cuando no hay técnicos; no debe inventarse disponibilidad. handleGetTechnicians es dinámico pero las referencias de órdenes siguen por nombre.
 - FK de asignación temporal D25 UsuarioID/TecnicoID continúa sin resolver por falta de evidencia de cardinalidad.
 - Pruebas R5 diseñadas, no ejecutadas; inventario global no cerrado.
+
+
+## Continuidad de desarrollo — 2026-12-07 (DATA-169-R2/R5)
+
+- Repositorio: infogpstech/GPS_operaciones. Rama: v1_work. HEAD verificado antes del commit: 8802f89e6e27b2ed2aad7d08d05c9b3c7da8a2b3. Árbol base: 7d129c3edbed9b77fa5d548e971edfca7d3a750b.
+- main verificada: 203f3c36b7ca41bdbab8b9001a2e2905a8ef7a40. Comparación: v1_work 1256 ahead / 2 behind, divergida; merge base be1d051e85f2eb296171e88a5b08a6b9144b5dec. No merge/rebase/force-push/PR; main no se modifica.
+- Normativa Instrucciones.md consultada; README.MD es el archivo existente (README.md minúsculas no existe); tareas_pendientes.txt y pruebas_beta.md consultados. DATA-169-R2/R3/R5 continúa como bloque activo.
+- Se corrigió capacidad ficticia: gos-core.js ya devuelve 0 cuando no hay técnicos o ninguno está disponible; main.js ya no inicializa ni recupera capacidad 4 al recibir cero.
+- Prueba nueva: tests/gos/data169-dynamic-technician-capacity.test.js, cinco casos.
+- Respaldos íntegros previos: core blob 449a04adc4856778168fab3ad1b6830be3473185; main blob 2594c9dd6f18b24df6ed4a5875d09172835d4060.
+- No se tocó SchemaRegistry operativo, Users GPSpedia, endpoints, datos reales ni deployments.
+- CI/Code Review pendientes tras el commit. No pruebas Beta ejecutadas.
+- Pendiente crítico: D26 para decidir cardinalidad Técnico↔Usuario y la identidad canónica de las asignaciones temporales D25. DATA-170 bloqueada hasta revisión de DATA-169. H-101/GOS-RV-045 abierto.
+- Siguiente: validar CI/diff; continuar inventario global R3 y preparar decisión D26 con opciones y consecuencias; luego diseño R4 y pruebas R5.

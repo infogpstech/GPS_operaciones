@@ -208,3 +208,32 @@ Se descartan las alternativas anteriores A/B/C. Se aprueba el siguiente modelo:
 8. La UI conserva el campo Sector como proyección del sector efectivo y presenta también el sector base y el período temporal.
 
 **Owner:** GOS-Admin. **Estado:** decisión funcional aprobada; diseño técnico y pruebas siguen pendientes. No autoriza despliegue ni cambios en datos reales.
+
+
+---
+
+## D26 — Identidad canónica para técnicos y asignaciones temporales D25 (2026-12-07)
+
+**Estado:** PENDIENTE DE DECISIÓN. Selección única.
+
+**Contexto y evidencia:** el catálogo Tecnicos tiene ID propio; las órdenes, indisponibilidad, firmas e historial todavía contienen referencias textuales. Una operación de ubicación pasa AppState.user.ID como tecnicoId y lo compara con Tecnicos.ID, pero esto no prueba que todos los técnicos tengan cuenta GOS. El contrato D25 exige que el sector base y la asignación temporal correspondan al técnico operativo. No se debe fijar una FK por inferencia.
+
+**A. Relación obligatoria 1:1**
+- Cada técnico debe tener exactamente una cuenta GOS y cada cuenta de técnico un único perfil Tecnicos.
+- UsuarioID sería obligatorio y único en Tecnicos; la asignación temporal podría relacionarse por UsuarioID.
+- Consecuencia: impide técnicos operativos sin credenciales; simplifica perfil/sector, pero exige altas coordinadas de cuenta y técnico.
+
+**B. Relación opcional 1:1 (recomendación técnica)**
+- Un técnico puede existir sin cuenta; si tiene cuenta, el vínculo UsuarioID es único y opcional.
+- TecnicoID es la identidad canónica del perfil operativo y de D25; UsuarioID solo vincula acceso cuando existe.
+- Consecuencia: admite técnicos sin login, evita duplicar perfiles y permite asignaciones temporales sin depender de credenciales.
+
+**C. Relación múltiple**
+- Una cuenta puede asociarse con varios perfiles técnicos o un perfil técnico con varias cuentas, mediante tabla de relación independiente.
+- Consecuencia: mayor complejidad de identidad, sincronización y permisos; solo tiene sentido si se requiere compartir perfiles o cuentas.
+
+**Recomendación:** B, porque la evidencia no demuestra obligatoriedad universal de cuenta y D25 describe una asignación del técnico operativo. No se considera aprobada hasta respuesta explícita.
+
+**Aplazar / mantener sin decisión:** no fijar UsuarioID/TecnicoID como FK definitiva para Asignaciones_Temporales_Sector; continuar únicamente con tareas independientes.
+
+**Observaciones / alternativa:** el usuario puede proponer otra cardinalidad o aclarar que todos los técnicos necesariamente inician sesión.

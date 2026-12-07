@@ -1624,3 +1624,13 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Identidad nativa propuesta: Usuarios/GOS-Admin, Credenciales/GOS-Auth, Usuarios_Sectores/GOS-Admin; mantener perfil UI compatible y no exponer hash.
 - DATA-169 continúa parcialmente pendiente por D25 (un sector activo vs múltiples); recomendación un sector activo, con historial inactivo.
 - No hubo cambios funcionales, acceso a datos reales, consultas externas ni despliegues. H-101/GOS-RV-045 sigue abierto.
+
+
+## Continuidad GOS — 2026-12-07
+- Rama activa: v1_work. HEAD previo verificado 8802f89e6e27b2ed2aad7d08d05c9b3c7da8a2b3; main 203f3c36b7ca41bdbab8b9001a2e2905a8ef7a40, intacta.
+- Divergencia actual: 1256 commits ahead / 2 behind; merge base be1d051e85f2eb296171e88a5b08a6b9144b5dec. No reconciliar mediante merge/rebase/force-push sin decisión y análisis específico.
+- Continuación: DATA-169-R2/R3/R5. Se implementó la corrección de capacidad ficticia: capacidad 0 para catálogo vacío, sector sin técnicos y todos indisponibles; main.js respeta el cero.
+- Archivos de código: services/gos/gos-core.js y main.js. Nuevo test tests/gos/data169-dynamic-technician-capacity.test.js (5 casos). Backups previos: 449a04adc4856778168fab3ad1b6830be3473185 y 2594c9dd6f18b24df6ed4a5875d09172835d4060.
+- No se accedió a Users GPSpedia, Sheets/Drive reales ni deployments. CATALOG read-only sigue siendo la única integración externa permitida.
+- Próximo: revisar CI y diff; terminar inventario R3; preparar D26 sobre cardinalidad Técnico↔Usuario/FK de asignaciones temporales; avanzar R4/R5 sin desbloquear DATA-170 antes del cierre revisado de DATA-169.
+- BETA-GOS-001..009 siguen pendientes. No se ejecutó Beta ni despliegue.

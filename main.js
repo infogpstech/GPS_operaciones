@@ -1814,9 +1814,9 @@ function renderOrderForm(container) {
             if (ordersRes.status === 'success') {
                 const orders = ordersRes.data;
                 const sector = AppState.user?.Sector || 'San Pedro Sula';
-                let maxTechCount = 4;
+                let maxTechCount = 0;
                 const techCountRes = await routeAction('GOS_CORE', 'getDivisionTechniciansCount', { sector });
-                if (techCountRes.status === 'success' && techCountRes.count) {
+                if (techCountRes.status === 'success' && Number.isFinite(techCountRes.count)) {
                     maxTechCount = techCountRes.count;
                 }
 
@@ -2786,7 +2786,7 @@ function renderOrderForm(container) {
                 const priorityLower = (payload.prioridad || '').toLowerCase().trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
                 if (isRegular) {
-                    let maxTechCount = 4;
+                    let maxTechCount = 0;
                     try {
                         const techCountRes = await routeAction('GOS_CORE', 'getDivisionTechniciansCount', {
                             sector: payload.sector,
@@ -2794,7 +2794,7 @@ function renderOrderForm(container) {
                             slot: payload.hora
                         });
                         if (techCountRes.status === 'success') {
-                            maxTechCount = techCountRes.count || 4;
+                            maxTechCount = Number.isFinite(techCountRes.count) ? techCountRes.count : 0;
                         }
                     } catch (errTech) {
                         console.error("Error al obtener capacidad de técnicos:", errTech);

@@ -2071,7 +2071,7 @@ function handleGetDivisionTechniciansCount(payload) {
 
   const sheet = findOrCreateSheet("Tecnicos");
   const data = sheet.getDataRange().getValues();
-  if (data.length <= 1) return { status: 'success', count: 4 };
+  if (data.length <= 1) return { status: 'success', count: 0 };
 
   const headerMap = getHeaderMap(sheet);
   const sectorIdx = headerMap["Sector"] - 1;
@@ -2086,7 +2086,7 @@ function handleGetDivisionTechniciansCount(payload) {
   }
 
   if (!date) {
-    return { status: 'success', count: totalTechs.length || 4 };
+    return { status: 'success', count: totalTechs.length };
   }
 
   const indSheet = findOrCreateSheet("Indisponibilidad", ["ID", "Técnico", "Fecha Inicio", "Fecha Fin", "Es Parcial", "Hora Retorno", "División", "Estado"]);
@@ -2134,7 +2134,7 @@ function handleGetDivisionTechniciansCount(payload) {
   }
 
   const activeTechs = totalTechs.filter(t => !unavailableTechs.has(t));
-  return { status: 'success', count: activeTechs.length || 1 };
+  return { status: 'success', count: activeTechs.length };
 }
 
 function handleSaveUnavailability(payload) {

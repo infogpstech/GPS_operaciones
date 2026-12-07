@@ -5545,3 +5545,34 @@ GOS-DATA-169-R2/R5 — CAPACIDAD DINÁMICA Y PRUEBAS PROPUESTAS (2026-12-03)
 - Pruebas R5 propuestas: división nueva sin cambio de código; desactivación conserva historial; técnico nuevo/renombrado por ID; rol nuevo asignado desde Admin; separación Admin/Developer; catálogos vacíos sin seeds/capacidad ficticia; mapa sin fallback; D25 temporal; referencias por ID; búsqueda final sin hardcodes.
 - R5 no ejecutado; inventario global aún parcial.
 ================================================================================
+
+
+================================================================================
+ACTUALIZACIÓN DE CONTINUIDAD — 2026-12-07
+================================================================================
+Estado real:
+- Rama de trabajo: v1_work.
+- HEAD antes de este commit: 8802f89e6e27b2ed2aad7d08d05c9b3c7da8a2b3.
+- Rama main: 203f3c36b7ca41bdbab8b9001a2e2905a8ef7a40; no modificar.
+- Comparación main...v1_work: 1256 commits ahead / 2 behind; status diverged; merge base be1d051e85f2eb296171e88a5b08a6b9144b5dec. No merge, rebase, force-push ni PR.
+- Siguiente bloque DATA-169-R2/R3/R5. DATA-170 sigue bloqueada por cierre revisado de DATA-169.
+- Users GPSpedia excluido; única integración externa permitida CATALOG read-only.
+- pruebas_beta.md: BETA-GOS-001..009 continúan PENDIENTES — Gate 0/F-33. No se ejecutó Beta ni despliegue.
+
+GOS-DATA-169-R2/R5 — implementación acotada de capacidad:
+- Corregido services/gos/gos-core.js: la capacidad ya no inventa 4 técnicos ni 1 técnico disponible; devuelve la cantidad real calculada, incluido cero.
+- Corregido main.js en los dos consumidores identificados: capacidad inicial 0; la respuesta del backend se aplica incluso cuando count=0; no se restaura 4 por falsy.
+- Nuevo test tests/gos/data169-dynamic-technician-capacity.test.js con cinco comprobaciones de capacidad.
+- Backups previos: gos-core.js 449a04adc4856778168fab3ad1b6830be3473185; main.js 2594c9dd6f18b24df6ed4a5875d09172835d4060.
+- Estado de pruebas: pendientes de CI en el commit que incorpora este registro.
+
+Pendientes activos:
+1. DATA-169-R2: resolver cardinalidad Técnico↔Usuario y FK canónica de D25; preparar D26 para decisión explícita. No inventar constraints.
+2. DATA-169-R3: terminar inventario global de roles/sectores/nombres/seeds/fallbacks, clasificando producción, tests y Legacy.
+3. DATA-169-R4: diseño de panel administrador dinámico separado del panel de desarrollador.
+4. DATA-169-R5: ampliar pruebas sintéticas de catálogos configurables y ejecutar CI.
+5. H-101/GOS-RV-045: sustituir todas las dependencias de Users/AUTH externas por GOS-Admin/GOS-Auth; prohibido acceder a Users GPSpedia.
+6. DATA-170 SchemaRegistry v1 solo después del cierre revisado de DATA-169.
+7. Gate 0/F-33/Beta continúan bloqueados.
+
+Siguiente paso inmediato: ejecutar CI del commit, revisar diff/Code Review; después completar D26 y avanzar en los hallazgos R3 independientes.

@@ -287,3 +287,29 @@ Estado R4: auditoría de situación actual completada; diseño detallado de pant
   9. El frontend no depende de nombres visibles como claves de relación.
   10. Búsqueda estática final no encuentra listas hardcodeadas de roles/divisiones ni seeds personales en código productivo.
 - R5 queda como diseño de pruebas; no se ejecutó runtime. La búsqueda global sigue parcial, por lo que no declarar ausencia total de hardcodes.
+
+
+## 12. Continuidad 2026-12-07 — evidencia R2/R3 y corrección R5
+
+### Evidencia adicional del modelo Técnico↔Usuario
+- services/gos/gos-core.js, handleGetTechnicians (aprox. línea 2180): lee la tabla Tecnicos y devuelve sus columnas normalizadas, pero no define ni proyecta un vínculo UsuarioID.
+- services/gos/gos-core.js, handleAutoAssignTechnical (aprox. línea 683): selecciona técnicos por nombre y persiste el nombre en la orden.
+- main.js (aprox. línea 362) pasa AppState.user.ID como tecnicoId en una operación de ubicación; el handler correspondiente compara ese valor con el campo ID de Tecnicos. Es evidencia de una convención puntual, no prueba de que todos los técnicos deban tener cuenta GOS ni de cardinalidad 1:1.
+- tests/gos/data161-identity-ui-projection-and-legacy-contract.test.js caracteriza un perfil sintético de usuario técnico, pero no demuestra relación universal entre Usuarios y Tecnicos.
+- tests/gos/data109-user-sector-duplicate-mapping-runtime.test.js confirma que el esquema Usuarios_Sectores permite duplicados y que update/lookup actúan sobre la primera fila. No se toma como aprobación de ese comportamiento.
+- Dictamen: la FK temporal D25 no debe fijarse todavía en UsuarioID ni TecnicoID sin decisión D26. DATA-169-R2 sigue abierta.
+
+### Hallazgo implementado: capacidad ficticia
+- services/gos/gos-core.js, handleGetDivisionTechniciansCount: se reemplazaron defaults 4 y 1 por el conteo real, incluido cero.
+- main.js: los dos consumidores inicializan capacidad en cero y conservan respuestas cero; no usan fallback de cuatro.
+- Respaldo previo: core 449a04adc4856778168fab3ad1b6830be3473185; main 2594c9dd6f18b24df6ed4a5875d09172835d4060.
+- Nuevo test runtime con cinco escenarios; ejecución CI pendiente en este punto.
+- Limitación conocida: el conteo todavía compara Sector y Técnico por etiquetas textuales y no filtra un campo Estado de técnico no acreditado en el encabezado observado. Resolver al cerrar catálogo/IDs y confirmar contrato.
+
+### Inventario R3 — alcance de esta pasada
+- Confirmados call sites en main.js: RBAC por cadenas en el bloque inicial; defaults de sector; maxTechCount; listas fijas de roles/sectores en renderUserFormModal (aprox. línea 5007).
+- Confirmados call sites en services/gos/gos-core.js: seeds de cinco sectores y tres relaciones Usuario-Sector en initializeSystem; fallbacks de sector; búsquedas de técnico por nombre; acceso a Users externo (prohibido, debe retirarse).
+- Los tests históricos DATA-48/109/110/115/161 documentan comportamientos existentes y deben clasificarse como fixtures/baseline, no tratarse como fuente de catálogo ni requisito operativo.
+- La auditoría global del árbol aún no se declara cerrada: quedan páginas HTML/Legacy y consumidores indirectos por clasificar.
+
+Estado: R2 PARCIAL; R3 PARCIAL; R5 IMPLEMENTACIÓN DE CAPACIDAD AÑADIDA, CI pendiente. H-101/GOS-RV-045 abierto. DATA-170, Gate 0, F-33 y Beta no liberados.
