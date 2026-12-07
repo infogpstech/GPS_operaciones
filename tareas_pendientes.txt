@@ -5728,3 +5728,10 @@ GOS-DATA-169-R3/R4 — CONTINUIDAD (2026-12-07)
 
 ## CI aprobado — D25 contrato TecnicoID — 2026-12-07
 - Run `47929980616` sobre commit `1efa7d7f137b82754da5d98b9874a97f99399fcd`: SUCCESS; el paso `npm test` completó correctamente con el nuevo harness D25.
+
+
+## DATA-169 — mapeo seguro de referencias históricas — 2026-12-07
+- Se implementó `tests/gos/data169-technician-reference-mapping.test.js`.
+- Resuelve nombre histórico a TecnicoID solo si existe un único ID candidato tras normalización; coincidencias ambiguas y ausentes van a cuarentena.
+- Preserva datos fuente, no deriva IDs del nombre y no procesa información real.
+- CI pendiente de confirmar.
