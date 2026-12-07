@@ -3047,3 +3047,12 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - La prueba se corrigió para aceptar CredentialID distinto de UsuarioID y la prueba separada conserva el rechazo de dos credenciales asociadas al mismo UsuarioID.
 - Backup previo de test: blob SHA `fac51b1d3d790e50973ca2eb0b9b77ba7b5bde89`; backup previo checkpoint: `7cb0996ff701f55cd40406da698af9599aae8802`.
 - CI del commit d74a6ef pendiente; esta corrección disparará nueva ejecución. No declarar cierre hasta CI verde.
+
+
+## Correcciones de revisión — recuperación/idempotencia e IDs de fixture (2026-12-07)
+- CI run 47936507753 sobre commit 3150375: FAILURE, 316/319 PASS. Tres pruebas detectaron causas precisas:
+  1. El stub Auth desactivaba el rol en cada reintento, impidiendo recuperar la provisión; ahora la desactivación simulada ocurre una sola vez.
+  2. prepareTechnician validaba estado del rol antes de comparar huella idempotente; ahora detecta primero reutilización conflictiva de requestId y después exige que el rol esté activo.
+  3. La prueba ACTIVE sin credencial borraba USR-1, pero el fixture ya había insertado otro usuario y el ID sintético resultaba USR-2; ahora localiza por requestId, sin asumir ID derivado del tamaño.
+- Backup previo de test: blob SHA `937c066bc3e1fef36c14cadc82339e10047ede11`; backup previo checkpoint: `3f1b7af13a0961ff8efbc70e116eb5908e415d2c`.
+- Nueva ejecución CI pendiente. Se mantienen todas las aserciones; no se cambió runtime.

@@ -113,12 +113,12 @@ function createProvisioningFixture(options = {}) {
     activateCalls: 0,
     async prepareTechnician(command) {
       this.prepareCalls++;
-      const role = this.roles.get(command.tecnicoRoleId);
-      if (!role || role.status !== 'ACTIVE') throw new Error('TECHNICO_ROLE_NOT_ACTIVE');
       const fingerprint = JSON.stringify(command);
       const previous = this.requestFingerprints.get(command.requestId);
       if (previous && previous !== fingerprint) throw new Error('IDEMPOTENCY_KEY_REUSED');
       this.requestFingerprints.set(command.requestId, fingerprint);
+      const role = this.roles.get(command.tecnicoRoleId);
+      if (!role || role.status !== 'ACTIVE') throw new Error('TECHNICO_ROLE_NOT_ACTIVE');
 
       const existing = [...this.technicians.values()].find(
         row => row.tecnicoId === command.technicianId
@@ -326,9 +326,13 @@ test('DATA-169 R2: Admin rejects unknown or inactive RoleID before creating an a
 test('DATA-169 R2: role deactivation during provisioning blocks activation and recovers idempotently', async () => {
   const fixture = createProvisioningFixture();
   const ensureCredential = fixture.auth.ensureCredential;
+  let roleDeactivated = false;
   fixture.auth.ensureCredential = async function(command) {
     const result = await ensureCredential.call(this, command);
-    fixture.admin.roles.get('ROLE-TECNICO').status = 'INACTIVE';
+    if (!roleDeactivated) {
+      fixture.admin.roles.get('ROLE-TECNICO').status = 'INACTIVE';
+      roleDeactivated = true;
+    }
     return result;
   };
   await assert.rejects(provisionTechnician(request, 'synthetic-password', fixture.ports), /TECHNICO_ROLE_NOT_ACTIVE/);
@@ -543,7 +547,8 @@ test('DATA-169 R2: ACTIVE accounts require an active credential; PROVISIONING ma
   assert.equal(assertAdminAuthIntegrity(fixture.admin, fixture.auth), true);
   await provisionTechnician(request, 'synthetic-password', fixture.ports);
   assert.equal(assertAdminAuthIntegrity(fixture.admin, fixture.auth), true);
-  fixture.auth.credentials.delete('USR-1');
+  const provisionedUser = [...fixture.admin.users.values()].find(user => user.requestId === request.requestId);
+  fixture.auth.credentials.delete(provisionedUser.usuarioId);
   assert.throws(() => assertAdminAuthIntegrity(fixture.admin, fixture.auth), /ACTIVE_ACCOUNT_REQUIRES_CREDENTIAL/);
 });
 
