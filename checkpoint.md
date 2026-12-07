@@ -2852,3 +2852,13 @@ H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas
 - Se añadió el caso sintético correspondiente; el harness queda con 10 pruebas.
 - El workflow `GOS static audit` está configurado para ejecutar `npm test` cuando cambia `tests/gos/**`. Resultado de CI pendiente de consultar.
 - Este commit de checkpoint registra el ajuste y el commit previo.
+
+
+## CI aprobado — DATA-169 provisioning contract — 2026-12-07
+- Run `47929525526` (workflow GOS static audit, job static-audit): SUCCESS. El paso `npm test` finalizó correctamente.
+- El harness tiene 10 pruebas específicas y quedó integrado en el script `npm test` existente por el patrón `tests/gos/*.test.js`.
+- Commits posteriores al checkpoint anterior:
+  - `7c915bb20e33566d9552db22839628b59c230423` — RoleID incluido en la huella idempotente + test de colisión.
+  - Este commit registra el resultado CI y los cambios anteriores.
+- HEAD anterior registrado: `5e0161b9424f2d699cbc3ff1004356913c2d82c1`.
+- Estado: contrato de referencia implementado y probado en harness aislado; runtime Admin/Auth sigue sin integración. No se saltó Gate 0/F-33 ni se modificó main.
