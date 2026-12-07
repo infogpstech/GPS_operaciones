@@ -4312,3 +4312,13 @@ Inventario estático focalizado de 23 archivos operativos/relacionados:
 R3 permanece PARCIAL: no se ha ejecutado búsqueda automatizada exhaustiva sobre los 147 archivos JS/HTML; se revisaron rutas principales y módulos seleccionados. No declarar ausencia global de hardcodes.
 
 R4: se creó diseno_panel_administrador_GOS_DATA169_R4_2026-12-07.md con estructura de panel, flujos, contratos conceptuales, separación de consola técnica y criterios de aceptación. Diseño no implementado; DATA-170/F-33/Gate 0 impiden conectar a endpoints no existentes.
+
+
+================================================================================
+ADDENDUM R3 — AMPLIACIÓN DE INVENTARIO (2026-12-07)
+================================================================================
+- La revisión de fuentes se amplió a 36 archivos de implementación/HTML seleccionados: main.js, gos-core.js, index, portales, migracion, api-config, helpers, ocho motores, despachadores, servicio CATALOG y módulos Legacy.
+- Utilidades/helpers.js, Motores de negocio/agenda.js, autenticacion.js, busqueda.js, planificacion.js, reportes.js y sincronizacion.js no contienen las listas de rol/sector buscadas; seis de esos motores son stubs de una línea.
+- Legacy/gpspedia/ui.js y Legacy/utilities/utilities.js conservan referencias históricas de roles; Legacy/users/auth y users.html también. Se clasifican como Legacy, no como fuente de verdad GOS.
+- No se modificó services/GPSpedia/catalog.js, que contiene lógica y roles propios del servicio CATALOG. No debe convertirse en catálogo de GOS.
+- El árbol completo contiene 147 archivos JS/HTML; 36 archivos de implementación/HTML fueron revisados focalizadamente. Tests y demás archivos no se inspeccionaron línea por línea, por lo que R3 sigue parcial.

@@ -1651,3 +1651,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - R4 diseño de panel administrador creado; mantiene consola de desarrollador separada. No conectado a endpoints inexistentes.
 - Pages run 47903205807 SUCCESS; pruebas Node no verificadas porque no apareció ejecución de gos-static-audit.
 - Próximo: resolver D26, completar R3, luego DATA-170/171 y pruebas R5. Sin acceso a Users externo, datos reales ni despliegues.
+
+
+## Seguimiento R3 — 2026-12-07
+- Se amplió el inventario a 36 archivos de implementación/HTML seleccionados; no se completó escaneo de los 147 archivos.
+- Los roles de Legacy y el servicio CATALOG externo no se trasladan al modelo de catálogos GOS ni se modifican.
+- R3 sigue parcial. D26 continúa pendiente. No cerrar DATA-169 ni iniciar DATA-170.

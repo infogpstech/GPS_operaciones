@@ -1528,3 +1528,8 @@ El usuario aclaró que Users externo no debe utilizarse, que GOS debe tener sus 
 - Se diseñó el panel administrador configurable en documento separado; no implementado hasta disponer de contratos y bootstrap aprobados.
 - CATALOG externo y Legacy se mantienen sin cambios.
 - R3 permanece parcial; no se declara barrido global terminado.
+
+
+## 2026-12-07 — ampliación R3
+- Se revisaron 36 archivos de implementación/HTML y se clasificaron referencias de Legacy y CATALOG.
+- Sin cambios funcionales adicionales. R3 sigue parcial hasta barrido global y clasificación de tests.

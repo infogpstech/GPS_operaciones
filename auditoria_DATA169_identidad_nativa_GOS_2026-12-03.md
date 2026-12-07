@@ -326,3 +326,11 @@ Estado: R2 PARCIAL; R3 PARCIAL; R5 IMPLEMENTACIÓN DE CAPACIDAD AÑADIDA, CI pen
 - Legacy/users, Legacy/auth y Legacy/gpspedia/users.html contienen roles históricos; no son catálogos activos de GOS.
 - Se diseñó R4 en diseno_panel_administrador_GOS_DATA169_R4_2026-12-07.md. Incluye usuarios/técnicos, sectores, roles/permisos UI y asignaciones D25; la consola de desarrollador se mantiene aparte. No implementado por contratos/SchemaRegistry pendientes.
 - R3 sigue PARCIAL; 147 archivos JS/HTML en el árbol; no se ejecutó un barrido exhaustivo automatizado. No afirmar ausencia de hardcodes.
+
+
+### Ampliación del inventario R3 (2026-12-07)
+- La revisión se extendió a 36 archivos de implementación/HTML seleccionados.
+- Utilidades/helpers.js y módulos stub no contienen listas de roles/sectores. Los stubs no se consideran funcionalidad modular implementada.
+- Legacy/gpspedia/ui.js y Legacy/utilities/utilities.js mantienen nombres de roles históricos; Legacy/users/auth y users.html también contienen reglas antiguas. Se mantienen clasificados como Legacy.
+- services/GPSpedia/catalog.js contiene su propio modelo de roles para el servicio externo CATALOG. No modificarlo ni reutilizarlo como catálogo GOS.
+- Total árbol: 147 archivos JS/HTML; 36 revisados focalizadamente. R3 permanece parcial porque no se ejecutó escaneo automatizado exhaustivo ni revisión línea por línea de todos los tests/archivos.

@@ -5598,3 +5598,10 @@ GOS-DATA-169-R3/R4 — CONTINUIDAD (2026-12-07)
 - Commit actual de código: 632c7c94ba19b7901c7eb0e1f1076e3ff0923bc9. Pages run 47903205807 SUCCESS; no ejecución visible del workflow gos-static-audit, pruebas Node pendientes.
 - Estado rama: 1258 ahead / 2 behind main; merge base be1d051e85f2eb296171e88a5b08a6b9144b5dec. No merge/rebase/force-push/PR.
 - Próximo: completar R3 exhaustivo y D26; después DATA-170/171 cuando DATA-169 esté cerrada y revisada.
+
+
+### DATA-169-R3 — ampliación de alcance revisado (2026-12-07)
+- Revisados 36 archivos de implementación/HTML seleccionados; 147 archivos JS/HTML existen en el árbol completo.
+- Legacy conserva referencias de roles; services/GPSpedia/catalog.js es servicio CATALOG externo y no se modifica.
+- Los stubs de motores no aportan catálogo dinámico.
+- R3 sigue PARCIAL: falta barrido automatizado/lineal completo del árbol y clasificación exhaustiva de tests/fixtures.

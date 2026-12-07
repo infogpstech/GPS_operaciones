@@ -2723,3 +2723,10 @@ H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas
 - Capacidad ficticia corregida en backend y frontend; el frontend no asigna capacidad a un sector sustituto cuando el perfil carece de sector.
 - D26 pendiente de respuesta para cardinalidad Técnico↔Usuario y FK de asignaciones temporales D25.
 - Siguiente: completar R3 automatizado, revisar tests Node por una vía ejecutable, resolver D26 y avanzar con R4/R5. DATA-170, DATA-171, Gate 0, F-33 y Beta siguen bloqueados.
+
+
+## DATA-169-R3 — ampliación de inventario (2026-12-07)
+- HEAD de inicio: d13aa8eced3f244fa19091893b5010119fcfed95.
+- Se amplió la revisión focalizada a 36 archivos de implementación/HTML; el árbol contiene 147 JS/HTML. No se afirma barrido total.
+- Legacy y CATALOG se clasificaron como código histórico/servicio externo, no fuente de catálogos GOS. No se modificaron.
+- R3 continúa PARCIAL; siguiente: resolver D26, completar escaneo automatizado del árbol y clasificar fixtures/tests. Mantener DATA-170 bloqueada.
