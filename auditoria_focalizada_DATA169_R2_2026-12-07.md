@@ -57,7 +57,7 @@ El SchemaRegistry preliminar contiene secciones antiguas de Asignaciones_Tempora
 - H-R2-04 resuelto en harness: desactivación del rol durante provisión, estado PROVISIONING y recuperación idempotente.
 - H-R2-05 diseño lógico propuesto y NFC/trim/lowercase probado; preflight de colisiones y materialización física siguen DATA-170/F-33.
 - H-R2-06 resuelto: README.MD es el archivo existente.
-- H-R2-07/H-R2-08 requieren conciliación documental de matriz/SchemaRegistry/arquitectura; telemetría separada queda propuesta pendiente de aprobación.
+- En el momento de la primera auditoría, H-R2-07/H-R2-08 requerían conciliación; ambos quedaron RESUELTOS en el dictamen final. La telemetría separada queda propuesta pendiente de aprobación.
 
 
 

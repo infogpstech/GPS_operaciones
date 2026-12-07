@@ -188,7 +188,7 @@ Auditoría focalizada de consumidores existentes:
 - El inicializador contiene catálogos Roles y Permisos, pero Permisos referencia el rol mediante texto en el esquema legacy. Esto no constituye un contrato RoleID/Usuario_Roles aprobado.
 - La arquitectura de ocho servicios asigna perfiles/roles/permisos a GOS-Admin y deja la organización de visibilidad al frontend; no autoriza RBAC backend.
 - Evidencia insuficiente para concluir que el producto deba prohibir roles adicionales: el runtime actual es legado y no define necesidades futuras de composición. No fijar cardinalidad por inferencia.
-Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad de asignación de roles hasta respuesta del usuario. Las demás tareas independientes continúan habilitadas.
+Estado: D27 APROBADA Y RESUELTA (2026-12-07). La cardinalidad de un RoleID escalar por cuenta queda cerrada. DATA-169-R2 continúa únicamente para revisión/aprobación del paquete lógico PK/FK/UK y criterios de salida; no reabrir D27.
 
 
 ## 12. Decisión aprobada D27 — cardinalidad única de rol y proyección frontend (2026-12-07)
@@ -198,7 +198,7 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - GOS-Admin administra el catálogo y asignación. Backend incluye RoleID en el DTO y no revalida roles/permisos en cada llamada operativa.
 - Frontend utiliza RoleID y permisos UI configurables para presentar menús y acciones; los nombres visibles son etiquetas, no claves de lógica.
 - Evitar consultas repetitivas: proyectar rol junto al perfil y reutilizar el estado frontend durante la sesión.
-- D27 cierra la cardinalidad de roles en R2. Continúan pendientes la conciliación final de SchemaRegistry/matriz, revisión de PK/FK/UK lógicas, migración nativa sin Users externo, Code Review y aprobación de Tecnicos_Ubicacion si se decide materializar.
+- D27 cierra la cardinalidad de roles. La conciliación de matriz/SchemaRegistry y Code Review se completaron; el paquete lógico PK/FK/UK queda pendiente de aprobación del usuario. Tecnicos_Ubicacion permanece propuesta separada.
 
 
 ## DATA-169-R2 — proyección dinámica de permisos UI por RoleID (2026-12-07)
@@ -206,7 +206,7 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - Se comprueba que RoleID desconocido/inactivo produce una lista vacía, sin fallback, y que GOS-Auth no recibe RoleID ni permisos UI al crear credenciales.
 - CI run `47934062577` sobre `5ba5808f664184266012d78a85d13a86687e0fb2`: SUCCESS; `npm test` 311/311 PASS, 0 FAIL.
 - El harness sigue siendo contrato sintético, no implementación conectada a runtime. No modificar main.js/gos-core.js ni crear endpoints hasta completar DATA-169, DATA-170, F-33 y Gate 0 según la norma.
-- Próximo R2: concluir la conciliación de matriz/SchemaRegistry, resolver la propuesta Tecnicos_Ubicacion con aprobación explícita si se materializa, completar Code Review y confirmar gates antes de DATA-170.
+- Próximo R2: obtener aprobación del paquete lógico PK/FK/UK. Tecnicos_Ubicacion requiere aprobación independiente si se decide materializar. DATA-170/Gate 0/F-33/Beta conservan sus gates.
 
 
 ## 13. Auditoría focalizada Admin/Auth — H-R2-01..06 (2026-12-07)

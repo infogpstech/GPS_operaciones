@@ -3184,3 +3184,10 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 ## Ajuste terminológico final (2026-12-07)
 - Se estandariza CredentialID en el plan de implementación para coincidir con el código/harness y SchemaRegistry; UsuarioID permanece como FK UNIQUE.
 - HEAD verificado antes del ajuste: a9ad871e068f434fc4f3a4f50c9ba6a7c863472d; el próximo commit conserva checkpoint.
+
+
+## Corrección de estados históricos — D27 y H-R2-07/H-R2-08 (2026-12-07)
+- Modelo lógico: eliminada la etiqueta obsoleta “D27 pendiente”; D27 figura aprobada/resuelta. La cardinalidad no se reabre.
+- Auditoría focalizada: el estado intermedio H-R2-07/H-R2-08 ahora aclara que fueron resueltos por la revisión cruzada final.
+- Estado global sin cambios: DATA-169-R2 lista para aprobación del paquete PK/FK/UK; Tecnicos_Ubicacion sigue propuesta separada.
+- HEAD antes de esta corrección: a45d9fdd2d8cfe58949f9e94a16a67076b64708a.
