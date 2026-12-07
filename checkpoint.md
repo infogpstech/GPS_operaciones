@@ -2945,3 +2945,13 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - CI de Pages para commits de código quedó cancelado por la secuencia de pushes; no era prueba funcional del harness. El workflow estático sí terminó SUCCESS.
 - HEAD anterior a este checkpoint: `dd65ebadd8d8a98fd80b96a6384e165471ca1062`. `main` permanece en `203f3c36b7ca41bdbab8b9001a2e2905a8ef7a40`; no se hizo merge/rebase ni modificación.
 - Próximo: registrar la decisión D27 cuando llegue; continuar tareas independientes autorizadas. DATA-170/Gate 0/F-33/Beta siguen bloqueados hasta cierre revisado DATA-169.
+
+
+## D27 aprobada — rol único por cuenta y rendimiento (2026-12-07)
+- Un RoleID escalar por cuenta; nulo solo durante PROVISIONING y obligatorio al activar. No Usuario_Roles ni colecciones.
+- Backend entrega RoleID y no realiza RBAC/revalidación de rol por llamada. Frontend organiza la UI con permisos configurables.
+- Prioridad de rendimiento: evitar consultas repetidas, roundtrips y lecturas innecesarias; obtener RoleID junto al perfil y reutilizarlo en el estado frontend.
+- D27 resuelve la cardinalidad de roles. R2 conserva pendientes de contratos Admin/Auth, constraints, idempotencia/recuperación, integridad y migración.
+
+- Commit de contrato sintético: `75b9148836158e77cfb52dd0bf54a11def5955fd`; documentación normativa/modelo/R4: `e6fd42ce262601665c1ef630188086b7e75c41da`.
+- El harness de provisión ahora representa roleId escalar y añade cuatro pruebas D27. CI pendiente.

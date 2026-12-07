@@ -1745,3 +1745,10 @@ Auditoría focalizada de consumidores existentes:
 - La arquitectura de ocho servicios asigna perfiles/roles/permisos a GOS-Admin y deja la organización de visibilidad al frontend; no autoriza RBAC backend.
 - Evidencia insuficiente para concluir que el producto deba prohibir roles adicionales: el runtime actual es legado y no define necesidades futuras de composición. No fijar cardinalidad por inferencia.
 Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad de asignación de roles hasta respuesta del usuario. Las demás tareas independientes continúan habilitadas.
+
+
+## D27 aprobada — rol único por cuenta y rendimiento (2026-12-07)
+- Un RoleID escalar por cuenta; nulo solo durante PROVISIONING y obligatorio al activar. No Usuario_Roles ni colecciones.
+- Backend entrega RoleID y no realiza RBAC/revalidación de rol por llamada. Frontend organiza la UI con permisos configurables.
+- Prioridad de rendimiento: evitar consultas repetidas, roundtrips y lecturas innecesarias; obtener RoleID junto al perfil y reutilizarlo en el estado frontend.
+- D27 resuelve la cardinalidad de roles. R2 conserva pendientes de contratos Admin/Auth, constraints, idempotencia/recuperación, integridad y migración.
