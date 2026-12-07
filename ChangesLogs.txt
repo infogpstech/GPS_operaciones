@@ -1664,3 +1664,11 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 
 
 [2026-12-07] DATA-169-R2: auditoría focalizada Admin/Auth y plan de implementación controlada. Se crearon los expedientes auditoria_focalizada_DATA169_R2_2026-12-07.md y plan_implementacion_DATA169_R2_Admin_Auth_2026-12-07.md. D27 se conserva resuelta. Sin cambios runtime; harness en siguiente etapa.
+
+
+
+[2026-12-07] DATA-169-R2 — implementación controlada y revisión cruzada completadas.
+- Harness actualizado con RoleID configurable/activo, recuperación idempotente, integridad Admin/Auth, CredentialID PK y UsuarioID UNIQUE, allowlists Admin/Auth, DTO sin secretos y normalización NFC+trim+toLowerCase.
+- CI final run 47937175409 sobre a8a3a7bd1c7e55f1898259b8ff2c4ab844b9dfd0: SUCCESS 324/324 PASS, 0 FAIL, 0 skipped. Code Review interno y comparación con backups completados.
+- Reconciliados matriz F-33, SchemaRegistry, arquitectura y modelo: Tecnicos perfil pertenece a GOS-Admin; D25 usa TecnicoID; Users externo prohibido y sin migración. Tecnicos_Ubicacion queda como propuesta GOS-Dispatch pendiente de aprobación.
+- R2 queda lista para aprobación del modelo lógico; no se declara cerrada ni se inicia DATA-170. Sin runtime, endpoints, datos reales ni despliegues.

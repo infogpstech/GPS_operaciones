@@ -3161,3 +3161,10 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - plan_implementacion_DATA169_R2_Admin_Auth_2026-12-07.md actualizado con resultados por fase: F1/F2/F3-harness/F4 completadas; salida pendiente de aprobación.
 - plan_de_trabajo_gos.md actualizado: R2 lista para revisión del modelo lógico, no declarada cerrada.
 - Próximo: actualizar ChangesLogs/contexto; barrido final de residuales; verificar ref de v1_work/main y workflows; pedir aprobación del modelo lógico PK/FK/UK y, separadamente, Tecnicos_Ubicacion.
+
+
+## Consolidación documental y revisión final DATA-169-R2 (2026-12-07)
+- auditoria_focalizada_DATA169_R2_2026-12-07.md actualizada con dictamen final H-R2-01..08.
+- ChangesLogs.txt actualizado con implementación controlada, CI 324/324, Code Review, reconciliación y decisiones pendientes.
+- HEAD al iniciar esta consolidación: 71ca2189e145a9721b2e8af6024e83bf8aec6722. Próximo commit actualizará contexto personal y checkpoint con el HEAD final.
+- Estado: R2 lista para aprobación de PK/FK/UK lógicas. Tecnicos_Ubicacion requiere aprobación separada. No marcar DATA-169-R2 cerrada ni iniciar DATA-170 hasta aprobación.
