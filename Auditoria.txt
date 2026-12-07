@@ -4322,3 +4322,15 @@ ADDENDUM R3 — AMPLIACIÓN DE INVENTARIO (2026-12-07)
 - Legacy/gpspedia/ui.js y Legacy/utilities/utilities.js conservan referencias históricas de roles; Legacy/users/auth y users.html también. Se clasifican como Legacy, no como fuente de verdad GOS.
 - No se modificó services/GPSpedia/catalog.js, que contiene lógica y roles propios del servicio CATALOG. No debe convertirse en catálogo de GOS.
 - El árbol completo contiene 147 archivos JS/HTML; 36 archivos de implementación/HTML fueron revisados focalizadamente. Tests y demás archivos no se inspeccionaron línea por línea, por lo que R3 sigue parcial.
+
+
+================================================================================
+CODE REVIEW / CI — GOS-DATA-169 CAPACIDAD (2026-12-07)
+================================================================================
+Run GOS static audit: 47904133356. Resultado: 265 tests; 260 PASS, 5 FAIL.
+Causas identificadas:
+1) Cuatro pruebas nuevas de data169-dynamic-technician-capacity.test.js usan assert.deepStrictEqual sobre objetos devueltos desde VM Apps Script. El contenido esperado y actual coincide, pero los prototipos pertenecen a contextos distintos. Corregir a aserciones por propiedades (status/count), no cambiar la lógica de producción.
+2) La prueba existente data80-read-handlers-create-sheets-defaults-runtime.test.js espera count=4 para una hoja Tecnicos vacía. Esa expectativa documenta el fallback ficticio que acaba de eliminarse. Actualizarla a count=0; mantener intacta la prueba de getUserSector porque ese fallback es otra tarea independiente.
+No se identificó fallo funcional de la nueva lógica de capacidad: el log muestra valores reales esperados (0, 0, 0, 2). Los cinco fallos son cuatro incompatibilidades de aserción VM y una expectativa histórica obsoleta.
+Procedimiento: reiniciar ciclo de auditoría/registro/tarea/respaldo/corrección/comparación/prueba/revisión conforme a Instrucciones.md. No editar producción para ocultar el fallo.
+Backups de los tests se registrarán en el siguiente checkpoint antes de editar.

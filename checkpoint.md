@@ -2730,3 +2730,12 @@ H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas
 - Se amplió la revisión focalizada a 36 archivos de implementación/HTML; el árbol contiene 147 JS/HTML. No se afirma barrido total.
 - Legacy y CATALOG se clasificaron como código histórico/servicio externo, no fuente de catálogos GOS. No se modificaron.
 - R3 continúa PARCIAL; siguiente: resolver D26, completar escaneo automatizado del árbol y clasificar fixtures/tests. Mantener DATA-170 bloqueada.
+
+
+## CI / Code Review — findings a corregir (2026-12-07)
+- Run 47904133356: 265 tests; 260 PASS, 5 FAIL.
+- 4 fallos de tests nuevos: deepStrictEqual cruza contextos VM y falla por prototipo aunque status/count coinciden. Corregir aserciones.
+- 1 fallo preexistente: DATA-80 esperaba capacidad 4 para Tecnicos vacío; actualizar a 0.
+- La lógica productiva reportó 0,0,0,2 según los casos; no se detectó defecto de cálculo en ese log.
+- Antes de corregir: auditar y respaldar tests/gos/data169-dynamic-technician-capacity.test.js y tests/gos/data80-read-handlers-create-sheets-defaults-runtime.test.js.
+- Estado: R5 no aprobado; reejecutar GOS static audit tras corrección.

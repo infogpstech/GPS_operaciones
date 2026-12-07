@@ -1533,3 +1533,8 @@ El usuario aclaró que Users externo no debe utilizarse, que GOS debe tener sus 
 ## 2026-12-07 — ampliación R3
 - Se revisaron 36 archivos de implementación/HTML y se clasificaron referencias de Legacy y CATALOG.
 - Sin cambios funcionales adicionales. R3 sigue parcial hasta barrido global y clasificación de tests.
+
+
+## 2026-12-07 — ajuste requerido por CI DATA-169
+- CI reportó 260/265 PASS; 4 tests nuevos con comparación de prototipos VM y 1 test antiguo con expectativa count=4.
+- Corregir comparaciones y actualizar expectativa a cero; no se cambia producción.

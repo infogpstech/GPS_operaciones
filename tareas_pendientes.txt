@@ -5605,3 +5605,10 @@ GOS-DATA-169-R3/R4 — CONTINUIDAD (2026-12-07)
 - Legacy conserva referencias de roles; services/GPSpedia/catalog.js es servicio CATALOG externo y no se modifica.
 - Los stubs de motores no aportan catálogo dinámico.
 - R3 sigue PARCIAL: falta barrido automatizado/lineal completo del árbol y clasificación exhaustiva de tests/fixtures.
+
+
+## GOS-DATA-169-R5 — corrección de CI (2026-12-07)
+- Run 47904133356: 265 tests, 260 PASS, 5 FAIL.
+- Cuatro nuevos tests fallan por deepStrictEqual entre objeto Node y objeto VM; normalizar a aserciones por status/count.
+- Test existente DATA-80 espera count=4 con catálogo vacío; actualizar expectativa a 0 porque el fallback era el defecto corregido.
+- No cambiar lógica productiva por estos errores; corregir pruebas y reejecutar CI.

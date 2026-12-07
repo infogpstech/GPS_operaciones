@@ -1657,3 +1657,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Se amplió el inventario a 36 archivos de implementación/HTML seleccionados; no se completó escaneo de los 147 archivos.
 - Los roles de Legacy y el servicio CATALOG externo no se trasladan al modelo de catálogos GOS ni se modifican.
 - R3 sigue parcial. D26 continúa pendiente. No cerrar DATA-169 ni iniciar DATA-170.
+
+
+## Code Review GOS-DATA-169 — 2026-12-07
+- CI run 47904133356: 260/265 PASS; cinco fallos de pruebas, no de cálculo productivo.
+- Cuatro aserciones deepStrictEqual cruzan VM/Node; una prueba DATA-80 conserva expectativa histórica de capacidad 4.
+- Próxima acción: respaldar y corregir únicamente los dos archivos de pruebas; luego reejecutar CI. No modificar lógica productiva por estas causas.
