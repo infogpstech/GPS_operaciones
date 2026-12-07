@@ -2764,3 +2764,11 @@ H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas
 - Commit actual de trazabilidad/comentario: 0e3fd72b0fcffc8bae8cf9e1bbbb06ea655050fa. Pages build/deployment de este SHA aún en progreso al registrar.
 - Capacidad dinámica backend/frontend queda IMPLEMENTADA Y VERIFICADA CON MOCKS. No equivale a validación con Sheets reales ni Beta.
 - R2 sigue pendiente D26; R3 parcial; R4 diseñado, no implementado; R5 catálogo dinámico global sigue pendiente.
+
+
+## R3 — inventario de fuentes completado (2026-12-07)
+- Árbol: 36 archivos JS/HTML no pertenecientes a tests/ + 111 archivos de tests/ = 147.
+- Se revisaron los 36 archivos de implementación/HTML. R3 inventario de fuentes COMPLETADO.
+- Persisten hardcodes en main.js/gos-core.js que requieren modelo y contratos aprobados antes de migrar. Legacy y CATALOG externos se clasificaron y no se modifican.
+- Las pruebas existentes son fixtures/caracterizaciones; falta diseñar/ejecutar aceptación de catálogos dinámicos.
+- DATA-169 global sigue abierto por D26, migración de IDs, eliminación de hardcodes y R5. DATA-170/F-33 no liberados.

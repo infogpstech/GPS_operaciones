@@ -334,3 +334,10 @@ Estado: R2 PARCIAL; R3 PARCIAL; R5 IMPLEMENTACIÓN DE CAPACIDAD AÑADIDA, CI pen
 - Legacy/gpspedia/ui.js y Legacy/utilities/utilities.js mantienen nombres de roles históricos; Legacy/users/auth y users.html también contienen reglas antiguas. Se mantienen clasificados como Legacy.
 - services/GPSpedia/catalog.js contiene su propio modelo de roles para el servicio externo CATALOG. No modificarlo ni reutilizarlo como catálogo GOS.
 - Total árbol: 147 archivos JS/HTML; 36 revisados focalizadamente. R3 permanece parcial porque no se ejecutó escaneo automatizado exhaustivo ni revisión línea por línea de todos los tests/archivos.
+
+
+### Cierre del inventario de fuentes R3 (2026-12-07)
+- Árbol verificado: 36 archivos JS/HTML de implementación/Legacy/portal/servicios y 111 archivos de pruebas bajo tests/ (147 total).
+- Se revisaron los 36 archivos no pertenecientes a tests/. Los hardcodes operativos relevantes están concentrados en main.js y services/gos/gos-core.js.
+- services/GPSpedia/catalog.js y Legacy contienen reglas históricas/propias de integración y no se deben transformar en catálogos GOS.
+- R3 inventario de fuentes: COMPLETADO. La sustitución de hardcodes y el diseño de pruebas de aceptación continúan pendientes; no se declara DATA-169 cerrada.

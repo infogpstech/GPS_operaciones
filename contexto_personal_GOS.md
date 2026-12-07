@@ -1682,3 +1682,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Capacidad 0 para catálogos vacíos, sectores sin técnicos y turnos sin técnicos disponibles; no hay fallback a cuatro técnicos ni a sector por defecto en la consulta de capacidad.
 - Verificación con mocks/CI; no equivale a Beta ni a validación en Sheets reales.
 - Pendiente continuar DATA-169-R2/R3/R4/R5 y H-101.
+
+
+## R3 inventario — 2026-12-07
+- Se revisaron todos los 36 archivos JS/HTML fuera de tests/. Los 111 archivos de tests se clasifican como fixtures/caracterizaciones, no catálogos productivos.
+- Hallazgos de código activo: main.js y gos-core.js mantienen roles/sectores/fallbacks/seeds por nombre. CATALOG/Legacy se mantienen aislados.
+- Inventario de fuentes R3 completado; implementación de catálogos dinámicos pendiente de DATA-170/F-33 y D26.
