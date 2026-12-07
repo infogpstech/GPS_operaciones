@@ -4467,3 +4467,11 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - Commit documental anterior: `d904c0c5b777f86e215e9482db78ce2990c6a07a`; HEAD antes de este registro.
 - D27 queda aprobada y verificada en harness sintético. No equivale a implementación runtime ni autoriza Gate 0, F-33, Sheets reales o Beta.
 - Siguiente bloque DATA-169-R2: terminar conciliación de contratos/ownership Admin-Auth, restricciones e integridad restante; luego cerrar R2 mediante Code Review antes de DATA-170.
+
+
+## D27 ampliada — unicidad para todas las cuentas y CI verde (2026-12-07)
+- Se amplió el harness con `assertSingleRolePerAccount`: toda cuenta activa debe tener un RoleID escalar no vacío; una cuenta PROVISIONING puede permanecer temporalmente sin rol; se rechazan colecciones heredadas.
+- Se añadieron tres casos: cuenta activa sin rol, provisión sin rol y presencia de colecciones de roles heredadas.
+- Run `47933846806` sobre commit `2a322f46a0c539f4ed4aaa6a385c303ad2919d7a`: SUCCESS; `npm test` 308/308 PASS, 0 FAIL.
+- El run previo `47933801484` (307/308) detectó únicamente una expectativa antigua en el test; corregida en `2a322f46a0c539f4ed4aaa6a385c303ad2919d7a`.
+- D27 queda aprobada y probada en contrato sintético. No implica runtime productivo ni autorización de Gate 0/F-33.
