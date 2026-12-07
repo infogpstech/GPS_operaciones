@@ -1707,3 +1707,9 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Runtime aún está en transición: Users externo en handlers legacy; Tecnicos sin UsuarioID/SectorBaseID; asignaciones/órdenes usan nombres; no existe D25 temporal en código.
 - El panel Admin actualizado exige cuenta obligatoria, rol Tecnico y TecnicoID para asignaciones.
 - No cambiar runtime hasta contratos Admin/Auth, Gate 0 y F-33. Próximo: especificar alta coordinada idempotente y reglas de integridad.
+
+
+## Directiva normativa D26/D25 — 2026-12-07
+- Cada técnico requiere cuenta GOS y rol Tecnico; UsuarioID obligatorio/único en perfil Tecnicos.
+- Asignaciones temporales usan TecnicoID; el anti-solape se valida por técnico.
+- Instrucciones.md fue actualizado. DATA-169-R2 sigue abierto para contratos y flujo de alta coordinada.

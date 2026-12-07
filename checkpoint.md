@@ -2799,3 +2799,10 @@ H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas
 - Hay relaciones operativas por nombre de técnico y el frontend envía Usuario.ID como tecnicoId. Se documentó la brecha y migración requerida; no se modificó código funcional ni datos.
 - Diseño R4 actualizado para cuenta obligatoria + rol Tecnico y asignación temporal por TecnicoID.
 - Siguiente paso: diseñar el comando de alta coordinada GOS-Admin/GOS-Auth con idempotencia/recuperación y cerrar reglas de rol/constraints. No tocar el monolito ni rutas externas; Gate 0/F-33 siguen bloqueados.
+
+
+## Actualización de fuente normativa D26/D25 — 2026-12-07
+- Instrucciones.md actualizado (blob 7f35c43897ade9993bf5e48257672435a75eb858) con la decisión aprobada D26.
+- D25 ahora identifica sujeto y solapamientos por TecnicoID; sector base pertenece al técnico.
+- La cuenta GOS obligatoria tiene rol Tecnico por RoleID; Tecnicos.UsuarioID NOT NULL + UNIQUE; asignaciones temporales FK TecnicoID.
+- R2 sigue abierto para flujo coordinado Admin/Auth, idempotencia/recuperación, regla inversa de integridad, roles adicionales y migración de referencias.

@@ -586,16 +586,16 @@ H-101/GOS-RV-045 sigue abierto como deuda de código: retirar dependencias exter
 El usuario decidió que la asignación sectorial sea configurable para cubrir ausencias o bajas de personal en una división, permitiendo trasladar temporalmente un técnico desde su división habitual a otra.
 
 Reglas funcionales:
-- Cada usuario conserva una división/sector base permanente en GOS-Admin.
-- GOS-Admin puede registrar una asignación temporal del técnico a otro sector, con fecha de inicio, fecha de finalización y motivo operativo.
-- Durante el período temporal vigente, el sector efectivo para la organización de la interfaz y la operación es el sector temporal. Al terminar o cancelar la asignación, el usuario vuelve automáticamente a su sector base; no se modifica ni pierde su asignación permanente.
+- Cada técnico conserva una división/sector base permanente en GOS-Admin.
+- GOS-Admin puede registrar una asignación temporal del técnico a otro sector, con fecha de inicio, fecha de finalización y motivo operativo. El sujeto de la asignación es TecnicoID.
+- Durante el período temporal vigente, el sector efectivo para la organización de la interfaz y la operación es el sector temporal. Al terminar o cancelar la asignación, el técnico vuelve automáticamente a su sector base; no se modifica ni pierde su asignación permanente.
 - Se permite historial de asignaciones temporales y programar asignaciones futuras.
-- No deben existir períodos temporales superpuestos para el mismo usuario que produzcan dos sectores efectivos al mismo tiempo. Se admite como máximo una asignación temporal vigente por usuario.
+- No deben existir períodos temporales superpuestos para el mismo TecnicoID que produzcan dos sectores efectivos al mismo tiempo. Se admite como máximo una asignación temporal vigente por técnico.
 - Una asignación temporal puede finalizarse anticipadamente desde GOS-Admin; la fecha/hora de cierre debe quedar registrada. El motivo es obligatorio al crearla y al cerrarla anticipadamente.
 - La fecha de finalización se interpreta como inclusiva en la zona horaria operativa configurada para GOS. La regla exacta de zona horaria se documentará en el contrato técnico.
-- Si el usuario no tiene sector base, o existe un conflicto/ambigüedad de asignaciones, la interfaz debe informar el problema; nunca asignar un sector predeterminado silenciosamente.
-- El frontend mantiene la proyección escalar Sector como sector efectivo para compatibilidad con los flujos actuales. También debe poder mostrar el sector base y la vigencia de la asignación temporal en la gestión del usuario.
-- GOS-Admin es propietario de sectores y asignaciones; no crear un deployment adicional. Los servicios no implementan RBAC ni autorización de rol/sector por petición, conforme a la normativa general.
+- Si el técnico no tiene sector base, o existe un conflicto/ambigüedad de asignaciones, la interfaz debe informar el problema; nunca asignar un sector predeterminado silenciosamente.
+- El frontend mantiene la proyección escalar Sector como sector efectivo para compatibilidad con los flujos actuales. También debe poder mostrar el sector base y la vigencia de la asignación temporal en la gestión del técnico.
+- GOS-Admin es propietario de sectores, perfiles técnicos y asignaciones; no crear un deployment adicional. Los servicios no implementan RBAC ni autorización de rol/sector por petición, conforme a la normativa general.
 - Las asignaciones temporales son una capacidad operativa y no autorizan por sí mismas acceso a recursos de otros sectores fuera de la organización de interfaz vigente.
 
 La decisión D25 queda RESUELTA con este modelo híbrido. Esta directiva reemplaza las alternativas previas de un único sector activo sin reasignación temporal o múltiples sectores activos simultáneos.
@@ -616,3 +616,16 @@ El usuario indicó: «ninguna división debe estar jarcodiado en el código sino
 - GOS-Admin es propietario de usuarios, perfiles operativos de técnicos, divisiones/sectores, roles, permisos UI y asignaciones temporales. No crear deployments adicionales por inferencia.
 
 Requisito aprobado por instrucción explícita del usuario. No autoriza despliegues, acceso a datos reales ni cambios en main.
+
+## DIRECTIVA VIGENTE — CUENTA GOS OBLIGATORIA PARA TODO TÉCNICO (D26, 2026-12-07)
+
+El usuario aprobó expresamente la relación obligatoria 1:1 Técnico↔Cuenta GOS y precisó la identidad de las asignaciones temporales:
+
+- Todo técnico debe tener exactamente una cuenta de usuario GOS; no se permiten perfiles técnicos operativos sin cuenta.
+- La cuenta vinculada debe tener asignado el rol funcional Tecnico, administrado en el catálogo configurable de Roles GOS-Admin mediante RoleID estable. El nombre visible Tecnico no debe convertirse en una cadena hardcodeada para lógica de consumidores.
+- Cada perfil conserva su TecnicoID propio, estable e independiente del UsuarioID.
+- Tecnicos.UsuarioID es obligatorio, único y referencia la cuenta GOS correspondiente. Cada cuenta que tenga el rol Tecnico debe corresponder a exactamente un perfil Tecnicos.
+- Las asignaciones temporales D25 pertenecen al técnico y utilizan TecnicoID como identidad/FK. No utilizar UsuarioID como FK del sujeto de la asignación.
+- El alta debe coordinar la creación del perfil de usuario en GOS-Admin, las credenciales en GOS-Auth y el perfil Tecnicos en GOS-Admin. El flujo debe ser idempotente, recuperable ante fallos parciales y no puede dejar cuentas con rol Tecnico sin perfil ni perfiles técnicos sin cuenta.
+- GOS-Admin es propietario de Usuarios, Tecnicos, Roles, Permisos UI, Sectores y asignaciones temporales; GOS-Auth es propietario exclusivo de credenciales. No consultar ni migrar Users de GPSpedia; CATALOG read-only sigue siendo la única integración externa permitida.
+- Esta decisión define el requisito funcional y la cardinalidad conceptual; PK/FK/UK físicas, tipos, nullability, secuencia de comandos y estrategia de recuperación se completan en DATA-169 antes de SchemaRegistry/F-33. No autoriza por sí sola despliegues, acceso a datos reales ni cambios en main.

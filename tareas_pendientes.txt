@@ -5662,3 +5662,9 @@ GOS-DATA-169-R3/R4 — CONTINUIDAD (2026-12-07)
 - main.js aún envía AppState.user.ID como tecnicoId para ubicación, y el handler compara contra Tecnicos.ID. Es una convención heredada que debe reemplazarse con TecnicoID y el vínculo explícito UsuarioID.
 - R4 actualizado con D26 obligatoria y flujo de alta coordinado Admin/Auth. No implementar en GOS_CORE monolítico ni reutilizar rutas externas.
 - Siguiente: mapear contrato de alta GOS-Admin/GOS-Auth y su flujo idempotente; revisar roles adicionales y constraints de integridad inversa antes de cerrar R2.
+
+
+## Actualización normativa D26/D25 — 2026-12-07
+- Instrucciones.md actualizado como fuente normativa: cada técnico debe tener cuenta GOS y rol Tecnico; relación 1:1 obligatoria; UsuarioID NOT NULL/UNIQUE; asignaciones temporales identificadas por TecnicoID.
+- D25 precisada: sector base y solapamientos se calculan por técnico/TecnicoID, no por UsuarioID.
+- R2 debe definir contrato de alta coordinada Admin/Auth, idempotencia, recuperación, regla inversa de integridad y cardinalidad de roles adicionales antes de SchemaRegistry.

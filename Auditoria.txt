@@ -4397,3 +4397,9 @@ DATA-169-R2 — MODELO LÓGICO ACTUALIZADO TRAS D26 (2026-12-07)
 - Sin referencias runtime a TecnicoID, UsuarioID o Asignaciones_Temporales_Sector.
 - Autoasignación/órdenes y otras áreas usan nombres de técnicos. Ubicación compara AppState.user.ID con Tecnicos.ID.
 - Se documenta migración futura a TecnicoID; no se alteró código por Gate 0/F-33 y ausencia de servicios Admin/Auth contractuales.
+
+
+## Fuente normativa actualizada — D26/D25 (2026-12-07)
+- Instrucciones.md incorpora la cuenta GOS obligatoria por técnico, rol Tecnico y vínculo 1:1.
+- La identidad de las asignaciones temporales y la regla anti-solape se fijan por TecnicoID.
+- Sin cambios en runtime ni SchemaRegistry.
