@@ -117,3 +117,19 @@ La decisión de negocio queda fijada así:
 - Las referencias históricas por nombre se migrarán a TecnicoID mediante mapeo verificable; las coincidencias ambiguas deben quedar en cuarentena para resolución, nunca asignarse automáticamente por nombre.
 
 D26 resuelve la decisión de negocio, pero no aprueba el SchemaRegistry ni autoriza cambios sobre datos reales, deployments, Gate 0, F-33 o Beta.
+
+
+## 9. Contrato ejecutable de provisión — referencia aislada (2026-12-07)
+
+Se añadió `tests/gos/data169-technician-provisioning-contract.test.js`, un harness Node.js ejecutable con adaptadores sintéticos para materializar y probar la secuencia propuesta sin conectarse a deployments, Apps Script ni hojas reales.
+
+Secuencia implementada en el harness:
+1. GOS-Admin prepara Usuario y Técnico en estado `PROVISIONING`, sin rol Tecnico activo.
+2. GOS-Auth crea o confirma la credencial mediante la misma clave idempotente y UsuarioID. La contraseña solo cruza el adaptador Auth; nunca se incluye en comandos Admin.
+3. Tras confirmación de Auth, GOS-Admin realiza una transición local atómica: asigna el RoleID recibido desde catálogo y activa usuario y perfil técnico.
+4. Si Auth o la activación Admin fallan, la identidad permanece `PROVISIONING`; un reintento con la misma clave recupera los mismos IDs y continúa sin duplicar usuario, técnico ni credencial.
+5. Reutilizar una clave con contenido distinto, reclamar un TecnicoID existente con otra operación o omitir IDs/RoleID se rechaza.
+
+Cobertura añadida: alta exitosa, fallo/reintento Auth, reintento tras credencial creada, fallo/reintento de activación Admin, colisión de clave idempotente, campos requeridos, conflicto TecnicoID, RoleID de catálogo y aislamiento de contraseña.
+
+**Límite deliberado:** es un modelo ejecutable de contrato y pruebas sintéticas, no está conectado al runtime ni constituye aprobación de endpoints, despliegues, almacenamiento o transacciones distribuidas. La activación atómica descrita debe ser implementada dentro de GOS-Admin; el coordinador solo ordena llamadas entre propietarios. Gate 0/F-33 y aprobación DATA-169 siguen siendo obligatorios antes de integrar.
