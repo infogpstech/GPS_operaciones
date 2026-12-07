@@ -137,7 +137,8 @@ Esta estructura recupera y desarrolla la propuesta previa de Auditoria.txt. La d
 
 **Origen actual que debe migrarse**
 - `autoAssignTechnical`, `reassignNextJob`, `updateOrderTechnician`.
-- `getTechnicians`, `updateTechnicianLocation`.
+- `getTechnicians`: consulta perfil en GOS-Admin; ubicación agregada solo si se aprueba Tecnicos_Ubicacion.
+- `updateTechnicianLocation`: GOS-Dispatch, únicamente sobre Tecnicos_Ubicacion propuesta; no escribir Tecnicos de Admin.
 - `getSavedLocations`, `saveSavedLocation`, `getSpecialTravelHistory`.
 
 ### 3.6 GOS-Reception — recepción, inspección y entrega

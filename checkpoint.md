@@ -3115,3 +3115,10 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - SchemaRegistry mantiene su estado BORRADOR; no se aprueban columnas/tipos físicos ni se crea ninguna tabla.
 - La revisión de D25 ya usa TecnicoID para asignación temporal y anti-solape; falta una búsqueda residual automatizada de menciones antiguas.
 - Próximo: inspeccionar el diff y buscar toda mención de UsuarioID en el contexto de D25/Asignaciones_Temporales_Sector; actualizar el registro de tareas/auditoría con los hallazgos y cerrar R2 solo tras reconciliación completa.
+
+
+## Revisión de referencias residuales — arquitectura y modelo (2026-12-07)
+- arquitectura_servicios_GOS.md: capacidades getTechnicians/updateTechnicianLocation ahora distinguen perfil Admin y ubicación candidata Dispatch; no se asigna doble escritura.
+- modelo R2: FK Tecnicos.UsuarioID→Usuarios.UsuarioID corregida; registros históricos de D27/ownership actualizados; CI 324/324 incorporado.
+- Quedan por corregir en matriz/SchemaRegistry las referencias históricas a Users externo, referencias textuales de Técnico en tablas operativas y el inventario de Tecnicos_Ubicacion como candidata pendiente.
+- Próximo: actualizar matriz y SchemaRegistry, ejecutar búsqueda residual completa y Code Review documental.

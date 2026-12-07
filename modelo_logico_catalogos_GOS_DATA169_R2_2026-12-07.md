@@ -131,7 +131,7 @@ Secuencia implementada en el harness:
 4. Si Auth o la activación Admin fallan, la identidad permanece `PROVISIONING`; un reintento con la misma clave recupera los mismos IDs y continúa sin duplicar usuario, técnico ni credencial.
 5. Reutilizar una clave con contenido distinto, reclamar un TecnicoID existente con otra operación o omitir IDs/RoleID se rechaza.
 
-Cobertura añadida: alta exitosa, fallo/reintento Auth, reintento tras credencial creada, fallo/reintento de activación Admin, colisión de clave idempotente, campos requeridos, conflicto TecnicoID, RoleID de catálogo y aislamiento de contraseña.
+Cobertura añadida: alta/reintentos, fallo Auth/Admin, RoleID activo/desconocido/configurable, desactivación de rol y recuperación, cardinalidad D26/D27, integridad Admin/Auth, CredentialID PK/UNIQUE, UsuarioID UNIQUE, FK RoleID, allowlists Admin/Auth, DTO sin secretos y normalización canónica de username.
 
 **Límite deliberado:** es un modelo ejecutable de contrato y pruebas sintéticas, no está conectado al runtime ni constituye aprobación de endpoints, despliegues, almacenamiento o transacciones distribuidas. La activación atómica descrita debe ser implementada dentro de GOS-Admin; el coordinador solo ordena llamadas entre propietarios. Gate 0/F-33 y aprobación DATA-169 siguen siendo obligatorios antes de integrar.
 
@@ -178,7 +178,7 @@ No ejecuta migración ni lee datos reales; la salida de cuarentena requiere reso
 - No realiza migración, escritura, acceso a Apps Script, hojas reales ni GPSpedia. No modifica runtime productivo.
 - Backup previo del archivo de pruebas: blob `40de2c3532f66ce4f75f152c44ed2ecf263b86ee`.
 - Pruebas nuevas: IDs duplicados, ID ausente, campos personalizados y no mutación de datos. CI pendiente.
-- DATA-169-R2 continúa abierto por cardinalidad de roles y conciliación de contratos/ownership; DATA-170, Gate 0, F-33 y Beta siguen bloqueados.
+- DATA-169-R2 continúa abierto por cierre de constraints lógicas, reconciliación documental F-33/SchemaRegistry y Code Review; D27 está resuelta. DATA-170, Gate 0, F-33 y Beta siguen bloqueados.
 
 
 ## DATA-169-R2 — evidencia de cardinalidad de roles y decisión D27 pendiente (2026-12-07)
@@ -198,7 +198,7 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - GOS-Admin administra el catálogo y asignación. Backend incluye RoleID en el DTO y no revalida roles/permisos en cada llamada operativa.
 - Frontend utiliza RoleID y permisos UI configurables para presentar menús y acciones; los nombres visibles son etiquetas, no claves de lógica.
 - Evitar consultas repetitivas: proyectar rol junto al perfil y reutilizar el estado frontend durante la sesión.
-- D27 cierra la cardinalidad de roles en R2. Continúan pendientes ownership/contratos Admin-Auth, PK/FK/UK finales, flujo idempotente/recuperación, integridad D26, migración y revisión.
+- D27 cierra la cardinalidad de roles en R2. Continúan pendientes la conciliación final de SchemaRegistry/matriz, revisión de PK/FK/UK lógicas, migración nativa sin Users externo, Code Review y aprobación de Tecnicos_Ubicacion si se decide materializar.
 
 
 ## DATA-169-R2 — proyección dinámica de permisos UI por RoleID (2026-12-07)
@@ -206,7 +206,7 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - Se comprueba que RoleID desconocido/inactivo produce una lista vacía, sin fallback, y que GOS-Auth no recibe RoleID ni permisos UI al crear credenciales.
 - CI run `47934062577` sobre `5ba5808f664184266012d78a85d13a86687e0fb2`: SUCCESS; `npm test` 311/311 PASS, 0 FAIL.
 - El harness sigue siendo contrato sintético, no implementación conectada a runtime. No modificar main.js/gos-core.js ni crear endpoints hasta completar DATA-169, DATA-170, F-33 y Gate 0 según la norma.
-- Próximo R2: terminar conciliación final de ownership/contratos Admin-Auth, claves y restricciones conceptuales; revisión cruzada con matriz de propiedad y SchemaRegistry antes de declarar R2 cerrada.
+- Próximo R2: concluir la conciliación de matriz/SchemaRegistry, resolver la propuesta Tecnicos_Ubicacion con aprobación explícita si se materializa, completar Code Review y confirmar gates antes de DATA-170.
 
 
 ## 13. Auditoría focalizada Admin/Auth — H-R2-01..06 (2026-12-07)
@@ -254,3 +254,9 @@ Esta propuesta cierra el diseño conceptual de R2 para claves y reglas, pero no 
 Instrucciones.md D26 y arquitectura_servicios_GOS.md determinan que GOS-Admin es el único propietario de Tecnicos como perfil de identidad. La fila anterior de la matriz F-33 y la fila inicial del SchemaRegistry que asignaban Tecnicos a GOS-Dispatch eran obsoletas y se corrigen. GOS-Dispatch consume TecnicoID/SectorID y no escribe la identidad.
 
 La hoja legacy mezcla identidad (ID/Nombre/Sector) con telemetría (Lat/Lng/UltimaAct). Se propone Tecnicos_Ubicacion bajo GOS-Dispatch para separar la ubicación de alta frecuencia, sin duplicar Nombre/RoleID/SectorBaseID. Esta entidad y su ownership son una propuesta pendiente de aprobación; no forman parte de las entidades aprobadas ni se implementan en R2. Mientras siga pendiente, no se crea segundo writer ni se modifican las columnas reales.
+
+
+## 17. Estado de implementación sintética y revisión F-33 (2026-12-07)
+El harness de DATA-169-R2 pasa 324/324 pruebas en CI (run 47937175409, commit a8a3a7bd1c7e55f1898259b8ff2c4ab844b9dfd0). Se cubren RoleID configurable/activo, recuperación idempotente, D26/D27, integridad Admin/Auth, CredentialID y normalización NFC/trim/lowercase. Es contrato sintético, no runtime.
+
+La revisión cruzada alinea Tecnicos (perfil) con GOS-Admin según Instrucciones.md D26. D25 usa TecnicoID. La entidad Tecnicos_Ubicacion bajo GOS-Dispatch queda como propuesta de ownership pendiente de aprobación, sin tabla ni endpoint. SchemaRegistry continúa borrador y no se libera DATA-170/F-33/Gate 0/Beta.
