@@ -724,3 +724,10 @@ Añadir/ejecutar tests aislados con mocks de SpreadsheetApp, DriveApp, LockServi
 - Backend proyecta el RoleID sin revalidación RBAC por llamada; frontend configura visibilidad con permisos UI.
 - No Usuario_Roles ni arrays. CI 47933429434: 305/305 PASS.
 - R2 sigue pendiente de completar contratos Admin/Auth, constraints e integridad y Code Review final.
+
+
+## DATA-169-R2 — auditoría focalizada y plan Admin/Auth (2026-12-07)
+- Auditoría focalizada completada: H-R2-01..06; D27 permanece resuelta.
+- Plan por fases en plan_implementacion_DATA169_R2_Admin_Auth_2026-12-07.md.
+- Implementación inicial autorizada: harness sintético, catálogo RoleID activo, integridad Admin/Auth y allowlists de payload.
+- Runtime main.js/gos-core.js, endpoints, SchemaRegistry físico, Apps Script, recursos reales y GPSpedia fuera del alcance. Gate 0/F-33/Beta bloqueados.

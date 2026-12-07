@@ -3017,3 +3017,10 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - ChangesLogs.txt registra auditoría y diseño por fases.
 - contexto_personal_GOS.md actualizado con hallazgos y siguiente paso.
 - Próximo: modificar únicamente tests/gos/data169-technician-provisioning-contract.test.js; primero respaldar blob; luego catálogo Roles activo, validación Admin, integridad Admin/Auth y allowlists; después CI y Code Review.
+
+
+## Sincronización modelo y plan general — DATA-169-R2 (2026-12-07)
+- modelo_logico_catalogos_GOS_DATA169_R2_2026-12-07.md actualizado con H-R2-01..06 y límites de integridad/constraints.
+- plan_de_trabajo_gos.md actualizado con la secuencia de ejecución y bloqueos.
+- Expedientes focalizados y registros históricos sincronizados. La etapa documental queda completada.
+- Siguiente actividad inmediata: implementación controlada Fases 1 y 2 en harness; respaldo del test antes de editar, pruebas nuevas y CI.

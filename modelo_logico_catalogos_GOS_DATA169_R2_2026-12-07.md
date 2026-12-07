@@ -206,3 +206,10 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - CI run `47934062577` sobre `5ba5808f664184266012d78a85d13a86687e0fb2`: SUCCESS; `npm test` 311/311 PASS, 0 FAIL.
 - El harness sigue siendo contrato sintético, no implementación conectada a runtime. No modificar main.js/gos-core.js ni crear endpoints hasta completar DATA-169, DATA-170, F-33 y Gate 0 según la norma.
 - Próximo R2: terminar conciliación final de ownership/contratos Admin-Auth, claves y restricciones conceptuales; revisión cruzada con matriz de propiedad y SchemaRegistry antes de declarar R2 cerrada.
+
+
+## 13. Auditoría focalizada Admin/Auth — H-R2-01..06 (2026-12-07)
+El expediente auditoria_focalizada_DATA169_R2_2026-12-07.md registra la revisión. D27 permanece resuelta. El harness aún no demuestra resolución de RoleID contra catálogo activo ni invariantes completas de credenciales. La secuencia Admin→Auth→Admin es válida como contrato de referencia, pero requiere pruebas de rol inactivo/desconocido, recuperación, integridad Admin/Auth y allowlists de payload. PK/FK/UK, normalización y estados siguen en diseño. Sheets no proporciona FK/UK ni transacciones ACID cross-service; cada owner valida invariantes en sus comandos y procesos de reconciliación.
+
+## 14. Plan controlado
+Ver plan_implementacion_DATA169_R2_Admin_Auth_2026-12-07.md. Próxima implementación: fases 1 y 2 en harness aislado. No modificar runtime, endpoints, SchemaRegistry físico, Apps Script ni datos reales. DATA-169-R2 no cierra hasta CI, comparación con backups, revisión cruzada y Code Review.
