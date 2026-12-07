@@ -46,7 +46,7 @@
 
 | Entidad | Owner propuesto | Estado |
 |---|---|---|
-| Credenciales | GOS-Auth | Candidata; solo si se aprueba migración Users. SHA-256 simple según política; sin sesiones/claims. |
+| Credenciales | GOS-Auth | Entidad nativa GOS candidata; CredentialID PK, UsuarioID FK UNIQUE→Usuarios.UsuarioID, hash sencillo y metadatos mínimos; sin importar Users externo, sin sesiones/claims. |
 | Archivos | GOS-Files | Candidata; metadatos Drive; no crear sin contrato/destino aprobado. |
 | Reservas | GOS-Scheduler | Candidata; reemplazo de locks temporales en Ordenes; requiere contrato. |
 | EventosRecepcion | GOS-Reception | Candidata; normalización opcional; no crear sin aprobación. |
@@ -60,7 +60,7 @@
 6. Reconciliar Users externo A:H sin exportar credenciales ni escribir en GPSpedia.
 7. Definir IDs/idempotency keys para Historial_Estados, RecepcionVehiculos, Notificaciones y Log_Rendimiento.
 8. Confirmar triggers/topología Apps Script live con autorización.
-9. Mantener las cuatro entidades candidatas fuera del esquema hasta aprobación.
+9. Mantener las cinco entidades candidatas fuera del esquema hasta aprobación; Tecnicos_Ubicacion requiere además aprobación de su owner propuesto.
 
 **Dictamen:** 28 tablas inventariadas; campos y claves son evidencia/candidatos, no contrato. Gate 0/F-33 permanece BLOQUEADO.
 
@@ -76,7 +76,7 @@
 - El registro contiene 28 tablas actuales. Los encabezados Roles y Permisos se separan, aunque el catálogo preliminar los agrupa como “Roles / Permisos”.
 - Users se conserva como hoja externa GPSPEDIA; el nombre difiere solo por etiqueta entre artefactos.
 - “Otras tablas dinámicas” del catálogo es una categoría agregada, no una tabla individual.
-- Las cuatro entidades candidatas (Credenciales, Archivos, Reservas, EventosRecepcion) se listan fuera de las 28.
+- Las cinco entidades candidatas (Credenciales, Archivos, Reservas, EventosRecepcion, Tecnicos_Ubicacion) se listan fuera de las 28; Tecnicos_Ubicacion es una propuesta pendiente de aprobación.
 - La hoja local Usuarios se documenta como recurso auxiliar no registrado; no se confunde con Users externo.
 
 
@@ -117,7 +117,8 @@ La decisión D25 queda resuelta: no se manejarán varios sectores activos simult
 
 ### Entidades candidatas
 
-- **Usuarios:** incorpora/referencia SectorBaseID (FK a Sectores) como asignación habitual del usuario. Owner GOS-Admin.
+- **Tecnicos:** incorpora SectorBaseID (FK a Sectores) como asignación base permanente del técnico. Owner GOS-Admin.
+- **Tecnicos_Ubicacion (propuesta pendiente de aprobación):** entidad candidata GOS-Dispatch con TecnicoID FK a Tecnicos, Lat, Lng, UltimaAct; solo ubicación contextual/telemetría, sin perfil/rol/sector base. No crear hasta aprobar owner y contrato.
 - **Asignaciones_Temporales_Sector:** tabla nueva propiedad de GOS-Admin:
   - AsignacionTemporalID PK estable.
   - TecnicoID FK a Tecnicos (D25/D26; no UsuarioID).
@@ -169,7 +170,7 @@ La decisión D25 queda resuelta: no se manejarán varios sectores activos simult
 - Administrador y desarrollador son dos perfiles diferenciados del catálogo, no alias. La configuración de UI debe mantener panel administrador y panel desarrollador separados; un cambio de nombre visible no debe cambiar la identidad interna RoleID.
 
 ### Asignación temporal D25
-- Mantener SectorBaseID en la identidad operativa del técnico y una sola fuente de verdad de asignación temporal.
+- Mantener SectorBaseID en el perfil Tecnicos de GOS-Admin y una sola fuente de verdad de asignación temporal.
 - Contrato de intervalo, motivo, cierre anticipado, no solapamiento y resolución dinámica ya documentado. FK canónica aprobada por D25/D26: TecnicoID.
 
 ### Restricciones comunes candidatas
@@ -189,7 +190,7 @@ La decisión D25 queda resuelta: no se manejarán varios sectores activos simult
 - Entidad nativa GOS propuesta: Usuarios.
 - UsuarioID: PK estable.
 - Perfil de acceso: nombre de usuario único, nombre completo, estado y datos de contacto permitidos.
-- Rol asignado mediante RoleID FK a Roles.ID; el rol funcional Tecnico debe estar asignado a toda cuenta vinculada a un perfil Tecnicos.
+- Rol asignado mediante RoleID FK a Roles.RoleID; el rol funcional Tecnico debe estar asignado a toda cuenta vinculada a un perfil Tecnicos.
 - No almacenar credenciales, hash ni contraseña en esta entidad.
 - Owner GOS-Admin. No leer ni escribir Users de GPSpedia.
 
@@ -225,8 +226,8 @@ Entidad nueva propuesta, fuera del inventario actual de 28 tablas:
 - D27 aprobada: cada usuario tiene un único RoleID escalar FK a Roles.RoleID. No hay roles adicionales simultáneos, arreglo de roles ni tabla Usuario_Roles. El rol es nulo solo durante PROVISIONING; ACTIVE requiere un RoleID.
 
 ### Brechas runtime verificadas
-- La hoja Tecnicos actual usa ID, Nombre, Lat, Lng, UltimaAct, Sector; no contiene UsuarioID ni SectorBaseID.
-- No existen aún en el runtime referencias a UsuarioID, TecnicoID ni Asignaciones_Temporales_Sector.
+- La hoja Tecnicos legacy usa ID, Nombre, Lat, Lng, UltimaAct, Sector; no contiene UsuarioID ni SectorBaseID. En el modelo objetivo Tecnicos pertenece a GOS-Admin; la separación de Lat/Lng/UltimaAct a Tecnicos_Ubicacion queda propuesta y pendiente de aprobación.
+- No existen aún en el runtime referencias completas a UsuarioID, TecnicoID ni Asignaciones_Temporales_Sector.
 - Los handlers de usuarios aún consultan Users externo; deben reemplazarse por GOS-Admin/GOS-Auth, sin tocar GPSpedia.
 - Las órdenes y procesos operativos conservan referencias textuales a técnicos; migración requiere resolver cada referencia a TecnicoID con mapeo verificable y cuarentena de ambiguos.
 
@@ -242,3 +243,7 @@ Usuarios.RoleID es un único campo escalar FK a Roles.RoleID; no existe tabla Us
 - Owner objetivo de Tecnicos: GOS-Admin, conforme a Instrucciones.md D26. El row legacy actual mezcla identidad y ubicación; no autoriza escritura directa de GOS-Dispatch.
 - Asignaciones_Temporales_Sector usa TecnicoID como FK/sujeto y para anti-solapamiento. Toda mención antigua a UsuarioID en secciones anteriores queda supersedida por esta regla.
 - Se propone Tecnicos_Ubicacion bajo GOS-Dispatch para Lat/Lng/UltimaAct; permanece entidad candidata y ownership adicional pendiente de aprobación. No crearla ni mover columnas en esta etapa.
+
+
+## Addendum de conciliación del inventario de entidades candidatas (2026-12-07)
+Credenciales es una entidad nativa GOS-Auth, no una importación ni migración de Users externo. Tecnicos_Ubicacion se agrega como quinta entidad candidata, propuesta para GOS-Dispatch y pendiente de aprobación explícita de ownership/contrato. No forma parte de las 28 tablas actuales ni se crea en DATA-169. Tecnicos como perfil de identidad pertenece exclusivamente a GOS-Admin.

@@ -3108,3 +3108,10 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - H-R2-07 resuelto documentalmente para el perfil: Instrucciones.md D26 prevalece; matriz/SchemaRegistry/arquitectura se alinean a Admin. H-R2-08 requiere revisar residuos UsuarioID en secciones antiguas de SchemaRegistry.
 - Decisión adicional no aprobada: crear Tecnicos_Ubicacion bajo Dispatch. Mantener como candidata y solicitar aprobación antes de materializar; no bloquear la implementación sintética ya validada.
 - Próximo: terminar la limpieza del SchemaRegistry (candidatos, Credenciales nativas, D25 y referencias textuales), ejecutar revisión cruzada residual y actualizar tareas/auditoría.
+
+
+## Limpieza final de SchemaRegistry preliminar — DATA-169-R2 (2026-12-07)
+- Corregidas referencias obsoletas: SectorBaseID pertenece a Tecnicos, rol FK usa RoleID, Credenciales es entidad nativa GOS-Auth (sin migración externa), y Tecnicos_Ubicacion se agrega como quinta candidata propuesta.
+- SchemaRegistry mantiene su estado BORRADOR; no se aprueban columnas/tipos físicos ni se crea ninguna tabla.
+- La revisión de D25 ya usa TecnicoID para asignación temporal y anti-solape; falta una búsqueda residual automatizada de menciones antiguas.
+- Próximo: inspeccionar el diff y buscar toda mención de UsuarioID en el contexto de D25/Asignaciones_Temporales_Sector; actualizar el registro de tareas/auditoría con los hallazgos y cerrar R2 solo tras reconciliación completa.
