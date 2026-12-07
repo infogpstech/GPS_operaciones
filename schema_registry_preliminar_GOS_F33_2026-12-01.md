@@ -231,3 +231,8 @@ Entidad nueva propuesta, fuera del inventario actual de 28 tablas:
 - Las órdenes y procesos operativos conservan referencias textuales a técnicos; migración requiere resolver cada referencia a TecnicoID con mapeo verificable y cuarentena de ambiguos.
 
 **Dictamen:** el impacto de D26 queda incorporado al borrador para completar DATA-169-R2. No es SchemaRegistry v1, no cierra DATA-169 y no libera DATA-170, DATA-171, Gate 0, F-33 ni Beta.
+
+
+## DATA-169-R2 — decisión aprobada D27 (2026-12-07)
+
+Usuarios.RoleID es un único campo escalar FK a Roles.RoleID; no existe tabla Usuario_Roles ni arreglo de roles. Puede estar nulo solo durante PROVISIONING; una cuenta ACTIVE debe tener exactamente uno. GOS-Admin asigna el rol. El backend lo incluye en el DTO y no revalida rol/permisos por llamada. El frontend consume RoleID y permisos UI configurables. Evitar lecturas repetidas y roundtrips de autorización. D27 resuelve la cardinalidad conceptual; SchemaRegistry sigue siendo borrador hasta cierre DATA-169 y aprobación DATA-170/F-33.

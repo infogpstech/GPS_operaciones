@@ -120,3 +120,8 @@ R4 queda diseñado a nivel de pantallas, responsabilidades y contratos conceptua
 - main.js mantiene listas hardcodeadas de roles y sectores y un formulario de usuario acoplado a GOS_CORE; no representa el futuro panel Admin configurable.
 
 **Dictamen:** diseño R4 actualizado, pero no implementado. No cambiar esos handlers ni crear tablas en el monolito GOS_CORE: la implementación depende de los contratos y servicios propietarios GOS-Admin/GOS-Auth, DATA-169, F-33 y Gate 0. Mantener CATALOG read-only y no consultar Users externo.
+
+
+## 10. Decisión D27 — un rol por cuenta y rendimiento (2026-12-07)
+
+Cada usuario tiene un único RoleID escalar; no hay tabla puente. GOS-Admin administra su asignación. Backend incluye RoleID en DTO sin revalidación por llamada; frontend resuelve visibilidad con permisos UI configurables. Proyectar rol junto al perfil y reutilizarlo para reducir latencia. Administrador y Desarrollador permanecen separados.

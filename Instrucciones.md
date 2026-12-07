@@ -629,3 +629,13 @@ El usuario aprobó expresamente la relación obligatoria 1:1 Técnico↔Cuenta G
 - El alta debe coordinar la creación del perfil de usuario en GOS-Admin, las credenciales en GOS-Auth y el perfil Tecnicos en GOS-Admin. El flujo debe ser idempotente, recuperable ante fallos parciales y no puede dejar cuentas con rol Tecnico sin perfil ni perfiles técnicos sin cuenta.
 - GOS-Admin es propietario de Usuarios, Tecnicos, Roles, Permisos UI, Sectores y asignaciones temporales; GOS-Auth es propietario exclusivo de credenciales. No consultar ni migrar Users de GPSpedia; CATALOG read-only sigue siendo la única integración externa permitida.
 - Esta decisión define el requisito funcional y la cardinalidad conceptual; PK/FK/UK físicas, tipos, nullability, secuencia de comandos y estrategia de recuperación se completan en DATA-169 antes de SchemaRegistry/F-33. No autoriza por sí sola despliegues, acceso a datos reales ni cambios en main.
+
+## DIRECTIVA VIGENTE — D27: UN ÚNICO ROL POR CUENTA Y FRONTEND LIGERO (2026-12-07)
+
+- Cada cuenta GOS almacena exactamente un `RoleID` escalar; puede permanecer sin asignar solo durante `PROVISIONING`. No existe colección `roleIds` ni tabla puente `Usuario_Roles`.
+- GOS-Admin es propietario de `Usuarios.RoleID` y del catálogo configurable `Roles`; la asignación se realiza desde el panel administrador.
+- El backend entrega el `RoleID` en la proyección de cuenta y no implementa RBAC, middleware, claims ni revalidación de rol/permisos en cada llamada operativa.
+- El frontend utiliza RoleID y la matriz de permisos UI configurable para organizar menús, módulos y acciones; no compara nombres de roles codificados.
+- Optimizar latencia: evitar lecturas repetidas del rol/catálogo por operación, obtener RoleID junto al perfil y reutilizar la proyección frontend mientras siga vigente.
+- La cuenta técnica D26 mantiene un único RoleID correspondiente al registro configurable del rol funcional Tecnico.
+- Esta regla organiza la interfaz, no constituye autorización backend. Se conservan autenticación y consistencia mínima de datos, sin añadir RBAC por petición. No autoriza despliegues, datos reales ni cambios en main.
