@@ -5576,3 +5576,11 @@ Pendientes activos:
 7. Gate 0/F-33/Beta continúan bloqueados.
 
 Siguiente paso inmediato: ejecutar CI del commit, revisar diff/Code Review; después completar D26 y avanzar en los hallazgos R3 independientes.
+
+
+## ACTUALIZACIÓN — 2026-12-07 (continuidad de capacidad)
+- Commit de implementación: 0b42b64a3b12209e1859fa476b1ceb5c71bd7533.
+- Pages run 47902722593: SUCCESS. El workflow gos-static-audit.yml no generó ejecución visible para el SHA; pruebas Node siguen pendientes.
+- Segunda corrección en main.js: la consulta de capacidad ya no usa San Pedro Sula como sector sustituto cuando falta el sector efectivo del perfil.
+- Nuevo caso sintético: perfil sin sector no debe sustituirse por un sector fijo. Total previsto: seis casos en data169-dynamic-technician-capacity.test.js.
+- D26 sigue PENDIENTE DE DECISIÓN; continuar tareas R3/R4 independientes y no fijar FK D25 hasta respuesta.

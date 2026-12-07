@@ -1514,3 +1514,9 @@ El usuario aclaró que Users externo no debe utilizarse, que GOS debe tener sus 
 - Se añadieron cinco pruebas sintéticas en tests/gos/data169-dynamic-technician-capacity.test.js.
 - Sin cambios de esquema, endpoints, servicios externos, datos reales ni deployments.
 - CI y revisión final pendientes de ejecución posterior al commit.
+
+
+## 2026-12-07 — corrección adicional de capacidad
+- Se eliminó el fallback de sector a San Pedro Sula en la consulta de capacidad de main.js.
+- Un perfil sin sector efectivo no puede consumir cupos de otra división.
+- Se amplió la cobertura sintética a seis casos. Node/CI pendiente; Pages SUCCESS no equivale a pruebas.

@@ -4282,3 +4282,13 @@ Auditoría focalizada previa a la modificación:
 - No se modificó esquema, ownership, servicios, credenciales, Users externo, datos reales ni despliegues.
 - Hallazgo pendiente: el conteo actual todavía se basa en nombres/sector textual y no filtra un estado Activo del técnico porque el esquema de Tecnicos actual no presenta un campo de estado demostrado en este handler. La migración a TecnicoID/Estado queda condicionada a DATA-169.
 - Pruebas añadidas: catálogo vacío, sector sin técnicos, todos indisponibles, técnicos disponibles y ausencia de fallback en frontend. CI pendiente al momento del registro.
+
+
+================================================================================
+GOS-DATA-169-R2/R5 — SIN FALLBACK DE SECTOR EN CAPACIDAD (2026-12-07)
+================================================================================
+- Revisión de main.js detectó que el primer consumidor de capacidad sustituía Sector ausente por «San Pedro Sula».
+- Se eliminó ese fallback exclusivamente en la consulta de capacidad. Si el perfil no tiene sector efectivo, el backend rechaza la consulta y el frontend conserva capacidad 0; no se asigna capacidad de una división ajena.
+- Backup previo main.js: 01a3bbbfdbcb90afb67a03043dcbdfc8afe34a2c.
+- Se añadió un sexto test sintético para impedir la reintroducción del fallback.
+- Pages run 47902722593 SUCCESS; el workflow de pruebas no registró ejecución para el commit. Validación Node pendiente.

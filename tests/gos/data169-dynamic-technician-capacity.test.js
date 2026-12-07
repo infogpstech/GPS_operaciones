@@ -67,3 +67,8 @@ test('DATA-169 frontend: capacity fallbacks do not invent four technicians or on
   assert.doesNotMatch(main, /let maxTechCount = 4/);
   assert.doesNotMatch(main, /techCountRes\.count \|\| 4/);
 });
+
+test('DATA-169 capacity: the frontend does not substitute a default sector when the profile has none', () => {
+  assert.doesNotMatch(main, /const sector = AppState\.user\?\.Sector \|\| ['"]San Pedro Sula['"]/);
+  assert.match(main, /const sector = AppState\.user\?\.Sector \|\| ''/);
+});

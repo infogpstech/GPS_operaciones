@@ -1813,7 +1813,7 @@ function renderOrderForm(container) {
             const ordersRes = await routeAction('GOS_CORE', 'getOrders');
             if (ordersRes.status === 'success') {
                 const orders = ordersRes.data;
-                const sector = AppState.user?.Sector || 'San Pedro Sula';
+                const sector = AppState.user?.Sector || ''; // Sin sector efectivo no se debe asignar capacidad a otra división.
                 let maxTechCount = 0;
                 const techCountRes = await routeAction('GOS_CORE', 'getDivisionTechniciansCount', { sector });
                 if (techCountRes.status === 'success' && Number.isFinite(techCountRes.count)) {

@@ -1634,3 +1634,11 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - No se accedió a Users GPSpedia, Sheets/Drive reales ni deployments. CATALOG read-only sigue siendo la única integración externa permitida.
 - Próximo: revisar CI y diff; terminar inventario R3; preparar D26 sobre cardinalidad Técnico↔Usuario/FK de asignaciones temporales; avanzar R4/R5 sin desbloquear DATA-170 antes del cierre revisado de DATA-169.
 - BETA-GOS-001..009 siguen pendientes. No se ejecutó Beta ni despliegue.
+
+
+## Seguimiento de ejecución — 2026-12-07
+- Commit documental/funcional base: 0b42b64a3b12209e1859fa476b1ceb5c71bd7533.
+- Pages build/deployment 47902722593 SUCCESS; no hay ejecución registrada del workflow de pruebas GOS. No afirmar PASS de Node.
+- Se eliminó también el fallback de sector a San Pedro Sula en la consulta de capacidad de main.js; un perfil sin sector no consume cupos de otra división.
+- Se añadieron seis escenarios sintéticos para capacidad real y ausencia de fallback.
+- Próximo: verificar pruebas por una vía disponible, continuar inventario R3 y esperar D26 solo para la FK Técnico/Usuario; no bloquear otras tareas independientes.

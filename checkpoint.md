@@ -2700,3 +2700,14 @@ H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas
 - CI/Code Review pendientes tras el commit. No pruebas Beta ejecutadas.
 - Pendiente crítico: D26 para decidir cardinalidad Técnico↔Usuario y la identidad canónica de las asignaciones temporales D25. DATA-170 bloqueada hasta revisión de DATA-169. H-101/GOS-RV-045 abierto.
 - Siguiente: validar CI/diff; continuar inventario global R3 y preparar decisión D26 con opciones y consecuencias; luego diseño R4 y pruebas R5.
+
+
+## Seguimiento posterior — 2026-12-07 (capacidad sin fallback sectorial)
+
+- Commit anterior: 0b42b64a3b12209e1859fa476b1ceb5c71bd7533. La rama v1_work fue actualizada correctamente.
+- GitHub Actions detectó únicamente Pages build/deployment run 47902722593: SUCCESS. No apareció ejecución de gos-static-audit.yml para este SHA; por tanto, las pruebas Node no se consideran ejecutadas ni aprobadas.
+- Revisión manual del diff: los cambios quedaron limitados a capacidad de técnicos, documentación, checkpoint y pruebas sintéticas. main continúa en 203f3c36b7ca41bdbab8b9001a2e2905a8ef7a40.
+- Corrección adicional: main.js ya no sustituye un Sector ausente por San Pedro Sula al consultar capacidad. Sin sector efectivo, la consulta no concede capacidad de otra división.
+- Se amplía tests/gos/data169-dynamic-technician-capacity.test.js a seis escenarios.
+- Backup de main.js previo a esta corrección: blob 01a3bbbfdbcb90afb67a03043dcbdfc8afe34a2c; backup previo del test: 112030af94df30197fc41e86888a5125f4bd2e5d.
+- Siguiente: revisar la ejecución automatizada disponible o buscar una vía segura para ejecutar Node tests; continuar inventario R3 y resolver D26 cuando exista respuesta explícita. No cerrar DATA-169 ni liberar DATA-170/Gate 0/F-33/Beta.
