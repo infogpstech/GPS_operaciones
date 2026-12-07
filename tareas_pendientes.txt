@@ -5623,3 +5623,11 @@ GOS-DATA-169-R3/R4 — CONTINUIDAD (2026-12-07)
 
 - Añadido comentario de contrato en los dos puntos de capacidad del frontend (sin cambio funcional) para dejar explícito el comportamiento fail-closed y obtener una nueva validación de la ruta de CI que vigila main.js.
 - Backup main.js: 59d165ddfbf5bd5b1496b3ece912473d80c8f8a5.
+
+
+## CIERRE PARCIAL — DATA-169-R5 capacidad dinámica (2026-12-07)
+- Implementación backend/frontend y seis pruebas de regresión completadas.
+- CI GOS static audit 47905086466: 266/266 PASS, 0 FAIL.
+- Code Review manual aprobado para este alcance.
+- Estado: subactividad capacidad dinámica VERIFICADA CON MOCKS. No cierra DATA-169 completo ni autoriza DATA-170, Gate 0, F-33, despliegue o Beta.
+- Pendientes: D26 (cardinalidad Técnico↔Usuario/FK D25), R3 inventario global, R4 implementación del panel Admin, R5 pruebas de catálogos configurables, H-101/GOS-RV-045.

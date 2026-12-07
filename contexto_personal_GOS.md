@@ -1674,3 +1674,11 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 ## Capacidad dinámica — 2026-12-07
 - Se dejó comentario explícito en los dos consumidores maxTechCount=0 para documentar el contrato fail-closed; no cambia comportamiento.
 - Backup previo main.js: 59d165ddfbf5bd5b1496b3ece912473d80c8f8a5.
+
+
+## Cierre de capacidad dinámica — 2026-12-07
+- GOS static audit run 47905086466: 266/266 PASS.
+- Code Review manual aprobado para la corrección de capacidad.
+- Capacidad 0 para catálogos vacíos, sectores sin técnicos y turnos sin técnicos disponibles; no hay fallback a cuatro técnicos ni a sector por defecto en la consulta de capacidad.
+- Verificación con mocks/CI; no equivale a Beta ni a validación en Sheets reales.
+- Pendiente continuar DATA-169-R2/R3/R4/R5 y H-101.

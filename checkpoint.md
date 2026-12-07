@@ -2754,3 +2754,13 @@ H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas
 - Se añadió comentario de contrato en los dos consumidores de maxTechCount: fail closed y no inventar cupos sin técnicos confirmados. Sin cambio funcional.
 - Backup previo main.js: 59d165ddfbf5bd5b1496b3ece912473d80c8f8a5.
 - El último commit de corrección de tests aún no muestra ejecución de GOS static audit; se espera nueva ejecución con el cambio en main.js.
+
+
+## Validación final de capacidad — 2026-12-07
+- Commit de corrección de pruebas: 27ffcd3143edb48778106f549da1d83e5a99e4fc.
+- GOS static audit run 47905086466: SUCCESS. Resultado: 266 tests, 266 PASS, 0 FAIL, 0 skipped.
+- Las cuatro aserciones cross-realm se normalizaron; DATA-80 ahora espera count=0 para catálogo vacío.
+- Code Review manual del diff de producción y pruebas: aprobado para el alcance de capacidad; no se detectaron cambios fuera de alcance ni fallos restantes en CI.
+- Commit actual de trazabilidad/comentario: 0e3fd72b0fcffc8bae8cf9e1bbbb06ea655050fa. Pages build/deployment de este SHA aún en progreso al registrar.
+- Capacidad dinámica backend/frontend queda IMPLEMENTADA Y VERIFICADA CON MOCKS. No equivale a validación con Sheets reales ni Beta.
+- R2 sigue pendiente D26; R3 parcial; R4 diseñado, no implementado; R5 catálogo dinámico global sigue pendiente.

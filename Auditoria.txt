@@ -4348,3 +4348,12 @@ CORRECCIÓN DE PRUEBAS R5 TRAS CI (2026-12-07)
 ## Trazabilidad de capacidad — comentario explícito (2026-12-07)
 - Se añadió únicamente un comentario junto a ambos inicializadores maxTechCount=0 para documentar que el frontend falla de forma cerrada y no inventa cupos.
 - No se cambió lógica ni se amplió alcance. Backup previo main.js en checkpoint.
+
+
+================================================================================
+CI Y CODE REVIEW — CAPACIDAD DINÁMICA (2026-12-07)
+================================================================================
+- GOS static audit run 47905086466: SUCCESS; 266/266 tests PASS, 0 FAIL.
+- Cuatro fallos por prototipo VM y una expectativa histórica obsoleta fueron corregidos; el rerun cubrió los seis tests de capacidad y el baseline DATA-80.
+- Revisión manual del diff: cambios limitados a capacidad de técnicos, aserciones, documentación y checkpoint; sin cambios en endpoints ni datos reales.
+- Dictamen: la corrección de capacidad está verificada con mocks y CI. No se considera prueba de integración con Sheets reales ni Beta.

@@ -1547,3 +1547,9 @@ El usuario aclaró que Users externo no debe utilizarse, que GOS debe tener sus 
 
 ## 2026-12-07 — documentación inline de capacidad
 - Comentario agregado a los dos consumidores de maxTechCount para documentar fail-closed. Sin cambio funcional.
+
+
+## 2026-12-07 — capacidad dinámica verificada
+- GOS static audit 47905086466: 266/266 PASS.
+- Corregidos fallos de aserción cross-realm y baseline de capacidad vacía.
+- Code Review manual aprobado; funcionalidad verificada con mocks, no con datos reales/Beta.
