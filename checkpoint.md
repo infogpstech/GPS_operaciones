@@ -2813,3 +2813,18 @@ H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas
 - Incluye Usuarios GOS, Tecnicos.UsuarioID NOT NULL+UNIQUE, SectorBaseID, Asignaciones_Temporales_Sector con TecnicoID, Credenciales GOS-Auth y validación de la regla inversa.
 - Sigue siendo borrador no aprobado; no se crearon hojas ni se modificaron datos/runtime.
 - R2 pendiente: idempotencia/recuperación de alta Admin/Auth, cardinalidad de roles adicionales, contratos finales y pruebas de integridad/migración.
+
+
+## Cierre de esta continuidad — 2026-12-07
+- HEAD antes de este registro: e4123d198bf202653e3a717a60e30ec034fa56d0.
+- D26 aprobada y reflejada en Instrucciones.md, formulario, modelo lógico, diseño R4 y SchemaRegistry preliminar.
+- Commit de aprobación: b9b484f1895aef4ae2c00f7089d3425fb32c413f.
+- Commit de modelo R2: f5339759687d36aff3c9f3e642e5ae8d01435ffa.
+- Commit de diseño R4/runtime gap: 0791061b9966279f8c7dc4b32e5f94608120ebea.
+- Commit normativo D26/D25: aee698b29c086a94c130a68ad90972b167ad6b10.
+- Commit SchemaRegistry preliminar: e4123d198bf202653e3a717a60e30ec034fa56d0.
+- GitHub Pages run 47907496390 SUCCESS para aee698b. La auditoría estática de código más reciente sigue 266/266 PASS (run 47905086466); no se modificó código funcional en esta continuidad.
+- HEAD verificado: e4123d198bf202653e3a717a60e30ec034fa56d0. main intacta: 203f3c36b7ca41bdbab8b9001a2e2905a8ef7a40. Divergencia actual: v1_work 1,270 ahead / 2 behind; merge base be1d051e85f2eb296171e88a5b08a6b9144b5dec.
+- DATA-169-R2 sigue abierto: falta cerrar estrategia técnica de alta coordinada Admin/Auth, idempotencia/recuperación, regla inversa de integridad, cardinalidad de roles adicionales y migración histórica de referencias por nombre a TecnicoID.
+- No se modificó runtime, Sheets reales ni GPSpedia. Gate 0/F-33, DATA-170/171 y Beta siguen bloqueados.
+- Siguiente actividad: completar el contrato de provisión técnico/cuenta con pruebas sintéticas de integridad e idempotencia; después Code Review R2 y solo entonces preparar SchemaRegistry v1.

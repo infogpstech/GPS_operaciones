@@ -5674,3 +5674,11 @@ GOS-DATA-169-R3/R4 — CONTINUIDAD (2026-12-07)
 - Se añadió propuesta conceptual al schema_registry_preliminar_GOS_F33_2026-12-01.md: Usuarios, Tecnicos con UsuarioID obligatorio/único y SectorBaseID, Asignaciones_Temporales_Sector con FK TecnicoID, y Credenciales propiedad GOS-Auth.
 - Se documentó regla inversa de integridad, flujo idempotente de provisión y brechas runtime. El documento continúa como borrador no aprobado; no crear hojas ni migrar datos.
 - Pendiente para cerrar R2: resolver estrategia de alta coordinada Admin/Auth, regla de cardinalidad de roles adicionales, estados/IDs/tipos y pruebas de integridad/migración.
+
+
+## Estado de continuidad tras D26 (2026-12-07)
+- D26 resuelta y normativa actualizada.
+- DATA-169-R2 parcialmente actualizada; sigue abierta por el flujo de alta coordinada, idempotencia/recuperación, integridad inversa, cardinalidad de roles y migración de IDs.
+- SchemaRegistry preliminar actualizado como propuesta, no aprobado.
+- No hay implementación funcional de GOS-Admin/GOS-Auth ni de TecnicoID/D25 temporal en runtime; no modificar el monolito GOS_CORE ni las rutas de identidad GPSpedia.
+- Próximo bloque: especificar y probar el contrato de provisión de técnico/cuenta con fixtures sintéticos; revisión R2; después DATA-170.
