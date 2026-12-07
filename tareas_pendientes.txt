@@ -5735,3 +5735,7 @@ GOS-DATA-169-R3/R4 — CONTINUIDAD (2026-12-07)
 - Resuelve nombre histórico a TecnicoID solo si existe un único ID candidato tras normalización; coincidencias ambiguas y ausentes van a cuarentena.
 - Preserva datos fuente, no deriva IDs del nombre y no procesa información real.
 - CI pendiente de confirmar.
+
+
+## CI aprobado — mapeo de referencias a TecnicoID — 2026-12-07
+- Run `47930111566` para commit `6f0a661ec23264450ed24ba221222b60dddbfa9e`: SUCCESS; `npm test` completado correctamente con los casos de mapeo.
