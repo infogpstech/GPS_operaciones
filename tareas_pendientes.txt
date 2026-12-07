@@ -5619,3 +5619,7 @@ GOS-DATA-169-R3/R4 — CONTINUIDAD (2026-12-07)
 - DATA-80 actualizada para esperar capacidad 0 cuando Tecnicos está vacío; el test de getUserSector no se alteró.
 - Backups: data169 capacity test 170b10abc0dceecdc289d0b8dd347726cbfba31e; DATA-80 test ee1ce0280cfdcdd66182adbdf26fddfe7ea4dcae.
 - Próximo: reejecutar CI y revisar todos los fallos restantes.
+
+
+- Añadido comentario de contrato en los dos puntos de capacidad del frontend (sin cambio funcional) para dejar explícito el comportamiento fail-closed y obtener una nueva validación de la ruta de CI que vigila main.js.
+- Backup main.js: 59d165ddfbf5bd5b1496b3ece912473d80c8f8a5.

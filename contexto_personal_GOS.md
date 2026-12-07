@@ -1669,3 +1669,8 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Se corrigieron cuatro aserciones VM/Node y la expectativa obsoleta de DATA-80 (capacidad vacía 4→0).
 - Backups completos guardados como Git blobs y documentados en checkpoint.
 - No se tocó producción; reejecución CI pendiente.
+
+
+## Capacidad dinámica — 2026-12-07
+- Se dejó comentario explícito en los dos consumidores maxTechCount=0 para documentar el contrato fail-closed; no cambia comportamiento.
+- Backup previo main.js: 59d165ddfbf5bd5b1496b3ece912473d80c8f8a5.

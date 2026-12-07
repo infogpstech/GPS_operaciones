@@ -4343,3 +4343,8 @@ CORRECCIÓN DE PRUEBAS R5 TRAS CI (2026-12-07)
 - Se corrigieron aserciones cross-realm del test nuevo y expectativa histórica count=4 de DATA-80 a count=0.
 - El test de sector predeterminado en DATA-80 se dejó intacto porque corresponde a otro hallazgo de D25, fuera del cambio de capacidad.
 - Sin cambios en producción.
+
+
+## Trazabilidad de capacidad — comentario explícito (2026-12-07)
+- Se añadió únicamente un comentario junto a ambos inicializadores maxTechCount=0 para documentar que el frontend falla de forma cerrada y no inventa cupos.
+- No se cambió lógica ni se amplió alcance. Backup previo main.js en checkpoint.

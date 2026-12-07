@@ -1814,7 +1814,7 @@ function renderOrderForm(container) {
             if (ordersRes.status === 'success') {
                 const orders = ordersRes.data;
                 const sector = AppState.user?.Sector || ''; // Sin sector efectivo no se debe asignar capacidad a otra división.
-                let maxTechCount = 0;
+                let maxTechCount = 0; // Fail closed: sin técnicos confirmados no se inventan cupos.
                 const techCountRes = await routeAction('GOS_CORE', 'getDivisionTechniciansCount', { sector });
                 if (techCountRes.status === 'success' && Number.isFinite(techCountRes.count)) {
                     maxTechCount = techCountRes.count;
@@ -2786,7 +2786,7 @@ function renderOrderForm(container) {
                 const priorityLower = (payload.prioridad || '').toLowerCase().trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
                 if (isRegular) {
-                    let maxTechCount = 0;
+                    let maxTechCount = 0; // Fail closed: sin técnicos confirmados no se inventan cupos.
                     try {
                         const techCountRes = await routeAction('GOS_CORE', 'getDivisionTechniciansCount', {
                             sector: payload.sector,

@@ -2747,3 +2747,10 @@ H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas
   - tests/gos/data80-read-handlers-create-sheets-defaults-runtime.test.js: blob ee1ce0280cfdcdd66182adbdf26fddfe7ea4dcae.
 - Corrección: cuatro deepStrictEqual sustituidos por comparaciones explícitas status/count; DATA-80 ahora espera count=0 para Tecnicos vacío y conserva su comprobación independiente de getUserSector.
 - No se modificó código de producción. Reejecución de GOS static audit pendiente.
+
+
+## Ajuste final de trazabilidad de capacidad — 2026-12-07
+- HEAD previo: 27ffcd3143edb48778106f549da1d83e5a99e4fc.
+- Se añadió comentario de contrato en los dos consumidores de maxTechCount: fail closed y no inventar cupos sin técnicos confirmados. Sin cambio funcional.
+- Backup previo main.js: 59d165ddfbf5bd5b1496b3ece912473d80c8f8a5.
+- El último commit de corrección de tests aún no muestra ejecución de GOS static audit; se espera nueva ejecución con el cambio en main.js.

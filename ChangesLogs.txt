@@ -1543,3 +1543,7 @@ El usuario aclaró que Users externo no debe utilizarse, que GOS debe tener sus 
 ## 2026-12-07 — corrección de tests DATA-169
 - Normalizadas aserciones cross-realm y expectativa DATA-80 para capacidad cero.
 - No hubo cambios de producción. CI de confirmación pendiente.
+
+
+## 2026-12-07 — documentación inline de capacidad
+- Comentario agregado a los dos consumidores de maxTechCount para documentar fail-closed. Sin cambio funcional.
