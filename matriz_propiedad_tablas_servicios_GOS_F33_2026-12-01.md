@@ -32,7 +32,7 @@ Cada tabla/entidad tendrá un solo servicio escritor. Los demás servicios solo 
 | Configuracion | GOS-Admin (solo configuración global compartida) | Todos los servicios | Configuración operativa se actualiza por comandos de Admin; no usarla como contador compartido |
 | Ordenes | GOS-Orders | Scheduler, Dispatch, Reception, Reports, Portal | Orders es único escritor de OI, estados y reservas heredadas durante migración |
 | Historial_Estados | GOS-Orders | Reports, Reception, Admin | Orders escribe eventos de estado con ID e idempotencia |
-| Tecnicos | GOS-Dispatch | Scheduler, Orders, Admin, Reports | Dispatch es único escritor de perfil operativo/ubicación; Admin administra cuentas/roles por separado |
+| Tecnicos | GOS-Admin | GOS-Dispatch, Scheduler, Orders, Reports | Admin es único escritor del perfil de identidad (TecnicoID, UsuarioID, Nombre, SectorBaseID, Estado); Dispatch consume IDs estables y no escribe esta entidad |
 | Estadisticas | GOS-Reports | Admin, Dashboard | Reports escribe agregados |
 | Ordenes_Archivo | GOS-Orders | Reports, Admin | Orders archiva y verifica; no borrar origen hasta comprobar copia |
 | Notificaciones | GOS-Admin como propietario del registro/entrega | Todos los dominios | Otros servicios solicitan creación/deduplicación a Admin |
@@ -51,6 +51,7 @@ Las siguientes entidades no aparecen en el inventario de 28 y deberán incorpora
 | Archivos | GOS-Files | ID, entidad/registro propietario, tipo, referencia Drive, MIME, tamaño, hash, fecha, actor y estado |
 | Reservas | GOS-Scheduler | ID, fecha/turno/sector, usuario solicitante, estado, expiración e idempotency key; evita usar Ordenes como lock temporal |
 | Eventos de recepción/checklist | GOS-Reception, si se requiere separar el contenido de OT | ID, OT_ID, versión checklist, estado, actor, fecha y evidencia; OT sigue siendo propiedad de Orders |
+| Tecnicos_Ubicacion | GOS-Dispatch (propuesto; aprobación pendiente) | Ubicación contextual/telemetría por TecnicoID (Lat, Lng, UltimaAct); no replica nombre, rol, sector base ni credenciales |
 
 Las secuencias de IDs deben generarse dentro del servicio propietario, usando un mecanismo local a su deployment (por ejemplo PropertiesService + ScriptLock del mismo proyecto) y comprobación de colisión. No usar una tabla global de contadores escrita por ocho deployments.
 
@@ -102,7 +103,7 @@ Las secuencias de IDs deben generarse dentro del servicio propietario, usando un
 
 ## 8. Dictamen
 
-Esta matriz establece una propuesta de propietario único para las 28 tablas actuales y cuatro entidades nuevas candidatas. No significa que los ocho servicios existan ni que los contratos estén aprobados/implementados. Gate 0/F-33 sigue bloqueado hasta completar esquema, ownership, pruebas mock, Code Review y comparación con respaldos.
+Esta matriz establece una propuesta de propietario único para las 28 tablas actuales y cinco entidades nuevas candidatas (Tecnicos_Ubicacion queda sujeta a aprobación). No significa que los ocho servicios existan ni que los contratos estén aprobados/implementados. Gate 0/F-33 sigue bloqueado hasta completar esquema, ownership, pruebas mock, Code Review y comparación con respaldos.
 
 
 ---
@@ -119,3 +120,7 @@ Esta matriz establece una propuesta de propietario único para las 28 tablas act
 
 ## Addendum normativo DATA-135 — propiedad de identidad y credenciales (2026-12-02)
 Roles, Permisos, Sectores y Usuarios_Sectores son datos de GOS-Admin consumidos por el frontend. Credenciales pertenece a GOS-Auth y guarda únicamente hash sencillo y metadatos mínimos; no hay entidad Sesiones, tokens, claims, salt obligatorio ni KDF costosa. Los servidores no leen roles/sectores para autorizar cada petición. H-101 (DATA-97) sigue bloqueando migración desde Users externo. H-102-SEC identifica legado de roles en servidor; H-102/GOS-RV-080 es consulta vehicular.
+
+
+## Addendum DATA-169-R2 — propiedad de Tecnicos (2026-12-07)
+La directiva D26 de Instrucciones.md asigna Usuarios, Tecnicos, Roles, Permisos UI, Sectores y asignaciones temporales a GOS-Admin. La fila histórica que asignaba Tecnicos a GOS-Dispatch queda supersedida. GOS-Dispatch consume TecnicoID/SectorID y no escribe el perfil de identidad. La hoja legacy mezcla ID/Nombre con Lat/Lng/UltimaAct; se propone separar estos últimos campos en Tecnicos_Ubicacion bajo GOS-Dispatch, pendiente de aprobación de esa nueva entidad antes de DATA-170. No se aprueba doble escritura ni se crea tabla/endpoints en esta etapa.

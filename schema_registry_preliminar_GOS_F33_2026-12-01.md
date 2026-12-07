@@ -18,13 +18,13 @@
 | RecepcionVehiculos | GOS-Reception | ID, OrdenID, Tecnico, FechaHora, Sector, ClienteInfo, VehiculoInfo, Fotos, Danos, CalidadCheck | PK ID; FK candidata OrdenID→Ordenes.ID | 10 columnas; ClienteInfo/VehiculoInfo/fotos/daños sensibles. No contiene OT_ID. |
 | Historial_Estados | GOS-Orders | Fecha, Hora, OrdenID, Estado Anterior, Estado Nuevo, Usuario, Observaciones | FK candidata OrdenID→Ordenes.ID; sin PK observado | 7 columnas; falta ID de evento/idempotency key. |
 | Historial_Viajes_Especiales | GOS-Dispatch | ID, Fecha, Técnico, Tipo Viaje, Destino, OrdenID | PK candidata ID; FK OrdenID→Ordenes.ID según evento | Destino/técnico son datos operativos. |
-| Tecnicos | GOS-Dispatch | ID, Nombre, Lat, Lng, UltimaAct, Sector | PK candidata ID; Sector→Sectores.Nombre textual | Ubicación/timestamp sensibles; FK no aplicada. |
-| Usuarios_Sectores | GOS-Admin | Usuario, Sector, Estado | Sin PK; candidatos Usuario→Users.username y Sector→Sectores.Nombre | Identidad textual; IDs estables/cardinalidad no definidos. |
+| Tecnicos | GOS-Admin | ID, Nombre, Lat, Lng, UltimaAct, Sector (headers legacy observados) | PK legacy candidata ID; objetivo lógico: TecnicoID PK, UsuarioID UNIQUE/FK→Usuarios.UsuarioID, SectorBaseID FK→Sectores.SectorID | Owner objetivo GOS-Admin según D26. La hoja actual mezcla identidad y ubicación; Lat/Lng/UltimaAct son campos legacy operativos pendientes de separación. No implica doble writer ni migración aprobada. |
+| Usuarios_Sectores | GOS-Admin | Usuario, Sector, Estado (headers legacy observados) | Objetivo: ID PK, UsuarioID FK→Usuarios.UsuarioID, SectorID FK→Sectores.SectorID | No depender de Users externo ni de nombres visibles; cardinalidad/uso pendiente de reconciliar con D25/D26. |
 | Users (hoja GPSPEDIA externa) | GPSpedia (externo; no owner GOS) | A: ID, B: username, C: password hash, D: privilegios, E: teléfono, F: correo, G: nombre completo, H: vacío/desconocido | A data.length-derived; B username | Recurso externo; GOS core actualmente lee/escribe mediante handlers de usuarios (H-101), en contradicción con README.MD/Instrucciones.md. No autorizado como dependencia GOS. |
 | Configuracion | GOS-Admin | Categoría, Clave, Valor, Estado | Sin PK; Clave candidata única | Mezcla parámetros y contadores; valor depende de clave. |
 | Sectores | GOS-Admin | ID, Nombre, Estado | PK candidata ID; Nombre candidata única | Seeds demostrativos; no aplicar en producción. |
 | Roles | GOS-Admin | ID, Nombre, Nivel, Estado | PK candidata ID; Nombre candidata única | Catálogo funcional de interfaz; no autorización backend. |
-| Permisos | GOS-Admin | ID, Rol, Módulo, Acción, Estado | PK candidata ID; Rol→Roles.Nombre | Permisos de UI; alcance/campos pendientes. |
+| Permisos | GOS-Admin | ID, Rol, Módulo, Acción, Estado (headers legacy observados) | PK candidata PermissionID; RoleID FK→Roles.RoleID; UNIQUE(RoleID, Modulo, Accion) candidata | Permisos de UI; no autorización backend. Migrar referencia textual Rol a RoleID. |
 | Estados | GOS-Admin | ID, Nombre, Color, Estado | PK candidata ID; Nombre candidata única | FSM/transiciones no aprobadas. |
 | Prioridades | GOS-Admin | ID, Nombre, Color, Estado | PK candidata ID; Nombre candidata única | Seed/unicidad pendientes. |
 | TiposTrabajo | GOS-Admin | ID, Nombre, Duración (min), Estado | PK candidata ID; Nombre candidata única | Reglas por tipo pendientes. |
@@ -120,30 +120,30 @@ La decisión D25 queda resuelta: no se manejarán varios sectores activos simult
 - **Usuarios:** incorpora/referencia SectorBaseID (FK a Sectores) como asignación habitual del usuario. Owner GOS-Admin.
 - **Asignaciones_Temporales_Sector:** tabla nueva propiedad de GOS-Admin:
   - AsignacionTemporalID PK estable.
-  - UsuarioID FK a Usuarios.
+  - TecnicoID FK a Tecnicos (D25/D26; no UsuarioID).
   - SectorDestinoID FK a Sectores.
   - FechaInicio, FechaFin (intervalo inclusivo en zona horaria operativa GOS).
   - Estado (Programada, Activa, Finalizada, Cancelada).
   - Motivo obligatorio.
   - FechaCierre y MotivoCierre para terminación anticipada.
   - CreatedAt, UpdatedAt.
-- El sector efectivo es el destino de la asignación temporal vigente; si no existe, es SectorBaseID.
+- El sector efectivo del técnico es el destino de la asignación temporal vigente; si no existe, es Tecnicos.SectorBaseID.
 - Se conserva historial de asignaciones finalizadas/canceladas. Se permiten asignaciones futuras no superpuestas.
-- No se permiten intervalos superpuestos para el mismo usuario ni dos asignaciones temporales efectivas simultáneas.
+- No se permiten intervalos superpuestos para el mismo TecnicoID ni dos asignaciones temporales efectivas simultáneas.
 - El Sector del DTO frontend sigue siendo el sector efectivo para compatibilidad; agregar SectorBase, AsignacionTemporal y vigencia como campos complementarios.
 - No se permite fallback automático a San Pedro Sula ni a Tecnicos cuando falte SectorBaseID o la relación temporal esté ambigua.
 
-**Restricción pendiente de formalización técnica:** prevenir solapamiento de intervalos por UsuarioID, normalizar fecha/hora y zona horaria, y definir la transición Programada→Activa→Finalizada sin depender de procesos de despliegue no aprobados. La regla funcional sí está aprobada; SchemaRegistry sigue borrador hasta DATA-170 y revisión.
+**Restricción pendiente de formalización técnica:** prevenir solapamiento de intervalos por TecnicoID, normalizar fecha/hora y zona horaria, y definir la transición Programada→Activa→Finalizada sin depender de procesos de despliegue no aprobados. La regla funcional sí está aprobada; SchemaRegistry sigue borrador hasta DATA-170 y revisión.
 
 
 ### Contrato de vigencia y validación de asignaciones temporales
 
-- La vigencia efectiva se calcula por fecha en lectura; no requiere trigger/batch para restaurar el sector base.
+- La vigencia efectiva del técnico se calcula por fecha en lectura; no requiere trigger/batch para restaurar el sector base.
 - Inicio y fin se almacenan como fecha ISO inclusiva. La zona horaria se toma de configuración única de GOS; su valor concreto se confirma al cerrar DATA-170.
-- Se rechazan intervalos que se solapen para un mismo UsuarioID. Condición de solapamiento: InicioA <= FinB && InicioB <= FinA. Fechas contiguas sin día compartido son válidas.
+- Se rechazan intervalos que se solapen para un mismo TecnicoID. Condición de solapamiento: InicioA <= FinB && InicioB <= FinA. Fechas contiguas sin día compartido son válidas.
 - Un registro cancelado/cerrado anticipadamente deja de ser efectivo; se conserva como historial.
-- Si hay múltiples asignaciones efectivas, usuario sin sector base o destino inválido, el servicio devuelve conflicto/error explícito; nunca selecciona la primera fila ni usa fallback.
-- El DTO de usuario conserva Sector (efectivo) y agrega SectorBase, EsAsignacionTemporal, SectorTemporal, FechaInicioTemporal, FechaFinTemporal y EstadoAsignacionTemporal.
+- Si hay múltiples asignaciones efectivas, técnico sin SectorBaseID o destino inválido, el servicio devuelve conflicto/error explícito; nunca selecciona la primera fila ni usa fallback.
+- El DTO de técnico conserva Sector (efectivo) y agrega SectorBase, EsAsignacionTemporal, SectorTemporal, FechaInicioTemporal, FechaFinTemporal y EstadoAsignacionTemporal.
 - Pruebas contractuales sintéticas propuestas en auditoria_DATA169_identidad_nativa_GOS_2026-12-03.md, sección 9. Aún no ejecutadas.
 
 
@@ -156,10 +156,10 @@ La decisión D25 queda resuelta: no se manejarán varios sectores activos simult
 - Los metadatos geográficos no son obligatorios: una división sin coordenadas puede operar y no se debe centrar el mapa en otra división por fallback.
 
 ### Técnicos
-- Entidad de perfil operativo Tecnicos con TecnicoID estable, Nombre visible, Estado, SectorBaseID FK y atributos operativos existentes que se confirmen necesarios.
-- UsuarioID FK opcional/único es candidato, no aprobado: falta evidencia suficiente de que todo técnico deba tener una cuenta de usuario y que cada usuario técnico tenga exactamente un perfil operativo.
+- Entidad de perfil de identidad Tecnicos bajo GOS-Admin con TecnicoID estable, UsuarioID NOT NULL + UNIQUE FK a Usuarios, Nombre visible, Estado y SectorBaseID FK. La ubicación/telemetría legacy (Lat, Lng, UltimaAct) se mezcla hoy en la hoja; se propone entidad candidata Tecnicos_Ubicacion bajo GOS-Dispatch, pendiente de aprobación, sin doble writer.
+- D26 aprobada: Tecnicos.UsuarioID es NOT NULL + UNIQUE y FK a Usuarios.UsuarioID; relación obligatoria 1:1 con cuenta GOS.
 - Referencias desde órdenes, indisponibilidad, firmas e historial deben migrar progresivamente a TecnicoID; etiquetas de nombre son proyecciones de lectura, no claves.
-- Asignaciones temporales D25 deben apuntar a una identidad estable única. DATA-169-R2 debe resolver si UsuarioID y TecnicoID se enlazan 1:1 o si la asignación referencia TecnicoID directamente; no duplicar asignaciones paralelas.
+- D25/D26 resueltas: Asignaciones_Temporales_Sector referencia TecnicoID directamente; no usar UsuarioID como sujeto ni duplicar asignaciones paralelas.
 
 ### Usuarios y roles
 - Usuarios.UsuarioID PK; RoleID FK escalar único por usuario (N usuarios : 1 rol), cardinalidad aprobada por D27; no existe relación Usuario_Roles.
@@ -170,7 +170,7 @@ La decisión D25 queda resuelta: no se manejarán varios sectores activos simult
 
 ### Asignación temporal D25
 - Mantener SectorBaseID en la identidad operativa del técnico y una sola fuente de verdad de asignación temporal.
-- Contrato de intervalo, motivo, cierre anticipado, no solapamiento y resolución dinámica ya documentado. Pendiente decidir la FK canónica UsuarioID/TecnicoID con evidencia.
+- Contrato de intervalo, motivo, cierre anticipado, no solapamiento y resolución dinámica ya documentado. FK canónica aprobada por D25/D26: TecnicoID.
 
 ### Restricciones comunes candidatas
 - IDs opacos generados por el owner; no data.length, número de fila ni concatenación de nombres.
@@ -213,7 +213,7 @@ Entidad nueva propuesta, fuera del inventario actual de 28 tablas:
 - Owner GOS-Admin. No se implementa lógica en GOS-CORE monolítico.
 
 ### GOS-Auth — Credenciales
-- CredencialID: PK estable.
+- CredentialID: PK estable.
 - UsuarioID: NOT NULL, UNIQUE, FK lógica a Usuarios.UsuarioID; owner de credenciales GOS-Auth.
 - Campos de secreto/hash y metadatos conforme a política normativa vigente; nunca proyectarlos al frontend ni a GOS-Admin.
 - GOS-Auth no administra perfil, rol, técnico ni sector.
@@ -236,3 +236,9 @@ Entidad nueva propuesta, fuera del inventario actual de 28 tablas:
 ## DATA-169-R2 — decisión aprobada D27 (2026-12-07)
 
 Usuarios.RoleID es un único campo escalar FK a Roles.RoleID; no existe tabla Usuario_Roles ni arreglo de roles. Puede estar nulo solo durante PROVISIONING; una cuenta ACTIVE debe tener exactamente uno. GOS-Admin asigna el rol. El backend lo incluye en el DTO y no revalida rol/permisos por llamada. El frontend consume RoleID y permisos UI configurables. Evitar lecturas repetidas y roundtrips de autorización. D27 resuelve la cardinalidad conceptual; SchemaRegistry sigue siendo borrador hasta cierre DATA-169 y aprobación DATA-170/F-33.
+
+
+## Reconciliación D25/D26 de Tecnicos y asignaciones (2026-12-07)
+- Owner objetivo de Tecnicos: GOS-Admin, conforme a Instrucciones.md D26. El row legacy actual mezcla identidad y ubicación; no autoriza escritura directa de GOS-Dispatch.
+- Asignaciones_Temporales_Sector usa TecnicoID como FK/sujeto y para anti-solapamiento. Toda mención antigua a UsuarioID en secciones anteriores queda supersedida por esta regla.
+- Se propone Tecnicos_Ubicacion bajo GOS-Dispatch para Lat/Lng/UltimaAct; permanece entidad candidata y ownership adicional pendiente de aprobación. No crearla ni mover columnas en esta etapa.

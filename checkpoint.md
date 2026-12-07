@@ -3093,3 +3093,10 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - H-R2-08: se encontraron referencias D25 antiguas en SchemaRegistry que usan UsuarioID; la regla aprobada exige TecnicoID como sujeto/FK/anti-solape.
 - Resolución propuesta: Tecnicos identidad/perfil bajo Admin. Separar telemetría de ubicación legacy en entidad candidata Tecnicos_Ubicacion bajo Dispatch, pendiente aprobación antes de DATA-170. No hay doble writer, no crear tabla/endpoint todavía.
 - Siguiente: reconciliar matriz F-33, SchemaRegistry y arquitectura; corregir D25 a TecnicoID; actualizar estado de hallazgos y pedir aprobación solo para la entidad/ownership adicional propuesta. DATA-169-R2 permanece abierta hasta esta reconciliación.
+
+
+## Conciliación matriz F-33 / SchemaRegistry — ownership Tecnicos y D25 (2026-12-07)
+- matriz_propiedad_tablas_servicios_GOS_F33_2026-12-01.md: Tecnicos pasa a GOS-Admin por mandato explícito Instrucciones.md D26. GOS-Dispatch queda consumidor; no escribe perfil.
+- schema_registry_preliminar_GOS_F33_2026-12-01.md: fila Tecnicos corregida a owner objetivo Admin; D25 reescrita a TecnicoID en sujeto/FK/anti-solape; Permisos usa RoleID y Credenciales usa CredentialID PK/UsuarioID UNIQUE.
+- Se propone Tecnicos_Ubicacion para separar Lat/Lng/UltimaAct bajo GOS-Dispatch, pero la nueva entidad y ownership quedan pendientes de aprobación. No hay doble writer ni implementación física.
+- Pendiente: actualizar arquitectura_servicios_GOS.md y modelo R2 con el reparto; revisar toda referencia residual UsuarioID en D25; luego consolidar hallazgos y registrar decisión pendiente de ubicación.
