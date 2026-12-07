@@ -2994,3 +2994,12 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - CI run `47934062577` sobre `5ba5808f664184266012d78a85d13a86687e0fb2`: SUCCESS; `npm test` 311/311 PASS, 0 FAIL.
 - El harness sigue siendo contrato sintético, no implementación conectada a runtime. No modificar main.js/gos-core.js ni crear endpoints hasta completar DATA-169, DATA-170, F-33 y Gate 0 según la norma.
 - Próximo R2: terminar conciliación final de ownership/contratos Admin-Auth, claves y restricciones conceptuales; revisión cruzada con matriz de propiedad y SchemaRegistry antes de declarar R2 cerrada.
+
+
+## DATA-169-R2 — auditoría focalizada y plan Admin/Auth (2026-12-07)
+- HEAD verificado: d608e28cbb7eec27377e080d40fdb5b25244692d; rama v1_work. main: 203f3c36b7ca41bdbab8b9001a2e2905a8ef7a40, sin cambios. HEAD coincide con checkpoint previo.
+- README real: README.MD; README.md no existe. Se usa el nombre real.
+- Auditoría focalizada completada: auditoria_focalizada_DATA169_R2_2026-12-07.md; hallazgos H-R2-01..06. D27 sigue resuelta.
+- Plan por fases preparado: plan_implementacion_DATA169_R2_Admin_Auth_2026-12-07.md. Siguiente: implementar Fases 1 y 2 en harness sintético, nunca runtime.
+- Respaldos previos (blob SHA): checkpoint.md 31dd842822618dffdd028c9e7ac65434550382ba. Los nuevos expedientes son archivos nuevos; no reemplazan historial.
+- Sin cambios productivos, endpoints, Apps Script, SchemaRegistry físico ni datos reales. CI documental pendiente.
