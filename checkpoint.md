@@ -2844,3 +2844,11 @@ H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas
 - Pruebas: el harness contiene 9 casos Node.js. Ejecución en CI todavía pendiente de confirmación; no declarar PASS hasta recibir resultado.
 - Siguiente paso inmediato: verificar workflow del HEAD, ejecutar/recoger `npm test`, corregir cualquier fallo y continuar con el siguiente bloque implementable permitido por Gate 0/F-33.
 - DATA-169 permanece abierto; DATA-170/171 no se habilitan. No modificar `main`.
+
+
+## Ajuste de idempotencia DATA-169 — 2026-12-07
+- Commit: `7c915bb20e33566d9552db22839628b59c230423`.
+- Se incluyó el RoleID resuelto desde el catálogo dentro de la huella de la operación idempotente. Reutilizar la misma clave cambiando RoleID ahora debe rechazarse, evitando activar un rol distinto bajo una solicitud previa.
+- Se añadió el caso sintético correspondiente; el harness queda con 10 pruebas.
+- El workflow `GOS static audit` está configurado para ejecutar `npm test` cuando cambia `tests/gos/**`. Resultado de CI pendiente de consultar.
+- Este commit de checkpoint registra el ajuste y el commit previo.
