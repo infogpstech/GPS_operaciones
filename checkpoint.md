@@ -2962,3 +2962,10 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - Code Review identificó error de precedencia en la condición de integridad: `!roleId === tecnicoRoleId` no equivale a `roleId !== tecnicoRoleId`; provocó que dos pruebas no detectaran roles distintos/arreglos.
 - Corrección aplicada en commit `5aaf6edee98d9a8f20e689cab266663d9ffd54c7`: comparación escalar estricta `roleId !== tecnicoRoleId`.
 - La primera versión y el fallo quedan registrados; no se marca aprobado hasta CI posterior.
+
+
+## D27 — segunda corrección del contrato y CI pendiente (2026-12-07)
+- Run `47933304918`: 304/305 PASS; quedó una sola falla de aserción por typo en el nombre del error esperado, no por lógica del contrato.
+- Se corrigió la expectativa de prueba para coincidir exactamente con `TECHNICIAN_ACCOUNT_MISSING_TECHNICO_ROLE`.
+- Commit correctivo: `c42d68d160898507c72c77ad69d0afe8a2d3581c`.
+- El próximo GOS static audit debe confirmar el resultado final; no se marca D27 como CI aprobado hasta entonces.
