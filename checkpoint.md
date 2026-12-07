@@ -3003,3 +3003,10 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - Plan por fases preparado: plan_implementacion_DATA169_R2_Admin_Auth_2026-12-07.md. Siguiente: implementar Fases 1 y 2 en harness sintético, nunca runtime.
 - Respaldos previos (blob SHA): checkpoint.md 31dd842822618dffdd028c9e7ac65434550382ba. Los nuevos expedientes son archivos nuevos; no reemplazan historial.
 - Sin cambios productivos, endpoints, Apps Script, SchemaRegistry físico ni datos reales. CI documental pendiente.
+
+
+## Registro normativo y auditoría — DATA-169-R2 (2026-12-07)
+- Solicitud del usuario registrada literalmente en Instrucciones.txt.
+- Auditoria.txt actualizada con hallazgos H-R2-01..06 y referencia al expediente focalizado.
+- Trabajo actual: iniciar implementación controlada Fases 1 y 2 del plan, solo harness sintético.
+- Pendiente: actualizar tareas, changelog, modelo R2, plan general y contexto personal; implementar RoleID activo e invariantes Admin/Auth; ejecutar CI, comparar backups y Code Review.
