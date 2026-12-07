@@ -168,3 +168,13 @@ Se añadió `tests/gos/data169-technician-reference-mapping.test.js` como utilid
 - Duplicados de catálogo que apuntan al mismo TecnicoID no generan ambigüedad artificial.
 
 No ejecuta migración ni lee datos reales; la salida de cuarentena requiere resolución explícita antes de cualquier cutover.
+
+
+## DATA-169 — preflight de migración de referencias a TecnicoID (2026-12-07)
+- Auditoría del alcance: el mapeador previo resolvía nombres únicos y enviaba nombres ambiguos/ausentes a cuarentena, pero no detectaba referencias fuente duplicadas ni identificadores de referencia vacíos antes de generar un plan.
+- Implementación limitada al harness sintético: `buildTechnicianMigrationPreview` genera una vista previa determinista, marca `DRY_RUN`, informa cero escrituras, preserva los registros fuente y pone en cuarentena IDs de referencia duplicados o ausentes.
+- Admite nombres de campos configurables para adaptar la previsualización a diferentes tablas sin modificar la fuente original.
+- No realiza migración, escritura, acceso a Apps Script, hojas reales ni GPSpedia. No modifica runtime productivo.
+- Backup previo del archivo de pruebas: blob `40de2c3532f66ce4f75f152c44ed2ecf263b86ee`.
+- Pruebas nuevas: IDs duplicados, ID ausente, campos personalizados y no mutación de datos. CI pendiente.
+- DATA-169-R2 continúa abierto por cardinalidad de roles y conciliación de contratos/ownership; DATA-170, Gate 0, F-33 y Beta siguen bloqueados.

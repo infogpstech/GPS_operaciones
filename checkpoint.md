@@ -2898,3 +2898,14 @@ H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas
 - CI run `47930111566`: SUCCESS; `npm test` completado.
 - Modelo R2 actualizado en `2fb7eefb4ad6170d1fc304243e019f733936db3f`; tareas actualizadas en `5951771387038f634a0cda7eb245655d94084b9c`; este commit registra el CI y los commits anteriores.
 - No se ejecutó migración real ni se accedió a datos personales.
+
+
+## Implementación preflight DATA-169 — 2026-12-07
+- HEAD verificado al iniciar: `f52f3e5639ba9114422728ea050fa161c53be9a1`; rama `v1_work`. `main` verificada en `203f3c36b7ca41bdbab8b9001a2e2905a8ef7a40`; no se modifica.
+- Checkpoint anterior contrastado: mapeo de referencias históricas a TecnicoID y CI run `47930111566` SUCCESS.
+- Backup antes de editar `tests/gos/data169-technician-reference-mapping.test.js`: blob `40de2c3532f66ce4f75f152c44ed2ecf263b86ee`.
+- Implementado `buildTechnicianMigrationPreview`: preflight DRY_RUN determinista; referencias sin ID o con ID duplicado quedan en cuarentena; admite campos configurables; no escribe ni muta arrays fuente.
+- Añadidas cuatro pruebas sintéticas. CI y Code Review de la nueva implementación pendientes de resultado.
+- Archivos documentales actualizados: tareas, auditoría, changelog, contexto personal y modelo lógico. Sin cambios de runtime, endpoints, Apps Script ni datos reales.
+- Siguiente paso: recoger CI, revisar diff completo y corregir si procede; después continuar cierre DATA-169-R2, especialmente evidencia de cardinalidad de roles y conciliación de contratos Admin/Auth.
+- Este checkpoint forma parte del commit que contiene la implementación; SHA verificable como HEAD de `v1_work` tras publicarse.
