@@ -67,12 +67,17 @@ function assertSingleRolePerAccount(admin) {
 function assertAdminAuthIntegrity(admin, auth) {
   assertSingleRolePerAccount(admin);
   const seenCredentialUsers = new Set();
+  const seenCredentialIds = new Set();
   for (const credential of auth.credentials.values()) {
+    if (typeof credential.credentialId !== 'string' || !credential.credentialId.trim()) throw new Error('CREDENTIAL_ID_REQUIRED');
+    if (seenCredentialIds.has(credential.credentialId)) throw new Error('CREDENTIAL_ID_DUPLICATE');
+    seenCredentialIds.add(credential.credentialId);
     if (!admin.users.has(credential.usuarioId)) throw new Error('CREDENTIAL_WITHOUT_ACCOUNT');
     if (seenCredentialUsers.has(credential.usuarioId)) throw new Error('MULTIPLE_CREDENTIALS_FOR_ACCOUNT');
     seenCredentialUsers.add(credential.usuarioId);
   }
   for (const user of admin.users.values()) {
+    if (user.roleId != null && !admin.roles.has(user.roleId)) throw new Error('USER_ROLE_REFERENCE_MISSING');
     const credential = [...auth.credentials.values()].find(item => item.usuarioId === user.usuarioId);
     if (user.status === 'ACTIVE' && !credential) throw new Error('ACTIVE_ACCOUNT_REQUIRES_CREDENTIAL');
     if (user.status === 'ACTIVE' && credential.status !== 'ACTIVE') throw new Error('ACTIVE_ACCOUNT_REQUIRES_ACTIVE_CREDENTIAL');
@@ -192,6 +197,7 @@ function createProvisioningFixture(options = {}) {
         throw new Error('AUTH_CREDENTIAL_WRITE_FAILED');
       }
       this.credentials.set(command.usuarioId, {
+        credentialId: `CRD-${this.credentials.size + 1}`,
         usuarioId: command.usuarioId,
         passwordDigest: `synthetic:${command.password}`,
         status: 'ACTIVE'
@@ -561,7 +567,7 @@ test('DATA-169 R2: ACTIVE accounts require an active credential; PROVISIONING ma
 test('DATA-169 R2: rejects credentials whose UsuarioID has no Admin account', () => {
   const fixture = createProvisioningFixture();
   fixture.auth.credentials.set('USR-MISSING', {
-    usuarioId: 'USR-MISSING', passwordDigest: 'synthetic:digest', status: 'ACTIVE'
+    credentialId: 'CRD-ORPHAN', usuarioId: 'USR-MISSING', passwordDigest: 'synthetic:digest', status: 'ACTIVE'
   });
   assert.throws(() => assertAdminAuthIntegrity(fixture.admin, fixture.auth), /CREDENTIAL_WITHOUT_ACCOUNT/);
 });
@@ -571,7 +577,7 @@ test('DATA-169 R2: CredentialID is independent from UsuarioID', () => {
   fixture.admin.users.set('USR-1', {
     usuarioId: 'USR-1', username: 'user', status: 'PROVISIONING', roleId: null
   });
-  fixture.auth.credentials.set('CRED-1', {
+  fixture.auth.credentials.set('USR-1', {
     credentialId: 'CRED-1', usuarioId: 'USR-1', passwordDigest: 'synthetic:digest', status: 'ACTIVE'
   });
   assert.equal(assertAdminAuthIntegrity(fixture.admin, fixture.auth), true);
@@ -582,20 +588,94 @@ test('DATA-169 R2: rejects multiple credentials associated with one UsuarioID', 
   fixture.admin.users.set('USR-1', {
     usuarioId: 'USR-1', username: 'user', status: 'PROVISIONING', roleId: null
   });
-  fixture.auth.credentials.set('CRED-1', { usuarioId: 'USR-1', passwordDigest: 'synthetic:one', status: 'ACTIVE' });
-  fixture.auth.credentials.set('CRED-2', { usuarioId: 'USR-1', passwordDigest: 'synthetic:two', status: 'ACTIVE' });
+  fixture.auth.credentials.set('USR-1', { credentialId: 'CRED-1', usuarioId: 'USR-1', passwordDigest: 'synthetic:one', status: 'ACTIVE' });
+  fixture.auth.credentials.set('USR-1-DUP', { credentialId: 'CRED-2', usuarioId: 'USR-1', passwordDigest: 'synthetic:two', status: 'ACTIVE' });
   assert.throws(() => assertAdminAuthIntegrity(fixture.admin, fixture.auth), /MULTIPLE_CREDENTIALS_FOR_ACCOUNT/);
 });
 
 test('DATA-169 R2: ACTIVE account rejects an inactive credential', () => {
   const fixture = createProvisioningFixture();
   fixture.admin.users.set('USR-1', {
-    usuarioId: 'USR-1', username: 'user', status: 'ACTIVE', roleId: 'ROLE-OTHER'
+    usuarioId: 'USR-1', username: 'user', status: 'ACTIVE', roleId: 'ROLE-TECNICO'
   });
   fixture.auth.credentials.set('USR-1', {
-    usuarioId: 'USR-1', passwordDigest: 'synthetic:digest', status: 'INACTIVE'
+    credentialId: 'CRD-1', usuarioId: 'USR-1', passwordDigest: 'synthetic:digest', status: 'INACTIVE'
   });
   assert.throws(() => assertAdminAuthIntegrity(fixture.admin, fixture.auth), /ACTIVE_ACCOUNT_REQUIRES_ACTIVE_CREDENTIAL/);
+});
+
+test('DATA-169 R2: custom RoleID is resolved from the configurable Admin catalog', async () => {
+  const customRoleId = 'ROLE-CUSTOM-OPS';
+  const fixture = createProvisioningFixture({
+    roles: [{ roleId: customRoleId, name: 'Operación de campo', status: 'ACTIVE' }]
+  });
+  const customRequest = {
+    ...request, requestId: 'REQ-CUSTOM-ROLE', technicianId: 'TEC-CUSTOM',
+    tecnicoRoleId: customRoleId
+  };
+  const result = await provisionTechnician(customRequest, 'synthetic-password', fixture.ports);
+  assert.equal(result.status, 'success');
+  assert.equal(fixture.admin.users.get('USR-1').roleId, customRoleId);
+});
+
+test('DATA-169 R2: Admin command allowlists exclude password and credential fields', async () => {
+  const fixture = createProvisioningFixture();
+  let prepareCommand;
+  let activateCommand;
+  const prepare = fixture.admin.prepareTechnician;
+  const activate = fixture.admin.activateTechnician;
+  fixture.admin.prepareTechnician = async function(command) {
+    prepareCommand = command;
+    return prepare.call(this, command);
+  };
+  fixture.admin.activateTechnician = async function(command) {
+    activateCommand = command;
+    return activate.call(this, command);
+  };
+  await provisionTechnician(request, 'synthetic-password', fixture.ports);
+  assert.deepEqual(Object.keys(prepareCommand).sort(), [
+    'baseSectorId', 'fullName', 'requestId', 'technicianId', 'tecnicoRoleId', 'username'
+  ]);
+  assert.deepEqual(Object.keys(activateCommand).sort(), [
+    'requestId', 'tecnicoId', 'tecnicoRoleId', 'usuarioId'
+  ]);
+  for (const command of [prepareCommand, activateCommand]) {
+    assert.equal(Object.hasOwn(command, 'password'), false);
+    assert.equal(Object.hasOwn(command, 'passwordHash'), false);
+    assert.equal(Object.hasOwn(command, 'passwordDigest'), false);
+  }
+});
+
+test('DATA-169 R2: account RoleID must reference a catalog entry', () => {
+  const fixture = createProvisioningFixture();
+  fixture.admin.users.set('USR-UNKNOWN-ROLE', {
+    usuarioId: 'USR-UNKNOWN-ROLE', username: 'unknown-role',
+    status: 'ACTIVE', roleId: 'ROLE-NOT-IN-CATALOG'
+  });
+  assert.throws(
+    () => assertAdminAuthIntegrity(fixture.admin, fixture.auth),
+    /USER_ROLE_REFERENCE_MISSING/
+  );
+});
+
+test('DATA-169 R2: CredentialID primary keys must be unique', () => {
+  const fixture = createProvisioningFixture();
+  fixture.admin.users.set('USR-1', {
+    usuarioId: 'USR-1', username: 'one', status: 'PROVISIONING', roleId: null
+  });
+  fixture.admin.users.set('USR-2', {
+    usuarioId: 'USR-2', username: 'two', status: 'PROVISIONING', roleId: null
+  });
+  fixture.auth.credentials.set('USR-1', {
+    credentialId: 'CRD-DUP', usuarioId: 'USR-1', passwordDigest: 'synthetic:one', status: 'ACTIVE'
+  });
+  fixture.auth.credentials.set('USR-2', {
+    credentialId: 'CRD-DUP', usuarioId: 'USR-2', passwordDigest: 'synthetic:two', status: 'ACTIVE'
+  });
+  assert.throws(
+    () => assertAdminAuthIntegrity(fixture.admin, fixture.auth),
+    /CREDENTIAL_ID_DUPLICATE/
+  );
 });
 
 test('DATA-169 R2: frontend RoleID projection never exposes credential material', async () => {

@@ -3062,3 +3062,10 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - CI run 47936688844 sobre commit f27b0db: FAILURE; un caso falló porque el mismo requestId se usó primero con RoleID desconocido y luego con otro RoleID, activando correctamente IDEMPOTENCY_KEY_REUSED.
 - La prueba separa los escenarios de RoleID desconocido e inactivo en fixtures independientes; no se debilita la protección de idempotencia.
 - Backup previo test: eb22abbdabd957e2c46b245c7e01af208eb6dd2f; backup checkpoint: 2af78b1736d675e74f6f76ea21a195e36ec1a72f. CI nuevo pendiente.
+
+
+## DATA-169-R2 — ampliación de constraints sintéticas y allowlists (2026-12-07)
+- CI run 47936788769, commit e5250a6: SUCCESS; 319/319 PASS, 0 FAIL, 0 skipped.
+- Ampliación adicional: RoleID configurable probado con un ID/nombre de catálogo distinto; FK lógica Usuarios.RoleID→Roles.RoleID comprobada en auditor de integridad; CredentialID independiente y único; allowlists exactas de comandos Admin y proyección frontend sin secretos.
+- Backup previo de test: 4bbecbd47f6a32b206a80423fe057aff7baebb25; backup previo checkpoint: 4d9c56a2aad502b1e06ebdc902ac5306ab1021ec.
+- CI de esta ampliación pendiente. Mantener R2 abierta hasta su resultado y Code Review.
