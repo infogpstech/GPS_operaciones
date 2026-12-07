@@ -75,7 +75,7 @@ Las secuencias de IDs deben generarse dentro del servicio propietario, usando un
 2. GOS-Scheduler debe dejar de representar reservas temporales como filas artificiales dentro de Ordenes; migrar a Reservas.
 3. GOS-Reports no escribe en tablas de Orders/Dispatch/Reception; conserva solo sus métricas y reportes.
 4. GOS-Files es propietario de binarios y metadatos de archivos; ningún otro dominio almacena Base64 en Sheets como persistencia normal.
-5. GOS-Auth es propietario de credenciales; GOS-Admin es propietario del perfil, rol, permiso y sector. La migración desde Users externo debe ser reversible y sin corte hasta probar cuentas.
+5. GOS-Auth es propietario de credenciales; GOS-Admin es propietario del perfil, rol, permiso, técnico y sector. No se migran ni consultan cuentas de Users externo; las cuentas GOS se crean nativamente.
 6. GOS-Admin es propietario de auditoría/logs/notificaciones centrales; las llamadas se pueden agrupar para evitar round-trips por evento. No se permite que ocho deployments escriban directamente la misma tabla central.
 7. Configuracion queda limitada a parámetros globales administrados por Admin. Las secuencias y parámetros altamente específicos deben vivir bajo el servicio propietario, no en un contador compartido.
 8. Las lecturas entre dominios usan proyecciones mínimas; no se expone toda la fila de una tabla por conveniencia.
@@ -97,7 +97,7 @@ Las secuencias de IDs deben generarse dentro del servicio propietario, usando un
 1. Validar que la propiedad propuesta coincide con las responsabilidades aprobadas en arquitectura_servicios_GOS.md.
 2. Definir contratos de comandos entre dominios y las proyecciones de lectura.
 3. Definir columnas y claves de Credenciales, Archivos, Reservas y Eventos de recepción/checklist.
-4. Definir el plan de migración de Usuarios externo, firmas y reservas sin pérdida.
+4. Definir la creación nativa de Usuarios GOS y retiro de dependencias legacy; queda prohibido exportar/importar/migrar Users externo. Reconciliar firmas y reservas sin pérdida.
 5. Definir manejo de fallos si GOS-Admin (auditoría/notificaciones) no está disponible; no bloquear una escritura operativa crítica por logging no esencial, pero registrar el evento pendiente de forma segura.
 6. Probar la topología de ocho deployments y permisos de lectura/escritura con mocks antes de crear deployments reales.
 
@@ -115,7 +115,7 @@ Esta matriz establece una propuesta de propietario único para las 28 tablas act
 - No se crea entidad de Sesiones ni se emiten claims/contextos firmados; las secciones de propiedad de sesión/contexto quedan supersedidas.
 - No se asigna a servicios consumidores verificación de sesión ni autorización de rol/sector. La UI administra permisos funcionales.
 - FKs, IDs estables, unicidad de username y consistencia de sector continúan como reglas de integridad de datos.
-- La dependencia Users externa debe migrarse a GOS; no se habilita escritura GOS en GPSpedia. La fuente legacy se conserva intacta hasta completar el corte y rollback.
+- La dependencia de Users externo debe retirarse del código GOS sin consultar ni migrar la hoja externa. Las cuentas se crean nativamente en GOS-Admin/GOS-Auth; GPSpedia permanece intacta y CATALOG read-only.
 
 
 ## Addendum normativo DATA-135 — propiedad de identidad y credenciales (2026-12-02)
@@ -124,3 +124,7 @@ Roles, Permisos, Sectores y Usuarios_Sectores son datos de GOS-Admin consumidos 
 
 ## Addendum DATA-169-R2 — propiedad de Tecnicos (2026-12-07)
 La directiva D26 de Instrucciones.md asigna Usuarios, Tecnicos, Roles, Permisos UI, Sectores y asignaciones temporales a GOS-Admin. La fila histórica que asignaba Tecnicos a GOS-Dispatch queda supersedida. GOS-Dispatch consume TecnicoID/SectorID y no escribe el perfil de identidad. La hoja legacy mezcla ID/Nombre con Lat/Lng/UltimaAct; se propone separar estos últimos campos en Tecnicos_Ubicacion bajo GOS-Dispatch, pendiente de aprobación de esa nueva entidad antes de DATA-170. No se aprueba doble escritura ni se crea tabla/endpoints en esta etapa.
+
+
+## Addendum de identidad y migración prohibida (2026-12-07)
+D26 asigna Tecnicos a GOS-Admin y D25 referencia TecnicoID. GOS-Dispatch consume TecnicoID/SectorID. La hoja Tecnicos legacy mezcla identidad y ubicación; Tecnicos_Ubicacion queda como propuesta pendiente de aprobación. Users externo no se inspecciona, exporta, importa, sincroniza ni migra; el inventario histórico solo documenta evidencia de código heredado y su retiro se prueba con fixtures sintéticos.

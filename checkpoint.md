@@ -3122,3 +3122,11 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - modelo R2: FK Tecnicos.UsuarioID→Usuarios.UsuarioID corregida; registros históricos de D27/ownership actualizados; CI 324/324 incorporado.
 - Quedan por corregir en matriz/SchemaRegistry las referencias históricas a Users externo, referencias textuales de Técnico en tablas operativas y el inventario de Tecnicos_Ubicacion como candidata pendiente.
 - Próximo: actualizar matriz y SchemaRegistry, ejecutar búsqueda residual completa y Code Review documental.
+
+
+## Reconciliación final de inventario y Users externo (2026-12-07)
+- matriz F-33: corregidas reglas históricas que hablaban de migración reversible de Users externo; la norma actual prohíbe consultarlo/exportarlo/importarlo/migrarlo. Cuentas GOS son nativas.
+- SchemaRegistry: referencias legacy de Técnico en recepción, viajes, indisponibilidad, firmas, estadísticas y rendimiento ahora apuntan a una futura migración verificable a TecnicoID; sectores/divisiones a SectorID. Sin cambios físicos.
+- Usuarios_Sectores queda explícitamente separado de D25: las asignaciones temporales de técnicos usan TecnicoID.
+- Tecnicos_Ubicacion sigue como propuesta de entidad/owner pendiente de aprobación; no se materializa.
+- Siguiente: buscar menciones residuales de migración Users y de D25/UsuarioID, corregir inconsistencias restantes; actualizar Auditoria/tareas/ChangesLogs/contexto y checkpoint final.

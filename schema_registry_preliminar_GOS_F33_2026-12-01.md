@@ -15,9 +15,9 @@
 |---|---|---|---|---|
 | Ordenes | GOS-Orders | ID, Fecha, Hora, Cliente, Contacto, Teléfono, Dirección, Coordenadas, Link Maps, Marca, Modelo, VIN, Motor, Año, Placa, Servicio, Inventario, Tipo Trabajo, Prioridad, Técnico Asignado, Estado, Observaciones, Sector, Vendedor, Color, Fecha Instalacion, Token, Clasificación Vehículo, Firma Digital, Contacto Nombre, Contacto Teléfono | PK ID | 31 columnas; contacto, teléfono, dirección, coordenadas, VIN, token y firma sensibles. |
 | Ordenes_Trabajo | GOS-Orders | ID, OI_ID, Estado, Firma_Tecnico, Firma_Cliente_Recepcion, Firma_Cliente_Entrega, FechaHora_Recepcion, FechaHora_Inicio, FechaHora_Pruebas, FechaHora_Fin, FechaHora_Abandono, FechaHora_Entrega, IMEI, SIM, Info_Interna, Datos_Prog, Funcionalidades, Segundo_GPS, Segundo_GPS_Info, Tipo_Apagado_Remoto, Otras_Funcionalidades, Fotos, Danos, CalidadCheck, Observaciones | PK ID; FK candidata OI_ID→Ordenes.ID | 25 columnas; IMEI/SIM, notas, programación, fotos, daños y firmas sensibles. DATA-73/74 muestra mutación de ID/OI_ID/Estado por saveOTDetails. |
-| RecepcionVehiculos | GOS-Reception | ID, OrdenID, Tecnico, FechaHora, Sector, ClienteInfo, VehiculoInfo, Fotos, Danos, CalidadCheck | PK ID; FK candidata OrdenID→Ordenes.ID | 10 columnas; ClienteInfo/VehiculoInfo/fotos/daños sensibles. No contiene OT_ID. |
+| RecepcionVehiculos | GOS-Reception | ID, OrdenID, Tecnico, FechaHora, Sector, ClienteInfo, VehiculoInfo, Fotos, Danos, CalidadCheck (legacy) | PK candidata ID; FK candidata OrdenID→Ordenes.ID; Técnico/Sector textuales deben mapearse a TecnicoID/SectorID | 10 columnas; ClienteInfo/VehiculoInfo/fotos/daños sensibles. No contiene OT_ID. |
 | Historial_Estados | GOS-Orders | Fecha, Hora, OrdenID, Estado Anterior, Estado Nuevo, Usuario, Observaciones | FK candidata OrdenID→Ordenes.ID; sin PK observado | 7 columnas; falta ID de evento/idempotency key. |
-| Historial_Viajes_Especiales | GOS-Dispatch | ID, Fecha, Técnico, Tipo Viaje, Destino, OrdenID | PK candidata ID; FK OrdenID→Ordenes.ID según evento | Destino/técnico son datos operativos. |
+| Historial_Viajes_Especiales | GOS-Dispatch | ID, Fecha, Técnico, Tipo Viaje, Destino, OrdenID (legacy) | PK candidata ID; FK OrdenID→Ordenes.ID; Técnico textual debe migrar a TecnicoID→Tecnicos.TecnicoID | Destino/técnico son datos operativos. |
 | Tecnicos | GOS-Admin | ID, Nombre, Lat, Lng, UltimaAct, Sector (headers legacy observados) | PK legacy candidata ID; objetivo lógico: TecnicoID PK, UsuarioID UNIQUE/FK→Usuarios.UsuarioID, SectorBaseID FK→Sectores.SectorID | Owner objetivo GOS-Admin según D26. La hoja actual mezcla identidad y ubicación; Lat/Lng/UltimaAct son campos legacy operativos pendientes de separación. No implica doble writer ni migración aprobada. |
 | Usuarios_Sectores | GOS-Admin | Usuario, Sector, Estado (headers legacy observados) | Objetivo: ID PK, UsuarioID FK→Usuarios.UsuarioID, SectorID FK→Sectores.SectorID | No depender de Users externo ni de nombres visibles; cardinalidad/uso pendiente de reconciliar con D25/D26. |
 | Users (hoja GPSPEDIA externa) | GPSpedia (externo; no owner GOS) | A: ID, B: username, C: password hash, D: privilegios, E: teléfono, F: correo, G: nombre completo, H: vacío/desconocido | A data.length-derived; B username | Recurso externo; GOS core actualmente lee/escribe mediante handlers de usuarios (H-101), en contradicción con README.MD/Instrucciones.md. No autorizado como dependencia GOS. |
@@ -30,12 +30,12 @@
 | TiposTrabajo | GOS-Admin | ID, Nombre, Duración (min), Estado | PK candidata ID; Nombre candidata única | Reglas por tipo pendientes. |
 | Servicios | GOS-Admin | ID, Nombre, Estado | PK candidata ID; Nombre candidata única | Catálogo. |
 | Turnos | GOS-Scheduler | ID, Hora, Estado | PK candidata ID; Hora candidata única | Propiedad Scheduler propuesta. |
-| UbicacionesGuardadas | GOS-Dispatch | ID, Nombre, Dirección, Coordenadas, División, Usos, Historial | PK candidata ID; División→Sectores.Nombre | Dirección/coordenadas/historial sensibles. |
-| Indisponibilidad | GOS-Scheduler | ID, Técnico, Fecha Inicio, Fecha Fin, Es Parcial, Hora Retorno, División, Estado | PK candidata ID; Técnico→Tecnicos.Nombre; División→Sectores.Nombre | Fechas/sector/técnico; tipos y solapes pendientes. |
-| Firmas_Tecnicos | GOS-Reception | Tecnico, Firma | Sin PK; Tecnico candidato único | Firma sensible; procedencia/retención pendientes. |
+| UbicacionesGuardadas | GOS-Dispatch | ID, Nombre, Dirección, Coordenadas, División, Usos, Historial | PK candidata ID; División legacy→SectorID→Sectores.SectorID | Dirección/coordenadas/historial sensibles. |
+| Indisponibilidad | GOS-Scheduler | ID, Técnico, Fecha Inicio, Fecha Fin, Es Parcial, Hora Retorno, División, Estado (legacy) | PK candidata ID; Técnico textual→TecnicoID→Tecnicos.TecnicoID; División textual→SectorID→Sectores.SectorID | Fechas/sector/técnico; tipos y solapes pendientes. |
+| Firmas_Tecnicos | GOS-Reception | Tecnico, Firma (legacy) | Sin PK; relación objetivo por TecnicoID→Tecnicos.TecnicoID; no usar nombre visible como FK | Firma sensible; procedencia/retención pendientes. |
 | Clientes | GOS-Orders | Nombre, Empresa, Teléfono, Correo, RTN, Dirección, Observaciones, Fecha Registro | Sin PK observado; RTN candidato no aprobado | Teléfono/correo/RTN/dirección/observaciones sensibles. |
-| Estadisticas | GOS-Reports | Marca, Modelo, Técnico, Tipo Trabajo, Cantidad, Promedio, Última Act, Zona, Servicio | Clave compuesta candidata Marca+Modelo+Técnico+Tipo Trabajo | Agregados; idempotencia no garantizada. |
-| Log_Rendimiento | GOS-Reports | ID, Técnico, Fecha, Hora Programada, Hora Recepción, Hora Fin, Duración Minutos, Tipo Trabajo, Vehículo Rango, Ubicación Tipo, Servicio Tipo, Retraso, Puntualidad | ID usa actualmente OI_ID en handleLogPerformance | Eventos duplicables; técnico/horarios son datos operativos. |
+| Estadisticas | GOS-Reports | Marca, Modelo, Técnico, Tipo Trabajo, Cantidad, Promedio, Última Act, Zona, Servicio (legacy) | Clave compuesta candidata con TecnicoID en lugar de Técnico visible | Agregados; idempotencia no garantizada. |
+| Log_Rendimiento | GOS-Reports | ID, Técnico, Fecha, Hora Programada, Hora Recepción, Hora Fin, Duración Minutos, Tipo Trabajo, Vehículo Rango, Ubicación Tipo, Servicio Tipo, Retraso, Puntualidad (legacy) | ID usa actualmente OI_ID en handleLogPerformance; Técnico visible debe mapearse a TecnicoID | Eventos duplicables; técnico/horarios son datos operativos. |
 | Notificaciones | GOS-Admin | Fecha, Destinatario, Tipo, Mensaje, Estado | Sin PK/idempotency key observados | Destinatario/mensaje pueden contener datos personales. |
 | Reporte_Horas_Extras | GOS-Reports | Mes, Técnico, Horas Extras, Fecha Generación | Mes+Técnico candidato | El handler puede insertar durante consulta; versionado pendiente. |
 | Ordenes_Archivo | GOS-Orders | Copia de las 31 columnas de Ordenes; encabezados propios no observados | ID copiado de Ordenes | Append y delete separados; rollback/retención pendientes. |
@@ -57,7 +57,7 @@
 3. Aprobar PK/UK/FK y cardinalidad OI↔OT; no imponer UNIQUE por inferencia.
 4. Aprobar owner único y comandos permitidos; los servicios propuestos no se consideran implementados.
 5. Definir sensibilidad, retención, redacción y proyecciones del portal.
-6. Reconciliar Users externo A:H sin exportar credenciales ni escribir en GPSpedia.
+6. No acceder a Users externo. Retirar call sites GOS heredados con fixtures; no inspeccionar, exportar, importar, sincronizar ni escribir en GPSpedia.
 7. Definir IDs/idempotency keys para Historial_Estados, RecepcionVehiculos, Notificaciones y Log_Rendimiento.
 8. Confirmar triggers/topología Apps Script live con autorización.
 9. Mantener las cinco entidades candidatas fuera del esquema hasta aprobación; Tecnicos_Ubicacion requiere además aprobación de su owner propuesto.
@@ -74,7 +74,7 @@
 ## Reconciliación de nombres y conteos
 
 - El registro contiene 28 tablas actuales. Los encabezados Roles y Permisos se separan, aunque el catálogo preliminar los agrupa como “Roles / Permisos”.
-- Users se conserva como hoja externa GPSPEDIA; el nombre difiere solo por etiqueta entre artefactos.
+- Users externo queda excluido y prohibido como fuente de GOS; su existencia se registra solo como deuda estática del código heredado, sin acceso a la hoja.
 - “Otras tablas dinámicas” del catálogo es una categoría agregada, no una tabla individual.
 - Las cinco entidades candidatas (Credenciales, Archivos, Reservas, EventosRecepcion, Tecnicos_Ubicacion) se listan fuera de las 28; Tecnicos_Ubicacion es una propuesta pendiente de aprobación.
 - La hoja local Usuarios se documenta como recurso auxiliar no registrado; no se confunde con Users externo.
@@ -101,9 +101,9 @@ La directiva del usuario revoca/supersede D23=A. Users externo de GPSpedia queda
 
 - Usuarios — GOS-Admin: entidad nativa candidata. UsuarioID estable como PK; Nombre_Usuario normalizado único; Nombre_Completo, RoleID, Estado, Telefono, Correo_Electronico y timestamps mínimos. No contiene credenciales.
 - Credenciales — GOS-Auth: entidad nativa candidata. CredentialID PK y UsuarioID FK UNIQUE a Usuarios; PasswordHash, estado/hash metadata mínimo y Fecha_Cambio. Sin sesión/token/claims ni mecanismos criptográficos avanzados.
-- Usuarios_Sectores — GOS-Admin: UsuarioID y SectorID como FKs estables; ID de relación; Estado y fechas. La cardinalidad activa queda pendiente de D25.
+- Usuarios_Sectores — GOS-Admin: UsuarioID y SectorID como FKs estables; ID de relación; Estado y fechas. Usuarios_Sectores es relación legacy independiente; no representa la asignación temporal D25 de técnicos, cuyo sujeto es TecnicoID.
 - Roles/Permisos/Sectores: RoleID, PermissionID y SectorID son IDs estables candidatos; Permisos.RoleID referencia Roles y la combinación RoleID+Módulo+Acción es UNIQUE candidata.
-- El recurso local auxiliar Usuarios que usa lockSlot no tiene encabezados ni contrato; debe desaparecer como fuente independiente y reconciliarse con Usuarios/Usuarios_Sectores.
+- El recurso local auxiliar Usuarios que usa lockSlot no tiene encabezados ni contrato; debe desaparecer como fuente independiente y sustituirse por el contrato GOS propietario, sin fallback externo.
 - GOS crea cuentas nativamente; no existe proceso de migración de Users externo.
 
 **Evidencia:** auditoría estática DATA-169 en auditoria_DATA169_identidad_nativa_GOS_2026-12-03.md. El código actual aún contiene llamadas externas y rutas AUTH; no se han eliminado.
@@ -247,3 +247,10 @@ Usuarios.RoleID es un único campo escalar FK a Roles.RoleID; no existe tabla Us
 
 ## Addendum de conciliación del inventario de entidades candidatas (2026-12-07)
 Credenciales es una entidad nativa GOS-Auth, no una importación ni migración de Users externo. Tecnicos_Ubicacion se agrega como quinta entidad candidata, propuesta para GOS-Dispatch y pendiente de aprobación explícita de ownership/contrato. No forma parte de las 28 tablas actuales ni se crea en DATA-169. Tecnicos como perfil de identidad pertenece exclusivamente a GOS-Admin.
+
+
+## Addendum de referencias operativas estables y exclusión Users (2026-12-07)
+- Las columnas textuales legacy de Técnico en RecepcionVehiculos, Historial_Viajes_Especiales, Indisponibilidad, Firmas_Tecnicos, Estadisticas y Log_Rendimiento deben mapearse a TecnicoID con evidencia y cuarentena de ambiguos; nunca convertir nombres visibles en FKs.
+- Sector/División textual legacy debe mapearse a SectorID donde aplique.
+- No consultar ni migrar Users externo. El plan histórico de migración está supersedido; crear cuentas GOS nativas. CATALOG read-only sigue siendo la única integración externa.
+- Tecnicos_Ubicacion permanece como candidata propuesta para GOS-Dispatch, pendiente de aprobación; Tecnicos como perfil de identidad es exclusivo de GOS-Admin.
