@@ -1672,3 +1672,11 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - CI final run 47937175409 sobre a8a3a7bd1c7e55f1898259b8ff2c4ab844b9dfd0: SUCCESS 324/324 PASS, 0 FAIL, 0 skipped. Code Review interno y comparación con backups completados.
 - Reconciliados matriz F-33, SchemaRegistry, arquitectura y modelo: Tecnicos perfil pertenece a GOS-Admin; D25 usa TecnicoID; Users externo prohibido y sin migración. Tecnicos_Ubicacion queda como propuesta GOS-Dispatch pendiente de aprobación.
 - R2 queda lista para aprobación del modelo lógico; no se declara cerrada ni se inicia DATA-170. Sin runtime, endpoints, datos reales ni despliegues.
+
+
+## Continuidad GOS — 2026-12-07
+- Verificado HEAD de v1_work: e69f64bbb9496fad6f319e5035cff1d6d8ec86e6; main no modificada.
+- Actualizados checkpoint.md, contexto_personal_GOS.md, tareas_pendientes.txt, Auditoria.txt e Instrucciones.txt para reflejar el estado real DATA-169-R2.
+- DATA-169-R2 conserva estado LISTA PARA APROBACIÓN DEL USUARIO; CI 47937175409: 324/324 PASS. No se inicia DATA-170 sin aprobación del paquete lógico PK/FK/UK.
+- Tecnicos_Ubicacion permanece propuesta independiente pendiente de aprobación.
+- Sin cambios funcionales/runtime, endpoints, Apps Script, datos reales, GPSpedia ni despliegues.

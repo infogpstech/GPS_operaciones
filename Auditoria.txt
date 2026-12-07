@@ -4499,3 +4499,38 @@ AUDITORÍA FOCALIZADA DATA-169-R2 — CIERRE TÉCNICO PARA REVISIÓN (2026-12-07
 Implementación controlada en harness completada. H-R2-01..04 resueltos en pruebas sintéticas; H-R2-05 con propuesta lógica PK/FK/UK, estados y normalización NFC+trim+lowercase probada; H-R2-06 README.MD verificado; H-R2-07 ownership Tecnicos corregido según Instrucciones.md D26; H-R2-08 referencias D25 corregidas a TecnicoID. Matriz F-33, SchemaRegistry preliminar, arquitectura y modelo reconciliados. CI final run 47937175409: SUCCESS 324/324 PASS, 0 FAIL, 0 skipped. Code Review interno y comparación con blob backup completados.
 Pendiente de aprobación del usuario: paquete de constraints lógicas DATA-169-R2 y propuesta de entidad Tecnicos_Ubicacion/owner GOS-Dispatch. Esta última no se crea ni implementa. SchemaRegistry sigue BORRADOR. Sin cambios runtime, main.js, gos-core.js, endpoints, Apps Script, datos reales o GPSpedia. DATA-170/Gate 0/F-33/Beta no se declaran aprobados.
 ================================================================================
+
+
+================================================================================
+AUDITORÍA DE CONTINUIDAD — GOS (2026-12-07)
+================================================================================
+Solicitud: continuidad de desarrollo en infogpstech/GPS_operaciones, exclusivamente v1_work; main protegida y sin modificar. Se solicita recuperar normativa/arquitectura/pendientes, verificar GitHub, mantener contexto/checkpoint por commit y priorizar implementación.
+
+Verificación remota:
+- v1_work existe y su HEAD al inicio es e69f64bbb9496fad6f319e5035cff1d6d8ec86e6.
+- Commit: docs(DATA-169-R2): reconcile historical D27 audit status.
+- Árbol base: 07ba67123fe277d76efe5b17f951b07cb63e761e.
+- El diff del último commit solo reconcilia estados documentales históricos D27/H-R2-07/H-R2-08; no cambia runtime.
+- README canónico: README.MD; README.md no existe. No crear duplicado.
+- checkpoint.md histórico no refleja el estado actual (contiene continuidad antigua DATA-29); se debe actualizar en este commit.
+
+Estado de continuidad recuperado:
+- DATA-169-R2 tiene harness sintético completado, revisión cruzada documental y Code Review interno registrados.
+- CI final del harness: run 47937175409, commit a8a3a7bd1c7e55f1898259b8ff2c4ab844b9dfd0, SUCCESS, 324/324 PASS, 0 FAIL, 0 skipped.
+- D25, D26 y D27 están resueltas conforme a Instrucciones.md.
+- H-R2-01..04 resueltos en harness; H-R2-05 tiene propuesta lógica y normalización sintética; H-R2-06 resuelto (README.MD); H-R2-07/H-R2-08 reconciliados documentalmente.
+- DATA-169-R2 permanece LISTA PARA APROBACIÓN DEL USUARIO del paquete lógico PK/FK/UK. No se marca cerrada sin respuesta explícita.
+- Tecnicos_Ubicacion bajo GOS-Dispatch es una propuesta de entidad/ownership independiente pendiente de aprobación. No crear tabla, endpoint ni mover columnas sin autorización.
+- DATA-170, DATA-171, Gate 0, F-33, despliegues y Beta continúan bloqueados por sus criterios y aprobaciones.
+- Prohibido acceder a Users de GPSpedia; CATALOG read-only es la única integración externa permitida. No tocar datos reales, Apps Script, endpoints, runtime ni main.
+
+Restricción que determina el siguiente paso:
+La propuesta R2-15 es diseño lógico y declara expresamente que no aprueba materialización física, SchemaRegistry, migración, endpoints ni despliegues. El plan R2 y la auditoría focalizada limitan esta etapa al harness Node sintético y prohíben tocar main.js/gos-core.js/endpoints. El usuario no ha respondido todavía a la aprobación del paquete lógico PK/FK/UK ni a la propuesta Tecnicos_Ubicacion. Por tanto, no existe una implementación runtime funcional independiente autorizada que pueda ejecutarse sin anticipar esas decisiones o contradecir la normativa. No se inferirá consentimiento por la petición genérica de continuar.
+
+Siguiente acción habilitante:
+1) Solicitar aprobación explícita del paquete PK/FK/UK y reglas lógicas DATA-169-R2 (incluye PK opacas; Usuarios.RoleID FK; Tecnicos.UsuarioID NOT NULL+UNIQUE y SectorBaseID; Credenciales.UsuarioID NOT NULL+UNIQUE; Permisos UNIQUE(RoleID,Modulo,Accion); asignaciones D25 por TecnicoID y anti-solape; estados/normalización NFC+trim+lowercase; desactivación lógica; límites de validación por owner).
+2) Solicitar decisión separada sobre Tecnicos_Ubicacion bajo GOS-Dispatch: aprobar como entidad/owner propuesta o aplazar/rechazar. La aprobación no es requisito para aceptar el paquete PK/FK/UK si se aplaza la telemetría.
+3) Tras la aprobación del paquete, iniciar DATA-170 en alcance sintético/local permitido y avanzar por gates; no desplegar ni acceder a datos reales sin autorización específica.
+
+No se registran cambios de código funcional en esta sesión porque hacerlo antes de la aprobación violaría el procedimiento normativo. El trabajo de continuidad se limita a registrar el estado real, checkpoint y contexto.
+================================================================================

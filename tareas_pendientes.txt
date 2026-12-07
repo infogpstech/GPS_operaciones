@@ -5839,3 +5839,17 @@ DATA-169-R2 — estado de implementación controlada y aprobación (2026-12-07)
 CI harness final: run 47937175409, commit a8a3a7bd1c7e55f1898259b8ff2c4ab844b9dfd0, SUCCESS 324/324 PASS, 0 FAIL, 0 skipped. No runtime productivo ni datos reales.
 DATA-170, DATA-171, Gate 0, F-33, despliegues y Beta siguen bloqueados hasta sus criterios y aprobaciones.
 ================================================================================
+
+
+================================================================================
+CONTINUIDAD GOS — 2026-12-07
+================================================================================
+[HECHO] Verificación de GitHub: rama v1_work en HEAD e69f64bbb9496fad6f319e5035cff1d6d8ec86e6; main no modificada.
+[HECHO] Recuperada la última etapa: DATA-169-R2, harness sintético 324/324 PASS (CI 47937175409), Code Review interno y reconciliación documental completados.
+[HECHO] D25/D26/D27 resueltas; H-R2-01..08 atendidos conforme al expediente focalizado y revisión cruzada.
+[PENDIENTE DE DECISIÓN] Aprobación del usuario del paquete lógico PK/FK/UK y reglas de estado/normalización de DATA-169-R2. Sin esta aprobación no iniciar DATA-170 ni materializar SchemaRegistry.
+[PENDIENTE DE DECISIÓN] Propuesta independiente Tecnicos_Ubicacion bajo GOS-Dispatch para telemetría. No crear entidad, endpoint ni segundo writer sin aprobación.
+[BLOQUEADA POR GATE] DATA-170/DATA-171, Gate 0, F-33, deployments y Beta permanecen bloqueados hasta sus criterios y autorizaciones.
+[RESTRICCIÓN] No tocar main, runtime, main.js, gos-core.js, endpoints, Apps Script, Sheets/Drive reales, GPSpedia ni Users externo. CATALOG read-only es la única integración externa permitida.
+[SIGUIENTE PASO] Obtener respuesta explícita a las dos decisiones; una decisión pendiente no bloquea la otra. Con la aprobación del paquete lógico, iniciar DATA-170 según Instrucciones.md. No se inventará una implementación funcional para sortear gates.
+================================================================================

@@ -1806,3 +1806,16 @@ Auditoría focalizada completada y documentada. D27 no se reabre. H-R2-01: falta
 - CI final run 47937175409: SUCCESS 324/324 PASS, 0 FAIL, 0 skipped. Code Review interno y comparación con blob backup completados.
 - Users externo no se consulta, exporta, importa ni migra; cuentas GOS se crean nativamente. No runtime, endpoints, datos reales, GPSpedia ni deployments.
 - DATA-169-R2 queda lista para aprobación del paquete lógico PK/FK/UK. Tecnicos_Ubicacion bajo GOS-Dispatch permanece propuesta pendiente de aprobación. No iniciar DATA-170/Gate 0/F-33/Beta antes de aprobación y gates.
+
+
+## Continuidad — sesión 2026-12-07
+- Proyecto: GPS Operations Suite (GOS), repositorio infogpstech/GPS_operaciones, rama v1_work. main está protegida y no debe modificarse.
+- HEAD remoto verificado al iniciar: e69f64bbb9496fad6f319e5035cff1d6d8ec86e6.
+- Fuente normativa única: Instrucciones.md. README real: README.MD; no existe README.md.
+- Punto recuperado: DATA-169-R2 lista para aprobación del usuario del paquete lógico PK/FK/UK. CI del harness: 47937175409, 324/324 PASS; Code Review y comparación con backups completados.
+- D25: asignación temporal por TecnicoID. D26: cuenta GOS obligatoria 1:1 con perfil Técnico y RoleID funcional Tecnico. D27: RoleID único escalar por cuenta.
+- H-R2-01..04 resueltos en harness; H-R2-05 modelo lógico/normalización sintética; H-R2-06 README.MD; H-R2-07/H-R2-08 conciliados.
+- Decisiones aún pendientes: aprobación del paquete PK/FK/UK y decisión separada sobre Tecnicos_Ubicacion bajo GOS-Dispatch. No asumir aprobación por la solicitud genérica de continuar.
+- DATA-170/DATA-171, Gate 0, F-33, despliegues y Beta siguen sujetos a gates. No tocar runtime/endpoints/Apps Script/datos reales/GPSpedia/Users externo. CATALOG read-only es la única integración externa.
+- En esta sesión solo se registró continuidad documental; no hubo cambio funcional porque la implementación de runtime está bloqueada por las decisiones/gates normativos pendientes.
+- Próximo paso: obtener aprobación explícita del paquete lógico y registrar por separado Tecnicos_Ubicacion; luego continuar DATA-170 conforme a Instrucciones.md.
