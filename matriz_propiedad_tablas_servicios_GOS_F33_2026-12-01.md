@@ -119,7 +119,7 @@ Esta matriz establece una propuesta de propietario único para las 28 tablas act
 
 
 ## Addendum normativo DATA-135 — propiedad de identidad y credenciales (2026-12-02)
-Roles, Permisos, Sectores y Usuarios_Sectores son datos de GOS-Admin consumidos por el frontend. Credenciales pertenece a GOS-Auth y guarda únicamente hash sencillo y metadatos mínimos; no hay entidad Sesiones, tokens, claims, salt obligatorio ni KDF costosa. Los servidores no leen roles/sectores para autorizar cada petición. H-101 (DATA-97) sigue bloqueando migración desde Users externo. H-102-SEC identifica legado de roles en servidor; H-102/GOS-RV-080 es consulta vehicular.
+Roles, Permisos, Sectores y Usuarios_Sectores son datos de GOS-Admin consumidos por el frontend. Credenciales pertenece a GOS-Auth y guarda únicamente hash sencillo y metadatos mínimos; no hay entidad Sesiones, tokens, claims, salt obligatorio ni KDF costosa. Los servidores no leen roles/sectores para autorizar cada petición. H-101 (DATA-97) sigue bloqueando el retiro de la dependencia legacy Users; no autoriza ni contempla migración de cuentas externas. H-102-SEC identifica legado de roles en servidor; H-102/GOS-RV-080 es consulta vehicular.
 
 
 ## Addendum DATA-169-R2 — propiedad de Tecnicos (2026-12-07)

@@ -84,7 +84,7 @@ No implementar SchemaRegistry, migración ni cambios de datos reales por inferen
 
 ## 6. Decisión D26 — resuelta
 
-D26 fue aprobada por el usuario el 2026-12-07: todo técnico debe tener cuenta GOS y rol Tecnico; relación obligatoria 1:1; UsuarioID obligatorio y único en Tecnicos; las asignaciones temporales D25 referencian TecnicoID. Ver el formulario de aprobación para el registro completo. La decisión de negocio está resuelta, pero la materialización de constraints queda pendiente de revisión DATA-169 y SchemaRegistry.
+D26 fue aprobada por el usuario el 2026-12-07: todo técnico debe tener cuenta GOS y rol Tecnico; relación obligatoria 1:1; UsuarioID obligatorio y único en Tecnicos; las asignaciones temporales D25 referencian TecnicoID. Ver el formulario de aprobación para el registro completo. La decisión de negocio está resuelta; la materialización lógica se prueba en harness y la definición física queda en DATA-170/F-33.
 
 ## 7. Próximos pasos
 
@@ -103,7 +103,7 @@ La decisión de negocio queda fijada así:
 | Relación | Contrato aprobado |
 |---|---|
 | Técnico ↔ cuenta GOS | 1:1 obligatoria |
-| Tecnicos.UsuarioID | NOT NULL + UNIQUE + FK a Usuarios.ID (candidato conceptual, owner GOS-Admin) |
+| Tecnicos.UsuarioID | NOT NULL + UNIQUE + FK a Usuarios.UsuarioID (D26 aprobada; owner GOS-Admin) |
 | Cuenta GOS de técnico | Debe tener el rol Tecnico mediante RoleID del catálogo GOS |
 | Cuenta con rol Tecnico ↔ perfil | Debe existir exactamente un perfil Tecnicos asociado |
 | Identidad operativa | TecnicoID |
@@ -181,7 +181,7 @@ No ejecuta migración ni lee datos reales; la salida de cuarentena requiere reso
 - DATA-169-R2 continúa abierto por cierre de constraints lógicas, reconciliación documental F-33/SchemaRegistry y Code Review; D27 está resuelta. DATA-170, Gate 0, F-33 y Beta siguen bloqueados.
 
 
-## DATA-169-R2 — evidencia de cardinalidad de roles y decisión D27 pendiente (2026-12-07)
+## DATA-169-R2 — evidencia de cardinalidad de roles y decisión D27 cerrada (2026-12-07)
 Auditoría focalizada de consumidores existentes:
 - `main.js`: el objeto RBAC lee un único valor escalar `AppState.user.Privilegios` y compara cadenas (líneas 14–25); los formularios mantienen una lista fija de roles (alrededor de línea 5006). Otros bloques repiten comparaciones escalares.
 - `services/gos/gos-core.js`: el contrato legacy de usuarios recibe un campo escalar `privilegios`, lo devuelve desde una columna y lo actualiza en una sola celda; no representa una relación Usuario_Roles.

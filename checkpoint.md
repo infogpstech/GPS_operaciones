@@ -3130,3 +3130,9 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - Usuarios_Sectores queda explícitamente separado de D25: las asignaciones temporales de técnicos usan TecnicoID.
 - Tecnicos_Ubicacion sigue como propuesta de entidad/owner pendiente de aprobación; no se materializa.
 - Siguiente: buscar menciones residuales de migración Users y de D25/UsuarioID, corregir inconsistencias restantes; actualizar Auditoria/tareas/ChangesLogs/contexto y checkpoint final.
+
+
+## Últimos ajustes de consistencia — modelo y matriz (2026-12-07)
+- Matriz F-33: H-101 ahora se describe como deuda de retirar dependencia legacy, no como migración de cuentas Users externa.
+- Modelo R2: FK Tecnicos.UsuarioID usa Usuarios.UsuarioID; título histórico D27 actualizado a decisión cerrada.
+- Siguiente: agregar Tecnicos_Ubicacion al inventario de entidades candidatas del SchemaRegistry, completar búsqueda residual de D25/Users y actualizar auditoría/tareas/changelog/contexto.
