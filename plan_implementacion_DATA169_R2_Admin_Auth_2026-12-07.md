@@ -1,6 +1,6 @@
 # Plan de implementación controlada DATA-169-R2 — Admin/Auth
 Fecha: 2026-12-07 · Rama: v1_work
-Estado: diseño preparado; implementación por fases.
+Estado: IMPLEMENTACIÓN CONTROLADA COMPLETADA EN HARNESS; DISEÑO LÓGICO PENDIENTE DE APROBACIÓN DEL USUARIO.
 Precondición: auditoría focalizada DATA-169-R2.
 
 ## Objetivo y límites
@@ -41,3 +41,15 @@ DATA-169-R2 solo cierra tras resolver H-R2-01..05, reconciliar modelo/matriz/Sch
 3. Proponer Tecnicos_Ubicacion como entidad candidata de alta frecuencia bajo GOS-Dispatch, sujeta a aprobación de ownership antes de DATA-170. No crear tabla ni endpoint en R2.
 4. Corregir todas las referencias históricas de Asignaciones_Temporales_Sector que usen UsuarioID: sujeto/FK/anti-solape por TecnicoID.
 5. Revalidar modelo, matriz, SchemaRegistry, arquitectura y panel Admin; marcar cualquier decisión de propiedad adicional como pendiente de aprobación según Instrucciones.md.
+
+
+## Resultado de ejecución por fases (2026-12-07)
+- Fase 0: límites respetados; backups Git blob y checkpoint en cada commit; ningún runtime/endpoint/dato real tocado.
+- Fase 1: COMPLETADA. Roles configurables por RoleID; rechazo desconocido/inactivo; validación en prepare/activate; recuperación tras desactivación intermedia.
+- Fase 2: COMPLETADA. Auditor Admin/Auth; ACTIVE requiere credencial activa; PROVISIONING recuperable; credenciales huérfanas/duplicadas rechazadas; CredentialID PK, UsuarioID UNIQUE; allowlists y DTO sin secretos; D26/D27.
+- Fase 3: COMPLETADA A NIVEL DE DISEÑO/HARNESS. PK/FK/UK lógicas, estados, desactivación, NFC+trim+toLowerCase y colisión canónica probada. No hay constraints físicas ni preflight sobre datos reales.
+- Fase 4: COMPLETADA. CI run 47937175409 sobre a8a3a7bd1c7e55f1898259b8ff2c4ab844b9dfd0 SUCCESS, 324/324 PASS, 0 FAIL, 0 skipped. Code Review y comparación con backup completados.
+- Revisión cruzada: Tecnicos perfil bajo GOS-Admin conforme D26; D25 por TecnicoID; matriz/SchemaRegistry/arquitectura/modelo alineados; Users externo prohibido y sin migración.
+
+## Estado de salida y decisiones pendientes
+R2 queda PREPARADA PARA APROBACIÓN, no se marca como cerrada sin aprobación del usuario del paquete de claves/restricciones lógicas. Tecnicos_Ubicacion (GOS-Dispatch) queda como entidad/owner propuesto para telemetría, pendiente de aprobación separada antes de DATA-170. No crear tabla, endpoint ni mover columnas sin aprobación. DATA-170, DATA-171, Gate 0, F-33, despliegue y Beta siguen bloqueados hasta sus propios criterios.

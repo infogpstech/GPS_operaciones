@@ -3155,3 +3155,9 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - Sin cambios de runtime, main.js, gos-core.js, endpoints, Apps Script, datos reales, hojas, deployments ni GPSpedia.
 - Pendiente de aprobación: propuesta de constraints lógicas DATA-169-R2 y decisión sobre Tecnicos_Ubicacion (GOS-Dispatch) para Lat/Lng/UltimaAct. La entidad permanece candidata; no crearla sin autorización.
 - Siguiente: actualizar plan general/plan de implementación/changelog/contexto, ejecutar barrido residual, verificar HEAD y main, revisar workflows de documentación. Tras aprobación del modelo, preparar DATA-170; Gate 0/F-33/Beta siguen bloqueados.
+
+
+## Plan y ejecución DATA-169-R2 — estado de salida (2026-12-07)
+- plan_implementacion_DATA169_R2_Admin_Auth_2026-12-07.md actualizado con resultados por fase: F1/F2/F3-harness/F4 completadas; salida pendiente de aprobación.
+- plan_de_trabajo_gos.md actualizado: R2 lista para revisión del modelo lógico, no declarada cerrada.
+- Próximo: actualizar ChangesLogs/contexto; barrido final de residuales; verificar ref de v1_work/main y workflows; pedir aprobación del modelo lógico PK/FK/UK y, separadamente, Tecnicos_Ubicacion.

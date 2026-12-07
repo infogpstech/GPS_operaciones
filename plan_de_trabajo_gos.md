@@ -731,3 +731,12 @@ Añadir/ejecutar tests aislados con mocks de SpreadsheetApp, DriveApp, LockServi
 - Plan por fases en plan_implementacion_DATA169_R2_Admin_Auth_2026-12-07.md.
 - Implementación inicial autorizada: harness sintético, catálogo RoleID activo, integridad Admin/Auth y allowlists de payload.
 - Runtime main.js/gos-core.js, endpoints, SchemaRegistry físico, Apps Script, recursos reales y GPSpedia fuera del alcance. Gate 0/F-33/Beta bloqueados.
+
+
+## DATA-169-R2 — implementación controlada completada, aprobación pendiente (2026-12-07)
+- Auditoría focalizada y plan por fases ejecutados. H-R2-01..08 resueltos en harness/documentación; propuesta Tecnicos_Ubicacion pendiente de aprobación.
+- Harness: RoleID configurable/activo, recuperación idempotente, integridad Admin/Auth, CredentialID PK/UsuarioID UNIQUE, allowlists y DTO sin secretos, NFC+trim+lowercase para username.
+- CI final run 47937175409: SUCCESS 324/324 PASS, 0 FAIL, 0 skipped. Code Review interno y comparación con backups completados.
+- Ownership reconciliado: Tecnicos perfil GOS-Admin; D25 usa TecnicoID; Users externo no se migra ni consulta. Matriz F-33/SchemaRegistry/arquitectura/modelo actualizados.
+- No runtime, endpoints, Apps Script, datos reales, GPSpedia ni despliegues. SchemaRegistry sigue borrador.
+- DATA-169-R2 queda lista para revisión/aprobación del modelo lógico PK/FK/UK. DATA-170 y Gate 0/F-33/Beta no se liberan hasta aprobación y gates correspondientes.
