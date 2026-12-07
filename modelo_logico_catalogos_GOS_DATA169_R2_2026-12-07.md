@@ -156,3 +156,15 @@ Se añadió `tests/gos/data169-temporary-sector-assignment-contract.test.js` com
 - La zona horaria no se decide en este harness: las fechas ISO se consideran previamente normalizadas a la zona operativa que se apruebe.
 
 El harness no crea tablas ni modifica runtime/Sheets. Los contratos físicos y la integración siguen sujetos a DATA-169, SchemaRegistry y Gate 0/F-33.
+
+
+## 11. Mapeo seguro de referencias históricas a TecnicoID
+
+Se añadió `tests/gos/data169-technician-reference-mapping.test.js` como utilidad de referencia para migrar relaciones históricas almacenadas por nombre:
+- Normaliza espacios, mayúsculas/minúsculas y diacríticos para buscar candidatos.
+- Solo asigna TecnicoID cuando existe exactamente un ID estable candidato.
+- Nombres ambiguos (dos técnicos con nombre equivalente) y nombres sin coincidencia se envían a cuarentena con motivo y candidatos.
+- Conserva los campos de origen y no deriva IDs a partir del nombre visible.
+- Duplicados de catálogo que apuntan al mismo TecnicoID no generan ambigüedad artificial.
+
+No ejecuta migración ni lee datos reales; la salida de cuarentena requiere resolución explícita antes de cualquier cutover.
