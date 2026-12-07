@@ -5682,3 +5682,12 @@ GOS-DATA-169-R3/R4 — CONTINUIDAD (2026-12-07)
 - SchemaRegistry preliminar actualizado como propuesta, no aprobado.
 - No hay implementación funcional de GOS-Admin/GOS-Auth ni de TecnicoID/D25 temporal en runtime; no modificar el monolito GOS_CORE ni las rutas de identidad GPSpedia.
 - Próximo bloque: especificar y probar el contrato de provisión de técnico/cuenta con fixtures sintéticos; revisión R2; después DATA-170.
+
+
+## Implementación de referencia DATA-169 — 2026-12-07
+- Añadido `tests/gos/data169-technician-provisioning-contract.test.js`: harness ejecutable de la secuencia Admin prepare → Auth ensureCredential → Admin activate, con IDs sintéticos y adaptadores aislados.
+- Implementa reintentos idempotentes y recuperación desde `PROVISIONING`; la cuenta no recibe RoleID Tecnico ni estado ACTIVE hasta confirmar credenciales.
+- Prueba escenarios de alta, fallos parciales, reintentos, colisiones de clave, conflicto de TecnicoID, RoleID requerido y separación de contraseña/propiedad.
+- Es prueba de contrato, no runtime productivo. No conecta deployments ni modifica Sheets; Gate 0/F-33 y revisión DATA-169 siguen vigentes.
+- Commits: `6dfdd4e3afc5b48c2ef6790a108323ee1c0edd85` (harness); el contrato R2 se documentó en commit posterior.
+- Pendiente inmediato: ejecutar `npm test` en CI, revisar cobertura y ajustar harness si falla; después trasladar el flujo aprobado a los servicios propietarios cuando se libere Gate 0.
