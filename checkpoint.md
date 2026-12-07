@@ -3136,3 +3136,9 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - Matriz F-33: H-101 ahora se describe como deuda de retirar dependencia legacy, no como migración de cuentas Users externa.
 - Modelo R2: FK Tecnicos.UsuarioID usa Usuarios.UsuarioID; título histórico D27 actualizado a decisión cerrada.
 - Siguiente: agregar Tecnicos_Ubicacion al inventario de entidades candidatas del SchemaRegistry, completar búsqueda residual de D25/Users y actualizar auditoría/tareas/changelog/contexto.
+
+
+## Inventario de SchemaRegistry completado — Tecnicos_Ubicacion (2026-12-07)
+- Tecnicos_Ubicacion agregado a la tabla de entidades candidatas fuera de las 28 actuales; propietario GOS-Dispatch propuesto, pendiente de aprobación.
+- Se mantiene SchemaRegistry BORRADOR; ninguna entidad se crea ni se materializa por este registro.
+- Próximo: barrido final de referencias D25/UsuarioID y Users externos en matriz/SchemaRegistry/modelo; consolidar tareas, auditoría, changelog y contexto; verificar HEAD/main y CI final.

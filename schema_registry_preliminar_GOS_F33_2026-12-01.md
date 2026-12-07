@@ -50,6 +50,7 @@
 | Archivos | GOS-Files | Candidata; metadatos Drive; no crear sin contrato/destino aprobado. |
 | Reservas | GOS-Scheduler | Candidata; reemplazo de locks temporales en Ordenes; requiere contrato. |
 | EventosRecepcion | GOS-Reception | Candidata; normalización opcional; no crear sin aprobación. |
+| Tecnicos_Ubicacion | GOS-Dispatch (propuesto; aprobación pendiente) | TecnicoID FK→Tecnicos.TecnicoID, Lat, Lng, UltimaAct; telemetría/ubicación contextual separada del perfil; no crear sin aprobación. |
 
 ## Bloqueos para convertir este borrador en contrato
 1. Verificar headers y posiciones físicas en snapshot aislado autorizado; no asumir que código coincide con Sheets live.
