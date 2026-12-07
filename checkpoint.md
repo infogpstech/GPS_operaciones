@@ -2875,3 +2875,10 @@ H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas
 - Run `47929674178` sobre el commit `02296d4`: FAILURE; 266 pruebas pasaron y el archivo nuevo no cargó por saltos de línea escapados incorrectamente. Corrección subida en `b2359d3`; nueva ejecución pendiente.
 - El harness valida ambos sentidos de D26 en fixtures sintéticos. No representa constraints físicas ni runtime integrado.
 - DATA-169 sigue abierto; no modificar GOS_CORE/Users externo ni main. Siguiente: confirmar CI verde y continuar la implementación de contrato en la siguiente capa permitida.
+
+
+## CI verde — D26 bidireccional — 2026-12-07
+- Run `47929768023` para commit `b2359d36c42c9e47ad511da2843584eef8b936bc`: SUCCESS; `npm test` completado en GitHub Actions.
+- Se validó el harness de provisión y las comprobaciones bidireccionales D26. El run fallido anterior `47929674178` queda registrado como intento corregido, no como estado final.
+- Commit anterior al presente checkpoint: `b2359d36c42c9e47ad511da2843584eef8b936bc`; este commit registra el resultado CI.
+- Rama `v1_work`: 1,286 commits ahead / 2 behind respecto de `main`; SHA de `main` continúa `203f3c36b7ca41bdbab8b9001a2e2905a8ef7a40`. No se hizo merge ni rebase.
