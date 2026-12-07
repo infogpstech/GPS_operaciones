@@ -198,3 +198,11 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - Frontend utiliza RoleID y permisos UI configurables para presentar menús y acciones; los nombres visibles son etiquetas, no claves de lógica.
 - Evitar consultas repetitivas: proyectar rol junto al perfil y reutilizar el estado frontend durante la sesión.
 - D27 cierra la cardinalidad de roles en R2. Continúan pendientes ownership/contratos Admin-Auth, PK/FK/UK finales, flujo idempotente/recuperación, integridad D26, migración y revisión.
+
+
+## DATA-169-R2 — proyección dinámica de permisos UI por RoleID (2026-12-07)
+- Se amplió el harness con `resolveFrontendPermissions`: resuelve permisos activos usando RoleID, catálogo Roles y filas de permisos; no compara nombres visibles ni usa roles hardcodeados.
+- Se comprueba que RoleID desconocido/inactivo produce una lista vacía, sin fallback, y que GOS-Auth no recibe RoleID ni permisos UI al crear credenciales.
+- CI run `47934062577` sobre `5ba5808f664184266012d78a85d13a86687e0fb2`: SUCCESS; `npm test` 311/311 PASS, 0 FAIL.
+- El harness sigue siendo contrato sintético, no implementación conectada a runtime. No modificar main.js/gos-core.js ni crear endpoints hasta completar DATA-169, DATA-170, F-33 y Gate 0 según la norma.
+- Próximo R2: terminar conciliación final de ownership/contratos Admin-Auth, claves y restricciones conceptuales; revisión cruzada con matriz de propiedad y SchemaRegistry antes de declarar R2 cerrada.
