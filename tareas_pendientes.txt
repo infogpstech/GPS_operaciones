@@ -5787,3 +5787,12 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - Se corrigió la expectativa de prueba para coincidir exactamente con `TECHNICIAN_ACCOUNT_MISSING_TECHNICO_ROLE`.
 - Commit correctivo: `c42d68d160898507c72c77ad69d0afe8a2d3581c`.
 - El próximo GOS static audit debe confirmar el resultado final; no se marca D27 como CI aprobado hasta entonces.
+
+
+## D27 — CI aprobado y revisión del contrato (2026-12-07)
+- Run `47933429434` sobre `c42d68d160898507c72c77ad69d0afe8a2d3581c`: SUCCESS; `npm test` 305/305 PASS, 0 FAIL.
+- Code Review del cambio de contrato: aprobado después de corregir la precedencia de comparación escalar y el texto de una aserción. Diff final de la última corrección limitado a la expectativa del error; la corrección lógica está en commit `5aaf6edee98d9a8f20e689cab266663d9ffd54c7`.
+- Commits: `75b9148836158e77cfb52dd0bf54a11def5955fd` (contrato escalar/pruebas), `5aaf6edee98d9a8f20e689cab266663d9ffd54c7` (comparación estricta), `c42d68d160898507c72c77ad69d0afe8a2d3581c` (aserción corregida).
+- Commit documental anterior: `d904c0c5b777f86e215e9482db78ce2990c6a07a`; HEAD antes de este registro.
+- D27 queda aprobada y verificada en harness sintético. No equivale a implementación runtime ni autoriza Gate 0, F-33, Sheets reales o Beta.
+- Siguiente bloque DATA-169-R2: terminar conciliación de contratos/ownership Admin-Auth, restricciones e integridad restante; luego cerrar R2 mediante Code Review antes de DATA-170.
