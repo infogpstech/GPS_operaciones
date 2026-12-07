@@ -3142,3 +3142,16 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - Tecnicos_Ubicacion agregado a la tabla de entidades candidatas fuera de las 28 actuales; propietario GOS-Dispatch propuesto, pendiente de aprobación.
 - Se mantiene SchemaRegistry BORRADOR; ninguna entidad se crea ni se materializa por este registro.
 - Próximo: barrido final de referencias D25/UsuarioID y Users externos en matriz/SchemaRegistry/modelo; consolidar tareas, auditoría, changelog y contexto; verificar HEAD/main y CI final.
+
+
+## DATA-169-R2 — estado final de implementación controlada (2026-12-07)
+- HEAD al iniciar este cierre documental: 7c5ad198b4bb0b2a7072411ac5a664579d712dc5; rama v1_work. main permanece sin modificar; verificación final de ref pendiente.
+- H-R2-01..04 resueltos en harness: catálogo RoleID activo/configurable, integridad Admin/Auth, allowlists, DTO sin secretos y recuperación idempotente ante rol desactivado.
+- H-R2-05 diseño lógico PK/FK/UK, estados y normalización NFC+trim+lowercase incorporado; colisión canónica probada. Constraints físicas, tipos/nullability y preflight de datos se reservan a DATA-170/F-33.
+- H-R2-06 README.MD confirmado como nombre real; Instrucciones.txt contiene solicitud original.
+- H-R2-07 ownership Tecnicos reconciliado: Admin es owner de identidad/perfil por D26; Dispatch consumidor. H-R2-08 D25 usa TecnicoID como FK/sujeto/anti-solape; SchemaRegistry y matriz alineados.
+- Matriz F-33, SchemaRegistry preliminar, arquitectura y modelo lógico actualizados. Users externo queda excluido; cuentas GOS se crean nativamente, sin migración.
+- CI harness final: run 47937175409, SHA a8a3a7bd1c7e55f1898259b8ff2c4ab844b9dfd0, SUCCESS 324/324, 0 fallos, 0 omitidas. Comparación con backups y Code Review interno completados.
+- Sin cambios de runtime, main.js, gos-core.js, endpoints, Apps Script, datos reales, hojas, deployments ni GPSpedia.
+- Pendiente de aprobación: propuesta de constraints lógicas DATA-169-R2 y decisión sobre Tecnicos_Ubicacion (GOS-Dispatch) para Lat/Lng/UltimaAct. La entidad permanece candidata; no crearla sin autorización.
+- Siguiente: actualizar plan general/plan de implementación/changelog/contexto, ejecutar barrido residual, verificar HEAD y main, revisar workflows de documentación. Tras aprobación del modelo, preparar DATA-170; Gate 0/F-33/Beta siguen bloqueados.

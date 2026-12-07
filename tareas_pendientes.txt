@@ -5822,3 +5822,20 @@ DATA-169-R2 — tareas derivadas de auditoría focalizada (2026-12-07)
 [PENDIENTE] R2-T06: reconciliar modelo/matriz/SchemaRegistry y Code Review final.
 Expedientes: auditoria_focalizada_DATA169_R2_2026-12-07.md y plan_implementacion_DATA169_R2_Admin_Auth_2026-12-07.md. DATA-170, Gate 0, F-33 y Beta bloqueados.
 ================================================================================
+
+
+
+================================================================================
+DATA-169-R2 — estado de implementación controlada y aprobación (2026-12-07)
+================================================================================
+[HECHO] R2-T01: catálogo Roles sintético y validación RoleID activo en prepare/activate; configurable por ID.
+[HECHO] R2-T02: auditor Admin/Auth; ACTIVE requiere credencial activa; PROVISIONING puede esperar; credenciales huérfanas/duplicadas rechazadas; CredentialID PK y UsuarioID UNIQUE.
+[HECHO] R2-T03: allowlists de comandos Admin/Auth y proyección frontend sin secretos.
+[HECHO] R2-T04: rol desactivado durante provisión deja PROVISIONING y se recupera idempotentemente tras reactivación.
+[HECHO] R2-T05: propuesta PK/FK/UK, estados, desactivación lógica y normalización NFC+trim+lowercase; prueba de colisión Unicode/case/espacios. Preflight físico de colisiones y tipos se reserva para DATA-170/F-33.
+[HECHO] R2-T06: revisión cruzada modelo/matriz/SchemaRegistry/arquitectura; Tecnicos perfil queda bajo GOS-Admin; D25 usa TecnicoID; Users externo queda prohibido y no se migra.
+[APROBACIÓN PENDIENTE] R2-T07: decidir si se crea Tecnicos_Ubicacion bajo GOS-Dispatch para separar Lat/Lng/UltimaAct legacy. No crear ni implementar sin aprobación explícita.
+[APROBACIÓN PENDIENTE] Revisión del paquete de claves/restricciones lógicas DATA-169-R2 antes de DATA-170. El modelo es propuesta técnica; SchemaRegistry sigue BORRADOR.
+CI harness final: run 47937175409, commit a8a3a7bd1c7e55f1898259b8ff2c4ab844b9dfd0, SUCCESS 324/324 PASS, 0 FAIL, 0 skipped. No runtime productivo ni datos reales.
+DATA-170, DATA-171, Gate 0, F-33, despliegues y Beta siguen bloqueados hasta sus criterios y aprobaciones.
+================================================================================

@@ -4490,3 +4490,12 @@ AUDITORÍA FOCALIZADA DATA-169-R2 — ADMIN/AUTH (2026-12-07)
 ================================================================================
 Auditoría focalizada completada. Expediente: auditoria_focalizada_DATA169_R2_2026-12-07.md. H-R2-01..06 identificados: validación RoleID contra catálogo activo, integridad transversal Admin/Auth, allowlists de payload/DTO, recuperación ante rol desactivado, constraints/normalización sin cerrar y nombre real README.MD. D27 permanece resuelta. R2 sigue abierta; implementación autorizada solo en harness sintético. Sin runtime ni datos reales.
 ================================================================================
+
+
+
+================================================================================
+AUDITORÍA FOCALIZADA DATA-169-R2 — CIERRE TÉCNICO PARA REVISIÓN (2026-12-07)
+================================================================================
+Implementación controlada en harness completada. H-R2-01..04 resueltos en pruebas sintéticas; H-R2-05 con propuesta lógica PK/FK/UK, estados y normalización NFC+trim+lowercase probada; H-R2-06 README.MD verificado; H-R2-07 ownership Tecnicos corregido según Instrucciones.md D26; H-R2-08 referencias D25 corregidas a TecnicoID. Matriz F-33, SchemaRegistry preliminar, arquitectura y modelo reconciliados. CI final run 47937175409: SUCCESS 324/324 PASS, 0 FAIL, 0 skipped. Code Review interno y comparación con blob backup completados.
+Pendiente de aprobación del usuario: paquete de constraints lógicas DATA-169-R2 y propuesta de entidad Tecnicos_Ubicacion/owner GOS-Dispatch. Esta última no se crea ni implementa. SchemaRegistry sigue BORRADOR. Sin cambios runtime, main.js, gos-core.js, endpoints, Apps Script, datos reales o GPSpedia. DATA-170/Gate 0/F-33/Beta no se declaran aprobados.
+================================================================================
