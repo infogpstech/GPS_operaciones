@@ -16,12 +16,12 @@ function validateTechnician(technician) {
 }
 
 function effectiveEnd(assignment) {
-  if (assignment.estado === 'CANCELLED') return null;
-  if (assignment.estado === 'CLOSED') {
-    if (!assignment.fechaCierre) throw new Error('CLOSED_ASSIGNMENT_WITHOUT_CLOSE_DATE');
-    return assignment.fechaCierre;
+  if (assignment.Estado === 'CANCELLED') return null;
+  if (assignment.Estado === 'CLOSED') {
+    if (!assignment.FechaCierre) throw new Error('CLOSED_ASSIGNMENT_WITHOUT_CLOSE_DATE');
+    return assignment.FechaCierre;
   }
-  return assignment.fechaFin;
+  return assignment.FechaFin;
 }
 
 function intervalsOverlap(aStart, aEnd, bStart, bEnd) {
@@ -196,4 +196,35 @@ test('D25: missing close reason and invalid date range are rejected', () => {
     }, []),
     /INVALID_DATE_RANGE/
   );
+});
+
+test('D25: an early-closed assignment releases later dates for the same technician', () => {
+  const closed = assignment({
+    Estado: 'CLOSED',
+    FechaInicio: '2026-12-01',
+    FechaFin: '2026-12-20',
+    FechaCierre: '2026-12-05'
+  });
+  const next = createTemporaryAssignment(technician, {
+    AsignacionTemporalID: 'ASG-NEXT',
+    SectorDestinoID: 'SEC-NEXT',
+    FechaInicio: '2026-12-06',
+    FechaFin: '2026-12-10',
+    Motivo: 'Nueva cobertura',
+    hoy: '2026-12-01'
+  }, [closed]);
+  assert.equal(next.TecnicoID, technician.TecnicoID);
+});
+
+test('D25: cancelled assignments do not reserve a temporal sector interval', () => {
+  const cancelled = assignment({ Estado: 'CANCELLED' });
+  const next = createTemporaryAssignment(technician, {
+    AsignacionTemporalID: 'ASG-REPLACEMENT',
+    SectorDestinoID: 'SEC-REPLACEMENT',
+    FechaInicio: '2026-12-10',
+    FechaFin: '2026-12-12',
+    Motivo: 'Reprogramación',
+    hoy: '2026-12-01'
+  }, [cancelled]);
+  assert.equal(next.Estado, 'SCHEDULED');
 });
