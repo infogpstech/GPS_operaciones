@@ -2882,3 +2882,11 @@ H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas
 - Se validó el harness de provisión y las comprobaciones bidireccionales D26. El run fallido anterior `47929674178` queda registrado como intento corregido, no como estado final.
 - Commit anterior al presente checkpoint: `b2359d36c42c9e47ad511da2843584eef8b936bc`; este commit registra el resultado CI.
 - Rama `v1_work`: 1,286 commits ahead / 2 behind respecto de `main`; SHA de `main` continúa `203f3c36b7ca41bdbab8b9001a2e2905a8ef7a40`. No se hizo merge ni rebase.
+
+
+## Implementación de referencia D25 + CI — 2026-12-07
+- Se añadió `tests/gos/data169-temporary-sector-assignment-contract.test.js` (commit `10e4d3f0690124f603ab18f9fb3d73146c61e8ac`) y se corrigió la gestión de cierres/fechas en `1efa7d7f137b82754da5d98b9874a97f99399fcd`.
+- Casos D25: sector efectivo/base, rango inclusivo, anti-solape por TecnicoID, períodos coincidentes de técnicos distintos, cierre anticipado, liberación de fechas posteriores, cancelación, falta de sector base y conflicto ambiguo.
+- Run `47929980616`: SUCCESS; `npm test` pasó con los harnesses D26 y D25.
+- Documentación R2 actualizada en `4ed1c535269308437af98ecf324f74c0f885ac31`; registro de tareas en `ebb7c7945dbb21f41dc79051510ea3b6103217ec`; este commit registra el CI y commits anteriores.
+- El harness D25 recibe fechas ISO normalizadas y no decide zona horaria. No hay integración runtime ni cambios en hojas reales.
