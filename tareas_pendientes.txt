@@ -5758,14 +5758,11 @@ GOS-DATA-169-R3/R4 — CONTINUIDAD (2026-12-07)
 - Se reinicia el ciclo de revisión para esta corrección; CI posterior pendiente.
 
 
-## DATA-169-R2 — evidencia de cardinalidad de roles y decisión D27 pendiente (2026-12-07)
-Auditoría focalizada de consumidores existentes:
-- `main.js`: el objeto RBAC lee un único valor escalar `AppState.user.Privilegios` y compara cadenas (líneas 14–25); los formularios mantienen una lista fija de roles (alrededor de línea 5006). Otros bloques repiten comparaciones escalares.
-- `services/gos/gos-core.js`: el contrato legacy de usuarios recibe un campo escalar `privilegios`, lo devuelve desde una columna y lo actualiza en una sola celda; no representa una relación Usuario_Roles.
-- El inicializador contiene catálogos Roles y Permisos, pero Permisos referencia el rol mediante texto en el esquema legacy. Esto no constituye un contrato RoleID/Usuario_Roles aprobado.
-- La arquitectura de ocho servicios asigna perfiles/roles/permisos a GOS-Admin y deja la organización de visibilidad al frontend; no autoriza RBAC backend.
-- Evidencia insuficiente para concluir que el producto deba prohibir roles adicionales: el runtime actual es legado y no define necesidades futuras de composición. No fijar cardinalidad por inferencia.
-Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad de asignación de roles hasta respuesta del usuario. Las demás tareas independientes continúan habilitadas.
+## DATA-169-R2 — evidencia de cardinalidad y resolución D27 (2026-12-07)
+- Se confirmó el patrón escalar heredado en main.js/gos-core.js; D27 resuelve explícitamente la cardinalidad futura: un único Usuarios.RoleID.
+- No se crea Usuario_Roles ni roleIds. Backend entrega RoleID sin RBAC/revalidación por llamada; frontend organiza visibilidad con permisos configurables.
+- Harness sintético alineado a roleId escalar; CI run 47933429434 SUCCESS, 305/305 PASS.
+- R2 continúa pendiente únicamente por conciliación de contratos/ownership Admin-Auth, PK/FK/UK y nullability finales, integridad/flujo coordinado y revisión completa.
 
 
 ## D27 aprobada — rol único por cuenta y rendimiento (2026-12-07)

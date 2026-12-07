@@ -46,7 +46,7 @@ La aprobación de ownership D01-D11 permite documentar este reparto, pero no apr
 - Roles: RoleID estable, Nombre editable, Estado.
 - Permisos UI: PermissionID estable, RoleID, Módulo, Acción y Estado.
 - Usuario proyecta RoleID como referencia; la UI resuelve el nombre y permisos desde GOS-Admin.
-- La cardinalidad de la asignación de rol se conserva como propuesta de un rol principal por usuario, coherente con el perfil escalar actual, pero debe verificarse en todos los consumidores antes de constraint.
+- D27 aprobada: cada cuenta tiene un único Usuarios.RoleID escalar; no existe tabla puente Usuario_Roles. Una cuenta ACTIVE debe tener un RoleID; PROVISIONING puede permanecer sin asignar.
 - No comparar nombres visibles para determinar privilegios internos. Los identificadores internos no cambian al renombrar un rol.
 - Administrador y desarrollador deben mapearse a perfiles/roles separados y áreas de UI separadas.
 
@@ -64,7 +64,7 @@ La aprobación de ownership D01-D11 permite documentar este reparto, pero no apr
 - PK/UK/FK finales y tipos/nullability de cada columna, excepto la decisión conceptual D26 ya aprobada: relación 1:1 obligatoria y FK temporal por TecnicoID.
 - Unicidad del nombre de sector/rol.
 - Nullability/defaults y valores de estado.
-- Relación exacta de roles y permisos y si un usuario puede tener roles adicionales.
+- Columnas físicas finales y constraints de integridad de roles/permisos; D27 ya resolvió un único RoleID escalar por cuenta.
 - Migración de referencias textuales existentes.
 - Zona horaria operativa concreta.
 - Bootstrap y seeds de catálogo.
@@ -112,7 +112,7 @@ La decisión de negocio queda fijada así:
 ### Implicaciones de implementación pendientes de validación
 - GOS-Admin mantiene el perfil Usuarios, el perfil Tecnicos, Roles y la relación; GOS-Auth mantiene exclusivamente credenciales. La creación de cuenta y perfil requiere un flujo coordinado con idempotencia y recuperación ante fallos parciales, sin transferir propiedad de datos entre servicios.
 - El esquema debe definir cómo asegurar la regla inversa: un usuario asignado al rol Tecnico debe tener perfil técnico. UNIQUE/NOT NULL en Tecnicos.UsuarioID asegura solo una dirección; la otra se valida mediante comando coordinado y pruebas de integridad, o una constraint compatible con el almacenamiento aprobado. No asumir triggers/transactions no soportados por Sheets.
-- La regla de rol único vs. roles adicionales por usuario no queda decidida por D26. El mínimo aprobado es que la cuenta técnica tenga asignado el rol Tecnico; revisar los consumidores y el modelo Roles/Permisos antes de fijar cardinalidad de asignaciones de roles.
+- D27 posterior a D26 resuelve que toda cuenta tiene un único RoleID escalar. Las cuentas técnicas reciben el RoleID configurable del rol funcional Tecnico. No crear tabla puente ni permitir colecciones.
 - Los técnicos y usuarios se crean nativamente en GOS. No consultar, exportar ni migrar datos de Users de GPSpedia.
 - Las referencias históricas por nombre se migrarán a TecnicoID mediante mapeo verificable; las coincidencias ambiguas deben quedar en cuarentena para resolución, nunca asignarse automáticamente por nombre.
 

@@ -162,7 +162,7 @@ La decisión D25 queda resuelta: no se manejarán varios sectores activos simult
 - Asignaciones temporales D25 deben apuntar a una identidad estable única. DATA-169-R2 debe resolver si UsuarioID y TecnicoID se enlazan 1:1 o si la asignación referencia TecnicoID directamente; no duplicar asignaciones paralelas.
 
 ### Usuarios y roles
-- Usuarios.UsuarioID PK; RoleID FK único en la proyección actual (N usuarios : 1 rol), pendiente de validar todos los formularios/consumidores antes de fijar constraint.
+- Usuarios.UsuarioID PK; RoleID FK escalar único por usuario (N usuarios : 1 rol), cardinalidad aprobada por D27; no existe relación Usuario_Roles.
 - Roles.RoleID PK; Nombre configurable y Estado. No usar el nombre como código de lógica ni fijar nombres/alias en arrays.
 - Permisos UI: PermissionID PK; RoleID FK; Módulo/Acción/Estado; combinación RoleID+Módulo+Acción candidata UNIQUE.
 - El panel administrador gestiona catálogo de roles y asignaciones Usuario.RoleID. La UI obtiene la definición y la matriz visible de permisos desde GOS-Admin. Esta configuración no es autorización backend.
@@ -222,7 +222,7 @@ Entidad nueva propuesta, fuera del inventario actual de 28 tablas:
 - Tecnicos.UsuarioID UNIQUE + NOT NULL impide perfiles sin cuenta y evita que una cuenta se asocie a varios técnicos.
 - La regla inversa —toda cuenta con rol Tecnico debe tener un perfil Tecnicos— debe validarse en el comando coordinado de alta/cambio de rol y en el SchemaInitializer/auditoría de integridad. No asumir CHECK cross-sheet, triggers o transacciones distribuidas no soportadas.
 - La operación de alta debe ser idempotente por una clave de solicitud estable y dejar estados de provisión/reintento observables hasta completar perfil, rol y credencial. La estrategia exacta de coordinación/compensación queda pendiente de revisión técnica de DATA-169.
-- D26 no determina si los usuarios pueden tener roles adicionales al rol Tecnico. No fijar cardinalidad de Usuarios↔Roles ni crear tabla puente por inferencia.
+- D27 aprobada: cada usuario tiene un único RoleID escalar FK a Roles.RoleID. No hay roles adicionales simultáneos, arreglo de roles ni tabla Usuario_Roles. El rol es nulo solo durante PROVISIONING; ACTIVE requiere un RoleID.
 
 ### Brechas runtime verificadas
 - La hoja Tecnicos actual usa ID, Nombre, Lat, Lng, UltimaAct, Sector; no contiene UsuarioID ni SectorBaseID.

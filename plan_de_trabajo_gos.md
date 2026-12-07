@@ -719,11 +719,8 @@ Añadir/ejecutar tests aislados con mocks de SpreadsheetApp, DriveApp, LockServi
 - No se autoriza migración ni cambios productivos mientras Gate 0/F-33 siga bloqueado.
 
 
-## DATA-169-R2 — evidencia de cardinalidad de roles y decisión D27 pendiente (2026-12-07)
-Auditoría focalizada de consumidores existentes:
-- `main.js`: el objeto RBAC lee un único valor escalar `AppState.user.Privilegios` y compara cadenas (líneas 14–25); los formularios mantienen una lista fija de roles (alrededor de línea 5006). Otros bloques repiten comparaciones escalares.
-- `services/gos/gos-core.js`: el contrato legacy de usuarios recibe un campo escalar `privilegios`, lo devuelve desde una columna y lo actualiza en una sola celda; no representa una relación Usuario_Roles.
-- El inicializador contiene catálogos Roles y Permisos, pero Permisos referencia el rol mediante texto en el esquema legacy. Esto no constituye un contrato RoleID/Usuario_Roles aprobado.
-- La arquitectura de ocho servicios asigna perfiles/roles/permisos a GOS-Admin y deja la organización de visibilidad al frontend; no autoriza RBAC backend.
-- Evidencia insuficiente para concluir que el producto deba prohibir roles adicionales: el runtime actual es legado y no define necesidades futuras de composición. No fijar cardinalidad por inferencia.
-Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad de asignación de roles hasta respuesta del usuario. Las demás tareas independientes continúan habilitadas.
+## DATA-169-R2 — D27 resuelta (2026-12-07)
+- Un RoleID escalar por cuenta, administrado por GOS-Admin.
+- Backend proyecta el RoleID sin revalidación RBAC por llamada; frontend configura visibilidad con permisos UI.
+- No Usuario_Roles ni arrays. CI 47933429434: 305/305 PASS.
+- R2 sigue pendiente de completar contratos Admin/Auth, constraints e integridad y Code Review final.
