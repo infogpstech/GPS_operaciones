@@ -5691,3 +5691,10 @@ GOS-DATA-169-R3/R4 — CONTINUIDAD (2026-12-07)
 - Es prueba de contrato, no runtime productivo. No conecta deployments ni modifica Sheets; Gate 0/F-33 y revisión DATA-169 siguen vigentes.
 - Commits: `6dfdd4e3afc5b48c2ef6790a108323ee1c0edd85` (harness); el contrato R2 se documentó en commit posterior.
 - Pendiente inmediato: ejecutar `npm test` en CI, revisar cobertura y ajustar harness si falla; después trasladar el flujo aprobado a los servicios propietarios cuando se libere Gate 0.
+
+
+## CI DATA-169 provisioning harness — 2026-12-07
+- GitHub Actions run `47929525526`, job `static-audit`, ejecutó `npm test` y terminó `success`.
+- El harness nuevo contiene 10 casos específicos de provisión/idempotencia; la ejecución completa de `npm test` del repositorio también pasó.
+- Se verificó que RoleID forma parte de la huella idempotente: cambiar el rol con la misma clave se rechaza.
+- No declarar implementado el runtime: esta entrega es contrato ejecutable aislado. Próxima implementación permitida: completar el flujo de recuperación/operación pendiente en la capa coordinadora después de aprobar contratos Admin/Auth y Gate 0/F-33.
