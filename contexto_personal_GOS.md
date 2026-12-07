@@ -1795,3 +1795,14 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 
 ## Continuidad DATA-169-R2 — auditoría focalizada Admin/Auth (2026-12-07)
 Auditoría focalizada completada y documentada. D27 no se reabre. H-R2-01: falta validar RoleID contra catálogo activo; H-R2-02: faltan invariantes completas de credenciales; H-R2-03: allowlists/DTO requieren aserciones; H-R2-04: falta rol desactivado durante provisión y recuperación; H-R2-05: constraints lógicas/normalización sin cerrar. Plan en plan_implementacion_DATA169_R2_Admin_Auth_2026-12-07.md. Próxima implementación solo harness sintético; no tocar Users externo, GPSpedia ni runtime mientras Gate 0/F-33 siga bloqueado.
+
+
+
+## Continuidad DATA-169-R2 — implementación controlada completada (2026-12-07)
+- Se ejecutó auditoría focalizada Admin/Auth, plan por fases e implementación controlada en harness Node sintético.
+- H-R2-01..04 resueltos: catálogo RoleID activo/configurable, integridad Admin/Auth, allowlists/DTO sin secretos y recuperación idempotente ante rol desactivado.
+- H-R2-05: diseño lógico PK/FK/UK, estados, desactivación y normalización NFC+trim+toLowerCase; colisión canónica probada. Preflight de datos físicos y SchemaRegistry v1 se reservan a DATA-170/F-33.
+- H-R2-06: README canónico es README.MD. H-R2-07: Tecnicos perfil pertenece a GOS-Admin según Instrucciones.md D26; matriz, SchemaRegistry, arquitectura y modelo alineados. H-R2-08: D25 usa TecnicoID como sujeto/FK/anti-solape.
+- CI final run 47937175409: SUCCESS 324/324 PASS, 0 FAIL, 0 skipped. Code Review interno y comparación con blob backup completados.
+- Users externo no se consulta, exporta, importa ni migra; cuentas GOS se crean nativamente. No runtime, endpoints, datos reales, GPSpedia ni deployments.
+- DATA-169-R2 queda lista para aprobación del paquete lógico PK/FK/UK. Tecnicos_Ubicacion bajo GOS-Dispatch permanece propuesta pendiente de aprobación. No iniciar DATA-170/Gate 0/F-33/Beta antes de aprobación y gates.

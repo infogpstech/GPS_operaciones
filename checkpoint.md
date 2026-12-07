@@ -3168,3 +3168,14 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - ChangesLogs.txt actualizado con implementación controlada, CI 324/324, Code Review, reconciliación y decisiones pendientes.
 - HEAD al iniciar esta consolidación: 71ca2189e145a9721b2e8af6024e83bf8aec6722. Próximo commit actualizará contexto personal y checkpoint con el HEAD final.
 - Estado: R2 lista para aprobación de PK/FK/UK lógicas. Tecnicos_Ubicacion requiere aprobación separada. No marcar DATA-169-R2 cerrada ni iniciar DATA-170 hasta aprobación.
+
+
+## Checkpoint de continuidad — DATA-169-R2 lista para aprobación (2026-12-07)
+- HEAD antes de este commit: b25384be6a4208b6751f55afbfb9d95c7b3f0678; rama de trabajo v1_work. Este commit debe dejar el checkpoint incluido.
+- Trabajo realizado: auditoría focalizada; plan por fases; harness RoleID/Admin/Auth/credential invariants/allowlists/DTO/normalización; CI 324/324; Code Review y comparación con backups.
+- Documentos actualizados: Instrucciones.txt, Auditoria.txt, ChangesLogs.txt, contexto_personal_GOS.md, tareas_pendientes.txt, plan_de_trabajo_gos.md, plan_implementacion_DATA169_R2_Admin_Auth_2026-12-07.md, auditoria_focalizada_DATA169_R2_2026-12-07.md, modelo_logico_catalogos_GOS_DATA169_R2_2026-12-07.md, matriz_propiedad_tablas_servicios_GOS_F33_2026-12-01.md, schema_registry_preliminar_GOS_F33_2026-12-01.md y arquitectura_servicios_GOS.md.
+- D25: Asignaciones_Temporales_Sector usa TecnicoID. D26: Técnico↔Cuenta 1:1 obligatoria; Tecnicos owner GOS-Admin. D27: RoleID escalar y UI dinámica sin RBAC por petición.
+- Hallazgos H-R2-01..08 atendidos; R2 lista para aprobación del diseño lógico PK/FK/UK, no se marca cerrada hasta aprobación del usuario.
+- Tecnicos_Ubicacion (GOS-Dispatch) es una propuesta separada para Lat/Lng/UltimaAct; no crear tabla, endpoint ni mover datos sin aprobación.
+- Próximo paso: barrido residual y verificación final GitHub (HEAD v1_work, main intacta, workflows); solicitar aprobación del diseño lógico R2. Tras aprobación, planificar DATA-170; no iniciar antes.
+- Restricciones mantenidas: main NO MODIFICAR; sin runtime, endpoints, Apps Script, Sheets/Drive reales, GPSpedia, migración de Users externo ni despliegues.
