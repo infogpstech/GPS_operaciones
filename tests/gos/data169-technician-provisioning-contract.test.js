@@ -39,6 +39,11 @@ async function provisionTechnician(input, password, ports) {
   });
 }
 
+function normalizeUsername(value) {
+  if (typeof value !== 'string') throw new Error('USERNAME_REQUIRED');
+  return value.normalize('NFC').trim().toLowerCase();
+}
+
 function validateRequest(input, password) {
   for (const key of [
     'requestId', 'username', 'fullName', 'technicianId',
@@ -133,7 +138,7 @@ function createProvisioningFixture(options = {}) {
         return { usuarioId: existing.usuarioId, tecnicoId: existing.tecnicoId };
       }
 
-      const username = command.username.trim().toLowerCase();
+      const username = normalizeUsername(command.username);
       if ([...this.users.values()].some(row => row.username === username)) {
         throw new Error('USERNAME_CONFLICT');
       }
@@ -685,4 +690,25 @@ test('DATA-169 R2: frontend RoleID projection never exposes credential material'
   assert.deepEqual(projected, { usuarioId: 'USR-1', roleId: 'ROLE-TECNICO' });
   assert.equal(Object.hasOwn(projected, 'passwordDigest'), false);
   assert.equal(Object.hasOwn(projected, 'password'), false);
+});
+
+
+test('DATA-169 R2: username uniqueness uses NFC, trim and case-insensitive canonical form', async () => {
+  const fixture = createProvisioningFixture();
+  const firstRequest = {
+    ...request, requestId: 'REQ-NFC-001', technicianId: 'TEC-NFC-001',
+    username: '  TÉCNICO.DEMO  '
+  };
+  await provisionTechnician(firstRequest, 'synthetic-password', fixture.ports);
+  assert.equal(fixture.admin.users.get('USR-1').username, 'técnico.demo');
+  const canonicallyEquivalentRequest = {
+    ...request, requestId: 'REQ-NFC-002', technicianId: 'TEC-NFC-002',
+    username: 'te\u0301cnico.demo'
+  };
+  await assert.rejects(
+    provisionTechnician(canonicallyEquivalentRequest, 'synthetic-password', fixture.ports),
+    /USERNAME_CONFLICT/
+  );
+  assert.equal(fixture.admin.users.size, 1);
+  assert.equal(normalizeUsername('  TÉCNICO.DEMO  '), normalizeUsername('te\u0301cnico.demo'));
 });

@@ -3077,3 +3077,10 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - Comparación manual test contra backup: blob previo 4bbecbd47f6a32b206a80423fe057aff7baebb25; diff acotado a 80 líneas netas agregadas y cambios en fixtures/assertions. No se modificó runtime. Code Review interno sin defectos pendientes en el alcance revisado.
 - Diseño lógico de PK/FK/UK, estados, NFC/trim/lowercase, desactivación y límites de Sheets incorporado a sección 15 del modelo R2. Fase 3 del plan actualizada.
 - Siguiente: implementar normalización canónica en harness y probar colisiones; después actualizar matriz F-33/SchemaRegistry preliminar solo como propuesta, revisar coherencia y decidir cierre DATA-169-R2. DATA-170/F-33/Gate 0/Beta no se liberan automáticamente.
+
+
+## DATA-169-R2 — normalización canónica de Nombre_Usuario en harness (2026-12-07)
+- Backup previo del test: afb565b46586665d9a2911d40bb828daf367f4e8; backup previo checkpoint: a6bb59a5cd5a340ad1c3887754b61d9cb9310671.
+- Se incorpora normalizeUsername: NFC + trim + toLowerCase; el fixture Admin persiste y compara la clave canónica.
+- Nueva prueba cubre espacios, mayúsculas y dos representaciones Unicode canónicamente equivalentes; la segunda cuenta se rechaza como USERNAME_CONFLICT sin duplicar perfiles.
+- Implementación solo sintética; no se modifica runtime ni datos. CI pendiente.
