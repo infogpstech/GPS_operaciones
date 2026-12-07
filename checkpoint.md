@@ -3056,3 +3056,9 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
   3. La prueba ACTIVE sin credencial borraba USR-1, pero el fixture ya había insertado otro usuario y el ID sintético resultaba USR-2; ahora localiza por requestId, sin asumir ID derivado del tamaño.
 - Backup previo de test: blob SHA `937c066bc3e1fef36c14cadc82339e10047ede11`; backup previo checkpoint: `3f1b7af13a0961ff8efbc70e116eb5908e415d2c`.
 - Nueva ejecución CI pendiente. Se mantienen todas las aserciones; no se cambió runtime.
+
+
+## Corrección de aislamiento de escenarios RoleID (2026-12-07)
+- CI run 47936688844 sobre commit f27b0db: FAILURE; un caso falló porque el mismo requestId se usó primero con RoleID desconocido y luego con otro RoleID, activando correctamente IDEMPOTENCY_KEY_REUSED.
+- La prueba separa los escenarios de RoleID desconocido e inactivo en fixtures independientes; no se debilita la protección de idempotencia.
+- Backup previo test: eb22abbdabd957e2c46b245c7e01af208eb6dd2f; backup checkpoint: 2af78b1736d675e74f6f76ea21a195e36ec1a72f. CI nuevo pendiente.

@@ -312,15 +312,21 @@ test('DATA-169: operational activation requires a resolved RoleID, not a hardcod
 });
 
 test('DATA-169 R2: Admin rejects unknown or inactive RoleID before creating an account', async () => {
-  const fixture = createProvisioningFixture();
+  const unknownFixture = createProvisioningFixture();
   await assert.rejects(
-    provisionTechnician({ ...request, tecnicoRoleId: 'ROLE-MISSING' }, 'synthetic-password', fixture.ports),
+    provisionTechnician({ ...request, tecnicoRoleId: 'ROLE-MISSING' }, 'synthetic-password', unknownFixture.ports),
     /TECHNICO_ROLE_NOT_ACTIVE/
   );
-  fixture.admin.roles.get('ROLE-TECNICO').status = 'INACTIVE';
-  await assert.rejects(provisionTechnician(request, 'synthetic-password', fixture.ports), /TECHNICO_ROLE_NOT_ACTIVE/);
-  assert.equal(fixture.admin.users.size, 0);
-  assert.equal(fixture.auth.ensureCalls, 0);
+  const inactiveFixture = createProvisioningFixture();
+  inactiveFixture.admin.roles.get('ROLE-TECNICO').status = 'INACTIVE';
+  await assert.rejects(
+    provisionTechnician(request, 'synthetic-password', inactiveFixture.ports),
+    /TECHNICO_ROLE_NOT_ACTIVE/
+  );
+  assert.equal(unknownFixture.admin.users.size, 0);
+  assert.equal(inactiveFixture.admin.users.size, 0);
+  assert.equal(unknownFixture.auth.ensureCalls, 0);
+  assert.equal(inactiveFixture.auth.ensureCalls, 0);
 });
 
 test('DATA-169 R2: role deactivation during provisioning blocks activation and recovers idempotently', async () => {
