@@ -57,7 +57,7 @@ function assertD26Integrity(admin, tecnicoRoleId) {
     if (!technician.usuarioId || !admin.users.has(technician.usuarioId)) {
       throw new Error('TECHNICIAN_WITHOUT_GOS_ACCOUNT');
     }
-    if (!admin.users.get(technician.usuarioId).roleIds.includes(tecnicoRoleId)) {
+    if (!admin.users.get(technician.usuarioId).roleId === tecnicoRoleId) {
       throw new Error('TECHNICIAN_ACCOUNT_MISSING_TECHNICO_ROLE');
     }
     if (technicianByUser.has(technician.usuarioId)) {
@@ -66,7 +66,7 @@ function assertD26Integrity(admin, tecnicoRoleId) {
     technicianByUser.set(technician.usuarioId, technician.tecnicoId);
   }
   for (const user of admin.users.values()) {
-    if (user.roleIds.includes(tecnicoRoleId) && !technicianByUser.has(user.usuarioId)) {
+    if (user.roleId === tecnicoRoleId && !technicianByUser.has(user.usuarioId)) {
       throw new Error('TECHNICO_ROLE_WITHOUT_PROFILE');
     }
   }
@@ -102,7 +102,7 @@ function createProvisioningFixture(options = {}) {
       const usuarioId = `USR-${this.users.size + 1}`;
       const user = {
         usuarioId, username, fullName: command.fullName,
-        status: 'PROVISIONING', roleIds: [], requestId: command.requestId
+        status: 'PROVISIONING', roleId: null, requestId: command.requestId
       };
       const technician = {
         tecnicoId: command.technicianId, usuarioId,
@@ -126,7 +126,7 @@ function createProvisioningFixture(options = {}) {
       if (options.failActivation) throw new Error('ADMIN_ACTIVATION_FAILED');
 
       // Owner-local atomic transition: no intermediate active-without-role state.
-      user.roleIds = [...new Set([...user.roleIds, command.tecnicoRoleId])];
+      user.roleId = command.tecnicoRoleId;
       user.status = 'ACTIVE';
       technician.status = 'ACTIVE';
       return {
@@ -182,7 +182,7 @@ test('DATA-169: provisions account, credential and technician profile in owner o
   const result = await provisionTechnician(request, 'synthetic-password', fixture.ports);
   assert.equal(result.status, 'success');
   assert.equal(fixture.admin.users.get('USR-1').status, 'ACTIVE');
-  assert.deepEqual(fixture.admin.users.get('USR-1').roleIds, ['ROLE-TECNICO']);
+  assert.equal(fixture.admin.users.get('USR-1').roleId, 'ROLE-TECNICO');
   assert.equal(fixture.admin.technicians.get('TEC-001').usuarioId, 'USR-1');
   assert.equal(fixture.auth.credentials.has('USR-1'), true);
   assert.equal(fixture.admin.users.get('USR-1').passwordDigest, undefined);
@@ -195,7 +195,7 @@ test('DATA-169: retry after Auth failure resumes the same pending identity', asy
     /AUTH_CREDENTIAL_WRITE_FAILED/
   );
   assert.equal(fixture.admin.users.get('USR-1').status, 'PROVISIONING');
-  assert.deepEqual(fixture.admin.users.get('USR-1').roleIds, []);
+  assert.equal(fixture.admin.users.get('USR-1').roleId, null);
   const result = await provisionTechnician(request, 'synthetic-password', fixture.ports);
   assert.equal(result.status, 'success');
   assert.equal(fixture.admin.users.size, 1);
@@ -221,12 +221,12 @@ test('DATA-169: Admin activation failure leaves a recoverable non-operational pr
   );
   assert.equal(fixture.auth.credentials.size, 1);
   assert.equal(fixture.admin.users.get('USR-1').status, 'PROVISIONING');
-  assert.deepEqual(fixture.admin.users.get('USR-1').roleIds, []);
+  assert.equal(fixture.admin.users.get('USR-1').roleId, null);
   fixture.admin.activateTechnician = async function(command) {
     this.activateCalls++;
     const user = this.users.get(command.usuarioId);
     const technician = this.technicians.get(command.tecnicoId);
-    user.roleIds = [...new Set([...user.roleIds, command.tecnicoRoleId])];
+    user.roleId = command.tecnicoRoleId;
     user.status = technician.status = 'ACTIVE';
     return { status: 'success', usuarioId: user.usuarioId, tecnicoId: technician.tecnicoId };
   };
@@ -307,7 +307,7 @@ test('DATA-169 D26: rejects an account with Tecnico role but no technician profi
   const fixture = createProvisioningFixture();
   fixture.admin.users.set('USR-ORPHAN', {
     usuarioId: 'USR-ORPHAN', username: 'orphan', status: 'ACTIVE',
-    roleIds: ['ROLE-TECNICO'], requestId: 'REQ-ORPHAN'
+    roleId: 'ROLE-TECNICO', requestId: 'REQ-ORPHAN'
   });
   assert.throws(
     () => assertD26Integrity(fixture.admin, 'ROLE-TECNICO'),
@@ -331,7 +331,7 @@ test('DATA-169 D26: rejects two technician profiles linked to the same account',
   const fixture = createProvisioningFixture();
   fixture.admin.users.set('USR-1', {
     usuarioId: 'USR-1', username: 'user', status: 'ACTIVE',
-    roleIds: ['ROLE-TECNICO'], requestId: 'REQ-1'
+    roleId: 'ROLE-TECNICO', requestId: 'REQ-1'
   });
   fixture.admin.technicians.set('TEC-1', { tecnicoId: 'TEC-1', usuarioId: 'USR-1' });
   fixture.admin.technicians.set('TEC-2', { tecnicoId: 'TEC-2', usuarioId: 'USR-1' });
@@ -345,11 +345,41 @@ test('DATA-169 D26: rejects a technician account without the catalog Tecnico Rol
   const fixture = createProvisioningFixture();
   fixture.admin.users.set('USR-1', {
     usuarioId: 'USR-1', username: 'user', status: 'ACTIVE',
-    roleIds: ['ROLE-OTHER'], requestId: 'REQ-1'
+    roleId: 'ROLE-OTHER', requestId: 'REQ-1'
   });
   fixture.admin.technicians.set('TEC-1', { tecnicoId: 'TEC-1', usuarioId: 'USR-1' });
   assert.throws(
     () => assertD26Integrity(fixture.admin, 'ROLE-TECNICO'),
     /TECHNICIAN_ACCOUNT_MISSING_TECHNICO_ROLE/
   );
+});
+
+
+function projectFrontendRole(user) {
+  if (!user || typeof user.roleId !== 'string' || !user.roleId.trim()) throw new Error('USER_ROLE_REQUIRED');
+  return { usuarioId: user.usuarioId, roleId: user.roleId };
+}
+
+test('DATA-169 D27: one account stores one scalar RoleID, not a role collection', async () => {
+  const fixture = createProvisioningFixture();
+  await provisionTechnician(request, 'synthetic-password', fixture.ports);
+  const user = fixture.admin.users.get('USR-1');
+  assert.equal(user.roleId, 'ROLE-TECNICO');
+  assert.equal(Object.hasOwn(user, 'roleIds'), false);
+  assert.equal(Object.hasOwn(user, 'roles'), false);
+});
+
+test('DATA-169 D27: rejects multiple-role payloads instead of silently merging them', () => {
+  assert.throws(() => projectFrontendRole({ usuarioId: 'USR-1', roleId: ['ROLE-A', 'ROLE-B'] }), /USER_ROLE_REQUIRED/);
+});
+
+test('DATA-169 D27: frontend projection receives only the single RoleID needed for UI configuration', () => {
+  assert.deepEqual(projectFrontendRole({ usuarioId: 'USR-1', roleId: 'ROLE-CONFIGURABLE', internalNotes: 'not projected' }), { usuarioId: 'USR-1', roleId: 'ROLE-CONFIGURABLE' });
+});
+
+test('DATA-169 D27: integrity contract rejects a role collection', async () => {
+  const fixture = createProvisioningFixture();
+  await provisionTechnician(request, 'synthetic-password', fixture.ports);
+  fixture.admin.users.get('USR-1').roleId = ['ROLE-TECNICO', 'ROLE-OTHER'];
+  assert.throws(() => assertD26Integrity(fixture.admin, 'ROLE-TECNICO'), /TECHNICIAN_ACCOUNT_MISSING_TECNICO_ROLE/);
 });
