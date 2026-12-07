@@ -423,3 +423,61 @@ test('DATA-169 D27: rejects legacy role collections on any account', () => {
   });
   assert.throws(() => assertSingleRolePerAccount(fixture.admin), /ACCOUNT_ROLE_COLLECTION_NOT_ALLOWED/);
 });
+
+
+function resolveFrontendPermissions(user, roles, permissions) {
+  const { roleId } = projectFrontendRole(user);
+  const role = roles.find(item => item.roleId === roleId && item.status === 'ACTIVE');
+  if (!role) return [];
+  return permissions
+    .filter(item => item.roleId === roleId && item.status === 'ACTIVE')
+    .map(item => ({ module: item.module, action: item.action }));
+}
+
+test('DATA-169 D27: frontend resolves permissions dynamically by RoleID, not role name', () => {
+  const user = { usuarioId: 'USR-UI', roleId: 'ROLE-CUSTOM-01' };
+  const roles = [{ roleId: 'ROLE-CUSTOM-01', name: 'Coordinación', status: 'ACTIVE' }];
+  const permissions = [
+    { roleId: 'ROLE-CUSTOM-01', module: 'Agenda', action: 'view', status: 'ACTIVE' },
+    { roleId: 'ROLE-CUSTOM-01', module: 'Reportes', action: 'export', status: 'ACTIVE' },
+    { roleId: 'ROLE-OTHER', module: 'Admin', action: 'manage', status: 'ACTIVE' }
+  ];
+  assert.deepEqual(resolveFrontendPermissions(user, roles, permissions), [
+    { module: 'Agenda', action: 'view' },
+    { module: 'Reportes', action: 'export' }
+  ]);
+});
+
+test('DATA-169 D27: inactive or unknown RoleID produces no configured UI permissions', () => {
+  const permissions = [{ roleId: 'ROLE-OFF', module: 'Admin', action: 'manage', status: 'ACTIVE' }];
+  assert.deepEqual(
+    resolveFrontendPermissions(
+      { usuarioId: 'USR-UI', roleId: 'ROLE-OFF' },
+      [{ roleId: 'ROLE-OFF', name: 'Old label', status: 'INACTIVE' }],
+      permissions
+    ),
+    []
+  );
+  assert.deepEqual(
+    resolveFrontendPermissions(
+      { usuarioId: 'USR-UI', roleId: 'ROLE-MISSING' },
+      [],
+      permissions
+    ),
+    []
+  );
+});
+
+test('DATA-169 D27: GOS-Auth credential command never receives RoleID or UI permissions', async () => {
+  const fixture = createProvisioningFixture();
+  let authCommand;
+  const original = fixture.auth.ensureCredential;
+  fixture.auth.ensureCredential = async function(command) {
+    authCommand = command;
+    return original.call(this, command);
+  };
+  await provisionTechnician(request, 'synthetic-password', fixture.ports);
+  assert.deepEqual(Object.keys(authCommand).sort(), ['password', 'requestId', 'usuarioId']);
+  assert.equal(Object.hasOwn(authCommand, 'tecnicoRoleId'), false);
+  assert.equal(Object.hasOwn(authCommand, 'permissions'), false);
+});
