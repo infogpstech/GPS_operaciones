@@ -41,3 +41,20 @@ D27 está resuelta. DATA-169-R2 sigue abierta por H-R2-01..05. Se permite implem
 
 ## Tareas
 R2-T01 catálogo RoleID activo y validación en Admin; R2-T02 auditor de integridad Admin/Auth; R2-T03 allowlists y DTO sin secretos; R2-T04 rol desactivado y recuperación idempotente; R2-T05 constraints lógicas/normalización/estados; R2-T06 revisión cruzada y Code Review.
+
+
+## Addendum de revisión cruzada F-33 — H-R2-07/H-R2-08 (2026-12-07)
+### H-R2-07 — contradicción de ownership de Tecnicos
+La normativa vigente Instrucciones.md (D26, líneas 616-630) y arquitectura_servicios_GOS.md establecen que GOS-Admin es propietario de perfiles operativos de técnicos y de la entidad Tecnicos. La matriz F-33 todavía asigna Tecnicos a GOS-Dispatch (perfil operativo/ubicación), y el SchemaRegistry preliminar repite esa asignación en la fila de inventario, aunque su addendum D26 posterior ya establece GOS-Admin. Se trata de documentación obsoleta, no de una nueva decisión de negocio.
+Resolución normativa: Tecnicos (TecnicoID, UsuarioID, Nombre, Estado, SectorBaseID) pertenece a GOS-Admin. GOS-Dispatch consume TecnicoID/SectorID. Las columnas legacy Lat/Lng/UltimaAct mezcladas en la hoja actual no autorizan a Dispatch a escribir el perfil. Se propone separar la telemetría/ubicación de alta frecuencia en una entidad candidata `Tecnicos_Ubicacion` de GOS-Dispatch; esa entidad/ownership adicional se mantiene como propuesta pendiente de aprobación antes de DATA-170, no se implementa ni se considera aprobada en este commit. Mientras no se apruebe, no se materializa la separación ni se asigna segundo escritor a Tecnicos.
+### H-R2-08 — referencias D25 obsoletas a UsuarioID
+El SchemaRegistry preliminar contiene secciones antiguas de Asignaciones_Temporales_Sector que usan UsuarioID y anti-solape por usuario. La directiva normativa D25/D26 y el modelo actual exigen TecnicoID como sujeto/FK y anti-solape por TecnicoID. Se debe corregir todo el texto de diseño antiguo para evitar que una fase futura materialice la FK equivocada.
+
+## Estado de hallazgos tras implementación y revisión
+- H-R2-01 resuelto en harness: RoleID se valida contra Roles ACTIVE al preparar y activar.
+- H-R2-02 resuelto en harness: integridad de cuentas activas/provisioning y credenciales, orfandad, cardinalidad UsuarioID y CredentialID.
+- H-R2-03 resuelto en harness: allowlists exactas Admin/Auth y proyección sin secretos.
+- H-R2-04 resuelto en harness: desactivación del rol durante provisión, estado PROVISIONING y recuperación idempotente.
+- H-R2-05 diseño lógico propuesto y NFC/trim/lowercase probado; preflight de colisiones y materialización física siguen DATA-170/F-33.
+- H-R2-06 resuelto: README.MD es el archivo existente.
+- H-R2-07/H-R2-08 requieren conciliación documental de matriz/SchemaRegistry/arquitectura; telemetría separada queda propuesta pendiente de aprobación.

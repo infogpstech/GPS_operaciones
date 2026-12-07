@@ -3084,3 +3084,12 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - Se incorpora normalizeUsername: NFC + trim + toLowerCase; el fixture Admin persiste y compara la clave canónica.
 - Nueva prueba cubre espacios, mayúsculas y dos representaciones Unicode canónicamente equivalentes; la segunda cuenta se rechaza como USERNAME_CONFLICT sin duplicar perfiles.
 - Implementación solo sintética; no se modifica runtime ni datos. CI pendiente.
+
+
+## Revisión cruzada F-33 — H-R2-07/H-R2-08 (2026-12-07)
+- CI final de harness de normalización: run 47937175409, commit a8a3a7bd1c7e55f1898259b8ff2c4ab844b9dfd0: SUCCESS, 324/324 PASS, 0 FAIL, 0 skipped.
+- Code Review comparó test actual con backup previo 4bbecbd47f6a32b206a80423fe057aff7baebb25; se agregaron constraints sintéticas de CredentialID, FK RoleID, allowlists, RoleID configurable y normalización NFC/trim/lowercase. Sin cambios runtime.
+- Revisión normativa cruzada confirmó que Instrucciones.md D26 (línea 630) y arquitectura (línea 476) asignan Tecnicos a GOS-Admin; matriz F-33 y fila inicial de SchemaRegistry conservan owner GOS-Dispatch obsoleto. Nuevo H-R2-07.
+- H-R2-08: se encontraron referencias D25 antiguas en SchemaRegistry que usan UsuarioID; la regla aprobada exige TecnicoID como sujeto/FK/anti-solape.
+- Resolución propuesta: Tecnicos identidad/perfil bajo Admin. Separar telemetría de ubicación legacy en entidad candidata Tecnicos_Ubicacion bajo Dispatch, pendiente aprobación antes de DATA-170. No hay doble writer, no crear tabla/endpoint todavía.
+- Siguiente: reconciliar matriz F-33, SchemaRegistry y arquitectura; corregir D25 a TecnicoID; actualizar estado de hallazgos y pedir aprobación solo para la entidad/ownership adicional propuesta. DATA-169-R2 permanece abierta hasta esta reconciliación.

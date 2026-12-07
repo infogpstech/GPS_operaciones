@@ -33,3 +33,11 @@ DATA-169-R2 solo cierra tras resolver H-R2-01..05, reconciliar modelo/matriz/Sch
 - Normalización de Nombre_Usuario: NFC + trim + toLowerCase; clave canónica única en Admin. Ejecutar preflight de colisiones antes de imponer UK; no NFKC sin evidencia.
 - Implementación inmediata permitida solo en harness: probar colisión case/espacios/Unicode canónicamente equivalente. La representación física de clave y tipos se determina en DATA-170/F-33.
 - Auth conserva CredentialID PK y UsuarioID UNIQUE; Admin mantiene RoleID escalar y D26.
+
+
+## Revisión cruzada adicional — propiedad Tecnicos y FK D25 (2026-12-07)
+1. Alinear matriz F-33 y SchemaRegistry con Instrucciones.md D26: Tecnicos pertenece a GOS-Admin.
+2. Mantener GOS-Dispatch como consumidor de TecnicoID/SectorID; la ubicación legacy se documenta como columna mezclada, no como autorización de doble escritura.
+3. Proponer Tecnicos_Ubicacion como entidad candidata de alta frecuencia bajo GOS-Dispatch, sujeta a aprobación de ownership antes de DATA-170. No crear tabla ni endpoint en R2.
+4. Corregir todas las referencias históricas de Asignaciones_Temporales_Sector que usen UsuarioID: sujeto/FK/anti-solape por TecnicoID.
+5. Revalidar modelo, matriz, SchemaRegistry, arquitectura y panel Admin; marcar cualquier decisión de propiedad adicional como pendiente de aprobación según Instrucciones.md.
