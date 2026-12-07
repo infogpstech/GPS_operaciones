@@ -2890,3 +2890,11 @@ H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas
 - Run `47929980616`: SUCCESS; `npm test` pasó con los harnesses D26 y D25.
 - Documentación R2 actualizada en `4ed1c535269308437af98ecf324f74c0f885ac31`; registro de tareas en `ebb7c7945dbb21f41dc79051510ea3b6103217ec`; este commit registra el CI y commits anteriores.
 - El harness D25 recibe fechas ISO normalizadas y no decide zona horaria. No hay integración runtime ni cambios en hojas reales.
+
+
+## Mapeo de referencias históricas a TecnicoID — CI aprobado — 2026-12-07
+- Se añadió `tests/gos/data169-technician-reference-mapping.test.js` (commit `6f0a661ec23264450ed24ba221222b60dddbfa9e`).
+- El mapeador normaliza nombre solo para localizar candidatos; resuelve exclusivamente coincidencia única; ambiguos/no encontrados quedan en cuarentena; conserva datos originales y usa IDs opacos.
+- CI run `47930111566`: SUCCESS; `npm test` completado.
+- Modelo R2 actualizado en `2fb7eefb4ad6170d1fc304243e019f733936db3f`; tareas actualizadas en `5951771387038f634a0cda7eb245655d94084b9c`; este commit registra el CI y los commits anteriores.
+- No se ejecutó migración real ni se accedió a datos personales.
