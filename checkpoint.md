@@ -2862,3 +2862,16 @@ H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas
   - Este commit registra el resultado CI y los cambios anteriores.
 - HEAD anterior registrado: `5e0161b9424f2d699cbc3ff1004356913c2d82c1`.
 - Estado: contrato de referencia implementado y probado en harness aislado; runtime Admin/Auth sigue sin integración. No se saltó Gate 0/F-33 ni se modificó main.
+
+
+## D26 integridad bidireccional — continuidad y corrección CI — 2026-12-07
+- Desde el checkpoint `b901e8946274f8ed8829655f1653790dbb93d038` se añadieron:
+  - `dbe371b0e517c4eb9830a64f239a9a656390dadd` — validador sintético bidireccional D26 y casos de orfandad/duplicidad.
+  - `02296d4c648eb1ce9e42075aa58f5f082460c002` — comprobación de RoleID Tecnico para cada perfil técnico.
+  - `824313214b5bac9e8f3d03d956aaa7ecc9c24139` — documentación del validador en modelo R2.
+  - `e0ddbea0c72b86d4926741fe6273d8a5369c34aa` — registro en tareas.
+  - `b2359d36c42c9e47ad511da2843584eef8b936bc` — corrección de sintaxis detectada por CI.
+  - Este commit registra el bloque anterior.
+- Run `47929674178` sobre el commit `02296d4`: FAILURE; 266 pruebas pasaron y el archivo nuevo no cargó por saltos de línea escapados incorrectamente. Corrección subida en `b2359d3`; nueva ejecución pendiente.
+- El harness valida ambos sentidos de D26 en fixtures sintéticos. No representa constraints físicas ni runtime integrado.
+- DATA-169 sigue abierto; no modificar GOS_CORE/Users externo ni main. Siguiente: confirmar CI verde y continuar la implementación de contrato en la siguiente capa permitida.
