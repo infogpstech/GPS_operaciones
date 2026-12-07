@@ -3179,3 +3179,8 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - Tecnicos_Ubicacion (GOS-Dispatch) es una propuesta separada para Lat/Lng/UltimaAct; no crear tabla, endpoint ni mover datos sin aprobación.
 - Próximo paso: barrido residual y verificación final GitHub (HEAD v1_work, main intacta, workflows); solicitar aprobación del diseño lógico R2. Tras aprobación, planificar DATA-170; no iniciar antes.
 - Restricciones mantenidas: main NO MODIFICAR; sin runtime, endpoints, Apps Script, Sheets/Drive reales, GPSpedia, migración de Users externo ni despliegues.
+
+
+## Ajuste terminológico final (2026-12-07)
+- Se estandariza CredentialID en el plan de implementación para coincidir con el código/harness y SchemaRegistry; UsuarioID permanece como FK UNIQUE.
+- HEAD verificado antes del ajuste: a9ad871e068f434fc4f3a4f50c9ba6a7c863472d; el próximo commit conserva checkpoint.
