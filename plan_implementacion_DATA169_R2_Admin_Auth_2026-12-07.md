@@ -26,3 +26,10 @@ Ejecutar npm test por GitHub Actions; revisar suite completa; corregir fallos si
 
 ## Salida
 DATA-169-R2 solo cierra tras resolver H-R2-01..05, reconciliar modelo/matriz/SchemaRegistry, CI verde y Code Review. Después DATA-170; Gate 0/F-33/Beta conservan sus propios bloqueos.
+
+
+## Fase 3 — constraints lógicas y normalización (diseño actualizado 2026-12-07)
+- Propuesta consolidada en la sección 15 de modelo_logico_catalogos_GOS_DATA169_R2_2026-12-07.md: PK opacas, FK/UK, estados, desactivación lógica y límites de Sheets.
+- Normalización de Nombre_Usuario: NFC + trim + toLowerCase; clave canónica única en Admin. Ejecutar preflight de colisiones antes de imponer UK; no NFKC sin evidencia.
+- Implementación inmediata permitida solo en harness: probar colisión case/espacios/Unicode canónicamente equivalente. La representación física de clave y tipos se determina en DATA-170/F-33.
+- Auth conserva CredentialID PK y UsuarioID UNIQUE; Admin mantiene RoleID escalar y D26.

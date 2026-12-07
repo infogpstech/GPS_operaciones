@@ -213,3 +213,37 @@ El expediente auditoria_focalizada_DATA169_R2_2026-12-07.md registra la revisió
 
 ## 14. Plan controlado
 Ver plan_implementacion_DATA169_R2_Admin_Auth_2026-12-07.md. Próxima implementación: fases 1 y 2 en harness aislado. No modificar runtime, endpoints, SchemaRegistry físico, Apps Script ni datos reales. DATA-169-R2 no cierra hasta CI, comparación con backups, revisión cruzada y Code Review.
+
+
+## 15. DATA-169-R2 — propuesta consolidada de claves, relaciones y estados (2026-12-07)
+Estado: DISEÑO LÓGICO PROPUESTO PARA DATA-169; todavía no es SchemaRegistry aprobado ni migración física.
+
+| Entidad | PK | FK/UK y obligatoriedad lógica |
+|---|---|---|
+| Usuarios (Admin) | UsuarioID | RoleID→Roles.RoleID; NombreUsuarioClave UNIQUE; RoleID nullable solo en PROVISIONING y obligatorio en ACTIVE |
+| Tecnicos (Admin) | TecnicoID | UsuarioID NOT NULL + UNIQUE→Usuarios.UsuarioID; SectorBaseID NOT NULL→Sectores.SectorID |
+| Roles (Admin) | RoleID | etiqueta editable; el ID permanece estable; desactivación lógica |
+| Permisos UI (Admin) | PermissionID | RoleID NOT NULL→Roles.RoleID; UNIQUE(RoleID, Modulo, Accion); no es autorización backend |
+| Sectores (Admin) | SectorID | ID estable; desactivación lógica, conservar referencias históricas |
+| Credenciales (Auth) | CredentialID | UsuarioID NOT NULL + UNIQUE→Usuarios.UsuarioID; hash/estado solo en Auth |
+| Asignaciones_Temporales_Sector (Admin) | AsignacionTemporalID | TecnicoID NOT NULL→Tecnicos.TecnicoID; SectorDestinoID NOT NULL→Sectores.SectorID; no solapar rangos por TecnicoID |
+
+### Normalización de Nombre_Usuario
+Clave lógica canónica: `NFC(trim(Nombre_Usuario)).toLowerCase()`, aplicada por GOS-Admin antes de verificar unicidad y persistir. Se conserva el nombre de presentación si el producto lo requiere, pero la comparación usa la clave canónica. Antes de imponer UK en datos existentes debe ejecutarse preflight de colisiones; no se altera ni importa Users externo. No aplicar NFKC ni transformaciones de caracteres de compatibilidad sin evidencia de producto.
+
+### Estados e invariantes
+- Usuarios/Tecnicos: PROVISIONING → ACTIVE; desactivación lógica a INACTIVE. ACTIVE exige RoleID; para Técnico, D26 exige cuenta/rol funcional y perfil 1:1.
+- Roles/Sectores: ACTIVE o INACTIVE; desactivar no elimina ni reescribe referencias históricas.
+- Credenciales: ACTIVE o INACTIVE; ACTIVE en Usuarios requiere credencial ACTIVE confirmada. Una credencial puede existir mientras la cuenta siga PROVISIONING por fallo recuperable de activación Admin.
+- Asignación temporal: SCHEDULED/ACTIVE/CLOSED/CANCELLED/EXPIRED, sujeto a fechas inclusivas y anti-solape D25 por TecnicoID. La zona horaria operativa debe quedar fijada en el contrato temporal antes de materialización.
+- Las altas y cambios de rol de una cuenta técnica deben mantener D26 en ambas direcciones; no activar la cuenta antes de confirmar Auth.
+
+### Generación, borrado e integridad entre owners
+- PK opacas, estables y no derivadas de row count/posición; UUID o equivalente generado por el owner. El generador físico y el tipo de columna se fijarán en DATA-170/F-33.
+- Cada owner valida sus PK/UK y FKs locales dentro de sus comandos. Admin valida Usuarios.RoleID y Tecnicos.UsuarioID/SectorBaseID; Auth valida CredentialID y unicidad de UsuarioID; los vínculos entre deployments se verifican durante la provisión coordinada y mediante reconciliación, no consultando Admin/Auth en cada operación.
+- Sheets no aporta FK/UK ni transacción ACID cross-service. No afirmar constraints físicas: se implementan validaciones del owner, locks locales, idempotencia y auditoría de huérfanos.
+- No borrado físico ni cascadas sobre entidades referenciadas; usar INACTIVE y preservar historia.
+- No tabla Usuario_Roles ni colecciones; RoleID es un único escalar. No hardcodear nombres/IDs de roles, sectores o técnicos.
+
+### Límite de aprobación
+Esta propuesta cierra el diseño conceptual de R2 para claves y reglas, pero no aprueba columnas/tipos/nullability físicos, hojas, SchemaRegistry, migración, endpoints, despliegues ni acceso a datos reales. Esos elementos corresponden a DATA-170/F-33 y sus gates.

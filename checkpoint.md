@@ -3069,3 +3069,11 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - Ampliación adicional: RoleID configurable probado con un ID/nombre de catálogo distinto; FK lógica Usuarios.RoleID→Roles.RoleID comprobada en auditor de integridad; CredentialID independiente y único; allowlists exactas de comandos Admin y proyección frontend sin secretos.
 - Backup previo de test: 4bbecbd47f6a32b206a80423fe057aff7baebb25; backup previo checkpoint: 4d9c56a2aad502b1e06ebdc902ac5306ab1021ec.
 - CI de esta ampliación pendiente. Mantener R2 abierta hasta su resultado y Code Review.
+
+
+## DATA-169-R2 — resultado CI, revisión de diff y diseño de constraints (2026-12-07)
+- Implementación fases 1 y 2 en harness: catálogo Roles configurable; validación RoleID activo en preparación/activación; reintento recuperable; auditor Admin/Auth; D26/D27; CredentialID PK/único; UsuarioID único por credencial; FK lógica RoleID; allowlists Admin/Auth y DTO sin secretos.
+- CI run 47936920346 sobre 9bdb4f72e5f9f9617bb4d44fd754d233fc608354: SUCCESS, 323/323 PASS, 0 FAIL, 0 skipped.
+- Comparación manual test contra backup: blob previo 4bbecbd47f6a32b206a80423fe057aff7baebb25; diff acotado a 80 líneas netas agregadas y cambios en fixtures/assertions. No se modificó runtime. Code Review interno sin defectos pendientes en el alcance revisado.
+- Diseño lógico de PK/FK/UK, estados, NFC/trim/lowercase, desactivación y límites de Sheets incorporado a sección 15 del modelo R2. Fase 3 del plan actualizada.
+- Siguiente: implementar normalización canónica en harness y probar colisiones; después actualizar matriz F-33/SchemaRegistry preliminar solo como propuesta, revisar coherencia y decidir cierre DATA-169-R2. DATA-170/F-33/Gate 0/Beta no se liberan automáticamente.
