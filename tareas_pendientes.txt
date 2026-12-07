@@ -5705,3 +5705,10 @@ GOS-DATA-169-R3/R4 — CONTINUIDAD (2026-12-07)
 - Comprueba perfil técnico→cuenta existente, cuenta vinculada→RoleID Tecnico, cuenta con rol Tecnico→exactamente un perfil y unicidad de cuenta por perfil.
 - Casos añadidos: cuenta huérfana con rol Tecnico, perfil sin cuenta, dos perfiles para una cuenta y perfil cuya cuenta no tiene RoleID Tecnico.
 - La integridad se valida en memoria con fixtures sintéticos; no equivale a constraints físicas ni autoriza aún cambios de SchemaRegistry/runtime.
+
+
+## Integridad bidireccional D26 — CI y corrección — 2026-12-07
+- Se añadieron pruebas para rechazar cuentas con rol Tecnico sin perfil, perfiles sin cuenta, vínculos múltiples y perfiles cuya cuenta no tiene el RoleID Tecnico.
+- CI del commit `02296d4c648eb1ce9e42075aa58f5f082460c002`: FAILURE por secuencia de saltos de línea escapados insertada en el código de prueba; 266 pruebas pasaron y falló la carga sintáctica del nuevo archivo.
+- Corrección aplicada en `b2359d36c42c9e47ad511da2843584eef8b936bc`; CI de corrección aún pendiente de aparecer/confirmarse.
+- No se oculta el fallo ni se considera aprobada la integridad hasta que la nueva ejecución pase.
