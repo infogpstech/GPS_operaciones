@@ -381,5 +381,5 @@ test('DATA-169 D27: integrity contract rejects a role collection', async () => {
   const fixture = createProvisioningFixture();
   await provisionTechnician(request, 'synthetic-password', fixture.ports);
   fixture.admin.users.get('USR-1').roleId = ['ROLE-TECNICO', 'ROLE-OTHER'];
-  assert.throws(() => assertD26Integrity(fixture.admin, 'ROLE-TECNICO'), /TECHNICIAN_ACCOUNT_MISSING_TECNICO_ROLE/);
+  assert.throws(() => assertD26Integrity(fixture.admin, 'ROLE-TECNICO'), /TECHNICIAN_ACCOUNT_MISSING_TECHNICO_ROLE/);
 });
