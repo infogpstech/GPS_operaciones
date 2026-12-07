@@ -29,15 +29,16 @@ La aprobación de ownership D01-D11 permite documentar este reparto, pero no apr
 
 ### 3.2 Técnicos
 - Entidad: Tecnicos.
-- Campos conceptuales: TecnicoID estable, Nombre visible, Estado y atributos operativos acreditados.
-- SectorBaseID es la referencia al sector base del técnico para D25.
+- Campos conceptuales: TecnicoID estable, UsuarioID NOT NULL + UNIQUE FK a Usuarios.UsuarioID, Nombre visible, Estado y SectorBaseID FK a Sectores.
+- GOS-Admin es owner de la identidad/perfil Tecnicos conforme a Instrucciones.md D26. SectorBaseID es la referencia permanente del técnico para D25.
+- Lat/Lng/UltimaAct están mezclados en la hoja legacy; se propone Tecnicos_Ubicacion bajo GOS-Dispatch para telemetría, sujeto a aprobación explícita. No hay doble writer ni implementación física.
 - Órdenes, indisponibilidad, firmas, viajes e historial deben migrar a TecnicoID; el nombre queda como proyección/etiqueta histórica, no clave relacional.
 - Decisión D26 aprobada: todo técnico debe tener una cuenta GOS vinculada obligatoriamente y dicha cuenta debe tener asignado el rol Tecnico.
 
 ### 3.3 Usuarios y vínculo técnico
 - Usuarios pertenece a GOS-Admin; Credenciales a GOS-Auth.
 - La proyección de perfil mantiene compatibilidad frontend temporal con Nombre_Usuario, Nombre_Completo, Privilegios, Sector e ID; no expone hash.
-- D26 aprobada: relación obligatoria 1:1 entre Tecnicos y Usuarios. Tecnicos.UsuarioID será NOT NULL, UNIQUE y FK a Usuarios.ID (nombre/owner final sujeto a conciliación con SchemaRegistry y contratos GOS-Admin/GOS-Auth).
+- D26 aprobada: relación obligatoria 1:1 entre Tecnicos y Usuarios. Tecnicos.UsuarioID es NOT NULL, UNIQUE y FK a Usuarios.UsuarioID; GOS-Admin es owner de ambas entidades.
 - Toda cuenta que tenga el rol Tecnico debe corresponder a exactamente un perfil Tecnicos; no puede existir perfil técnico sin cuenta ni cuenta con rol Tecnico sin perfil técnico.
 - La asignación del rol debe referenciar RoleID del catálogo Roles de GOS-Admin. El texto visible Tecnico identifica el rol funcional, pero los consumidores deben operar por ID estable.
 - TecnicoID continúa siendo la identidad canónica operativa; UsuarioID identifica la cuenta de acceso y el vínculo entre ambos perfiles.
@@ -247,3 +248,9 @@ Clave lógica canónica: `NFC(trim(Nombre_Usuario)).toLowerCase()`, aplicada por
 
 ### Límite de aprobación
 Esta propuesta cierra el diseño conceptual de R2 para claves y reglas, pero no aprueba columnas/tipos/nullability físicos, hojas, SchemaRegistry, migración, endpoints, despliegues ni acceso a datos reales. Esos elementos corresponden a DATA-170/F-33 y sus gates.
+
+
+## 16. Reconciliación de ownership F-33 — Tecnicos (2026-12-07)
+Instrucciones.md D26 y arquitectura_servicios_GOS.md determinan que GOS-Admin es el único propietario de Tecnicos como perfil de identidad. La fila anterior de la matriz F-33 y la fila inicial del SchemaRegistry que asignaban Tecnicos a GOS-Dispatch eran obsoletas y se corrigen. GOS-Dispatch consume TecnicoID/SectorID y no escribe la identidad.
+
+La hoja legacy mezcla identidad (ID/Nombre/Sector) con telemetría (Lat/Lng/UltimaAct). Se propone Tecnicos_Ubicacion bajo GOS-Dispatch para separar la ubicación de alta frecuencia, sin duplicar Nombre/RoleID/SectorBaseID. Esta entidad y su ownership son una propuesta pendiente de aprobación; no forman parte de las entidades aprobadas ni se implementan en R2. Mientras siga pendiente, no se crea segundo writer ni se modifican las columnas reales.

@@ -306,7 +306,8 @@ La asignación siguiente es preliminar y sirve para preparar contratos. No autor
 | getAgendaConfig, lockSlot, unlockSlot | GOS-Scheduler |
 | saveUnavailability, getUnavailability, getDivisionTechniciansCount | GOS-Scheduler |
 | autoAssignTechnical, reassignNextJob, updateOrderTechnician | GOS-Dispatch |
-| getTechnicians, updateTechnicianLocation | GOS-Dispatch |
+| getTechnicians | GOS-Admin (perfil Tecnico); puede combinar proyección de ubicación GOS-Dispatch si se aprueba Tecnicos_Ubicacion |
+| updateTechnicianLocation | GOS-Dispatch solo sobre Tecnicos_Ubicacion (propuesta pendiente); nunca escribir Tecnicos de GOS-Admin |
 | getSavedLocations, saveSavedLocation, getSpecialTravelHistory | GOS-Dispatch |
 | saveVehicleReception | GOS-Reception |
 | saveTechnicianSignature, getTechnicianSignature, deleteTechnicianSignature, getSavedSignatures | GOS-Reception / GOS-Files |
@@ -475,4 +476,12 @@ GOS-Admin mantiene un sector base permanente por usuario y administra asignacion
 
 GOS-Admin mantiene la fuente de verdad de Sectores/Divisiones, perfiles de técnicos, Usuarios, Roles y Permisos de UI. Los IDs estables se comparten como referencias entre dominios. GOS-Dispatch consume TecnicoID/SectorID para elegibilidad y asignación; GOS-Scheduler consume SectorID para disponibilidad; GOS-Orders mantiene las referencias de técnicos/división asociadas a órdenes según el contrato de datos aprobado. Ningún consumidor crea su propio catálogo o convierte nombres visibles en identificadores.
 
-El vínculo TecnicoID↔UsuarioID queda como cardinalidad pendiente de evidencia. La asignación temporal D25 debe usar una sola identidad canónica y evitar duplicar sector base en Usuarios y Tecnicos. Se resolverá en DATA-169-R2/R3 antes de aprobar SchemaRegistry.
+D26 queda aprobada: Tecnicos.UsuarioID es NOT NULL + UNIQUE y referencia Usuarios.UsuarioID; toda cuenta con rol funcional Tecnico corresponde a exactamente un perfil Tecnicos y viceversa. D25 usa TecnicoID como sujeto/FK y anti-solapamiento; SectorBaseID pertenece al perfil Tecnico en GOS-Admin. D27 establece un RoleID escalar por cuenta y frontend configurable, sin RBAC por petición. Tecnicos es propiedad de GOS-Admin; GOS-Dispatch consume TecnicoID/SectorID. La separación de Lat/Lng/UltimaAct en Tecnicos_Ubicacion bajo GOS-Dispatch es propuesta pendiente de aprobación y no autoriza doble escritura.
+
+
+## Addendum DATA-169-R2 — cierre de identidad y límites de Tecnicos (2026-12-07)
+- GOS-Admin es el único owner de Usuarios, Tecnicos (identidad/perfil), Roles, Permisos UI, Sectores y asignaciones temporales.
+- GOS-Dispatch consume TecnicoID/SectorID; no mantiene copia del catálogo de técnicos ni escribe Tecnicos.
+- La acción getTechnicians obtiene perfil de Admin; una proyección de ubicación separada solo podrá agregarse si se aprueba Tecnicos_Ubicacion. updateTechnicianLocation no debe mutar la entidad Tecnicos de Admin.
+- Tecnicos_Ubicacion (TecnicoID, Lat, Lng, UltimaAct) es candidata de GOS-Dispatch por su naturaleza operativa/de alta frecuencia; su creación y ownership requieren aprobación explícita antes de DATA-170. Hasta entonces no hay segundo escritor ni tabla nueva.
+- D26: relación Técnico↔Cuenta GOS 1:1, UsuarioID obligatorio/único; D25: asignaciones temporales por TecnicoID; D27: RoleID escalar y UI dinámica. El backend no revalida roles/permisos por petición.

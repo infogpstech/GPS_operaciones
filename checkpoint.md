@@ -3100,3 +3100,11 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - schema_registry_preliminar_GOS_F33_2026-12-01.md: fila Tecnicos corregida a owner objetivo Admin; D25 reescrita a TecnicoID en sujeto/FK/anti-solape; Permisos usa RoleID y Credenciales usa CredentialID PK/UsuarioID UNIQUE.
 - Se propone Tecnicos_Ubicacion para separar Lat/Lng/UltimaAct bajo GOS-Dispatch, pero la nueva entidad y ownership quedan pendientes de aprobación. No hay doble writer ni implementación física.
 - Pendiente: actualizar arquitectura_servicios_GOS.md y modelo R2 con el reparto; revisar toda referencia residual UsuarioID en D25; luego consolidar hallazgos y registrar decisión pendiente de ubicación.
+
+
+## Reconciliación de arquitectura y modelo R2 — Tecnicos (2026-12-07)
+- arquitectura_servicios_GOS.md actualizada: GOS-Admin es owner de Tecnicos; getTechnicians consume perfil Admin; updateTechnicianLocation no escribe Tecnicos. La ubicación separada es candidata pendiente de aprobación.
+- modelo_logico_catalogos_GOS_DATA169_R2_2026-12-07.md actualizado: Tecnicos.UsuarioID NOT NULL + UNIQUE FK, SectorBaseID en Tecnicos, D25 por TecnicoID; se aclara separación propuesta de Lat/Lng/UltimaAct.
+- H-R2-07 resuelto documentalmente para el perfil: Instrucciones.md D26 prevalece; matriz/SchemaRegistry/arquitectura se alinean a Admin. H-R2-08 requiere revisar residuos UsuarioID en secciones antiguas de SchemaRegistry.
+- Decisión adicional no aprobada: crear Tecnicos_Ubicacion bajo Dispatch. Mantener como candidata y solicitar aprobación antes de materializar; no bloquear la implementación sintética ya validada.
+- Próximo: terminar la limpieza del SchemaRegistry (candidatos, Credenciales nativas, D25 y referencias textuales), ejecutar revisión cruzada residual y actualizar tareas/auditoría.
