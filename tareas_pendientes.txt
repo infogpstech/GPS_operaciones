@@ -5717,3 +5717,10 @@ GOS-DATA-169-R3/R4 — CONTINUIDAD (2026-12-07)
 ## CI D26 bidireccional — corregido y aprobado — 2026-12-07
 - Run `47929768023` sobre `b2359d36c42c9e47ad511da2843584eef8b936bc`: SUCCESS; job `static-audit`, paso `npm test` completado.
 - La corrección de sintaxis quedó validada; los tests del repositorio pasan con el harness de integridad D26 incluido.
+
+
+## D25 — contrato ejecutable de asignaciones temporales — 2026-12-07
+- Se implementó `tests/gos/data169-temporary-sector-assignment-contract.test.js` con fixtures sintéticos.
+- Cubre sector efectivo/base, vigencia inclusiva, solapamiento por TecnicoID, independencia entre técnicos, cierre anticipado y motivo obligatorio, retorno al sector base, falta de sector base y ambigüedad.
+- Se corrigió la lectura del estado/fechas de cierre para que las asignaciones cerradas anticipadamente liberen fechas posteriores y las canceladas no bloqueen nuevas asignaciones.
+- El harness no define zona horaria ni integra Sheets/runtime; solo recibe fechas ISO ya normalizadas. Pendiente confirmar CI antes de marcarlo aprobado.
