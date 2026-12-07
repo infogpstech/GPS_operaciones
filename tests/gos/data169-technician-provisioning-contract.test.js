@@ -555,15 +555,15 @@ test('DATA-169 R2: rejects credentials whose UsuarioID has no Admin account', ()
   assert.throws(() => assertAdminAuthIntegrity(fixture.admin, fixture.auth), /CREDENTIAL_WITHOUT_ACCOUNT/);
 });
 
-test('DATA-169 R2: rejects multiple credentials associated with one UsuarioID', () => {
+test('DATA-169 R2: CredentialID is independent from UsuarioID', () => {
   const fixture = createProvisioningFixture();
   fixture.admin.users.set('USR-1', {
     usuarioId: 'USR-1', username: 'user', status: 'PROVISIONING', roleId: null
   });
   fixture.auth.credentials.set('CRED-1', {
-    usuarioId: 'USR-1', passwordDigest: 'synthetic:digest', status: 'ACTIVE'
+    credentialId: 'CRED-1', usuarioId: 'USR-1', passwordDigest: 'synthetic:digest', status: 'ACTIVE'
   });
-  assert.throws(() => assertAdminAuthIntegrity(fixture.admin, fixture.auth), /MULTIPLE_CREDENTIALS_FOR_ACCOUNT/);
+  assert.equal(assertAdminAuthIntegrity(fixture.admin, fixture.auth), true);
 });
 
 test('DATA-169 R2: rejects multiple credentials associated with one UsuarioID', () => {

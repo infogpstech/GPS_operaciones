@@ -3040,3 +3040,10 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - Se añadió prueba de credencial INACTIVE asociada a cuenta ACTIVE.
 - Backup previo de test: blob SHA `f04fe1898075a99421cb8df206b5feccc3abc74b`; backup previo checkpoint: `d0941a41e2dc2adeb9f08e6886948a5050454b44`.
 - CI del commit anterior 73615d4 pendiente/puede terminar; no usarlo como resultado final. Nueva ejecución se disparará al publicar esta corrección.
+
+
+## Corrección de expectativa — identidad CredentialID/UsuarioID (2026-12-07)
+- CI run 47936345368 sobre commit 73615d4: FAILURE. La inspección del contrato encontró una expectativa errónea: una sola credencial con clave CRED-1 y UsuarioID USR-1 no es duplicidad; CredentialID es PK independiente.
+- La prueba se corrigió para aceptar CredentialID distinto de UsuarioID y la prueba separada conserva el rechazo de dos credenciales asociadas al mismo UsuarioID.
+- Backup previo de test: blob SHA `fac51b1d3d790e50973ca2eb0b9b77ba7b5bde89`; backup previo checkpoint: `7cb0996ff701f55cd40406da698af9599aae8802`.
+- CI del commit d74a6ef pendiente; esta corrección disparará nueva ejecución. No declarar cierre hasta CI verde.
