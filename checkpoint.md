@@ -3024,3 +3024,11 @@ Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad 
 - plan_de_trabajo_gos.md actualizado con la secuencia de ejecución y bloqueos.
 - Expedientes focalizados y registros históricos sincronizados. La etapa documental queda completada.
 - Siguiente actividad inmediata: implementación controlada Fases 1 y 2 en harness; respaldo del test antes de editar, pruebas nuevas y CI.
+
+
+## Implementación controlada DATA-169-R2 — fases 1 y 2 (2026-12-07)
+- Backup íntegro previo del test: blob SHA `6978c4ecd7e745559dd5620dc510a9deb27d11c0`. Backup previo de checkpoint: `6ee5543d037afdba6d2f8a053525548ff9c9ec82`.
+- Cambio limitado a tests/gos/data169-technician-provisioning-contract.test.js: catálogo Roles sintético en fixture Admin; RoleID debe existir y estar ACTIVE al preparar y activar; si se desactiva durante provisión la cuenta queda PROVISIONING y el reintento idempotente tras reactivación completa sin duplicados.
+- Nueva aserción assertAdminAuthIntegrity: ACTIVE requiere credencial activa; PROVISIONING puede esperar; credencial huérfana y clave UsuarioID incorrecta se rechazan. Pruebas de proyección sin secretos.
+- Estado: implementación preparada; CI, comparación manual con backup y Code Review pendientes. No se modificó runtime, SchemaRegistry físico, endpoints ni datos reales.
+- Próximo: revisar diff, ejecutar npm test por Actions, corregir cualquier fallo y actualizar registros con resultado.

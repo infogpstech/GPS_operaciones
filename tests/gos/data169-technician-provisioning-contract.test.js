@@ -64,6 +64,23 @@ function assertSingleRolePerAccount(admin) {
   return true;
 }
 
+function assertAdminAuthIntegrity(admin, auth) {
+  assertSingleRolePerAccount(admin);
+  const seenCredentialUsers = new Set();
+  for (const [credentialKey, credential] of auth.credentials.entries()) {
+    if (!admin.users.has(credential.usuarioId)) throw new Error('CREDENTIAL_WITHOUT_ACCOUNT');
+    if (credentialKey !== credential.usuarioId) throw new Error('CREDENTIAL_USER_ID_MISMATCH');
+    if (seenCredentialUsers.has(credential.usuarioId)) throw new Error('MULTIPLE_CREDENTIALS_FOR_ACCOUNT');
+    seenCredentialUsers.add(credential.usuarioId);
+  }
+  for (const user of admin.users.values()) {
+    const credential = [...auth.credentials.values()].find(item => item.usuarioId === user.usuarioId);
+    if (user.status === 'ACTIVE' && !credential) throw new Error('ACTIVE_ACCOUNT_REQUIRES_CREDENTIAL');
+    if (user.status === 'ACTIVE' && credential.status !== 'ACTIVE') throw new Error('ACTIVE_ACCOUNT_REQUIRES_ACTIVE_CREDENTIAL');
+  }
+  return true;
+}
+
 function assertD26Integrity(admin, tecnicoRoleId) {
   assertSingleRolePerAccount(admin);
   const technicianByUser = new Map();
@@ -91,11 +108,14 @@ function createProvisioningFixture(options = {}) {
   const admin = {
     users: new Map(),
     technicians: new Map(),
+    roles: new Map((options.roles || [{ roleId: 'ROLE-TECNICO', name: 'Técnico', status: 'ACTIVE' }]).map(role => [role.roleId, { ...role } ])),
     requestFingerprints: new Map(),
     prepareCalls: 0,
     activateCalls: 0,
     async prepareTechnician(command) {
       this.prepareCalls++;
+      const role = this.roles.get(command.tecnicoRoleId);
+      if (!role || role.status !== 'ACTIVE') throw new Error('TECHNICO_ROLE_NOT_ACTIVE');
       const fingerprint = JSON.stringify(command);
       const previous = this.requestFingerprints.get(command.requestId);
       if (previous && previous !== fingerprint) throw new Error('IDEMPOTENCY_KEY_REUSED');
@@ -137,6 +157,8 @@ function createProvisioningFixture(options = {}) {
       if (user.requestId !== command.requestId || technician.requestId !== command.requestId) {
         throw new Error('PROVISIONING_REQUEST_MISMATCH');
       }
+      const role = this.roles.get(command.tecnicoRoleId);
+      if (!role || role.status !== 'ACTIVE') throw new Error('TECHNICO_ROLE_NOT_ACTIVE');
       if (options.failActivation) throw new Error('ADMIN_ACTIVATION_FAILED');
 
       // Owner-local atomic transition: no intermediate active-without-role state.
@@ -288,6 +310,37 @@ test('DATA-169: operational activation requires a resolved RoleID, not a hardcod
     /INVALID_TECNICOROLEID/
   );
   assert.equal(fixture.admin.users.size, 0);
+});
+
+test('DATA-169 R2: Admin rejects unknown or inactive RoleID before creating an account', async () => {
+  const fixture = createProvisioningFixture();
+  await assert.rejects(
+    provisionTechnician({ ...request, tecnicoRoleId: 'ROLE-MISSING' }, 'synthetic-password', fixture.ports),
+    /TECHNICO_ROLE_NOT_ACTIVE/
+  );
+  fixture.admin.roles.get('ROLE-TECNICO').status = 'INACTIVE';
+  await assert.rejects(provisionTechnician(request, 'synthetic-password', fixture.ports), /TECHNICO_ROLE_NOT_ACTIVE/);
+  assert.equal(fixture.admin.users.size, 0);
+  assert.equal(fixture.auth.ensureCalls, 0);
+});
+
+test('DATA-169 R2: role deactivation during provisioning blocks activation and recovers idempotently', async () => {
+  const fixture = createProvisioningFixture();
+  const ensureCredential = fixture.auth.ensureCredential;
+  fixture.auth.ensureCredential = async function(command) {
+    const result = await ensureCredential.call(this, command);
+    fixture.admin.roles.get('ROLE-TECNICO').status = 'INACTIVE';
+    return result;
+  };
+  await assert.rejects(provisionTechnician(request, 'synthetic-password', fixture.ports), /TECHNICO_ROLE_NOT_ACTIVE/);
+  assert.equal(fixture.admin.users.get('USR-1').status, 'PROVISIONING');
+  assert.equal(fixture.auth.credentials.size, 1);
+  fixture.admin.roles.get('ROLE-TECNICO').status = 'ACTIVE';
+  const result = await provisionTechnician(request, 'synthetic-password', fixture.ports);
+  assert.equal(result.status, 'success');
+  assert.equal(fixture.admin.users.size, 1);
+  assert.equal(fixture.admin.technicians.size, 1);
+  assert.equal(fixture.auth.credentials.size, 1);
 });
 
 test('DATA-169: credential material is never included in Admin commands', async () => {
@@ -480,4 +533,55 @@ test('DATA-169 D27: GOS-Auth credential command never receives RoleID or UI perm
   assert.deepEqual(Object.keys(authCommand).sort(), ['password', 'requestId', 'usuarioId']);
   assert.equal(Object.hasOwn(authCommand, 'tecnicoRoleId'), false);
   assert.equal(Object.hasOwn(authCommand, 'permissions'), false);
+});
+
+
+test('DATA-169 R2: ACTIVE accounts require an active credential; PROVISIONING may await Auth', async () => {
+  const fixture = createProvisioningFixture();
+  fixture.admin.users.set('USR-PENDING', {
+    usuarioId: 'USR-PENDING', username: 'pending', status: 'PROVISIONING', roleId: null
+  });
+  assert.equal(assertAdminAuthIntegrity(fixture.admin, fixture.auth), true);
+  await provisionTechnician(request, 'synthetic-password', fixture.ports);
+  assert.equal(assertAdminAuthIntegrity(fixture.admin, fixture.auth), true);
+  fixture.auth.credentials.delete('USR-1');
+  assert.throws(() => assertAdminAuthIntegrity(fixture.admin, fixture.auth), /ACTIVE_ACCOUNT_REQUIRES_CREDENTIAL/);
+});
+
+test('DATA-169 R2: rejects credentials whose UsuarioID has no Admin account', () => {
+  const fixture = createProvisioningFixture();
+  fixture.auth.credentials.set('USR-MISSING', {
+    usuarioId: 'USR-MISSING', passwordDigest: 'synthetic:digest', status: 'ACTIVE'
+  });
+  assert.throws(() => assertAdminAuthIntegrity(fixture.admin, fixture.auth), /CREDENTIAL_WITHOUT_ACCOUNT/);
+});
+
+test('DATA-169 R2: rejects credential keys that differ from their UsuarioID', () => {
+  const fixture = createProvisioningFixture();
+  fixture.admin.users.set('USR-1', {
+    usuarioId: 'USR-1', username: 'user', status: 'PROVISIONING', roleId: null
+  });
+  fixture.auth.credentials.set('CRED-1', {
+    usuarioId: 'USR-1', passwordDigest: 'synthetic:digest', status: 'ACTIVE'
+  });
+  assert.throws(() => assertAdminAuthIntegrity(fixture.admin, fixture.auth), /CREDENTIAL_USER_ID_MISMATCH/);
+});
+
+test('DATA-169 R2: rejects multiple credentials associated with one UsuarioID', () => {
+  const fixture = createProvisioningFixture();
+  fixture.admin.users.set('USR-1', {
+    usuarioId: 'USR-1', username: 'user', status: 'PROVISIONING', roleId: null
+  });
+  fixture.auth.credentials.set('CRED-1', { usuarioId: 'USR-1', passwordDigest: 'synthetic:one', status: 'ACTIVE' });
+  fixture.auth.credentials.set('CRED-2', { usuarioId: 'USR-1', passwordDigest: 'synthetic:two', status: 'ACTIVE' });
+  assert.throws(() => assertAdminAuthIntegrity(fixture.admin, fixture.auth), /CREDENTIAL_USER_ID_MISMATCH/);
+});
+
+test('DATA-169 R2: frontend RoleID projection never exposes credential material', async () => {
+  const fixture = createProvisioningFixture();
+  await provisionTechnician(request, 'synthetic-password', fixture.ports);
+  const projected = projectFrontendRole(fixture.admin.users.get('USR-1'));
+  assert.deepEqual(projected, { usuarioId: 'USR-1', roleId: 'ROLE-TECNICO' });
+  assert.equal(Object.hasOwn(projected, 'passwordDigest'), false);
+  assert.equal(Object.hasOwn(projected, 'password'), false);
 });
