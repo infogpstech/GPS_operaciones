@@ -2924,3 +2924,24 @@ H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas
 - Corrección aplicada: todas las filas con el mismo ID duplicado se conservan individualmente en cuarentena. La prueba ahora valida cantidad, motivo y campos originales de ambas filas.
 - Backup del test antes de la corrección: blob `c2ff6283f58e3ac11c350b02ed1b57d007f75786`.
 - CI de la corrección pendiente; no declarar la actividad cerrada hasta revisar el resultado.
+
+
+## DATA-169-R2 — evidencia de cardinalidad de roles y decisión D27 pendiente (2026-12-07)
+Auditoría focalizada de consumidores existentes:
+- `main.js`: el objeto RBAC lee un único valor escalar `AppState.user.Privilegios` y compara cadenas (líneas 14–25); los formularios mantienen una lista fija de roles (alrededor de línea 5006). Otros bloques repiten comparaciones escalares.
+- `services/gos/gos-core.js`: el contrato legacy de usuarios recibe un campo escalar `privilegios`, lo devuelve desde una columna y lo actualiza en una sola celda; no representa una relación Usuario_Roles.
+- El inicializador contiene catálogos Roles y Permisos, pero Permisos referencia el rol mediante texto en el esquema legacy. Esto no constituye un contrato RoleID/Usuario_Roles aprobado.
+- La arquitectura de ocho servicios asigna perfiles/roles/permisos a GOS-Admin y deja la organización de visibilidad al frontend; no autoriza RBAC backend.
+- Evidencia insuficiente para concluir que el producto deba prohibir roles adicionales: el runtime actual es legado y no define necesidades futuras de composición. No fijar cardinalidad por inferencia.
+Estado: PENDIENTE DE DECISIÓN D27. DATA-169-R2 no puede cerrar su cardinalidad de asignación de roles hasta respuesta del usuario. Las demás tareas independientes continúan habilitadas.
+
+
+## CI y Code Review — preflight DATA-169 (2026-12-07)
+- HEAD de implementación: `70a6ccaa25fa142ff5cbd94555a41578dc3002cd`; CI run `47931178362`: SUCCESS.
+- Corrección posterior: `dd65ebadd8d8a98fd80b96a6384e165471ca1062`; CI run `47931263864`: SUCCESS, job `static-audit`, paso `npm test` correcto.
+- Code Review del diff y comparación con backup: aprobado tras corregir la pérdida de filas duplicadas; cada registro con ID duplicado queda en cuarentena individualmente y se preservan sus campos.
+- El comentario del helper se ajustó para describir el comportamiento real. No hubo cambios productivos.
+- Auditoría R2 adicional: los consumidores legacy usan un rol escalar (`Privilegios`/`privilegios`), pero no prueban la cardinalidad de producto. D27 queda PENDIENTE DE DECISIÓN entre rol único, roles múltiples o aplazar.
+- CI de Pages para commits de código quedó cancelado por la secuencia de pushes; no era prueba funcional del harness. El workflow estático sí terminó SUCCESS.
+- HEAD anterior a este checkpoint: `dd65ebadd8d8a98fd80b96a6384e165471ca1062`. `main` permanece en `203f3c36b7ca41bdbab8b9001a2e2905a8ef7a40`; no se hizo merge/rebase ni modificación.
+- Próximo: registrar la decisión D27 cuando llegue; continuar tareas independientes autorizadas. DATA-170/Gate 0/F-33/Beta siguen bloqueados hasta cierre revisado DATA-169.

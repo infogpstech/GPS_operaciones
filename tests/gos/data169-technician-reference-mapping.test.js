@@ -108,7 +108,7 @@ test('DATA-169 mapping: repeated catalog rows with the same stable ID do not cre
 
 /**
  * Builds a deterministic, read-only migration preview.
- * Duplicate source reference IDs are quarantined as a group so a later
+ * Every row with a duplicate source reference ID is quarantined so a later
  * migration cannot silently update the same historical record twice.
  * This helper never writes to a repository, spreadsheet, or runtime store.
  */
