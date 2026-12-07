@@ -313,3 +313,16 @@ Estado R4: auditoría de situación actual completada; diseño detallado de pant
 - La auditoría global del árbol aún no se declara cerrada: quedan páginas HTML/Legacy y consumidores indirectos por clasificar.
 
 Estado: R2 PARCIAL; R3 PARCIAL; R5 IMPLEMENTACIÓN DE CAPACIDAD AÑADIDA, CI pendiente. H-101/GOS-RV-045 abierto. DATA-170, Gate 0, F-33 y Beta no liberados.
+
+
+## 13. Inventario ampliado R3 y diseño R4 — 2026-12-07
+
+- Archivos activos revisados adicionalmente: index.html, migracion.html, portal.html, Interfaces/HTML/portal.html, Utilidades/api-config.js, Motores de negocio (ocho módulos), services/gos/despachador.js, services/GPSpedia/catalog.js y archivos Legacy de usuarios/autenticación.
+- main.js conserva arrays de roles, fallbacks de sector y listas de roles/sectores en formulario administrativo.
+- gos-core.js conserva seeds de sectores/relaciones demo, usuarios auxiliares y referencias textuales de técnicos; H-101 externo permanece pendiente.
+- api-config.js aún declara AUTH/USERS/WRITE/FEEDBACK legacy. No retirar rutas aisladas sin completar transición coordinada GOS-Admin/GOS-Auth/ServiceRouter.
+- Los seis motores agenda/autenticacion/busqueda/planificacion/reportes/sincronizacion continúan stubs; consultas/despachador tienen lógica sin listas de catálogos operativos.
+- services/GPSpedia/catalog.js se clasifica como código del servicio CATALOG externo; no modificar ni usar como fuente de roles GOS.
+- Legacy/users, Legacy/auth y Legacy/gpspedia/users.html contienen roles históricos; no son catálogos activos de GOS.
+- Se diseñó R4 en diseno_panel_administrador_GOS_DATA169_R4_2026-12-07.md. Incluye usuarios/técnicos, sectores, roles/permisos UI y asignaciones D25; la consola de desarrollador se mantiene aparte. No implementado por contratos/SchemaRegistry pendientes.
+- R3 sigue PARCIAL; 147 archivos JS/HTML en el árbol; no se ejecutó un barrido exhaustivo automatizado. No afirmar ausencia de hardcodes.

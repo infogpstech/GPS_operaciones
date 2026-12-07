@@ -1642,3 +1642,12 @@ El cierre inicial registró el CI previo a la deduplicación (167/167). El resul
 - Se eliminó también el fallback de sector a San Pedro Sula en la consulta de capacidad de main.js; un perfil sin sector no consume cupos de otra división.
 - Se añadieron seis escenarios sintéticos para capacidad real y ausencia de fallback.
 - Próximo: verificar pruebas por una vía disponible, continuar inventario R3 y esperar D26 solo para la FK Técnico/Usuario; no bloquear otras tareas independientes.
+
+
+## Continuidad GOS — 2026-12-07 (R3/R4)
+- HEAD actual registrado: 632c7c94ba19b7901c7eb0e1f1076e3ff0923bc9; main sigue 203f3c36b7ca41bdbab8b9001a2e2905a8ef7a40.
+- Se revisaron rutas activas y Legacy seleccionadas. Persisten hardcodes en main.js, seeds/fallbacks en gos-core.js y rutas legacy en api-config.js. CATALOG externo y Legacy no deben modificarse.
+- R3 no está cerrado: quedan 147 archivos JS/HTML en el árbol y no se hizo barrido exhaustivo.
+- R4 diseño de panel administrador creado; mantiene consola de desarrollador separada. No conectado a endpoints inexistentes.
+- Pages run 47903205807 SUCCESS; pruebas Node no verificadas porque no apareció ejecución de gos-static-audit.
+- Próximo: resolver D26, completar R3, luego DATA-170/171 y pruebas R5. Sin acceso a Users externo, datos reales ni despliegues.

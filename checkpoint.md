@@ -2711,3 +2711,15 @@ H-101/GOS-RV-045 permanece abierto: retirar dependencias externas y sustituirlas
 - Se amplía tests/gos/data169-dynamic-technician-capacity.test.js a seis escenarios.
 - Backup de main.js previo a esta corrección: blob 01a3bbbfdbcb90afb67a03043dcbdfc8afe34a2c; backup previo del test: 112030af94df30197fc41e86888a5125f4bd2e5d.
 - Siguiente: revisar la ejecución automatizada disponible o buscar una vía segura para ejecutar Node tests; continuar inventario R3 y resolver D26 cuando exista respuesta explícita. No cerrar DATA-169 ni liberar DATA-170/Gate 0/F-33/Beta.
+
+
+## Continuidad — cierre parcial R3 y diseño R4 (2026-12-07)
+
+- HEAD v1_work verificado: 632c7c94ba19b7901c7eb0e1f1076e3ff0923bc9. main: 203f3c36b7ca41bdbab8b9001a2e2905a8ef7a40, intacta.
+- Comparación: 1258 commits ahead / 2 behind; status diverged; merge base be1d051e85f2eb296171e88a5b08a6b9144b5dec. No merge, rebase, force-push ni PR.
+- Pages run 47903205807 SUCCESS. El workflow gos-static-audit no aparece ejecutado para los commits de esta sesión; pruebas Node no verificadas.
+- R3 inventario focalizado de 23 archivos principales/relacionados. Confirmados hardcodes en main.js, seeds/fallbacks en gos-core.js y rutas legacy en api-config.js. CATALOG y Legacy clasificados como tales. El árbol contiene 147 archivos JS/HTML; no se hizo barrido exhaustivo de todos, R3 sigue parcial.
+- R4 diseño registrado en diseno_panel_administrador_GOS_DATA169_R4_2026-12-07.md; no implementado por falta de contratos/SchemaRegistry/bootstrap aprobados.
+- Capacidad ficticia corregida en backend y frontend; el frontend no asigna capacidad a un sector sustituto cuando el perfil carece de sector.
+- D26 pendiente de respuesta para cardinalidad Técnico↔Usuario y FK de asignaciones temporales D25.
+- Siguiente: completar R3 automatizado, revisar tests Node por una vía ejecutable, resolver D26 y avanzar con R4/R5. DATA-170, DATA-171, Gate 0, F-33 y Beta siguen bloqueados.

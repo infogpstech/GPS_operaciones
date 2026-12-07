@@ -1520,3 +1520,11 @@ El usuario aclaró que Users externo no debe utilizarse, que GOS debe tener sus 
 - Se eliminó el fallback de sector a San Pedro Sula en la consulta de capacidad de main.js.
 - Un perfil sin sector efectivo no puede consumir cupos de otra división.
 - Se amplió la cobertura sintética a seis casos. Node/CI pendiente; Pages SUCCESS no equivale a pruebas.
+
+
+## 2026-12-07 — DATA-169-R3/R4
+- Inventario focalizado de módulos activos, Legacy, portales y configuración.
+- Se confirma deuda de hardcodes en main.js y gos-core.js; api-config aún contiene rutas legacy prohibidas que requieren migración coordinada.
+- Se diseñó el panel administrador configurable en documento separado; no implementado hasta disponer de contratos y bootstrap aprobados.
+- CATALOG externo y Legacy se mantienen sin cambios.
+- R3 permanece parcial; no se declara barrido global terminado.

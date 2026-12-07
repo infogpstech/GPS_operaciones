@@ -4292,3 +4292,23 @@ GOS-DATA-169-R2/R5 — SIN FALLBACK DE SECTOR EN CAPACIDAD (2026-12-07)
 - Backup previo main.js: 01a3bbbfdbcb90afb67a03043dcbdfc8afe34a2c.
 - Se añadió un sexto test sintético para impedir la reintroducción del fallback.
 - Pages run 47902722593 SUCCESS; el workflow de pruebas no registró ejecución para el commit. Validación Node pendiente.
+
+
+================================================================================
+GOS-DATA-169-R3/R4 — INVENTARIO AMPLIADO Y DISEÑO ADMIN (2026-12-07)
+================================================================================
+Inventario estático focalizado de 23 archivos operativos/relacionados:
+- main.js: arrays RBAC por nombres, defaults de sector y listas fijas roles/sectores en formulario de usuario.
+- services/gos/gos-core.js: seeds de cinco sectores y tres relaciones demo; fallback de sector; autoasignación y relaciones por nombre; acceso legacy a Users externo.
+- index.html: aplicación principal y entrada administrativa; no contiene catálogo dinámico de roles.
+- migracion.html: consola técnica/desarrollador independiente; mantener separada del panel administrador.
+- Utilidades/api-config.js: todavía declara AUTH/USERS/WRITE/FEEDBACK además de CATALOG y GOS_CORE; deuda H-101, no se retiran rutas sin migración coordinada a GOS-Admin/GOS-Auth.
+- Motores de negocio: agenda, autenticacion, busqueda, planificacion, reportes y sincronizacion siguen como stubs; consultas/despachador contienen lógica pero no catálogos de roles/sectores.
+- services/GPSpedia/catalog.js contiene reglas de roles de GPSpedia; se clasifica como código del servicio CATALOG externo y no se modifica.
+- Legacy/users, Legacy/auth y Legacy/gpspedia/users.html contienen roles y usuarios históricos; no son fuente de verdad operativa GOS y quedan fuera de la migración de catálogos activos.
+- portal.html raíz redirige al portal en Interfaces/HTML; el portal no contiene listas de roles/sectores observadas.
+- Tests DATA-48/109/110/115/161 son fixtures o caracterizaciones históricas; no se consideran catálogos productivos ni aprobación de contratos.
+
+R3 permanece PARCIAL: no se ha ejecutado búsqueda automatizada exhaustiva sobre los 147 archivos JS/HTML; se revisaron rutas principales y módulos seleccionados. No declarar ausencia global de hardcodes.
+
+R4: se creó diseno_panel_administrador_GOS_DATA169_R4_2026-12-07.md con estructura de panel, flujos, contratos conceptuales, separación de consola técnica y criterios de aceptación. Diseño no implementado; DATA-170/F-33/Gate 0 impiden conectar a endpoints no existentes.

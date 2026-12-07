@@ -5584,3 +5584,17 @@ Siguiente paso inmediato: ejecutar CI del commit, revisar diff/Code Review; desp
 - Segunda corrección en main.js: la consulta de capacidad ya no usa San Pedro Sula como sector sustituto cuando falta el sector efectivo del perfil.
 - Nuevo caso sintético: perfil sin sector no debe sustituirse por un sector fijo. Total previsto: seis casos en data169-dynamic-technician-capacity.test.js.
 - D26 sigue PENDIENTE DE DECISIÓN; continuar tareas R3/R4 independientes y no fijar FK D25 hasta respuesta.
+
+
+================================================================================
+GOS-DATA-169-R3/R4 — CONTINUIDAD (2026-12-07)
+================================================================================
+- R3 inventario focalizado: main.js, gos-core.js, index.html, migracion.html, portales, api-config, ocho motores de negocio, despachador y archivos Legacy seleccionados.
+- Persisten roles/sectores hardcodeados en main.js, seeds/fallbacks/referencias textuales en gos-core.js y rutas AUTH/USERS/WRITE/FEEDBACK en api-config.js.
+- services/GPSpedia/catalog.js es el servicio CATALOG externo y no debe modificarse; Legacy y tests se clasifican por separado.
+- Los seis motores agenda/autenticacion/busqueda/planificacion/reportes/sincronizacion son stubs; no asumir modularidad funcional.
+- R3 permanece parcial: árbol contiene 147 JS/HTML; no se completó escaneo exhaustivo de cada archivo.
+- R4 diseño creado en diseno_panel_administrador_GOS_DATA169_R4_2026-12-07.md; no implementado, a la espera de contratos, SchemaRegistry y bootstrap.
+- Commit actual de código: 632c7c94ba19b7901c7eb0e1f1076e3ff0923bc9. Pages run 47903205807 SUCCESS; no ejecución visible del workflow gos-static-audit, pruebas Node pendientes.
+- Estado rama: 1258 ahead / 2 behind main; merge base be1d051e85f2eb296171e88a5b08a6b9144b5dec. No merge/rebase/force-push/PR.
+- Próximo: completar R3 exhaustivo y D26; después DATA-170/171 cuando DATA-169 esté cerrada y revisada.
